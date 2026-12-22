@@ -16,6 +16,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -716,10 +717,10 @@ function build(out, lod) {
   bridgeApproach(out, lod);
 }
 
-export const castleSkyline = (out) => build(out, 0);
-export const castleDistrict = (out) => build(out, 1);
-export const castleStreet = (out) => build(out, 2);
-export const castleCloseup = (out) => build(out, 3);
+export const castleSkyline = outward((out) => build(out, 0), { grade: -6, maxTriangles: 1000 });
+export const castleDistrict = outward((out) => build(out, 1), { grade: -6 });
+export const castleStreet = outward((out) => build(out, 2), { grade: -6 });
+export const castleCloseup = outward((out) => build(out, 3), { grade: -6 });
 
 const recipe = 'san-felipe-de-lara-model.mjs';
 const camera = [29, 21, 73],

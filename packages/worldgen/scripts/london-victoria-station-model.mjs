@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['zinc', 'frame'];
 export const layout = JSON.parse(
   readFileSync(
     new URL(
@@ -764,7 +769,29 @@ export function buildVictoriaLevel(o, level) {
   overbuild(f, o, tier);
   islands(f, o, tier);
 }
-export const buildVictoriaSkyline = (o) => buildVictoriaLevel(o, 'skyline');
-export const buildVictoriaDistrict = (o) => buildVictoriaLevel(o, 'district');
-export const buildVictoriaStreet = (o) => buildVictoriaLevel(o, 'street');
-export const buildVictoriaCloseup = (o) => buildVictoriaLevel(o, 'closeup');
+export const buildVictoriaSkyline = layered(
+  outward((o) => buildVictoriaLevel(o, 'skyline'), {
+    open: ['clear'],
+    maxTriangles: 1000,
+  }),
+  { over: LAYERS },
+);
+export const buildVictoriaDistrict = layered(
+  outward((o) => buildVictoriaLevel(o, 'district'), {
+    open: ['clear'],
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
+);
+export const buildVictoriaStreet = layered(
+  outward((o) => buildVictoriaLevel(o, 'street'), {
+    open: ['clear'],
+  }),
+  { over: LAYERS },
+);
+export const buildVictoriaCloseup = layered(
+  outward((o) => buildVictoriaLevel(o, 'closeup'), {
+    open: ['clear'],
+  }),
+  { over: LAYERS },
+);

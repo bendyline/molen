@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -450,10 +451,10 @@ function build(out, _frame, lod = 3) {
   millLade(out, lod);
   waterwheel(out, lod);
 }
-export const millSkyline = (out, frame) => build(out, frame, 0);
-export const millDistrict = (out, frame) => build(out, frame, 1);
-export const millStreet = (out, frame) => build(out, frame, 2);
-export const millCloseup = (out, frame) => build(out, frame, 3);
+export const millSkyline = outward((out, frame) => build(out, frame, 0));
+export const millDistrict = outward((out, frame) => build(out, frame, 1));
+export const millStreet = outward((out, frame) => build(out, frame, 2));
+export const millCloseup = outward((out, frame) => build(out, frame, 3));
 
 const recipe = 'mill-model.mjs';
 const camera = [19, 13, 25],
@@ -466,7 +467,7 @@ export const millModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: outward(build),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

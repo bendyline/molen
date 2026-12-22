@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import fit from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: surface('wall', 'plaster_lime', 0.97),
@@ -473,8 +474,8 @@ function build(out, lod) {
   leaves(o, lod);
   wallDetails(o, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

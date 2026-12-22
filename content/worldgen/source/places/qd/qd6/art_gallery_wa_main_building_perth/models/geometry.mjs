@@ -1,5 +1,6 @@
 import fit from './exterior-fit.json' with {type:'json'};
 import {abox,facade,fbox,wallFace,quad4,tri,rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces={
  concrete:{slot:'wall',graph:'concrete_plain',roughness:.91},
@@ -196,7 +197,7 @@ function make(out,level){
  glazedFoyer(out,level);
  liftAndGallery(out,level);
 }
-export const buildSkyline=out=>make(out,0);
-export const buildDistrict=out=>make(out,1);
-export const buildStreet=out=>make(out,2);
-export const buildCloseup=out=>make(out,3);
+export const buildSkyline=layered(out=>make(out,0));
+export const buildDistrict=layered(out=>make(out,1));
+export const buildStreet=layered(out=>make(out,2));
+export const buildCloseup=layered(out=>make(out,3));

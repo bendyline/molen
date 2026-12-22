@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -1132,7 +1133,7 @@ export function buildCathedralLevel(o, level = 'master') {
   cloister(o, c);
   if (c.detail) pinnacle(o, c, -47.1, 52.2, 0.3, 36, 1.7);
 }
-export const buildCathedralSkyline = (o) => buildCathedralLevel(o, 'skyline');
-export const buildCathedralDistrict = (o) => buildCathedralLevel(o, 'district');
-export const buildCathedralStreet = (o) => buildCathedralLevel(o, 'street');
-export const buildCathedralCloseup = (o) => buildCathedralLevel(o, 'closeup');
+export const buildCathedralSkyline = layered((o) => buildCathedralLevel(o, 'skyline'));
+export const buildCathedralDistrict = layered((o) => buildCathedralLevel(o, 'district'));
+export const buildCathedralStreet = layered((o) => buildCathedralLevel(o, 'street'));
+export const buildCathedralCloseup = layered((o) => buildCathedralLevel(o, 'closeup'));

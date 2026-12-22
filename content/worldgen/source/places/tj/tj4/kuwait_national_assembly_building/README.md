@@ -24,4 +24,4 @@ Original coastal terrain has large composite DEM artifacts, absolute-40.5917..29
 
 Exclude separate HOK extension/Information Centre, National Museum, mosques, site landscape, guards/people, flags/emblems, protected archive images, copied ornament and photographic textures. Public plaza and empty intrinsic assembly volume have structural floors/roof/supports only.
 
-Build: `node content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 20986 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 21250 triangles; 4 materials; no embedded photographs.

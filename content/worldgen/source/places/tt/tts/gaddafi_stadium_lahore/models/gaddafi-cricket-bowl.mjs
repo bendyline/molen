@@ -6,6 +6,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'concrete_plain', slot: 'wall', roughness: 0.89, metallic: 0 },
@@ -319,6 +320,6 @@ function stadium(out, tier) {
   scoreboards(out);
 }
 
-export const buildMaster = (out) => stadium(out, 'master');
-export const buildDistrict = (out) => stadium(out, 'district');
-export const buildSkyline = (out) => stadium(out, 'skyline');
+export const buildMaster = outward((out) => stadium(out, 'master'));
+export const buildDistrict = outward((out) => stadium(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => stadium(out, 'skyline'), { maxTriangles: 1000 });

@@ -13,6 +13,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireGeometry = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -746,10 +747,10 @@ function build(out, lod) {
   southeastGate(out, lod);
   garden(out, lod);
 }
-export const lalbaghFortSkyline = (out) => build(out, 0);
-export const lalbaghFortDistrict = (out) => build(out, 1);
-export const lalbaghFortStreet = (out) => build(out, 2);
-export const lalbaghFortCloseup = (out) => build(out, 3);
+export const lalbaghFortSkyline = outward((out) => build(out, 0), { ground: ['shade'], maxTriangles: 1000 });
+export const lalbaghFortDistrict = outward((out) => build(out, 1), { ground: ['shade'], maxTriangles: 4000 });
+export const lalbaghFortStreet = outward((out) => build(out, 2), { ground: ['shade'], maxTriangles: 16000 });
+export const lalbaghFortCloseup = outward((out) => build(out, 3), { ground: ['shade'] });
 
 const recipe = 'lalbagh-fort-model.mjs';
 const camera = [213, 116, 256],

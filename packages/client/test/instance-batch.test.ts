@@ -205,6 +205,42 @@ describe('InstanceBatch', () => {
     expect(own.index).toBe(model.index);
   });
 
+  it("is left out of three's search of every geometry when it is disposed", async () => {
+    // Three's own WebGL bookkeeping for drawn objects, over stand-ins for what it calls.
+    const path = 'three/src/renderers/webgl/WebGLObjects.js';
+    const { WebGLObjects } = (await import(/* @vite-ignore */ path)) as {
+      WebGLObjects: (...parts: unknown[]) => { update(object: THREE.Object3D): unknown };
+    };
+    const releaseStatesOfObject = vi.fn();
+    const objects = WebGLObjects(
+      {},
+      { get: (_: unknown, geometry: THREE.BufferGeometry) => geometry, update: () => {} },
+      { update: () => {}, remove: () => {} },
+      { releaseStatesOfObject },
+      { render: { frame: 1 } },
+    );
+    const model = new THREE.BoxGeometry();
+    const plain = new THREE.InstancedMesh(model, material, 1);
+    objects.update(plain);
+    plain.dispose();
+    // What a batch is spared: the search three makes for a plain instanced mesh.
+    expect(releaseStatesOfObject).toHaveBeenCalledTimes(1);
+
+    const batch = new InstanceBatch(model, material, 1);
+    const own = batch.geometry;
+    const ownDisposed = vi.fn();
+    own.addEventListener('dispose', ownDisposed);
+    const heard = vi.fn();
+    batch.addEventListener('dispose', heard);
+    objects.update(batch);
+    batch.dispose();
+    expect(releaseStatesOfObject).toHaveBeenCalledTimes(1);
+    // Its vertex arrays and instance buffers go with its own geometry, and its listeners hear.
+    expect(ownDisposed).toHaveBeenCalledOnce();
+    expect(heard).toHaveBeenCalledOnce();
+    expect(batch.hasEventListener('added', heard as never)).toBe(false);
+  });
+
   it('refuses instanced and morphing models', () => {
     expect(() => new InstanceBatch(new THREE.InstancedBufferGeometry(), material, 1)).toThrow(
       /plain model geometry/,

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.jama_masjid_delhi",
-  "sourceHash": "sha256:f4fdb6127ffaa5502164fef10695e88ee01325d1252d2897e0cb431292f28972",
-  "runtimeHash": "sha256:0aa63ff673fc9a2affdc3d254cc57d0889d159152060ab5a0b943dbbb03393f3",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+    "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f"
+  },
+  "sourceHash": "sha256:eaf087bd877c98590068ed51ae16576fc8da99fbaecdd22ce4ea21de16dfd1e6",
+  "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6218,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:808e1c53302704024d550425e96a5559012a119bddc5f8b1d062568fc8312c79",
-      "bytes": 90132,
-      "gzipBytes": 16438,
-      "triangles": 977,
-      "cpuBytes": 88700,
-      "gpuBytes": 88700,
+      "hash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
+      "bytes": 93400,
+      "gzipBytes": 17637,
+      "triangles": 1000,
+      "cpuBytes": 91968,
+      "gpuBytes": 91968,
       "errorMeters": 2.2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4d569204894a78a22f1d2a6e15e0f5263ebc8648987732ab69fed11bcd731bc9",
-      "bytes": 332964,
-      "gzipBytes": 82761,
-      "triangles": 3865,
-      "cpuBytes": 325592,
-      "gpuBytes": 325592,
+      "hash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
+      "bytes": 346088,
+      "gzipBytes": 86497,
+      "triangles": 4000,
+      "cpuBytes": 338716,
+      "gpuBytes": 338716,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8de30c31fa3e52792ce02f939aa4046cde40be359a54e8db46d0ddf47397253b",
-      "bytes": 1261260,
-      "gzipBytes": 334806,
-      "triangles": 15832,
-      "cpuBytes": 1253836,
-      "gpuBytes": 1253836,
+      "hash": "sha256:eaad7e82d32d79cd2a178e6926d9f06cf49097d7f1e59bf96955398c241eab86",
+      "bytes": 1270260,
+      "gzipBytes": 340000,
+      "triangles": 16000,
+      "cpuBytes": 1262836,
+      "gpuBytes": 1262836,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:251e75fff1bf47ae5de0a0e99475a57194fabbd277e91eb4312d0c4835a20b3e",
-      "bytes": 2843312,
-      "gzipBytes": 782439,
-      "triangles": 35688,
-      "cpuBytes": 2835868,
-      "gpuBytes": 2835868,
+      "hash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
+      "bytes": 3246520,
+      "gzipBytes": 903421,
+      "triangles": 40302,
+      "cpuBytes": 3239072,
+      "gpuBytes": 3239072,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ae8dc1bb9a1089182215e94c2a6c9924977fa6eab630ad7c30f3ff85eaa2c5ea",
+      "hash": "sha256:4679ae81d3a4b221dd9553190e14686f508491dc3258d16c54e7c25845adcd32",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -115,7 +132,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -125,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:edd5f9ee02636a1a46332139dccc87ceacf22af6529db673f3708c37990e5a19",
+      "hash": "sha256:01b5f4b9e0db24cba409b67dfd4bef347feb4cfecb6ada47cce8a495dd7ac44d",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -156,7 +183,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -166,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3d36c41f3b867b932c77f7c8c618dd76b9723db0ae86f3cd20f07c556b1a1a1c",
+      "hash": "sha256:8ba2c4e31ed5a226d5007099c8d06b543b625b8a8c263cc93f09370996c6ed36",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -197,7 +234,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -207,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:49a05db4f83afa7ad1f359a9f85f4768d284dc117279ccbb5b43f1d11ae5b8e9",
+      "hash": "sha256:15f92fce2d2eb89627c7ba40ba0db8dfd53fb43a913a0ae19b37665e86044276",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -238,7 +285,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -248,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:34990b53d9356d2987504057aca80b118b080c3d3dea1aceb86eb931b3dae4ad",
+      "hash": "sha256:4c23687abf43eaa6f1f319b89e274cfc47d265a78e333659bd8a7b07c80e42ad",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -279,7 +336,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -289,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:960a239d267a50330e3d8e15b74351f72e7a40795d0ad0bed989e2693b83f7c1",
+      "hash": "sha256:ec133d29a3013e776b24a1d2715bef8a2bc56a0856569cc756c29953cc01bdbf",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -320,7 +387,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -330,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ac496a32b7bc94a21f6ecea628c7938172eeda12cc9c263a17a703e423003c87",
+      "hash": "sha256:aa29c5329cc982c3c6a636f5484ebb6961bbb23bae052b858e703b49a6809e38",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -361,7 +438,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -371,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6f842f4008ad965ded36d4b7764b8a65753146b2122c96fe8b19bfba14a10501",
+      "hash": "sha256:95b5e3f6e3cb958abb310090a8719723d78cde88289abdbf36fcca217ced3dec",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -402,7 +489,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -412,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:36f3ef1580e7d9277a17dc4763e4d45f469d285e77e2816b645c9101e098af41",
+      "hash": "sha256:ac9421b0c747f5dd4b94e8645554980038e879f930a5d90e86b50b1052452d32",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -443,7 +540,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -453,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b738b083a25eb47516441bae65684b5b9101e7a5e2c5ef31697543ab36e0b6cc",
+      "hash": "sha256:12feafec50e2a3838d8e259c44bc12ab4e04e26cbe4a04b167e57e6a9d6ab6d4",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -484,7 +591,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -494,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2ed3a901e7e6cfa91ba22a4d50cfd19b54d171c8d2cfc70c7b58f267303a9a64",
+      "hash": "sha256:e0e4c3ee3a76e17a39df107cff758a5cb16a741817527b1e93f2d022397d97e7",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -525,7 +642,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -535,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7e4dd593d7aeed2a4353d21a8fc5c8b871ff34c01ee034e7e05e5423aa2dd1e0",
+      "hash": "sha256:b421e8c6cefac53c9e35c87c4bee0264055429472a0fc70e5b24ee9ed3760e2a",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -566,7 +693,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -576,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:95ae89e50887754c1855b46a07ecceaa3021f988b0c934f91941d9daa5ed3063",
+      "hash": "sha256:c143e45838e57e5ea75b580e2566c7c3ed42bc753a56d46d4ed49de293e58520",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21779,
+        "triangles": 21802,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -607,7 +744,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -617,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-striped-domes-and-two-minarets.png",
-      "hash": "sha256:1ca13b1cd863ed66ad4c473d3b8d5ce8e0e0077826ff788a878698474c6cd913",
+      "hash": "sha256:42ca44623d931b64a00e5d8963864943892f79a59c6206c0f000b2407b93bd65",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -648,7 +795,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -658,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-iwan-and-ten-bays.png",
-      "hash": "sha256:c9357e29ea832924c6ab92165df034969052c9c1114a4639a03a554bda0f594d",
+      "hash": "sha256:121986fddbe091f38525d6d1891e2370b5ef2944280f056629cd4a6fadf1dbd1",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -689,7 +846,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -699,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-red-court-arcade.png",
-      "hash": "sha256:1e15a2d3a6f04d746c5789f03a083bff504cb1cf1ef5378542ccd4d912b335e4",
+      "hash": "sha256:fa8734d3e93168a65d4ecc9765112c0081d51492f686259f591a2e38ca12a141",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -730,7 +897,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -740,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-gateway-and-steps.png",
-      "hash": "sha256:28ef32a3506f2557f3da02cc205df0ef521ebefe620c744ff1a3f49bf5a994fa",
+      "hash": "sha256:ca02f0a6a58d49544026ec56a8f5f7368588507b8cc6ad6413f0345bfb267b44",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -771,7 +948,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -781,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-marble-rimmed-basin.png",
-      "hash": "sha256:ac1657da0548e24e92dbf01fbfb5dfb5ce223850b97ad1ec77dfd5a338a454e4",
+      "hash": "sha256:c7a771f8207921d272b7609d88c0a1ad1a093d7a8c1e7e19d9e5f31dc348d514",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -812,7 +999,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -822,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:cf7e0f9560a06597b98c3c83ca64d747a551dede2d75eb4e2fbdba2fba1c4478",
+      "hash": "sha256:3e6687401e0c11d8d95e898b5122a403adad138967fe37e3068df1ebe30c5fc1",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -853,7 +1050,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -863,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jama-delhi-skyline.png",
-      "hash": "sha256:d3519c08e3d714d26b18d74c061f35d1f96c7c828358a2afcadfc18da23bb2cb",
+      "hash": "sha256:33f7b3b1111343a83ea83603ddf9f1b3b68d6b72c44e146882633562700b9a47",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -894,7 +1101,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -904,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jama-delhi-district.png",
-      "hash": "sha256:f874f92be5e9c347945f036ff79c9bcca458a299e8c3a53ca2b330a79a3c1976",
+      "hash": "sha256:955a646ca4030a29ea8f10d5f5d6bb041b87c57d41cd3ee679effa3d29870d6d",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -935,7 +1152,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -945,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jama-delhi-street.png",
-      "hash": "sha256:aefb708315ef6516eebf16ecafd6bfe9e0b3c7782028502a3f8f81adb081d242",
+      "hash": "sha256:43751cc1d3ffb6ae143e87c32b8fe9ce1705729b6e00a81bc49861ddf43207f9",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:eaad7e82d32d79cd2a178e6926d9f06cf49097d7f1e59bf96955398c241eab86",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42852,
+        "drawCalls": 12,
+        "triangles": 43020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -976,7 +1203,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -986,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jama-delhi-closeup.png",
-      "hash": "sha256:99079aa69c33c336289de204c08cd3d85d834ac5d290ff3b8c982aebcb63d628",
+      "hash": "sha256:724edfa13c8b95c20c0679e5dec811edb546b67948b2eaeaf624608567cbfc42",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -1017,7 +1254,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1027,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:508e0ed156a873d6a4d99fbef11a09545879877704ca592e8c334141bc14fd43",
+      "hash": "sha256:edfe298b18f00c6ab3bd2a7989d63572865d066058b14db5021cb7b9899453ee",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:2cdeca42f501c5d7aef471ba990e6ffd67b4bc85d40eab5f20ab85a6abe72044",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 27997,
+        "drawCalls": 7,
+        "triangles": 28020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -1058,7 +1305,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1068,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:960a239d267a50330e3d8e15b74351f72e7a40795d0ad0bed989e2693b83f7c1",
+      "hash": "sha256:ec133d29a3013e776b24a1d2715bef8a2bc56a0856569cc756c29953cc01bdbf",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:cc2e5e8f75eb7264092b811eb2a735e4470c2a2266fcf3b2f8d9cc14e7e39207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 30885,
+        "drawCalls": 12,
+        "triangles": 31020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -1099,7 +1356,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1109,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:bcd7401286bee668fdf95446b81ce48514583b87d292c79da4982d60616efeac",
+      "hash": "sha256:37b3b54ddd7544c1f6d41e37c4617b4ddcb211d2f6cecb67baba172263136dba",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:eaad7e82d32d79cd2a178e6926d9f06cf49097d7f1e59bf96955398c241eab86",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42852,
+        "drawCalls": 12,
+        "triangles": 43020,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -1140,7 +1407,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1150,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c53cc4368354a5a0dfeea2c27faeb64968a20ac30196a55e8d98bc937f4ffedc",
+      "hash": "sha256:7b5ce092fed7431472e2eb4d6b0d17b3a470367285fe642886572420b4f430f2",
       "state": {
+        "assetId": "molen.worldgen.structure.jama_masjid_delhi",
+        "runtimeHash": "sha256:cb569c5b2be118658edc5ae4e7e14ca660dccd3347d31c6b4540bfac778bd43f",
+        "lodHash": "sha256:fcd5aa08101c55a6826364fb4d9cdd34edd048d410e32086217e98422511299d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 62708,
+        "drawCalls": 12,
+        "triangles": 67322,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttn/jama_masjid_delhi/terrain-review.terrain.json",
@@ -1181,7 +1458,6 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -1191,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.regional.south_asian.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          17.958,
+          15.4816,
+          5.9578
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jens_bang_s_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jens_bang_s_house",
-    "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b"
+    "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60"
   },
-  "sourceHash": "sha256:12e35cb247a9a8d649aa8ec62f429ad20119d1d5ae523ed7f9820ee6b1dd126a",
-  "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:22103a1b870853ad7cd76be57fad9ce191a66460665d712ab8f5a98c55ba5967",
+  "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
-      "bytes": 82328,
-      "gzipBytes": 22856,
-      "triangles": 981,
-      "cpuBytes": 76088,
-      "gpuBytes": 76088,
+      "hash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
+      "bytes": 83344,
+      "gzipBytes": 23163,
+      "triangles": 1000,
+      "cpuBytes": 77104,
+      "gpuBytes": 77104,
       "errorMeters": 0.96,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
-      "bytes": 216144,
-      "gzipBytes": 62191,
-      "triangles": 2842,
-      "cpuBytes": 208792,
-      "gpuBytes": 208792,
+      "hash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
+      "bytes": 270404,
+      "gzipBytes": 74916,
+      "triangles": 3616,
+      "cpuBytes": 263044,
+      "gpuBytes": 263044,
       "errorMeters": 0.42,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:dbb1df1c7f615f17cd7eb8868e3225c2b28c0e32175cabcc56cb7e501da799d5",
-      "bytes": 527884,
-      "gzipBytes": 121953,
-      "triangles": 6779,
-      "cpuBytes": 519336,
-      "gpuBytes": 519336,
+      "hash": "sha256:1f54edb52a06d49468adfe679ca18a3d0203f5a63edd80ce47fd646e22af4374",
+      "bytes": 682924,
+      "gzipBytes": 150233,
+      "triangles": 8845,
+      "cpuBytes": 674364,
+      "gpuBytes": 674364,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
-      "bytes": 831692,
-      "gzipBytes": 186760,
-      "triangles": 10761,
-      "cpuBytes": 823128,
-      "gpuBytes": 823128,
+      "hash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
+      "bytes": 1075428,
+      "gzipBytes": 241041,
+      "triangles": 13989,
+      "cpuBytes": 1066848,
+      "gpuBytes": 1066848,
       "errorMeters": 0.057,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:aa5050a490c9250fb448741ec84fd6820214e576858f288e455b8273143b1e52",
+      "hash": "sha256:6abbcf19e0c2a771e051ccf4bf11e6865abe6c209f509e7fce331c0099b4a1cd",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4084c7946966bffbf0dfc16bed966224d3000d7a3d7b93dc6bcfbb3c5cb04641",
+      "hash": "sha256:060ee3345402feff192d63c1690dbeda796fe20a841e88e2fc500918a965d369",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:da63c693a0cfd8b23ebe45163001ed8b28688a735813c3b3aa0118335cbe2573",
+      "hash": "sha256:02094170b22114299b52676ac23b72c5b5546af7d2164a047cb28c3154764ab1",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6f7591d1977295b54232dd9eb3ee5a6cb5c1d76ebfe9c76931cf9c87efaad64f",
+      "hash": "sha256:5a4fe701245b2970dfc3496d0d4f2051dd1859801711d6f2fcd7dd54e424e632",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d3822a2e0bbde5cef7ec0f978e3a0bb30dde99902bb6e68c4c2500fa2d9a7f95",
+      "hash": "sha256:a68ace23b5a598ce1842f9751cda33460eb03fb4d86e35369fd6d1621fd51446",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b16b7ddabd7ca9ec0e0b153c5e995973005493296509ebbf1e01ae55d3af096c",
+      "hash": "sha256:415025075982933300e6b2a73955df86bfba1a29fb2ef2a34ae5c0f8117b00d3",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a7cb5830a00ba6c14e1831ab4135052e9edafc016052c49132a05dac1b819437",
+      "hash": "sha256:66b8f246ee657e44207a10b642b5415826f784f421efe22e09c38bc68dc0d59a",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1517a6663cba2581b6d8120183b84618f9a1fc52f5d808d31b4949fd4aef4ee0",
+      "hash": "sha256:0fd072759700df4b9b83286445da3d1200a8903ef4edf8a60dc2561f9d6d19d9",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ead457b0614206fe8f39966abe6344efba7b5ab138fd111ed5b695f48e1bb7f6",
+      "hash": "sha256:5f4bc3d77c44a19a0b062551b6b39e05ccfca16402621b051e8d9ab4e1cae18f",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b0a930d6b129bbc2c481ff0465c84b05301ddb5c8b26fbbaa8f73170eaf94cef",
+      "hash": "sha256:4862d45fa090003ae688555984560488c059c27fa39ead137fee90e0168a22aa",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7b52113b505003cf39e5f784df420a508dc8e9a1a01f11478bf4006b78b7008f",
+      "hash": "sha256:2fb9f8c247242cf691a7b1843ca7fc6ee2354e8faccafa8eaa40d78fe63b38f9",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:61c0d17a16ba5ba56d5d004ed919244f7fedc4ffcba0a165dac5df7b0ee08277",
+      "hash": "sha256:4495a05cd265f751a979f9ce2c31398ead819b1fe97bb417b2d22af0f8982651",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9438c9d8eb9db6179325869a1d1c7cb9079d9d0097cd6cbbfc53cfd9a528425a",
+      "hash": "sha256:5cc5d5561f2cc26ea6ad6e25cc44b7a089afb4c9a53eed46eafa413cad9932e2",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33751,
+        "triangles": 33770,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/osteragade-street-frontage.png",
-      "hash": "sha256:5b229491945b9130eafdadbd0a299cddda19074511ce7f95e0550f682bb286f6",
+      "hash": "sha256:c186a9f6ae89e028d8704e14683b103cbede57f7d4abad777c8b4d5a41886313",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-shaped-dormer-gables.png",
-      "hash": "sha256:41f8aa95ae029efaf986ee0f96c44858f4cbb7f0848f683831b90defec5b27a4",
+      "hash": "sha256:191da0dde6f7183654aef20a5a1e0e6253d6e48c4089564c94952a4eb01aece9",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/projecting-bay-and-stone-portal.png",
-      "hash": "sha256:329e87b24ffcc8555cdee0af2a87cd63a73fb904f05f40e84084e79a221a9818",
+      "hash": "sha256:e8fa8110082918a67630cee2ca35dded9450de2bd6c656e6c6068ddc9ee591f4",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jens-bang-s-house-skyline.png",
-      "hash": "sha256:c7ccdd99f62039a20cfec5ca25a27bccb993f09a8549bcc3b05c8005278d7913",
+      "hash": "sha256:efe67ecf280123d050e441d6d5b009d16a73a4eb674f6850f4a11edc53ba2a0e",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jens-bang-s-house-district.png",
-      "hash": "sha256:676e5b253b612a8400e7a73eb5426f35c58751a8ad6ddb93ce01e839a0d64332",
+      "hash": "sha256:21a94407a4337c2f3ba6230c9fdcff6a238d91ac95289ab647674ad15d9064eb",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jens-bang-s-house-street.png",
-      "hash": "sha256:61e01e4987073e747297f70ba369e2fc42ecd3c9b40b8a04dcc63c84a0d36451",
+      "hash": "sha256:48a83191e0eeb2b7af0b728a1be38ceaadeffd2cc8b2a987750aa307c8812cd4",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:dbb1df1c7f615f17cd7eb8868e3225c2b28c0e32175cabcc56cb7e501da799d5",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:1f54edb52a06d49468adfe679ca18a3d0203f5a63edd80ce47fd646e22af4374",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45789,
+        "triangles": 47855,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jens-bang-s-house-closeup.png",
-      "hash": "sha256:5b229491945b9130eafdadbd0a299cddda19074511ce7f95e0550f682bb286f6",
+      "hash": "sha256:c186a9f6ae89e028d8704e14683b103cbede57f7d4abad777c8b4d5a41886313",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4c0f3d0d9305b9a345a3825daa4d08bd45ca1ad068a458d26c5673e5ed28a539",
+      "hash": "sha256:46ffe5b515d580ad1d0f506954c97ef0e8f74fca5f2969df233ffdc92c93302f",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:e96562c6784ec6ed066ca445a00ac49906f137eb2b54a5a0ff52a171c54cb08d",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:c2d1a7839c348d2666d2f24f0336d29e4eb95cd468e4503f42281fa220792715",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39991,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b16b7ddabd7ca9ec0e0b153c5e995973005493296509ebbf1e01ae55d3af096c",
+      "hash": "sha256:415025075982933300e6b2a73955df86bfba1a29fb2ef2a34ae5c0f8117b00d3",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:c495ced3b5182ae092f7eac6a3646940edcf8dd012cab76e8c490a9227a1fd87",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:2dd2b53b48c1ba2233c09773d6329c8202f99183c9ac480b97a8eccbfd4ecc50",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41852,
+        "triangles": 42626,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8b1afd6e934c6e6f5f445ed42e3c884a87b35ee9ee6b1395ee99b4f8c2551114",
+      "hash": "sha256:9e746819cfd84051e4adf23096451b2e4299dcc2300e8e9ea5a9326449d5c55d",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:dbb1df1c7f615f17cd7eb8868e3225c2b28c0e32175cabcc56cb7e501da799d5",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:1f54edb52a06d49468adfe679ca18a3d0203f5a63edd80ce47fd646e22af4374",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45789,
+        "triangles": 47855,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:80c987ef9abd09a820a86c0d1c7904155824c2ed6e231a65a5f235438dd8542e",
+      "hash": "sha256:30efd30c4cb9397c836bbd50beee8b819c69fc50f897f5f744740102db42b921",
       "state": {
         "assetId": "molen.worldgen.structure.jens_bang_s_house",
-        "runtimeHash": "sha256:cb4be0bc5523c48518eec7821f53bca14ecf89ee8693ef3b936dc601aa99c27b",
-        "lodHash": "sha256:03664e1b64f93e7b86a3aece3491e96f1fb844c3eb99bffd9cad557cc5827cdb",
+        "runtimeHash": "sha256:eee5999f45f1a1ccd0dcd6bcae58c90ee0453ca6ea3e32cc5db78f664d9fac60",
+        "lodHash": "sha256:d8a94d1831a5f15e1c39d9f4ac9c14eb90436515e6d4ffc1ebde88581b2bd306",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49771,
+        "triangles": 52999,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4p/jens_bang_s_house/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

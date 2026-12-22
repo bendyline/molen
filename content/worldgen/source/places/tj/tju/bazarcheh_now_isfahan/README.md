@@ -18,4 +18,4 @@ OneexactpublishedQuallaCoste1840interiorengraving/death1879/1867publication/PD-A
 
 Owncontinuouscoveredstreetasset/actualnativeposition andbends, ordinaryregionalidentity bazarcheh_now_isfahan. ParentGrandBazaarwhole2kmroute/membercoverageunfinished. Dated2026preview/currentWorldEligiblefalse. FourLODs retainwholecontinuousbody/majorroofvolume/realendandsideopenings. Smallvaultbaydivisions/oculi/closedshopfronts/trimreduceatdistance. No internalmerchantstock,workinginteriors orstreettrafficclaimed.
 
-Build: `node content/worldgen/source/places/tj/tju/bazarcheh_now_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 47129 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tju/bazarcheh_now_isfahan/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 48803 triangles; 5 materials; no embedded photographs.

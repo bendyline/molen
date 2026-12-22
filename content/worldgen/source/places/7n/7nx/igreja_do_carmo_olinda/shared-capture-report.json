@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.igreja_do_carmo_olinda",
-  "inputHash": "sha256:1975b4ff39aeb625a49618c29848af9a31b57dd10298b3582b131874c6bc40da",
-  "sourceHash": "sha256:1a4670c4467557480de83d4e251288c0ceef2459e24aa376c765f1acb20647ad",
-  "runtimeHash": "sha256:6ef51aa06b129ef50ce57c821997d117f24f881c7920649ffe96115ee4928bea",
+  "inputHash": "sha256:51d73e065cef9b789224e73d9b3135b8bc89ddda0b2c7d1490485476ed2711e2",
+  "sourceHash": "sha256:0d86f62dac1df073168f7ffb3864dd9af430830662585b63a8e98ef3d7efe296",
+  "runtimeHash": "sha256:bf8bc3da12083001b7cc15f7b5b81de413a4cacdc97a174accaf7b48f9670964",
   "reviewGroundY": 16.488,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:da5cb1e0dd654d6f89e325c734350e5f6d56f27d21d3a4f0ca920af93447bd98",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:5b0f0766c629a94d0c2aa68ae47890e314bc416a9edad1eec775cd06823208c4",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:26468f7b062d2617f4f368fe797d706c340b777d02d3117519a558a9fe104896",
+      "hash": "sha256:3dff8935bd8838d6cd074e9d45bf9f77bab099cdbd772698c0ccc5a221d05e60",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -84,12 +84,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -108,20 +108,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:345f64601fd49555acf6a25cc8d722a14bfa9ce69f3c7796904fe122d60b7ace",
+      "hash": "sha256:c07d2d71958b6fd6d4a50c78d9b893cd598fffe1cc64050cc3d937a3e79f9bb8",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -137,7 +153,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -164,12 +180,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -188,20 +204,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:6919af687b92ed46472ff481a033fa3af126daa3b829a553716deba40220afde",
+      "hash": "sha256:a64d521ce4145338f740700b6e2cb102a599d69d0b2833dd65f4609f1b6c7890",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -217,7 +249,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -244,12 +276,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -268,20 +300,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:55911c17fc60b5fd20b062eb8649ef903ca1ccc6da27dba2e517c6e4c0549dd2",
+      "hash": "sha256:721bdd39cd04f7404f1593d4edfb95960075c2819c3d18c32c6c9880fdb70b28",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -297,7 +345,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -324,12 +372,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -348,20 +396,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/praca-front-twin-belfries-and-ochre-crest.png",
-      "hash": "sha256:ca4de7f9baa7174905f63b85df2c5eba89bc7e1b18f5f048c7ffb470b158cc68",
+      "hash": "sha256:ddadb978d2ca3bd8f3c3aa14514818ba5abe474f0d0da462eaa099f87d74c055",
       "camera": {
         "name": "praca-front-twin-belfries-and-ochre-crest",
         "position": [
@@ -387,7 +451,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -414,12 +478,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -438,20 +502,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/left-side-clay-roof-and-dome.png",
-      "hash": "sha256:0b8666aa34688e291af0f93c28236c18189db79eda4d8f0b0019689d42b8c7c6",
+      "hash": "sha256:b3758236372889b7a8d5171d12f1b83e1485c02803c11b59cb2908521e3dbbd0",
       "camera": {
         "name": "left-side-clay-roof-and-dome",
         "position": [
@@ -477,7 +557,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -504,12 +584,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -528,20 +608,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/carved-portico-and-recessed-timber-door.png",
-      "hash": "sha256:2223b47f10c987a833ff83324e91fcb852f6c0a7b88cf369899d910b217a7961",
+      "hash": "sha256:28816374582586f09fac965c35e8e90352d0ef5a87f12c96cf1634151f6a853b",
       "camera": {
         "name": "carved-portico-and-recessed-timber-door",
         "position": [
@@ -567,7 +663,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -594,12 +690,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -618,20 +714,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/white-domes-open-belfries-and-ornate-gable.png",
-      "hash": "sha256:939166f87b2ff8842966d29902704db6e9f3bc2f5b84097ce53340655a0d3027",
+      "hash": "sha256:d49ec5318d4dedeaa33edcf9b27619a509c0b78002d5887d6dc47cf003491458",
       "camera": {
         "name": "white-domes-open-belfries-and-ornate-gable",
         "position": [
@@ -657,7 +769,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -684,12 +796,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -708,20 +820,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/rear-gable-and-falling-ground.png",
-      "hash": "sha256:bec35fce745a5650790ee7c3e8bb4739c1f44931d308c8fc61e3486d0c06c262",
+      "hash": "sha256:d639c7ce72cf7707505f2e4f3f746e9cd9ac696cccecb2e475a4781b7e444494",
       "camera": {
         "name": "rear-gable-and-falling-ground",
         "position": [
@@ -747,7 +875,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -774,12 +902,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -798,20 +926,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 8,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:029b42eb0cdbb66214ca603a07d3953f49f979c2b3aed84032686bf5e6066e9e",
+      "hash": "sha256:86438c27056a01be5426113b14512bdbee4f0bc53151c47763034160874c76cd",
       "camera": {
         "name": "placement",
         "placement": true
@@ -827,7 +971,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7687,
+        "triangles": 8708,
         "bounds": {
           "min": [
             -13.735535218380392,
@@ -854,12 +998,12 @@
         },
         "reviewGroundY": 16.488,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ffee17cf-e85b-4839-a821-e0eabdd289a4",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "bc2a6596-2935-4422-886e-85eab1d6254d",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "863324fd-6a10-49a1-b3ca-2e89b6157dae",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f09ef9e3-4e41-4c01-b691-0a96b6f8cadd",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "1ea2071c-653f-4473-9b37-c965692df0af",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "33c19498-a68e-4e43-b817-9c895ff4f8e2"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a2ef5019-0865-42c4-96c9-f1dcf55feecb",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "201086e7-c209-40b2-9a89-bbdcc10d270b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "6d4951e8-2890-4814-a6eb-f4de6165f8b5",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "83d130d6-cf36-4536-aaf2-ec2211eb9944",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.igreja_do_carmo_olinda"
@@ -878,15 +1022,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
         },
         "draws": 9,
-        "renderedTriangles": 7689
+        "renderedTriangles": 8710
       }
     }
   ],

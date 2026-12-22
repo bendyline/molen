@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.cipanas_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cipanas_palace",
-    "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7"
+    "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78"
   },
-  "sourceHash": "sha256:07d83f01e33cbd552c1e348b8b85e550f3aa74d5a71e50bb51b38ec09d9592c8",
-  "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:cb46685eb7b0b3cd588033be0b6da81d035d21e42f74d64f0b219559f1316bc3",
+  "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
-      "bytes": 69156,
-      "gzipBytes": 15904,
-      "triangles": 804,
-      "cpuBytes": 62928,
-      "gpuBytes": 62928,
+      "hash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
+      "bytes": 78440,
+      "gzipBytes": 17928,
+      "triangles": 916,
+      "cpuBytes": 72204,
+      "gpuBytes": 72204,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
-      "bytes": 181992,
-      "gzipBytes": 39490,
-      "triangles": 2250,
-      "cpuBytes": 175716,
-      "gpuBytes": 175716,
+      "hash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
+      "bytes": 197620,
+      "gzipBytes": 42644,
+      "triangles": 2448,
+      "cpuBytes": 191340,
+      "gpuBytes": 191340,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:688941c384b48035a3ceb7bc1fff652dd1dd1b2f64746322b783cbd6ecb9c844",
-      "bytes": 295256,
-      "gzipBytes": 64682,
-      "triangles": 3702,
-      "cpuBytes": 288972,
-      "gpuBytes": 288972,
+      "hash": "sha256:3e9cef6840861cb67c2da2b2a9a5508b74d8416bf4a1b7cae0e718de698ec47f",
+      "bytes": 322004,
+      "gzipBytes": 69537,
+      "triangles": 4043,
+      "cpuBytes": 315716,
+      "gpuBytes": 315716,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
-      "bytes": 360560,
-      "gzipBytes": 78385,
-      "triangles": 4524,
-      "cpuBytes": 353088,
-      "gpuBytes": 353088,
+      "hash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
+      "bytes": 387468,
+      "gzipBytes": 83376,
+      "triangles": 4867,
+      "cpuBytes": 379988,
+      "gpuBytes": 379988,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cf38dfacb64c1834ba0c48d79d300e6401179ac1e80cdb2c5cbbf76a0841d835",
+      "hash": "sha256:e717d45a2298100d5c4d1949446de4510d66a2c3509c2ce9948bc1879982801a",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:da5b74db0030a77421e9587b1d68f1510f4b77bb3cbae1f3ee06a4ebbaf0438c",
+      "hash": "sha256:b8ee3c5a939bf6049ad2e60c37bf560f0e1039ce5cd06df3eeeed27fe5c69f48",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:422bf7a2bb08c204e3922d398fb0e2f170cd5c251f8b1bc42ca1445ff8c0078c",
+      "hash": "sha256:07a4fde4db6711a113724f07fdcc1ddf9a8865639082d062c319c5d05782291d",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9f4b0ba423f8d955a398967d6c35f95386d1b611d412705edeec7535d26a8f22",
+      "hash": "sha256:e9f95e2322e4849ae156b3134b9a8bd9b9de9eff1127ff0996629a30cb8658bc",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8e5c95ce3e89f5f609ee777a492c640973e6c1a49a2455d90b4d5e8cc00dd483",
+      "hash": "sha256:b9d645fac6b263b080413696d248218e170995a736172abd2dd564afdebe554c",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:610c5b58ea63622c232242971f64c75e9effbc862640b39da0fd53041bc6d71f",
+      "hash": "sha256:da9c3b836e85e0e11d4332a64e8e7cd179f9b932130f99af206cd0776b889488",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ddeed1d776e5e03d4c0c092ea9ea9f5cf1727b0dd69f02ab9ba423bd6cb6548f",
+      "hash": "sha256:60a1156ca80bc64a32d1b4fbe344d96046743f8f4a76e828f1baab56e5c3a710",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f460d6b3f4c963ff50dfd8a5e3ae96a82caf20d28b82993c5ae033aae65fa77f",
+      "hash": "sha256:3a1816e4bf08156f3514c064bb8a883bc547b5cfc5ca3c16a9b96eadded62a7d",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d7fd247661ce1268f7465faf1549ba9aba79a1dec882c2b24315a80a85beda0a",
+      "hash": "sha256:3169b2fa867f500000570204aa011db4a796911a4b76e6c54a413860cbf3062f",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ed7a31f79afeaf47d42015bac77e786df78bc63ba183737d4e589bfcc71f1227",
+      "hash": "sha256:17a18d68c8416333d7a015b6fbdb6ff3d3a84a67e5460015ff42932ca21a21dc",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ae98248ccb1627743c83fcf3befce8338fd6003335cc6ff99a1aef953d78d9fc",
+      "hash": "sha256:dca1f5e2be76bcb08af3f06d4da934920d89be7d3ef1e6df85d475f47909aa68",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8f759669ffbbaaad93372f06e120d4a2f739d9757d71ce89a3b3791019313141",
+      "hash": "sha256:3a9817be7e4cd20b38882bc5669f8c9001098402f1f7f26f21a48324d0b06241",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fd0afd5f85babab1ce56f1bc1245d34c48639efa55b74e66c181fae697b2a8b4",
+      "hash": "sha256:1a08ef09ff8d26e65913020cee9077cd208a09f04b774fbcf74e1b3bca7626d6",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 34606,
+        "triangles": 34718,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/glazed-front-veranda.png",
-      "hash": "sha256:4ffbddb4d94473928a78807e488583ed5a320b73f3e0cbdf9d8ca8227866c8a7",
+      "hash": "sha256:aebb4f5f74def14a7decf13e55a84cb157bc9b3cac0507a4dc2eddbbed777ecf",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-stair-and-hip.png",
-      "hash": "sha256:9a2b932e65eb4d97d576db631314dab10c35c24fa5b1631bf45a3513d788eaa0",
+      "hash": "sha256:f9122adb46b954b190d60cf0e7e53a61e527542edaa6a2e1d9da9e34a3278f6d",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mountain-side-veranda.png",
-      "hash": "sha256:67ede0b13595dcf35840c8c26255ffb2e405f6b2a1ebbe74870fb98727963089",
+      "hash": "sha256:3018c731ea111098b7dd7866c15caa52ef3cbbadf7339aaa609ac7543015b9a4",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cipanas-palace-skyline.png",
-      "hash": "sha256:0687797f89cd637d01f599750f2d9727e5acccf5e9e44a75855c4d088565d2fa",
+      "hash": "sha256:70ecab506a881dbcca13200fd842c3a46602893ebbfb221a6e0682869b8c2029",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cipanas-palace-district.png",
-      "hash": "sha256:68d29226feb86b6fa08aae2c4420bb2da0d30397f60bfea9077da47e9494d241",
+      "hash": "sha256:a57b4976e781d66ab84722b99d3c0b02075343cf6239a93f66e81c63361b5d88",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cipanas-palace-street.png",
-      "hash": "sha256:c2b5a18b71056e02d002cb39f431916314b85865e6d3817a933a7d224a99956d",
+      "hash": "sha256:4785c51a2a8b43831ce8eb4e2697592767c150cbfa2147ddbe13c7f9916c6a7b",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:688941c384b48035a3ceb7bc1fff652dd1dd1b2f64746322b783cbd6ecb9c844",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:3e9cef6840861cb67c2da2b2a9a5508b74d8416bf4a1b7cae0e718de698ec47f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43744,
+        "triangles": 44085,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cipanas-palace-closeup.png",
-      "hash": "sha256:5261eb508c926c499c38d30a289e948181079e2a732a542aa555c97d9b7d3ace",
+      "hash": "sha256:21eaa186bdabf9f4ec09a83c7d98c0a6e3e2f19c82511cdddf2394186a6af68a",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1fb3d2f3438e79dffca0da5ef4c5a8dc46cf307894476be584ac86ec63e03f80",
+      "hash": "sha256:0fe3ef5d42ab1e7d018b055d1c52bbb2c6833072056fd19fa422bfcc6fa94495",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:d6d8235bac081e6349b19ad339b6ffa1a23501372a8617255de235fa0832e30e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:c04f9947962bee8d3297471b2942832f40085ef34c8327494e243fa680750336",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40846,
+        "triangles": 40958,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:610c5b58ea63622c232242971f64c75e9effbc862640b39da0fd53041bc6d71f",
+      "hash": "sha256:da9c3b836e85e0e11d4332a64e8e7cd179f9b932130f99af206cd0776b889488",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:78e81c4af652047ad7580e75c522839efcfa9a7fb929b6e68f7a486bcb2b2256",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:f468b95cbb4ea42a0c105e2c18e963a50be0c74f01c8d993a7f3c95b8ebf750d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42292,
+        "triangles": 42490,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7e7292821ed462d6961a1196cb74b329665fb5be369a4dc52259edf2494055e3",
+      "hash": "sha256:07f17551aed9ddb9116def46e96f72e0ef8887ac4775f454883e04799481cf15",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:688941c384b48035a3ceb7bc1fff652dd1dd1b2f64746322b783cbd6ecb9c844",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:3e9cef6840861cb67c2da2b2a9a5508b74d8416bf4a1b7cae0e718de698ec47f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43744,
+        "triangles": 44085,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e0b17c77b52095d4625ceb6dfaceab9632f71fadf28695324967e47d94bec450",
+      "hash": "sha256:e09a54c8f5f437f6be8267e19ff1b86b32786b318525356a9fc6f6b192efeadc",
       "state": {
         "assetId": "molen.worldgen.structure.cipanas_palace",
-        "runtimeHash": "sha256:b3fd009a06b5e413256979c068323c031f7d813e94ef55389ae76edbb5278ae7",
-        "lodHash": "sha256:75947b94d9d22adf39d3f94603e5ec1768c0a5ae91c117e225059036f855b13e",
+        "runtimeHash": "sha256:56119a3dfbbae303c92d0223351d24a6e98481e5dd7767bdb0a57c1d3c1def78",
+        "lodHash": "sha256:884a6de0870c192c5e91f475e478f13acdafe5e58178d339981f1618d9858eb8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44566,
+        "triangles": 44909,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/qq/qqu/cipanas_palace/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.58,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

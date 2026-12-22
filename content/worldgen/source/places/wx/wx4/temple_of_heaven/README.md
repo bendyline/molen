@@ -28,7 +28,7 @@ Seven existing shared256² graphs across nine roles,merged into eight near mater
 
 ## Model and axes
 
-53,681 triangles; 161,043 vertices; 8 material groups; 6,446,436 bytes. Native bounds: -1053.331, -14.475, -240.367 to 454.970, 34.452, 1012.817. Source hash: `sha256:a9cc9bb22e0e84587831978d60b00c1959ee31b4af4583fdb2f7865ddb0e5116`.
+60,851 triangles; 182,553 vertices; 8 material groups; 7,306,836 bytes. Native bounds: -1053.331, -14.475, -240.367 to 454.970, 34.452, 1012.817. Source hash: `sha256:81bbea2ff7c386e7031141a17f07391c99b12e607df0fc1c21a6dc22755847b5`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const frame = JSON.parse(
@@ -780,7 +781,7 @@ export const stirlingStudy = {
   wikidataId: 'Q756268',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildStirlingRuntime(o),
+  build: outward((o) => buildStirlingRuntime(o), { grade: -34 }),
   brief:
     'Present-day fortified compound with ochre Great Hall, open Lion’s Den palace court, Chapel Royal, King’s Old Building, low twin-drum Forework and walled Nether Bailey.',
   appearance: {

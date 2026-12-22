@@ -12,4 +12,4 @@ The depiction is dated October 2006. Later renovations, including the 2012 north
 
 Mapped plan controls fix the field, main deck spans and site orientation. Deck sectional heights, individual benches, signwork, services and small fixture details use bounded estimates.
 
-Build: `node content/worldgen/source/places/dn/dnn/williams_brice_stadium/models/generate-williams-brice-stadium.mjs`. Add `--check` to verify exact regeneration. 15290 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnn/williams_brice_stadium/models/generate-williams-brice-stadium.mjs`. Add `--check` to verify exact regeneration. 15438 triangles; 4 materials; no embedded photographs.

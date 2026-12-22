@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   body: { graph: 'concrete_panel', slot: 'wall', roughness: 0.91, metallic: 0 },
@@ -288,6 +289,6 @@ function stadium(out, detail) {
   cover(out, detail);
 }
 
-export const buildSkyline = (out) => stadium(out, 0);
-export const buildDistrict = (out) => stadium(out, 1);
-export const buildMaster = (out) => stadium(out, 2);
+export const buildSkyline = outward((out) => stadium(out, 0));
+export const buildDistrict = outward((out) => stadium(out, 1));
+export const buildMaster = outward((out) => stadium(out, 2));

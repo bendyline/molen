@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.stirling_castle",
-  "sourceHash": "sha256:0e529b4538682631f17a0cf326aea9e9935fe087d2409c6bf94ef75a58d92eaf",
-  "runtimeHash": "sha256:732e7512dcea6678881ec47a84b4fd670c5455e04c0dfc079f7d9a1198750eb7",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.stirling_castle",
+    "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d"
+  },
+  "sourceHash": "sha256:1a7a7eb20d25557824931b6792574d717615ca9414f0849798f215c169f023e0",
+  "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a376b629acec88121d3f19d5e25517edc1109c0abf4bb41520be6d652e280801",
-      "bytes": 85660,
-      "gzipBytes": 16204,
-      "triangles": 988,
-      "cpuBytes": 84228,
-      "gpuBytes": 84228,
+      "hash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
+      "bytes": 89404,
+      "gzipBytes": 17627,
+      "triangles": 1000,
+      "cpuBytes": 87972,
+      "gpuBytes": 87972,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:429051615d6d69648503a3b36d8ae6e1c34ccd9856676e5830cb875f7f5493d0",
-      "bytes": 256296,
-      "gzipBytes": 66999,
-      "triangles": 3476,
-      "cpuBytes": 251296,
-      "gpuBytes": 251296,
+      "hash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
+      "bytes": 295048,
+      "gzipBytes": 79343,
+      "triangles": 4000,
+      "cpuBytes": 290044,
+      "gpuBytes": 290044,
       "errorMeters": 0.5,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4741aedf77e532cccba0a28f6af4ab96ebcfecd3ac59f8dcdc76dab7cdf66e9e",
-      "bytes": 432096,
-      "gzipBytes": 111717,
-      "triangles": 6224,
-      "cpuBytes": 427084,
-      "gpuBytes": 427084,
+      "hash": "sha256:cd36c86c4f7b7af747f20c781d5d26ea5c7789bf0cb5be608632da38499a6138",
+      "bytes": 485340,
+      "gzipBytes": 128083,
+      "triangles": 6949,
+      "cpuBytes": 480324,
+      "gpuBytes": 480324,
       "errorMeters": 0.25,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a1f9945286e7b8f793fe357f10cfd368579ec484beeef5df238a3c35a1ae6a29",
-      "bytes": 524116,
-      "gzipBytes": 132444,
-      "triangles": 8024,
-      "cpuBytes": 519100,
-      "gpuBytes": 519100,
+      "hash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
+      "bytes": 577428,
+      "gzipBytes": 149176,
+      "triangles": 8749,
+      "cpuBytes": 572408,
+      "gpuBytes": 572408,
       "errorMeters": 0.12,
       "drawCalls": 4
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:88b87c3c76ce10827692ca68682bb751114e97b707a302b9ae78f453c02507bc"
+      "hash": "sha256:9223a3e6e32bb65503db94032c967e4ff975fb6d4c715f708ff0932761462ae7"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fa91f99ca0ae67936178a4deff73f6cc7a3665228ec9c781333a46dfbba5ae5f",
+      "hash": "sha256:12843bb18369e38d3fcfceb1f8b31f234078ff7535885a5855a8d3a80809b15c",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -123,19 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:666f3c329b632459a5c633217d8dd7c77ff35649aa08556e57a780770887f37a",
+      "hash": "sha256:01044ab99ae706ce5a7718b7f0560ab86aee21e50cf5e7ef0b0a6eb5f580d7c3",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -161,19 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:67b8485d61bba5c889742be6822e83dee39e75d8c0f5d17ee8299389d9cfb346",
+      "hash": "sha256:ba4457e7cad34ce42de947bfd2d1bf948fb25d719d0cf2d55afdb81df0d87c0c",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -199,19 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:234503ce3286418af3ef0caf932847d9029e6accb62d878faca93e4ea1efda72",
+      "hash": "sha256:4d8364577f596c871cfcf6c323304904131004c11cb2be94197ddd40ddf204e8",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -237,19 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ca66133d651fa606cfc8e23838c0240ed2c3a2f2fabc5302a816d2ba4130f90a",
+      "hash": "sha256:cd96da719ca30c58dac08e3959d711574509f015e629e39a8efa1d2c0fe75bff",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -275,19 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:56d879f96e0477b98600d94e22782b2be2ae5eee70a964ff854b7a70dd91c22b",
+      "hash": "sha256:87545531a59ea387b3f2791456cda47b143cc1d8d57978caab7cc20a77c33ad5",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -313,19 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b54830a415518ee44b2fb93ba4dda91e449f3d63cae68f68f277225037827f0b",
+      "hash": "sha256:5816da7f056bb36c928a857ff268f38449fefdec1dad7df98a1d0806e6c7658c",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -351,19 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2492b1e8a3fc77cf24f4c35eabaef374f9f790fc743f701d6bb710fa9c859b53",
+      "hash": "sha256:f6e4feb016d89850449cea6d6f5ea6ccff8fc7da642dfaa07c18c07e9aa993a2",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -389,19 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:daf245301308137f1b6280741d04bcaf8c771bd607d099a7ee656cdb1466624a",
+      "hash": "sha256:a3828bf5c6201ea1bcd1655513409a9aadac9a9d68d2376709f0c07a2ad8a3ce",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -427,19 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0948c300d85f09a9b8da872e42e4bf4d4c7441b6a14f1213beb08738c8291fee",
+      "hash": "sha256:0cb2499e84b5110a721e4340b87003271383c52a15b6a0f91a412bef85fd7649",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -465,19 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1a5c296eb33434e95531e9c2d8f5ef04fb1c8d169e039688d122f9ac37e043ad",
+      "hash": "sha256:e2e952ff352b7633649ff9bbfe7a3169e42c9af7c3071f2c2dceb89001a6bdd4",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -503,19 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a72b210ff0dc7eba921c9e412595e20c508f585c2c114a91415426d0027e39cf",
+      "hash": "sha256:f9ba3078310e67728055cfe7b1f5c86d3337e1676810c85175f30f60cd00a743",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -541,19 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:18c9e15293a5f76702e3ddf06905ef2db029d9caed7549349f8066449d1dc7c8",
+      "hash": "sha256:ffaf8c93efd61b4980081bcab4610e3ec077bad2db5ea75406e47fca8537e80d",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34782,
+        "triangles": 34794,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -579,19 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/forework-and-ochre-hall.png",
-      "hash": "sha256:d14b545839580537ed1f48e36417bd3b65d34c30b15727f44561cec9cbe6cfd5",
+      "hash": "sha256:8314e4706a4b8681bf48ed0443305c956deb3772f9dd27d65a5a560c58ce8fa9",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -617,19 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inner-close.png",
-      "hash": "sha256:92aa64726cc2dd53c3b6cf32923536e29a83af2bab9b08416e2026e854add1a1",
+      "hash": "sha256:4c0a80d965d98a144b5e1ec609e185c9fcfe110d8c5a31bfde2f2442d5e3ae83",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -655,19 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/compound-plan.png",
-      "hash": "sha256:bebd72d876702c049a2ff91993843df0633012703f4af3fc25de17b7650bb955",
+      "hash": "sha256:73bbb99c09ce9bb9371bc05872e2848ba8f00d36fb88bae9d06bb16b344f7457",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -693,19 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lions-den-and-palace.png",
-      "hash": "sha256:ef0a10ef7e1debc9f0bcadf9ca4c7a07340e3e39cb67f12365cd367c1d8921b9",
+      "hash": "sha256:78c191e4e9d2775aa4a2626fe699072c52377fdabf28968ab098d70efb3f30df",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -731,19 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gate-passage.png",
-      "hash": "sha256:4a3c44f96a933291975fdedb88240eaef49b0836d34882897739488c97a78b03",
+      "hash": "sha256:b20923f21406b70d0e9f3b4c50ecc0205c1215cea86d6e4687a072a15812dfe8",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -769,19 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-bailey-and-chapel.png",
-      "hash": "sha256:a5b30edb667d62783555461eb8f283b8440f48a39de5cdb3e51a35979064867f",
+      "hash": "sha256:83deebd74b911e779960b92339ff8ef4b0daadae14869385f209f4267976e69e",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -807,19 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/new-port-corrected-bearing.png",
-      "hash": "sha256:d6962f6006284a94dc9fca3f369106d705597f2d6ebe57b5b71917e97858de52",
+      "hash": "sha256:2ee37bcb2ee545d4191928ea070bddb3bdfea448980e253681057c78fdbf041a",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -845,19 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-covered-bridge.png",
-      "hash": "sha256:ee98b1c23e650e986ec8fcdfe2c2122a3c30c95829e32add17553ac52354cdc7",
+      "hash": "sha256:99ae804070092f3dcd18b33e183bc05cc0135b4fd418309dd4cd079a0693915b",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -883,19 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-stirling-skyline.png",
-      "hash": "sha256:a523bb56aac2fcf92f1f467eef115e28029bed4b8de89c60204ddaadd7f7bd48",
+      "hash": "sha256:a5dfa93bbdc52a7263023b6330c239d567baaafae169836d177fef995526ecb5",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -921,19 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-stirling-district.png",
-      "hash": "sha256:adab5ff5f26613f8ac4d1e208a2c0c6d066888eccbf1eb8dc3febb699ca9d9ec",
+      "hash": "sha256:8f737c1a147f6fcfa58e07a48d9e947fef5acd49d2eb4ad99bb1d5191a7e5385",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -959,19 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-stirling-street.png",
-      "hash": "sha256:a01421987d6d7c4ddede6af69c6d7aef691706c0f4374a0d0553728077190434",
+      "hash": "sha256:3a8d4011180e9b61156edcd676d0e5f40bbe9da7ddd2852b0325fc40dafc08a9",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:cd36c86c4f7b7af747f20c781d5d26ea5c7789bf0cb5be608632da38499a6138",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46258,
+        "triangles": 46983,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -997,19 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-stirling-closeup.png",
-      "hash": "sha256:13ad8b2d58975b35cbcc2d046557bb7bfa7df57ced8ccf4fd63259909f3b2464",
+      "hash": "sha256:0eba957a508f17652155b3c309bed49bd655d01bc46b36fc0124b0f8ce37b8b8",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -1035,19 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:142c1ecdbcdc71a4c939867158c9d19a3901117b9937b76d2b965d51b1f664d8",
+      "hash": "sha256:7020d8b33b3be66d157426a3911acc7e496b3afbcf77b26918eb04617ca11da3",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:625c7fb73cac61aba9af09a987eae9e724f5dc5b95c133e9f4970048b3a6482b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41022,
+        "triangles": 41034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -1073,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:56d879f96e0477b98600d94e22782b2be2ae5eee70a964ff854b7a70dd91c22b",
+      "hash": "sha256:87545531a59ea387b3f2791456cda47b143cc1d8d57978caab7cc20a77c33ad5",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:ca5629a89e42051c8c47607d5f3fcf7efabed25da628f8b6182d2e4c06c574a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 43510,
+        "triangles": 44034,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -1111,19 +1440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:17f7ecb39d0be9932a9bfb55f49104cd0b8374b2f7e86ba53ec3d2a62eed6e7c",
+      "hash": "sha256:18d7bd3f7bb39827ef2ae13cf5c33ac983ba3c9c7de8e58a853f66481c3e8479",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:cd36c86c4f7b7af747f20c781d5d26ea5c7789bf0cb5be608632da38499a6138",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 46258,
+        "triangles": 46983,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -1149,19 +1490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d335f8846afad27632315ad7f931ae7b9ba4464f0cf3b455d2de47da8b44904e",
+      "hash": "sha256:7aee1c73f6ce29f7e0d5bc9958a348d4807b89e45e3d0c10859138a0a793a862",
       "state": {
+        "assetId": "molen.worldgen.structure.stirling_castle",
+        "runtimeHash": "sha256:5d52bc3bab0470487cf7ec440ec7d9a41a0df9f7492f69f2bf0f0da69d87501d",
+        "lodHash": "sha256:1084c42d89a19e827b09ff09a47a2402f025eb764fdddaaab2123c20c9444559",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 48058,
+        "triangles": 48783,
         "groundY": -93,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/stirling_castle/terrain-review.terrain.json",
@@ -1187,7 +1540,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.2873,
+          -1.6788,
+          -10.0053
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

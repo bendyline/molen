@@ -7,6 +7,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.85 },
@@ -147,13 +149,15 @@ function outside(out, detail) {
     if (detail.rows >= 6)
       beam(out, 'detail', xy(a, 1.07, 129, 152), xy(a, 32.92, 128.5, 151), 0.89, 0.82, steel);
   }
+  // Each step stands on the one below it.
+  const stepTop = (i) => (i < 0 ? 0.09 : 0.28 + (8.25 * i) / detail.steps);
   for (let i = 0; i < detail.steps; i++) {
     const t = i / detail.steps;
     box(
       out,
       'base',
-      [-48 + 2.3 * t, 0.09, 146.0],
-      [48 - 2.3 * t, 0.28 + 8.25 * t, 175.8 - 15.15 * t],
+      [-48 + 2.3 * t, stepTop(i - 1), 146.0],
+      [48 - 2.3 * t, stepTop(i), 175.8 - 15.15 * t],
       i % 2 ? paving : pale,
     );
   }
@@ -258,11 +262,11 @@ function build(out, detail) {
   canopy(out, detail);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 4, lane: 8 });
-export const buildDistrict = (out) =>
-  build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 });
-export const buildStreet = (out) =>
-  build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 });
-export const buildCloseup = (out) =>
-  build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 });
+export const buildSkyline = layered(outward((out) =>
+  build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 4, lane: 8 }), { maxTriangles: 1000 }), { grade: 0 });
+export const buildDistrict = layered(outward((out) =>
+  build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 })), { grade: 0 });
+export const buildStreet = layered(outward((out) =>
+  build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 })), { grade: 0 });
+export const buildCloseup = layered(outward((out) =>
+  build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 })), { grade: 0 });

@@ -1,904 +1,1788 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.shaharah_bridge",
-  "inputHash": "sha256:4ad84a192665deae48864bd69ae7ae0fd38e46aa89f9917260ece9fb2fd9381a",
-  "sourceHash": "sha256:7667d8e46413ac37f794cfad867ea1c346087a39f15ff08197b76650e2fec337",
-  "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.shaharah_bridge",
     "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b"
   },
+  "sourceHash": "sha256:7667d8e46413ac37f794cfad867ea1c346087a39f15ff08197b76650e2fec337",
+  "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-      "bytes": 90988,
-      "gzipBytes": 34157,
-      "triangles": 880,
-      "cpuBytes": 87072,
-      "gpuBytes": 87072,
+      "hash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+      "bytes": 97976,
+      "gzipBytes": 35550,
+      "triangles": 952,
+      "cpuBytes": 94056,
+      "gpuBytes": 94056,
       "errorMeters": 1.48,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-      "bytes": 124904,
-      "gzipBytes": 45159,
-      "triangles": 1308,
-      "cpuBytes": 119772,
-      "gpuBytes": 119772,
+      "hash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+      "bytes": 143400,
+      "gzipBytes": 49440,
+      "triangles": 1546,
+      "cpuBytes": 138264,
+      "gpuBytes": 138264,
       "errorMeters": 0.77,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-      "bytes": 478016,
-      "gzipBytes": 133985,
-      "triangles": 4902,
-      "cpuBytes": 472860,
-      "gpuBytes": 472860,
+      "hash": "sha256:f2aa5e8b2ae3ee9e9b09e13965b8ca175f5c3ddcb20cfb28b4828bab10b70fea",
+      "bytes": 534380,
+      "gzipBytes": 149313,
+      "triangles": 5487,
+      "cpuBytes": 529220,
+      "gpuBytes": 529220,
       "errorMeters": 0.32,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6978404241bfd61112ef9b9c7029b3e700544e515e629b0f3b8cad1df1dd2b63",
-      "bytes": 746884,
-      "gzipBytes": 200535,
-      "triangles": 7742,
-      "cpuBytes": 741720,
-      "gpuBytes": 741720,
+      "hash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+      "bytes": 832896,
+      "gzipBytes": 226476,
+      "triangles": 8619,
+      "cpuBytes": 827732,
+      "gpuBytes": 827732,
       "errorMeters": 0.12,
       "drawCalls": 4
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:e20c87d830221f2ba2c73e5f478c72446ec0b219d6709561c6a9a5f3c78cb6e7"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:87074e29f4c8762711d9aae9b5311e4f8dd1fa6d2f61ca6284ac708871f74bad"
+    }
   },
-  "fixtureHash": "sha256:4379a34f40f544cffded21fb73325e23b02a8368d711391121c6082d66b9f075",
+  "focus": {
+    "center": [
+      0,
+      0,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:dc88c67d0e10f33fc64f5dbd907aeee7fa0e86345750a9f9b708a3db12490de8",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -19,
-          15,
-          33
-        ],
-        "lookAt": [
-          0,
-          -1.8,
-          -0.6
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-        "level": "skyline",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 7,
-        "triangles": 78286,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d06677b2134197e59a60bcc4d371dc3058b953b252f114548b94ab25e0f6bd95",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          51,
-          49,
-          99
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 10,
-        "triangles": 79840,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:70274ece0664ea2b1e203230e7440c67d49d7787f8087a8490e7470057062122",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          51,
-          49,
-          99
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 10,
-        "triangles": 79840,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:03bbd6312fedfe908ef4eb0f98d726cb7a6cb29f56d8abfb2765835ecd248f20",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          51,
-          49,
-          99
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 10,
-        "triangles": 79840,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cb423de411b4582c79fa5a28654b9cf4f6dca0ef9793794755d0473cc858cd09",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          51,
-          49,
-          99
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:eb103303b17614078358816992467a85ae2eeb168eaab9cc67cf016ced2e1d5b",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 10,
-        "triangles": 79840,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:04cd0071ffbcba43f18067a35f97bd42543b30e57bd86d07b39a5493968627c7",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -19,
-          15,
-          33
-        ],
-        "lookAt": [
-          0,
-          -1.8,
-          -0.6
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-        "level": "district",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 78714,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:073e2217a2cd69148bceb07f8661d3e73755c695b7fedebe264f16bd9aa672d1",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -24,
-          22,
-          44
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 78714,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:efba777082fa350663a9b2cd9864e46808c6dfb9000d194f8078ba14809cb0c1",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -24,
-          22,
-          44
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 78714,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7f7757dd7d4389f5c2f3f435a9c207400446e8c7abe004c1719a44c743a57121",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -24,
-          22,
-          44
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 78714,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2c558b4b0e587f0ef89348c2047e07b91503a219a11dbc63e0e952f02a025149",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -24,
-          22,
-          44
-        ],
-        "lookAt": [
-          0,
-          -4,
-          1
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:913e1dceb9e7c9e5f4308a6ad8024909440a9269f2ff8c9ddd8c707c6171b8e8",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 78714,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5120d18607fbf78f44d10b68a7a163cb51cf375d41535169692e0d0f81f45d15",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -19,
-          15,
-          33
-        ],
-        "lookAt": [
-          0,
-          -1.8,
-          -0.6
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-        "level": "street",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 82308,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fbdaa8014d76eab184033f909636bb4720da2fef5af26c407e404984bd3682ab",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -7,
-          4.8,
-          21
-        ],
-        "lookAt": [
-          0,
-          -0.1,
-          0.2
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:c95e408fc57792ca8f114fd442c9dd7e77a05b5e093ed97b980ff928c82de359",
       "state": {
         "assetId": "molen.worldgen.structure.shaharah_bridge",
         "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-        "level": "street",
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 82308,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d1f4a4ba9790431d45f103b4bd20b808762893fbf27af1285e4d0c6ca23a5daa",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -7,
-          4.8,
-          21
-        ],
-        "lookAt": [
-          0,
-          -0.1,
-          0.2
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-        "level": "street",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 82308,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f9c5eed5cbf8b9072b32880a68ea523a5a78e0fe1cd8609d8a3f8405aac2ada0",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -7,
-          4.8,
-          21
-        ],
-        "lookAt": [
-          0,
-          -0.1,
-          0.2
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-        "level": "street",
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 82308,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:01810ad1d146ac83ffdbb28a0a7b47b924022f792b46f6e2ebbc3d16ae1da072",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -7,
-          4.8,
-          21
-        ],
-        "lookAt": [
-          0,
-          -0.1,
-          0.2
-        ],
-        "fov": 45,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.7,
-          0.53,
-          0.62
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:324e875934e29805d44b7683c07f4e236d5e98d2201b9e77d08a0f18fe2da4e5",
-        "level": "street",
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 82308,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fb50a395350ddbb2f8c9206d81b08d268d7a4a1bc2a5ecbd99f74d6455edc9d5",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -19,
-          15,
-          33
-        ],
-        "lookAt": [
-          0,
-          -1.8,
-          -0.6
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.shaharah_bridge",
-        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:6978404241bfd61112ef9b9c7029b3e700544e515e629b0f3b8cad1df1dd2b63",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
         "level": "closeup",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 85148,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:273bddedc91eab3cd53c54851b48397619ea7ffbbb3b68ccdd9b6592e5f8c55d",
-      "camera": {
-        "name": "main-silhouette",
         "position": [
-          -10,
-          4,
-          24
+          48,
+          26,
+          83
         ],
         "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
           0,
           0,
           0
         ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-noon-high.png",
+      "hash": "sha256:f3c72f4eae750283d5855a2e9e3c20b7add8fa9a59c014cd130b57f8b80cfd8c",
       "state": {
         "assetId": "molen.worldgen.structure.shaharah_bridge",
         "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
-        "lodHash": "sha256:6978404241bfd61112ef9b9c7029b3e700544e515e629b0f3b8cad1df1dd2b63",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
         "level": "closeup",
-        "placementId": "shaharah.bridge",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 8,
-        "triangles": 85148,
-        "visibleMemberDraws": {
-          "shaharah.bridge": 4
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-economy.png",
+      "hash": "sha256:d9de78ad34e4bb10b61d19b8a7b7a2ba34c2a125c363a7b053e9ff6356299c06",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/street-late-high.png",
+      "hash": "sha256:365eff62490bcbc78c2f5846f4bb7738c3c32bb772079fa1dad2c98f390326e3",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:89580df0c3f77a7b73742da69e877d90d4ec2fdb673d8d29f1f09b5976ddb6cc",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:ece0f18b116ac848ca88dfa1b7a13737d457d2667f998f1e1fc02f5780b826d9",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:0ca2842aa0c661df2942a05069742cf4e040f5498aac893a9c17b23c013b8e81",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:21a6ec99b542da681b658d397fa36aac132472c1f0735a5833b3d4058e54490d",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:dd54935fa3db68648cce861b45eb04fcbe0975861580f3bc5c0891cce8dbe1fe",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:6240ace0ad238a25e5dd53c7ee4addaa7e4b78c61028eeef96273460ff6e9902",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:5feeebdf625c55def2ed61f81372f6fdb78dbfc6cc231db925b489d53f866963",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:e676f64c1356c3021f75a06c8f65a76d4a3f0e2751e4568135fd1a1af9c7f927",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:32fb1fa58119d643e20d9cab0204cf6ab687d046f8dd8d40a54e29764645c550",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/open-arch-and-gate.png",
+      "hash": "sha256:a9217031a01b3f5e3d621c45dabfedd1060ab9f633cb1349d23c6f15d7ab8221",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -9,
+          5,
+          17
+        ],
+        "lookAt": [
+          -1,
+          0.2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/approach-gateway.png",
+      "hash": "sha256:3d5ce8635286c77b789d3b4cad85310aec96594d0db2d03d21de60f9ec6e90b4",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -11.8,
+          3.85,
+          6.8
+        ],
+        "lookAt": [
+          -5.2,
+          2,
+          -0.4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/east-cliff-stairs.png",
+      "hash": "sha256:b15bf08618e93b890cac70ecab088159112d8b3517c083bc0a594e8a05281e0c",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 3,
+        "triangles": 8299,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          10.4,
+          4,
+          3.3
+        ],
+        "lookAt": [
+          14.4,
+          3.1,
+          -8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/north-side.png",
+      "hash": "sha256:d2f50a83b892559a96098af33eb4d26f1a60223a038e1817f2095f439e888fdc",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          5,
+          9,
+          -21
+        ],
+        "lookAt": [
+          0.2,
+          0.1,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/upper-and-lower-gorge.png",
+      "hash": "sha256:5b45aabca4a54358f25599ca8691f173b521ecbab0f7de752d7400c731cbb3b2",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          26,
+          24,
+          50
+        ],
+        "lookAt": [
+          0,
+          -8,
+          5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/signed-map-plan.png",
+      "hash": "sha256:0bd01a7c61efe0de87c8d5f0876cc9a0dd9858db383aae7e52a96c09c46dcf56",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          1,
+          61,
+          25
+        ],
+        "lookAt": [
+          1,
+          0,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/shaharah_bridge-skyline.png",
+      "hash": "sha256:e2411a4aad836b84fcd00f79c72213507240a19d22fa6efd4da5b2fb3e99e228",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -19,
+          15,
+          33
+        ],
+        "lookAt": [
+          0,
+          -1.8,
+          -0.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/shaharah_bridge-district.png",
+      "hash": "sha256:30a64d7c78912f80a4abd30e283216757e21d940a195a66e560cf134e3ab26f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -19,
+          15,
+          33
+        ],
+        "lookAt": [
+          0,
+          -1.8,
+          -0.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/shaharah_bridge-street.png",
+      "hash": "sha256:b6a413ceadfcc1f8eb2f6a7ac4947074df654346a6c9d6d528a0847a8bc9a35a",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:f2aa5e8b2ae3ee9e9b09e13965b8ca175f5c3ddcb20cfb28b4828bab10b70fea",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 5487,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -19,
+          15,
+          33
+        ],
+        "lookAt": [
+          0,
+          -1.8,
+          -0.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/shaharah_bridge-closeup.png",
+      "hash": "sha256:9560601a495200adf44f6175f983a0a8dc8d2c8b157190772082c03b63d7195e",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -19,
+          15,
+          33
+        ],
+        "lookAt": [
+          0,
+          -1.8,
+          -0.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:3594d679855d7352902cda88401f66f14309d63024bc6d66884ba53c131f4565",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:8b88fe62b41217fe9baf9822b95a9eabd8e1809a235a03f25a3d3df1723e2055",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 3,
+        "triangles": 952,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:ece0f18b116ac848ca88dfa1b7a13737d457d2667f998f1e1fc02f5780b826d9",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:1b115ed9f774a24df5195f1e13e30af6046787b2be822bb38a664383424b927b",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 1546,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:af58773847591b880950e9f1f422cd798517441b343169a64d54387a86171a38",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:f2aa5e8b2ae3ee9e9b09e13965b8ca175f5c3ddcb20cfb28b4828bab10b70fea",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 5487,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:f4791410800b11bb091d7ec9220c2aadfca29f667cbdd2d2f81902a8df828767",
+      "state": {
+        "assetId": "molen.worldgen.structure.shaharah_bridge",
+        "runtimeHash": "sha256:f084a78c0b0c0d464d2c7e0fb681fdf87e2b4ddbd831541bc82b79faa7ab467b",
+        "lodHash": "sha256:a637441c12a25f363d6f771fe830aef03671156e553bb42d2e643d47b7780e8c",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 4,
+        "triangles": 8619,
+        "groundY": 2257,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sf/sfz/shaharah_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 38,
+          "outlines": 1,
+          "surfaces": 2,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers retain the open vault, west gateway, stone deck and the gorge. Nearer tiers add the treads, weathered voussoirs, wall openings and individual parapet stones."
+  "errors": []
 }

@@ -10,6 +10,7 @@ import {
   B as box,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -392,10 +393,10 @@ function build(out, lod) {
   portal(out, lod);
 }
 
-export const hospitalSkyline = (out) => build(out, 0);
-export const hospitalDistrict = (out) => build(out, 1);
-export const hospitalStreet = (out) => build(out, 2);
-export const hospitalCloseup = (out) => build(out, 3);
+export const hospitalSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const hospitalDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const hospitalStreet = outward((out) => build(out, 2), { grade: -2 });
+export const hospitalCloseup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'gorgas-oncology-model.mjs';
 const camera = [69, 45, 106],

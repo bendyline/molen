@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 const root = new URL(
@@ -1754,9 +1755,9 @@ function build(o, d) {
   paving(o, d);
 }
 export const dresdenClose = (o) => build(o, 3),
-  dresdenStreet = (o) => build(o, 2),
-  dresdenDistrict = (o) => build(o, 1),
-  dresdenSkyline = (o) => build(o, 0);
+  dresdenStreet = outward((o) => build(o, 2), { grade: -2, open: ['canopy'], maxTriangles: 16000 }),
+  dresdenDistrict = outward((o) => build(o, 1), { grade: -2, open: ['canopy'] }),
+  dresdenSkyline = outward((o) => build(o, 0), { grade: -2, open: ['canopy'], maxTriangles: 1000 });
 const surfaces = {
   stone: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.96, metallic: 0 },
@@ -1798,7 +1799,12 @@ export const dresdenCastleModel = {
     { name: 'furstenzug-frieze', position: [-38, 13, -139], lookAt: [15, 6, -137] },
   ],
   mediumFiContext: { scale: 2.6, cameraYaw: 0, groundY: -2 },
-  build: dresdenClose,
+  build: outward(dresdenClose, {
+    grade: -2,
+    open: ['canopy'],
+    maxTriangles: 64000,
+    dropUnseen: true,
+  }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

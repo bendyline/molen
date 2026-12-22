@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMandelaStadium } from './mandela-petal-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/k9/k9f/nelson_mandela_bay_stadium/',
@@ -67,10 +68,10 @@ function build(out, detail) {
   };
   buildMandelaStadium(emit, detail, r);
 }
-export const buildMandelaSkyline = (o) => build(o, 0),
-  buildMandelaDistrict = (o) => build(o, 1),
-  buildMandelaStreet = (o) => build(o, 2),
-  buildMandelaCloseup = (o) => build(o, 3);
+export const buildMandelaSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+  buildMandelaDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+  buildMandelaStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+  buildMandelaCloseup = outward((o) => build(o, 3), { grade: -3, maxTriangles: 64000 });
 export const mandelaStudy = {
   id: 'nelson_mandela_bay_stadium',
   key: 'nelson_mandela_bay_stadium',

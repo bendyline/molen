@@ -19,6 +19,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   sandstone: surface('wall', 'stone_sandstone'),
@@ -737,7 +738,7 @@ const bundle = pavilion(
       { name: 'riverfront-and-shahi-burj', position: [472, 94, -382], lookAt: [260, 12, -183] },
     ],
   },
-  build,
+  outward(build, { grade: -10, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = bundle;
 model.category = 'landmark';

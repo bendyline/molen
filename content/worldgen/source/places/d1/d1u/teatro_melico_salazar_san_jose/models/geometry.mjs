@@ -6,6 +6,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   facade: { slot: 'wall', graph: 'plaster_lime', roughness: 0.82, metallic: 0 },
@@ -487,7 +488,7 @@ function build(out, detail) {
   stairs(out);
   sign(out, detail);
 }
-export const buildSkyline = (out) => build(out, -1);
-export const buildDistrict = (out) => build(out, 0);
-export const buildStreet = (out) => build(out, 1);
-export const buildCloseup = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, -1), { grade: -2 });
+export const buildDistrict = outward((out) => build(out, 0), { grade: -2 });
+export const buildStreet = outward((out) => build(out, 1), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 2), { grade: -2 });

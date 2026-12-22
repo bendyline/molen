@@ -8,6 +8,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.94 },
@@ -574,6 +575,9 @@ function portico(out, which, level) {
     quad4(out, 'roof', ar, pr, p, a, C.roofLight);
     quad4(out, 'roof', pr, br, b, p, C.roofLight);
   }
+  // The gable's inner end shows over the flat roofs behind it.
+  if (east) tri(out, 'paint', br, ar, pr, C.white);
+  else tri(out, 'paint', ar, br, pr, C.white);
   const Fa = east
     ? wallFace([leftEdge, g], [rightEdge, g])
     : wallFace([rightEdge, g], [leftEdge, g]);
@@ -775,8 +779,8 @@ function assemble(builder, level) {
   dome(o, level);
   chimneys(o, level);
 }
-export const buildSkyline = (out) => assemble(out, 0);
-export const buildDistrict = (out) => assemble(out, 1);
-export const buildStreet = (out) => assemble(out, 2);
-export const buildCloseup = (out) => assemble(out, 3);
+export const buildSkyline = outward((out) => assemble(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => assemble(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => assemble(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => assemble(out, 3));
 export const buildMaster = buildCloseup;

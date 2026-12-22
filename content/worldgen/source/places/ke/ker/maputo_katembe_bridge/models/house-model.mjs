@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const B = P.bridge,
   ref = 'palette:#ffffff';
@@ -372,10 +373,10 @@ export function buildHouse(o, _f, lod = 3) {
   }
   cables(o, lod);
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = layered((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = layered((o, f) => buildHouse(o, f, 1)),
+  houseStreet = layered((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = layered((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/ke/ker/maputo_katembe_bridge',
   camera = [2250, 1050, 2100],
   look = [0, 45, -300],
@@ -390,7 +391,7 @@ export const houseModel = {
   category: 'bridge',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: layered(buildHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

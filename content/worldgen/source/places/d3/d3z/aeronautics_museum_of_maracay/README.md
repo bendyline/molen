@@ -14,4 +14,4 @@ The gate and principal entrance elevation are derived from period photographs. T
 
 The former airfield’s public buildings are presented as they appeared in the September 2021 evidence. Aircraft, vehicles and sculpture are outside the scope.
 
-Build: `node content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/models/generate-aeronautics-museum-of-maracay.mjs`. Add `--check` to verify exact regeneration. 5959 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/models/generate-aeronautics-museum-of-maracay.mjs`. Add `--check` to verify exact regeneration. 6826 triangles; 4 materials; no embedded photographs.

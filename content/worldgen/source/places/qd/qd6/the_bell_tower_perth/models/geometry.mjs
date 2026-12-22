@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import earcut from '../../../../../../../../packages/worldgen/node_modules/earcut/src/earcut.js';
 import {normalFor} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {rgb} from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
@@ -177,7 +178,7 @@ function spire(out,tier){
  }
 }
 function build(out,tier){podium(out,tier);chamber(out,tier);sails(out,tier);terraces(out,tier);spire(out,tier);}
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
+export const buildSkyline=outward(out=>build(out,0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict=outward(out=>build(out,1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet=outward(out=>build(out,2), { grade: -3, maxTriangles: 16000 });
 export const buildCloseup=out=>build(out,3);

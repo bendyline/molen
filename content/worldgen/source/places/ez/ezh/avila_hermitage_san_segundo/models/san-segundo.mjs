@@ -14,6 +14,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   caleno: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.965 },
@@ -539,8 +540,8 @@ function build(out, tier) {
   bellWall(o, tier);
   apses(o, tier);
 }
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildSkyline = outward((o) => build(o, 0), { grade: -2 });
+export const buildDistrict = outward((o) => build(o, 1), { grade: -2 });
+export const buildStreet = outward((o) => build(o, 2), { grade: -2 });
+export const buildCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

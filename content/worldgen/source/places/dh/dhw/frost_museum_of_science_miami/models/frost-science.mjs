@@ -7,6 +7,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   white: { graph: 'concrete_plain', slot: 'wall', roughness: 0.79, metallic: 0 },
@@ -231,6 +232,6 @@ function frost(out, tier) {
   aquarium(out, tier);
   walkways(out, tier);
 }
-export const buildMaster = (out) => frost(out, 'master');
-export const buildDistrict = (out) => frost(out, 'district');
-export const buildSkyline = (out) => frost(out, 'skyline');
+export const buildMaster = outward((out) => frost(out, 'master'));
+export const buildDistrict = outward((out) => frost(out, 'district'));
+export const buildSkyline = outward((out) => frost(out, 'skyline'), { maxTriangles: 1000 });

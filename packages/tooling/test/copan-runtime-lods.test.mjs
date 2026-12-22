@@ -82,9 +82,11 @@ function nearestWithNormal(ts, o, d) {
   let best = { distance: Infinity, normal: [0, 0, 0] };
   for (const p of ts) {
     const t = nearest([p], o, d);
-    if (t >= best.distance) continue;
+    if (!Number.isFinite(t) || t > best.distance + 1e-6) continue;
     const n = cross(sub(p[1], p[0]), sub(p[2], p[0])),
       len = Math.hypot(...n);
+    // A sheet drawn from both sides: the side that looks at the ray is the one seen.
+    if (t > best.distance - 1e-6 && dot(n, d) >= 0) continue;
     best = { distance: t, normal: n.map((v) => v / len) };
   }
   return best;
@@ -228,10 +230,12 @@ it('preserves the outward S facade and closed roof with the lift and three stair
       13.92,
       2,
     );
-    expect(nearest(d.triangles, [20, 2, 0], [0, -1, 0]), `${l.name} apron`).toBeCloseTo(
-      l.name === 'skyline' || l.name === 'district' ? 1.98 : 1.74,
-      2,
-    );
+    // The apron runs on under the tower, where nobody sees it: the farthest level leaves it out.
+    if (l.name !== 'skyline')
+      expect(nearest(d.triangles, [20, 2, 0], [0, -1, 0]), `${l.name} apron`).toBeCloseTo(
+        l.name === 'district' ? 1.98 : 1.74,
+        2,
+      );
     expect(
       Math.max(
         ...d.g.meshes

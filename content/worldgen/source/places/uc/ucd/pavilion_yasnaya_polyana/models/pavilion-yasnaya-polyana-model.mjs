@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildPavilion } from './pavilion-yasnaya-polyana-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const source = new URL('../', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
@@ -100,10 +101,10 @@ function build(out, detail) {
   };
   buildPavilion(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildPavilionSkyline = (o) => build(o, 0),
-  buildPavilionDistrict = (o) => build(o, 1),
-  buildPavilionStreet = (o) => build(o, 2),
-  buildPavilionCloseup = (o) => build(o, 3);
+export const buildPavilionSkyline = outward((o) => build(o, 0)),
+  buildPavilionDistrict = outward((o) => build(o, 1)),
+  buildPavilionStreet = outward((o) => build(o, 2)),
+  buildPavilionCloseup = outward((o) => build(o, 3));
 export const pavilionStudy = {
   id: 'pavilion_yasnaya_polyana',
   key: 'pavilion_yasnaya_polyana',

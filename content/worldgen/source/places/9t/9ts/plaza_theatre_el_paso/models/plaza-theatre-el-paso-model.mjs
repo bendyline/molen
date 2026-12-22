@@ -11,6 +11,7 @@ import {
   rgb,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -68,6 +69,9 @@ function volume(out, ring, low, high, wallColor, roofColor) {
 function buildingVolumes(out, level) {
   const outer = frame.geometry.outline.map(([x, z]) => [x, Math.min(z, facadeZ - 0.055)]);
   extrude(out, 'plaster', outer, -0.45, 1.2, baseColor, { top: false });
+  // The back corner of the mapped building has no roof in the aerial picture to give it a height. Its
+  // plinth gets a top, so it is a low platform and not a bare frame round nothing.
+  cap(out, 'stone', [outer[2], outer[3], outer[5], outer[6], outer[7]], 1.2, baseColor);
   const lobby = control.entryWing.map(([x, z]) => [x, Math.min(z, facadeZ - 0.055)]);
   extrude(out, 'plaster', lobby, 1.2, heights.entryWingBody, warmWall, { top: false });
   const coverMain = [lobby[0], lobby[2], lobby[3], lobby[8], lobby[9]];
@@ -605,10 +609,10 @@ function build(out, level) {
   marquee(out, f, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 const recipe = 'plaza-theatre-el-paso-model.mjs';
 const camera = [78, 64, 132],
   lookAt = [0, 10.2, 3.4];

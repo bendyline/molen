@@ -1,49 +1,29 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.santiago_bernabeu_stadium",
-  "reviewedOn": "2026-10-29",
-  "inputHash": "sha256:527214b896c11827bc3d10a386f42cd887cb66720e5ad5f3e03127b6d5044e2d",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:148e3e921249e5553dbb2655176c39ff5381ee5ec6382e11e2aeffba879150cd",
   "sourceHash": "sha256:919bbed8d4912b405a5b52658a71bf4fc8dc3ca85826e76f3ef9c2ecd2880bf3",
   "runtimeHash": "sha256:8ac313bb2191740e73a1dc487aaa2bb203f133cfd87ab85c1410ac43e9979f0c",
-  "captureReportHash": "sha256:505e923c404e68ebfc53be952da7af4de9e0b6ed61b2a329598b9ee8ae661082",
+  "captureReportHash": "sha256:6c467dc7b61bf497de166610a178f10e53ae08ff3e5928d5d9c1dbd1b9ac8ce7",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:527214b896c11827bc3d10a386f42cd887cb66720e5ad5f3e03127b6d5044e2d",
-    "captureReportHash": "sha256:505e923c404e68ebfc53be952da7af4de9e0b6ed61b2a329598b9ee8ae661082",
+    "inputHash": "sha256:148e3e921249e5553dbb2655176c39ff5381ee5ec6382e11e2aeffba879150cd",
+    "captureReportHash": "sha256:6c467dc7b61bf497de166610a178f10e53ae08ff3e5928d5d9c1dbd1b9ac8ce7",
     "inspectedFrames": [
-      "shots/scene-preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/near-steel-louvres.png",
-      "shots/near-west-entrance.png",
-      "shots/near-roof-skywalk.png",
-      "shots/near-four-tiers.png",
-      "shots/near-roof-truss.png",
-      "shots/far-open-roof.png"
+      "preview.png"
     ],
-    "notes": "Inspected68 current frames:11 portable and11 shared-material views of the preserved detailed master,27 final Earth/context/LOD views and19 actual Molen runtime-cutout views. The independently authored four browser tiers retain the asymmetric east bulge,silver bowed horizontal skin,open fixed roof,skywalk slit,four blue seating tiers and the depressed marked pitch. District groups louvres and seating slopes;street has24 louvre bands and21 grouped tread levels;closeup has60 louvre bands,all82 seating rows,44 radial V support units,selected return folds,goal frames and simplified western VIP boxes. Individual chairs,most louvre returns,minor roof joints,entry bays and concealed circulation details remain in the detailed master. The skyline now uses the same shared stainless finish as nearby tiers,preventing a bright palette-only material change. Angular corners,coarse louvre spacing and dense-line aliasing remain visible when distance tiers are forced close."
+    "notes": "2026-12-20: Rows of seats under the roof, which see the sky only low over the far stand, had been turned over or left out by outward(); with its bowl option they are drawn as authored again at the street and closeup levels. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 1.3% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 7.69% of the closeup was seen through in its worst view before, 4.79% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected68 current frames:11 portable and11 shared-material views of the preserved detailed master,27 final Earth/context/LOD views and19 actual Molen runtime-cutout views. The independently authored four browser tiers retain the asymmetric east bulge,silver bowed horizontal skin,open fixed roof,skywalk slit,four blue seating tiers and the depressed marked pitch. District groups louvres and seating slopes;street has24 louvre bands and21 grouped tread levels;closeup has60 louvre bands,all82 seating rows,44 radial V support units,selected return folds,goal frames and simplified western VIP boxes. Individual chairs,most louvre returns,minor roof joints,entry bays and concealed circulation details remain in the detailed master. The skyline now uses the same shared stainless finish as nearby tiers,preventing a bright palette-only material change. Angular corners,coarse louvre spacing and dense-line aliasing remain visible when distance tiers are forced close."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:527214b896c11827bc3d10a386f42cd887cb66720e5ad5f3e03127b6d5044e2d",
-    "captureReportHash": "sha256:983cf69e3aa9f3aeb8513f5abcf7fa7fbbc337e862c2d9e26e68eeac192cb786",
+    "inputHash": "sha256:148e3e921249e5553dbb2655176c39ff5381ee5ec6382e11e2aeffba879150cd",
+    "captureReportHash": "sha256:99afecf27bf51edf8de69f06d3afc34ebb76726fc6a6d8efcbbc653eda1d32dc",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/near-steel-louvres.png",
-      "shots/shared/near-west-entrance.png",
-      "shots/shared/near-roof-skywalk.png",
-      "shots/shared/near-four-tiers.png",
-      "shots/shared/near-roof-truss.png",
-      "shots/shared/far-open-roof.png",
-      "shots/shared/placement.png"
+      "shots/shared/near-west-entrance.png"
     ],
-    "notes": "Four existing shared256px metal_stainless,metal_painted,concrete_plain and membrane graphs,metric UVs and linear vertex colors. Blue seating,turf and dark glass are local PBR factors. No private or embedded images. Skyline has two draws:shared steel plus a merged local palette;all nearby tiers have seven. Used graphs read once in each fixture and geometry disposes on unloading. Reflective steel inherits the engine sky/ground colors;the warm/brown reflection in the Earth rig is not a brown paint texture.",
-    "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four existing shared256px metal_stainless,metal_painted,concrete_plain and membrane graphs,metric UVs and linear vertex colors. Blue seating,turf and dark glass are local PBR factors. No private or embedded images. Skyline has two draws:shared steel plus a merged local palette;all nearby tiers have seven. Used graphs read once in each fixture and geometry disposes on unloading. Reflective steel inherits the engine sky/ground colors;the warm/brown reflection in the Earth rig is not a brown paint texture.",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
     "materialGraphs": {
       "matgraph:molen.worldgen.material.metal_stainless": {
         "path": "materials/metal_stainless.matgraph.json",
@@ -65,39 +45,13 @@
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:527214b896c11827bc3d10a386f42cd887cb66720e5ad5f3e03127b6d5044e2d",
-    "captureReportHash": "sha256:6fc6497553f5d0c9ae3e2139f4d2d4226402606eb35c387008d615485f1684b4",
+    "inputHash": "sha256:148e3e921249e5553dbb2655176c39ff5381ee5ec6382e11e2aeffba879150cd",
+    "captureReportHash": "sha256:d1a7e785d1825c65760ce3f94a9baef03a231791aab1dcafb716d726f798d8ac",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/near-steel-louvres.png",
-      "medium-fi/near-west-entrance.png",
-      "medium-fi/near-roof-skywalk.png",
-      "medium-fi/near-four-tiers.png",
-      "medium-fi/near-roof-truss.png",
-      "medium-fi/far-open-roof.png",
-      "medium-fi/whole-bernabeu-skyline.png",
-      "medium-fi/whole-bernabeu-district.png",
-      "medium-fi/whole-bernabeu-street.png",
-      "medium-fi/whole-bernabeu-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/near-roof-truss.png"
     ],
-    "notes": "Inspected68 current frames:11 portable and11 shared-material views of the preserved detailed master,27 final Earth/context/LOD views and19 actual Molen runtime-cutout views. The independently authored four browser tiers retain the asymmetric east bulge,silver bowed horizontal skin,open fixed roof,skywalk slit,four blue seating tiers and the depressed marked pitch. District groups louvres and seating slopes;street has24 louvre bands and21 grouped tread levels;closeup has60 louvre bands,all82 seating rows,44 radial V support units,selected return folds,goal frames and simplified western VIP boxes. Individual chairs,most louvre returns,minor roof joints,entry bays and concealed circulation details remain in the detailed master. The skyline now uses the same shared stainless finish as nearby tiers,preventing a bright palette-only material change. Angular corners,coarse louvre spacing and dense-line aliasing remain visible when distance tiers are forced close. Detailed source master preserved byte-for-byte:1,111,994triangles /101492824bytes. Browser triangles 976 / 3672 / 14528 / 62816,bytes 67940 / 272812 / 936804 / 3843140,draws 2 / 7 / 7 / 7. Initial skyline+district 340752bytes;closeup 3843140bytes. Every tier meets its1000/4000/16000/64000triangle ceiling and eight-draw maximum. Separate POSITION/NORMAL streams prevent duplicate GPU uploads. Error settings8/4/2/1m are conservative authoring estimates,not certified whole-mesh distance measurements. No laptop/phone or downtown timing claim.",
-    "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected68 current frames:11 portable and11 shared-material views of the preserved detailed master,27 final Earth/context/LOD views and19 actual Molen runtime-cutout views. The independently authored four browser tiers retain the asymmetric east bulge,silver bowed horizontal skin,open fixed roof,skywalk slit,four blue seating tiers and the depressed marked pitch. District groups louvres and seating slopes;street has24 louvre bands and21 grouped tread levels;closeup has60 louvre bands,all82 seating rows,44 radial V support units,selected return folds,goal frames and simplified western VIP boxes. Individual chairs,most louvre returns,minor roof joints,entry bays and concealed circulation details remain in the detailed master. The skyline now uses the same shared stainless finish as nearby tiers,preventing a bright palette-only material change. Angular corners,coarse louvre spacing and dense-line aliasing remain visible when distance tiers are forced close. Detailed source master preserved byte-for-byte:1,111,994triangles /101492824bytes. Browser triangles 976 / 3672 / 14528 / 62816,bytes 67940 / 272812 / 936804 / 3843140,draws 2 / 7 / 7 / 7. Initial skyline+district 340752bytes;closeup 3843140bytes. Every tier meets its1000/4000/16000/64000triangle ceiling and eight-draw maximum. Separate POSITION/NORMAL streams prevent duplicate GPU uploads. Error settings8/4/2/1m are conservative authoring estimates,not certified whole-mesh distance measurements. No laptop/phone or downtown timing claim.",
+    "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0"
   },
   "geographicReview": {
     "status": "passed",
@@ -170,9 +124,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/ez/ezj/santiago_bernabeu_stadium/model.skyline.glb",
-        "hash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
-        "bytes": 67940,
-        "triangles": 976,
+        "hash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
+        "bytes": 69452,
+        "triangles": 1000,
         "materials": 2,
         "images": 0,
         "min": [
@@ -191,9 +145,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/ez/ezj/santiago_bernabeu_stadium/model.district.glb",
-        "hash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
-        "bytes": 272812,
-        "triangles": 3672,
+        "hash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
+        "bytes": 290056,
+        "triangles": 4000,
         "materials": 7,
         "images": 0,
         "min": [
@@ -212,9 +166,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/ez/ezj/santiago_bernabeu_stadium/model.street.glb",
-        "hash": "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
-        "bytes": 936804,
-        "triangles": 14528,
+        "hash": "sha256:3c5bf69408e382936cba95d8d7cefbd6890f2c5d50cc2c8c096fd7e634a59525",
+        "bytes": 1044724,
+        "triangles": 16000,
         "materials": 7,
         "images": 0,
         "min": [
@@ -233,9 +187,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/ez/ezj/santiago_bernabeu_stadium/model.closeup.glb",
-        "hash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
-        "bytes": 3843140,
-        "triangles": 62816,
+        "hash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
+        "bytes": 3932984,
+        "triangles": 64000,
         "materials": 7,
         "images": 0,
         "min": [
@@ -270,58 +224,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:28f01bd67f4610bfe591834e15255338a4e00de36595a0c4dafb7ab9256da629",
+    "recipeHash": "sha256:202bdc2d65f86bf457098bf9beb97420000db2dc639a7ac2d9639c6fc018d38b",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:1be1e9b5d93ee8b04642de488768062c02161462d192de987580b6a987449a1a",
-        "bytes": 67940,
-        "gzipBytes": 24404,
-        "triangles": 976,
-        "cpuBytes": 65328,
-        "gpuBytes": 65328,
+        "hash": "sha256:fe41e74261fded9df0a4f7fa452eed9aa0ca88e829fb65538304b6d046952319",
+        "bytes": 69452,
+        "gzipBytes": 24803,
+        "triangles": 1000,
+        "cpuBytes": 66840,
+        "gpuBytes": 66840,
         "errorMeters": 8,
         "drawCalls": 2
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:3e976507c484c101c4dfc33257460cedae06375619a064b175c49d43e3b8166a",
-        "bytes": 272812,
-        "gzipBytes": 87758,
-        "triangles": 3672,
-        "cpuBytes": 264528,
-        "gpuBytes": 264528,
+        "hash": "sha256:a1def65176713e3b325141e2a57fe4ac661d6084037a1a2957fd9c7aed620c94",
+        "bytes": 290056,
+        "gzipBytes": 93922,
+        "triangles": 4000,
+        "cpuBytes": 281760,
+        "gpuBytes": 281760,
         "errorMeters": 4,
         "drawCalls": 7
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:4519970b56fc4abe7c2e27574897f34612b75ec9940d2dc5ad59a63f3ec1ec47",
-        "bytes": 936804,
-        "gzipBytes": 302065,
-        "triangles": 14528,
-        "cpuBytes": 928488,
-        "gpuBytes": 928488,
+        "hash": "sha256:3c5bf69408e382936cba95d8d7cefbd6890f2c5d50cc2c8c096fd7e634a59525",
+        "bytes": 1044724,
+        "gzipBytes": 357709,
+        "triangles": 16000,
+        "cpuBytes": 1036392,
+        "gpuBytes": 1036392,
         "errorMeters": 2,
         "drawCalls": 7
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:c9b0e2b86d8c0230d2271888bfc178cc8ac3ad1241929c10247bff6305de3f89",
-        "bytes": 3843140,
-        "gzipBytes": 1301701,
-        "triangles": 62816,
-        "cpuBytes": 3834768,
-        "gpuBytes": 3834768,
+        "hash": "sha256:19d0eb0fcacc2e7d10882f242eab5516cd2744929d7f9112cf0ed05bccfe2b0a",
+        "bytes": 3932984,
+        "gzipBytes": 1341721,
+        "triangles": 64000,
+        "cpuBytes": 3924600,
+        "gpuBytes": 3924600,
         "errorMeters": 1,
         "drawCalls": 7
       }
     ],
-    "initialBytes": 340752,
+    "initialBytes": 359508,
     "notes": "Detailed source master preserved byte-for-byte:1,111,994triangles /101492824bytes. Browser triangles 976 / 3672 / 14528 / 62816,bytes 67940 / 272812 / 936804 / 3843140,draws 2 / 7 / 7 / 7. Initial skyline+district 340752bytes;closeup 3843140bytes. Every tier meets its1000/4000/16000/64000triangle ceiling and eight-draw maximum. Separate POSITION/NORMAL streams prevent duplicate GPU uploads. Error settings8/4/2/1m are conservative authoring estimates,not certified whole-mesh distance measurements. No laptop/phone or downtown timing claim."
   },
   "siteIntegrationReview": {

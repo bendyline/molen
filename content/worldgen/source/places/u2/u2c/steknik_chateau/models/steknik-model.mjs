@@ -14,6 +14,7 @@ import {
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lime: surface('wall', 'plaster_lime', 0.9),
@@ -741,16 +742,16 @@ function build(out, tier) {
   balcony(world, tier);
   lantern(world, tier);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+}, { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+}, { grade: -4 });
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
+}, { grade: -4 });
 export const buildMaster = buildCloseup;

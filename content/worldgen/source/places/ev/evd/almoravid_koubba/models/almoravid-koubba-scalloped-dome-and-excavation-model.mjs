@@ -11,6 +11,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -158,8 +159,8 @@ function build(output, detail) {
   shell(out, detail);
   cupola(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

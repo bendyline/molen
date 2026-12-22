@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.woerlitz_st_petri_church",
-  "inputHash": "sha256:ecce1229eb072856698e4d68882b03bc97c4c9c464deb3c1f59fc710838c5068",
-  "sourceHash": "sha256:529a4ecd3337fd14850b330a728c442d1a9954801830e6e90a7b8095e7d6e934",
-  "runtimeHash": "sha256:09d4dba27627f4ba7b43f7f7c9cf7b94fedb22c9533b4b256b966f70d5fd12b6",
+  "inputHash": "sha256:ab07d7b94a4a4ee90abf12c83ba360fe7daf1706c1aed5a29f136e5f5ea6c295",
+  "sourceHash": "sha256:39dd66d111650fe080407611289988fcbeca62fbd5b6bf1d2d3ec2792848c649",
+  "runtimeHash": "sha256:68c764b7214d7bee152fd1beca44621e396c74518d3402e7815633a501d81d4b",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:d9097b8fa2de24b6727c91b16899d82be3bcfd24f968e7a4455f94a265aa0226",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:966b88af1e831f3aa5c6aa1683181952392949afefc0e8e3d77187918605a016",
@@ -49,7 +49,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d925ac52232bc3e548807014be5e41e79914f23f7d7035b63fcc43aa6647420b",
+      "hash": "sha256:6df7ea807790be17e31b775e86c5c743f0b6c0be0303121dfb7d96ad1cca7540",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -65,7 +65,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -92,14 +92,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -119,6 +119,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -128,12 +133,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:f036feb3693013e90cb36842ee720d4f41715c4890157bd5f8632f5fb41932cc",
+      "hash": "sha256:68617270ef98a808f7667dfa9ccb1541ef2b0534f362080f896c1b9e0ac14423",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -149,7 +154,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -176,14 +181,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -203,6 +208,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -212,12 +222,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:64e53ecd6ef7007f35083445fb92d6d5fb42669b2c193c3bdd0866b7812e658e",
+      "hash": "sha256:96c737873941b33b7fe4781aa194bb39e91f113c4458058b5eb1ba1e39658f22",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -233,7 +243,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -260,14 +270,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -287,6 +297,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -296,12 +311,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6478687b9fdc83103e998864e6917cdcb3e51a696d60bab2986061aeebe936ef",
+      "hash": "sha256:4a1a71f0499b380240aa1e7f96990b6b0b8f95f9a0d815b4d2e05765f55857d8",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -317,7 +332,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -344,14 +359,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -371,6 +386,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -380,12 +400,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/north-lawn-and-full-bibelturm.png",
-      "hash": "sha256:cfc033e5a1ed1a9fc3a1373cf0a500b5b74a701cad1013c2e7db1944ebd153be",
+      "hash": "sha256:19856f95a7b791cde364fcb936fe9213179ffe14e5aac7aa1e460907006cb6ea",
       "camera": {
         "name": "north-lawn-and-full-bibelturm",
         "position": [
@@ -411,7 +431,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -438,14 +458,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -465,6 +485,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -474,12 +499,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/open-belfry-crown-and-clock.png",
-      "hash": "sha256:2872cbcdf02d742e39e854d7d0f06ece1c3dc5c8bf01eb2f29ffc67404202e37",
+      "hash": "sha256:ea456a8460cc612fc14e9529930f086c26c76f5d20662099c1480877b25b7a0b",
       "camera": {
         "name": "open-belfry-crown-and-clock",
         "position": [
@@ -505,7 +530,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -532,14 +557,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -559,6 +584,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -568,12 +598,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 7,
-        "renderedTriangles": 30506
+        "renderedTriangles": 32244
       }
     },
     {
       "path": "shots/shared/south-portal-and-pointed-glazing.png",
-      "hash": "sha256:ff2317ad1af6e0083e88f45139fb38651002ee421493dff7fff073e83afdbf86",
+      "hash": "sha256:bfedcc0a57fe12d6de71d5c892bd34467f058e53517d65eaa28116836f94980c",
       "camera": {
         "name": "south-portal-and-pointed-glazing",
         "position": [
@@ -599,7 +629,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -626,14 +656,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -653,6 +683,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -662,12 +697,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/east-transept-rose-and-stepped-gable.png",
-      "hash": "sha256:5dee0da346a5e6f06f851fcaaf724b1a4017691abe9001e55e8c04eb02ee208e",
+      "hash": "sha256:0563a359ed792e49512b626b2b59da71ce1bf225fa5d57f9c584def0d371e99d",
       "camera": {
         "name": "east-transept-rose-and-stepped-gable",
         "position": [
@@ -693,7 +728,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -720,14 +755,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -747,6 +782,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -756,12 +796,12 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:5edaf359056168265e00ba786fa66b6a2e0f796e1cd230aa34e30f6f6ea0cf54",
+      "hash": "sha256:dc7ec724e60b46d6889e84694d7daa6770adb98dafe97d5594c525d89acf9a4c",
       "camera": {
         "name": "placement",
         "placement": true
@@ -777,7 +817,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 30606,
+        "triangles": 32344,
         "bounds": {
           "min": [
             -25.2159461597912,
@@ -804,14 +844,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "76fc6474-6b6b-422f-ade5-63de8d9b30f8",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "ee849484-ad03-4dff-a622-d003cd940455",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "e0e179cd-5c18-4c49-87e5-a4077ed1788f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9523ea4b-0718-47c2-bae5-0529c5219862",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c2f55456-cbc3-44e5-9147-1cad0734df59",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "533eb067-5ffd-4faa-9322-c56ca6605e72",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "0202b8da-d39e-44a1-aa91-bac818666250",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "a4e32e66-bdf0-40f9-b79a-3cc52b0abcaa"
+          "worldgen:matgraph:molen.worldgen.material.brick": "07780751-e85d-43d6-9bb2-e811ad6cea45",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7f03366c-7731-4ed0-980c-d72487607c28",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "b9b9e701-0767-4867-95eb-8fb9ac8022d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "97aa1347-f0ab-4140-a7b1-a22d2d4d7fe5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6124568a-04ff-4043-bc41-1ce867a7c022",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "6ec1e3e0-1862-4e48-8f63-1f1f4ede45cb",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "129809e6-c86e-474c-b410-63613c59ac70",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3298c4cf-5d39-4e37-a305-5a5ec1c6ceb8"
         },
         "loads": [
           "molen.worldgen.structure.woerlitz_st_petri_church"
@@ -831,6 +871,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -840,7 +885,7 @@
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 30608
+        "renderedTriangles": 32346
       }
     }
   ],

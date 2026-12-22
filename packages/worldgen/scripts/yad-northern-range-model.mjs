@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const source = new URL(
@@ -297,10 +298,10 @@ function build(out, detail) {
   }
 }
 
-export const buildYadNorthernRangeSkyline = (out) => build(out, 0);
-export const buildYadNorthernRangeDistrict = (out) => build(out, 1);
-export const buildYadNorthernRangeStreet = (out) => build(out, 2);
-export const buildYadNorthernRangeCloseup = (out) => build(out, 3);
+export const buildYadNorthernRangeSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildYadNorthernRangeDistrict = outward((out) => build(out, 1));
+export const buildYadNorthernRangeStreet = outward((out) => build(out, 2));
+export const buildYadNorthernRangeCloseup = outward((out) => build(out, 3));
 
 export const yadNorthernRangeStudy = {
   id: 'northern_archives_and_study_range_yad_vashem',
@@ -309,7 +310,7 @@ export const yadNorthernRangeStudy = {
   wikidataId: 'Q156591',
   mapFrame: 'map-frame.json',
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4)),
   scaleBasis:
     'The retained PMTiles footprint supplies scale and plan. Exterior photos supply the approximate roof steps, proportions and opening rhythm.',
   refs: pictures.map((p) => p.page),

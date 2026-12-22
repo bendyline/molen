@@ -10,6 +10,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lava: { slot: 'wall', graph: 'stone_basalt_raw', roughness: 0.99 },
@@ -531,8 +532,8 @@ export function buildLevel(o, level) {
   eastWall(o, level);
   if (level >= 2) siteEntrances(o);
 }
-export const buildSkyline = (o) => buildLevel(o, 0);
-export const buildDistrict = (o) => buildLevel(o, 1);
-export const buildStreet = (o) => buildLevel(o, 2);
-export const buildCloseup = (o) => buildLevel(o, 3);
+export const buildSkyline = outward((o) => buildLevel(o, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((o) => buildLevel(o, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((o) => buildLevel(o, 2));
+export const buildCloseup = outward((o) => buildLevel(o, 3));
 export const buildMaster = buildCloseup;

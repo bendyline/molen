@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { antoninusCandidateId, buildAntoninus } from './antoninus-temple-model.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/sr/sr2/temple_of_antoninus_and_faustina/',
@@ -65,10 +66,10 @@ function build(out, d) {
     r,
   );
 }
-export const buildAntoninusSkyline = (o) => build(o, 0),
-  buildAntoninusDistrict = (o) => build(o, 1),
-  buildAntoninusStreet = (o) => build(o, 2),
-  buildAntoninusCloseup = (o) => build(o, 3);
+export const buildAntoninusSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildAntoninusDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildAntoninusStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildAntoninusCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const antoninusStudy = {
   id: 'temple_of_antoninus_and_faustina',
   key: 'temple_of_antoninus_and_faustina',
@@ -78,7 +79,7 @@ export const antoninusStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

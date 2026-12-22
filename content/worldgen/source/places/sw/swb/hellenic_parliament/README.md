@@ -12,4 +12,4 @@ Building and parapet heights, local grades and roof details are estimated. The S
 
 The model covers the Parliament building and attached entrances. The independently identified Tomb of the Unknown Soldier and plaza fountains are outside this structure.
 
-Build: `node content/worldgen/source/places/sw/swb/hellenic_parliament/models/generate-hellenic-parliament.mjs`. Add `--check` to verify exact regeneration. 8799 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sw/swb/hellenic_parliament/models/generate-hellenic-parliament.mjs`. Add `--check` to verify exact regeneration. 10362 triangles; 5 materials; no embedded photographs.

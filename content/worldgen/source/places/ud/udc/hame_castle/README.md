@@ -14,4 +14,4 @@ The original terrain is untouched. Building floor elevations are estimates and t
 
 The castle reconstruction omits interior rooms, freestanding peripheral defenses and modern neighboring museum buildings.
 
-Build: `node content/worldgen/source/places/ud/udc/hame_castle/models/generate-hame-castle.mjs`. Add `--check` to verify exact regeneration. 14730 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ud/udc/hame_castle/models/generate-hame-castle.mjs`. Add `--check` to verify exact regeneration. 14757 triangles; 5 materials; no embedded photographs.

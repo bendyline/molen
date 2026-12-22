@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -756,13 +757,16 @@ function porticos(o, c) {
         backPts = [F(-W / 2, lo, -D), F(W / 2, lo, -D), F(0, top, -D)];
       T(o, c, frontPts, 'stone', C.stone, sub(F(0, 0, 1), F(0, 0, 0)));
       T(o, c, backPts, 'stone', C.stone, sub(F(0, 0, 0), F(0, 0, 1)));
+      // Both slopes are copper, over a stone underside. The source master keeps its pinned geometry,
+      // where the second slope and the underside have each other's surface.
+      const underside = c.fine ? 2 : 0;
       for (let i = 0; i < 3; i++)
         Q(
           o,
           c,
           [frontPts[i], frontPts[(i + 1) % 3], backPts[(i + 1) % 3], backPts[i]],
-          i === 2 ? 'stone' : 'copper',
-          i === 2 ? C.stone : C.roof,
+          i === underside ? 'stone' : 'copper',
+          i === underside ? C.stone : C.roof,
         );
       if (!c.far) {
         for (let i = 0; i < 2; i++) span(o, c, frontPts[i], frontPts[2], 0.25, 0.35);
@@ -985,7 +989,7 @@ export function buildBourbonLevel(output, level = 'master') {
   porticos(o, c);
   entries(o, c);
 }
-export const buildBourbonSkyline = (o) => buildBourbonLevel(o, 'skyline'),
-  buildBourbonDistrict = (o) => buildBourbonLevel(o, 'district'),
-  buildBourbonStreet = (o) => buildBourbonLevel(o, 'street'),
-  buildBourbonCloseup = (o) => buildBourbonLevel(o, 'closeup');
+export const buildBourbonSkyline = outward((o) => buildBourbonLevel(o, 'skyline'), { maxTriangles: 1000 }),
+  buildBourbonDistrict = outward((o) => buildBourbonLevel(o, 'district')),
+  buildBourbonStreet = outward((o) => buildBourbonLevel(o, 'street'), { maxTriangles: 16000 }),
+  buildBourbonCloseup = outward((o) => buildBourbonLevel(o, 'closeup'));

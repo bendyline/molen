@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.uganda_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.uganda_museum",
-    "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65"
+    "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975"
   },
-  "sourceHash": "sha256:ef54a50d149f6b03057533ba880535eea9bf2f02a90aa29a8255ea114de614e5",
-  "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9ab9561d28b34fcaf303d94343e00fcf843ea2886a0e311d062fa044b8f26d7f",
+  "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
-      "bytes": 39180,
-      "gzipBytes": 10777,
-      "triangles": 399,
-      "cpuBytes": 31736,
-      "gpuBytes": 31736,
+      "hash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
+      "bytes": 56992,
+      "gzipBytes": 14229,
+      "triangles": 629,
+      "cpuBytes": 49532,
+      "gpuBytes": 49532,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
-      "bytes": 108248,
-      "gzipBytes": 29975,
-      "triangles": 1269,
-      "cpuBytes": 99596,
-      "gpuBytes": 99596,
+      "hash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
+      "bytes": 149004,
+      "gzipBytes": 37955,
+      "triangles": 1798,
+      "cpuBytes": 140320,
+      "gpuBytes": 140320,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:84ff48da9437e784e16fdd126564e90418480ff67288d9ff3d088252e2097afc",
-      "bytes": 212796,
-      "gzipBytes": 56383,
-      "triangles": 2609,
-      "cpuBytes": 204116,
-      "gpuBytes": 204116,
+      "hash": "sha256:5b751e010e64927051902765fa017faf2e570e74c033fc2b4e67a99192e60a15",
+      "bytes": 261020,
+      "gzipBytes": 66024,
+      "triangles": 3234,
+      "cpuBytes": 252328,
+      "gpuBytes": 252328,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
-      "bytes": 250392,
-      "gzipBytes": 65807,
-      "triangles": 3091,
-      "cpuBytes": 241712,
-      "gpuBytes": 241712,
+      "hash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
+      "bytes": 299084,
+      "gzipBytes": 75310,
+      "triangles": 3722,
+      "cpuBytes": 290392,
+      "gpuBytes": 290392,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9f15125657ff800cba0b3c42f4580df7e8a6223e2e6bb9774a108dcda19c1248",
+      "hash": "sha256:046481d36c17db55ba4c9aff556262be1f11adb2a37096b163a05ded1b3dfd84",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f609452f487211c2712f14e1373ecb61a71970c0644a486d81472f226018d0c6",
+      "hash": "sha256:b42e7f8c5e3ebb657f4b584e2541775dad185a4e2252236550cb79df9651fa5b",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b5a32c9bebea722a6aadb89945d187dd75aecfe8edcf22d65e5c9f356d2d0b7a",
+      "hash": "sha256:f56e26639de0c3cb5b37a32d9386f08172f73774549a9580c756e583e34485f9",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:280f89bec7c269e2db140d394656fbbbddfce3e1d931ef58dea5ab072d514be4",
+      "hash": "sha256:5ed8f796a036fb20ece719caeb1a07ca8efa8bb2be17a2a880beffc36dcdbe07",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:76d60ef910ca5f12311946e8b094f277bd5cbfd566b80683dfee86b3f20582c0",
+      "hash": "sha256:7fd05fe873a5783762c33e0fd0ea11394d8f8b73316c2581d84a082af363fc06",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a3677d4a2f1c870639e15ef27cf94672e28966bd0c85132b3c76e3518729720c",
+      "hash": "sha256:4280d4abff9d4f4a7f0de23e1cb7d9e26041973c29ca20835e6f66d3a57484b8",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3ed7733415317ffa0665d60f6fd891cff313c10acd1a6f1f69359e9f8e7d561b",
+      "hash": "sha256:2508d84ba05b1d3e440921096247b22eed22b513a45ee214c7e4f5d1e7e4e00c",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:59466ab7be58851789b42c4dd239b4672d44cb67b18bac967a9a2fa0b61e87c8",
+      "hash": "sha256:16cb0bf6e85b3955fa0cd7479c398c007f9cae83aa656b8a57484d18fcd8b715",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:74c39f70c4fcf06640f7eb7f2fa3aaccf57dfd8d55c79a9e154d5d9350f1cbe9",
+      "hash": "sha256:4c4b0a96b6ba9d4e475c13d169dc507e11a56e7eeeeb7c2fd1830c9a29136e4a",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4d851e0fc33abb8aa7c0019e99df657e09c41730efebf5b28d0c585039d82e40",
+      "hash": "sha256:54a39e0a81e6b3530672bc32ea12e376da9481df10160553b2a4a08f48bd9cc5",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ffeaaf2b9cf2124b39ba0db60ac2e26bed63983d968cff4099a5f887c554b677",
+      "hash": "sha256:82d68bca5d7bf12f128ceb124561fe04ffd4cae62808a8ff5ee9d84cbe5a80f3",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b0fbe659c23e0aa85360b814c1bf9fde1df7d61472f971a9a01194eec37408ee",
+      "hash": "sha256:fc3799ffc165e6d53404e2fb5548356f823baf5eed7530f22409ec98b5b093f9",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:851911f526e88ebf417803579548aeab5d0fead4135414c6c739fae895ba92ab",
+      "hash": "sha256:baa16495d93630e0f489177548dc97c531788cf30172399fb56e8bb74035d4c0",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 31651,
+        "triangles": 31881,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-canopy-and-screen.png",
-      "hash": "sha256:85bba65327fcb1babb324a729c6c85a7fa2c1d7363c523d9e3d88f2627604896",
+      "hash": "sha256:dbca3e08ff7eea3a2caf58402631d3867b96978aacbe7e004c673d7c02889cb6",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/saw-leaf-gallery.png",
-      "hash": "sha256:01a33fb91c46f70851a001f4fbac8555f3979f9f5d9f91fa68d606799e255910",
+      "hash": "sha256:32f6e88798793cf933d498feec9a8e020b04a1ece929c168098fbe6274cad5fa",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40563,
+        "triangles": 41172,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/natural-history-octagon.png",
-      "hash": "sha256:147930f4878d3109c6ad757044df565f6b60bb6ac6ed5b5649068b7cc9ec0b45",
+      "hash": "sha256:ae6e541c44e7ba5ae5c6a7f9e2e6d6b413f42628beceedf1d033e46dd1045fce",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uganda-museum-skyline.png",
-      "hash": "sha256:0f51073a65f43483feef62aab72ba18494a47fe180f9dbb888a63e7d734e8228",
+      "hash": "sha256:f301f03980689d19375bd558b208a9662ec106ea8dbc5751dfe248cc53f09bf5",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uganda-museum-district.png",
-      "hash": "sha256:1d2eaacd9f01156f62e16fa19c2346c74396704c864b760647a783db30a20b75",
+      "hash": "sha256:3befe19e8bbbd64226e5b601f55faced02f0e06f99dde12cf6da6b322c8a419f",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uganda-museum-street.png",
-      "hash": "sha256:adc892088ccfc850ed55f8aa143c3ee5bfa85fdb34c7362a8d43d383480e13f2",
+      "hash": "sha256:7fbbeaa5ac8a1159ab5be1bbd4ed4e00edb26a414ec3595619c8959bdea893ab",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:84ff48da9437e784e16fdd126564e90418480ff67288d9ff3d088252e2097afc",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:5b751e010e64927051902765fa017faf2e570e74c033fc2b4e67a99192e60a15",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40101,
+        "triangles": 40726,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/uganda-museum-closeup.png",
-      "hash": "sha256:ae964429eeaae0802e88c5db15f25dd2b0760a2720a2e36812e7395bdbe7746a",
+      "hash": "sha256:6c48509949caf394ee8907a0a728c9e07e784de764c7dc7bcdd0763fc40c5c94",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a686d2d9b22119dc0cdff87dbf8457a3a7c2980fef990f6b42a12cdfab04d494",
+      "hash": "sha256:d8189ecfe71a366422fe8a0301d031932358e3c84c33e1893f0cf1d1f7ff4809",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:10bcb46d876d85bcbbf9c2fbbe136d9c0e0c5f52175742dece2b66c06d16932e",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:bd80f1fbd8359eaf3dd3796edaa5c3162ba04e22bc894df292ef055069e0476b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37891,
+        "triangles": 38121,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a3677d4a2f1c870639e15ef27cf94672e28966bd0c85132b3c76e3518729720c",
+      "hash": "sha256:4280d4abff9d4f4a7f0de23e1cb7d9e26041973c29ca20835e6f66d3a57484b8",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:751beca75b0ef71126823a41ce8b3ec0a3224f78ce7f5e56796da0913a1946d2",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:8217dbe0dac31e963a7d194bc47fc8b8e19b38130909b88b636a3697c5ff75b3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38761,
+        "triangles": 39290,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8f3bb0397dc216a2be95ec72cf135df12ec4963870ff7cd3f6e90e89cbdf3661",
+      "hash": "sha256:2236b4cbf7157978dfc74c264f8fb3daa176983fb437b8a05d403b463786b3a1",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:84ff48da9437e784e16fdd126564e90418480ff67288d9ff3d088252e2097afc",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:5b751e010e64927051902765fa017faf2e570e74c033fc2b4e67a99192e60a15",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40101,
+        "triangles": 40726,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e36b6191db349974cc7b1781387486e66f51ef77f30cc2cbcd198ac50d7f51fa",
+      "hash": "sha256:f0d7b4bebe259e947055361d61571d8b438145c309a7ab0d154643c61f200a72",
       "state": {
         "assetId": "molen.worldgen.structure.uganda_museum",
-        "runtimeHash": "sha256:3745243239c096557cd6560d7149d577ec60b8a37eecea23ff539bf89ce98e65",
-        "lodHash": "sha256:80f169d15078662cb729e959ee6b302ec25911e1d1ce904b5781721bd25bafe7",
+        "runtimeHash": "sha256:30db04d2705a9f46c2b4112bb6b84509f36852a9a16bf2dcbcf08727e167d975",
+        "lodHash": "sha256:95d6706415d37f412d72e8f2a8ed6ed1105bd923409cccd92eb26829fb312f3a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40583,
+        "triangles": 41214,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/uganda_museum/terrain-review.terrain.json",
@@ -1395,7 +1402,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

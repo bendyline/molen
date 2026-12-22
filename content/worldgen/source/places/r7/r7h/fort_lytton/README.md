@@ -24,4 +24,4 @@ Six actual canonical slots: concrete wall, brick trim, painted metal roof/artill
 
 All four levels retain whole fort/moat/entry/court, open pits and casemate voids, all fixed guns/stores/western structures. Skyline simplifies small plan bends, support mechanics and wall thickness; near levels restore arches/reveals, slits, gun muzzles/mechanics, six-pane windows/corrugated roof strips, brick ruin divisions/drain/rubble and stair treads. Distinct mapped command-post ruin components remain incomplete; no second intact command tower is asserted.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=fort_lytton`. Add `--check` to verify exact regeneration. 7639 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=fort_lytton`. Add `--check` to verify exact regeneration. 9610 triangles; 6 materials; no embedded photographs.

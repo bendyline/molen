@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.basilica_di_santa_maria_maggiore",
-  "inputHash": "sha256:ed0e38c7e6478f6ff121a2673af9b480f4659cd4b69a348883837aa031491f35",
-  "sourceHash": "sha256:540346464b7dfae155f5abb7c0d2ff46122b38ee95f53827642fc677e0513a7f",
-  "runtimeHash": "sha256:00e43c009feb8a7de97cdf03c2ff58f4ff923dc96d8a6db1c52c4700a5da2441",
+  "inputHash": "sha256:37b2f568bd7259aa836c9131bb71962c53a2c0e4b16da3cec972beb08ae3a587",
+  "sourceHash": "sha256:0e860826c2e537d1b162caedf5f4c3b21ceda2039ff28f7f0ae69607f3805dd0",
+  "runtimeHash": "sha256:afd0ed8c00e83a2c570fcdc5adc8da6323f45ce82929513f03875964b9756231",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:fd805513fce795fec6d6823c1e65f45dbc5c02dd0471d7ea948d535141a642e5",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:5e355a287c92f8b7b93d6e7fac91920761d8bdcfccd55b98e5f9258b7dc25ae6",
@@ -49,7 +49,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d0eabfc74337d885c6f847306e7b3043ea83db5c4a0eb116f1335e7f16eda0c1",
+      "hash": "sha256:edf93fc2d15c1e6cf408b76eb9a9bd3e84bbbe9b8542c67ee41a756f838b32ee",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -65,7 +65,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -92,14 +92,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -118,22 +118,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:269c03d5e609c8404df6c1610b5ece3868ea78203aa9831e84057c479fc09e3f",
+      "hash": "sha256:67a9a9ddb604278ea0a5cd7cd75df153e00e6ea499ded05e0704fd9a4719b351",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -149,7 +154,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -176,14 +181,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -202,22 +207,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:fa993035f14b7b3c7e74e2e01c28087bfdfaab34bb7fd47b555802d9bae9b4d6",
+      "hash": "sha256:6d64f3d87ca5321ae41ea4b55eedc958abced17f723dea2e530490d4fb5067ce",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -233,7 +243,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -260,14 +270,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -286,22 +296,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:9d1c992ac5d7264794fa3b2ed483c091d9e6741f89883f2c7bc29251e8b28c9d",
+      "hash": "sha256:624d4dc3e9dd66460f505bfe9898dc422b1e99ec7f0d8c58bd4be65bd70e3d62",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -317,7 +332,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -344,14 +359,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -370,22 +385,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/fuga-loggia-and-roman-campanile.png",
-      "hash": "sha256:5ae9917ef7d8a808423168dca9b6e61531354457b5173c5ad0ae84ce2795fb7d",
+      "hash": "sha256:785dfae8908f55ad8524efff175831dd66e95ca2ff6912b9cbdc79fa92f456d0",
       "camera": {
         "name": "fuga-loggia-and-roman-campanile",
         "position": [
@@ -411,7 +431,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -438,14 +458,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -464,22 +484,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/esquiline-apse-and-twin-domes.png",
-      "hash": "sha256:9f7c14d89dbced7220b62951f88339fe67011262c938a404a6eb8ccf34d26b79",
+      "hash": "sha256:03a2f000c8d38df5fd2395e233f7cd7bb3819860576d18fe4aa465ed0a0cd1cb",
       "camera": {
         "name": "esquiline-apse-and-twin-domes",
         "position": [
@@ -505,7 +530,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -532,14 +557,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -558,22 +583,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/nave-roofs-and-chapel-lanterns.png",
-      "hash": "sha256:73ba30fbbec568e47b661ab7f46839b4c95ac47bb7210ba3f6228c7842ba4627",
+      "hash": "sha256:a89e977c71cff5122e957a315fd0ca4d889bbff483fa5c916073aa7f0497ae49",
       "camera": {
         "name": "nave-roofs-and-chapel-lanterns",
         "position": [
@@ -599,7 +629,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -626,14 +656,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -652,22 +682,27 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 9,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:0ba6a317f753f282d084869ca405ba77c4335e6c0a09b3361cfcbfb18d19aeaf",
+      "hash": "sha256:2b4ea5d83d8198e316720f0383689b188e0f73f49326cdd6a69858e79f86b9b6",
       "camera": {
         "name": "placement",
         "placement": true
@@ -683,7 +718,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17991,
+        "triangles": 18069,
         "bounds": {
           "min": [
             -82.15471649169922,
@@ -710,14 +745,14 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "5f7e9be3-d2d8-4f0a-ac43-5d580cd000b3",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "87d50ff7-c3c9-4d20-85a9-57ed9d5020e7",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "21c2c17d-45c2-42fa-920e-5f6da45e5a56",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "0a1fe740-efd7-4978-ade5-9eb48294d933",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "b8490f2a-0af6-4d9d-a66c-4c97b0cdaef3",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a4d3a75a-f6f8-4177-a831-88460c5c0643",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fbfc1eee-e599-41fb-992e-8b870b02be87",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "f8d4c1c9-e457-4733-bb8a-e4f6636fb9b5"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "8f75ef76-7515-4ed6-8390-3597d4b3d485",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "06196dcb-7067-4c44-aa57-c2fefb04a872",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "f1236566-1399-4ead-99d4-d3a963f32376",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "80369fa1-247f-477e-ae95-b59d8a7978cf",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "c8e07426-a24a-4320-a149-10d65c0962e8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4c7b33a7-686a-4dc6-9089-0a058c988911",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "d5774879-bcd8-4897-8c58-2e31c0da3ef9",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "92fe2282-625f-480c-8b2c-7b20b8472a62"
         },
         "loads": [
           "molen.worldgen.structure.basilica_di_santa_maria_maggiore"
@@ -736,17 +771,22 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 2,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 18013
+        "renderedTriangles": 18091
       }
     }
   ],

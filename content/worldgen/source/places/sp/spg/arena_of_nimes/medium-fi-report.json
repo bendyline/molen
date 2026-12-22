@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.arena_of_nimes",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.arena_of_nimes",
-    "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901"
+    "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56"
   },
-  "sourceHash": "sha256:e7d9d470811d29dbc512a04270f448e994da95863485d5df3623c5c2a0dadd43",
-  "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d6f4665bc1faf65b838ccd48a8e6a6b08544d5ea5210abf0b0c3cedd06e2e73e",
+  "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
-      "bytes": 82856,
-      "gzipBytes": 16473,
-      "triangles": 966,
-      "cpuBytes": 76680,
-      "gpuBytes": 76680,
+      "hash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
+      "bytes": 85508,
+      "gzipBytes": 17210,
+      "triangles": 1000,
+      "cpuBytes": 79332,
+      "gpuBytes": 79332,
       "errorMeters": 3.1,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
-      "bytes": 223328,
-      "gzipBytes": 49202,
-      "triangles": 2801,
-      "cpuBytes": 217112,
-      "gpuBytes": 217112,
+      "hash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
+      "bytes": 306344,
+      "gzipBytes": 67255,
+      "triangles": 3999,
+      "cpuBytes": 300116,
+      "gpuBytes": 300116,
       "errorMeters": 1.34,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e6f507e2cfb64cd159b8af6b080e9236478a7acdb5d5388e878a821c2a583fbe",
-      "bytes": 1135160,
-      "gzipBytes": 277239,
-      "triangles": 15783,
-      "cpuBytes": 1129988,
-      "gpuBytes": 1129988,
+      "hash": "sha256:dba949d3ce23b17e61cdeaea70ea69fc977d1777e6149fde786a408c3cd702f2",
+      "bytes": 1151936,
+      "gzipBytes": 281014,
+      "triangles": 15999,
+      "cpuBytes": 1146764,
+      "gpuBytes": 1146764,
       "errorMeters": 0.53,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
-      "bytes": 2500692,
-      "gzipBytes": 641637,
-      "triangles": 35263,
-      "cpuBytes": 2495492,
-      "gpuBytes": 2495492,
+      "hash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
+      "bytes": 3691336,
+      "gzipBytes": 949409,
+      "triangles": 51303,
+      "cpuBytes": 3686132,
+      "gpuBytes": 3686132,
       "errorMeters": 0.16,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:17fa751e43b47248753ba92e38fa4837169c224c479d847f8c66a40df69ae1a8",
+      "hash": "sha256:80e238960fe0e2964d429bd36850ece735a912813be57d2cbbca577640a9d93f",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:64fcda4093215967955b96f9116c6f045dbaf87f95240b75f1a49fb68d4a6754",
+      "hash": "sha256:77a5234217d3a8b05f937a7e376ee820dc185eb4f313f4527c1f074958cb117d",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:357eef1ba39567b1802ea8ec04e55dda1e8cda38ce666cfed436277d5364aaae",
+      "hash": "sha256:32c3ba91e55dc714f6cf01549120a7adb150145b85ea5c692dadad586ce6dad8",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a25fc6f4cb9832c3ebf1bfe5283c4e0d8822ae70cc5b718010460162cefa1ace",
+      "hash": "sha256:59ce4dd2f127dbb1fdbaf2786d231ea5d2bec8fea240810fa95363804ad9be15",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b26115c3433acc03a0beddfe0a319cdab14784429ce1b76f79f574eeb47b1e91",
+      "hash": "sha256:5bbe9899a77a38e58457e928f23ab30263ed0edcbea7b8fbaee0cbfcb8a7af57",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ac06d116e45130e973c040907f803740e8abf44d11266f51842222db502e7d7c",
+      "hash": "sha256:4683f34fbd7033f207edd58df2f3d76374cfd0474d5c92b3fa205ea86e7baf2f",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:431f8ae1deb1fd5390b29897abf903178d7c74282ad386a96415570e6d3e3033",
+      "hash": "sha256:0552373d2c81e07c2f76060189ae65dcd242b4efcd879cb08d02596ae7a983a7",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9475a9d8e494de5b9f3d75a8a5980a991516e2d2bd39833eee0b5f32484433a1",
+      "hash": "sha256:b672f1a66d23fba7652de2d668ef3c4da0de7423a65f1c8ee959920353b4bce8",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e140e353c8a6b5b53f3e04792174c59d5851510c12d90c2ba850f40133affb36",
+      "hash": "sha256:d97de699b9e8688b3ea55dea902dc3bf1d0c30295463a2196d59e884abdf1a2b",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:488209d190a14f9b7033c088e4e940f4665bd32ebdbef4b4be2ef6b1dbaa3ae3",
+      "hash": "sha256:c9d9a838db3beaa822e66fe1b947c057d340160f3fb2eb47d8f7b775f580a9ca",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0ef8f4237188abfa61c2e6c7a5767d1c76ed081f4667c69148471e7aa4e155ca",
+      "hash": "sha256:aba26afe15003d5c2715b67147c3259ca33158899e5cc78074d2bdb64a641721",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7020e3b237c51a172f9856ca85e8485dffc5e7d925423d597849c6f1d9121cac",
+      "hash": "sha256:59b3c6cc9aa9f09dbf3e51a9b46fe9c61e9a3575a3134bd4a47f5830aa5a8b50",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:977b35366ef081348c113efebc972381ad0190bd2608c372ff159966befeed81",
+      "hash": "sha256:ee6a7d93d42e4a05234ac6fd155562a0d17a3ce223f7b073eedf1f48a50d7eb5",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 29768,
+        "triangles": 29802,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-arena-and-tiered-seating.png",
-      "hash": "sha256:11a9c9c3ca5ccba716b20018d4cb90eec80b55878a60b7948354ae02fcbc3fa8",
+      "hash": "sha256:c4e030034e74871c4fc066caedd2748533a2571af882ec457783be7422cddc87",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/principal-facade-and-arcades.png",
-      "hash": "sha256:425087ec8251d5b3d93a4e7a7e68f4f1cbffff92196f8a076d9be1c9d1d8d4fc",
+      "hash": "sha256:c88dfa35ac08098836f023b847953c4910a5ac32387578098330289b403bf773",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cavea-four-seating-levels.png",
-      "hash": "sha256:385d05a36273f1b708040fe5a49194b5e5e147c9698f80cac21e29a469f261d9",
+      "hash": "sha256:d595422d372eba00b8290ccb1f9fd25d0099cc57cadd59afbb420a5f54e61ca4",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arena-of-nimes-skyline.png",
-      "hash": "sha256:cbf7e47e8001721c1135a63f40056394e0551f14202d21c305fb8caa9fa62a01",
+      "hash": "sha256:90dc7ea94997a6beee27a4646dcfb8f128d1f19349b1fdd391011f2a09402de4",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arena-of-nimes-district.png",
-      "hash": "sha256:7f512fc909b99b5019debb5278bfdc41d944af6546ff51e50f96c213eb95dd32",
+      "hash": "sha256:51540e6ff506d674214700e58f86b2883998b404184c45bda3ef008cec7ee229",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arena-of-nimes-street.png",
-      "hash": "sha256:54811efecd255dd98b70c597aeeadb3cdc614a354a3c52e1bd423db88d49f317",
+      "hash": "sha256:e52d16f9c55d2ae110721ba37b188c5f57f2e8ac3a29637ff31a6d098690d889",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:e6f507e2cfb64cd159b8af6b080e9236478a7acdb5d5388e878a821c2a583fbe",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:dba949d3ce23b17e61cdeaea70ea69fc977d1777e6149fde786a408c3cd702f2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50825,
+        "triangles": 51041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arena-of-nimes-closeup.png",
-      "hash": "sha256:11a9c9c3ca5ccba716b20018d4cb90eec80b55878a60b7948354ae02fcbc3fa8",
+      "hash": "sha256:c4e030034e74871c4fc066caedd2748533a2571af882ec457783be7422cddc87",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0143445b1f3d4ae0a4f1870866a16ccf01b88cbd221ff0af2cab572bb270c068",
+      "hash": "sha256:34992d9bf012d2b479e80fbfc85fecf8093bb9e425b890e9a5e74545b0bb4ac9",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:3bad122a48ec5283f0e32e7b50c1444237650f4a95acc65af7061baad6684c11",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:4e179b3b83dfb44a2418677a89a03c2018010a75a603f9ed98e5c6f386016000",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 36008,
+        "triangles": 36042,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ac06d116e45130e973c040907f803740e8abf44d11266f51842222db502e7d7c",
+      "hash": "sha256:4683f34fbd7033f207edd58df2f3d76374cfd0474d5c92b3fa205ea86e7baf2f",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:49c6b3fe2d73a6a3dddcc33c7b19d6d91f176cdb7dd359e8f999bb3d6df56b2d",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:1d12a70895fea6105fdabd209d7a2ca0b67b9fe35bffc30deb949999a17b9550",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 37843,
+        "triangles": 39041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e994e2cee4683072946c9ca924e30b1d67ac6df038a41bc3c521b554d7b69ae7",
+      "hash": "sha256:598f349257b8c5a34395ed0d66738e226ac0f26a75e9a1fd578a5fd1b425ed4c",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:e6f507e2cfb64cd159b8af6b080e9236478a7acdb5d5388e878a821c2a583fbe",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:dba949d3ce23b17e61cdeaea70ea69fc977d1777e6149fde786a408c3cd702f2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50825,
+        "triangles": 51041,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0f459d4f73565ef67cd58355b62502e534ea6cef55bda782a71258fa30686115",
+      "hash": "sha256:65f8fd9bff645ff6984947ce01fbae140e9d71daf4ca479639b9f664c1f410f8",
       "state": {
         "assetId": "molen.worldgen.structure.arena_of_nimes",
-        "runtimeHash": "sha256:d4f3dbeee3a37ed7d8bb95d470818dc598e1253b3fa48925293390ddb8deb901",
-        "lodHash": "sha256:97d3ad664820161224133662c41bcf982ddfeb3b00d489f18df976310bf51ec4",
+        "runtimeHash": "sha256:134ddcdfdfdc68ab794856fcdd636a0087120c71eb69fe828a4bea874d143d56",
+        "lodHash": "sha256:17a16462388ed4989ccd059cab03e02e1a0ae4ca79d95d454876c1c0e5879691",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70305,
+        "triangles": 86345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spg/arena_of_nimes/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

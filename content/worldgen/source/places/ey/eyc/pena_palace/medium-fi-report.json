@@ -1,904 +1,1491 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pena_palace",
-  "inputHash": "sha256:a95f74f07226b8a5865e28bf5ed7c095a9bc59850347ca40523269d357afeabe",
-  "sourceHash": "sha256:395f17782e412647722371fd44f433d7ec1bfaf884646d47663ed1a9601de290",
-  "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pena_palace",
-    "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa"
+    "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d"
   },
+  "sourceHash": "sha256:e41401fd35e1ab02688a48499e4f04f3ecf8c36ea85b77488a880e823e159615",
+  "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-      "bytes": 80472,
-      "gzipBytes": 23922,
-      "triangles": 951,
-      "cpuBytes": 74216,
-      "gpuBytes": 74216,
+      "hash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+      "bytes": 80856,
+      "gzipBytes": 23981,
+      "triangles": 955,
+      "cpuBytes": 74600,
+      "gpuBytes": 74600,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-      "bytes": 268656,
-      "gzipBytes": 79322,
-      "triangles": 3114,
-      "cpuBytes": 262368,
-      "gpuBytes": 262368,
+      "hash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+      "bytes": 269088,
+      "gzipBytes": 79561,
+      "triangles": 3126,
+      "cpuBytes": 262800,
+      "gpuBytes": 262800,
       "errorMeters": 0.68,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-      "bytes": 1476252,
-      "gzipBytes": 433385,
-      "triangles": 15424,
-      "cpuBytes": 1469940,
-      "gpuBytes": 1469940,
+      "hash": "sha256:a04f0cdf4a66d2a778452704fc6eea2e51a37f7d9d77b959232af23dd75bd169",
+      "bytes": 1476684,
+      "gzipBytes": 433671,
+      "triangles": 15436,
+      "cpuBytes": 1470372,
+      "gpuBytes": 1470372,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2b109d8cdaaf93e7ad171118298746e4db0c25be00188a43ca2128718fa074c9",
-      "bytes": 5299336,
-      "gzipBytes": 1422221,
-      "triangles": 56800,
-      "cpuBytes": 5292996,
-      "gpuBytes": 5292996,
+      "hash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+      "bytes": 5300152,
+      "gzipBytes": 1422577,
+      "triangles": 56816,
+      "cpuBytes": 5293812,
+      "gpuBytes": 5293812,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:cdfdc564b8affe4e5d889c8a14a5d481aa89e1f181806c7d2929b681ca603ee6"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:3bd97a1a80e2a8aab2ef12ac2a8130cfd6c3d6cb374b9d3bc8d0a9d15fd7fc92"
+    }
   },
-  "fixtureHash": "sha256:bad1267c6ed275d32c3dacda85f0d99c9a61e0e8109beee2df2810febb3b46d4",
+  "focus": {
+    "center": [
+      0,
+      12,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4fedf27e01cfb7fcf307bfe37b98ff1769e81a1f432dea538e7163aaebcf55ec",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -29,
-          32,
-          93
-        ],
-        "lookAt": [
-          -2,
-          11,
-          1
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-        "level": "skyline",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 649619,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b538ee58e10a14ca8db73ba9af9da9b71177f95a77727d5f7cfeb31527be9c48",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          78,
-          61,
-          167
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 649723,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c79f3feadc47911c0b1587986145e141837108e9a9eeac23b85b761a8e65446a",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          78,
-          61,
-          167
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 649723,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:46587a5e2a855081758be5bb1ad8e98eab3be027b3f42c54904865c94664da18",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          78,
-          61,
-          167
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 649723,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cc317938fde9eb70da3c36a0e82b31b62c63cc53a8fe7e2479d77a07a2121844",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          78,
-          61,
-          167
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:7ed79c6dfe728b4babc4d9f58a5957d9d46ba7b4c9bd27d87696d72055931679",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 649723,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ad2d31b1b0e0686e713b800e39529d0b707e18d185c95fcf9045af8092a6b7fb",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -29,
-          32,
-          93
-        ],
-        "lookAt": [
-          -2,
-          11,
-          1
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-        "level": "district",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 651782,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f8b5e1b29a237ba05cc7c801a938d4e4504bda0159f5e673cacc7f9940b5c257",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          44,
-          39,
-          104
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 651782,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bb99f2d8fd936d5ddc2a657ee986bba7732ad3cd093d0d2a62b0c71fc65769b8",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          44,
-          39,
-          104
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 651782,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1b614cc262e6963e0bf8935e737921da9d957edd004cbc4984a1d31b186584cb",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          44,
-          39,
-          104
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 651782,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:28f426585c53cfbf6eb6eaee90aae8b61f3ae4753c37130deddcda97cc48a4ef",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          44,
-          39,
-          104
-        ],
-        "lookAt": [
-          -1,
-          11,
-          5
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:fe68682f494488f7644672fc6445dc8a4b16d6c8b1a08a0b8e5e5ea89f173e5a",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 651782,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:75b82510a54e8595a5291c1d7891b7a0e5e45926c24df6783107cfdc7510e29e",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -29,
-          32,
-          93
-        ],
-        "lookAt": [
-          -2,
-          11,
-          1
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-        "level": "street",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 664092,
-        "visibleMemberDraws": {
-          "pena.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:af283897350bb2a9e1fc9bb20fb935afb6d7f9c40d6342bba9e5bc7115122625",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -15,
-          5,
-          44
-        ],
-        "lookAt": [
-          -10,
-          8,
-          16
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:549c9847fc51ab781feb866ac0032b2b854c18b5fb9115e49b486eb32027ca91",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-        "level": "street",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 664092,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:eff54059a27addc8506cfbc081636533a057098fdefd2aef05a673610a1cf51c",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -15,
-          5,
-          44
-        ],
-        "lookAt": [
-          -10,
-          8,
-          16
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:fb1b21633ef2eb4130c6b27ecf4f727afecafaa983e8098e3e5dde76977f4f0d",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-        "level": "street",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 664092,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:45b1acd61aaeab3badf03944acfa3b91516031a722d7e42408b60a51dad021e1",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -15,
-          5,
-          44
-        ],
-        "lookAt": [
-          -10,
-          8,
-          16
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:362240b4830faa34a032e6a73fa9043ded1409f59da945333f5df54ce20c7b34",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-        "level": "street",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 664092,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c952a5eaa240bcdbbe772f3f4ada641954ba415a50911d47a8e744d36c090aac",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -15,
-          5,
-          44
-        ],
-        "lookAt": [
-          -10,
-          8,
-          16
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:9e778976875ab4e1aed3c754d77ec0d7d0e7f404044c80a0fe67f2784959f24e",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:3c9a02c181f8473217bed98a32f62de1b6179ac8933ce4cea36549b13624dc43",
-        "level": "street",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 664092,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:15a8dfb890accaa7cc96642e12582a69921d231be78da85f626e8849e8fe8fee",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -29,
-          32,
-          93
-        ],
-        "lookAt": [
-          -2,
-          11,
-          1
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:80fea33355ccb8b46e97cb84b067369fd790be7dbdf77d55e82c8c57fb38fb7e",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:2b109d8cdaaf93e7ad171118298746e4db0c25be00188a43ca2128718fa074c9",
-        "level": "closeup",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 705468,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:41a333e9627de79fbd657d00f7ce167beea42cc5b4b66c5419e48264548d5e3f",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:dfa31a0c9dd79cf7d0d23b1f2e23bdb03b73ccb99261900b03bb0aaff46fd97b",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:b67b4c3b3a1e1e9ac1ae388324b3ca6a90ea3f1b9ed968d15590f93f7878aa95",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:7bed8174eb1dbb83cb814dd4121b1429685a185660ef53f6d1ec10c5cdcf895e",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:32c8d59d3733f37b31d9383c8d9f6102429e9bac7512044052a2e030b5dfe80b",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:0b665b8edeeeb6ad78da951099fd615f3e7bf14387c7fe5b118bc3175ed46767",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:d61352db6c94095f78e3c6083ef1e7c5742c9f5ab5852cb7061110c63628497a",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0e1d9729e35faef30d392834c0c63465295b1a98868470f1430484e0f0255c61",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -29,
-          32,
-          93
-        ],
-        "lookAt": [
-          -2,
-          11,
-          1
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:f93b11b4937bd334d3113a3a533da4462763d2914d565875d46c45488c746890",
       "state": {
         "assetId": "molen.worldgen.structure.pena_palace",
-        "runtimeHash": "sha256:22521443636e1825bbdefed6e8a53c5b5c52087f5289e0cfc74b3c414e1de6fa",
-        "lodHash": "sha256:2b109d8cdaaf93e7ad171118298746e4db0c25be00188a43ca2128718fa074c9",
-        "level": "closeup",
-        "placementId": "pena.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 705468,
-        "visibleMemberDraws": {
-          "pena.palace": 5
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 52157,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/red-convent-and-clock.png",
+      "hash": "sha256:21d74e0d6f4b148486ea17e3f63dd1c2c9012674ecdd01e1311149cc4c3f1a41",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          81,
+          30,
+          -59
+        ],
+        "lookAt": [
+          34,
+          13,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/yellow-dome-and-south-towers.png",
+      "hash": "sha256:4c7b38ad0dba5e5a4d59aa84da6bc67b2c3680b314ac7b1aab0312818038ef61",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          -70,
+          31,
+          -49
+        ],
+        "lookAt": [
+          -27,
+          13,
+          -10
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/azulejo-and-terrace.png",
+      "hash": "sha256:437fb7b1f3b85ee6f74f3cef6e6ce0522cd4a780436cb5cecb9605af181ac622",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          14,
+          8.3,
+          -19
+        ],
+        "lookAt": [
+          0.5,
+          11.3,
+          -8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/courtyard-and-roof-plan.png",
+      "hash": "sha256:c1629e718b3f6146fc678ef359d587fc3634a8516a388e2b6b962f2ef68d52de",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          9,
+          79,
+          39
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-approach-gate.png",
+      "hash": "sha256:1bc5777f070f4f77e0437fb783b7d29ec87031f4ff58967c545651622fd4c5f8",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 114190,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          -1.4,
+          7.7,
+          27
+        ],
+        "lookAt": [
+          -12,
+          8,
+          22.64
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/south-retaining-wall.png",
+      "hash": "sha256:13de7d84b3700f77543c02ecab44fb932c01dfb81b5bd49421ce7cbf2d0a1eaf",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          -76,
+          7,
+          26
+        ],
+        "lookAt": [
+          -34,
+          10,
+          5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pena_palace-skyline.png",
+      "hash": "sha256:90d38c110c754dc6157b7c7773108384e2488388e8f5a949d1bc3084e7138fcc",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          92,
+          53,
+          -99
+        ],
+        "lookAt": [
+          0,
+          12,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pena_palace-district.png",
+      "hash": "sha256:fd561639d86609a2c98f7ec341d4a9c8c93b834f03c7c7d5c761a2f348778b6d",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          92,
+          53,
+          -99
+        ],
+        "lookAt": [
+          0,
+          12,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pena_palace-street.png",
+      "hash": "sha256:fbcef454836334ba9a36d35c25c87e2827955a10af6655c7d0f26158c7b2bff9",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:a04f0cdf4a66d2a778452704fc6eea2e51a37f7d9d77b959232af23dd75bd169",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 72878,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          92,
+          53,
+          -99
+        ],
+        "lookAt": [
+          0,
+          12,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pena_palace-closeup.png",
+      "hash": "sha256:968529589712ba93a6a3229ca42f6adbda78743e5f83a7f3b885d7c783660cfc",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          92,
+          53,
+          -99
+        ],
+        "lookAt": [
+          0,
+          12,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:9e3cfcb425d581eb31238a3728752a2818f9d032823d00eaa8168c4745e2527c",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:1e0d6ebdebc6b2e2a77a9b1fd4e4e6912164790812112d3f8e5e7fb9e99df0eb",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 58397,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:41a333e9627de79fbd657d00f7ce167beea42cc5b4b66c5419e48264548d5e3f",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:3bca79d19747de94acfaa1f20ebf1e5ba02d6242a48720540b6a2211b80e288c",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 60568,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:5733875ef71cb826d4a0dfb4860a2d6f94b46b53951ad76a14f309ef077bc075",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:a04f0cdf4a66d2a778452704fc6eea2e51a37f7d9d77b959232af23dd75bd169",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 72878,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:249781f195e89e3224e24a635a7f6ddc569eaeabf5315714f65467d15de5016e",
+      "state": {
+        "assetId": "molen.worldgen.structure.pena_palace",
+        "runtimeHash": "sha256:f54761470b639395591fecbdc840fe89a380c4dae863e8bb1705dac1bfc3e02d",
+        "lodHash": "sha256:8d949630aba889364bd12ebec849c1fbb61c7792ef493de52c65eb97dc0a8666",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 114258,
+        "groundY": 342,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ey/eyc/pena_palace/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The ochre dome and red tower read at skyline distance. The terraces, two courts, portal and gate remain open. The near tiers add crenellations, twisted columns, carved trim, clock faces and dome ribs."
+  "errors": []
 }

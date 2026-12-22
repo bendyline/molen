@@ -9,6 +9,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.84, metallic: 0 },
@@ -303,6 +305,6 @@ function basilica(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => basilica(out, 0);
-export const buildDistrict = (out) => basilica(out, 1);
-export const buildMaster = (out) => basilica(out, 2);
+export const buildSkyline = layered(outward((out) => basilica(out, 0), { grade: -2 }));
+export const buildDistrict = layered(outward((out) => basilica(out, 1), { grade: -2 }));
+export const buildMaster = layered(outward((out) => basilica(out, 2), { grade: -2 }));

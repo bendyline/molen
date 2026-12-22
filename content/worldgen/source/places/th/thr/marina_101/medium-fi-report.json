@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.marina_101",
-  "sourceHash": "sha256:47b051c85342cbc4ac0f03856bb36fcb599649183119a3d247c894cf93e13cf1",
-  "runtimeHash": "sha256:e4fb449fa470d99674b16d2ec022f9ae5acf9af238c015afbf64217f5a4ba960",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.marina_101",
+    "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51"
+  },
+  "sourceHash": "sha256:312adfb6884b6121c34a38b2cbd2c2fe5b70fdcbd4250d8fb3751c1e3a0ef91f",
+  "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ec233fa071abfca382bea9d78097c272e785e898b5bc4d97ffff736f2a7d615c",
-      "bytes": 73340,
-      "gzipBytes": 9704,
-      "triangles": 734,
-      "cpuBytes": 71940,
-      "gpuBytes": 71940,
+      "hash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
+      "bytes": 73912,
+      "gzipBytes": 9874,
+      "triangles": 739,
+      "cpuBytes": 72512,
+      "gpuBytes": 72512,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:60f657e24e5e5e7b277bd8f1a066ad942cb91c9d52efb00654ae3a0f3d7e1e10",
-      "bytes": 308040,
-      "gzipBytes": 51342,
-      "triangles": 3806,
-      "cpuBytes": 303132,
-      "gpuBytes": 303132,
+      "hash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
+      "bytes": 328208,
+      "gzipBytes": 55844,
+      "triangles": 4000,
+      "cpuBytes": 323304,
+      "gpuBytes": 323304,
       "errorMeters": 1.2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b3350abf1b124a2eca7e484dc752a4ed3438d74b5daed796a45a90e1a473ba7e",
-      "bytes": 1012796,
-      "gzipBytes": 178182,
-      "triangles": 12818,
-      "cpuBytes": 1007868,
-      "gpuBytes": 1007868,
+      "hash": "sha256:58f8f1c6705af44bdde576147c8722b229e47d8b079cdaa10eb5cac151a18210",
+      "bytes": 1095112,
+      "gzipBytes": 191978,
+      "triangles": 13623,
+      "cpuBytes": 1090172,
+      "gpuBytes": 1090172,
       "errorMeters": 0.6,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:48935c248488f1eb477e749d092bc62f6ec01046e62a83f61fac7f771200f3b0",
-      "bytes": 5657532,
-      "gzipBytes": 878438,
-      "triangles": 63994,
-      "cpuBytes": 5652576,
-      "gpuBytes": 5652576,
+      "hash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
+      "bytes": 5671332,
+      "gzipBytes": 882480,
+      "triangles": 64000,
+      "cpuBytes": 5666376,
+      "gpuBytes": 5666376,
       "errorMeters": 0.1,
       "drawCalls": 4
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:543694eca4941517a32f753ff177dcd0c10f5f85306319cfe9e2e9146bdd9a92",
+      "hash": "sha256:d614d3a49c136f32dbcbde81705b9d33e72466e0bab296ab218cf83181548fdf",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -110,19 +127,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3ad741f1655a8efd2627adb3574c45dcda4cff68ad19a994619d9c91de24fb33",
+      "hash": "sha256:8013d14988205a39b919f4e52fc35d32f285e733d625b77ce345a81fa25b1089",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -144,19 +173,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f2488a25df759275bc355251b62705eba213d7e72bba96c0bbbd0660e85c62c7",
+      "hash": "sha256:91cbfc4c7078cdef15e8bab4aa5f0fda913a98ace1283f01b91e90b760c90362",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -178,19 +219,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:aef0dc5ddbb9f6f5ad2931f2f7dcefeb927648791ce976866b1c433029ee6eac",
+      "hash": "sha256:ab2989e2fc87b611f4a456f3709878ac1394dfb8d9f30418bc7f8b3c9443f6aa",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -212,19 +265,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1d935e98fdb80a18c0c87d2402dbb90e4be2438cfd3d63b64d4619aad9cfe09b",
+      "hash": "sha256:f6041b28b58624b7c21e86313413dad51ba2d77d57487d1d94f662d0fa57fff1",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -246,19 +311,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b2ac7f35406a8ceafae539b121b8dbd74083fc7e4dd79a76d8762dcd60c6b152",
+      "hash": "sha256:ceff77b9fd163b84e0fd46eb749487512acce16144e7923cf98d9eecde993454",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -280,19 +357,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:aff6aad1014eb4bafa2962bfde162a36a616be874b34c0c13aa479b57de36bb8",
+      "hash": "sha256:3bf1ab2952b646959393790a9297983297f9297a931b1eb96d4a74aef440666d",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -314,19 +403,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3290ca105faf4bb9f4dfbc70c3f5e01f7fe60267ff4cbeeb0048e2f9d3754624",
+      "hash": "sha256:267b6793842e14aa6050eebd64316f013ac44ccbbe721e0086a70ae59c7aeb04",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -348,19 +449,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:acc85b0606840f2e920d4ef8e248536a98e21c1787b3ab0cfa35a7c919e70dd0",
+      "hash": "sha256:3969a53629c8901e4a09dd6cf1a631a19c20831f081f91b63e5b0cbe097a93c7",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -382,19 +495,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3d402f5b66c018d2e4a18b6ed6f7f69f1b7ed8507373060316c8f9a54eab5f0d",
+      "hash": "sha256:1a2afb02af7294b26bffbc073c4005b08a8a009269b388c14ea038e76d8cc495",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -416,19 +541,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e92ac6fc5fdf6e9494e09a4d278ada2821511bf446b413c095c91154dcf60137",
+      "hash": "sha256:ab976ae497add3508fdaea25aa1e9e645dd53c27099f9c499f46d61027d46eaf",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -450,19 +587,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9424422a22ba7493d91e444962ee2b7fba60553307c6463c5c780116fc3ca556",
+      "hash": "sha256:96d660b85539ba10afa57ba69e19c91d4f69c887b4ac86774e5eb47db1601931",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -484,19 +633,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b2e8c9635409335ac24aa550e675802f04a18f8b8c933d1082be7c56fd2fe5cd",
+      "hash": "sha256:492bedf473e6d155cace6042bbeb5621c4eaeacdacb8488e9a881eb2eb756232",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 736,
+        "triangles": 741,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -518,19 +679,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sea-panorama-lifts.png",
-      "hash": "sha256:c39ef5892086b22d64a2acc6c2b2181bfd0a5997e5d58783bd688706131cd1fc",
+      "hash": "sha256:5b598e10be1053b00f6808978bc44c07b359364c10ea8dfc7d8f361b386deb83",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -552,19 +725,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-lift-bracing.png",
-      "hash": "sha256:2d64aa427bcefa31802e03351970ca7baa2c9ed7f318027d7460f804cb0a247a",
+      "hash": "sha256:df51b4f746110d32a4d0af87a951e4cc294410f5abb78263141d5233c80d6220",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -586,19 +771,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/recessed-window-piers.png",
-      "hash": "sha256:3e9c6f760b0fcf794d0684a1fdf1a9aff2a4d10e6a87dedd570fb315c839b5cd",
+      "hash": "sha256:0bfe089cc2754051e60ffd118ab313a1503c92fad4c4bb5bde83aea51bffc8eb",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 70178,
+        "triangles": 70184,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -620,19 +817,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/flared-light-dishes.png",
-      "hash": "sha256:0ae9560aa87727ed19eac99f597145108ff473d15ba9ae5c4fa5521331d9252a",
+      "hash": "sha256:e3a2c6c69c82c7a40bedff32c0f681b399b28cb99e53acc94fefc088bd6e697d",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -654,19 +863,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-aluminum-wings.png",
-      "hash": "sha256:c43b1f5f6e56b18220bcd9645beed50b9f80c26e99e4d74d45f0a28787d58b36",
+      "hash": "sha256:bea5e50ecef7d6c28e2b8f85fb5c835870496d12a035ebe680c8f70942d9fed3",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -688,19 +909,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-point-blue-crown.png",
-      "hash": "sha256:17ddbc12274f4517829fb182eebb6ac964dedf2579a2a3688c47f3d0f3bcf8ca",
+      "hash": "sha256:70c7dae527a7e8f609d950b3a5054c60b15b078688a4142480f8b8f6ca129731",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -722,19 +955,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-panel-shoulders.png",
-      "hash": "sha256:c84ce91f00b6db83a139e543ea4c4c491ec46b702d1c11dbb0296fc13372c6e3",
+      "hash": "sha256:858b70fcf67b236dfcec262b9c8d97a0b31d573cdf3673730d7a2fbbff53a534",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -756,19 +1001,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-cruciform-slot.png",
-      "hash": "sha256:f0cd82d78564cab079a5b7a8b2acb587c798fc7dcea05aa50edc780e71591c38",
+      "hash": "sha256:3d6eccfdcf9d5b5a7a86ae0693c766e3c45f6b60ed5ce8ec4776eca069439d0e",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -790,19 +1047,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-podium.png",
-      "hash": "sha256:e6b2355ba854f161bdfa5013f4da40d0f041929957d8683e151da94502ef1874",
+      "hash": "sha256:e615e96002c5c178522ca659c820fc4f5386e6d63eaf29e00ae6bc92d65f657d",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -824,19 +1093,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-entry.png",
-      "hash": "sha256:0293b20368517b293c0536d463bb82d71bdf586fdddeca7d704fd2ab518f0cb8",
+      "hash": "sha256:d1a215199100b40e434f0dbc3115d7d84fd141172529213e38edf39f704060a0",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -858,19 +1139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-marina-silhouette.png",
-      "hash": "sha256:6d4f74315860c215a4785323597f2fb78e8598ea0b1ce83414e55ca3354f9c91",
+      "hash": "sha256:c37e13df23e4263a12d0d389b1b19185104aab0127fb626d11283f2d3efa6103",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -892,19 +1185,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reviewed-marina101.png",
-      "hash": "sha256:7b4683050ff938921651ac591f74d8ae4df408a734bf85eb276718be129e46f8",
+      "hash": "sha256:e0d0c90e1840b00dd424a4a0ab7f4cc0781dd6b7a3023584848d8ab3fcbdc209",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -926,19 +1231,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-marina101-skyline.png",
-      "hash": "sha256:95b329f3fe41bae2fa6309479612689ae00d8b17b5206e286b76fdd35ef14263",
+      "hash": "sha256:3bfab8f32f2def29b5d01807dcb330d01083a78d640dc1caefb64a53040d416b",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -960,19 +1277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-marina101-district.png",
-      "hash": "sha256:3c0fdae8a5ae5e44d9b883b171b1f3b06fb591f1682c6e1dc2928d008616a1f6",
+      "hash": "sha256:89cc8bda777a96b9f3eecfb690dfd6a7838d3c38934b627d97f7877e44974c06",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -994,19 +1323,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-marina101-street.png",
-      "hash": "sha256:e66fa5e7d5cbd8ec7d3ae68ffe7adaaa23c60c6512f14b0c3d7c0f3f13e31ef1",
+      "hash": "sha256:5e397da63a50eab7ae021ebb7937c4ce90610af0b0330a353924c051921347bd",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:58f8f1c6705af44bdde576147c8722b229e47d8b079cdaa10eb5cac151a18210",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19070,
+        "triangles": 19875,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1028,19 +1369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-marina101-closeup.png",
-      "hash": "sha256:7b4683050ff938921651ac591f74d8ae4df408a734bf85eb276718be129e46f8",
+      "hash": "sha256:e0d0c90e1840b00dd424a4a0ab7f4cc0781dd6b7a3023584848d8ab3fcbdc209",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1062,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-four-tip-crown.png",
-      "hash": "sha256:9ddfc191c7ca5b2d9f37d8366cff6fd794ee4a7e7994bbec7929fca1b2f5be45",
+      "hash": "sha256:a5832047b3d331af2cb771ccdd371d1eb5353505ae65fd179c0b24a195543ead",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 3750,
+        "triangles": 3954,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1096,19 +1461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-sea-lift.png",
-      "hash": "sha256:da70f48d915b310beabe61cc30f3d1631901ed74927d01d7a3af6246c3b9c2d1",
+      "hash": "sha256:1eda6ee38ea50a5afe42d4b7484e1cc8ee349eb8690a4269b4b5b599494dd583",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:58f8f1c6705af44bdde576147c8722b229e47d8b079cdaa10eb5cac151a18210",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 12762,
+        "triangles": 13567,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1130,19 +1507,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-crown-folds.png",
-      "hash": "sha256:c84ce91f00b6db83a139e543ea4c4c491ec46b702d1c11dbb0296fc13372c6e3",
+      "hash": "sha256:858b70fcf67b236dfcec262b9c8d97a0b31d573cdf3673730d7a2fbbff53a534",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 63938,
+        "triangles": 63944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1164,19 +1553,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e0fc89b9cb96622c6561cec07d65565b8da93b5b301b6ce83ebfec447022a380",
+      "hash": "sha256:ec9abde46aa70cd3e3f5a80c57427d3dc7193fd0913407aad358197cbd6068c5",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:63907e98403d949d8786c36f937a44aafeb67a27e5d413b58e236efdf36149bc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6976,
+        "triangles": 6981,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1198,19 +1599,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b2ac7f35406a8ceafae539b121b8dbd74083fc7e4dd79a76d8762dcd60c6b152",
+      "hash": "sha256:ceff77b9fd163b84e0fd46eb749487512acce16144e7923cf98d9eecde993454",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:687b47e4d800384050b683765fd0d2814d2c684e0895a5382ce7fe48c2e25cc2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 10058,
+        "triangles": 10252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1232,19 +1645,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0c5200feefb6bb3f73a3531c2193ccdbaba84438a9bd1146b201a82c96f1697b",
+      "hash": "sha256:8e77ffa8de26b3b6f40e6ccc5d51220ebec5173bfd4669613c17689cb0912e29",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:58f8f1c6705af44bdde576147c8722b229e47d8b079cdaa10eb5cac151a18210",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19070,
+        "triangles": 19875,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1266,19 +1691,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a41a96b7c339536147ccb94fdec27362e447635da83c1eebfca64672dbabc639",
+      "hash": "sha256:7770d09357b3322bc73fe4aadfe7dcf3fcc809adabba351a2ba136111dee1db5",
       "state": {
+        "assetId": "molen.worldgen.structure.marina_101",
+        "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
+        "lodHash": "sha256:679bcf285409cc073199602ec36c91a342aadd54ee0fa3879aefd4bbc48c0c8d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 70246,
+        "triangles": 70252,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1300,7 +1737,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

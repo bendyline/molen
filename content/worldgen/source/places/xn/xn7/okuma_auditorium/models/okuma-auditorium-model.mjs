@@ -12,6 +12,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -531,10 +532,10 @@ function buildLevel(out, lod) {
   auditorium(out, lod);
   clockTower(out, lod);
 }
-export const okumaSkyline = (out) => buildLevel(out, 0);
-export const okumaDistrict = (out) => buildLevel(out, 1);
-export const okumaStreet = (out) => buildLevel(out, 2);
-export const okumaCloseup = (out) => buildLevel(out, 3);
+export const okumaSkyline = outward((out) => buildLevel(out, 0), { grade: -3 });
+export const okumaDistrict = outward((out) => buildLevel(out, 1), { grade: -3 });
+export const okumaStreet = outward((out) => buildLevel(out, 2), { grade: -3 });
+export const okumaCloseup = outward((out) => buildLevel(out, 3), { grade: -3 });
 
 const recipe = 'okuma-auditorium-model.mjs',
   camera = [-51, 33, 72],

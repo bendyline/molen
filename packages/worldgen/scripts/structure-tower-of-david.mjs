@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -526,15 +527,17 @@ function build(o, _f, d = 3) {
   tower(o, p.northwestTower, 12, 21, d);
   tower(o, p.northeastTower, 12, 18, d);
   tower(o, p.southwestTower, 12, 17, d);
-  tower(o, p.southeastTower, 12, 16, d);
+  // Its first plan point lies beyond the corner where the curtain turns in: taken along, the platform
+  // hung out over the ground in front of the wall.
+  tower(o, p.southeastTower.slice(1), 12, 16, d);
   minaret(o, d);
   ruins(o, d);
   stairs(o, d);
 }
-export const citadelSkyline = (o, f) => build(o, f, 0),
-  citadelDistrict = (o, f) => build(o, f, 1),
-  citadelStreet = (o, f) => build(o, f, 2),
-  citadelCloseup = (o, f) => build(o, f, 3);
+export const citadelSkyline = outward((o, f) => build(o, f, 0)),
+  citadelDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  citadelStreet = outward((o, f) => build(o, f, 2)),
+  citadelCloseup = outward((o, f) => build(o, f, 3));
 export const citadelModel = {
   id: 'tower_of_david',
   key: 'tower_of_david',
@@ -543,7 +546,7 @@ export const citadelModel = {
   title: 'Tower of David, Jerusalem Citadel',
   category: 'fortress',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-180, 110, 185],

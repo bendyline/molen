@@ -14,4 +14,4 @@ The named footprint is mapped. Roof heights, auditorium roof profile, minor bric
 
 The original stage and dome are inside the building. This exterior includes rear service massing and the restored street canopy. Interior finishes and adjacent venue buildings remain outside scope.
 
-Build: `node content/worldgen/source/places/cb/cbf/metropolitan_theatre_winnipeg/models/generate-metropolitan-theatre-winnipeg.mjs`. Add `--check` to verify exact regeneration. 5508 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/cb/cbf/metropolitan_theatre_winnipeg/models/generate-metropolitan-theatre-winnipeg.mjs`. Add `--check` to verify exact regeneration. 5929 triangles; 6 materials; no embedded photographs.

@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.abbey_of_saint_martin_du_canigou",
-  "inputHash": "sha256:4da35ad88eb63745c2c346fad1263b38e3036d4b6cca1db030e11bc3182b8136",
-  "sourceHash": "sha256:fbdb0d9ced9bbc6d5b1e7786669746f9773e0506d35ee34993d248569cf6be86",
-  "runtimeHash": "sha256:e9311ce90fcdd8384027b788fc3d6ad42324b07d503ed6432b0177dd0568e422",
+  "inputHash": "sha256:8df8b10d51cf1fa98fabdf881c1c2acfb7f738ba99e1a2637807502a986d9ae2",
+  "sourceHash": "sha256:485a02bf858be0059d6363591b986c43c46f3645f64107ef4aa53fb1c9858588",
+  "runtimeHash": "sha256:255094ff07d95b55a72cb32f17e5bb1da906ffc03b41cfbf8ed4df70df3e3d77",
   "reviewGroundY": -0.08,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:e9113cd0f6b8ed56efa38976d3a33d1a02127acbee8bff51c820cd6edccff0a8",
   "footprintLabel": "Wholeabbey26outer/4courtyard+8attachedannex;no monastery-property parcel extrusion",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:d03c034dfe046fea9754087ea14f99107d09b5d1b2790e8ed7f8b88e4350d387",
@@ -38,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:86646b34a78a3565d5bf5e3f821779c8e7269972afb369988dca0545ec89ce49",
+      "hash": "sha256:02ddb72fc00b5642a31b023fba22644cadb1b0495f0a6f3c15e26a7e34c9a901",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -54,26 +54,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -101,19 +101,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:26b34ce139b1fe5450ec129dd32674ec4dc1d3ffe9764d0cfe331c89f8a3845f",
+      "hash": "sha256:fff74ee45af012f29e49a67c01151120d19d08b8710084fd63c7613cc546c4dd",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -129,26 +147,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -176,19 +194,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:53cc71932439f7ba7cfb344546c75da0c033ba9a5a313c5f1ac92690c611585c",
+      "hash": "sha256:bbea4c59d722379ddf14482f8ae68675c93f17524fb9db9fef78fa219e421a0e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -204,26 +240,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -251,19 +287,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b67d9bcc0c665b5fad3d0badda0038d77acf0d8570a31b5f587398d9d98d282c",
+      "hash": "sha256:34b45cc920c49e5831056dedd54fbb8cb9da79a2d6b819753f14f9caadcb3348",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -279,26 +333,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -326,19 +380,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/whole-restored-abbey-tower-cloister-wings-and-attached-annex.png",
-      "hash": "sha256:b9671ccf190cdddd6754044f1cf16fd49837ecee4701f2fe2407c42095e87125",
+      "hash": "sha256:33c5a18cb238ca29d57bdef415e9f57dc7e704115a395a1d3e2f98bda715dc4c",
       "camera": {
         "name": "whole-restored-abbey-tower-cloister-wings-and-attached-annex",
         "position": [
@@ -364,26 +436,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -411,19 +483,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/crenellated-open-bell-tower-and-four-apsidal-east-end.png",
-      "hash": "sha256:27e042d8aa6654f65f081f727a7f5b0dd20da851283b766a4740545c8eb031fd",
+      "hash": "sha256:f5d5565a45d9e7f751f3067e3cbc97ca1946ab3a810adf125f253cfd1565bc49",
       "camera": {
         "name": "crenellated-open-bell-tower-and-four-apsidal-east-end",
         "position": [
@@ -448,26 +538,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -495,19 +585,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/true-trapezoidal-court-and-open-marble-column-arcades.png",
-      "hash": "sha256:7cb845fc863712a57ab2e76862cf0c3c290e06690a31923b3ad68af53159d958",
+      "hash": "sha256:5aad0e5842632a0144b7b0c6e6c61f8b918b57db8d6dc6cd1ac38b3b761d4a54",
       "camera": {
         "name": "true-trapezoidal-court-and-open-marble-column-arcades",
         "position": [
@@ -532,26 +640,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -579,19 +687,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/three-slate-dormers-lower-annex-and-intrinsic-cliff-buttresses.png",
-      "hash": "sha256:41bc1eb19392f5238d2816d3239081cba9fa42fd924090b56d6269469e10f683",
+      "hash": "sha256:7a554d13ca633e60147b1b48e375034dafd45aac821b81f39996cbcceb718e05",
       "camera": {
         "name": "three-slate-dormers-lower-annex-and-intrinsic-cliff-buttresses",
         "position": [
@@ -616,26 +742,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -663,19 +789,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:07c7e696874ebe9066c35b716b92d233d03e34d706100572059b2cb62ef05b15",
+      "hash": "sha256:a15c3e1c65ff5c98a5d310e88d2854f91d99a7cff2648f27fd24b0cca016e905",
       "camera": {
         "name": "placement",
         "placement": true
@@ -691,26 +835,26 @@
         ],
         "heading": 1.3684257688944645,
         "meshes": 6,
-        "triangles": 9368,
+        "triangles": 10804,
         "bounds": {
           "min": [
-            -34.74929882163126,
+            -32.91854343371739,
             0,
-            -33.51598970541863
+            -28.59365444489711
           ],
           "max": [
-            60.86962764428755,
+            58.41789565401339,
             28.299999237060547,
-            36.86821640134719
+            22.5806457438505
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "f2186ec2-07c2-42ed-b4ce-6db056aefabe",
-          "worldgen:matgraph:molen.worldgen.material.slate": "7cbe12af-ead5-4d93-8256-701e67a45a58",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "8bddd31c-c4cc-46bb-99eb-0b59f059c277",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "c1065979-6b51-4082-85e3-4c687ed8c90f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "567d2c23-cf35-41c3-a361-fe7c9c694ce1"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "57114e82-ef94-4511-b01a-8ec31574fe39",
+          "worldgen:matgraph:molen.worldgen.material.slate": "502ce7f0-4730-4fe4-bfec-52bc43cdd82b",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "fa1de352-0827-4ff8-adec-d296cca7ec1b",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "4e5d3f41-805c-4201-b80f-e516eb0c4555",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "5539da02-5c01-46d6-a808-7d1995d0cf0f"
         },
         "loads": [
           "molen.worldgen.structure.abbey_of_saint_martin_du_canigou"
@@ -738,14 +882,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 9370
+        "renderedTriangles": 10806
       }
     }
   ],

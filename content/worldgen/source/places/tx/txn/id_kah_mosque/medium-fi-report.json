@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.id_kah_mosque",
-  "sourceHash": "sha256:646d9e506bb13b677f3f5325ef44eaf53ac31af0d3c0764d2dc042e12808dbfd",
-  "runtimeHash": "sha256:b0f849cf38e12915fb0845f6cb8e21c689280c91eaabbbe5bfa5fa14b92b1702",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.id_kah_mosque",
+    "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507"
+  },
+  "sourceHash": "sha256:f0a8027fa402cc1a62276d4697e22607a3e8354cb65ecd1f1af34afae483e72f",
+  "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 3362,
+  "neighborTriangles": 5522,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d176785cb3153c363f6e38f86e7493d2d35a7e6cd9d25cb2124131defdeff492",
-      "bytes": 85740,
-      "gzipBytes": 15022,
-      "triangles": 918,
-      "cpuBytes": 84312,
-      "gpuBytes": 84312,
+      "hash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
+      "bytes": 92664,
+      "gzipBytes": 16378,
+      "triangles": 968,
+      "cpuBytes": 91236,
+      "gpuBytes": 91236,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a1f6919eb9a62d45a1348f48c5af4869da853c1403698039f2ab098ae09699e1",
-      "bytes": 201092,
-      "gzipBytes": 49126,
-      "triangles": 2385,
-      "cpuBytes": 192440,
-      "gpuBytes": 192440,
+      "hash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
+      "bytes": 272124,
+      "gzipBytes": 64272,
+      "triangles": 3205,
+      "cpuBytes": 263460,
+      "gpuBytes": 263460,
       "errorMeters": 1.1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:978f928b5c2bdda79e38b7c002952369dc166f7c9bc64ca8abb89f36fdef1c09",
-      "bytes": 720032,
-      "gzipBytes": 159850,
-      "triangles": 7781,
-      "cpuBytes": 711320,
-      "gpuBytes": 711320,
+      "hash": "sha256:8ee6a39d512794f896c46e30a998d22c84c61eabc105d907f6dfbc5fd27565a3",
+      "bytes": 799036,
+      "gzipBytes": 175328,
+      "triangles": 8683,
+      "cpuBytes": 790324,
+      "gpuBytes": 790324,
       "errorMeters": 0.45,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5db4649c7080a0c2a8ed50d722c393216bddd373a21dc6840fff08815d2ba5a4",
-      "bytes": 859492,
-      "gzipBytes": 183154,
-      "triangles": 9429,
-      "cpuBytes": 850772,
-      "gpuBytes": 850772,
+      "hash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
+      "bytes": 951988,
+      "gzipBytes": 201588,
+      "triangles": 10462,
+      "cpuBytes": 943268,
+      "gpuBytes": 943268,
       "errorMeters": 0.22,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e129cd53f3a7015b451a957461c4ff97c1cdcc973f7cc8053323a5dd30dd800b",
+      "hash": "sha256:b7877207131faee5c461ec0b7c133100e42f1cb8c39296dc1998f6e6c8ef0324",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -114,8 +131,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -128,20 +145,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1b92ca7e403fd0be18bc0186df66cc8d71a6a2d6bf033346607ed3e1f7376cda",
+      "hash": "sha256:3762ecb1e60b87289800a1fe89ce35d0e76547db793c757493d2c93114408221",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -158,8 +197,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -172,20 +211,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e54b3095add3c10e4f9ffde6fe0c223b761b161bdd16ecae2994b92f4e8b20ac",
+      "hash": "sha256:7f1e7a2a537b66a8a039eae01440c97a1519112f33fda4fea53ea39ed7355d16",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -202,8 +263,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -216,20 +277,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8dcb937dcc820efb62b19a2316c22d05cf27db3e962c55b9c499f8b885cd9d71",
+      "hash": "sha256:56672c49a48720ad2a468543c52abc67bb1497ec5d721f724fae4b1fa5512d6a",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -246,8 +329,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -260,20 +343,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d8fbe14bc39817578b30b999d9163f3224a7004914b6f9dff06fb0f738db16c7",
+      "hash": "sha256:0a368868eb3fe6a6fb13186cbc7441c62bea34a5676ed118435bc14a523df40c",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -290,8 +395,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -304,20 +409,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:94c7e270c83dc42d788b30afe88d0ce9d25f8fc3d196a4101e6876b0142e0b93",
+      "hash": "sha256:f4b26a3c94a9e456ef71e0eb2b05a395f74acdc041515b7e1e23d88c0e0600f4",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -334,8 +461,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -348,20 +475,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7a0d905f328554559d47ae8363e718e68f5f2b392a1af5442ef9947ae87be369",
+      "hash": "sha256:54e7e3833b0b8cb469e826e308c677179cccde31a3ffd08bac243fd33d4c844e",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -378,8 +527,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -392,20 +541,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:243cd9bbf5e40cf8c9d9dec5aa6962f10a7c75a493fdafef4a869172030026d1",
+      "hash": "sha256:7a15348442f2891a24a0dc0ab50ccb5993e95c09991c2863acd308a93eee3e6d",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -422,8 +593,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -436,20 +607,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:020a45c48b6c729f1497f61c16758dd203ff7b7f27fbd6c146352965d605ce58",
+      "hash": "sha256:d7d63fffc231fa7063338cd9d5198816b959c1fff9abd587ffe36955f47b290c",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -466,8 +659,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -480,20 +673,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:66920989adf01c6128cf1e1f5e52631d63ff2cd63394d4251d1cfc3ead68d1cb",
+      "hash": "sha256:844e14ca7c9942c6b63730402bad203f87c7ca5b4c8bcbad7a9fef55a3c48eb2",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -510,8 +725,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -524,20 +739,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:750b293e407fdfc0f34a1145eceb7cb3256649abec71fc6bdae5d385a17bad5c",
+      "hash": "sha256:6e596b66acca1fa98716475a9b2b05ebf6bee3dc20f6c75f03999f28b742e907",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -554,8 +791,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -568,20 +805,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0832940c3ff15f9416ff0f4434e35fcbc14631ac3e5f119b1cc1413083b67de7",
+      "hash": "sha256:96c87075c4770940b08235d5ce65e4ab237c2632d27496da776edfda22871905",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -598,8 +857,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -612,20 +871,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4839a210858e3161a4964fc30c7666b6eaa08a87e8584ce0e1f2acfd36643fe1",
+      "hash": "sha256:0ccb5690ef238048e1ebd0537387488c741a8241b631fc1ea7004c5ba75a9b96",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21720,
+        "triangles": 21823,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -642,8 +923,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -656,20 +937,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/yellow-gateway-and-open-passage.png",
-      "hash": "sha256:79765a01f137e0fa1d847fb705ad5074d0b8cb7a52c03ea8c75cd463cce109b1",
+      "hash": "sha256:e63cad155f726946d9a1a5371da97937d4025a44c57fe04d6cb81a88ad3af304",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -686,8 +989,8 @@
           22.413615658018962
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -700,20 +1003,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/white-blind-niche-and-tile-bands.png",
-      "hash": "sha256:20e91001ac8d8bef458419527b8890ecaf4ea54afa5a12f69a13bfcb73c19d14",
+      "hash": "sha256:b6d6398fae26013309529ba6c1f4065017ddc3213058f799200e0f129112c414",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -730,8 +1055,8 @@
           12.413615658018962
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -744,20 +1069,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-minaret-lanterns.png",
-      "hash": "sha256:54720a53dc268c2f2cb67e5dc07a1f40635d92472f3fe8247e0e997d8713c90c",
+      "hash": "sha256:1f07bb88d0dc9d68b8068b6e63b4d2745d29080618ba4f9b4616993a4ce92b7f",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -774,8 +1121,8 @@
           34.41361565801896
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -788,20 +1135,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/green-veranda-columns.png",
-      "hash": "sha256:ba29eac19bcc785e130060dced78eb4a99f9d3fe707c83b539f6fd8039ff4d75",
+      "hash": "sha256:bbf965e018a26025bc68fe01cb35be05968e2ced06c79ee10e23c61250484b53",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33353,
+        "triangles": 36475,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -818,8 +1187,8 @@
           35
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -832,20 +1201,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/white-beams-and-brackets.png",
-      "hash": "sha256:d1bd41a5374820ddb860a925e07d805577e833ce177b6206281e0e0a8fc2f6db",
+      "hash": "sha256:c151e7875608d5d7894dede8a2fc7935223e4f764ece7e0448a70da1b74af7c4",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33353,
+        "triangles": 36475,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -862,8 +1253,8 @@
           18
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -876,20 +1267,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/irregular-ring-and-open-courtyard.png",
-      "hash": "sha256:4ee2eb5fd94bc7efa1ac997914e471b83c3b177149e9c78423d6717f2894b542",
+      "hash": "sha256:96c17d0035ba3821160f256a288aa563fcc98192b805eff14a5c068fb86d89bb",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -906,8 +1319,8 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -920,20 +1333,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-idkah-skyline.png",
-      "hash": "sha256:7096b953bbe42a098471d6932e20bc3cc2a3377f4693d3b5ddd7acc94756a392",
+      "hash": "sha256:f39b80eddd8e421f10f3de7c520cec96cc52cb04e4673f60f664d9a885e1f012",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -950,8 +1385,8 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -964,20 +1399,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-idkah-district.png",
-      "hash": "sha256:7237610bac771e4a9a96413c942f911d5800a7781346245fdff4233446d4ab4f",
+      "hash": "sha256:525c1c56019fc1c7d25b2a26ff0138cec75052eaea93d4bfd7e409044f6c34e8",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -994,8 +1451,8 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1008,20 +1465,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-idkah-street.png",
-      "hash": "sha256:4ae99c687697bb98af4b81da292bcf19a59a6910cd2bd8d75cf30a24a73c983d",
+      "hash": "sha256:73e4bd4573f63f115fa2477ab8c454ddaa80e74f7b447915ae6412a835466e21",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:8ee6a39d512794f896c46e30a998d22c84c61eabc105d907f6dfbc5fd27565a3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31945,
+        "triangles": 35060,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1038,8 +1517,8 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1052,20 +1531,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-idkah-closeup.png",
-      "hash": "sha256:8dc58395cf5e0be582bfdf6dca48b5498d81b41ec86a0946fe14c5fb9cdd35c7",
+      "hash": "sha256:8d9946cf343a81df8105be334decf2e7fcdf84182f4061853d9c5f7d5efcfa99",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1082,8 +1583,8 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1096,20 +1597,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9e8410861591b4ba6602481007af9bc765bdc820ba3e9e93e466373800a68f9f",
+      "hash": "sha256:a2bc00133e542e12fc24bb61662cf0a69d0c7a7faf98d70982c2996a133b8cef",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25082,
+        "triangles": 27345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1126,8 +1649,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1140,20 +1663,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:94c7e270c83dc42d788b30afe88d0ce9d25f8fc3d196a4101e6876b0142e0b93",
+      "hash": "sha256:f4b26a3c94a9e456ef71e0eb2b05a395f74acdc041515b7e1e23d88c0e0600f4",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 26549,
+        "triangles": 29582,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1170,8 +1715,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1184,20 +1729,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:89ec37dc462977562cabda773fe3ad629c0a3d20ba92f0acda4a7d17a19876c1",
+      "hash": "sha256:43ba6ce1569cdb377329d7149e953b9e435ed151b76f1a739420591073c0005a",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:8ee6a39d512794f896c46e30a998d22c84c61eabc105d907f6dfbc5fd27565a3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31945,
+        "triangles": 35060,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1214,8 +1781,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1228,20 +1795,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e56f50e2987318551f1fab69aa65da72e862b17438d5c2b5cac3f61efedb8051",
+      "hash": "sha256:17466cd02396b58b5a23ac5390083b052e22f1942a0a77b0cbc934ef6ae53349",
       "state": {
+        "assetId": "molen.worldgen.structure.id_kah_mosque",
+        "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+        "lodHash": "sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33593,
+        "triangles": 36839,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tx/txn/id_kah_mosque/terrain-review.terrain.json",
@@ -1258,8 +1847,8 @@
           2.3441
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.brick_glazed": 1,
@@ -1272,8 +1861,27 @@
         },
         "neighborStyle": "molen.worldgen.regional.arid.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          5.8286,
+          9.9197,
+          2.3441
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 48,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 4,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

@@ -351,6 +351,134 @@
   ],
   "reviewStatus": "source-geometry; current renders and geographic fit require review",
   "fidelityTarget": "maximum",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eys/puente_romano/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.35
+      },
+      "marking": {
+        "slot": "trim",
+        "localRef": "palette:#fffeff",
+        "name": "lamp-and-shrine-panels",
+        "roughness": 0.87,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.35
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#fffeff",
+            "name": "lamp-and-shrine-panels",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.35
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#fffeff",
+            "name": "lamp-and-shrine-panels",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.35
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#fffeff",
+            "name": "lamp-and-shrine-panels",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
   "fidelityStatus": "pending",
   "limitations": [
     "Exterior reconstruction, with individually mapped unequal pier plans and photo-scaled vault profiles, heights and masonry. It is not a construction survey.",

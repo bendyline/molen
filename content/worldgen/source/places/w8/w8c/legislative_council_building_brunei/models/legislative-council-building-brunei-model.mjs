@@ -20,6 +20,7 @@ import {
   surface,
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -355,10 +356,10 @@ function build(out, lod) {
   drumFront(out, lod);
   entrance(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered((out) => build(out, 0));
+export const district = layered((out) => build(out, 1));
+export const street = layered((out) => build(out, 2));
+export const closeup = layered((out) => build(out, 3));
 
 const recipe = 'legislative-council-building-brunei-model.mjs';
 const camera = [156, 73, 188],

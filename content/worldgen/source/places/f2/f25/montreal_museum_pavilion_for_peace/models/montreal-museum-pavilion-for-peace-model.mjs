@@ -16,6 +16,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   pane: surface('window', 'window_grid', 0.58, 0.04),
@@ -174,5 +175,5 @@ export const { model, skyline, district, street, closeup } = pavilion(
     brief:
       'The six-level Pavilion for Peace with two glazed volumes, offset upper form and an aluminum-strip veil on Bishop Street.',
   },
-  draw,
+  outward(draw),
 );

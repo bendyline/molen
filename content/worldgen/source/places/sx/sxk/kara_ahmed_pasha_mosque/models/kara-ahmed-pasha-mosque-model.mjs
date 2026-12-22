@@ -19,6 +19,10 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -739,10 +743,10 @@ function build(out, lod) {
   fountain(out, lod);
   minaret(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered((out) => build(out, 0), { over: LAYERS });
+export const district = layered((out) => build(out, 1), { over: LAYERS });
+export const street = layered((out) => build(out, 2), { over: LAYERS });
+export const closeup = layered((out) => build(out, 3), { over: LAYERS });
 const recipe = 'kara-ahmed-pasha-mosque-model.mjs',
   camera = [48, 27, 76],
   lookAt = [-1.3, 8.1, 15.4];

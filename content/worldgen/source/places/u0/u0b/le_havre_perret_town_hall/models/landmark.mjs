@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surface = (slot, graph) => ({ slot, graph, roughness: 0.87, tint: 'multiply' });
 export const surfaces = {
@@ -308,8 +309,8 @@ function build(out, tier) {
   hall(out, tier);
   tower(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

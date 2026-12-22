@@ -31,4 +31,4 @@ Four terrace heights and individual minor alterations are photo/provider interpr
 
 Bulk photographs and measured drawing TIFFs remain in local evidence; original geometry/palette only, no copied photographic pixels. Review captures and source/runtime validation must be current before completion annotations.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=el_morro`. Add `--check` to verify exact regeneration. 29200 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=el_morro`. Add `--check` to verify exact regeneration. 29424 triangles; 6 materials; no embedded photographs.

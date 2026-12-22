@@ -21,6 +21,6 @@ The own mapped footprint and historic façade orientation set the placement. The
 
 Run node content/worldgen/source/places/u3/u35/ksiaz-palm-services/models/generate-ksiaz-palm-services.mjs --ids=KSI_L04 (or --check).
 
-2757 triangles;335008 source bytes;7 merged material groups. Six shared graphs for plaster, tile, rubble, sandstone, brick and timber use metric UVs and linear palette tints. Flat muted glazing adds one material. Runtime LODs are separate generated outputs.
+3219 triangles;390452 source bytes;7 merged material groups. Six shared graphs for plaster, tile, rubble, sandstone, brick and timber use metric UVs and linear palette tints. Flat muted glazing adds one material. Runtime LODs are separate generated outputs.
 
-Source hash: sha256:a3bba0f771b03c473c30a4ed84a4bc3b14006dcc35feba6db3fae0deb6e4df49
+Source hash: sha256:2993b19087fe60099993f05e6277b180115602ad0c333570c609aa637e165b71

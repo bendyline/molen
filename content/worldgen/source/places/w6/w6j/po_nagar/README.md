@@ -18,7 +18,7 @@ Deterministic specific Po Nagar complex from four mapped tower envelopes and the
 
 ## Model and axes
 
-7,872 triangles; 23,616 vertices; 4 material groups; 947,588 bytes. Native bounds: -31.375, -3.839, -21.722 to 34.189, 22.805, 11.982. Source hash: `sha256:7b30cb9c19388271f2acc981825d084cba2ac104164b98804f71a424367f3fa4`.
+8,169 triangles; 24,507 vertices; 4 material groups; 983,228 bytes. Native bounds: -31.375, -3.839, -21.722 to 34.189, 22.805, 11.982. Source hash: `sha256:3b2272f7e17839a2e9e5895ac1db1de274c981eae5b0089afce0dd54374a526f`.
 
 {"x":"east","y":"up","z":"south"}
 

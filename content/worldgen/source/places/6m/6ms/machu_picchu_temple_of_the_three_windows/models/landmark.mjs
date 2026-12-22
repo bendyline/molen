@@ -6,6 +6,7 @@ import {
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   granite: surface('wall', 'stone_granite', 0.95),
@@ -273,8 +274,8 @@ function build(out, lod) {
   frontage(local, lod);
   for (const [index, wing] of wings.entries()) wingWall(local, wing, index, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['floor'], grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['floor'], grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['floor'], grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['floor'], grade: -2 });
 export const buildMaster = buildCloseup;

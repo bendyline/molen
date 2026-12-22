@@ -4,29 +4,38 @@
   "assetId": "molen.worldgen.structure.broch_of_gurness",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.broch_of_gurness",
-    "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923"
+    "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11"
   },
-  "sourceHash": "sha256:e83c040e8fd62e1fdc6bf80c90ffb6d9f3b4714bce0143aec6a9566540db6d74",
-  "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:d99c7dcfa2557443f3a19684139d39e91e8795a5f5558ebd715da07c8227f636",
+  "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
@@ -45,7 +54,7 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+      "hash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
       "bytes": 259684,
       "gzipBytes": 83340,
       "triangles": 2700,
@@ -57,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:691616d5c52e2a6ce165ca102740ecb4db0f366376544bc6454c14eaae84e73a",
+      "hash": "sha256:68194260d65d6f43f64269ec79e5390665068dc0e5e8dbf5bb3f8259b4064ff5",
       "bytes": 423780,
-      "gzipBytes": 120791,
+      "gzipBytes": 120792,
       "triangles": 4548,
       "cpuBytes": 418644,
       "gpuBytes": 418644,
@@ -69,7 +78,7 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+      "hash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
       "bytes": 592476,
       "gzipBytes": 164826,
       "triangles": 6396,
@@ -95,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8799786ed476f1f935ace4d4f1c542af096f9525a26a6b4ab0fbb661263fec7d",
+      "hash": "sha256:cf791d277fa7ffacaba4c0fb3f1350be22065bd6e4b98d811642cae75e8d347a",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -132,17 +141,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7939d77e3d8365814b52154df063edf3fdb4150f2e8021a9ec260efe3eb339fc",
+      "hash": "sha256:be854dcad4a0344a6a5653c57808e412b9100e3ceb5ae0922852caa3eaf3f78b",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -175,17 +192,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:99d2d02ec4b9ccd35c29c4bf3727fc08c571996829e1d07f43474ecdd6133dfe",
+      "hash": "sha256:30022ecb59f3acf629fd3804fdf2bd69e87258ae286de10b3a3abed7b189b9ac",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -218,17 +243,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e648a1eb07f8995b199df2bc93d86644724259ca96e11e11c3ce83e6c58d4839",
+      "hash": "sha256:0d04f604b3458379cea57afd166291a3f66debb5891df5bdbfbaa37d6ff6f95f",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -261,17 +294,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3446b514dc96b8591751ecc1e85413f1d33db90f5cc90b123ff2718c64153555",
+      "hash": "sha256:ffb750a64b4d7d2abb4f350e803435ec3f415cbf1d7b1c9b36faa21b5efdbe95",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -304,17 +345,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:190a0655c9ec8a73ce13d656e9a074090f67c4f48e7b7f8d4c13e55b9cbd0d35",
+      "hash": "sha256:1f53b6be8473577b2ea0b1d8aa408583e074faadd4f7ffb70664144431142b16",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -347,17 +396,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4bc48501989e84055665f3f6035e0e3ef2a2cca2b1e4940df2ea04d158570c79",
+      "hash": "sha256:eba5256b1a9547894e91cd4229becd33e132c653b52b15fd79a6aba5308a0bd0",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -390,17 +447,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ae0c71128b7d94d769469dcd2932a471ff57e781878e08a6de32e3083fcd6fe3",
+      "hash": "sha256:3f85013eb9334389e546be5a28ef223a55d0e19fb2ccf99aab823d968e881e54",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -433,16 +498,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:12a5d7cc391bacadfcf042ac60c7751a44ba97c9ca20d98a2b55fcc92bf2a719",
+      "hash": "sha256:c6b09870388305a7a44b9d4d7ab10b5b2c11eee2602dacd2ff04df95d1bc2d69",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "skyline",
@@ -476,16 +549,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c47df6a18f04c6053ab206d08216aa1edf35fa0c80f9ceb9f8a8938ad90b175e",
+      "hash": "sha256:69813ee12df453550628f489f43252c2885f7b1d3a5c5adc15694a38dfc27dbc",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "skyline",
@@ -519,16 +600,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e61dfa500e212c6f30d72cbbdfb8b7c8325145666ac0ec05449ad30fddbfa825",
+      "hash": "sha256:a394b3879d3ac99391a0d130bc92c7c842b263093c5f701862f43072e24d4515",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "skyline",
@@ -562,16 +651,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4a19e9752a471f5785a5be0fcd17291cff015afbaefbbae07a529e090872c91f",
+      "hash": "sha256:0d65148908e3a2d26162fbfc494946b1b9f38068ce6aa1b2d1edeaefc933c1f1",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "skyline",
@@ -605,16 +702,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2b2dc453c0648f0a7a27ec7277ed504505f3713680dd7a626019d8fb65acc11e",
+      "hash": "sha256:1776c3d6756314aced8e09117a7842e93752699edbd4939d020cd79164b44c3e",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "skyline",
@@ -648,17 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/irregular-hollow-broch-east-entrance-and-ground-contact.png",
-      "hash": "sha256:6ad7c02753cf8d3a4fec145c76c98fbca3f6a29220066ce299b8d37ebc3c7e74",
+      "hash": "sha256:cf62904802113a5a3fa36195ea15fd84bd8e3a608a2429fc0be53f4a20f35315",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -691,17 +804,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roofless-courtyard-upright-slabs-and-exposed-gallery.png",
-      "hash": "sha256:3cd411a0905d5803818b81193017973d11ed44c0c1e2343dbb86adeebd762afa",
+      "hash": "sha256:9758cfb8c739409281257ccb6f03a41becb5d970316f9ebbae8d42cc14d9cace",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -734,17 +855,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/low-settlement-enclosure-and-supported-stone-walls.png",
-      "hash": "sha256:df84ca65b36548456950dc54d60b4eb9b2cee7e681c353e1a0cb1fbd04864a9c",
+      "hash": "sha256:cef6debad50d8d4d2527a00a98374e0b010f441a704039e46f15566f2d9f91ec",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -777,16 +906,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gurness-skyline.png",
-      "hash": "sha256:4c9589a01d68a70efd527d7d59cf8512e1eed09ea1f63a419d643dd01d7b033f",
+      "hash": "sha256:7102b7e387f71874293da4355d18f0772abdf39aa476d9b196cb5667381d07c0",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "street",
@@ -820,17 +957,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gurness-district.png",
-      "hash": "sha256:a59a5622eef1035b59b95f3323b606b557dc9870265000d6a46d16950e2d9364",
+      "hash": "sha256:e2afabd83b6563b8d907fb0f0d772ad590fa7354182f3766d7ba61c9b0b905cf",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -863,17 +1008,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gurness-street.png",
-      "hash": "sha256:167c322706542c558440ebbf7f564b6e210bdbe3113de6a26fbe9091da74b10d",
+      "hash": "sha256:778b81ab3779c1af8456c43085eeff1df1eabafa5b8598ab5c9fbd81a8bde833",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:691616d5c52e2a6ce165ca102740ecb4db0f366376544bc6454c14eaae84e73a",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:68194260d65d6f43f64269ec79e5390665068dc0e5e8dbf5bb3f8259b4064ff5",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -906,17 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gurness-closeup.png",
-      "hash": "sha256:8b43b7bb682c1231f7d97c28cf686137dd1de3dda4f4010522dec1f379ec762b",
+      "hash": "sha256:e0166509a0cdd3300cda12b1273c1f5c290a93b95cdc5730b6e693a100514c36",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -949,16 +1110,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0b9a699126e2d2e4dae5722c5bffde046b980c2968a6f5b9c9933d34cac780ea",
+      "hash": "sha256:673ce877dbd833dd0fa12588d30da68237cf7d834956655638a980a37c61865b",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
         "lodHash": "sha256:d1f1e172b8f615127d59e2750f6e0ed9fd1a4fd2ead0005dab99da1e787707c7",
         "level": "skyline",
         "distance": "block",
@@ -992,17 +1161,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:190a0655c9ec8a73ce13d656e9a074090f67c4f48e7b7f8d4c13e55b9cbd0d35",
+      "hash": "sha256:1f53b6be8473577b2ea0b1d8aa408583e074faadd4f7ffb70664144431142b16",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1035,17 +1212,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:48772cbd4dfa95b71262b9792c5ac8cd630cbbee469a7e9ff7a92f579787743f",
+      "hash": "sha256:add69a3b92de4829ce3399962733bc5faf28b5901f1f7195c2aabd6cc5aefc28",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:691616d5c52e2a6ce165ca102740ecb4db0f366376544bc6454c14eaae84e73a",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:68194260d65d6f43f64269ec79e5390665068dc0e5e8dbf5bb3f8259b4064ff5",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1078,17 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:70094ad64bd2421b72eb5f4fe19d20cd5df01e2350c6c81a620ee3b05158af31",
+      "hash": "sha256:8ab04195525e587d3a7810c8eb8dc19cdb3ee0baa9f8f1713b7e36fe4a6aafc0",
       "state": {
         "assetId": "molen.worldgen.structure.broch_of_gurness",
-        "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-        "lodHash": "sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707",
+        "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+        "lodHash": "sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1121,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          7.5336,
+          0.7878,
+          -10.2105
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

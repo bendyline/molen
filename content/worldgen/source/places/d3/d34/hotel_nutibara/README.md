@@ -20,4 +20,4 @@ SourceMetro/train/palms occludelowerfront. Coveredentryslab/twocolumns/retailpor
 
 Independent400m129x129/16641values/1rawTerrariumtile frozenbeforegeometry withoutfit/flatten/reacquire. CompositeurbanDEMnotstreet/thresholdsurvey; portable/shared/contextflatgroundseparate. Ordinarynativepreview/replaceFootprint=false, actualhostterrainattachmentunverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hotel_nutibara`. Add `--check` to verify exact regeneration. 18571 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hotel_nutibara`. Add `--check` to verify exact regeneration. 18605 triangles; 6 materials; no embedded photographs.

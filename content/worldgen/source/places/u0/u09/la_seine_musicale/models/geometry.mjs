@@ -6,6 +6,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { auditoriumShell, deckSections, entranceStairs } from './registered-plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.87 },
@@ -257,7 +258,7 @@ function venue(out, detail) {
   auditorium(out, detail);
   solarSail(out, detail);
 }
-export const buildSkyline = (out) => venue(out, 0);
-export const buildDistrict = (out) => venue(out, 1);
-export const buildStreet = (out) => venue(out, 2);
-export const buildCloseup = (out) => venue(out, 3);
+export const buildSkyline = outward((out) => venue(out, 0), { grade: -8, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => venue(out, 1), { grade: -8 });
+export const buildStreet = outward((out) => venue(out, 2), { grade: -8 });
+export const buildCloseup = outward((out) => venue(out, 3), { grade: -8 });

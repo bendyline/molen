@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward as outwardFaces } from './outward-faces.mjs';
 
 const ref = 'palette:#ffffff';
 const defaultFrame = JSON.parse(
@@ -1035,9 +1036,16 @@ export function matsumotoCastle(o, frame = defaultFrame, d = 3) {
   entrance(o, d);
   moonRoom(o, d);
 }
-export const matsumotoCastleSkyline = (o) => matsumotoCastle(o, undefined, 0);
-export const matsumotoCastleDistrict = (o) => matsumotoCastle(o, undefined, 1);
-export const matsumotoCastleStreet = (o) => matsumotoCastle(o, undefined, 2);
+export const matsumotoCastleSkyline = outwardFaces((o) => matsumotoCastle(o, undefined, 0), {
+  grade: -2,
+  maxTriangles: 1000,
+});
+export const matsumotoCastleDistrict = outwardFaces((o) => matsumotoCastle(o, undefined, 1), {
+  grade: -2,
+});
+export const matsumotoCastleStreet = outwardFaces((o) => matsumotoCastle(o, undefined, 2), {
+  grade: -2,
+});
 const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.96, metallic: 0 },
   stone: { slot: 'foundation', graph: 'stone_limestone', roughness: 0.97, metallic: 0 },
@@ -1067,7 +1075,7 @@ export const matsumotoCastleModel = {
     { name: 'inui-cusp', position: [-19, 17, -32], lookAt: [-3.25, 12.5, -19.4] },
     { name: 'overhead', position: [45, 76, 54], lookAt: [2, 4, -5] },
   ],
-  build: matsumotoCastle,
+  build: outwardFaces(matsumotoCastle, { grade: -2 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

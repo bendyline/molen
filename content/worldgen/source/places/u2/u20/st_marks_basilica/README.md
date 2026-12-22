@@ -15,7 +15,7 @@ Four existing shared256-square graphs supply marble, brick, standing-seam metal 
 
 ## Model and axes
 
-16,817 triangles; 50,451 vertices; 8 material groups; 2,022,512 bytes. Native bounds: -46.400, -2.701, -33.200 to 46.241, 51.200, 43.039. Source hash: `sha256:7497f13097fcf40e095cd300252587eb644bbe6b89e4786a433dce0f343292bc`.
+20,339 triangles; 61,017 vertices; 8 material groups; 2,445,156 bytes. Native bounds: -46.400, -2.701, -33.200 to 46.241, 51.200, 43.039. Source hash: `sha256:9c157a91ad463570ee836291d1c809341e1c962964e47edbe03084a389a4656e`.
 
 {"x":"east toward apse","y":"up","z":"south toward adjoining palace"}
 

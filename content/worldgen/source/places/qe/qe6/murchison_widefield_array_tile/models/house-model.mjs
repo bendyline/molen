@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
   screen: { slot: 'roof', graph: 'metal_painted', roughness: 0.84, metallic: 0.35 },
@@ -200,10 +201,10 @@ export function buildHouse(o, _f, lod = 3) {
     notWholeObservatoryProxy: true,
   });
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/qe/qe6/murchison_widefield_array_tile',
   camera = [9, 4.8, 7],
   look = [2.5, 0.25, -2.5];
@@ -214,7 +215,7 @@ export const houseModel = {
   title: 'Murchison Widefield Array Phase-I antenna tile',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

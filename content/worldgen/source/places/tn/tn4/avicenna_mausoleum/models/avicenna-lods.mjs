@@ -12,6 +12,7 @@ import {
   triangle,
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const map = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url))),
   outline = map.geometry.parts.find((p) => p.id === 698835433).local,
@@ -338,7 +339,7 @@ function memorial(out, district = false) {
   box(out, 'metal', [-0.57, 8.17, -0.87], [1.31, 8.24, 0.79], [0.63, 0.53, 0.32]);
 }
 
-export function avicennaSkyline(out) {
+export const avicennaSkyline = outward(function avicennaSkyline(out) {
   const target = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
       method,
@@ -355,9 +356,9 @@ export function avicennaSkyline(out) {
   );
   museum(target);
   memorial(target);
-}
+}, { maxTriangles: 1000 });
 
-export function avicennaDistrict(out) {
+export const avicennaDistrict = outward(function avicennaDistrict(out) {
   museum(out, true);
   memorial(out, true);
-}
+});

@@ -20,4 +20,4 @@ Independent256m129square2m16641-sample field/one original Terrarium tile frozen 
 
 Four LODs retain whole church/native dome/open portico and paired belfry voids/onion/needle profiles. Native fine returns, window mullions, Ionic volutes/flutes and copper seams reduced with distance; named structure geometry never replaced with neighboring housing, office, grounds, sculpture or interior.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=baltimore_basilica`. Add `--check` to verify exact regeneration. 35050 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=baltimore_basilica`. Add `--check` to verify exact regeneration. 37331 triangles; 6 materials; no embedded photographs.

@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick_flemish', roughness: 0.92 },
@@ -568,8 +569,8 @@ export function buildTowerLevel(out, level) {
   lattice(out, d);
   crown(out, d);
 }
-export const buildSkyline = (out) => buildTowerLevel(out, 'skyline');
-export const buildDistrict = (out) => buildTowerLevel(out, 'district');
-export const buildStreet = (out) => buildTowerLevel(out, 'street');
-export const buildCloseup = (out) => buildTowerLevel(out, 'closeup');
-export const buildMaster = (out) => buildTowerLevel(out, 'master');
+export const buildSkyline = outward((out) => buildTowerLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildTowerLevel(out, 'district'));
+export const buildStreet = outward((out) => buildTowerLevel(out, 'street'));
+export const buildCloseup = outward((out) => buildTowerLevel(out, 'closeup'));
+export const buildMaster = outward((out) => buildTowerLevel(out, 'master'));

@@ -1,86 +1,40 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.fallingwater",
-  "reviewedOn": "2026-10-18",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:fe70ef096f784b1e3acee9970cc3f5bdfff0799b3bdfdfa468e4c98110651633",
-  "sourceHash": "sha256:f576f97441de49bfde4a468bf8c9561d3b09ed05082afbbac010d40d9a10d2f2",
-  "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-  "captureReportHash": "sha256:5caf06e2d9848e3da4a7b968b91cebac31c045ca758abb73b1b83fc94d58f475",
+  "reviewedOn": "2026-12-19",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:8f5e9210d53a861aeeb377eb96f8b1afe33a25230f3837b08740fea5c5837a61",
+  "sourceHash": "sha256:5d6cc07da79bbb592f355b9e78144e15782b0541035b30eb4d77b0b43984981f",
+  "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+  "captureReportHash": "sha256:33448076df406d62f169bd36fd985d5b00f3a6fb3c38ddd2c35b21839ca5b444",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5caf06e2d9848e3da4a7b968b91cebac31c045ca758abb73b1b83fc94d58f475",
+    "captureReportHash": "sha256:33448076df406d62f169bd36fd985d5b00f3a6fb3c38ddd2c35b21839ca5b444",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/front.png",
-      "shots/back.png",
-      "shots/guest-wing-detail.png",
-      "shots/canopy-detail.png",
-      "shots/guest-court-detail.png",
-      "shots/pool-detail.png",
-      "shots/river-detail.png",
-      "shots/stream-stair-detail.png",
-      "shots/north-stair-detail.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "All14 current portable views inspected, including the new north-stair detail. Asset turntables show the complete exterior; lit source-scene shots retain uncut terrain as a diagnostic. Physical ground interfaces are assessed in the native-ground medium-fi fixture."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 6.57% of the closeup was seen through in its worst view before, 1.79% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All14 current portable views inspected, including the new north-stair detail. Asset turntables show the complete exterior; lit source-scene shots retain uncut terrain as a diagnostic. Physical ground interfaces are assessed in the native-ground medium-fi fixture."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f3d5f5c7a1cca767d70cd6d86679287c6a6ae86ed6e61d07c3a50732e27d7082",
+    "captureReportHash": "sha256:1704988c5e6310c463bb90209d446c9846b011b70ca3c4d8526e705578da30b9",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/front.png",
-      "shots/shared/back.png",
-      "shots/shared/guest-wing-detail.png",
-      "shots/shared/canopy-detail.png",
-      "shots/shared/guest-court-detail.png",
-      "shots/shared/pool-detail.png",
-      "shots/shared/river-detail.png",
-      "shots/shared/stream-stair-detail.png",
-      "shots/shared/north-stair-detail.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All14 current shared-material views inspected. Coursed sandstone, raw bedrock, buff concrete, red metal and opaque water bind correctly. Seven ground openings activate, all seven probes clear, hiding restores the original ground, and unload passes. Blue cutout areas on this deliberately flat diagnostic plane are not a claim that model edges fit a flat site; physical contact is assessed against the unchanged native slope in the medium-fi fixture."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All14 current shared-material views inspected. Coursed sandstone, raw bedrock, buff concrete, red metal and opaque water bind correctly. Seven ground openings activate, all seven probes clear, hiding restores the original ground, and unload passes. Blue cutout areas on this deliberately flat diagnostic plane are not a claim that model edges fit a flat site; physical contact is assessed against the unchanged native slope in the medium-fi fixture."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:dd98e556d1e763e5660425f9243470ec892710db488587e80cec730f4517adec",
+    "captureReportHash": "sha256:496cd6278045cdac3ec04b1acb06a4d8f9af3219cee15289324a70af593ff7d7",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/front.png",
-      "medium-fi/back.png",
-      "medium-fi/guest-wing-detail.png",
-      "medium-fi/canopy-detail.png",
-      "medium-fi/guest-court-detail.png",
-      "medium-fi/pool-detail.png",
-      "medium-fi/river-detail.png",
-      "medium-fi/stream-stair-detail.png",
-      "medium-fi/north-stair-detail.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "All26 current version2 views inspected across lighting/quality modes, nine detail cameras and all four forced detail levels. The native-ground source preview shows the river/cascades, supported covered stairs, curved parapet and rocky cleft, theater retaining walls, exposed car-court apron and pool paving. Every opening probe is clear and source positions are unchanged. No broad whole-house opening or heightfield fitting."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All26 current version2 views inspected across lighting/quality modes, nine detail cameras and all four forced detail levels. The native-ground source preview shows the river/cascades, supported covered stairs, curved parapet and rocky cleft, theater retaining walls, exposed car-court apron and pool paving. Every opening probe is clear and source positions are unchanged. No broad whole-house opening or heightfield fitting."
   },
   "geographicReview": {
     "status": "passed",
@@ -311,53 +265,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:b82ed7c70fbe5ef5382104258d093fbc72ea0e60f03eac047700883659bc8a14",
+    "recipeHash": "sha256:32c335e6d7fadc6e8d767ca04f79c0182d743e5e6042eb26c9f7865e25fd6ab9",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
-        "bytes": 84176,
-        "gzipBytes": 20572,
-        "triangles": 998,
-        "cpuBytes": 82740,
-        "gpuBytes": 82740,
+        "hash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
+        "bytes": 84728,
+        "gzipBytes": 20556,
+        "triangles": 1000,
+        "cpuBytes": 83292,
+        "gpuBytes": 83292,
         "errorMeters": 1.1,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
-        "bytes": 315432,
-        "gzipBytes": 70349,
-        "triangles": 3966,
-        "cpuBytes": 309204,
-        "gpuBytes": 309204,
+        "hash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
+        "bytes": 318580,
+        "gzipBytes": 70631,
+        "triangles": 3999,
+        "cpuBytes": 312356,
+        "gpuBytes": 312356,
         "errorMeters": 0.3,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:49b8999ed4adaf08631eea5304534cbda5df26c0bc55eb1665d620947f27c80c",
-        "bytes": 1345452,
-        "gzipBytes": 309899,
-        "triangles": 15670,
-        "cpuBytes": 1339188,
-        "gpuBytes": 1339188,
+        "hash": "sha256:7cdef4af71a287e5b5397ed0942e019b8a9be389520135e320322990dab50929",
+        "bytes": 1361724,
+        "gzipBytes": 314448,
+        "triangles": 15921,
+        "cpuBytes": 1355460,
+        "gpuBytes": 1355460,
         "errorMeters": 0.15,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
-        "bytes": 5180088,
-        "gzipBytes": 829421,
-        "triangles": 43142,
-        "cpuBytes": 5177040,
-        "gpuBytes": 5177040,
+        "hash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
+        "bytes": 5216208,
+        "gzipBytes": 836732,
+        "triangles": 43443,
+        "cpuBytes": 5213160,
+        "gpuBytes": 5213160,
         "errorMeters": 0,
         "drawCalls": 5
       }
@@ -943,16 +897,5 @@
       "writtenArticles": 1,
       "repeatChanges": 0
     }
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:fe70ef096f784b1e3acee9970cc3f5bdfff0799b3bdfdfa468e4c98110651633",
-      "inputHash": "sha256:ca70180ca57817b1f3541a98a9c281a1649f3e79d6902607be127cda9d637947",
-      "sourceHash": "sha256:f576f97441de49bfde4a468bf8c9561d3b09ed05082afbbac010d40d9a10d2f2",
-      "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

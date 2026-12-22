@@ -15,7 +15,7 @@ Six existing shared256² sandstone,raw limestone,ceramic tile,marble,painted met
 
 ## Model and axes
 
-20,608 triangles; 61,824 vertices; 7 material groups; 2,477,228 bytes. Native bounds: -49.071, -14.762, -48.823 to 86.285, 94.990, 48.817. Source hash: `sha256:a2a17bacda29ade07d5d1d0828d674987dbe4d1e2d404792f4f1863edf41c89b`.
+24,615 triangles; 73,845 vertices; 7 material groups; 2,958,068 bytes. Native bounds: -49.071, -14.762, -48.823 to 86.285, 94.990, 48.817. Source hash: `sha256:6a288123e9b754c7dc654d688e76102f4f0b462229935ffea757e0c7f7219adf`.
 
 {"x":"estimated entry/minaret towardpositive X","y":"up","z":"cross axis"}
 

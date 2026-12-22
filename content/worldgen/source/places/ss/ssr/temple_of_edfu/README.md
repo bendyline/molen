@@ -14,7 +14,7 @@ Three shared256-square stone graphs,metric UVs,linear tints and an explicit eart
 
 ## Model and axes
 
-14,019 triangles; 42,057 vertices; 4 material groups; 1,685,120 bytes. Native bounds: -52.230, -6.085, -94.116 to 51.972, 39.655, 123.208. Source hash: `sha256:085653d72367539c7b00b5202e9e413d12f030c6fe1373831ff10cfd07f5895b`.
+14,634 triangles; 43,902 vertices; 4 material groups; 1,758,920 bytes. Native bounds: -52.230, -6.085, -94.146 to 51.972, 39.655, 123.208. Source hash: `sha256:94919594ca6712f7bfb0990c35d387e19dbeae294e6be53e1beeb7d3ad56c164`.
 
 {"x":"east","y":"up","z":"south"}
 

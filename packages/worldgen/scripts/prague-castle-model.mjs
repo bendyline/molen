@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1187,7 +1188,7 @@ export const pragueStudy = {
   title: 'Prague Castle',
   category: 'castle',
   wikidataId: 'Q193369',
-  build: (out) => buildPragueRuntime(out),
+  build: outward((out) => buildPragueRuntime(out), { grade: -29 }),
   brief:
     'Mapped castle complex with open second and third courtyards, St Vitus Cathedral and its unequal Gothic and Baroque towers, St George Basilica, royal palace ranges, Rosenberg and Lobkowicz palaces, Powder and Black towers and the small Golden Lane houses.',
   sourceFacts: {

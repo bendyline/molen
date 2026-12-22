@@ -8,6 +8,7 @@ import {
   face,
   palette,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   timber: { slot: 'wall', graph: 'wood_plain', roughness: 0.88 },
   roof: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.88 },
@@ -548,8 +549,8 @@ function build(out, lod) {
     box(out, 'rock', [-2.1, -0.08, -4.8], [2.1, 0.3, -2.8], p.paving);
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['rock'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['rock'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['rock'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['rock'] });
 export const buildMaster = buildCloseup;

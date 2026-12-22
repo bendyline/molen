@@ -1,29 +1,43 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.kocatepe_mosque",
-  "sourceHash": "sha256:bfdd0fb26e34381316125f00f78af577fff2dd406592ad6eef2c6b35c24c1465",
-  "runtimeHash": "sha256:5f094a55ff513b58bef38f852022f86faddbfa83e8154db2def4d7cccdef0eab",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.kocatepe_mosque",
+    "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433"
+  },
+  "sourceHash": "sha256:c89470f74ec2d077bb6ca7c051ac2415834daca3267ff162b83b4b566d7e968a",
+  "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 10478,
+  "neighborTriangles": 12354,
   "runtimeLods": [
     {
       "name": "skyline",
@@ -40,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:df6211394722181cdf27bfc37e24ddd556fae7e5e181f674cc21a5c2bf5ac04c",
+      "hash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
       "bytes": 354548,
-      "gzipBytes": 98319,
+      "gzipBytes": 98320,
       "triangles": 3869,
       "cpuBytes": 345956,
       "gpuBytes": 345956,
@@ -52,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4b7e23712ad595c05d80e9f0387ea6835b99becdc40d14632acc717fca297525",
-      "bytes": 1428760,
-      "gzipBytes": 376689,
-      "triangles": 15593,
-      "cpuBytes": 1420124,
-      "gpuBytes": 1420124,
+      "hash": "sha256:554e2b3791111679459cf1b0ed5715055b5dab83d5a1aaebfc1d947d90cb5d15",
+      "bytes": 1430752,
+      "gzipBytes": 377266,
+      "triangles": 15613,
+      "cpuBytes": 1422116,
+      "gpuBytes": 1422116,
       "errorMeters": 0.2,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9d55003597e05239d3bcb720cc561a6c6953016b302233505910233b77c1149a",
-      "bytes": 3979312,
-      "gzipBytes": 1173278,
-      "triangles": 40855,
-      "cpuBytes": 3970628,
-      "gpuBytes": 3970628,
+      "hash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
+      "bytes": 3989256,
+      "gzipBytes": 1174755,
+      "triangles": 40964,
+      "cpuBytes": 3980572,
+      "gpuBytes": 3980572,
       "errorMeters": 0.09,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0f503bca05ad0316c6c321987658a982c605bfdae0d65b00a5f7437567446c0d",
+      "hash": "sha256:f575483c27c016a1ce48e2d14a5564619c220e7580abc29167185e269c3113c5",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -115,8 +132,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -126,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bce381bdd9d4743d6cd962a4d0b9e1b0d248b56d1a7e355658fcd6b602d2cccb",
+      "hash": "sha256:5ee6b5bedbeea9da6b88c0a3e643c006d9d503714acb10bd9bf02ef6afe4fc22",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -157,8 +196,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -168,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5d53d6f449e9b9cf1da2764a69c184de5acbb1b9f934c89294998ce8e7c64a17",
+      "hash": "sha256:3eff02f8d8f2e5a3a327f25184a1e300cf4eb041b1cfc64eb4334f52b0326f4f",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -199,8 +260,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -210,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:15611f42bbc2810b1cd60d2173f5b44582367e6420dfdc46bcc5c2bc95693de8",
+      "hash": "sha256:18f6e575a817b7a9fbc7addc00a695bbb462cd7dd590e6f620cbd6d8824fc4e8",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -241,8 +324,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -252,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9d3203080af98028ca4d600add451e725e0539cde87667cd0152a4422167d7ec",
+      "hash": "sha256:d309e2deb58f33a615a88fed94f1fc764b62cac2f92a52bd23d91e13a46aa811",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -283,8 +388,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -294,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:46e87a7ae7465d63c33c8a1d8994e4455803c73314395f93b2ce7c8cb8c9252c",
+      "hash": "sha256:5e6c748d984031fd41e77ec22b64e18aa0007c00605dc1098454e5d51a38afb8",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -325,8 +452,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -336,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0b9e79f7a3afa01938423bbf91a334c662e97e1ffa6150c63eafd6eede47683c",
+      "hash": "sha256:3a43b47c0a5e373ef4d5f11c756689b0c7fd249cfe2d7fc8bb991fcd857459a5",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -367,8 +516,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -378,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d8f9b20ecb585607523f63922049c5665fa0f067f72c6c6cab496abcffad6095",
+      "hash": "sha256:03fe2dc22339a53d0ab345883198f85a04d2150e37df9eb5989fcbca7bbf2565",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -409,8 +580,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -420,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:83b6bd91ff85df2585676fc666a9ea1ccc7e2068396f2848f44362481d928847",
+      "hash": "sha256:e3156c67c3bd7a82aa3f3b6e011ea0cbcb40321f25787befe11e30aaec495781",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -451,8 +644,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -462,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:72a68edf5205b7add5f442db4c650fe1b984345731ecade29e5bb0fc65bee647",
+      "hash": "sha256:9eda9c9c8dfc042fae411dc9174700e70580d2e6beaf38b733f44521ba642882",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -493,8 +708,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -504,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:49ed85c61d9da5ed302937bd47c34e51b6c77bfb5fb804ae179f4e265691f746",
+      "hash": "sha256:82772d3531ee2b4f53beb0834b79bd79550deed0f7b6dec2619453b8a1a48755",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -535,8 +772,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -546,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ebc488249e051314707601766b29b13b1aba096569c03e446e44485a4efe907f",
+      "hash": "sha256:210b35819b00c94f680925ff87f908fc4b4a33a626520570c5d8065888dbeb8f",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -577,8 +836,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -588,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b7fbacc6d2def6503b9f9b48516f90b65d48b5f0dfe20a46df862825afd2c44d",
+      "hash": "sha256:6a6c6bdd874a2ca35a6e84168bc21693989a5b2059261f2b069571122b14b1c5",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21756,
+        "triangles": 19895,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -619,8 +900,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -630,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/dome-cascade-and-four-minarets.png",
-      "hash": "sha256:c66d2a103b105d9537bfb17dabd4577c76490031242b349aa667f59065db485d",
+      "hash": "sha256:12c67344b4ad8112034cda92a32f98c2aaecd4a8265f301978f5ebdbef93e6d4",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -661,8 +964,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -672,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-courtyard-arcades.png",
-      "hash": "sha256:3c8043b0a06642394dc35bc2ba9fc67153f62409dbc254f99140240b18938188",
+      "hash": "sha256:fd5ecbff06bf70563aaf8ee9e8dd931f1f8803d4ad64e3a4a452209c17081ec9",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -703,8 +1028,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -714,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/public-side-loggia-and-doors.png",
-      "hash": "sha256:bed3aa44d330bdf88564a1c076ce7dc637ff376d9d000dfa245eba27a9879f16",
+      "hash": "sha256:2b1dbebd97a2e8a228faeccefb49fd98c3c77f7a1e4d2e9c11f186bc3e17191f",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -745,8 +1092,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -756,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/three-balcony-minarets.png",
-      "hash": "sha256:217c93ba084b2df5604b6b5e0641cc567bb190f86781b981563fbfe9a9a63418",
+      "hash": "sha256:4d7104bdc95d9ae14e504967b81f00bddc74a1a8219c7d03811b6b28c91b9248",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -787,8 +1156,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -798,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/raised-platform-and-tunnel.png",
-      "hash": "sha256:d98f0e98eaf24745a59c8fc4ae254be5264b691d07d6fd78dab1472920b5dcfd",
+      "hash": "sha256:4ad11f0e6eee312c9a84b2583daac8c59fe7f7f9c81df2fb0dbedb323979d84f",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -829,8 +1220,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -840,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-up-roof-and-platform.png",
-      "hash": "sha256:d89738d9928b3677b3f859755f43c930a429edaa3be7cea4cd26205527788752",
+      "hash": "sha256:5d1ec602df35c7b8326c2f2361caa96029a5a5b5f259e06db8131551f38f9b62",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -871,8 +1284,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -882,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kocatepe-skyline.png",
-      "hash": "sha256:f5f58a998c975621a7355af1ae961e461a8cd5f38399c9da223855d16c8b0dfc",
+      "hash": "sha256:ccd400705469ef3ca6a2c62e492c1272e7c9e52af1e24404715d3e3b6d0d7fce",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -913,8 +1348,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -924,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kocatepe-district.png",
-      "hash": "sha256:65570d87f6fc0affd33538c168074c36263c9fff9148468364358a6aac16e7b1",
+      "hash": "sha256:db1909a5a0b7a964328ca548d6782bf770d419a97573c0dc46694803a61e08aa",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -955,8 +1412,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -966,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kocatepe-street.png",
-      "hash": "sha256:6e633f1d51e70ce9a7df9c486b5664a507b60e2204d424300cbe43b639d29243",
+      "hash": "sha256:f89d2f7763bb7440e39b8842a200ad09037f992d7eabb252f6c256d5409d5db8",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:554e2b3791111679459cf1b0ed5715055b5dab83d5a1aaebfc1d947d90cb5d15",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46873,
+        "triangles": 46908,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -997,8 +1476,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1008,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kocatepe-closeup.png",
-      "hash": "sha256:b7d426e939a6c387d4e09cad9dd27a817c3f020abce37199a82b66d44b24488c",
+      "hash": "sha256:d6ae1c097451c8b7d52a2ba54521d338e7ef42ff1c35c105ca6afd8b62dea7b6",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -1039,8 +1540,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1050,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:97e690be1eccf25488c5f39749a81e24c10e91f912d6063d362e6f02d416604b",
+      "hash": "sha256:93af93e32569ffe8e9bd791ae07c6868ccde38e0db908a48923aee71004d91b3",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:36ed98aedd80a47ef6142bc19750478b59add39a383a1a5574a98987ed30785a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32234,
+        "triangles": 32249,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -1081,8 +1604,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1092,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:46e87a7ae7465d63c33c8a1d8994e4455803c73314395f93b2ce7c8cb8c9252c",
+      "hash": "sha256:5e6c748d984031fd41e77ec22b64e18aa0007c00605dc1098454e5d51a38afb8",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:3f881f5753269d795306e02cdc632d28c09fe5db8749ff3a3ba0daae96430795",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35149,
+        "triangles": 35164,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -1123,8 +1668,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1134,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1b1aa5c9b10845036fa9b57c9efec7fe921975582f54a27a8f0525b84368e2e4",
+      "hash": "sha256:e897516013026bf212315ed39488e7763e38352b10984feee233055e3eeb0174",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:554e2b3791111679459cf1b0ed5715055b5dab83d5a1aaebfc1d947d90cb5d15",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 46873,
+        "triangles": 46908,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -1165,8 +1732,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1176,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2a5f26a6afd87933d56165044895d1279ffe64eb6d84adaa2d86e825f53c213a",
+      "hash": "sha256:d1347efc496a09648a16c6826acc8eafd66e656a41d18be5b8bbb681d72f3c19",
       "state": {
+        "assetId": "molen.worldgen.structure.kocatepe_mosque",
+        "runtimeHash": "sha256:4e764fc4e99063cd96a46fe5aac82afec1c3aece26fd120bd28b0088563b8433",
+        "lodHash": "sha256:2b891ef749457788742c9537921cb4c8dc14e2e4b872d1697d51ce9d71408bd6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72135,
+        "triangles": 72259,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxp/kocatepe_mosque/terrain-review.terrain.json",
@@ -1207,8 +1796,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
@@ -1218,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          8.3303,
+          41.2527,
+          49.2449
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 41,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

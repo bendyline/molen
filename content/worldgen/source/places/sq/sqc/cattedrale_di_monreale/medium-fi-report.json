@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
-  "sourceHash": "sha256:8a79fe9a068484e311fba8f3574e5375b951610bae3657231ac23af1a745b34f",
-  "runtimeHash": "sha256:0446a5d18a65fd95864dbd052caf46fd22a4bb1de082e6f29a70b7a3db7fec82",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+    "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487"
+  },
+  "sourceHash": "sha256:6518442054f16827cd2f06d2a181b2276327484a159674122922d491bcb3e24b",
+  "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3a2e52448800aef53d6423175516b8ed1faa950e600e076b5ddca58530d500b0",
-      "bytes": 85096,
-      "gzipBytes": 15176,
-      "triangles": 888,
-      "cpuBytes": 83664,
-      "gpuBytes": 83664,
+      "hash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
+      "bytes": 93868,
+      "gzipBytes": 17177,
+      "triangles": 1000,
+      "cpuBytes": 92436,
+      "gpuBytes": 92436,
       "errorMeters": 1.25,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1bc8d0c1652869d1d98f7a5684924d5f3dabbcbb3bd42a8f68c83b719cdaec5e",
-      "bytes": 309600,
-      "gzipBytes": 78104,
-      "triangles": 3795,
-      "cpuBytes": 299976,
-      "gpuBytes": 299976,
+      "hash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
+      "bytes": 317388,
+      "gzipBytes": 80716,
+      "triangles": 4000,
+      "cpuBytes": 307760,
+      "gpuBytes": 307760,
       "errorMeters": 0.5,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9b836b8ec17eca53a595388771471687790767d9f4c2f4c1b0b84b58e5810e17",
-      "bytes": 963616,
-      "gzipBytes": 229400,
-      "triangles": 11978,
-      "cpuBytes": 953948,
-      "gpuBytes": 953948,
+      "hash": "sha256:bceb9ddedd76efbe8d5117ab8829c498d2c4dbc8dca98c9229072577adf59e77",
+      "bytes": 1270688,
+      "gzipBytes": 317799,
+      "triangles": 16000,
+      "cpuBytes": 1261000,
+      "gpuBytes": 1261000,
       "errorMeters": 0.15,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c011a8110886392d4d7e0e9d8ae71628434db4a956175d41939f44d39a006ce1",
-      "bytes": 3503216,
-      "gzipBytes": 928715,
-      "triangles": 35170,
-      "cpuBytes": 3493520,
-      "gpuBytes": 3493520,
+      "hash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
+      "bytes": 4361136,
+      "gzipBytes": 1137009,
+      "triangles": 45071,
+      "cpuBytes": 4351436,
+      "gpuBytes": 4351436,
       "errorMeters": 0.06,
       "drawCalls": 8
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:71931bdcabd5ccc9dd2739e65e5eb9f5111b8f43615a06005ca396a728bea30f",
+      "hash": "sha256:0c3c4344799df3b2ae8491fba10d49144bb2a1b49338f6649ede7018b2e5f08e",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -123,19 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0c0a9223420e13ddb6a92ff7e8397ad954febb06d910f51556eacd8adec77c14",
+      "hash": "sha256:2b86c30c618a1de3203785d8510d3381aca678bd10b7ddf62c43e80dd67b9adf",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -161,19 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:350ecedc5bc74a93c859db2a8438cf1c437f5639e076837ee20221dde8953c21",
+      "hash": "sha256:4dc7813ba4eacaaee59062b240d5da098e30fa4172768cd45c3c625b5bf53cad",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -199,19 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e62442f01c587232b25e5783712491ed07b497982336f87b8934513868959e43",
+      "hash": "sha256:1f5cd0e8531f0c2397bc8bfe5addfe79e8cd587ae099fd1ccb3ea67a9d3b902c",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -237,19 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:38c887eb0adb4cbcb1e97dcf22c3c9f62514ca1bf9512da93496a8ccd8012b3f",
+      "hash": "sha256:cb64a0c7a8ee098be0438b40793f749596fe2c8211df420de7c4d8bd2fbee70b",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -275,19 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:eb1cb958f3d82fe67ad4ca801b4095ffd2fb18610eae6fba075db8de392aff8d",
+      "hash": "sha256:74cb223f5a38713af8acb4dd41c84069fccd287074e6b438b5fc3f1ed5230910",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -313,19 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:58797ae3632ab56542945fe7f0078a13fa76b0ff7c6e8c6de29529053d3def45",
+      "hash": "sha256:f1a706b5227f652a548a7dd40d8de4bd524bc822869294ba47be3d2e5f687aba",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -351,19 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1266239753e92f7b73e9cad5722eb5e55dec6879d3b753cf4e694cb5a6cba1b2",
+      "hash": "sha256:a9df2fe29fdda6ecef9b2b79b7aaef88d71de499753ac6012b1aac17925988c6",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -389,19 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3d0ef0f27a03aae3c3734bda6c3a6acfff5bef87f023127cc9f575607db4d416",
+      "hash": "sha256:ead0deafdffedbe7905d0f3754c99f47c74b4d363ca6a47713102e3769eab517",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -427,19 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d1d71cdbac090704c9884cffe71b5cf141ccd367c5795ea6bc5b834bdc98f4cf",
+      "hash": "sha256:0bf4f94fe2da309a6f1b3f6fc0f65442d38e87a33cce16862e64a5c785769e8c",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -465,19 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5569d7572fdb73c8beaea02c6c1eefe0152649d62ff3303958209b7eaf9adefc",
+      "hash": "sha256:3e81f76b9db37f3c96a6b21b3749903416eb21cf15db9027169688f9fedb317e",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -503,19 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:87851d8e5e2f46d25256ab1239c32c2eb135fcf836a92216dc16a88ffdd92e6b",
+      "hash": "sha256:8398432e1b876582667978a190e22f1164bb740ab83c35d286e27768b420291c",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -541,19 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8dc8b126078c2aaa68cacbca39bdcb531f3388d486983dc7a88a3a819804d318",
+      "hash": "sha256:d9b884d6da311dd7f745092349d8375f086606e73d0437abbfe88190c709221e",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21690,
+        "triangles": 21802,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -579,19 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/unequal-towers-and-three-arch-portico.png",
-      "hash": "sha256:7517c1451fe553b9536089f1f6bb1a5d76d30fb9c7e5a03c4dbcb2eb05b1cd5d",
+      "hash": "sha256:1783ad498eac4342a6a4e39608567914ffc4e4b6bfdbb3bddd494a2eef865be7",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -617,19 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-pale-portico-and-closed-door.png",
-      "hash": "sha256:7e26c2bf29abe0378d1d55aac93c07d4e447f029b9463a401930c9ba2138f9ba",
+      "hash": "sha256:31db5c4b549788a429ae4a92077eddccd98bb08ed0ae3e0a7b66a4a4033a1339",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 65834,
+        "triangles": 75735,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -655,19 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-paired-open-belfry.png",
-      "hash": "sha256:8102541a37ed79455687f247c46b6f465bb0feb705d404f25e691b58b983511c",
+      "hash": "sha256:e6296d5ad8fe6512b4aa0ebe9dad43ba4c45ee683c00321122cd3d4085886368",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -693,19 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-decorated-eastern-apses.png",
-      "hash": "sha256:ff3c6c6c506b747a5c129e37d4b3479fd9c78c217e60dcdaa3329c6c148670e7",
+      "hash": "sha256:2e32be82988f47f8be1828a095721594535cb60914870fba3c31ef33bf1c126f",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -731,19 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-arcade-and-nave-roof.png",
-      "hash": "sha256:760c38d0858c0f60bdf75fd06bc89390506679e66de453f8aa0b29b97c48b288",
+      "hash": "sha256:16fe8e865019d7ea9362ef4e375b3f642b40ebd00aa3680fa78969861258f5c1",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -769,19 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-cloister-and-paired-arcade.png",
-      "hash": "sha256:030c0c091196e43057f540ba9ed0ef7e2c32734e2c151a782751ebf1c827d8b4",
+      "hash": "sha256:12a9dcb9cfb8669e39ee1a885ac0cc09fdbdec7945dc245da6d68b010bf59eb1",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -807,19 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-monreale-skyline.png",
-      "hash": "sha256:320077be4730ddd0f224dc8dc513b384acacf8811ce9ac04dae90934a7809b75",
+      "hash": "sha256:4f2132425b7d1b23d55a5c85fba8836f183b3c38a0c71e312315d57c3178af40",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -845,19 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-monreale-district.png",
-      "hash": "sha256:22381f86a9395008e5bedc69084c6798caf92c5462c262861bbaaa16bc1d72ac",
+      "hash": "sha256:0005b0a48c55770495c52e3fe9af37c62bf56424a990f4ff3b360270ad95315b",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -883,19 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-monreale-street.png",
-      "hash": "sha256:039412d3c4572508b520d096790c965a55ca584c6dc890c350e0b86dd133b2ca",
+      "hash": "sha256:54afb44db1814b917119e95dae534668a5b8c88559c7474afa23c91e4fa194c4",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:bceb9ddedd76efbe8d5117ab8829c498d2c4dbc8dca98c9229072577adf59e77",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42650,
+        "triangles": 46672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -921,19 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-monreale-closeup.png",
-      "hash": "sha256:d5ff91fe6f4ed0a650adf58e2a76ca1d392a0bf07cbce9314fe99ef6ecdf4aa3",
+      "hash": "sha256:35a42841f842d5611a6957685c5c733231edd0f8c2c230044ba3eb534b93692b",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -959,19 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c906d8d4cbd3e52828fd2eb269bec4acfa8903775a9e6be740d4e24898522677",
+      "hash": "sha256:d0264a79caadad6a7d84d2661d1fd32c0e584514cc8c552aa709f42eadbc4c46",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e175197a9ecba393b409252e94745b0132a8774d7dc9f51906e2b9cee1e4d8d1",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31560,
+        "triangles": 31672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -997,19 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:eb1cb958f3d82fe67ad4ca801b4095ffd2fb18610eae6fba075db8de392aff8d",
+      "hash": "sha256:74cb223f5a38713af8acb4dd41c84069fccd287074e6b438b5fc3f1ed5230910",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:e1ac593c727a7cdf00c6b8c063af1e38d7c63da81ffe2f55960101a73be67615",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34467,
+        "triangles": 34672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -1035,19 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4152ba069591be243b6a88f51aed5b2e448d565d0e56f1498445c5c7399db472",
+      "hash": "sha256:861b89fcfa63deaec52d537ddd921579de0d90e89a0a17ed71492b255c8f477b",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:bceb9ddedd76efbe8d5117ab8829c498d2c4dbc8dca98c9229072577adf59e77",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42650,
+        "triangles": 46672,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -1073,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:802b150cd41850fea38d05026418ea4bd2e3c040373fc7d83b64c22c51975101",
+      "hash": "sha256:c672776019f94c34cb070cef631b3cfaac69bab8aedbf6ba288a9aaf2c86d1b1",
       "state": {
+        "assetId": "molen.worldgen.structure.cattedrale_di_monreale",
+        "runtimeHash": "sha256:d5ce1d5f4e1b4a10a285f9024569629083258fef9d7bb75387002b6986351487",
+        "lodHash": "sha256:1db839e6bd3a92208cdedf76fee6779a330ad7dca38ba624be86da8d3e2d4de7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 65842,
+        "triangles": 75743,
         "groundY": -68,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/terrain-review.terrain.json",
@@ -1111,7 +1440,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0146,
+          14.8701,
+          0.0827
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

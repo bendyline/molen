@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.wembley_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.wembley_stadium",
-    "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b"
+    "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2"
   },
-  "sourceHash": "sha256:4eb0209f0210255192da7fdaf2c0ed50105a0ce920096275a7e7b4aa1a7766c6",
-  "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:e0adb74a47d47139ba55a7228be081ba62e48fcadf2768ded00c4d16d9e04331",
+  "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 4340,
+  "neighborTriangles": 4282,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
-      "bytes": 62176,
-      "gzipBytes": 19214,
-      "triangles": 744,
-      "cpuBytes": 55152,
-      "gpuBytes": 55152,
+      "hash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
+      "bytes": 80856,
+      "gzipBytes": 23740,
+      "triangles": 1000,
+      "cpuBytes": 73824,
+      "gpuBytes": 73824,
       "errorMeters": 8,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
-      "bytes": 284316,
-      "gzipBytes": 83583,
-      "triangles": 3706,
-      "cpuBytes": 277260,
-      "gpuBytes": 277260,
+      "hash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
+      "bytes": 303940,
+      "gzipBytes": 90101,
+      "triangles": 4000,
+      "cpuBytes": 296880,
+      "gpuBytes": 296880,
       "errorMeters": 4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:faa59e89fb8a389b16161dcb5fb5347c5dd1d0c3fbdc361d7ceac66ee423e9cf",
-      "bytes": 1114476,
-      "gzipBytes": 326761,
-      "triangles": 15914,
-      "cpuBytes": 1107372,
-      "gpuBytes": 1107372,
+      "hash": "sha256:a100cb6baa36ca290667b2cdce706737d7b5a8c93d9dd12106a585675cdaef61",
+      "bytes": 1106140,
+      "gzipBytes": 326735,
+      "triangles": 16000,
+      "cpuBytes": 1099032,
+      "gpuBytes": 1099032,
       "errorMeters": 2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
-      "bytes": 4188656,
-      "gzipBytes": 1254986,
-      "triangles": 62710,
-      "cpuBytes": 4181532,
-      "gpuBytes": 4181532,
+      "hash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
+      "bytes": 4185956,
+      "gzipBytes": 1281826,
+      "triangles": 64000,
+      "cpuBytes": 4178832,
+      "gpuBytes": 4178832,
       "errorMeters": 1,
       "drawCalls": 6
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:58775f79d36fe3c6482d8f7ce18f03bf8c267974279ee45f492027917fdf5650",
+      "hash": "sha256:c39b58bbcc02a1a84b9e8a81338b7c36136eab6194390cc5fa1bdc4589b12822",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -112,32 +119,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:63dca5e8a11def57413fe61acf6ad3ed5fee5a39172502a100d0a41a086dc0cb",
+      "hash": "sha256:87a94491badd24d244ded8f92c3badc26b7820542c02afdefb39df22cb33535f",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -151,32 +169,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2d2285417df5f202b0045a839a67fb1870db0cb07f77ca5d3fd1eb2b55f500e4",
+      "hash": "sha256:3fadfc3bb7ae575ae178f1b4bf45aba57bb9af14d6ac806887bd4b35bbd541d8",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -190,32 +219,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4dda6804db6e0da6861cb9570db99dbcaf0afdb56bc3c6e8091bf6666a7fc4f4",
+      "hash": "sha256:3efdd0746ac46614765250aba43092db0e893ede279b481ac723abe838014539",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -229,32 +269,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dccec0a6634054425892c778909361e5aa0e95a6f4bc797291441e7f7096f698",
+      "hash": "sha256:28737d87e4420e584f55306447b4dc195d7dc5e751ce0f72772e27edeea9b10f",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -268,32 +319,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:32b362399c8ac493476d24dbba3f6ff3f2fb89ea833d2f163b51de077e2e9936",
+      "hash": "sha256:e091a7a4c346ffd7c8b1bb59205e2341ed1cb0649552c8777c9e570287aa5c9c",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -307,32 +369,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c1283855edafec805211093e5f16fcb96bdd31c16a9fbc2cf4d6cb7328b23d45",
+      "hash": "sha256:8c959ec79dfa9c54adaebc13ff32cfcaba0fdb95da11e83812d84da6b6e2bb0d",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -346,32 +419,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c8ee72f1f017caefa0d5c6b08ad6cf4f53600a1aa1a98451cf72288bf328eb23",
+      "hash": "sha256:3c35a6f2ebf59bf3ff4f76ad3c69ff7e3b8cbc96e8cc46f5b080f933c51caa56",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -385,32 +469,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:870e0b89e5174f377f99a0ba0b3e1afabb8a76bdc3108ba546164fc3d41fef3e",
+      "hash": "sha256:b1906cdb9d16301a3c2d73fefebeff37cbdf48b5842589a0c1826f323256e181",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -424,32 +519,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e324826730f578c132c7d7e09163ed25bd37844f7cad8e45881496bbccb032b5",
+      "hash": "sha256:ebffc6d0e0de58a29643b5469fc0e78e4f1f20635d9c31066c1dfb721d007201",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -463,32 +569,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b77c700d4c60781c02728f695a864652c899cd2346799f58057714911062af35",
+      "hash": "sha256:09272b13bd1aca8512135b86a3309b6e9d3834826659dcfdea74fc0aa205a724",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -502,32 +619,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:188da0950b75e8d3a488e9da99f5a49d480adbb789454a96659dcf1eca69a14a",
+      "hash": "sha256:1c99c1e6c4733b85f6783c2fb8874a8dbe63f2ab53972a06b116896d0f1c207d",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -541,32 +669,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4a2bb161eb735bc1d3839c3978d0d6fcee1844df144cae47fb9094308fadadd6",
+      "hash": "sha256:dd12f71da4ab869ef984c9cda0ccd2820c80044ffae6f259f698e0cabef4f7f5",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 746,
+        "triangles": 1002,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -580,32 +719,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-north-entrance.png",
-      "hash": "sha256:7875d4fb58c2ab011d600fc1a04ce0309bf30c1ea9859e041667420792ecde70",
+      "hash": "sha256:d70598427d6688a8e43ee0b788abc1bfc731ce5603386839d01cf573997b2f25",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -619,32 +769,43 @@
           -140
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-arch-lattice.png",
-      "hash": "sha256:8f093865f25bc8d249282c4d263ae81a40b2f7dba6093f7156c9406a8aa0be1e",
+      "hash": "sha256:154efa59587deeb736a1a10c2ad22d927fb239136ad21f5101ac8bab70fcec89",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -658,32 +819,43 @@
           -101
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-pencil-bearing.png",
-      "hash": "sha256:390cd567cd1c7f9d8b69dedab86fc76859f7e092b732944c59ab19369731388f",
+      "hash": "sha256:aba891799e3866ac90dbf997e43a1dc7e9c9b934421df6ec12eed726505d716a",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -697,32 +869,43 @@
           -54
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-roof-cables.png",
-      "hash": "sha256:760c4e4a99cadf434792e60892cd9becc6474927585348a6e993fb8c5a08d0d1",
+      "hash": "sha256:72928ae8742d8924e35aa3ecf19fbbb54715dd9b726247de8bed9226c61e49aa",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -736,32 +919,43 @@
           -66
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-bowl-royal-box.png",
-      "hash": "sha256:9792b92da276ace93c0647c725482f3f4ec87dafbda00b3b07cef587aa2b6954",
+      "hash": "sha256:7964d80aaa3b07a98b26b4cef337aa6ccaa39a63d7ce9b2d77ef1af8459efc4e",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -775,32 +969,43 @@
           -88
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-open-roof.png",
-      "hash": "sha256:0c470d561cd7065b16d3f4c24e8cf06cbd6bd123d65b9aa362d5c07736937d4e",
+      "hash": "sha256:b440bd5f9077c224912951bdcf3434705923c227d5233fc06d53aa302064b2c0",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -814,32 +1019,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wembley-skyline.png",
-      "hash": "sha256:fc2267aae55f2da03a0eba2175a24e5fd0169f3ce826adc308376ac7897035fa",
+      "hash": "sha256:afb540ccf603f334d449ef6294e9aad65c93386a5f65c7059b04f56011f3552c",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -853,32 +1069,43 @@
           -15
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wembley-district.png",
-      "hash": "sha256:331faa0f8ec1e0052b637e5f954504b1b54bf2fcb0a58f58cc7ba6eb31195af9",
+      "hash": "sha256:bebbd4dd93327ff9c002254762874002acf1684b0edf19abcf740039cab10f17",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -892,32 +1119,43 @@
           -15
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wembley-street.png",
-      "hash": "sha256:d81feb05ec56347baf565c120a1682d76746554756bdb6104f24f72c462f9b6d",
+      "hash": "sha256:d0e24d0c73d9943a7c912f937e3575c885e2ad0aad6c6fb7c36f85a671cbd817",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:faa59e89fb8a389b16161dcb5fb5347c5dd1d0c3fbdc361d7ceac66ee423e9cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:a100cb6baa36ca290667b2cdce706737d7b5a8c93d9dd12106a585675cdaef61",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 20256,
+        "drawCalls": 14,
+        "triangles": 20284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -931,32 +1169,43 @@
           -15
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wembley-closeup.png",
-      "hash": "sha256:96ec79393c862b6bbbc44b76177d48eda6e214c63ba181bc4143779840d8d6e8",
+      "hash": "sha256:ff09f42bed798e6acfb06d0827269846307fb19e737b582726b4c97f84a56094",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -970,32 +1219,43 @@
           -15
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6594f111e414a49ae6653d3f79640de73e4d82d7093816da8f1850f204472f22",
+      "hash": "sha256:a5e3e450f52ec80f127b468e1e0cb9e5960ddb7c1ef246be7cc1a53d0f5fa22d",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:5e154179cbbd4b046c607ac4849aa96b85460b12a811b8d1decea6f3f05e28cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:0263faaa54b131826d9b69f122986aa9576470c2a5bce0f635c17c6c57c85254",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 5086,
+        "drawCalls": 14,
+        "triangles": 5284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -1009,32 +1269,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:32b362399c8ac493476d24dbba3f6ff3f2fb89ea833d2f163b51de077e2e9936",
+      "hash": "sha256:e091a7a4c346ffd7c8b1bb59205e2341ed1cb0649552c8777c9e570287aa5c9c",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:8a115b9052f9501bc317db5560e6d98732dd4b928d2e899c460d922e4ff7f631",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:12ba185861c44f01a269b66165d058db4d5598170d20879d031b4c6c4467311c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 8048,
+        "drawCalls": 14,
+        "triangles": 8284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -1048,32 +1319,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2ad76e75a45193b54dc8647f80d7f48df541c94b078917afc06f9e06375c75d4",
+      "hash": "sha256:4822ce11beaeb243dc43020730d8c54457ab92ef4b31a86470bbd778074f607e",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:faa59e89fb8a389b16161dcb5fb5347c5dd1d0c3fbdc361d7ceac66ee423e9cf",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:a100cb6baa36ca290667b2cdce706737d7b5a8c93d9dd12106a585675cdaef61",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 20256,
+        "drawCalls": 14,
+        "triangles": 20284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -1087,32 +1369,43 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f75181c2ea092eed13d94daa37432a9d5b9a909c5fd721eeac1a3845ad9a21ba",
+      "hash": "sha256:97054952499ae8f22773a8adb94a6c65a554d9e966a1347265a26a95c618a7b9",
       "state": {
         "assetId": "molen.worldgen.structure.wembley_stadium",
-        "runtimeHash": "sha256:67ac173fc0a5bbc8345242c28a718ed529b19891676ff1db5d5e09662130863b",
-        "lodHash": "sha256:9448d0f824e98d4379977bca4b1fddc40ed55cbbf8ae6e9f267639e4afaba443",
+        "runtimeHash": "sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2",
+        "lodHash": "sha256:e792325ce50c15f9983d18a8ab40ed593c2051f3e0063fbb0fa809cf5e99acfe",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 67052,
+        "drawCalls": 14,
+        "triangles": 68284,
         "groundY": -0.2,
         "terrainFixture": null,
         "position": [
@@ -1126,17 +1419,28 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.masonry_rubble": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_pantile": 1,
+          "molen.worldgen.material.window_sash": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.regional.atlantic.apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

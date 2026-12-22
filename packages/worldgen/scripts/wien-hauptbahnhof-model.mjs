@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import { lettering } from './stadium-lettering.mjs';
 
 export const layout = JSON.parse(
@@ -830,7 +831,24 @@ export function buildViennaLevel(out, level) {
   for (const P of layout.platforms) platform(f, out, P, tier);
   rails(f, tier);
 }
-export const buildViennaSkyline = (out) => buildViennaLevel(out, 'skyline');
-export const buildViennaDistrict = (out) => buildViennaLevel(out, 'district');
-export const buildViennaStreet = (out) => buildViennaLevel(out, 'street');
-export const buildViennaCloseup = (out) => buildViennaLevel(out, 'closeup');
+export const buildViennaSkyline = outward((out) => buildViennaLevel(out, 'skyline'), {
+  ground: ['ballast'],
+  grade: -9,
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildViennaDistrict = outward((out) => buildViennaLevel(out, 'district'), {
+  ground: ['ballast'],
+  grade: -9,
+  open: ['clear'],
+});
+export const buildViennaStreet = outward((out) => buildViennaLevel(out, 'street'), {
+  ground: ['ballast'],
+  grade: -9,
+  open: ['clear'],
+});
+export const buildViennaCloseup = outward((out) => buildViennaLevel(out, 'closeup'), {
+  ground: ['ballast'],
+  grade: -9,
+  open: ['clear'],
+});

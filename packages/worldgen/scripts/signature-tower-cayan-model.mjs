@@ -1,5 +1,6 @@
 /** Cayan: SOM's stepped helical hexagon, recessed balconies and shaded curtain wall. */
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   commonLimit,
@@ -384,7 +385,7 @@ export const cayanStudy = {
   title: 'Cayan Tower',
   wikidataId: 'Q391648',
   height: 306.4,
-  build: buildCayan,
+  build: outward(buildCayan, { open: ['screen'] }),
   embeddedCanonicalGraphs: ['metal_perforated_round_open'],
   brief:
     'SOM helical residential tower with a shallow chevron floorplate,90-degree clockwise twist,73 nominal residential levels and two upper mechanical courses, deeply recessed balconies,30–60% open round-metal shading screens, open steel crown, glazed six-level podium and rooftop pools.',

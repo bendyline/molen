@@ -9,6 +9,10 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/',
@@ -882,10 +886,10 @@ function build(out, d) {
   }
   if (d >= 1) beam(face, at(a, 40), at(a, 42), 0.18, 'accent');
 }
-export const buildBrnoPetrovSkyline = (o) => build(o, 0),
-  buildBrnoPetrovDistrict = (o) => build(o, 1),
-  buildBrnoPetrovStreet = (o) => build(o, 2),
-  buildBrnoPetrovCloseup = (o) => build(o, 3);
+export const buildBrnoPetrovSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildBrnoPetrovDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildBrnoPetrovStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildBrnoPetrovCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -901,7 +905,7 @@ export const brnoPetrovStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -377,9 +378,9 @@ function build(o, _f, d = 3) {
   stairs(o, d);
   antenna(o, d);
 }
-export const brasiliaTowerSkyline = (o, f) => build(o, f, 0);
-export const brasiliaTowerDistrict = (o, f) => build(o, f, 1);
-export const brasiliaTowerStreet = (o, f) => build(o, f, 2);
+export const brasiliaTowerSkyline = outward((o, f) => build(o, f, 0), { grade: -2 });
+export const brasiliaTowerDistrict = outward((o, f) => build(o, f, 1), { grade: -2 });
+export const brasiliaTowerStreet = outward((o, f) => build(o, f, 2), { grade: -2 });
 export const brasiliaTvTowerModel = {
   id: 'brasilia_tv_tower',
   key: 'brasilia_tv_tower',
@@ -388,7 +389,7 @@ export const brasiliaTvTowerModel = {
   title: 'Brasília TV Tower',
   category: 'communications-tower',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2 }),
   surfaces,
   brief: plan.authoringDirection,
   camera: [-255, 120, 330],

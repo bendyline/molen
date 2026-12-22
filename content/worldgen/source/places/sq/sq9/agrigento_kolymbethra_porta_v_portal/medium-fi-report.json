@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:7b82ef7b338940991f0210d3346184c9ce79a640c7c98504686786a9c27834fb",
   "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:91f6589958e01706282a45117682ef1814209c38ab0bfb799de81eb4e178ec27",
+      "hash": "sha256:6ab84792a36987f8e0ae2b1e9b957caaa5136a8da60c8950416f92120510959b",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -165,7 +172,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cd65801f6e8f524ab225e442ed7e7a8c07289e4d73264fe9533dc120c46aee30",
+      "hash": "sha256:2d4df837699cd2a0eb9c01865c641a103eadc767929bf023355c85adb06a740f",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -175,7 +182,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5050b65e5b3adf9433e63d253bebc56e1f2b2d69fd207cbe21d1cb4c67780bc0",
+      "hash": "sha256:2c4f1b5ad84d33134e34ed2998805f2a5e96d30f3622cb4a027a42171f8765d1",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -236,7 +243,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -287,7 +294,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:359958a2d377888192d9e7648885041ff1fd20ce0be66e66c862ecf3c6ac97f4",
+      "hash": "sha256:4c5b2a77379f0040b0fc51fe7197b0099c7bf186e8490fe61e73804fc914a34a",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -297,7 +304,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -348,7 +355,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8205705450f85a04da5d8b0993e2e2a09675ead82640ab2ce4b7ad3c00fa66d9",
+      "hash": "sha256:b3ecdd85a17e074084965b5ea23cf65a8051b2927e51ce4b5237b38777f65911",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -358,7 +365,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -409,7 +416,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f2365c6f0ad53347004272e61183529c64fb0fb31249d19b3000b086e504ca08",
+      "hash": "sha256:6dfec2d4f1fe426d3db178e2f64fc2e11cc4092b8ad198e897b0e13622048217",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -419,7 +426,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -470,7 +477,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1c008b702a30100940f098caeebc908ee4bff8e05122999dd16586f21c0cf73a",
+      "hash": "sha256:aed43a73db85981512526013e43a0cbbd5bd9fba6751a1e14224360757faf3c8",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -480,7 +487,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -531,7 +538,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e75415f7aeb43e068502532e4a965a1777b9f094c862889e25ef4fed0d3e0f03",
+      "hash": "sha256:6fd65355cf3f36e3b9dbbb5c2759830aab9bae35b7cdd58b417e4eaef08c38f2",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -541,7 +548,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -592,7 +599,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:243ba4c93b281e7b7956f94c360d1413f95ba2c6e237f94c1af53d7812acd0f8",
+      "hash": "sha256:4f7e9fee3cc1e90805eef6e909837eb7dc95c6b21bd42185da8fc5e6be81e786",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -602,7 +609,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -653,7 +660,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9ed2aa6954c1ef241e524fdf0e3e555177bb86ccaaab3d1263d42c7b0b144b42",
+      "hash": "sha256:b736431d7bfd26ef23622662bb7b4a13c984f4a020ee356a7752b966795abbd1",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -663,7 +670,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -714,7 +721,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a411f92d971a52259db7a7069510b3a855e665c7f266ee20959a4d69bb461bd2",
+      "hash": "sha256:db45d3fb0d60190c3e49bd32cae0297720a5fd803fc5a9242444833bb7dd4212",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -724,7 +731,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -775,7 +782,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:350121cbb18a3d98efba194eb04eee3a535903e1eeb0749d73254528264ed36d",
+      "hash": "sha256:e0b72db8a6c455e0f592a32d32a218d9c89cd30b41ed08578e383f24e8481f55",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -785,7 +792,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -836,7 +843,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0b507741501ab86cacddbcbb1b38d4bb8c53d503cff06bd134793b24fb5efd7b",
+      "hash": "sha256:e01f3964e3004c4fc12d3bc925503235abda2de849343377efdf36246690635a",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -846,7 +853,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 131202,
+        "triangles": 131192,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -897,7 +904,7 @@
     },
     {
       "path": "medium-fi/park-approach-and-sandstone-sill.png",
-      "hash": "sha256:bbaf9bfd69eabdbf24ecbff23693b0367cafe52437a47bb961204710cf19f8d0",
+      "hash": "sha256:b2503f70c8eeebfdef6d27f09a683872db9907bc9ccf4f6e33d45c6f302b3728",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -907,7 +914,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -958,7 +965,7 @@
     },
     {
       "path": "medium-fi/weathered-rock-beds-and-gated-recess.png",
-      "hash": "sha256:cb084ab1e15409504d119ad7a87a94aea91540ef368d413dc554d09ad8b2d442",
+      "hash": "sha256:35a660538c27bd65b52ce99617cf5051e8844b4b7233ee66cc02b7873cd2df13",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -968,7 +975,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1019,7 +1026,7 @@
     },
     {
       "path": "medium-fi/open-cut-and-adjacent-footpath.png",
-      "hash": "sha256:cb78b1003a36102beab8d4c1f3be720c4d234d763b17b3ca544edda5025fb586",
+      "hash": "sha256:74bab2692ce2e58dc2983ff3f568e17b1ecb118061add4b954fab2ece9e46afb",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1029,7 +1036,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1080,7 +1087,7 @@
     },
     {
       "path": "medium-fi/porta-v-park-context.png",
-      "hash": "sha256:6057ba0875f1563f3736e4b0e7649bf5c84498a02e27471d3eff24489fca3872",
+      "hash": "sha256:b5a511171cb01dba53d052208d25f51c312a5fef5e7762a91f8724160f840d5b",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1090,7 +1097,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1141,7 +1148,7 @@
     },
     {
       "path": "medium-fi/daylight-tier-skyline.png",
-      "hash": "sha256:f8f5827e7463c20816ebea6a979118bbeec766ff6e3d93c6ba4bc039a0e79512",
+      "hash": "sha256:fe2dbd6368957a2cbf5056bac08e9814efcebf901e721872224d47c3751152bc",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1151,7 +1158,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1202,7 +1209,7 @@
     },
     {
       "path": "medium-fi/daylight-tier-district.png",
-      "hash": "sha256:38e6b7b5e3822e01ea222a00fa4683ec4ca5e1db3763da66fb5c0da9ea37db0a",
+      "hash": "sha256:c10494d8788d1e81f4ccbd315cae6046e6c15e3ef67884389e5437e394a60890",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1212,7 +1219,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1263,7 +1270,7 @@
     },
     {
       "path": "medium-fi/daylight-tier-street.png",
-      "hash": "sha256:e4299529e9689c4ffcad55744255f32d7dc34e9c0c6c35b27dfbaf14d0251d83",
+      "hash": "sha256:940d08ae8a92b87472c891ee019e0f00f010859ff56f4ac5c2ef06c949c7e9a9",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1273,7 +1280,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137704,
+        "triangles": 137694,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1324,7 +1331,7 @@
     },
     {
       "path": "medium-fi/daylight-tier-closeup.png",
-      "hash": "sha256:cb084ab1e15409504d119ad7a87a94aea91540ef368d413dc554d09ad8b2d442",
+      "hash": "sha256:35a660538c27bd65b52ce99617cf5051e8844b4b7233ee66cc02b7873cd2df13",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1334,7 +1341,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1385,7 +1392,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d7fcdba2a8284ef7773cb70d2efed9f8f1f7fa4cb24a73b57896aebb84af10e9",
+      "hash": "sha256:d69cd032044643bd0e176db7d5645bcf07d90d68b00d1cd6cb5611410008d00f",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1395,7 +1402,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137442,
+        "triangles": 137432,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1446,7 +1453,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f2365c6f0ad53347004272e61183529c64fb0fb31249d19b3000b086e504ca08",
+      "hash": "sha256:6dfec2d4f1fe426d3db178e2f64fc2e11cc4092b8ad198e897b0e13622048217",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1456,7 +1463,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137512,
+        "triangles": 137502,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1507,7 +1514,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b582521e1ceadfb4ec8b0c6bf22a960227d97f01447c404b15685acfd756f098",
+      "hash": "sha256:d4a8e3d5e6b53ce5f4c067eb67211614f796bb6c8617b0734809c68d5fc88cf2",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1517,7 +1524,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137704,
+        "triangles": 137694,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",
@@ -1568,7 +1575,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a1d13b29928a91d432ba1cb3ffa94e19552f9b08aa8eec65d2ad7d299d5e6cfb",
+      "hash": "sha256:9c69a7c4fa2ebfa510f3017405c048e7dd272a9653ed23f80824e44089910d5b",
       "state": {
         "assetId": "molen.worldgen.structure.agrigento_kolymbethra_porta_v_portal",
         "runtimeHash": "sha256:1f7268007d93d9a9e6c4b070e17f474fcdc443273b4320a5910f2c881b7f6fb5",
@@ -1578,7 +1585,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 137990,
+        "triangles": 137980,
         "groundY": -9.800932430963172,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq9/agrigento_kolymbethra_porta_v_portal/terrain-review.terrain.json",

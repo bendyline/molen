@@ -5,6 +5,7 @@ import {
   quad,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.86, metallic: 0 },
@@ -387,6 +388,6 @@ function macro(out, tier) {
   if (tier !== 'skyline') crownScreen(out, tier === 'master' ? 32 : 8);
 }
 
-export const buildMaster = (out) => macro(out, 'master');
-export const buildDistrict = (out) => macro(out, 'district');
-export const buildSkyline = (out) => macro(out, 'skyline');
+export const buildMaster = outward((out) => macro(out, 'master'), { open: ['lobbyGlass'], maxTriangles: 16000 });
+export const buildDistrict = outward((out) => macro(out, 'district'), { open: ['lobbyGlass'], maxTriangles: 4000 });
+export const buildSkyline = outward((out) => macro(out, 'skyline'), { open: ['lobbyGlass'], maxTriangles: 1000 });

@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildSenatorio } from './palazzo-senatorio-tabularium-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const source = new URL('../', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
@@ -100,10 +101,10 @@ function build(out, detail) {
   };
   buildSenatorio(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildSenatorioSkyline = (o) => build(o, 0),
-  buildSenatorioDistrict = (o) => build(o, 1),
-  buildSenatorioStreet = (o) => build(o, 2),
-  buildSenatorioCloseup = (o) => build(o, 3);
+export const buildSenatorioSkyline = layered((o) => build(o, 0)),
+  buildSenatorioDistrict = layered((o) => build(o, 1)),
+  buildSenatorioStreet = layered((o) => build(o, 2)),
+  buildSenatorioCloseup = layered((o) => build(o, 3));
 export const senatorioStudy = {
   id: 'palazzo_senatorio_tabularium',
   key: 'palazzo_senatorio_tabularium',

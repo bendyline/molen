@@ -14,4 +14,4 @@ The stage is behind the retained Hunter house. The unpictured stage and auditori
 
 The elevation field is unchanged. Pavement contacts are estimates sampled from the original elevation tiles.
 
-Build: `node content/worldgen/source/places/gc/gcp/lyric_theatre_london/models/generate-lyric-theatre-london.mjs`. Add `--check` to verify exact regeneration. 4708 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcp/lyric_theatre_london/models/generate-lyric-theatre-london.mjs`. Add `--check` to verify exact regeneration. 4955 triangles; 6 materials; no embedded photographs.

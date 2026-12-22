@@ -32,9 +32,11 @@ it('plays the built Worker game under a hosting subpath and restarts cleanly', a
     const page = await browser.newPage({ viewport: { width: 640, height: 400 } });
     // Playwright's page waits default to 30s, independent of vitest's budget. Booting this game
     // under a software rasterizer measured ~24s on its own, so the default left almost no headroom
-    // and the boot wait timed out whenever the golden suites ran alongside each other. Like the
+    // and the boot wait timed out whenever the golden suites ran alongside each other. A
+    // screenshot is the longest wait: it returns only after the page has drawn about five more
+    // frames, and on 2026-12-21 that ran past 60s on a CI runner at half its usual speed. Like the
     // explorer's budgets, this is a "definitely wedged" threshold, not an expected duration.
-    page.setDefaultTimeout(60_000);
+    page.setDefaultTimeout(120_000);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     const models = new Set<string>();

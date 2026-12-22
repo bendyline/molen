@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.nuremberg_castle",
-  "sourceHash": "sha256:984ff94c7f3a2738254c5f4fbd58cd7f392a1548ab362b33c9c233580e4ec6fe",
-  "runtimeHash": "sha256:d3034804ee48a27c5a5d3b20c61c56251ad951de7e0fbc67f6cb0d0669500eef",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.nuremberg_castle",
+    "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f"
+  },
+  "sourceHash": "sha256:4a021eb39f58f631250b04f240899904b0313441c74b782d5b3567f9625745b7",
+  "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 8272,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:853acd1a6d6c00842bc008c994a9c1f769ffc1d9b234f935bab36f5456cbf91b",
-      "bytes": 103720,
-      "gzipBytes": 20746,
-      "triangles": 985,
-      "cpuBytes": 102284,
-      "gpuBytes": 102284,
+      "hash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
+      "bytes": 104104,
+      "gzipBytes": 20838,
+      "triangles": 989,
+      "cpuBytes": 102668,
+      "gpuBytes": 102668,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b76d80f1e381ba27fbf02f368c047377dcb41d022c328fb6d63958dca9c16bcc",
-      "bytes": 311776,
-      "gzipBytes": 95352,
-      "triangles": 3293,
-      "cpuBytes": 303336,
-      "gpuBytes": 303336,
+      "hash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
+      "bytes": 312088,
+      "gzipBytes": 95435,
+      "triangles": 3297,
+      "cpuBytes": 303648,
+      "gpuBytes": 303648,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9a02e1d3f7ec965541aa49a9a261bbef76aeacf73b37a4524c985bec8b0d6f5c",
-      "bytes": 505216,
-      "gzipBytes": 145225,
-      "triangles": 5309,
-      "cpuBytes": 496728,
-      "gpuBytes": 496728,
+      "hash": "sha256:9bd4d1b24dd12eb424133dca029045368f2c9b5e11f6ba8afecd0580bc029f26",
+      "bytes": 508180,
+      "gzipBytes": 145972,
+      "triangles": 5347,
+      "cpuBytes": 499692,
+      "gpuBytes": 499692,
       "errorMeters": 0.3,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:db00d0bfa2a328578621b5e7aec72f26f0358a1cb1d91da161195a121b72cceb",
-      "bytes": 768728,
-      "gzipBytes": 217187,
-      "triangles": 8168,
-      "cpuBytes": 760232,
-      "gpuBytes": 760232,
+      "hash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
+      "bytes": 772604,
+      "gzipBytes": 218139,
+      "triangles": 8214,
+      "cpuBytes": 764108,
+      "gpuBytes": 764108,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d02786ef0420a22087d041ed80c264749b24447d71e19b5a8e8b8d06e85706fa",
+      "hash": "sha256:7fb41a946eae201a2e760661d0c2d30cd71f631721ded274092d03db13dfe5ad",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -123,19 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4036fd8fa602862000e349e0545d7b1d35f27376ee7d92f40c1dea12868a3685",
+      "hash": "sha256:cc14c5e59bf9a5cf9ceb47faab5a99000a19820bee9d78a3883773e1ce16002a",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -161,19 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f99d6108c91604efa9d56ea7ec5d1db54fda36c849481f75f8bc2dac52e83288",
+      "hash": "sha256:780d71c70474b81bf6f7e402eda1f9335e302889165cf2fd745cc949d47cd54b",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -199,19 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:61eab59d2d6b45d96651df3924dc0d40418fc67dd5644cfcd1fb6621d7b75c47",
+      "hash": "sha256:55134a9c425555a8ccab74b742f970fdfa4582ec8ffd5f4f612b8a618ba4dfd4",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -237,19 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d4e8b6eabf26792e2fb26658f897a8b59a996a82b149652a64dc9fbefd1e012e",
+      "hash": "sha256:e7dcc1b430807f5b27e8c458959fd0e1b3433bbff6f8783967a275ee94f70cda",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -275,19 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b8c7230237e3a3061ee46f4bc18ff6092c4478eeea9c064a1ae34f8192d62191",
+      "hash": "sha256:246a001766fbf7f84e2bc0ef5cf6cac7dea8d21f3fd3ac755fe33bdf33af2be6",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -313,19 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0f45d33941d38b76b3271951174d213191dfe37efffa190232f0da59800c7362",
+      "hash": "sha256:effc0666b25ef7e444ac957704bb9d4eed38f04a63ce39b3165571385c0fd643",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -351,19 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ae2c55de4038ea4a0f4bfafcd5f58c5d3eab6ed7b85c318b0c40f3ab8f80e0f9",
+      "hash": "sha256:36d8051eba69e65a3d2b427effbf38fd6677d64861f02e433a3bc46585530667",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -389,19 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:03a9033d8af4ffa4da692aa69754c3f4dcd56f1a9da1877c1927cc23df5f6a47",
+      "hash": "sha256:1740b1b710a58eec6dbb4212d05f111f5312e8b77b7ec9cc725b6f4571109c5f",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -427,19 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1f7f624c4c68e599fed563804425a670e0ce6403c0090d168841e49dfab1834e",
+      "hash": "sha256:bf4dc89c0c3e6cf7a0eb473cf72d211342fd8ef089395ebf38f8071c6660927a",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -465,19 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fc402b11b4e641acb69dde98ac6312e52738e0828a839a9622b3130788cb1682",
+      "hash": "sha256:f64b6b4ef0541f55e1786f09c36a74c0495a8ae61dd2930b1b55d082ca27197b",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -503,19 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b47832824ee0b694e0fe9a464dd5ffa0bd05ac40799c049e631cf3313a8595f1",
+      "hash": "sha256:5a72624f6f9377bd93d46d5e3afd3f1b5d507b10da611912de02a2727e74ee7e",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -541,19 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:06bc6c4835d866ea50cc895b4a8d55ce28cd866c949ed274dd62e2dd0ea649e1",
+      "hash": "sha256:935d31d450de62fdb55c4a13439802e7165280715cbc995e9bbda65ed757bf35",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53467,
+        "triangles": 53471,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -579,19 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sinwell-renaissance-helm.png",
-      "hash": "sha256:b1cbe5798466eb6f566983176282ea5c5a5a6e8f61663d74a926a0485ab7141d",
+      "hash": "sha256:93fed423279457f0a37b87768553a4cbbc2ce4bd45e5e22eb94ebe7b4f12744d",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -617,19 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/imperial-inner-court.png",
-      "hash": "sha256:91293e5e7d5afdd1cf5fb8ecb77f7b4cbf327fd071fc723edb9d405c13202f70",
+      "hash": "sha256:b1eddc61fdca1d059c1931c15cc53ce033704f006ecc79744aa28c0e4efbbc4f",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -655,19 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/timber-well-and-bailey.png",
-      "hash": "sha256:e0b9a4a534369cc4d78fefa54b51f0d90095ff727e9a82833e327d7e9e9d1100",
+      "hash": "sha256:8de903149416c8ee280d926092261c0165cb895ea5c40ad3dcbc0eccebf5cff1",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -693,19 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hasenburg-passage.png",
-      "hash": "sha256:185de427dcc5fbbb56643ea377a2d29b91194afd29d9e2c2b46fec1e60a79cd3",
+      "hash": "sha256:3dbbfefcaab5b98f560ba3cf831853277c5301c03c9512c66846747754c72703",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -731,19 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palas-chapel-city-front.png",
-      "hash": "sha256:849698b017053c949f6ba43c3825b3d4b4f6d3c09641eea2b8b44988f5d5a3fc",
+      "hash": "sha256:c29ad724621bc2943bc6e325de05586951cdd4e88c433631cc2a1e0a49d49f21",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -769,19 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stables-and-eastern-towers.png",
-      "hash": "sha256:2cd3b973f824d31e8278860056297b7e8441637c14d53da6bce2e6527e4db967",
+      "hash": "sha256:6deb7481a4a8a0916f302c104eb012829868fb023e6b67b6143c690f4c3b7b20",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -807,19 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-bastions.png",
-      "hash": "sha256:e14bedc4127124c7c76bb6d01bf8341505a4c58b611f944e98a603ff98ae1047",
+      "hash": "sha256:cde5c048b6ca24dcc5a62279d8b95aece71303a5a2ac587602f15d33f0ddc242",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -845,19 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nuremberg-skyline.png",
-      "hash": "sha256:00bb5294db89493860b9c038582a8479ce4a045bf0084c0004b7b594c69cfdfa",
+      "hash": "sha256:2149ca022c16705eccdeec0e57ea0152a0f58ce5b1ca46d299e252afe65b1b64",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -883,19 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nuremberg-district.png",
-      "hash": "sha256:c5c1a5152e19263c4874cf73575ed238c4c4bf01fca91bd87ffe5e6100a5cfaf",
+      "hash": "sha256:0d8d8df007aa5657ea3464d7bae5404efffe362d52a3f701b57e75f272fa2507",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -921,19 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nuremberg-street.png",
-      "hash": "sha256:ceeb883c323e6afeb28524b5509712f52e42943618db316d548d70e910e4d45f",
+      "hash": "sha256:3440ea404e2f21025cbc2b9a0ba9f949637ce75cd223c8a2ad63fc17d0d890b9",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:9bd4d1b24dd12eb424133dca029045368f2c9b5e11f6ba8afecd0580bc029f26",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 66063,
+        "triangles": 66101,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -959,19 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-nuremberg-closeup.png",
-      "hash": "sha256:639ce2dd8d9bae2eae3f4ca50d0067530d8a3cc53d18d2f8bcfa6b1c3d6ae468",
+      "hash": "sha256:db628c3a12ec8496bd32704c00dff31763ecbfa5ee8a72ac8f6aaa4293ff9dae",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -997,19 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a67f76095206df3366afd775aa710b4d2c7047c39ee4c1a68cc7bb0b10b298a3",
+      "hash": "sha256:a49527b5058b67a6b2d7afaec986b9698d8594af6ff86c67da5e6fa1d57a6aa2",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:bd973bcb457b0f2aa856964c7c585d00f4596feca47dbe44a07e5f08bfc7cc3e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61739,
+        "triangles": 61743,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -1035,19 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b8c7230237e3a3061ee46f4bc18ff6092c4478eeea9c064a1ae34f8192d62191",
+      "hash": "sha256:246a001766fbf7f84e2bc0ef5cf6cac7dea8d21f3fd3ac755fe33bdf33af2be6",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:8b6ded9b4f3585ebab52a5f4a7bb2b29698f88e38f1306c1189b93a138cf56ab",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64047,
+        "triangles": 64051,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -1073,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5400bb52fb394b651e7fbc07e5c742f3b64c4b603e601ccb4addc9f9445dd60b",
+      "hash": "sha256:19d438a48849a3e02207aa3ac25226d375405ac24b0ca4e314a1dc7a2db6d08b",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:9bd4d1b24dd12eb424133dca029045368f2c9b5e11f6ba8afecd0580bc029f26",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 66063,
+        "triangles": 66101,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -1111,19 +1440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:771584e1fbe43d3187c9f7b13550ece7e4c5461def1608a41d8969e324a58393",
+      "hash": "sha256:1e0937149e5e721807532e9ba37c43cb7b0cf28a7978d51ff0354ba4a1339f98",
       "state": {
+        "assetId": "molen.worldgen.structure.nuremberg_castle",
+        "runtimeHash": "sha256:b5de313554c05a6817e79e75fef9d421969708a1e95d3191c2c40902d8bd318f",
+        "lodHash": "sha256:b367e7720512c2d3bbb17197b35378c2cf2b797be520836bcd12e996d5329eb9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68922,
+        "triangles": 68968,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0z/nuremberg_castle/terrain-review.terrain.json",
@@ -1149,7 +1490,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 6.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          34.202,
+          15.9022,
+          -3.5455
+        ],
+        "cameraFar": 3780,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

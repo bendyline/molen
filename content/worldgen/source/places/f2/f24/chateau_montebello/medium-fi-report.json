@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.chateau_montebello",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.chateau_montebello",
-    "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e"
+    "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7"
   },
-  "sourceHash": "sha256:4d0828e08e1a2b881cd0b3eb5a81be7355e280689ea7406f634c533e3ecbd4a6",
-  "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:e34392c5564c90f360755d35d461653ed8357e99b4c835159f0618611881945a",
+  "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
-      "bytes": 76392,
-      "gzipBytes": 23121,
-      "triangles": 886,
-      "cpuBytes": 67884,
-      "gpuBytes": 67884,
+      "hash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
+      "bytes": 85756,
+      "gzipBytes": 26128,
+      "triangles": 1000,
+      "cpuBytes": 77244,
+      "gpuBytes": 77244,
       "errorMeters": 3.5,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
-      "bytes": 301508,
-      "gzipBytes": 95886,
-      "triangles": 3851,
-      "cpuBytes": 292928,
-      "gpuBytes": 292928,
+      "hash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
+      "bytes": 313608,
+      "gzipBytes": 99446,
+      "triangles": 4000,
+      "cpuBytes": 305020,
+      "gpuBytes": 305020,
       "errorMeters": 1.1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e34a53b83d1a8925eecd24281e046e6e263973e5f3726b6e11965eae8aeb0f85",
-      "bytes": 759156,
-      "gzipBytes": 215977,
-      "triangles": 10006,
-      "cpuBytes": 750552,
-      "gpuBytes": 750552,
+      "hash": "sha256:923ee7bae29022f196992ef9f2ad68ae7b54f2a4631c67d6d9f0a5af971a9ec7",
+      "bytes": 829180,
+      "gzipBytes": 228391,
+      "triangles": 10994,
+      "cpuBytes": 820560,
+      "gpuBytes": 820560,
       "errorMeters": 0.35,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
-      "bytes": 2817076,
-      "gzipBytes": 645459,
-      "triangles": 37314,
-      "cpuBytes": 2808432,
-      "gpuBytes": 2808432,
+      "hash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
+      "bytes": 2898232,
+      "gzipBytes": 665664,
+      "triangles": 38466,
+      "cpuBytes": 2889576,
+      "gpuBytes": 2889576,
       "errorMeters": 0.11,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b5250a29adced8b6fa76059039907847084fff4b27b439b36522b08aba623f35",
+      "hash": "sha256:e1df7638de9c820fbe13ad00c3b76b6fa551bc2feae98027d788a8951a2e7122",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5c9658297cd1ddfbe4fe8a32fd3f6800e28dc3d00e5d64595e329bafd112ff51",
+      "hash": "sha256:7314647f627471696faf64b1d8674ea0db35b537140b76cd58b006563684c8f0",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b70e4ff67e7e80917404914757170d4123ba28baa61c56c6ebf8fc3faa4244c6",
+      "hash": "sha256:3cd2deb206a57e1dc7d8281e3d54c34e0b607ec62094dfde9f86f49dcf9bcd52",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:45da820b144628afb0085c44c8237afb31acb2a850e463b66ff2afb890518923",
+      "hash": "sha256:defe0304293d169f9077965716cb584aa033d6b840acadc4e0383d9ab87146e7",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f0b9186fcff711bfff422260dda0f9c1f0971ae8db9d45ed553a1ba65a885374",
+      "hash": "sha256:b0cefc05800403c00b1382d8208993fd962c676f432a69fa8ff52a73108492d0",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:dac63f8499d71c1d6270eaee46d860c520f41e5a2fdc0b14bb6ca154004a40f8",
+      "hash": "sha256:da475808f7fe3b19ce4061e98beaf7ca1ec35740dbbf15661f52dc239f2109e8",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5c19fc8861b7c7c1da1943a75dffa9ea1b09c477285e9bb0cfcfd34e793ae0a6",
+      "hash": "sha256:ac5c7fab63dd9c67777cfde28ee87c4b8b6dca2a40949f25b92ac2f30433589f",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:71a5a42b89fbee5535f01daba306588c73ee0b1e82bacf172c7cc2e1642a0129",
+      "hash": "sha256:6521179ff9cad03bcbb41f33c1d4638bcf31b72447684d3c7e3161aa36f99afd",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f299862afbd866218f270e62ac64581a200484a3eef5a9fc7d741eaf71077ea6",
+      "hash": "sha256:8671629bb935e36e859e6436e282b6ff5498e83d9282869c965deaff6ded0951",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d8a3fc6295b10f9483d7e20cd41129be6052c4f68c0495846eaef11d321568b3",
+      "hash": "sha256:9c8b5af2478d5b702410f656ec911ad302550e3342b95a8721d7b0a60e6a80d0",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ff40b8781d8b47a92ce9f9ec25abd4a9ae4fc3ed4c20ab0e719d84b34d9e8d3d",
+      "hash": "sha256:ead8dbf795d1a9bb8dbe4d95455befecf743489b06562a2f23681b54073fa8d2",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:701577c9e589355d04de94fef04699ccb4993e7665eca32b019d521a7eb1ec80",
+      "hash": "sha256:ce9acecb08388a2872c8076f4bf55ce88904a739e7d1677f58b7a089bbd921d0",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5451fe57fd218a59610e20a18cf1eb6e6b38bc0f8ce5e00e84268c2c987dda35",
+      "hash": "sha256:4c7591e056679be7b7e80108420bb1ae21627436cb728ae0222be25371829239",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 131960,
+        "triangles": 132074,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/riverside-dining-room-and-guest-wing.png",
-      "hash": "sha256:3b7302cf7bb98cb68865e8c415e98375c96a753086f03bbce14e2af99e01e389",
+      "hash": "sha256:838564396b391ccf63cb3f0684519e99aed9e96d42cdf803aa03c8be715c8033",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cedar-log-end-towers.png",
-      "hash": "sha256:a09e7900825f5f8eb86cf6258ca753ae7395d3f93ea87e36f75650c0f2bab84b",
+      "hash": "sha256:4d6cb1f022cb7e557a6058b62700b9ac26f898574208f93dc408e50d69e579d9",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hexagonal-hall-and-radial-wings.png",
-      "hash": "sha256:d62c7691017a737d2af32d9b85f663bf0cf989013fb99b32a35ca50e75489373",
+      "hash": "sha256:6c6d132cd5a2d5881df81350166d61cba06462478a934f58277b86ae9c51e127",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chateau-montebello-skyline.png",
-      "hash": "sha256:276ff6c7409248677f4801f5b7365a5c84aca31905050c29dcc21583c611d3e5",
+      "hash": "sha256:1aa7e5e65ee65ddef9148bdcaa3315981b35f4a61890c7fc816e79fbc764284a",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chateau-montebello-district.png",
-      "hash": "sha256:4c6eb228cbd4e84fe2ca6af39777ea519521e77ab0c5890f6bf90135f7f06c58",
+      "hash": "sha256:f85ae665b03374155a6d8c56ced5fa6aa2fecd831bf3e6b5b228fb091e7183d4",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chateau-montebello-street.png",
-      "hash": "sha256:df62cee65a5e58c38516d38e9f5fd6d6b55ddffe02a6b201763ccc3828f04ee8",
+      "hash": "sha256:476c7f0b13a85dfc5382fb7e59cd4bcb20daa5c691374c8a5a20af172ed3eea5",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:e34a53b83d1a8925eecd24281e046e6e263973e5f3726b6e11965eae8aeb0f85",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:923ee7bae29022f196992ef9f2ad68ae7b54f2a4631c67d6d9f0a5af971a9ec7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 147320,
+        "triangles": 148308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chateau-montebello-closeup.png",
-      "hash": "sha256:d609dcc351d9cc3a64be51437eedc9ed8a19507c939017febb8a6a694b63b5e8",
+      "hash": "sha256:2ae1e97f976d2ac91f0a116293e68f29c8fe1726b8a5cf55a5eb34373c724663",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:85ea5a39f756271398c2d83ac6707d87b4c0e330da795653740875d61a5f9b96",
+      "hash": "sha256:fe683c131f55d989c0657f83e6272306f2cca88c5cd2f7d12ec79ec6b2a3ac5c",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:112a60af772c4e6bf1762a115a95936b55ce397e881989f95c7092f64b11aa49",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:7e78a23283200a17b776dd7997c0e407740bddf26c1d99fba6e217c7f48ecf18",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138200,
+        "triangles": 138314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:dac63f8499d71c1d6270eaee46d860c520f41e5a2fdc0b14bb6ca154004a40f8",
+      "hash": "sha256:da475808f7fe3b19ce4061e98beaf7ca1ec35740dbbf15661f52dc239f2109e8",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:75c979f534fcabad3fa56a342817df41cf6af6adbdb759f5a79254c80e370943",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:c114b70bd7656b6213c086ca8fe3c22034d93fc73b58bdc59793acad7e6dded9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 141165,
+        "triangles": 141314,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b8250994ef69a5934f0c38d1d8e765fe523d90b8ed69be090016d12b03c75f1e",
+      "hash": "sha256:ef94597c3d7802f842f5085607ee96d0ff97837a2f7045e3728b656051d8a3a6",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:e34a53b83d1a8925eecd24281e046e6e263973e5f3726b6e11965eae8aeb0f85",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:923ee7bae29022f196992ef9f2ad68ae7b54f2a4631c67d6d9f0a5af971a9ec7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 147320,
+        "triangles": 148308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7b0080024b5eaca10ed723ee6c3d3facbb796a52b2f2c8bf751e7dc86d00cca6",
+      "hash": "sha256:4400a262c275e1019ff482fc04726dd3a198c5010c9710f50b1de100cdfed1c6",
       "state": {
         "assetId": "molen.worldgen.structure.chateau_montebello",
-        "runtimeHash": "sha256:e7d6ed1f883f322ce7c29faa401a3b1bb89419fff50f06dc91bbea212196012e",
-        "lodHash": "sha256:a730fa7afab94893e962abf519c57ec9d43f24d4119d100013e90a548075ae86",
+        "runtimeHash": "sha256:aeb7735c9ad6e64a21658ba8eb5eed22a7fb253f3c1d942d2b4ada6a71b8c4f7",
+        "lodHash": "sha256:cdd52d29f45cbec7f08e754a822a96afc28366e50b1282aa625c39bd2d159f62",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 174628,
+        "triangles": 175780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f2/f24/chateau_montebello/terrain-review.terrain.json",
@@ -1371,7 +1378,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

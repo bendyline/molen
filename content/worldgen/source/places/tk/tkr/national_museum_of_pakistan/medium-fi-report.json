@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-    "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b"
+    "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33"
   },
-  "sourceHash": "sha256:bf5ddc4950b469a286585557453ed5d2dd3150b03996584f719a2cc98143792c",
-  "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:61902c854931561ff211330f2db106032f54a6da45453b993ab40687e9610c1b",
+  "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
-      "bytes": 71536,
-      "gzipBytes": 15812,
-      "triangles": 964,
-      "cpuBytes": 66624,
-      "gpuBytes": 66624,
+      "hash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
+      "bytes": 74340,
+      "gzipBytes": 16596,
+      "triangles": 1000,
+      "cpuBytes": 69432,
+      "gpuBytes": 69432,
       "errorMeters": 0.65,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
-      "bytes": 114284,
-      "gzipBytes": 24887,
-      "triangles": 1512,
-      "cpuBytes": 109368,
-      "gpuBytes": 109368,
+      "hash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
+      "bytes": 124512,
+      "gzipBytes": 26773,
+      "triangles": 1644,
+      "cpuBytes": 119592,
+      "gpuBytes": 119592,
       "errorMeters": 0.32,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:31fcfd118483d10dc7e0654d95036e180ccbfd17c656eee01ddc185e068e3379",
-      "bytes": 252508,
-      "gzipBytes": 53054,
-      "triangles": 3284,
-      "cpuBytes": 247584,
-      "gpuBytes": 247584,
+      "hash": "sha256:ecdbdd455ba785f9a90713dd9b2424dcc5962b1e599d83e32aae8ece14481cab",
+      "bytes": 262816,
+      "gzipBytes": 55119,
+      "triangles": 3418,
+      "cpuBytes": 257892,
+      "gpuBytes": 257892,
       "errorMeters": 0.15,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
-      "bytes": 294340,
-      "gzipBytes": 64074,
-      "triangles": 3824,
-      "cpuBytes": 289416,
-      "gpuBytes": 289416,
+      "hash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
+      "bytes": 304648,
+      "gzipBytes": 66433,
+      "triangles": 3958,
+      "cpuBytes": 299724,
+      "gpuBytes": 299724,
       "errorMeters": 0.068,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c0d2ef4a506c6024405cbe5b40ff9cd77f76c10ecb13b0c0bb0fe4b870cc23c6",
+      "hash": "sha256:8079cb86d309e6904bb7b6e7206040393d6a065be05b87ddf744e526138a8992",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:79e4533ab8a9fbe15dfb955ccbe4e6f69546539e4213a03386b6b97f7f205180",
+      "hash": "sha256:8607f2974da4c6ea0fe9d2f1bffcb165b010f7f1686318a30e8b84c0f4c7366c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8065cd596a42226c1983e63ed76023074167b1ea19d7941b27276397b1c843b2",
+      "hash": "sha256:95f932c9d8923f4d0e33934d90fd97fcfca5853e10eb725a87337354cabebb6a",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1ffbd1cefde71ef4d6ca414efe162ca2d1a8f7304eafa51971e73cedfb4dcf77",
+      "hash": "sha256:2bdc9322b61c46a9878a2e499a62cd58696b7717876c56836b29f5557c809853",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a7a2c8fc369321e112530d0cb1cb475072573ca63f1561c13b50508250e20ce7",
+      "hash": "sha256:f875fb295653da89ed7353ee49b8526b0a147b5e82c5185ff33162c4a3d2b527",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d6fb95966a7280de01ee6c16c57bf82c32b2cf8ec258e7bc05a2291c901f6b99",
+      "hash": "sha256:8a3cebfb0f44ba44bc822bf2f451f66135b4e72646dbd9ef03a0d6068d6a177c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0c8b7583442d7ae509c982d9df6d3f9778115c34a0edaa6f622f93a107145977",
+      "hash": "sha256:0cdc3ea3a9a7633eb2008650169842e16960fc8f9f65f1187196462f5c519a5b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:487cf14bc95e37b1cc47893a71c918d7995df5c706272cd100e6c0456f99d208",
+      "hash": "sha256:cd64ef6821e52994f10f15aa9da95158a65a6d1e4c66e99ba0d8e26471729ef9",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2780db24b40833566a18434410d74ff242974d99cc6e80e96f82fd3aa74acba6",
+      "hash": "sha256:43251bdbe38b48f260cb4ac49c90bfc8507502e2b4bbd32b1a90c8208e2dcb10",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e06fe16ed691e2bd07960d88878cf84dd7377f9dc2857d3a28cf6f6bb174f35d",
+      "hash": "sha256:ce809bd0f6b0bbf132db98bd38de724a1d4d657e44216d58926440b678d5b5a3",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:98eeed1c97bfc98192a7e13e9c617dba56ae38118fa65646ba52c5c260804555",
+      "hash": "sha256:783fb2103b28e069e6ef529170d2fad3d49b1dc7e757f8a58f9333778b0bd1b4",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:36993e51ef9b291e04a437b7064410e8de075cedf8f9e91bbcab73e566e91449",
+      "hash": "sha256:a15563c8021f5f7f1b35920bb4c6c13b49d78b1664c2457b49fbef4138ea927d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1ff8dcfd8dd36e1d2ae0ef02d8a7e4689a51d53c61878a7496b0aa6e9e8d5406",
+      "hash": "sha256:141a2b99f8dbc8c30f69b07b72bf8db7299817101de13c418e1e0ea845c68b87",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33734,
+        "triangles": 33770,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burns-garden-front.png",
-      "hash": "sha256:717b90966c2cf888f0cf4a0a20e72e395c824979841b53ccec0563bd8da2d222",
+      "hash": "sha256:d0debb1a2b0afa1a86eca012bf349885d6db1608be86248ead0494e3a086ae14",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-screens-and-canopy.png",
-      "hash": "sha256:a76fa2164a048256e896a5d507e709e73bd7d319a0c20f1bfb4ece97faaee303",
+      "hash": "sha256:f77f876b6b10c9ab1e3154b2d75a09793bba78e2421bc3eceb08ed074215d872",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/side-elevation-and-folds.png",
-      "hash": "sha256:6c99dd1a2836f1a5dd02ae8d9c5d388958d5b8501e942f0a499729d5c6b181ad",
+      "hash": "sha256:054acfeb8ac16c92449d8c69b7b10a41121a1887a05afb43d24278801bcbe143",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-roofs.png",
-      "hash": "sha256:cc3259d3ca3f0244251eb0f4e1d642222e26130cd6f221213a4d9fa161225a87",
+      "hash": "sha256:c4350e24ee84b7b23f192884c89b186e5726bbfa7e3c47f00c1f26130107e5ec",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-pakistan-skyline.png",
-      "hash": "sha256:5a292a5c5bb9f21389b189b7dd0e1dbb6eb7f9f4bb1be142a44f161701d7a6ca",
+      "hash": "sha256:d8ba8302f2453b73d77cad64909ff3c34bc3a62eb2944df6c51c005329d73c79",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-pakistan-district.png",
-      "hash": "sha256:00cb80093076a075cbd5ed6043ab42e0d07e14b9a8daa72be24d5affe6a2d3ce",
+      "hash": "sha256:31b742fa67643ef6c765d98e8bcd56c7fc5a7ba6e9fb72814ea41da6f61ff070",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-pakistan-street.png",
-      "hash": "sha256:a1e5ad39f3fff8365772357e92b93c8f6adfbda11e23f58b2428ca321a9e977f",
+      "hash": "sha256:b6cdb7778e9ae3ae2e3b771aaf0d6a342ca7dae513587f1fcb0d064152f0c469",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:31fcfd118483d10dc7e0654d95036e180ccbfd17c656eee01ddc185e068e3379",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:ecdbdd455ba785f9a90713dd9b2424dcc5962b1e599d83e32aae8ece14481cab",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42294,
+        "triangles": 42428,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/national-museum-of-pakistan-closeup.png",
-      "hash": "sha256:422e4d55ae3d0dd016f8d5480e12fd9caccc01f2d7d08e3f13a8680c82cfc100",
+      "hash": "sha256:4be89af125bc3377eef4936b78995b81ee7cfb701913781836d3f3caa635ed8c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c4f1af84905184b11dd18a3a435861a2a825eea73d1155fd232f64d00d0b8825",
+      "hash": "sha256:feaec9ef46e4dcfec47379f8bb1a1b9afc9b9ce1c7c8cc8825245e2277b6f17b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:b0884e5de0a273d3b0749603d1dad5b2f3308a178c966fbab6e63469527e495a",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:47fd10abb1799acef7d815464016e2e7e236568a225dea9fceac284961abdbe3",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39974,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d6fb95966a7280de01ee6c16c57bf82c32b2cf8ec258e7bc05a2291c901f6b99",
+      "hash": "sha256:8a3cebfb0f44ba44bc822bf2f451f66135b4e72646dbd9ef03a0d6068d6a177c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:1b0f6f894ad863dd82550d10f1a21dd873231f42477f589dcd74c568ab54486b",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:c96bdb9ebd243b0e3d46b1c83172713cec9d8ad0705622b8bccd71a37c54b0d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40522,
+        "triangles": 40654,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7d03547d0f49fd90ea9db4ccc19fe14251e0683e1fac266af039e90e4b651c0b",
+      "hash": "sha256:06f8b5aec462b95fffedc8446b917ac162b4b652df7e57fe1017195ffe62525c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:31fcfd118483d10dc7e0654d95036e180ccbfd17c656eee01ddc185e068e3379",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:ecdbdd455ba785f9a90713dd9b2424dcc5962b1e599d83e32aae8ece14481cab",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42294,
+        "triangles": 42428,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1275,22 +1282,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3795295d1b349ccff918c5f5de980ff6527089937afbeabc7306fd9ff0bb0927",
+      "hash": "sha256:a5c46137e8cd22bf46a44932f09b6e06af0a38d13b6a906809c505812223233b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_pakistan",
-        "runtimeHash": "sha256:45a7dcc5ba047b78dfb740b65e3bee6b8e813e280bbeff0d5dfcaa7a35b2f35b",
-        "lodHash": "sha256:cf8daccfa231e791f2399b957c72210db0f26758a89c20eac48128092456f5c8",
+        "runtimeHash": "sha256:0579aa849c93283c40bb526468a13202297c463d0dd07dd15e1f4c1fd633bd33",
+        "lodHash": "sha256:a8a101a2a6008a716e942f53c05adf0bfd4223c1c8ec5dbd1c450c3a406d9887",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42834,
+        "triangles": 42968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tkr/national_museum_of_pakistan/terrain-review.terrain.json",
@@ -1324,7 +1331,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

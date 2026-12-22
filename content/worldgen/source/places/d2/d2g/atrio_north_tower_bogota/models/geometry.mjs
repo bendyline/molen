@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_limestone', roughness: 0.9, metallic: 0 },
@@ -717,6 +718,6 @@ function tower(out, tier) {
   );
   frame(out, tier);
 }
-export const buildModel = (out) => tower(out, 'master');
-export const buildDistrict = (out) => tower(out, 'district');
-export const buildSkyline = (out) => tower(out, 'skyline');
+export const buildModel = outward((out) => tower(out, 'master'), { open: ['canopy', 'lobby'] });
+export const buildDistrict = outward((out) => tower(out, 'district'), { open: ['canopy', 'lobby'], maxTriangles: 4000 });
+export const buildSkyline = outward((out) => tower(out, 'skyline'), { open: ['canopy', 'lobby'] });

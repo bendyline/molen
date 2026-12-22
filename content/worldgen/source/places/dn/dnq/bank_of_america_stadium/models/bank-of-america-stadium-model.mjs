@@ -13,6 +13,8 @@ import {
   prepareOpening,
 } from '../../../../../../../../packages/worldgen/scripts/authored-wall-openings.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -384,11 +386,32 @@ function fairSlope(o, inner, outer, y, Y, N, col) {
     );
   }
 }
+/** A contour as the straight pieces the tiers are drawn with, N to the round. */
+function pieces(r, N) {
+  return Array.from({ length: N }, (_, i) => {
+    const a = (i / N) * Math.PI * 2,
+      R = radius(r, a);
+    return [Math.cos(a) * R, Math.sin(a) * R];
+  });
+}
+/** The ground the stands stand on, between field and outer wall, and the walls that hold their front. */
+function groundwork(o, lod) {
+  const N = [24, 24, 32, 64][lod],
+    lift = lod > 1 ? 0.06 : 0,
+    foot = pieces(ring(1245929758), N),
+    back = pieces(ring(1245929759), N);
+  cap(o, 'field', foot, [], A.fieldY - 0.02);
+  wall(o, 'concrete', foot, A.fieldY - 0.02, A.frontRow + lift, C.concrete, true);
+  if (lod === 0) return;
+  cap(o, 'concrete', ring(180768146), [back], A.plazaTop);
+  wall(o, 'concrete', back, A.plazaTop, A.lowerTop + 0.4 + lift);
+}
 function tiers(o, lod) {
   const inner = ring(1245929758),
     low = ring(1245929759),
     club = ring(1306253433),
     upper = ring(1306253434);
+  groundwork(o, lod);
   if (lod === 0) {
     const c = mean(club),
       simple = circle(c, 1, 16).map((_q, i) => {
@@ -398,6 +421,8 @@ function tiers(o, lod) {
       });
     fairSlope(o, inner, simple, A.frontRow, A.upperRim, 24, C.blue);
     wall(o, 'concrete', ring(180768146), 0.5, A.upperRim);
+    // From afar the outer wall stands as high as the stands: one flat ring closes the space between.
+    cap(o, 'concrete', ring(180768146), [pieces(simple, 24)], A.upperRim);
     return;
   }
   for (const [id, r, y, Y, col] of [
@@ -810,10 +835,10 @@ export function buildBankOfAmericaStadium(target, _frame, lod = 3) {
   part('three-open-monumental-entrance-arches', () => portalFrames(counted, lod));
   part('two-video-structures-and-four-floodlight-banks', () => boardsAndLights(o, lod));
 }
-export const bankOfAmericaStadiumSkyline = (o) => buildBankOfAmericaStadium(o, null, 0),
-  bankOfAmericaStadiumDistrict = (o) => buildBankOfAmericaStadium(o, null, 1),
-  bankOfAmericaStadiumStreet = (o) => buildBankOfAmericaStadium(o, null, 2),
-  bankOfAmericaStadiumCloseup = (o) => buildBankOfAmericaStadium(o, null, 3);
+export const bankOfAmericaStadiumSkyline = layered(outward((o) => buildBankOfAmericaStadium(o, null, 0), { grade: -6, maxTriangles: 1000 })),
+  bankOfAmericaStadiumDistrict = layered(outward((o) => buildBankOfAmericaStadium(o, null, 1), { grade: -6, maxTriangles: 4000 })),
+  bankOfAmericaStadiumStreet = layered(outward((o) => buildBankOfAmericaStadium(o, null, 2), { grade: -6, maxTriangles: 16000 })),
+  bankOfAmericaStadiumCloseup = layered(outward((o) => buildBankOfAmericaStadium(o, null, 3), { grade: -6, maxTriangles: 64000 }));
 export const bankOfAmericaStadiumModel = {
   id: 'bank_of_america_stadium',
   key: 'bank_of_america_stadium',
@@ -825,7 +850,7 @@ export const bankOfAmericaStadiumModel = {
   recipeDependencies: ['authored-wall-openings.mjs'],
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildBankOfAmericaStadium,
+  build: layered(outward(buildBankOfAmericaStadium, { grade: -6 })),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

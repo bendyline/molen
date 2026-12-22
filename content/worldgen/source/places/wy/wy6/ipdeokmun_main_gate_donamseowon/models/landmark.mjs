@@ -5,6 +5,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   tile: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.96 },
@@ -643,8 +644,8 @@ function build(out, level) {
   for (const [a, b] of roofs.wings.wings) canopy(out, a, b, roofs.wings, level, false);
   canopy(out, roofs.head.a, roofs.head.b, roofs.head, level, true);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['soil'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['soil'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['soil'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['soil'] });
 export const buildMaster = buildCloseup;

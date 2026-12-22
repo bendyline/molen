@@ -3,6 +3,7 @@ import {
   beamPath,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 // The retained map is a short skewed crossing. The 197 m catalog quantity is
 // incompatible with that footprint and the ordinary exterior photograph.
@@ -254,7 +255,7 @@ export function buildBridgeLevel(o, level) {
   structure(o, t);
   parapets(o, t);
 }
-export const buildBridgeSkyline = (o) => buildBridgeLevel(o, 'skyline');
-export const buildBridgeDistrict = (o) => buildBridgeLevel(o, 'district');
-export const buildBridgeStreet = (o) => buildBridgeLevel(o, 'street');
-export const buildBridgeCloseup = (o) => buildBridgeLevel(o, 'closeup');
+export const buildBridgeSkyline = outward((o) => buildBridgeLevel(o, 'skyline'), { ground: ['road'] });
+export const buildBridgeDistrict = outward((o) => buildBridgeLevel(o, 'district'), { ground: ['road'] });
+export const buildBridgeStreet = outward((o) => buildBridgeLevel(o, 'street'), { ground: ['road'] });
+export const buildBridgeCloseup = outward((o) => buildBridgeLevel(o, 'closeup'), { ground: ['road'] });

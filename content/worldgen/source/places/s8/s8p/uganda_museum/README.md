@@ -12,4 +12,4 @@ The standing profile represents the historic building documented by the conserva
 
 The concrete louvres, window spacing, shade of exterior finishes, saw-leaf sections, roof junctions and additions are architectural estimates. The original survey’s photos and drawings were excluded.
 
-Build: `node content/worldgen/source/places/s8/s8p/uganda_museum/models/generate-uganda-museum.mjs`. Add `--check` to verify exact regeneration. 3091 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/s8/s8p/uganda_museum/models/generate-uganda-museum.mjs`. Add `--check` to verify exact regeneration. 3722 triangles; 7 materials; no embedded photographs.

@@ -15,6 +15,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: surface('wall', 'plaster_lime', 0.94),
@@ -360,6 +361,19 @@ function portico(out, lod) {
     }
   }
 }
+// The left aisle is two mapped walls in one line, and the portico's end wall stands in front of its first
+// 4.7 m: its windows share the length that is left.
+function windowsAlong(body, i) {
+  const [first, second] = body;
+  const even = (n, from, to) =>
+    Array.from({ length: n }, (_, j) => from + ((to - from) * (j + 0.5)) / n);
+  const count = (wall) => Math.round(wall.length / 6.05);
+  if (i > 1) return even(count(body[i]), 0, body[i].length);
+  const aisle = even(count(first) + count(second), arcadeBack, first.length + second.length);
+  return i === 0
+    ? aisle.filter((u) => u < first.length)
+    : aisle.filter((u) => u >= first.length).map((u) => u - first.length);
+}
 function church(out, lod) {
   const body = walls(flat);
   for (const [i, wall] of body.entries()) {
@@ -367,11 +381,7 @@ function church(out, lod) {
     const high = i === 2 ? 10.05 : 7.33;
     wallBody(out, wall, -0.22, high, c.ochre, lod);
     if (wall.length < 8.4) continue;
-    const count = Math.round(wall.length / 6.05);
-    for (let j = 0; j < count; j++) {
-      const u = (wall.length * (j + 0.5)) / count;
-      pane(out, wall, u, 5.2, 0.74, 0.75, lod);
-    }
+    for (const u of windowsAlong(body, i)) pane(out, wall, u, 5.2, 0.74, 0.75, lod);
     if (i === 3) door(out, wall, wall.length * 0.63, 0.29, lod);
     if (lod > 0)
       trimBlock(
@@ -474,8 +484,8 @@ function build(out, lod) {
   church(out, lod);
   tower(out, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -7 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -7 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -7 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -7 });
 export const buildMaster = buildCloseup;

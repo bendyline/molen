@@ -8,6 +8,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const data = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
 const plan = data('plan-controls.json');
@@ -894,10 +896,10 @@ function draw(out, lod) {
     else pitchedBuilding(out, building, lod);
   }
 }
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = layered(outward((out) => draw(out, 0), { grade: -62, maxTriangles: 1000 }));
+export const district = layered(outward((out) => draw(out, 1), { grade: -62, maxTriangles: 4000 }));
+export const street = layered(outward((out) => draw(out, 2), { grade: -62 }));
+export const closeup = layered(outward((out) => draw(out, 3), { grade: -62 }));
 const id = plan.model,
   slug = id.replaceAll('_', '-');
 const module = `content/worldgen/source/places/${plan.cell}/${id}/models/${slug}-model.mjs`;

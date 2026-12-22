@@ -3,6 +3,10 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone'];
 
 export const surfaces = {
   brick: { graph: 'brick', slot: 'wall', roughness: 0.91, metallic: 0 },
@@ -149,6 +153,6 @@ function powerhouse(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => powerhouse(out, 0);
-export const buildDistrict = (out) => powerhouse(out, 1);
-export const buildMaster = (out) => powerhouse(out, 2);
+export const buildSkyline = layered((out) => powerhouse(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => powerhouse(out, 1), { over: LAYERS });
+export const buildMaster = layered((out) => powerhouse(out, 2), { over: LAYERS });

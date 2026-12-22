@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mangla_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mangla_dam",
-    "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62"
+    "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7"
   },
-  "sourceHash": "sha256:630ddff6ef6b2b19a2d3e1fdc847ea289d92ea094fca43e65ebd1413d7c9c681",
-  "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:106786e002b8b732d03aea7efd682427b8b7fd824fcbd2602644ccdd465928bc",
+  "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
-      "bytes": 56496,
-      "gzipBytes": 18496,
-      "triangles": 618,
-      "cpuBytes": 55080,
-      "gpuBytes": 55080,
+      "hash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
+      "bytes": 57636,
+      "gzipBytes": 18738,
+      "triangles": 628,
+      "cpuBytes": 56220,
+      "gpuBytes": 56220,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
-      "bytes": 178280,
-      "gzipBytes": 57086,
-      "triangles": 1784,
-      "cpuBytes": 169716,
-      "gpuBytes": 169716,
+      "hash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
+      "bytes": 179420,
+      "gzipBytes": 57441,
+      "triangles": 1794,
+      "cpuBytes": 170856,
+      "gpuBytes": 170856,
       "errorMeters": 1.6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9d74cfe4506e77d61a7b9b61b8e7a3fb3f1f3178a70f8b86d7ebacb3c89e1b70",
-      "bytes": 235372,
-      "gzipBytes": 65997,
-      "triangles": 2468,
-      "cpuBytes": 226812,
-      "gpuBytes": 226812,
+      "hash": "sha256:b23b9c7678da677f34d7e79b3fbd50c81d364297099ffb18c7d17b22d6e974b4",
+      "bytes": 236512,
+      "gzipBytes": 66392,
+      "triangles": 2478,
+      "cpuBytes": 227952,
+      "gpuBytes": 227952,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
-      "bytes": 462532,
-      "gzipBytes": 109866,
-      "triangles": 5156,
-      "cpuBytes": 453972,
-      "gpuBytes": 453972,
+      "hash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
+      "bytes": 463672,
+      "gzipBytes": 110275,
+      "triangles": 5166,
+      "cpuBytes": 455112,
+      "gpuBytes": 455112,
       "errorMeters": 0.2,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e287cd89a0f06edf3bc00089a7eac51e724fae1bc0e2be6350186b2bb8ae6d73",
+      "hash": "sha256:9751caec62332557993761a7216a414e28399af9a660c3bd86024e5dc95b6b20",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -166,10 +173,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -185,17 +192,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7ba0f8d776f56727ce9c83c962f6478143f44c109152aa29a7b4655c1e24fb39",
+      "hash": "sha256:443030ab67514c9915083c78ab038867d7105feffa31f3a589eedcff5d7cc544",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -243,10 +250,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -262,17 +269,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4278d9998c1477017c8afa094852ccd313fd12f4b84163305c99cc07debc1241",
+      "hash": "sha256:0fb3a86fb4b4432a0f8263a66a8cd9e9e4f635fed31b66cb2f136b1700b7ebd9",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -320,10 +327,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -339,17 +346,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c04632a8189d07db0731c072e78dfd904366f3586b0faa049107a0a820f5991f",
+      "hash": "sha256:b5f033300e7354c837df66b3f6f6a1e58294e1e729391f206ed38de74139a7db",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -397,10 +404,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -416,17 +423,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:334ec10a816c8440504c077339f6ccd63acfd196fe7c429a80a0a194caaa38c6",
+      "hash": "sha256:358ce0930c64c403b0d9f29aa99d56e10f061ffb48468b6da761bd30caefe817",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142811,
+        "triangles": 145996,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -474,10 +481,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -493,17 +500,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5d1b7fa6804438b2ed0b29627a6065c0df94fb769cb9aa01c8276b0549996125",
+      "hash": "sha256:3ff3d5df0cc4e6d2d2847915a0fe2b5d0c8305ab6d246037ddeb5724d28f9f2e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142811,
+        "triangles": 145996,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -551,10 +558,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -570,17 +577,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:58179cefa5d55055d04fcfba332ef8e4dfb1857164f0562ff29835efc9fdcf46",
+      "hash": "sha256:680b7ccf923a57b0fcd613774c25ebcfe266fe75dcdc594df8eb357821811adf",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142811,
+        "triangles": 145996,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -628,10 +635,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -647,17 +654,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3bcb1f60b86895a9dac89897250f3ba3f76f9f4285214118788fdad0a8b7d23a",
+      "hash": "sha256:edf17f3f41146df9c78110d0deb627729fd7b349cc600cb9917b49539dc55cfe",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142811,
+        "triangles": 145996,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -705,10 +712,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -724,17 +731,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:eae71762c56e3a75c98f4d07635d35740c62395d737a5130db0c5cc295b69933",
+      "hash": "sha256:35168658c0ea57aefa31fd5ae2ff7e2fe7e841643e862f3b49c51aed6cc59a02",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 141721,
+        "triangles": 144906,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -782,10 +789,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -801,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2a9afe4303cff769565d5bcebb0f7242e84991bbf37ca9f08083f4a820984e0a",
+      "hash": "sha256:015ca161ef8155b88ea0ca8dd05ff686d931101074b7f8c31cf6877b148a810b",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 141721,
+        "triangles": 144906,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -859,10 +866,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -878,17 +885,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0b0db89c8206e007639aff1b27d416d122d6daa5ee883f07e3dce2352b236664",
+      "hash": "sha256:6edb9f55e35ac341455201e10126499575e12810f9216821b8b260b64cf44709",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 141721,
+        "triangles": 144906,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -936,10 +943,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -955,17 +962,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d94ccf112d942e6bb46c5907633be2b449dac1d510a4a38647f0e4b7bf2f7dff",
+      "hash": "sha256:b75c56b735ff0ede715187789116fcfc3e4f552b02509135aa57d63dadc91240",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 141721,
+        "triangles": 144906,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1013,10 +1020,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1032,17 +1039,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b0fb9abb47a6afdd8403c0217325aa265f4933b6bb68444a48923730fe28a886",
+      "hash": "sha256:47ca35137dec4a3e95698f9ee7f27ca66ffdb17655ad6a2b5137610e1077c0e0",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 136025,
+        "triangles": 139210,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1090,10 +1097,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1109,17 +1116,17 @@
     },
     {
       "path": "medium-fi/main-curved-embankment.png",
-      "hash": "sha256:efd8585036c1e4c0c898ea25582a6af9abbc2d6fb2298ef66eaf661e006aaf5a",
+      "hash": "sha256:84b3e997df6196f31ad283e551e497b0f571eded831dfb09d95c95c9507021d6",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 146261,
+        "triangles": 149446,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1167,10 +1174,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1186,17 +1193,17 @@
     },
     {
       "path": "medium-fi/western-spillway-face.png",
-      "hash": "sha256:5e066cda943b6b2413e99a128b3a9c7202bc7291b87af6554a7484f2f21ba907",
+      "hash": "sha256:9356e3e0e4063d53978bd4a378e2f506024fc452aa687346f7e0e582d9ccd24e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1244,10 +1251,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1263,17 +1270,17 @@
     },
     {
       "path": "medium-fi/spillway-crest-to-basin.png",
-      "hash": "sha256:8645f35fadba3959d4220d09b52cd3aabcc3dadfadab8c26e256cb56c0a73c0b",
+      "hash": "sha256:2b3a8110fdd2b02e85c710a091771e95cf74fde1cd20c2b1a4200f0e8241bf02",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 146261,
+        "triangles": 149446,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1321,10 +1328,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1340,17 +1347,17 @@
     },
     {
       "path": "medium-fi/powerhouse-and-outlet.png",
-      "hash": "sha256:da9ac166ce3fad8155ff9defb3bb0fbd30a6d2a6f215ece4b2e904b6e0a39c2d",
+      "hash": "sha256:273c228d2fe08713ad9d7fac960f24384089e416c3e995ceaba3d55fd0b5959d",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 146261,
+        "triangles": 149446,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1398,10 +1405,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1417,17 +1424,17 @@
     },
     {
       "path": "medium-fi/crest-road-bend.png",
-      "hash": "sha256:49771ea5835473e9bfa855fc53a9cff519677a79999ff8edc74e98bf8a3f9521",
+      "hash": "sha256:3e163f1beab7e2eaada12a60dae68fc34d66aa75d5fc00352dd1ae5c93a6a75e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 146261,
+        "triangles": 149446,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1475,10 +1482,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1494,17 +1501,17 @@
     },
     {
       "path": "medium-fi/mangla-skyline.png",
-      "hash": "sha256:fff099a2b0a6d43bd456f7a4ddd6f9d9860e34661f6a7e45bc232a92d86729a9",
+      "hash": "sha256:ab16639aaa66183d9935d832439d9a791b58010d80419c690e01b98313366629",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141723,
+        "triangles": 144908,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1552,10 +1559,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1571,17 +1578,17 @@
     },
     {
       "path": "medium-fi/mangla-district.png",
-      "hash": "sha256:e7d585fc7ddbf501b0d0a2302a8fe8464f85d7dbe4da21a098048257513daef8",
+      "hash": "sha256:7de4468d4e4a18e57cf1319c7e21f74b250f1c1284f8651f833a4f70d182398b",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 142889,
+        "triangles": 146074,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1629,10 +1636,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1648,17 +1655,17 @@
     },
     {
       "path": "medium-fi/mangla-street.png",
-      "hash": "sha256:af0f4dfa02715d9257a3c0dd72bbb78b3d05da848fa2d29125f6dc2259894710",
+      "hash": "sha256:ae04b79fd3827611efeb63cbd4b6005cef895992c6231e1bff01c2f38983c7a8",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:9d74cfe4506e77d61a7b9b61b8e7a3fb3f1f3178a70f8b86d7ebacb3c89e1b70",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:b23b9c7678da677f34d7e79b3fbd50c81d364297099ffb18c7d17b22d6e974b4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 143573,
+        "triangles": 146758,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1706,10 +1713,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1725,17 +1732,17 @@
     },
     {
       "path": "medium-fi/mangla-closeup.png",
-      "hash": "sha256:8e78d8dab642fe425e98910874aa768a8df85e970956dbabd6e7f804e4998416",
+      "hash": "sha256:3914cd2499ee2c3eedef52eab54d9bc156365c8160c1ba5159de3aa33e785875",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 146261,
+        "triangles": 149446,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1783,10 +1790,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1802,17 +1809,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c90f74f30dc8490a367e431d7c576a1d8895099c9913b1f4c97f55196ebbb944",
+      "hash": "sha256:038a01fd65591fd2f11cf3499ef30ddcb8ff4f9b1da0eece2f0b955c44762d1e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:1840a033533d760f2d9db54a4b11fbfaa4f80081e03fd7f816076df98c4e473f",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:abda93aaed1eaa51701a00498d9f8590d8ca7b68ecb6ca536350d8462b9e9c5f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 141721,
+        "triangles": 144906,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1860,10 +1867,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1879,17 +1886,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5d1b7fa6804438b2ed0b29627a6065c0df94fb769cb9aa01c8276b0549996125",
+      "hash": "sha256:3ff3d5df0cc4e6d2d2847915a0fe2b5d0c8305ab6d246037ddeb5724d28f9f2e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:92721282dd143b0a981122e791615ebe6f6631cd5b9f0d12a5a2cb2bc389d228",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:42bad5f9edcc8c13b5f4612977ec36e0e0769cb39099e0deb2bebec814bcfe92",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142811,
+        "triangles": 145996,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -1937,10 +1944,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -1956,17 +1963,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:675ec56dc4a65038ebdb641b6ee3a1d9ab804e9927bf8bb309bcf9199f71b4a6",
+      "hash": "sha256:967664eca0261a5043bb6b516658cf1b7d07205569dfa24fbafaf293c31da0c9",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:9d74cfe4506e77d61a7b9b61b8e7a3fb3f1f3178a70f8b86d7ebacb3c89e1b70",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:b23b9c7678da677f34d7e79b3fbd50c81d364297099ffb18c7d17b22d6e974b4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 143435,
+        "triangles": 146620,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -2014,10 +2021,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,
@@ -2033,17 +2040,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3c785b203ff27dda815afda00f5d30b4689b993b29f7996667cafc4d9c24b5b3",
+      "hash": "sha256:9fcbf9649f58f377e71ff5d21fe5d889f9e34a136cc92c0180a32ab5cb17e88e",
       "state": {
         "assetId": "molen.worldgen.structure.mangla_dam",
-        "runtimeHash": "sha256:7b1800a3614ac6ec0dce30a52b21fdbaa2addcc0b4bd613a1cb700b6e831ac62",
-        "lodHash": "sha256:8bdce230601d39e7a154dd9a399fe3be4778226867a75db9685221531d7e9bce",
+        "runtimeHash": "sha256:fc86821a99d254ddd620b480e55a2f6977de48d9ffad08a494f8f841484066c7",
+        "lodHash": "sha256:c087ea1fbdc7850fd51fe00c042963b26ae2cb7c891a25e6674adf0880133bc8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 146123,
+        "triangles": 149308,
         "groundY": -1492.9972359270832,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttu/mangla_dam/terrain-review.terrain.json",
@@ -2091,10 +2098,10 @@
           "holes": 6,
           "triangles": 2631,
           "shorelineCutouts": true,
-          "bankTriangles": 5884
+          "bankTriangles": 15508
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 115,
           "outlines": 3,

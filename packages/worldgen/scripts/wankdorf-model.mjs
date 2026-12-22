@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildWankdorfStadium } from './wankdorf-stadium-model.mjs';
 
 const source = new URL(
@@ -73,10 +74,13 @@ function build(out, detail) {
   };
   buildWankdorfStadium(emit, detail, r);
 }
-export const buildWankdorfSkyline = (o) => build(o, 0),
-  buildWankdorfDistrict = (o) => build(o, 1),
-  buildWankdorfStreet = (o) => build(o, 2),
-  buildWankdorfCloseup = (o) => build(o, 3);
+export const buildWankdorfSkyline = outward((o) => build(o, 0), {
+    grade: -3,
+    open: ['clearGlass'],
+  }),
+  buildWankdorfDistrict = outward((o) => build(o, 1), { grade: -3, open: ['clearGlass'] }),
+  buildWankdorfStreet = outward((o) => build(o, 2), { grade: -3, open: ['clearGlass'] }),
+  buildWankdorfCloseup = outward((o) => build(o, 3), { grade: -3, open: ['clearGlass'] });
 export const wankdorfStudy = {
   id: 'stadion_wankdorf',
   key: 'stadion_wankdorf',

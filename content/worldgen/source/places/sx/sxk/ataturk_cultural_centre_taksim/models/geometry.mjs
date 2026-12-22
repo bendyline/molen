@@ -7,6 +7,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_travertine', roughness: 0.87 },
@@ -361,7 +362,7 @@ function buildAkm(out, detail) {
   operaSphere(out, detail);
   cultureStreet(out, detail);
 }
-export const buildSkyline = (out) => buildAkm(out, 0);
-export const buildDistrict = (out) => buildAkm(out, 1);
-export const buildStreet = (out) => buildAkm(out, 2);
-export const buildCloseup = (out) => buildAkm(out, 3);
+export const buildSkyline = layered((out) => buildAkm(out, 0));
+export const buildDistrict = layered((out) => buildAkm(out, 1));
+export const buildStreet = layered((out) => buildAkm(out, 2));
+export const buildCloseup = layered((out) => buildAkm(out, 3));

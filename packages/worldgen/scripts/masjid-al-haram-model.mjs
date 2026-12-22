@@ -3,6 +3,10 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim', 'glass'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/sg/sgu/al_masjid_al_haram/',
@@ -771,10 +775,10 @@ function build(target, d) {
   minarets(face, d);
   kaaba(face, d);
 }
-export const buildMasjidHaramSkyline = (o) => build(o, 0),
-  buildMasjidHaramDistrict = (o) => build(o, 1),
-  buildMasjidHaramStreet = (o) => build(o, 2),
-  buildMasjidHaramCloseup = (o) => build(o, 3);
+export const buildMasjidHaramSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildMasjidHaramDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildMasjidHaramStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildMasjidHaramCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const masjidHaramStudy = {
   id: 'al_masjid_al_haram',
@@ -785,7 +789,7 @@ export const masjidHaramStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

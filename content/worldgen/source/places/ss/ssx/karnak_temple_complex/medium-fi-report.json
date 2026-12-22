@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.karnak_temple_complex",
-  "sourceHash": "sha256:9ab959bed4ff351bb7aec618eadc6cb2693cadec4600ed637037037d03e7428b",
-  "runtimeHash": "sha256:15e7c5099aa20faab38a54395f4cd900f24dc421650b39db2c03115dbd61571d",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.karnak_temple_complex",
+    "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc"
+  },
+  "sourceHash": "sha256:728be34bf95ec1ba0db730e33cd489c68325e27ab60b33cc3d1fb2081639ea4c",
+  "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:30073a4fd36ada75f8e0b497308870f95957ff205e14a0f9e2ca5ebcb8faaab2",
-      "bytes": 104336,
-      "gzipBytes": 19871,
-      "triangles": 992,
-      "cpuBytes": 102900,
-      "gpuBytes": 102900,
+      "hash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
+      "bytes": 104984,
+      "gzipBytes": 19977,
+      "triangles": 998,
+      "cpuBytes": 103548,
+      "gpuBytes": 103548,
       "errorMeters": 20,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:940092403766488212d1bc6c4713a6f565d7f01bf3b329d5d18e82f35c29be8f",
-      "bytes": 338836,
-      "gzipBytes": 90340,
-      "triangles": 3858,
-      "cpuBytes": 332748,
-      "gpuBytes": 332748,
+      "hash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
+      "bytes": 341316,
+      "gzipBytes": 90607,
+      "triangles": 3887,
+      "cpuBytes": 335228,
+      "gpuBytes": 335228,
       "errorMeters": 12,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:150f958c4bbb09d7fc73cf135e0fc9f135437619e7aaae29c361eba489c72fb7",
-      "bytes": 1448292,
-      "gzipBytes": 368543,
-      "triangles": 15622,
-      "cpuBytes": 1442148,
-      "gpuBytes": 1442148,
+      "hash": "sha256:cfd854bd2b04e87d3169f259ba8d929c97981c8b8b3aaea1eb61938515a72b15",
+      "bytes": 1454948,
+      "gzipBytes": 369879,
+      "triangles": 15699,
+      "cpuBytes": 1448804,
+      "gpuBytes": 1448804,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:97366e8f1e31b61e3df1091a230fee29e0969e5462e45e63aafd4a70849fbe45",
-      "bytes": 5629584,
-      "gzipBytes": 1525560,
-      "triangles": 56514,
-      "cpuBytes": 5623416,
-      "gpuBytes": 5623416,
+      "hash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
+      "bytes": 5641552,
+      "gzipBytes": 1528585,
+      "triangles": 56647,
+      "cpuBytes": 5635388,
+      "gpuBytes": 5635388,
       "errorMeters": 0.4,
       "drawCalls": 5
     }
@@ -90,26 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4425ed74ca2549c54e9a70091e0bea9a253d5c9be39f8721fce8974496ab6dca",
+      "hash": "sha256:b47bd18c43d283e1b153cc205e8161cb382b3eb5d7a1095f6ce2efe840f6b658",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          106.2136,
+          106.2286,
           36.5542,
           354.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -123,32 +140,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2dcbddd278173280861c3562fd9463cab64ea03a9ee69c67b5542770dca614d9",
+      "hash": "sha256:41417bef63b2fd9c589506425cc8d48ee15b016408ac51cd4b434b5a97b1f05f",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          106.2136,
+          106.2286,
           36.5542,
           354.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -162,32 +201,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a101fcbe8a34727090ce0a2d354386d4f021d46c36dc8542fd2e248bd2174b69",
+      "hash": "sha256:323e1a316c3dc3ff042f8355bd60bb8eeab4a07f8eeaf48fd05968ccf0b08907",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          106.2136,
+          106.2286,
           36.5542,
           354.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -201,32 +262,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6c91a0aeff4ad1b9882f98a252770013480c14f6e65ded06a13cb318128d81a9",
+      "hash": "sha256:3e7613733f63000871c4486dbe21ef0b7789e6f394cf689b5ca4e0e85ff9ee16",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          106.2136,
+          106.2286,
           36.5542,
           354.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -240,32 +323,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fec414e86ac12799727e577ea97008b0981cae4de97418b9cb9dd58a06a50655",
+      "hash": "sha256:c1c94c50eceb4f895e5e143794d9baa26eaed255fce3de9dec5aedbb9881d7c5",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -279,32 +384,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:edf6d0effde8e5622f2c0192bca087aacb28b9d80d2a449c0a106bc70770ea43",
+      "hash": "sha256:4bf150487571e139c1f52099a0e2fe03c0b3f93a875f71fe1f3dc0d710860e78",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -318,32 +445,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6f4d72f1a914a7ba036f74ec88ad618a85b5482190a0813ce18f04d859b1174e",
+      "hash": "sha256:a1042a6e8b7023d83208199fdad2d5131eda9dd7ad93879df6f5f8808a2fbe00",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -357,32 +506,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:76af0c37728c002121650dc1b296b491ada683ed95aa97e5b312517216958b81",
+      "hash": "sha256:358b235462eb4a841079f7023a9997e7ed84d8b135b2d3e7f73526301a6760a1",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -396,32 +567,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:794f7113d47cab3a500c825bb9e38593f232d5744af4a5413339bf0d06cc82a0",
+      "hash": "sha256:3143d99ecab9b65e3fd70a5414abdc104dce00e6960b12d4916e80fe3df3a368",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          252.21359999999999,
+          252.2286,
           110.5542,
           607.3299999999999
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -435,32 +628,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2d67d7d0cb7b5a4b3bd8b0a0bf45e727426bde919d8812b6f663625be3dfd32d",
+      "hash": "sha256:20daa977ae7a97e747df0086ce4106ef92a4aae628032ca63a74e6ac36574ee5",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          252.21359999999999,
+          252.2286,
           110.5542,
           607.3299999999999
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -474,32 +689,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3934c69a1b0727cc6520c0b6ae8ed24b461491240781e970f351874be1cd2b23",
+      "hash": "sha256:b2d29f43f9f2b61f78d98d767705efd217fece08d11700dd9cc7404ee95ff5bb",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          252.21359999999999,
+          252.2286,
           110.5542,
           607.3299999999999
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -513,32 +750,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1a3cdf36a98a8e9c8d3c96c7f0eff44301636042059db90242769c57ed4fa9c3",
+      "hash": "sha256:216ac409fbbb84ca28894d13ae4fe3a513f5df43ef8c26d71794d8fbd4b440c3",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          252.21359999999999,
+          252.2286,
           110.5542,
           607.3299999999999
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -552,32 +811,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ab6cb35d2bffdde0d02407626022fadbe28c10dd75419acc5f8c8ea67772d34c",
+      "hash": "sha256:70eeed3ad1fd4850ac80544ed414cb3273372c8e5e3b0b917738f7020a7f7981",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 134114,
+        "triangles": 131534,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          252.21359999999999,
+          252.2286,
           110.5542,
           607.3299999999999
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -591,20 +872,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-three-temples-and-lake.png",
-      "hash": "sha256:58ee8407f32ac99e479b7e99caeb1a54c39b228ff214f5f06f20e2be6f0eb8d0",
+      "hash": "sha256:149983588415316748ae726ae5f70f6b8a7c7f27028dbb6b62c7051a036e218c",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -630,20 +933,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-open-courts-and-porches.png",
-      "hash": "sha256:7796ba082afa9d7971f5c3a8aee573c2be56fee832e423911f062644dc157cc2",
+      "hash": "sha256:ef729b6ccf31626e848b2f619bfbc5d9266f848bb434bf6ceea00c92e599e10b",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -669,20 +994,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-porch-fragments.png",
-      "hash": "sha256:7ad01bb33c09697c4de611e914697ed99604a7c2c1f3d0658433aa075c38f61e",
+      "hash": "sha256:7563edd002d3e2d41f5a7dd3218ca233244f2ca3a0d2edf1659ca208275bbeaf",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -708,20 +1055,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-ramesses-iii.png",
-      "hash": "sha256:c3f425d97980ff1ba9ac9c44cfabef5430b897c1b3cdd55ecf5dd526341b512e",
+      "hash": "sha256:e5ea29f26a1d1d535ffb2b68332aeb5bdc558b21c70e9611e1c7d6c75c53b33d",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -747,20 +1116,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-temple-a.png",
-      "hash": "sha256:ac8800a4e63d60d5926280443d274b7ef0a77177c84fb7f9ded052dc85a4fc4c",
+      "hash": "sha256:af307901b0bee5b7ab6513b51cff4825192e758655ccf0c0f8ff75b23eb09391",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -786,20 +1177,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mut-northern-propylon.png",
-      "hash": "sha256:ca4b0751b2395f6f12942e686c1cbe232ad24122e1cf06b1cef940ce1f36ff96",
+      "hash": "sha256:d39f9ce83ae1673865699e6080865cc5d376d52809dba2c30bcbc3838470927b",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -825,20 +1238,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/entrance-wings.png",
-      "hash": "sha256:81563cf4821a5f1ac32c69bb7d27ac9abeffcf9393c3657e3fc6208dc370a135",
+      "hash": "sha256:5bd785b4e11866899ef49ec8044a0ec729ff0b1f3790c8a344569b1568054095",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -864,20 +1299,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/hypostyle-central-aisle.png",
-      "hash": "sha256:cb9a9d7ccab8f910ec6c77942fa6f53e768a0b0eb6d6f9f6c63dd470b57812e4",
+      "hash": "sha256:322f51db1f151f493d34b503731faf3fc4fb8b3573408e30a8d2c8be3649a2f9",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -903,20 +1360,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/column-capitals-and-beams.png",
-      "hash": "sha256:2443939802fa3d65e0d88a71372e04f0e761c3e6a0d40492865563774f791440",
+      "hash": "sha256:d395aa17f2981a452a408b4cdf1ba74c87ad84afa92da85da31c1b0a23634493",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -942,20 +1421,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eastern-pylons-and-obelisks.png",
-      "hash": "sha256:38df570d400f2bd99fcbf39e0a28d8019333a8bb9641b0e8a43d4dbde2508e9c",
+      "hash": "sha256:6d65d7485508fbdbd72a6196e9ddaa3b7545d18bacc51a73bd4eb42fe6c28c25",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -981,20 +1482,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/akhmenu-roof-and-rooms.png",
-      "hash": "sha256:7f194f25c6252cd0c20028b3e095e12c78ecebe7e8e4965a29c7d7447436c644",
+      "hash": "sha256:d58fb1c33899e3724cc2b9426693932a50cd3e17a75582052528c25e47018656",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1020,20 +1543,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eastern-temples.png",
-      "hash": "sha256:b6a80b1004ed88f8e6d5a01c9175b5e9de4e529f29cfaf5ae9736cf05f611eb2",
+      "hash": "sha256:83c4fd3084e5b27692a2ffc717df99e09380593259134b373c87ac2f2abfdd81",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1059,20 +1604,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/sacred-lake-and-banks.png",
-      "hash": "sha256:1c87ba11d12431a10141ed75b2d7549b831536b585856427f03d265fc5296276",
+      "hash": "sha256:373142bbf213d66b980de4a325f5203650a4b9d4147366cb5282d6f557b5cc54",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1098,20 +1665,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southern-processional-axis.png",
-      "hash": "sha256:fa66bb466a4885b0342806a6dc43e4ecb72b8cc5e27c3d68b4621987e2e6cfa5",
+      "hash": "sha256:5d398c0347074f4c50597994513e0b7bb938b0a0299aa99a1c973577c305e978",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1137,20 +1726,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/khonsu-opet-group.png",
-      "hash": "sha256:e847bc19c79dc62f8c9948cad26ab212b6fa937e52eefc2f6d5fe7d372b29f5e",
+      "hash": "sha256:1653508b03653893dace4b372a76140826f6b39585aae762f6648ae6ceb860fd",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1176,20 +1787,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/ptah-temple-group.png",
-      "hash": "sha256:8e48e3f71ada622533175ffdac0962846eca97695d0aae2dbfe6dd999712598e",
+      "hash": "sha256:0213aeca3f2efccb2fc517f45d1fcd7ad417ceb6232867e05021515de48971d4",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1215,20 +1848,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/taharqa-open-lower-pockets.png",
-      "hash": "sha256:a38aff2299609bee431b0f545b019a4c1871abbf22a364fb13e31ceb523cb287",
+      "hash": "sha256:01f77d84bc83ca3f455ed3b8bf86603d044934ad9be8b2a0d51908a444e18a85",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1254,20 +1909,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northern-chapel-group.png",
-      "hash": "sha256:80b7d8d8ce2d0f435367c80bc6ba7b565df481b28a111d71a00c3db2117ee895",
+      "hash": "sha256:23628f6319d22ac01691520eda6e4b35b7b611cdfadafa46991d3369db1de589",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1293,20 +1970,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/peristyle-open-ranges.png",
-      "hash": "sha256:f4f5ce17042791a3781d0bf009975b3272d013446c8be045747606c9857e596e",
+      "hash": "sha256:01e3afae734f029b154e2ee6af6162e344231826739bff932e9d3392624899a8",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1332,20 +2031,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/osiris-northern-chapels.png",
-      "hash": "sha256:db13306eeb70a00fd1494abd02d73dbc32fb838cc89315ff28ad183b1b600a34",
+      "hash": "sha256:c88e59b2e7d9c78841a4b901a97d3d0ece071a1807a1d2c1618bfa7b48ce2af8",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1371,20 +2092,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/montu-open-precinct.png",
-      "hash": "sha256:4c89c04fe8f7fe8dcb23c75e125ff110882d93de68dc2b3883ba0e98327fa531",
+      "hash": "sha256:a978370807bd0b52ca0a978b216833cb0473414614ad951464ef0707d5c2c1fc",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1410,20 +2153,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/entrance-small-chapels.png",
-      "hash": "sha256:06f3422abfe467e867732b9f851281982e86740b76959eba2b245260a10f70f4",
+      "hash": "sha256:ebcd1c5d17fceab4009b7aba5387c0b7bb750067e16357d884343bdc83341e21",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 195248,
+        "triangles": 192795,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1449,20 +2214,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/component-plan.png",
-      "hash": "sha256:200d29aa9c7160c55169ec2f3a3f39b66ef4c31310cfb484fa5f871ea231e0f1",
+      "hash": "sha256:0f8da3c265e22dcfb4c5c1994156cc17a334093eaf162b25695758c8b1bde1ea",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1488,20 +2275,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-skyline.png",
-      "hash": "sha256:d19db26d7613cbc31c2d257b6a8b77ae19dbc11d54102a26561499a462d254bb",
+      "hash": "sha256:7bbe8c38340a1d051b260315905fb27126e111ab738ccc17264eec52e50bcc22",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1527,20 +2336,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-district.png",
-      "hash": "sha256:9fe3846f5e8a11684ffa6ded48313177c4fe17309c39be4b641dde3df30d41dc",
+      "hash": "sha256:3ff700bc3fb1efe31e94350ee31f431589cad1365a063127c9a7c53aeccd50cd",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1566,20 +2397,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-street.png",
-      "hash": "sha256:78ad1cb0df8ac2b67130ce98438b5c2da0c4fde1f2c79364791b2afbb9372993",
+      "hash": "sha256:e34b061f6e7323ddd04d00ed7e2a9dbb40c0eeee2bf5c50bc0b85daa7bcf9183",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:cfd854bd2b04e87d3169f259ba8d929c97981c8b8b3aaea1eb61938515a72b15",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 154440,
+        "triangles": 151931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1605,20 +2458,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-closeup.png",
-      "hash": "sha256:acbe08d46020442e284253c2267f69f006c904c9e6a08a94e6273c7300569c19",
+      "hash": "sha256:2cb15955d6449a44e3f228ac9e115bc65ac2e6dd9486dff0ac5536745903d368",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
@@ -1644,32 +2519,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2dc6d004142d7bbd9dd7c26415176ef0f8469c4b3b64fb7a2e8c626df4f7393d",
+      "hash": "sha256:9d77fd9668978aabb793beccf4e726f00626b927ef27943fbe2de9df014eb011",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:857bdaf7a3e2fd52f481562acb26da84b7b33aec9a04638957fb28c904f60ecc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139810,
+        "triangles": 137230,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -1683,32 +2580,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:edf6d0effde8e5622f2c0192bca087aacb28b9d80d2a449c0a106bc70770ea43",
+      "hash": "sha256:4bf150487571e139c1f52099a0e2fe03c0b3f93a875f71fe1f3dc0d710860e78",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:736bc71eb56a5d1a329e5a344e75d6fc46b8865cbb05f40bead3973713296354",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142676,
+        "triangles": 140119,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -1722,32 +2641,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:96c3e9421ddf6273de204d830a87aaf34dc7a3072eaf719bf41ddc027948cbcb",
+      "hash": "sha256:da1b03928adfebf8f6d5773e58c3cffeb585bfbab7d0b801a26bf77d2c121855",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:cfd854bd2b04e87d3169f259ba8d929c97981c8b8b3aaea1eb61938515a72b15",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 154440,
+        "triangles": 151931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -1761,32 +2702,54 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ecd6011dbc22f3fb176a8bb7afd41adade0ec5ab199dd8176c8f5c27e3d09132",
+      "hash": "sha256:ecd30e5aecd422b90f8d31d25bf14878eb0b3118e7dc3be217f210ae4aaf9cc1",
       "state": {
+        "assetId": "molen.worldgen.structure.karnak_temple_complex",
+        "runtimeHash": "sha256:284c74f097a3bfe4ccbd4772e7dd7689b7d77581882961fd11b979042421babc",
+        "lodHash": "sha256:3446be0473dbf9d3350cff8d3f2d1c4aef96009bd90e370e35f4d9ca4b827c40",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 195332,
+        "triangles": 192879,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ss/ssx/karnak_temple_complex/terrain-review.height.png"
         },
         "position": [
-          155.21359999999999,
+          155.2286,
           72.5542,
           439.33
         ],
         "lookAt": [
-          58.2136,
+          58.2286,
           21.5542,
           271.33
         ],
@@ -1800,8 +2763,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          58.2286,
+          10.5542,
+          271.33
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 250,
+          "outlines": 31,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 252,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

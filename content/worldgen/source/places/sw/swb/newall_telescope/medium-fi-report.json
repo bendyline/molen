@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.newall_telescope",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.newall_telescope",
-    "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51"
+    "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033"
   },
-  "sourceHash": "sha256:8708b22fd7b194ef674754d6c7f9d8742193462242305bcbbfb5f61c03f657a1",
-  "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:715dd73b38837a287ecb94f8194cdaa6ada840dcde90fcdafd1dc8352f3c2dc1",
+  "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
-      "bytes": 64348,
-      "gzipBytes": 16961,
-      "triangles": 748,
-      "cpuBytes": 57012,
-      "gpuBytes": 57012,
+      "hash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
+      "bytes": 84372,
+      "gzipBytes": 21143,
+      "triangles": 1000,
+      "cpuBytes": 77028,
+      "gpuBytes": 77028,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
-      "bytes": 167324,
-      "gzipBytes": 43938,
-      "triangles": 2108,
-      "cpuBytes": 159924,
-      "gpuBytes": 159924,
+      "hash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
+      "bytes": 236452,
+      "gzipBytes": 60801,
+      "triangles": 2994,
+      "cpuBytes": 229032,
+      "gpuBytes": 229032,
       "errorMeters": 0.49,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:91471dc46ae5405c465ef3da2c2c9a06944ff63c8897ac7ddb76bf4a8a423d91",
-      "bytes": 392408,
-      "gzipBytes": 106693,
-      "triangles": 5075,
-      "cpuBytes": 384980,
-      "gpuBytes": 384980,
+      "hash": "sha256:05669288f4181cd2ef5181a79a4d5efed1e61231a88b359875a584655bcb02e6",
+      "bytes": 569628,
+      "gzipBytes": 153441,
+      "triangles": 7347,
+      "cpuBytes": 562196,
+      "gpuBytes": 562196,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
-      "bytes": 593684,
-      "gzipBytes": 162222,
-      "triangles": 7702,
-      "cpuBytes": 586248,
-      "gpuBytes": 586248,
+      "hash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
+      "bytes": 896340,
+      "gzipBytes": 259949,
+      "triangles": 11589,
+      "cpuBytes": 888896,
+      "gpuBytes": 888896,
       "errorMeters": 0.041,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c7cc008f1a886979a8b0414a6bad0ac846df903e734c99b6bf7711b61cc4fcf7",
+      "hash": "sha256:7bc291a49cac6beb73b407eb0db397c95074479033dc770024c2535b623f9b71",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:53aab293b21dd5629de3c85c690a6b09d39cbac877edf14fa5ab13acb782b11b",
+      "hash": "sha256:e96ef0c321de269a7670681ecbfd8ef34d169b80e0ecb6ace5bba1b66d8f612f",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3c0d6246fda4149a41db0fc7d8a8e1583775479e3d15673dd511dfe65f5261b1",
+      "hash": "sha256:b6b1a31ad711afa4c62f4974b35868c32cd71c014d1ca37c63e9b3654f466fee",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d2feb207030b9dedfaa0e2c50c2ac1900131608b1e67d183d80423989cdfefc6",
+      "hash": "sha256:973ad51353116e7b86c2127af4e1de2bfd02f387e27abe58e92eaa61e5941ffe",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7d22bf6d1ded7dffe107b9fcbb0899a31f3d5b9fe7a7319ff96da8c8e91f49a9",
+      "hash": "sha256:6f743972138875ba5307dab24a31f4f1fd53fe9f2bc249759da691c5cc716282",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:31812711490a6343211cda2ee7223fe0ea11bbfd49dec6dbc9b390bf7c8655cb",
+      "hash": "sha256:a85ccfa133fae1d859d6f5e51155ee865199c609f2101451865219758c2bed91",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:958011eb9b701fd615a993f88fdf5972e1dbce3b9966db7563a9aa09bf770146",
+      "hash": "sha256:989f321013ba68ad34b4ceadfdb972ef42b0ce01a3e6beab48e76ebae5b53097",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0e565bdf2fd8d2f7bb964c63ed811108bfdc09adbf45bbef9cc79e0898c45355",
+      "hash": "sha256:6462bc12c98462700577322726862027fb0c80f79f261c11fcfe76beb49ebdcb",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cbc0a46ec5b93b169ca04ff940e741adde44099d362ca636431e65fcf883287f",
+      "hash": "sha256:9aef49ea1fda55447f6c580dd88de09ea7c55e6e981e93bb9536598fa66c2f65",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:53cf29b83a9e232591cdafdc2db9385930094c7ad0d53133ea16da4ff335d3ef",
+      "hash": "sha256:b2cef2f9acbe4e6f3545c0b23c5131db9952666c79e5bf7e0804638af1d9e2cf",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6608bd04c6c7758144633b6cfda5920ec366e38074f1a22c4168290ed83837e2",
+      "hash": "sha256:46e23e6327208c979106b096afc03c0d33ca6db43cf58aadd15a614cea206a7b",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5778bf4e86c3a9175705e82dee91159ef5fedeaacdc07c74206c85e588ce7e52",
+      "hash": "sha256:490917e5099f6fc86f1f67bd0eb7cf40dd49570d404949e8973151c8ad126866",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:de43a514c550ae860c172cc701ecd0eeee25418c0238276c867e25739d4837fd",
+      "hash": "sha256:e816badce9076899acb5f5e14c375b912791a307b91261149934fa70f9a17ca5",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33518,
+        "triangles": 33770,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marble-rotunda-and-fan-shaped-stairs.png",
-      "hash": "sha256:8a99621129de8e05a74af09f67157c85d0783ee2f67e31fbfe7708cde0bc0698",
+      "hash": "sha256:4c50c6cd0c2cb65c849ba63b0286c4c671e638679fe29e55c92b5df35e750ad9",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-shutter-and-refractor.png",
-      "hash": "sha256:812495746829b0dcda629526857714305e7e4b71cecfda96467d0dc539905113",
+      "hash": "sha256:2d1b45f17915ff347148ebee240c83e88f51be82b43458c4b4eef7ceb9eac994",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/aluminum-shell-and-track.png",
-      "hash": "sha256:b29d03d1eb4223ab405b8d37203b8a9d4c1e88ee4e2eabf66bb74a53d8fe7d50",
+      "hash": "sha256:4e6b81be60efb691b2593fa98a076f56b7b4ee73fd35a3b6eaff12eec82e8e5e",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/newall-telescope-skyline.png",
-      "hash": "sha256:b7e50689a98ee102766b34db41378c7afb3ad124f6b54864703c7c82819d9061",
+      "hash": "sha256:14837f9248d9da8730e1ebbfe39d490746cc6f1e86d6b055a9e69a64422ff06d",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/newall-telescope-district.png",
-      "hash": "sha256:70afec54aa154fd83126db2cae360b70d813167f854fc44dcee0e0af87ae42be",
+      "hash": "sha256:f98128239e27a2ac998eb2efb6b007b68933aa23d5478f3638b220ee84b25023",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/newall-telescope-street.png",
-      "hash": "sha256:ccbeffc96eb42d393fa9eb2b0f7f42389c64644ec58a1d0681148c33a9ab4a75",
+      "hash": "sha256:44494409f8fbd7737277890e3305863885f8d8619141c59a7e37a67fdc0280f5",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:91471dc46ae5405c465ef3da2c2c9a06944ff63c8897ac7ddb76bf4a8a423d91",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:05669288f4181cd2ef5181a79a4d5efed1e61231a88b359875a584655bcb02e6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44085,
+        "triangles": 46357,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/newall-telescope-closeup.png",
-      "hash": "sha256:a508a8ef6604f1c36fc3f3d5ef995894ba1805fa912b7cc8310160e4f94b502d",
+      "hash": "sha256:76219270271707c7d9a2e8319ef45e2c624851117d04db49913a4c5a49be3810",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4603209f6f2dbd2c8fc7301539d9bfa92d9d5cd9207a151c2f7d502724296980",
+      "hash": "sha256:bdb57a4dfda714a5224fab490107ea4f575003c43be1c69fde489c7993b8b55a",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:9215446307e62604bb5841a388c3b25089e306b824c00809bf6918fa9329fd15",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:a2e33b3aeb89c8b0a17239d90e68e52ace53aa9a6c3c33784e5621823f63fd2e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39758,
+        "triangles": 40010,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:31812711490a6343211cda2ee7223fe0ea11bbfd49dec6dbc9b390bf7c8655cb",
+      "hash": "sha256:a85ccfa133fae1d859d6f5e51155ee865199c609f2101451865219758c2bed91",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:7bd05520e7d6508793ff05725deaba4d6e2de24c4bd8e8887fd8c2c69b403591",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:09d8692d5c09016304fb5744e78271e8233781af9aaf445b115a695a7f25f256",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41118,
+        "triangles": 42004,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:995fe0f31bac31156cad500c28dce65355a66452ce6165cab735568d62d89739",
+      "hash": "sha256:1cc4435fadfe1230ba41efba061eb4cfb706f0f863fbbd1a889e9db5493a3cd1",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:91471dc46ae5405c465ef3da2c2c9a06944ff63c8897ac7ddb76bf4a8a423d91",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:05669288f4181cd2ef5181a79a4d5efed1e61231a88b359875a584655bcb02e6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44085,
+        "triangles": 46357,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3d2d4c2294c41a5398ea83f568707323bf824eaeb683cb9bf73d205658d550d3",
+      "hash": "sha256:5112e46bbdec7569e3e00b1487f4ea707d696229322067c6346ed23c3def7304",
       "state": {
         "assetId": "molen.worldgen.structure.newall_telescope",
-        "runtimeHash": "sha256:8acc3927aa838cdbca8fee595b2adcbd386840d550a03b3b0449ef855f482d51",
-        "lodHash": "sha256:8be9d49420352c7ada10bdb0e2de49dd5c7090428e8838f3d6092ec14469ea67",
+        "runtimeHash": "sha256:654ff50f1377db4f64a308890e82ceab124b2fd743a73cef08c541b7c8d55033",
+        "lodHash": "sha256:cee69b64961b358acf39d5bc253a94823977fe764976c98fd33888776ea3763c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46712,
+        "triangles": 50599,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/newall_telescope/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

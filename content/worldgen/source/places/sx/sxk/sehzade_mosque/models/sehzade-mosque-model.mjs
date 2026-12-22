@@ -21,6 +21,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -590,7 +591,7 @@ function build(out, level) {
   for (const center of d.minarets) minaret(out, level, center);
   for (const tomb of d.tombs) mausoleum(out, level, tomb);
 }
-export function skyline(out) {
+export const skyline = outward(function skyline(out) {
   const [x, z] = d.domeCenter;
   mass(out, rect(...d.hallBounds), sunk, base + 14.2, 'stone', colors.limestone);
   mass(
@@ -703,10 +704,10 @@ export function skyline(out) {
     );
     dome(out, 0, tomb.center, tomb.radius * 0.96, y + tomb.height, y + tomb.height + tomb.rise);
   }
-}
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+}, { grade: -2, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 const recipe = 'sehzade-mosque-model.mjs';
 const camera = [131, 74, -156],
   lookAt = [5, 12.7, -33.9];

@@ -30,7 +30,7 @@ function ray(poly, a) {
   if (!hits.length) throw Error('Velodrome ray misses envelope');
   return Math.max(...hits);
 }
-const outer = (a) => ray(velodromePlan.outer, a),
+export const outer = (a) => ray(velodromePlan.outer, a),
   inner = (a) => ray(velodromePlan.inner, a);
 function continuous(out, ps, r, color = steel, sides = 8, slot = 'metal') {
   const rings = ps.map((p, i) => {
@@ -48,7 +48,7 @@ function continuous(out, ps, r, color = steel, sides = 8, slot = 'metal') {
   loft(out, slot, rings, color);
 }
 const roofHeight = (a) => 41 + 9 * Math.cos(4 * a) + 9 * Math.sin(a) ** 2;
-function roofPoint(a, t) {
+export function roofPoint(a, t) {
   return radial(
     a,
     inner(a) + (outer(a) - inner(a)) * t,
@@ -229,7 +229,7 @@ const letters = {
   I: ['111', '010', '010', '010', '010', '010', '111'],
   L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
 };
-const namePixels = Array.from({ length: 7 }, (_, row) =>
+export const namePixels = Array.from({ length: 7 }, (_, row) =>
   [...'MARSEILLE'].map((c) => `${letters[c][row]}0`).join(''),
 );
 function seatColor(p, row) {
@@ -240,7 +240,7 @@ function seatColor(p, row) {
   }
   return white.map((v) => v * (0.87 + ((Math.floor(p[0]) + Math.floor(p[2])) % 5) * 0.012));
 }
-function bowlPoint(a, row) {
+export function bowlPoint(a, row) {
   const t = row / 78,
     p0 = rounded(a, 45, 66, 10, 1.1),
     r0 = Math.hypot(p0[0], p0[2]),

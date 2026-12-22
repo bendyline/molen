@@ -14,4 +14,4 @@ The 2007 photograph supplies the view through the permanent crown and escalator 
 
 The source terrain is unchanged and the plaza connections are approximate.
 
-Build: `node content/worldgen/source/places/xn/xn0/umeda_sky_building/models/generate-umeda-sky-building.mjs`. Add `--check` to verify exact regeneration. 11776 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn0/umeda_sky_building/models/generate-umeda-sky-building.mjs`. Add `--check` to verify exact regeneration. 12570 triangles; 7 materials; no embedded photographs.

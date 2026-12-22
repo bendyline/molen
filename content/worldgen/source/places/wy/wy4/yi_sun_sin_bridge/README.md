@@ -21,7 +21,7 @@ Published dimensions and reconstruction assumptions are separated in spec.json. 
 
 ## Source
 
-51996 triangles; 6242620 bytes; 5 material groups. SHA256: sha256:aaa1c873609792124ed80e62d7299461bde5e04e2e27c9f4083c322ba1a1b05e.
+51996 triangles; 6242620 bytes; 5 material groups. SHA256: sha256:07ddd0edeca2ba3439eac71fe99c3612a950b7e008fb44f833a3b711521d2154.
 
 Shared surfaces (concrete_plain, metal_painted, metal_stainless) are loaded through the central library; any transparent materials use local PBR parameters. Axis and provisional vertical datum are in spec.json.
 

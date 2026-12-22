@@ -16,6 +16,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -314,10 +315,10 @@ function build(out, lod) {
   streetFront(out, lod);
   bay(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 const recipe = 'jens-bang-s-house-model.mjs';
 const camera = [38, 12, 33];
 const lookAt = [1, 9, 0];

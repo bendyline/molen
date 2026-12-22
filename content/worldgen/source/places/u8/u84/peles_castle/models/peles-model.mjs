@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -1414,7 +1415,7 @@ export function buildPelesLevel(output, level = 'master') {
   veranda(o, c);
   entries(o, c);
 }
-export const buildPelesSkyline = (o) => buildPelesLevel(o, 'skyline'),
-  buildPelesDistrict = (o) => buildPelesLevel(o, 'district'),
-  buildPelesStreet = (o) => buildPelesLevel(o, 'street'),
-  buildPelesCloseup = (o) => buildPelesLevel(o, 'closeup');
+export const buildPelesSkyline = outward((o) => buildPelesLevel(o, 'skyline'), { grade: -11, maxTriangles: 1000 }),
+  buildPelesDistrict = outward((o) => buildPelesLevel(o, 'district'), { grade: -11, maxTriangles: 4000 }),
+  buildPelesStreet = outward((o) => buildPelesLevel(o, 'street'), { grade: -11, maxTriangles: 16000 }),
+  buildPelesCloseup = outward((o) => buildPelesLevel(o, 'closeup'), { grade: -11 });

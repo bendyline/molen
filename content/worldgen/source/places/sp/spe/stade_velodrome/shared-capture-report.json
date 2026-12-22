@@ -1,13 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.stade_velodrome",
-  "inputHash": "sha256:403c4dad7297f60c55aa576a383296bd67903437c8522e7ded92b194fabe96f7",
+  "inputHash": "sha256:ff8ed1b33b366b9e5efd63888fdf570c862def472fe12053a322930a45f25f29",
   "sourceHash": "sha256:dd6f99f4c378b9b16de0b68e6cb41657dab714a133b94ed76b4e9a8074f5877a",
   "runtimeHash": "sha256:67f7931c74d282b663f194b22880521ea2bc79b04fd3baa794e034a0e5501694",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
-  "clippingMode": "legacy",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:73a8cfa98e58eb0081487e0ce0b65e84fa6a17a723d3c31a59efad52797c378b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.membrane": {
@@ -26,7 +28,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:2fee022fe98800817e3c04000beebce13a3aeee34907e695310bd55b67149ba4",
+      "hash": "sha256:a1d3953defa8429773aefa72d29503cbdca532036252b4a1c22996d6455d4725",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,9 +59,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -80,8 +82,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -89,7 +90,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8eca71072c840acfeff5fd4da69178e842ff2c57b3b8dffe767c889d4c04e287",
+      "hash": "sha256:4a54cd72d5c69a566bcf48d61b72d973253d985e6fea1f52c043f7a4e77e1920",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -120,9 +121,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -143,8 +144,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -152,7 +152,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:cc96e1b21fc599e23c5c5a7230a57c5d8d4fe5c1537af85323f23e1590d7acc5",
+      "hash": "sha256:6cc88d5a2e1bbfce0ec6eda72edf920d17bc545b019ee288a0f33db29c7db91b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -183,9 +183,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -206,8 +206,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -215,7 +214,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c0bc0e953ac0925404b775766506e97dc8ef7286a5ceb8208953b101cafa4f27",
+      "hash": "sha256:6094d51423ada3f51694e957ed991f8775dc3127e551647c47f2fefb951fae3e",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -246,9 +245,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -269,8 +268,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -278,7 +276,7 @@
     },
     {
       "path": "shots/shared/near-membrane-bays.png",
-      "hash": "sha256:6ca549b8bc5c0c8e7217bfd90850555eddfcdd4116ae8e95b6b6334a6f87ba4f",
+      "hash": "sha256:745240832e880b724dcacb3a617ea937966e1b8ba49676b7a99911731cc57d5e",
       "camera": {
         "name": "near-membrane-bays",
         "position": [
@@ -318,9 +316,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -341,8 +339,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -350,7 +347,7 @@
     },
     {
       "path": "shots/shared/near-space-frame.png",
-      "hash": "sha256:3900bf963fdecfd40b34916f67d4247f508827078a36200618a8b4e0f0f519ab",
+      "hash": "sha256:1b239e3366929dd3e098caf58e30d72e2d735f3d534a1807bac6f4a6c24b0bc4",
       "camera": {
         "name": "near-space-frame",
         "position": [
@@ -390,9 +387,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -413,8 +410,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -422,7 +418,7 @@
     },
     {
       "path": "shots/shared/near-skirt.png",
-      "hash": "sha256:c54648c4433b36ce300b9620ad10ac0ec604e9a482247ab2cb2d925bbe2ff341",
+      "hash": "sha256:e0ecfa01987d564f82c1a21e87e4c2ca85d22a357c20a1cf9ef9f23f80ecb720",
       "camera": {
         "name": "near-skirt",
         "position": [
@@ -462,9 +458,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -485,8 +481,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -494,7 +489,7 @@
     },
     {
       "path": "shots/shared/near-four-supports.png",
-      "hash": "sha256:0524daf7475ef9b0346148baa2bacd651819aaefcb723916e47f25b423abb8ac",
+      "hash": "sha256:2057aff98653f09ea7cabd3360048431553ba4ef2f216933661d177b3ff764ef",
       "camera": {
         "name": "near-four-supports",
         "position": [
@@ -534,9 +529,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -557,8 +552,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -566,7 +560,7 @@
     },
     {
       "path": "shots/shared/near-seating-lettering.png",
-      "hash": "sha256:deaa9f4cbc4be856db0f773d700dc409561686b68935556aae0f06729e281091",
+      "hash": "sha256:ad3370c2aed0e8c8419ae8a1266a727fe013e579241bf6d04813e87a11fbb012",
       "camera": {
         "name": "near-seating-lettering",
         "position": [
@@ -606,9 +600,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -629,8 +623,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -638,7 +631,7 @@
     },
     {
       "path": "shots/shared/near-hospitality.png",
-      "hash": "sha256:cc045d4eb18c44cc227c53adb6a7f0a73df65f54cbfef698f79d419de0230040",
+      "hash": "sha256:d23430b5e41878797d153d7a0a614b0227e0d432a8239cc81ba302ac38e7fd0c",
       "camera": {
         "name": "near-hospitality",
         "position": [
@@ -678,9 +671,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -701,8 +694,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -710,7 +702,7 @@
     },
     {
       "path": "shots/shared/near-west-facade.png",
-      "hash": "sha256:2f58f7a27ae0b30a033f19514f4b675bd5cba9501e48985f62a6155a7a059917",
+      "hash": "sha256:3f4d99eac413f20417be104299afa7adb7782c2d316d6051124ae1185c252fc3",
       "camera": {
         "name": "near-west-facade",
         "position": [
@@ -750,9 +742,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -773,8 +765,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -782,7 +773,7 @@
     },
     {
       "path": "shots/shared/near-end-steps.png",
-      "hash": "sha256:e0d3816370d9fa8dff77ae0bc9c0e9d4389ce69f03493da9440bf30540eb138f",
+      "hash": "sha256:e3593597c5962e25d1c18e9facaf8d778519e4fca606c396727c3bed39f618e1",
       "camera": {
         "name": "near-end-steps",
         "position": [
@@ -822,9 +813,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -845,8 +836,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -854,7 +844,7 @@
     },
     {
       "path": "shots/shared/near-screen.png",
-      "hash": "sha256:79fb65cee393e0aeb3279f385fb0c98a80d17286d93671d083f60c34cac8239d",
+      "hash": "sha256:4d5358dcf31c7d3130948978c3a96ae05205a57a97bbd0cdc254446396635901",
       "camera": {
         "name": "near-screen",
         "position": [
@@ -894,9 +884,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -917,8 +907,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -926,7 +915,7 @@
     },
     {
       "path": "shots/shared/far-white-shell.png",
-      "hash": "sha256:581f2c2ebcd2d22d574e72aec0d13cf5cad6157daa7b177501ad5b9d5c080cdd",
+      "hash": "sha256:2b563c964447dd8d04524e7322e8cf85f721f346db8d16c391803d78001136a0",
       "camera": {
         "name": "far-white-shell",
         "position": [
@@ -966,9 +955,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -989,8 +978,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 7,
         "renderedTriangles": 1291126
@@ -998,7 +986,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:5f275201dd59acc1a1c187de56a4984c7cb74b61aff74b9006b18b727655e56b",
+      "hash": "sha256:6a08e490ab211c9342eeee718e7b44f185091dd5d499f1b6e5f7695d9e554a6b",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1029,9 +1017,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b8494848-e74b-45db-806a-81ef974d7620",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "799f7e16-b600-4e78-8632-2225d7252ca9",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d11a9c5f-48a8-4fd4-9a9f-2edccb4945da"
+          "worldgen:matgraph:molen.worldgen.material.membrane": "f8a1cac0-e9a1-46c6-ae8f-40187ea3a13c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e5b44be9-0fd8-492b-ac17-9bad6d283c7a",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "bd3f465f-256b-451b-a497-1c1b8f0a62a3"
         },
         "loads": [
           "molen.worldgen.structure.stade_velodrome"
@@ -1052,8 +1040,7 @@
         "surfaceReads": {
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.etfe_film": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 8,
         "renderedTriangles": 1291126

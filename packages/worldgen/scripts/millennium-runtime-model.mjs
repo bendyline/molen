@@ -1,4 +1,6 @@
 /** Browser-only Millennium Tower variants; detailed instanced source is retained. */
+
+import { layered } from './layered-faces.mjs';
 import {
   buildMillenniumGroundDeck,
   buildMillenniumHoodScreens,
@@ -17,7 +19,7 @@ function braces(out) {
     tube(out, 'stainless', [-3.1, y, 16.1], [3.1, y + 5, 16.1], 0.075, [0.67, 0.72, 0.75], 4);
   }
 }
-export function buildMillenniumReviewedSkyline(out) {
+export const buildMillenniumReviewedSkyline = layered(function buildMillenniumReviewedSkyline(out) {
   const mapped = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
       name,
@@ -44,8 +46,8 @@ export function buildMillenniumReviewedSkyline(out) {
   buildMillenniumSkyline(mapped);
   buildMillenniumGroundDeck(mapped);
   braces(mapped);
-}
-export function buildMillenniumDistrict(out) {
+});
+export const buildMillenniumDistrict = layered(function buildMillenniumDistrict(out) {
   const hood = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
       name,
@@ -62,10 +64,10 @@ export function buildMillenniumDistrict(out) {
   buildMillenniumHoodScreens(out);
   buildMillenniumGroundDeck(out);
   braces(out);
-}
-export function buildMillenniumStreet(out) {
+});
+export const buildMillenniumStreet = layered(function buildMillenniumStreet(out) {
   buildMillenniumRuntime(out, 'street');
-}
-export function buildMillenniumCloseup(out) {
+});
+export const buildMillenniumCloseup = layered(function buildMillenniumCloseup(out) {
   buildMillenniumRuntime(out, 'closeup');
-}
+});

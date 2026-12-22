@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.24, roughness: 0.34 },
@@ -142,7 +143,7 @@ function build(out, detail) {
   shaft(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { rows: 6, bays: 5 });
-export const buildDistrict = (out) => build(out, { rows: 12, bays: 8 });
-export const buildStreet = (out) => build(out, { rows: 23, bays: 16 });
-export const buildCloseup = (out) => build(out, { rows: 46, bays: 23 });
+export const buildSkyline = layered((out) => build(out, { rows: 6, bays: 5 }));
+export const buildDistrict = layered((out) => build(out, { rows: 12, bays: 8 }));
+export const buildStreet = layered((out) => build(out, { rows: 23, bays: 16 }));
+export const buildCloseup = layered((out) => build(out, { rows: 46, bays: 23 }));

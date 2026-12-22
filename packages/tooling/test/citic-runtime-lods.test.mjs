@@ -139,7 +139,8 @@ it('retains continuous facades, open split crown, round lobby and both spires at
       expect(nearest(ts, [x, 400, z], [0, -1, 0]), `${path} mast${id}`).toBeCloseTo(9.8, 3);
       expect(nearest(ts, [x + 3, 360, z], [-1, 0, 0])).toBeLessThan(3);
     }
-    let checked = 0;
+    // The lobby's wall is drawn from inside too; each inner side has its outer one on the same spot.
+    const sides = { outer: new Set(), inner: new Set() };
     for (const p of g.meshes.flatMap((m) => m.primitives)) {
       const points = values(p.attributes.POSITION),
         normals = values(p.attributes.NORMAL);
@@ -148,12 +149,15 @@ it('retains continuous facades, open split crown, round lobby and both spires at
           r = Math.hypot(x, z),
           n = normals[i];
         if (y >= 0.17 && y < 18 && r > 15.5 && r < 16.1 && Math.abs(n[1]) < 0.001) {
-          expect(x * n[0] + z * n[2], `${path} outward lobby`).toBeGreaterThan(14);
-          checked++;
+          const outward = x * n[0] + z * n[2];
+          expect(Math.abs(outward), `${path} round lobby`).toBeGreaterThan(14);
+          const spot = points[i].map((v) => v.toFixed(3)).join();
+          sides[outward > 0 ? 'outer' : 'inner'].add(spot);
         }
       }
     }
-    expect(checked).toBeGreaterThan(10);
+    expect(sides.outer.size).toBeGreaterThan(4);
+    for (const spot of sides.inner) expect(sides.outer, `${path} outward lobby`).toContain(spot);
   }
 });
 it('rebuilds deterministic budgeted levels with separate GPU vertex streams and shared surfaces', async () => {

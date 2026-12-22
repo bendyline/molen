@@ -6,6 +6,11 @@ import {
   palette,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['cut'];
 
 export const surfaces = {
   rubble: surface('wall', 'stone_sandstone_raw', 0.93),
@@ -737,7 +742,7 @@ function assemble(out, lod) {
   if (lod > 0) facingDetails(out, lod);
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = layered(outward(function buildSkyline(out) {
   iwan(out, 0);
   for (const [index, x] of [-18.2, 0, 17.65].entries()) {
     const base = index ? 12.65 : 11.59;
@@ -780,16 +785,16 @@ export function buildSkyline(out) {
     up,
     colors.floor,
   );
-}
-export function buildDistrict(out) {
+}, { ground: ['floor'], grade: -7, maxTriangles: 1000 }), { over: LAYERS });
+export const buildDistrict = layered(outward(function buildDistrict(out) {
   assemble(out, 1);
-}
-export function buildStreet(out) {
+}, { ground: ['floor'], grade: -7, maxTriangles: 4000 }), { over: LAYERS });
+export const buildStreet = layered(outward(function buildStreet(out) {
   assemble(out, 2);
-}
-export function buildCloseup(out) {
+}, { ground: ['floor'], grade: -7, maxTriangles: 16000 }), { over: LAYERS });
+export const buildCloseup = layered(outward(function buildCloseup(out) {
   assemble(out, 3);
-}
-export function buildMaster(out) {
+}, { ground: ['floor'], grade: -7 }), { over: LAYERS });
+export const buildMaster = outward(function buildMaster(out) {
   buildCloseup(out);
-}
+}, { ground: ['floor'], grade: -7 });

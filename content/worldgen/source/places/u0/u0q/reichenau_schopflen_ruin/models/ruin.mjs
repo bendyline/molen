@@ -3,6 +3,7 @@ import {box,quad} from '../../../../../../../../packages/worldgen/scripts/struct
 import {rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with {type:'json'};
 import {face} from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
   rubble:{slot:'wall',graph:'stone_limestone_raw',roughness:.98},
@@ -124,9 +125,9 @@ function build(out,detail){
   panel(out,[west,1.08],[west+thickness,1.08],[2.25,2.25],detail,true);
   if(detail>0)platform(out,detail);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0));
+export const buildDistrict=outward(out=>build(out,1));
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));
 export const buildMaster=buildCloseup;
 

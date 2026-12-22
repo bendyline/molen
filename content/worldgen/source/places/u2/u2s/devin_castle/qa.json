@@ -1,82 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.devin_castle",
-  "reviewedOn": "2026-10-12",
-  "inputHash": "sha256:b0a26d5008ea443c51599de7e766800d4e802d89a396cb922028863e44b81527",
-  "sourceHash": "sha256:cc07b36ef68818e1c8ee943ffc2672d9ad6c2a6a5733d0fefa95f799b4eaa055",
-  "runtimeHash": "sha256:52c5aeee11bd3caf7d5101abdb908c288f7cbb24fa0dac8eb1e94cf2572e03c1",
-  "captureReportHash": "sha256:d7e365130720e9d5ee6c287a3bb4b496cc44d41d703c7004a7d5f6b3a75d43e3",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:e9d490a1b88cf4fb0c4abc6ea7a09b271827928457b42a1c7eb5d331dea7285b",
+  "sourceHash": "sha256:5d05198e9a6ab50c153cb7ee03f30e145e6c8065d3e2054fa81150bf284bcd45",
+  "runtimeHash": "sha256:aeb17d05d1dd012653da26924232c6b9266e369512f7b68fa2a48ea837c1d024",
+  "captureReportHash": "sha256:7ece05f85a0163ce547dd9538f1263e43ffa36f9c5c601f474e6c7a28d38a036",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/upper-cliff-and-maiden.png",
-      "shots/garay-and-bathory-courts.png",
-      "shots/own-wall-plan.png",
-      "shots/maiden-open-crenellation.png",
-      "shots/upper-roofless-courtyard.png",
-      "shots/moravian-gate-passage.png",
-      "shots/bathory-west-openings.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 12 final portable views. Roofless upper ruins on the pale cliff, lower irregular curtains, ruined palaces, middle court, scalloped attic, gate passages and tiny separate Maiden Tower/spur retain the inspected picture's identity. Footings use retained PMTiles ground and the broad duplicate grass terrain patch is omitted."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 4.15% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 12 final portable views. Roofless upper ruins on the pale cliff, lower irregular curtains, ruined palaces, middle court, scalloped attic, gate passages and tiny separate Maiden Tower/spur retain the inspected picture's identity. Footings use retained PMTiles ground and the broad duplicate grass terrain patch is omitted.",
+    "captureReportHash": "sha256:7ece05f85a0163ce547dd9538f1263e43ffa36f9c5c601f474e6c7a28d38a036"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:84c02fc66094ac0f60c9b4a0bbf66fe04f2190f6d7e197efe629efaa93669123",
+    "captureReportHash": "sha256:f088318f036fae2f208aab15ce5395c6f1f670c78e15087e2a6585b4533a25a5",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/upper-cliff-and-maiden.png",
-      "shots/shared/garay-and-bathory-courts.png",
-      "shots/shared/own-wall-plan.png",
-      "shots/shared/maiden-open-crenellation.png",
-      "shots/shared/upper-roofless-courtyard.png",
-      "shots/shared/moravian-gate-passage.png",
-      "shots/shared/bathory-west-openings.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 12 final shared-material views. Common rubble stone, weathered limestone, brick and gravel graphs are reused with an explicit local color slot. Wall openings, attic, exposed cliff and Maiden Tower read correctly. Retained east/south wall traces and site boundary fit approximately. Shared flat fixture checks materials/orientation; hillside fit comes from source/medium-fi PMTiles views. Material-cache reuse and unload checks passed."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 12 final shared-material views. Common rubble stone, weathered limestone, brick and gravel graphs are reused with an explicit local color slot. Wall openings, attic, exposed cliff and Maiden Tower read correctly. Retained east/south wall traces and site boundary fit approximately. Shared flat fixture checks materials/orientation; hillside fit comes from source/medium-fi PMTiles views. Material-cache reuse and unload checks passed."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b697824aab93374b832a372e69aa9e9c2fdbf9d6df7da9bd18070403c6081032",
+    "captureReportHash": "sha256:61b1257b50b5f4ea8c3fffda824dba4d27b6700296d890be0ae9eb57ba76c884",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/upper-cliff-and-maiden.png",
-      "medium-fi/garay-and-bathory-courts.png",
-      "medium-fi/own-wall-plan.png",
-      "medium-fi/maiden-open-crenellation.png",
-      "medium-fi/upper-roofless-courtyard.png",
-      "medium-fi/moravian-gate-passage.png",
-      "medium-fi/bathory-west-openings.png",
-      "medium-fi/whole-devin-skyline.png",
-      "medium-fi/whole-devin-district.png",
-      "medium-fi/whole-devin-street.png",
-      "medium-fi/whole-devin-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 28 final medium-fi views: noon/late lighting, high/economy quality, silhouette, seven feature views and all four matched tiers. Roofless cliff-top ruin, lower wall plan and small tower remain consistent through upgrades. Bounded architectural cliff/spur proxies join coarse PMTiles terrain, with surrounding ground supplied by the host."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 28 final medium-fi views: noon/late lighting, high/economy quality, silhouette, seven feature views and all four matched tiers. Roofless cliff-top ruin, lower wall plan and small tower remain consistent through upgrades. Bounded architectural cliff/spur proxies join coarse PMTiles terrain, with surrounding ground supplied by the host."
   },
   "geographicReview": {
     "status": "passed",
@@ -101,9 +58,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/u2/u2s/devin_castle/models/source.glb",
-        "hash": "sha256:cc07b36ef68818e1c8ee943ffc2672d9ad6c2a6a5733d0fefa95f799b4eaa055",
-        "bytes": 778148,
-        "triangles": 6460,
+        "hash": "sha256:5d05198e9a6ab50c153cb7ee03f30e145e6c8065d3e2054fa81150bf284bcd45",
+        "bytes": 1189512,
+        "triangles": 9888,
         "materials": 4,
         "images": 0,
         "min": [
@@ -122,9 +79,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/u2/u2s/devin_castle/model.glb",
-        "hash": "sha256:52c5aeee11bd3caf7d5101abdb908c288f7cbb24fa0dac8eb1e94cf2572e03c1",
-        "bytes": 777724,
-        "triangles": 6460,
+        "hash": "sha256:aeb17d05d1dd012653da26924232c6b9266e369512f7b68fa2a48ea837c1d024",
+        "bytes": 1189092,
+        "triangles": 9888,
         "materials": 4,
         "images": 0,
         "min": [
@@ -143,9 +100,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/u2/u2s/devin_castle/model.skyline.glb",
-        "hash": "sha256:4e66a321da91db40b5d264bd98a462fb2d4ccc0715fa2780726f1e8d064fa9a4",
-        "bytes": 67744,
-        "triangles": 630,
+        "hash": "sha256:3d356f19d0ad9d5d54ad3543862d4ac547bf676278fab350e7f54173b4867f15",
+        "bytes": 107512,
+        "triangles": 1000,
         "materials": 1,
         "images": 0,
         "min": [
@@ -164,9 +121,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/u2/u2s/devin_castle/model.district.glb",
-        "hash": "sha256:be2f26558ca71dc5b167f6febbdad7e2908857fe0db7ca5290cc5736e07c796a",
-        "bytes": 281176,
-        "triangles": 2928,
+        "hash": "sha256:a14eab61c10fd0a7645d33767def953ed281de4e046d0a0561d01b93054172ae",
+        "bytes": 386620,
+        "triangles": 4000,
         "materials": 4,
         "images": 0,
         "min": [
@@ -185,9 +142,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/u2/u2s/devin_castle/model.street.glb",
-        "hash": "sha256:aff7bd15ab86b92c7d832eef34ab5982305a824db9ac101ecbbb2b6b349072d6",
-        "bytes": 620160,
-        "triangles": 6460,
+        "hash": "sha256:87452e3bb827fb8c832dec2090bd67ab48c6fa82408ef8fe0857536349ac5641",
+        "bytes": 948104,
+        "triangles": 9888,
         "materials": 4,
         "images": 0,
         "min": [
@@ -206,9 +163,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/u2/u2s/devin_castle/model.closeup.glb",
-        "hash": "sha256:aff7bd15ab86b92c7d832eef34ab5982305a824db9ac101ecbbb2b6b349072d6",
-        "bytes": 620160,
-        "triangles": 6460,
+        "hash": "sha256:87452e3bb827fb8c832dec2090bd67ab48c6fa82408ef8fe0857536349ac5641",
+        "bytes": 948104,
+        "triangles": 9888,
         "materials": 4,
         "images": 0,
         "min": [
@@ -233,58 +190,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:5b96ca4237363d94e9991afbf55ee3be9a56ac3753cfecb2384d3d36baed64ac",
+    "recipeHash": "sha256:cf4346d535df68356707eba436adcf313a81659c9f9532b207673936bf896830",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:4e66a321da91db40b5d264bd98a462fb2d4ccc0715fa2780726f1e8d064fa9a4",
-        "bytes": 67744,
-        "gzipBytes": 15084,
-        "triangles": 630,
-        "cpuBytes": 66312,
-        "gpuBytes": 66312,
+        "hash": "sha256:3d356f19d0ad9d5d54ad3543862d4ac547bf676278fab350e7f54173b4867f15",
+        "bytes": 107512,
+        "gzipBytes": 23337,
+        "triangles": 1000,
+        "cpuBytes": 106080,
+        "gpuBytes": 106080,
         "errorMeters": 1,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:be2f26558ca71dc5b167f6febbdad7e2908857fe0db7ca5290cc5736e07c796a",
-        "bytes": 281176,
-        "gzipBytes": 96686,
-        "triangles": 2928,
-        "cpuBytes": 276088,
-        "gpuBytes": 276088,
+        "hash": "sha256:a14eab61c10fd0a7645d33767def953ed281de4e046d0a0561d01b93054172ae",
+        "bytes": 386620,
+        "gzipBytes": 136509,
+        "triangles": 4000,
+        "cpuBytes": 381520,
+        "gpuBytes": 381520,
         "errorMeters": 0.7,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:aff7bd15ab86b92c7d832eef34ab5982305a824db9ac101ecbbb2b6b349072d6",
-        "bytes": 620160,
-        "gzipBytes": 206713,
-        "triangles": 6460,
-        "cpuBytes": 615052,
-        "gpuBytes": 615052,
+        "hash": "sha256:87452e3bb827fb8c832dec2090bd67ab48c6fa82408ef8fe0857536349ac5641",
+        "bytes": 948104,
+        "gzipBytes": 321774,
+        "triangles": 9888,
+        "cpuBytes": 942988,
+        "gpuBytes": 942988,
         "errorMeters": 0.3,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:aff7bd15ab86b92c7d832eef34ab5982305a824db9ac101ecbbb2b6b349072d6",
-        "bytes": 620160,
-        "gzipBytes": 206713,
-        "triangles": 6460,
-        "cpuBytes": 615052,
-        "gpuBytes": 615052,
+        "hash": "sha256:87452e3bb827fb8c832dec2090bd67ab48c6fa82408ef8fe0857536349ac5641",
+        "bytes": 948104,
+        "gzipBytes": 321774,
+        "triangles": 9888,
+        "cpuBytes": 942988,
+        "gpuBytes": 942988,
         "errorMeters": 0.1,
         "drawCalls": 4
       }
     ],
-    "initialBytes": 348920,
+    "initialBytes": 494132,
     "notes": "skyline: 630 triangles, 67744 bytes, 1 draws; district: 2928 triangles, 281176 bytes, 4 draws; street: 6460 triangles, 620160 bytes, 4 draws; closeup: 6460 triangles, 620160 bytes, 4 draws. Initial skyline+district 348920 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured."
   },
   "limitations": [

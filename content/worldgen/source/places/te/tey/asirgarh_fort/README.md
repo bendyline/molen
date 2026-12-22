@@ -14,4 +14,4 @@ The original open elevation cannot resolve the abrupt basalt lip at every point.
 
 The summit ensemble includes the mosque exterior as a bounded reconstruction. Religious interiors, the rock-cut temple rooms, unidentified roofless structures, lost barracks and water depths are outside its scope.
 
-Build: `node content/worldgen/source/places/te/tey/asirgarh_fort/models/generate-asirgarh-fort.mjs`. Add `--check` to verify exact regeneration. 11554 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tey/asirgarh_fort/models/generate-asirgarh-fort.mjs`. Add `--check` to verify exact regeneration. 16878 triangles; 5 materials; no embedded photographs.

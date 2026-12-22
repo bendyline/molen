@@ -14,7 +14,7 @@ Complete connected Conservatori/Caffarelli museum building group on the standard
 
 ## Model and axes
 
-4,888 triangles; 14,204 vertices; 7 material groups; 574,344 bytes. Native bounds: -107.464, -10.594, -18.576 to 22.074, 21.423, 118.911. Source hash: `sha256:5fc8d81af12ecf95fa7d2320c84002dbc066087fda4efe6f9e60ec931b81255f`.
+5,072 triangles; 14,748 vertices; 7 material groups; 596,136 bytes. Native bounds: -107.464, -10.594, -18.576 to 22.074, 21.423, 118.911. Source hash: `sha256:f09cf7b6d367eec51e55355993632c03f8e752e49953c51fde8e72a42e8d3116`.
 
 {"x":"east","y":"up","z":"south"}
 

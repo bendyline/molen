@@ -14,6 +14,7 @@ import {
   panel,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 const C = palette({
   wall: 'cec1a6',
   trim: 'dfd7c6',
@@ -610,8 +611,8 @@ function build(o, lod) {
     } else win(o, w, 0, 13.17, 0.76, 0.85, lod, { c: C.white });
   }
 }
-export const buildSkyline = (o) => build(o, 0),
-  buildDistrict = (o) => build(o, 1),
-  buildStreet = (o) => build(o, 2),
-  buildCloseup = (o) => build(o, 3),
+export const buildSkyline = layered((o) => build(o, 0)),
+  buildDistrict = layered((o) => build(o, 1)),
+  buildStreet = layered((o) => build(o, 2)),
+  buildCloseup = layered((o) => build(o, 3)),
   buildMaster = buildCloseup;

@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url)));
@@ -628,7 +629,7 @@ export function buildPlazaLevel(o, level = 'master') {
   turrets(o, c);
   entry(o, c);
 }
-export const buildPlazaSkyline = (o) => buildPlazaLevel(o, 'skyline'),
-  buildPlazaDistrict = (o) => buildPlazaLevel(o, 'district'),
-  buildPlazaStreet = (o) => buildPlazaLevel(o, 'street'),
-  buildPlazaCloseup = (o) => buildPlazaLevel(o, 'closeup');
+export const buildPlazaSkyline = outward((o) => buildPlazaLevel(o, 'skyline'), { maxTriangles: 1000 }),
+  buildPlazaDistrict = outward((o) => buildPlazaLevel(o, 'district')),
+  buildPlazaStreet = outward((o) => buildPlazaLevel(o, 'street')),
+  buildPlazaCloseup = outward((o) => buildPlazaLevel(o, 'closeup'));

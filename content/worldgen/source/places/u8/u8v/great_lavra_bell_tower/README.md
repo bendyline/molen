@@ -14,4 +14,4 @@ Ceramic ornament, eagle reliefs and classical capitals are simplified for medium
 
 The original composite elevation field is preserved. It slopes around the tower plaza, so exposed foundation depth and contact are approximate.
 
-Build: `node content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/models/generate-lavra-belltower.mjs`. Add `--check` to verify exact regeneration. 19648 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/models/generate-lavra-belltower.mjs`. Add `--check` to verify exact regeneration. 20432 triangles; 6 materials; no embedded photographs.

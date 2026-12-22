@@ -9,6 +9,11 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['paving', 'trim'];
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -1224,10 +1229,22 @@ function build(target, d) {
   barge(face, d);
   footbridge(face, d);
 }
-export const buildOmarSkyline = (o) => build(o, 0),
-  buildOmarDistrict = (o) => build(o, 1),
-  buildOmarStreet = (o) => build(o, 2),
-  buildOmarCloseup = (o) => build(o, 3);
+export const buildOmarSkyline = layered(
+    outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+    { over: LAYERS },
+  ),
+  buildOmarDistrict = layered(
+    outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+    { over: LAYERS },
+  ),
+  buildOmarStreet = layered(
+    outward((o) => build(o, 2), { grade: -2 }),
+    { over: LAYERS },
+  ),
+  buildOmarCloseup = layered(
+    outward((o) => build(o, 3), { grade: -2 }),
+    { over: LAYERS },
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const omarStudy = {
   id: 'omar_ali_saifuddien_mosque',
@@ -1238,7 +1255,10 @@ export const omarStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered(
+    outward((o) => build(o, 4), { grade: -2 }),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

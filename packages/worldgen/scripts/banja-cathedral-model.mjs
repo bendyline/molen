@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -1066,10 +1067,10 @@ function build(target, d = 4) {
       steps(face, f, f.normal[1] < 0 ? 7 : 4, d);
   }
 }
-export const buildBanjaCathedralSkyline = (o) => build(o, 0),
-  buildBanjaCathedralDistrict = (o) => build(o, 1),
-  buildBanjaCathedralStreet = (o) => build(o, 2),
-  buildBanjaCathedralCloseup = (o) => build(o, 3);
+export const buildBanjaCathedralSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildBanjaCathedralDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildBanjaCathedralStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildBanjaCathedralCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const banjaCathedralStudy = {
   id: 'cathedral_of_christ_the_saviour',
@@ -1080,7 +1081,7 @@ export const banjaCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

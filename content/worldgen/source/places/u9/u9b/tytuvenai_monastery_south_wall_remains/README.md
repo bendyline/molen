@@ -14,4 +14,4 @@ The wall width, gate proportions, surviving wall heights and exposed masonry lim
 
 The geometry represents the accessible standing or exposed fabric described in the register. Original terrain is preserved.
 
-Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_monastery_south_wall_remains/models/generate-tytuvenai-monastery-south-wall-remains.mjs`. Add `--check` to verify exact regeneration. 330 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_monastery_south_wall_remains/models/generate-tytuvenai-monastery-south-wall-remains.mjs`. Add `--check` to verify exact regeneration. 417 triangles; 3 materials; no embedded photographs.

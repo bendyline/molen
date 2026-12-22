@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u0/u02/chinon_castle/',
@@ -747,10 +748,10 @@ function build(out, detail) {
     }
   }
 }
-export const buildChinonSkyline = (out) => build(out, 0);
-export const buildChinonDistrict = (out) => build(out, 1);
-export const buildChinonStreet = (out) => build(out, 2);
-export const buildChinonCloseup = (out) => build(out, 3);
+export const buildChinonSkyline = layered((out) => build(out, 0));
+export const buildChinonDistrict = layered((out) => build(out, 1));
+export const buildChinonStreet = layered((out) => build(out, 2));
+export const buildChinonCloseup = layered((out) => build(out, 3));
 export const chinonStudy = {
   id: 'chinon_castle',
   key: 'chinon_castle',
@@ -760,7 +761,7 @@ export const chinonStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: layered((out) => build(out, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual Chinon ridge fortress: irregular retaining enclosure and open grounds, roofless western round tower, flat-sided south tower, broad interior round keep, low western bastions, surviving royal lodging with steep slate roofs and stair projections, separate narrow clock gate and both mapped entrance crossings. Exterior openings, ruined partitions and clock faces appear in the appropriate browser levels.',

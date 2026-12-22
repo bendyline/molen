@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -468,9 +469,9 @@ function build(o, _frame, d = 3) {
   operatingFrame(o, d);
   concreteDetail(o, d);
 }
-export const sakumaSkyline = (o, f) => build(o, f, 0);
-export const sakumaDistrict = (o, f) => build(o, f, 1);
-export const sakumaStreet = (o, f) => build(o, f, 2);
+export const sakumaSkyline = layered((o, f) => build(o, f, 0));
+export const sakumaDistrict = layered((o, f) => build(o, f, 1));
+export const sakumaStreet = layered((o, f) => build(o, f, 2));
 export const sakumaDamModel = {
   id: 'sakuma_dam',
   key: 'sakuma_dam',
@@ -479,7 +480,7 @@ export const sakumaDamModel = {
   title: 'Sakuma Dam',
   category: 'infrastructure',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build),
   surfaces,
   brief:
     'Complete native Sakuma concrete gravity dam with original nine-vertex irregular body/toe plan and four-point crest crossing, five genuine lowered spillway slots/closed mint roller gates, six-pier open operating frame/enclosed northwest tower, tall downstream chute ribs, steep nonoverflow flanks, concrete lift/expansion seams, crest asphalt/sidewalks/solid parapets and bounded catwalk/hoist details. Crest/foundation section and hidden upstream/host contact are explicit photographic estimates; no gorge/river/reservoir or separate converter/power facilities.',

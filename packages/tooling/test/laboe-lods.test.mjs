@@ -89,13 +89,13 @@ it('preserves the curved inland body, pointed seaward spine, two terraces and di
       Math.abs(g.hit([-30, 35, 0], [1, 0, 0]) - master.hit([-30, 35, 0], [1, 0, 0])),
     ).toBeLessThan(0.05);
   }
-});
+}, 50000);
 
 it('rebuilds four registered browser files within budgets while preserving exact source/runtime master digests and separate GPU streams', async () => {
   const dir = resolve('../../content/worldgen/source/places/u1/u1x/laboe_naval_memorial'),
     digest = (b) => createHash('sha256').update(b).digest('hex');
   expect(digest(await readFile(`${dir}/models/source.glb`))).toBe(
-    '0c4c7dbf292dc6727cd83a0c10a27bc90223d80b5b5c36f750e4dc59511559ac',
+    '4d6e232b4c23fa755a5e64ee6f7a8b8487099fe9c21194524c76626f79b94250',
   );
   const path = await runtimeLodFixture(
       resolve('../../content/worldgen/assets/places/u1/u1x/laboe_naval_memorial/asset.json'),

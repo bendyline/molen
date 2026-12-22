@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.carthage_national_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.carthage_national_museum",
-    "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c"
+    "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b"
   },
-  "sourceHash": "sha256:97efdec05e4c4fff8259947586603a8e94c3940b2e02d7640236a61f45c029ed",
-  "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:908d79fc33d5433b886baa45de47873e4cce954b8107a1674d81bdd390d5ede4",
+  "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
-      "bytes": 28124,
-      "gzipBytes": 7332,
-      "triangles": 283,
-      "cpuBytes": 21968,
-      "gpuBytes": 21968,
+      "hash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
+      "bytes": 40036,
+      "gzipBytes": 9564,
+      "triangles": 436,
+      "cpuBytes": 33864,
+      "gpuBytes": 33864,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
-      "bytes": 187088,
-      "gzipBytes": 51382,
-      "triangles": 2401,
-      "cpuBytes": 179684,
-      "gpuBytes": 179684,
+      "hash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
+      "bytes": 204488,
+      "gzipBytes": 55213,
+      "triangles": 2624,
+      "cpuBytes": 197076,
+      "gpuBytes": 197076,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5291332c518df63d3d4b0fb6733d05e14a7a670a4c3cf2a0770d3ef87042ddc9",
-      "bytes": 402304,
-      "gzipBytes": 119172,
-      "triangles": 5173,
-      "cpuBytes": 394892,
-      "gpuBytes": 394892,
+      "hash": "sha256:e2ba42fe51dc0af04cb176cfbe7bee4fdd0dc2e91f1f6e5d33cf4a21f5de8495",
+      "bytes": 423760,
+      "gzipBytes": 125282,
+      "triangles": 5448,
+      "cpuBytes": 416340,
+      "gpuBytes": 416340,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
-      "bytes": 461484,
-      "gzipBytes": 134870,
-      "triangles": 5927,
-      "cpuBytes": 454064,
-      "gpuBytes": 454064,
+      "hash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
+      "bytes": 485752,
+      "gzipBytes": 142074,
+      "triangles": 6238,
+      "cpuBytes": 478320,
+      "gpuBytes": 478320,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b1d880132a1c32a837b9484fa426d1490b1b20048a35e5a32e122edc08ba30a9",
+      "hash": "sha256:f1b4cc0ba72f2fbd314f4ab889a35ef2338d773ef439593ca620301f19ab3ecd",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a6b1f4854120fc4d331e89e241b1c727f6e756a8907b2f58909814b3acc200ec",
+      "hash": "sha256:d0ac25332b40b4c7ed07bb8f5fb3e2750751437f71f82d50903e6573bb1a7328",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:10366dcaba969d549dc98763b227050683532d286bf932f0aeb15e8a962d2600",
+      "hash": "sha256:d63918cc70c5560f0785265752925d5ed189525da3562756f16610e1086f775a",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1ece7d26de7397650bd758669ba54d6ab4d1547188c8fe7cfc7603d003c85faf",
+      "hash": "sha256:b7066b87713c3acf68c045145d55405aaf0c47e685d210624b56dbf9a2c814f3",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2dc0374cf50986190f74a72ee5a84db555a6aa837359f4902cfe3b38cca63a98",
+      "hash": "sha256:3246383587aef9bb61b33ef2588e9181e9b797776e0b093b45bd119f173dcdd5",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0eb37563d4c0035610b128c03f143b196bdaa625565e865a8a7d85c1e1e6132d",
+      "hash": "sha256:397651c9cc1db8979d93b03ac4f64e87fcb43e9a39502a585788621c8d878183",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b326bda09243e528fca7cbd0b1c986f672ab04b9ed31325d91ed15106b59f280",
+      "hash": "sha256:e4b2b8726b06574fcf6e87ead62c38a797f4bfa1c2ef95b0885a151dd042bd95",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:482621e878c9105ad0188810c01dda4a0850f66dce1b2e91afd7722bbdde3e9c",
+      "hash": "sha256:456b2b9caa76f914000df970da78348eb7f4cfbce8fd482ee41e6735207eb2ee",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6d8b50e1b9e08fb5caf2908e839ab329bdc28448948f985ffb2a2260c000a115",
+      "hash": "sha256:2dee4bd7a1b0ab755951b1385693f82c91e6f78c6aecb4dbc7152c7694d83569",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:aee16ae69715596f64dd5c36277293b4c5a79e99edfa972cd7ab87b040a5eaaf",
+      "hash": "sha256:96119b4fc25236df2994b151e71f325c44f79319291ddda20da1c011f0ce539a",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2dad79d6946a941fc33ebe898dc164aa64e7596e2c22eb9416dbad520ddec524",
+      "hash": "sha256:884510807fbffb65b9b3def8c49150a8aa70572fb9531896927e1a1d186d0e75",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3e788a854df72b9704eaeb10b8bfad327977c1b2ab498073fc99991eeb373e4f",
+      "hash": "sha256:86dc91bd2ebf760d835fbe02e5930d4db14c70a09b80d52da047f73d8db60d39",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a81bba697cfbb61d2b06894e12bfa050ba569f50a13507d8f8f5180838499cbd",
+      "hash": "sha256:186a3ca4c6d0b8010b5df9f28f686bde09e9b5088379eb01ba059f833efe9e4b",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 34085,
+        "triangles": 34238,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-north-arcade-and-east-wing.png",
-      "hash": "sha256:15b500a8703d7250d2c7d3d19fd760a02319bed17e32496e523dc86f56f60983",
+      "hash": "sha256:094acea9f42a76ee6d506f1a6825d3f2ba524293f272fe4ca34e86c9ceae2d01",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/flat-roofs-and-byrsa-court.png",
-      "hash": "sha256:ae24766fc14fe0a84991ceba58c331e0f2ff036057253018910abbd41cc00449",
+      "hash": "sha256:ab64dfb2428e1f21fe8d24e774984dcf1d28f45a91b7f26925973f8921eeb893",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-range-above-hill.png",
-      "hash": "sha256:261c281efbdaff8e1101f3101e30ddecfc23476772927e19851a208f652c0b7e",
+      "hash": "sha256:8155b26256caead254658507aa30f488cd98627cba682b208919d538bc5d61bb",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-and-east-museum-exterior.png",
-      "hash": "sha256:a7cf9cdf8c77781ad52588d54ba6b33591c576cf6ccdb487e2aa39178fb0f426",
+      "hash": "sha256:2c5e1d5390f6050881556c911ee4e9ab1b5d12a263f5aa645540642bc7e4b65f",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carthage-national-museum-skyline.png",
-      "hash": "sha256:948d85d75c518f773842cff3a3a350c8acaa748ca4aa92f0d7779e6bab2b257d",
+      "hash": "sha256:47765f71b5371fe932c7c7b743ea6b66ba5a8b757b25b865172b771c74c10a06",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carthage-national-museum-district.png",
-      "hash": "sha256:13ac49f2e272da2ac8315f07c26c48b2f274a624d3bb7226b350f0b5b88eab98",
+      "hash": "sha256:bcebe8fdba0bcd047eb305a9db9a70f1ce154ae1063bc11cdf44ac722245bff7",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carthage-national-museum-street.png",
-      "hash": "sha256:f7977bb939e874e614ad52094d8a1c1de26cb2895f41249438b496307dcaac96",
+      "hash": "sha256:ad15c585ea92edf088ee75e59e4298fc37c5bd8c41fc0bdbff08973537dbc0ce",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:5291332c518df63d3d4b0fb6733d05e14a7a670a4c3cf2a0770d3ef87042ddc9",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:e2ba42fe51dc0af04cb176cfbe7bee4fdd0dc2e91f1f6e5d33cf4a21f5de8495",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45215,
+        "triangles": 45490,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carthage-national-museum-closeup.png",
-      "hash": "sha256:e7895547059373b35732978d31a9a10e4cc20104d993d7ba16533d742e662990",
+      "hash": "sha256:a582e12e551d800eea9d179afc6e85677f59a69f3d121d20893e342899e7c78c",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9a8bbc1a9bae836ddf378a1ed71f8571ed8aeafeeb7cb9f4a59ef3a1332e329b",
+      "hash": "sha256:a8199b27808d03f9c20c3f11a1e41a66ef2e40db524f9fcadf59cff73aa36bf0",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:557581368543164ca7cf706996dc1d75efb5a45e6a18d56bb8961ccb58bfc0ef",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:90351669a39a1169ae5216054263cf0f2d6aeed22118cf0e6df0f1c837b5f649",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40325,
+        "triangles": 40478,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0eb37563d4c0035610b128c03f143b196bdaa625565e865a8a7d85c1e1e6132d",
+      "hash": "sha256:397651c9cc1db8979d93b03ac4f64e87fcb43e9a39502a585788621c8d878183",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:7d9f359551f0662bbce32aab5cd79722d6db89c0cccdfdbcdda7ee9d03f3a59a",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:d45e666533f401de4978c07e73f4f8121b5d184ac2bbbfd5f7bf406ce7937bea",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42443,
+        "triangles": 42666,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:49879f87f35747666d3b67417f8a1320254f59e3d466c8364af17c14980846e6",
+      "hash": "sha256:1df9428de646992730997893fdb2849d9da10fb219f65fac8651d8787dc01e1b",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:5291332c518df63d3d4b0fb6733d05e14a7a670a4c3cf2a0770d3ef87042ddc9",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:e2ba42fe51dc0af04cb176cfbe7bee4fdd0dc2e91f1f6e5d33cf4a21f5de8495",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45215,
+        "triangles": 45490,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1275,22 +1282,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d3886c39bdfd7da8f314c20f620ab62de9fae1d66eff7b3ac417109c8c90a3a8",
+      "hash": "sha256:349b6326fe98d3414b93b87408d6a7b4c7d5b07dbd28ab54ed605c7db78e0e03",
       "state": {
         "assetId": "molen.worldgen.structure.carthage_national_museum",
-        "runtimeHash": "sha256:442b71c259ec8cf8be25e98a15ebb80f3db20b6af326026755a3d6a852e31d9c",
-        "lodHash": "sha256:294bf15b46e559d683993c2346dc2a6aaa32f2501a2c59d2a331909443e87e13",
+        "runtimeHash": "sha256:0a229db881eb53a5679ad08a8d1d634d34f33e582f55561502c87a7fef8d414b",
+        "lodHash": "sha256:061a9ca47b41e5b2ab8b312914aed37af98f908f2255a1b5dcd9b24b4805dac1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45969,
+        "triangles": 46280,
         "groundY": -24,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snx/carthage_national_museum/terrain-review.terrain.json",
@@ -1324,7 +1331,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.85,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -14,4 +14,4 @@ The 1846 watercolor is limited to lower facade shape and step arrangement becaus
 
 The attached urban setting and separate chapel are outside the cathedral asset. The original underlying elevation field is preserved.
 
-Build: `node content/worldgen/source/places/d2/d2g/primatial_cathedral_of_bogota/models/generate-primatial-cathedral-of-bogota.mjs`. Add `--check` to verify exact regeneration. 10314 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d2/d2g/primatial_cathedral_of_bogota/models/generate-primatial-cathedral-of-bogota.mjs`. Add `--check` to verify exact regeneration. 11075 triangles; 6 materials; no embedded photographs.

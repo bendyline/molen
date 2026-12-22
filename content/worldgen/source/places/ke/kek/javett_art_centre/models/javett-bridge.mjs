@@ -10,6 +10,7 @@ import {
   prism,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   gallery: { graph: 'concrete_plain', slot: 'wall', roughness: 0.88 },
@@ -454,6 +455,6 @@ function build(out, detail) {
   bridge(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

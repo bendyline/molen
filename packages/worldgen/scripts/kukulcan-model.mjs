@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildKukulcan, kukulcanCandidateId } from './kukulcan-pyramid-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/d5/d59/temple_of_kukulcan/',
@@ -57,10 +58,10 @@ function build(out, d) {
     r,
   );
 }
-export const buildKukulcanSkyline = (o) => build(o, 0),
-  buildKukulcanDistrict = (o) => build(o, 1),
-  buildKukulcanStreet = (o) => build(o, 2),
-  buildKukulcanCloseup = (o) => build(o, 3);
+export const buildKukulcanSkyline = outward((o) => build(o, 0), { ground: ['ground'] }),
+  buildKukulcanDistrict = outward((o) => build(o, 1), { ground: ['ground'] }),
+  buildKukulcanStreet = outward((o) => build(o, 2), { ground: ['ground'] }),
+  buildKukulcanCloseup = outward((o) => build(o, 3), { ground: ['ground'] });
 export const kukulcanStudy = {
   id: 'temple_of_kukulcan',
   key: 'temple_of_kukulcan',
@@ -70,7 +71,7 @@ export const kukulcanStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { ground: ['ground'] }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

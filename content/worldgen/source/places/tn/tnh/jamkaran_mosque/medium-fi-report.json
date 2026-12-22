@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jamkaran_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jamkaran_mosque",
-    "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d"
+    "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060"
   },
-  "sourceHash": "sha256:157190f44fc6106f64e82686e2bcbff7124b0ff02525812636de9c1b80fa426c",
-  "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:70aed0accaeb05a4dcae57c9665238b362a43ca63aa70c672876733c4e4db0ad",
+  "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
-      "bytes": 259764,
-      "gzipBytes": 69958,
-      "triangles": 3301,
-      "cpuBytes": 252404,
-      "gpuBytes": 252404,
+      "hash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
+      "bytes": 260700,
+      "gzipBytes": 70154,
+      "triangles": 3313,
+      "cpuBytes": 253340,
+      "gpuBytes": 253340,
       "errorMeters": 1.54,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fb73981d4ad2201e61429d7c5dbea2ae713b0cd0296572c95c8942fa93407f37",
-      "bytes": 1020896,
-      "gzipBytes": 285267,
-      "triangles": 12826,
-      "cpuBytes": 1013500,
-      "gpuBytes": 1013500,
+      "hash": "sha256:207b27afe76d45dd611d6702bc22113c64c53f27feab3f2ec5373cb0d69b2fde",
+      "bytes": 1021832,
+      "gzipBytes": 287278,
+      "triangles": 12838,
+      "cpuBytes": 1014436,
+      "gpuBytes": 1014436,
       "errorMeters": 0.58,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
-      "bytes": 2464144,
-      "gzipBytes": 654716,
-      "triangles": 31506,
-      "cpuBytes": 2456716,
-      "gpuBytes": 2456716,
+      "hash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
+      "bytes": 2465076,
+      "gzipBytes": 656711,
+      "triangles": 31518,
+      "cpuBytes": 2457652,
+      "gpuBytes": 2457652,
       "errorMeters": 0.21,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:81eca7b858b8978661d9bb62a932f78b3730caa3bb68404aa345feec5b35a637",
+      "hash": "sha256:7700cab26e6eb7a6e9e8477b1982a188914fd8378d43bcf463342e38f8689fea",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9b52b5fc34d267f53910f4f1f1b2f120e34cdd63617299437c0965364132e796",
+      "hash": "sha256:445f72d9c7a5a84a785d452a810e84793cf55bcc106f4fbb686c558075a07ac6",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4a870d756d2f12e42e37e9479fcb960f1881d890345237e6f552fa5a75f8b4a3",
+      "hash": "sha256:3cbddb8c72faeb1e47460e6e692eade8c071f9715c01ecf81e3637c5e018b962",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2a0b6b26e8e4412e0ef7fd2485e1b176ba2d18d51ad1826a6bb4db81ee523e86",
+      "hash": "sha256:c507d5a4eba95fe6ddafe30d3c078cabc42ea5cc0df44a6ca1410b7ad25dffc5",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:35c13eaecdc4556a70f6b9f4210725497317adeaf7791739c662ac51cf633254",
+      "hash": "sha256:58c09ed3246c51adcfff66713ec56b566fd5c0aac2b73ff6f7f095df40cefb6f",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:56b29986232db00aefe9f4dd103734dafb05db85ce8c7121f0275f2584f56080",
+      "hash": "sha256:0e54b79e644f70005defa768f5931d1d5b465d3b65f6d93d43e099c1f7ccb845",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:25007d0f9d8fcba290c9f6bf7ac3017011d6878105afde3507b66e7b817f5e69",
+      "hash": "sha256:e2c60a938ec586a48e4d143604bfba4329f074209ceaf3992c253e4bd5d353c2",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ea8fac7e9ccb65a07ad25a3fb07c9a565868d0b150762cd7d76c03e1f38f11dc",
+      "hash": "sha256:f879761c58e13810f1c89fe859a8e6e93b5a7ec326fbaeeb08313bd76f4ed186",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -500,15 +507,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:63bf26b6c0a7d492ce9d29dc49310870e75b3009a07404b6f3c25873cac7b63d",
+      "hash": "sha256:438f386b8d56a2b8c3fa04afb57d4cc22547509f8ecba68e3bb4e69e8cc89942",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "skyline",
@@ -551,15 +558,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:28f4428eda9a8ba88e5b952889f9fd2a7a4951ff8cbe7b22adad72854ffca1e9",
+      "hash": "sha256:68d7b8553ffad33a0b4b6fdcbd685e9d3d6d149b26b3ae5d3a33e6be6e641bd2",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "skyline",
@@ -602,15 +609,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4444a85c0e99512f7259fb9cea444e81dab5655f18ba8037163374dc73be8358",
+      "hash": "sha256:368fe816a4acd8320ebcec986e2cc2f0b400ab10aa2f1898d4972723408d7c30",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "skyline",
@@ -653,15 +660,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fd67a9dd1bd13393e9ab1eda5a0a8f5ec51fcce8b21c479880bf49483a1b711e",
+      "hash": "sha256:8033c123c7bf76460cb6eab639a4bc3b54c8d887e6c3cc3f7a7c3dd4c01da17b",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "skyline",
@@ -704,15 +711,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:09ee7d5f55bf0314e0996703bca9f7c822ee607867450f85f9008ca5b56b103a",
+      "hash": "sha256:08ee8bc97c222f68445ab68393b1b1330faaf4fb6fa46f9867ff658e0ddc3f3d",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "skyline",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maqam-iwan-and-turquoise-dome.png",
-      "hash": "sha256:e3ec44341afa2c84c15d969f626b4d6a3a7b74bc4820870f93b90579a59c28d9",
+      "hash": "sha256:b7f4ac6341ca12225f2bc51ccc1ba6838a8bc62e8fa74c9675ca4f9e85e4d4f8",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/five-domes-and-connected-prayer-halls.png",
-      "hash": "sha256:4ccc724d90da1305a79a075e02d5d6a2f7f76d5a2d4c00c54d71c57926774f3c",
+      "hash": "sha256:eac3e1ba3d3e8bcae31a6ffb1ca80739217b8273dfe8b2cbb891342a2378846a",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcaded-court-and-halls.png",
-      "hash": "sha256:4d93b9b239492d75c8f859abf6a33cf38f021d434eb69a090b3817a49f41515e",
+      "hash": "sha256:d426eac53977fcddc28693fc23ce60890be6d8c78a52fcdf710aa75b394e0c39",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-and-octagonal-minarets.png",
-      "hash": "sha256:9f0352798796974598c3eec9c735245d6910d38b55a644bff1716425c710c963",
+      "hash": "sha256:1b76dfca2cd5ffb9d1a03cbfcb98d6d8e73f4b8d33f24651fb61da6e23b63cf2",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -959,15 +966,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jamkaran-skyline.png",
-      "hash": "sha256:2e06b2007dba7094be91d25d42c699f01d0c724ec18483292c1ce084e601ed73",
+      "hash": "sha256:5ebed3c4bcbe6ab206b1631ff4d21b7abd0a77cfc6855d6a8580c97480109268",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "street",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jamkaran-district.png",
-      "hash": "sha256:eff72fdc015330f7f55810c4145a470207185a4b9a7ca39cf3ee93466895ab8d",
+      "hash": "sha256:bf26c0e7b467ffcb3e54a3a49b656bac481992f2fe9f490d3d6230493ed74384",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jamkaran-street.png",
-      "hash": "sha256:ab263a8c8916dee7b6db46dc14397c7530c99dcee006fa76ef85e71c7ed09a30",
+      "hash": "sha256:8f10506997f26147264089f3890feeeb68bda0f726ddc31bcc891d7449f34cbe",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fb73981d4ad2201e61429d7c5dbea2ae713b0cd0296572c95c8942fa93407f37",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:207b27afe76d45dd611d6702bc22113c64c53f27feab3f2ec5373cb0d69b2fde",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51836,
+        "triangles": 51848,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jamkaran-closeup.png",
-      "hash": "sha256:8b97b08f32d1b463be93717433b2ecd775772366b01264931c35a9103d772156",
+      "hash": "sha256:5391c74a617bc8d9b88295477e35b5ac5f8502c136b0a7d9f4312cd4d7cdb40f",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1163,15 +1170,15 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1377cd0135c9c770094414aa06f777ef185891c97472fc1de3c4e4b6abab1d89",
+      "hash": "sha256:4eaa93ccc615a31c83927a53e6cf28975338cdf190de37424967678a68f94abc",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
         "lodHash": "sha256:c62188495ad5e57a0b907a6829f10e21108ba1c43e6af308ece8e8a18cc5cb6a",
         "level": "skyline",
         "distance": "block",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:56b29986232db00aefe9f4dd103734dafb05db85ce8c7121f0275f2584f56080",
+      "hash": "sha256:0e54b79e644f70005defa768f5931d1d5b465d3b65f6d93d43e099c1f7ccb845",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:988503bc60cf6a67ea04d055f12aa5f01dcf1f54e11cf5e712eec017ee701363",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:c76ff3a77fdef5851b5ba70c548165d05836347b600f693b15f4a60186275434",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42311,
+        "triangles": 42323,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c4fe948e789b39615a0b016b9953d234fbf75c6ed3eb2e498e92de49309a7bc3",
+      "hash": "sha256:3ae661d2f1c46a01bd760f6ae51a2300aa64554d2da7e5cb82ace4581afa4ab3",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fb73981d4ad2201e61429d7c5dbea2ae713b0cd0296572c95c8942fa93407f37",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:207b27afe76d45dd611d6702bc22113c64c53f27feab3f2ec5373cb0d69b2fde",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51836,
+        "triangles": 51848,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1316,22 +1323,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a06b413ee8e6cb24e462855f68bf86b7c0322bb0e31c6d15ca5286ff076ecb57",
+      "hash": "sha256:239cb21b68923c4279b2225ad179fff2c9765c56e3e1d2b18072d953e927b33c",
       "state": {
         "assetId": "molen.worldgen.structure.jamkaran_mosque",
-        "runtimeHash": "sha256:5a0e2a5acf30589378a5d22c96901c92c34510e0582fff422bdea5aaa8719f6d",
-        "lodHash": "sha256:fad1643c7d6ddb44daac648fa48988d50497aa0125634cf32f295450d106ca44",
+        "runtimeHash": "sha256:9d0c2484ff76f1bb965d92286451a177eaa11583ed1ce295e451fd6036b7b060",
+        "lodHash": "sha256:7670e0b5b8360529bc78f17964b0e53fb705252d92b210bb8e337a092210f2c5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 70516,
+        "triangles": 70528,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/jamkaran_mosque/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

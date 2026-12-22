@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -276,9 +277,18 @@ function build(out, _frame, d = 3) {
     }
   }
 }
-export const aswanHighDamSkyline = (out, frame) => build(out, frame, 0);
-export const aswanHighDamDistrict = (out, frame) => build(out, frame, 1);
-export const aswanHighDamStreet = (out, frame) => build(out, frame, 2);
+export const aswanHighDamSkyline = outward((out, frame) => build(out, frame, 0), {
+  ground: ['rock'],
+  grade: -80,
+});
+export const aswanHighDamDistrict = outward((out, frame) => build(out, frame, 1), {
+  ground: ['rock'],
+  grade: -80,
+});
+export const aswanHighDamStreet = outward((out, frame) => build(out, frame, 2), {
+  ground: ['rock'],
+  grade: -80,
+});
 export const aswanHighDamModel = {
   id: 'aswan_high_dam',
   key: 'aswan_high_dam',
@@ -287,7 +297,7 @@ export const aswanHighDamModel = {
   title: 'Aswan High Dam',
   category: 'dam',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { ground: ['rock'], grade: -80 }),
   surfaces,
   brief:
     'Complete native visible curved rock-fill High Dam body, broad stone/riprap slopes,40m crest, two-lane top road with pale physical parapets, and a lower downstream service terrace. Native746point outline and actual named crest road remain at their mapped scale. Detached electrical facilities, villages, friendship monument and reservoir/river landscape are separate from this dam asset.',

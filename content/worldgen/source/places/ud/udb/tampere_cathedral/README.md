@@ -16,7 +16,7 @@ Five existing shared256-square dry-stone,granite,ceramic tile,copper and plain w
 
 ## Model and axes
 
-7,269 triangles; 21,807 vertices; 7 material groups; 876,420 bytes. Native bounds: -38.000, -2.300, -22.000 to 29.000, 68.400, 31.000. Source hash: `sha256:a34cb8975527fdc605c1d4981f971b725dd1f7a34eb243b4fe0b7807b9abae76`.
+7,607 triangles; 22,821 vertices; 7 material groups; 916,980 bytes. Native bounds: -38.000, -2.300, -22.000 to 29.000, 68.400, 31.000. Source hash: `sha256:b72a91288881e62aa8c83df3abbfb3e7e5650043aa3ebd7e6c04dac55959e215`.
 
 {"x":"east to rear","y":"up","z":"south toward transverse rose/tall tower"}
 

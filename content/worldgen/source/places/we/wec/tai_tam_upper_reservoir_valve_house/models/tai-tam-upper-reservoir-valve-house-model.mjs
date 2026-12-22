@@ -14,6 +14,7 @@ import {
   surface,
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_ashlar', 0.94),
@@ -145,7 +146,7 @@ const house = pavilion(
       },
     ],
   },
-  draw,
+  outward(draw),
 );
 export const { model, skyline, district, street, closeup } = house;
 model.category = 'industrial';

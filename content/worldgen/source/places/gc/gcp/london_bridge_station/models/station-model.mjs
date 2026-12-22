@@ -1,9 +1,11 @@
 /** Original London Bridge station: nine roof ribbons, closed concourse and open viaduct arches. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -5907,7 +5909,7 @@ export function buildStationLevel(o, level = 'master', mark = () => {}) {
   upperReturns(o, c);
   mark('whole-modern-two-level-facade-elevated-returns-and-housing');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = layered(outward((o) => buildStationLevel(o, 'skyline'), { grade: -8, maxTriangles: 1000 }));
+export const buildStationDistrict = layered(outward((o) => buildStationLevel(o, 'district'), { grade: -8, maxTriangles: 4000 }));
+export const buildStationStreet = layered(outward((o) => buildStationLevel(o, 'street'), { grade: -8, maxTriangles: 16000 }));
+export const buildStationCloseup = layered(outward((o) => buildStationLevel(o, 'closeup'), { grade: -8, maxTriangles: 64000 }));

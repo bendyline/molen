@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.95 },
@@ -369,8 +370,8 @@ function build(out, detail) {
   raisedTerraces(mesh, detail);
   canopy(mesh, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['track', 'turf'], grade: -3 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['track', 'turf'], grade: -3 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['track', 'turf'], grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['track', 'turf'], grade: -3 });
 export const buildMaster = buildCloseup;

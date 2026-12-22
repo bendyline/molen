@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-    "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4"
+    "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc"
   },
-  "sourceHash": "sha256:97448e0df8bf9abd7c5e2948c52911be8cba6dc16c995da9d28933cb11cc113a",
-  "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0c02ce5fd88c60539bf66844e4e3e1cf4dd96b4f9e75af259ea6c6ee0ce57be4",
+  "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
-      "bytes": 57068,
-      "gzipBytes": 16593,
-      "triangles": 694,
-      "cpuBytes": 50820,
-      "gpuBytes": 50820,
+      "hash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
+      "bytes": 74912,
+      "gzipBytes": 20531,
+      "triangles": 949,
+      "cpuBytes": 68660,
+      "gpuBytes": 68660,
       "errorMeters": 0.89,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
-      "bytes": 185080,
-      "gzipBytes": 51187,
-      "triangles": 2424,
-      "cpuBytes": 177624,
-      "gpuBytes": 177624,
+      "hash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
+      "bytes": 251204,
+      "gzipBytes": 65325,
+      "triangles": 3376,
+      "cpuBytes": 243744,
+      "gpuBytes": 243744,
       "errorMeters": 0.43,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:770f84a00df5c5243e7b755c5385534859f7398319822fc3be13f14dee4bbd9b",
-      "bytes": 300412,
-      "gzipBytes": 82609,
-      "triangles": 3980,
-      "cpuBytes": 291864,
-      "gpuBytes": 291864,
+      "hash": "sha256:6e72693bf7726b0918e85f3a618b70e2e2e3225f988099384bf870ddfe34a571",
+      "bytes": 389028,
+      "gzipBytes": 106574,
+      "triangles": 5289,
+      "cpuBytes": 380468,
+      "gpuBytes": 380468,
       "errorMeters": 0.14,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
-      "bytes": 411012,
-      "gzipBytes": 115014,
-      "triangles": 5514,
-      "cpuBytes": 402444,
-      "gpuBytes": 402444,
+      "hash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
+      "bytes": 555888,
+      "gzipBytes": 158303,
+      "triangles": 7602,
+      "cpuBytes": 547308,
+      "gpuBytes": 547308,
       "errorMeters": 0.055,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:246dc1235c5c8902143299e25a452a31fc1c3b42c5d6289da6e8fa4632a7c86f",
+      "hash": "sha256:5f36055d70a87f6f567f82e13796e90baec3625b51b38f61183b55cf08bafe44",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fb22f2ecb737bcf9ac63b1a0180d4faf44d66e60e9ccb3d0e689c4457279c299",
+      "hash": "sha256:2a6d2865899a4a9b51a3442c856e2d58d6d8b45aed29f0e55f808a743ffc97ac",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:775062d1d739f372d3f9b3fdf57d9b0630860cec58aee92f27a05b999a6b221e",
+      "hash": "sha256:34c6a51fa4b05ed476c602c6d2c9dc3964f01ed888aeb15bab32e3e8b0048458",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fbaeae66156bb7df13f2e699c48aa03ba8cac770eba18b4f8cf9362f449bea94",
+      "hash": "sha256:20858165bb71d5c8707f192646a109952316db3ceb980cd7ae0bc0100300dae9",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ecd48a55783942c6cbc4f712137853f0ab08ce34bb6de60640d454fd3f0fd5ed",
+      "hash": "sha256:0bcc22edb8e5baac91c01b7cd519adc1aaa1c518e6faa00b5c003a1b3d15d308",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c715f13eb0cc775020993f781e743a9a411069a861a016d4e8215f48d9b2b02a",
+      "hash": "sha256:e1cd365ff99e2c0b548c74c9229a38c7e775e52efe4ee1a95a9c9e676f33cc54",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:fb81ac1b7bbaf0cd6856b1f62382685ab0096519d6620d5741c7914a3d307c21",
+      "hash": "sha256:2114db08c8d19a99f10cf4aa8317431443e65383aa89ea95fed74d09c60e2617",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f7e9c879f9ac843bc1632054b3b69fdb69d2acaf0c1d02d2ede5c940ea982f5b",
+      "hash": "sha256:6f23d3b533b0827422145f38eabcb6b1c7e338396cd02fb66671a2c82dd09a26",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f69dd0f37470d61b066776092a4690081a4126537ee4bbc17aef53c7c2f9ff6d",
+      "hash": "sha256:bd27e4e77ecfd4f15fc4a0c6ae09c162c2cdd877f4f58db52b2feece6b9ad36a",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:38c77e72b1327f220165237fb32aeadea5f36ba4c1f68c20f377a1c5b0203ab7",
+      "hash": "sha256:dc9065af44e359dd023119a603197c76360c24b4e492fe17b4593b1213625fe1",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:188c764fe09231309a6748b577252a8a0493e08f4d92dca5395cab2cfc1cd92c",
+      "hash": "sha256:c9102368c9c0a69a7690b72c99bf7022e58a4b3ce64575f385dec2094b7018ee",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c0c62655690e1d711040523893f3a6d86eb1d6683d3f90ee445e4a6f8c9bf42e",
+      "hash": "sha256:d7e495ac768e29223598c20b38a30a3200f674274d2c21d7d12a61cc5c4ac3a6",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1c1cd38edf6b49840210cd85b9f44d7de4c2e7c49ff0dcf64fa54f3adc9d0dab",
+      "hash": "sha256:83852f1395aa463ff5b9fbf088d420371ceabb0f65abfc101bf256ddeb86b530",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33464,
+        "triangles": 33719,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crescent-over-the-granite-podium.png",
-      "hash": "sha256:5b9b80c38a85286ea232f358351d6f1a339bd407f30318a02fc2f7732e4257b9",
+      "hash": "sha256:b7a51f14a874c3dcc50565eadec56417078ff716e007a4214202c7f4217a0277",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gallery-columns-and-end-pediment.png",
-      "hash": "sha256:1194acbd4fa26d7d425a2f07620d48fc652e4a851f5f23cc86613ed9da86b127",
+      "hash": "sha256:a9367f27f6ccb1210e8c862f229be69cd7d3833b9e9148590d70ac85ec1ac695",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tiled-roof-and-north-entrance.png",
-      "hash": "sha256:6751119b521414d6a021522371f2df55862c544388557c68a56dca13c384c65e",
+      "hash": "sha256:593211f7cbfc52bb406abc1b8ef0b53f329e33ed83064fa0fd412a4d815b4f26",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-of-fame-for-great-americans-skyline.png",
-      "hash": "sha256:09e65c379357a5d9c641a4ab51892135d24567385533bbdeb8d5ae3e7f41c3ac",
+      "hash": "sha256:80888624c8486c15b48d5006350397d5eb307cfcb35c0a105e21defba46f440d",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-of-fame-for-great-americans-district.png",
-      "hash": "sha256:90c1b07f18c192f1c73642f1ba5537c17504fb9bfccd9594953e3851abaa2290",
+      "hash": "sha256:a7fa14e15f53fb52f1671e907727075421c0efe257dca901013ca3dcce9ce5b0",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-of-fame-for-great-americans-street.png",
-      "hash": "sha256:59c60246f8c985716ad403430ff9c59e2d1d47e26deb1152ba53b73fc1cc6d69",
+      "hash": "sha256:b7ccc82d3279b70db219a3e8c9f3b51b6bcf9cca739d94129bd9ec949a64b97c",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:770f84a00df5c5243e7b755c5385534859f7398319822fc3be13f14dee4bbd9b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:6e72693bf7726b0918e85f3a618b70e2e2e3225f988099384bf870ddfe34a571",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42990,
+        "triangles": 44299,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-of-fame-for-great-americans-closeup.png",
-      "hash": "sha256:5b9b80c38a85286ea232f358351d6f1a339bd407f30318a02fc2f7732e4257b9",
+      "hash": "sha256:b7a51f14a874c3dcc50565eadec56417078ff716e007a4214202c7f4217a0277",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6e2300caca283b208f93d67db84505cf0f4a981a5a2b8116c85f48d24cee7ed1",
+      "hash": "sha256:e4fd04c4c40184614ee1ab0a7a20f197093fea6c753526819850cd1a047f6890",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:c7be377c01c6d1206d67b101661da63b2b96946ca699c8d0412763544b570e1b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:46e2ec71ba2036a547ca4fdf2eb3e7068a26c66a59537575c231d18b4df9bb9e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39959,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c715f13eb0cc775020993f781e743a9a411069a861a016d4e8215f48d9b2b02a",
+      "hash": "sha256:e1cd365ff99e2c0b548c74c9229a38c7e775e52efe4ee1a95a9c9e676f33cc54",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:bed6d898c133a6d2d2c9e9335317ebac5b8349a41618d79d4c3401a6ab7027d7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:4fcf610052cf2b350f4dc7c6bfc224a34b869dcd6843490d0ce1618dbe5b765c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42386,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c5af634f14fa09b5d9594c0a3a05fb44a4b03abd61061bf9f770a6f7dad2ec53",
+      "hash": "sha256:7cfb3fa64b0d6c9b55c518b7d52eba974b464c2a0b8a196c35f4b70b013a67e6",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:770f84a00df5c5243e7b755c5385534859f7398319822fc3be13f14dee4bbd9b",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:6e72693bf7726b0918e85f3a618b70e2e2e3225f988099384bf870ddfe34a571",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42990,
+        "triangles": 44299,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6f3ab18eb58ef1b0ecc5ce7a0da40d97004320a5c217b739f434a3c09a59f417",
+      "hash": "sha256:c22ead6ee0b08e5c4dfd3175203fda0490daaddc590d09cf7d6bbb23cd83692f",
       "state": {
         "assetId": "molen.worldgen.structure.hall_of_fame_for_great_americans",
-        "runtimeHash": "sha256:31f645aafd65c0940e879f7861b9f0b937e29b04eaa6f1fd82b312385b90dee4",
-        "lodHash": "sha256:abf4bac8511f127a235e09caea46c463c537b6a97ac13be9c4888c6107068cc7",
+        "runtimeHash": "sha256:f189cadd02b01db8dd206578d75093abdf36f8a80e48c7f029b95aab75f316dc",
+        "lodHash": "sha256:642b7a65b04aa1ff03e072908355dd404de4d21accb30d67cb8c742f5ebf2223",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44524,
+        "triangles": 46612,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

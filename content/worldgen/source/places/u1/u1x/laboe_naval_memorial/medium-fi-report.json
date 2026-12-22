@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.laboe_naval_memorial",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-    "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f"
+    "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87"
   },
-  "sourceHash": "sha256:0c4c7dbf292dc6727cd83a0c10a27bc90223d80b5b5c36f750e4dc59511559ac",
-  "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:4d6e232b4c23fa755a5e64ee6f7a8b8487099fe9c21194524c76626f79b94250",
+  "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
-      "bytes": 73688,
-      "gzipBytes": 11678,
-      "triangles": 928,
-      "cpuBytes": 72312,
-      "gpuBytes": 72312,
+      "hash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
+      "bytes": 75716,
+      "gzipBytes": 12041,
+      "triangles": 954,
+      "cpuBytes": 74340,
+      "gpuBytes": 74340,
       "errorMeters": 0.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
-      "bytes": 271900,
-      "gzipBytes": 48009,
-      "triangles": 3764,
-      "cpuBytes": 263496,
-      "gpuBytes": 263496,
+      "hash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
+      "bytes": 288692,
+      "gzipBytes": 52959,
+      "triangles": 4000,
+      "cpuBytes": 280284,
+      "gpuBytes": 280284,
       "errorMeters": 0.25,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ea0bd4408303f196866fa5888f279d93f9b286f5028cf7e51aa43b5dfcf55816",
-      "bytes": 1159792,
-      "gzipBytes": 211878,
-      "triangles": 15370,
-      "cpuBytes": 1151340,
-      "gpuBytes": 1151340,
+      "hash": "sha256:2e04441c485f9cd21e5f22f2985a05854c469f028539771e364c459b05e33952",
+      "bytes": 1208860,
+      "gzipBytes": 224657,
+      "triangles": 16000,
+      "cpuBytes": 1200408,
+      "gpuBytes": 1200408,
       "errorMeters": 0.08,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
-      "bytes": 3863616,
-      "gzipBytes": 616855,
-      "triangles": 47862,
-      "cpuBytes": 3855168,
-      "gpuBytes": 3855168,
+      "hash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
+      "bytes": 3868500,
+      "gzipBytes": 617522,
+      "triangles": 47928,
+      "cpuBytes": 3860052,
+      "gpuBytes": 3860052,
       "errorMeters": 0,
       "drawCalls": 7
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a312b48001f1219b43b6d57e7f9ebead8e3850354aaf81a17d0f09c4e29867ca",
+      "hash": "sha256:c1f266f49f0a13449ae47bc6e9cf9e448cccee3c6ad0eda6395c53737daa708a",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -124,23 +131,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:88a09ce978c3469ca951390423cffb72a8ef42a575070490665ed554b705155c",
+      "hash": "sha256:9fa7c89cda813748d6fbef8fd999a56ed8bba9f46382e92a21bcee500e6055ba",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -166,23 +181,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:36eb12c25352f1300f09ec63cf38ccb25cef26f59b6e74901fcae79e5022a86c",
+      "hash": "sha256:79308218033a7edb54ea818e875e6caca3c4a4fc4355112a0e5d5abbea9cbf45",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -208,23 +231,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:29ef666415ef4bb448c89eb826b00d97228378841d7f5f43f80a21003f268067",
+      "hash": "sha256:a05e76e0ca9e6baf84e66cdbdca4510a844a20dbaa11273653bd164b3c6e4ca5",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -250,23 +281,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9bb9f3914b69b5fc7a0e845da171a757a5ca014335869a6efeced45f03bce6df",
+      "hash": "sha256:9ad1a2cfc93f53a4103ecfb73732ce6d28afd0d8f87cf169197edbf640cc8f08",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -292,23 +331,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:985a3720489bf6a77b2db4c6e7f1f7de9120e5c6fbdbbbdfc6122588bac5b377",
+      "hash": "sha256:9f0e689f356290301dbf01ea09973df058dca3faf276653ac19c23ec98ef35de",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -334,23 +381,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:19caec0e5a252c1087c2c5f509c4d31b0c0286abaf0e44ea1dce62809193d68f",
+      "hash": "sha256:db163ca8600566656e45224939449265a157baab06da1e8e72eb1c98e59e2a55",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -376,23 +431,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:86debd6e86d61b44eedc963743bdeb92a2a9d1e133082551e75bf90223b82126",
+      "hash": "sha256:44ed176b2654ff23623465a5b9062afdd18825392f7e5199d911b6fd25078a0f",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -418,23 +481,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d002b7687e167ead5274fa6fdfdbd3856fa29e551ad836bfa28f4cb33a442088",
+      "hash": "sha256:22014b2d8abe176d986511e04896266e5b4d1d3ac42b14d22aeb7267889e6640",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -460,23 +531,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b193761a6592d4c167432d9e7dbcf3215b4bf526fab50706143481bb5b0e5268",
+      "hash": "sha256:36519636ef72a5b595444056dd9f9d2ff08027be21c3badd74d04df8f024844b",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -502,23 +581,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2fd4eeb880b4d61d4cd51aabfb22b878fea828d8edacf8710ddd1cf45690d53c",
+      "hash": "sha256:9ae21961f5e4172075c8e089590ec27515ff5c22f7600439dac85e4b63fe4312",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -544,23 +631,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f75f3cb3c0e0025c0fe0be70ee1042473b274da4d68f4d5da288ea8a9486c13e",
+      "hash": "sha256:f3ec9f11b2cb1cb00a50fd22e62e87280519d37c1b0e0b722847036c4de64070",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -586,23 +681,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9d3a420528702d2ac5cf0511f25e316c6ee5cb6f5b58026195ad2dfe9db49c3c",
+      "hash": "sha256:d8e4cd9d0dee8cab817f4aee9357b29df922b0ccd0eb1b402d3de85253b5734d",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 930,
+        "triangles": 956,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -628,23 +731,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-inland-face.png",
-      "hash": "sha256:04ea8d0abee540467196aa154aab2498540803607966323757baa610d9a803b7",
+      "hash": "sha256:3ba2b1801f19907bd4bb443c1a67cea87af52cfc8564fb02f2b5799a17504e9b",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -670,23 +781,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seaward-granite-spine.png",
-      "hash": "sha256:4858f64eb1ccabf4dff27261a360b2582ab7fc9ef69b16da0316694c140d5696",
+      "hash": "sha256:288b592adc8d0197aba9c1fcd03cecb6cfe29bedd544c52799f271d8a2a9b13e",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -712,23 +831,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/slit-windows-and-curve.png",
-      "hash": "sha256:f15ab62a6cb6ca559743e83581c45fad9484e5795f53c111fc10c9ddc325a737",
+      "hash": "sha256:e5c13c41209f9997076edcf17c7762aa58effc3466ff5fe104ca38b7c5b217c0",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -754,23 +881,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-terraces.png",
-      "hash": "sha256:b211fb176687db16daa6528c2ca7b0e45568a6163d62b61c90db0eec5f0acff6",
+      "hash": "sha256:25f715cf69d16a5d7d1295997b4677d7254bcf0285de4a6509142b40c7decdef",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53536,
+        "triangles": 53602,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -796,23 +931,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inland-entry.png",
-      "hash": "sha256:2bad5a3f48768f8c8130c55cc9b8ea0a9f49f18c3b7df4bf4c050b82d7fa0dbc",
+      "hash": "sha256:5c6139371eb62805c3b7fbcf4577fc5d74846aed9178db011d1f83a561cbbdba",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53548,
+        "triangles": 53614,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -838,23 +981,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:694e98b79c330ce11f555ea51c8058ec06a852324b4ed60a4f0b5988267cc157",
+      "hash": "sha256:833f6eeac00e6941c2825d9e9bb5359044a007ea6fe83dc0446f174ce1cd6a2b",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -880,23 +1031,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-whole.png",
-      "hash": "sha256:95308ff3d10119e929d65c1229e2a04e5f96b1204e5edcf9d703897ac4175f32",
+      "hash": "sha256:184844bf5226b479bca2939fde36e4d10bd2aa3c64d469e692d4e2c1c54576ce",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -922,23 +1081,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-terraces.png",
-      "hash": "sha256:fe5c7af76950a33e15ed1d0374ac7a09166ddca211f9cef9e319614df88ff9fb",
+      "hash": "sha256:9ca61d0781098e81e72986ca10e6e3e66c3369ea5bd2375fc286810e460ddc90",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -964,23 +1131,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-spine.png",
-      "hash": "sha256:c319940c4af8d496cfcdc65965416584dd5f32961dc07b4d2906763cfc1796cb",
+      "hash": "sha256:5d9c93e809056707b88ab1236a9d12648f3db3b819225212589274127e69379e",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:ea0bd4408303f196866fa5888f279d93f9b286f5028cf7e51aa43b5dfcf55816",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:2e04441c485f9cd21e5f22f2985a05854c469f028539771e364c459b05e33952",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 21032,
+        "triangles": 21662,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1006,23 +1181,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:831e879fd6b9ab7e343596a212f4cc8f4a3bc939e3fd5e7c1c4d1e60c86399e1",
+      "hash": "sha256:d91d3a3cfedf162730de9ffaf15584e51f9fe6478e775071615fbad0a2908a6b",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:85f06b04017576fdd8022fa466e9b882b5ea4a1d53f9c1de821ccedee9a88e3b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:4107cc665b245001c37de0ed75e2b5d3196e866a89129236ced344524ca9788c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6626,
+        "triangles": 6652,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1048,23 +1231,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:985a3720489bf6a77b2db4c6e7f1f7de9120e5c6fbdbbbdfc6122588bac5b377",
+      "hash": "sha256:9f0e689f356290301dbf01ea09973df058dca3faf276653ac19c23ec98ef35de",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:6c20fd5912267f777137c9805cb6702f1a6a63358023daea564aafebfe051520",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:62bfe476520dfe96d479336afbb5a84e3c75333818e368b3f27fd4016b86d609",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9462,
+        "triangles": 9698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1090,23 +1281,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:bc44da4cb3968377d73de9186e36c090938d81594a3a4611dbd9921ea18f465d",
+      "hash": "sha256:566bb47b87cbc4817db56af4b82fef395d6516b0561593b3019e1099dabd49cd",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:ea0bd4408303f196866fa5888f279d93f9b286f5028cf7e51aa43b5dfcf55816",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:2e04441c485f9cd21e5f22f2985a05854c469f028539771e364c459b05e33952",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21068,
+        "triangles": 21698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1132,23 +1331,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7f4e89408dcb4e99ac908cb06ffc77105ca33fb7bf1d6d69194a6fe2a3dd9f6c",
+      "hash": "sha256:ea47826332dadfb359f154f3c8d09f4445349ef3fb5dff6ab2cf553a39a23848",
       "state": {
         "assetId": "molen.worldgen.structure.laboe_naval_memorial",
-        "runtimeHash": "sha256:4ab27b8bcd2303986a7ca81db22e4344a6d2e26841e76e5b1e3c29c8a8a76f3f",
-        "lodHash": "sha256:a85d94541aa29a27837e8b567fea6d8df54ddde75f736e9528d0e2dd67a2c56b",
+        "runtimeHash": "sha256:9ccd2917efc2c6fc91da31cf09392e6c4523ab1fa34d0b9414977e6558e30e87",
+        "lodHash": "sha256:0bf2bea1f4d3209eb278540ea24fb00fc864b26ff5a607ea79c50f841af200af",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53560,
+        "triangles": 53626,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1174,6 +1381,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/models/generate-church-of-san-francisco-acatepec.mjs`. Add `--check` to verify exact regeneration. 12806 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/models/generate-church-of-san-francisco-acatepec.mjs`. Add `--check` to verify exact regeneration. 12830 triangles; 8 materials; no embedded photographs.

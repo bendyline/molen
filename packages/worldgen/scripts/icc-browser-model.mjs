@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { ShapeUtils, Vector2 } from 'three';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   face,
   lerp,
@@ -15,6 +16,9 @@ import {
   tri,
 } from './signature-tower-expansion-models.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass', 'metal'];
 
 const map = JSON.parse(
     readFileSync(structureSourcePath('international_commerce_centre', 'map-frame.json')),
@@ -348,7 +352,7 @@ function build(target, level) {
   }
 }
 
-export const buildIccSkyline = (o) => build(o, 0),
-  buildIccDistrict = (o) => build(o, 1),
-  buildIccStreet = (o) => build(o, 2),
-  buildIccCloseup = (o) => build(o, 3);
+export const buildIccSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildIccDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildIccStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildIccCloseup = layered((o) => build(o, 3), { over: LAYERS });

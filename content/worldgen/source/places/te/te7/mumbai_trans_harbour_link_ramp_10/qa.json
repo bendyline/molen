@@ -1,55 +1,76 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_10",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:fc58c61cb95b2310998e2423d654fed52dd280cdbe734412f377fe34700e947b",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
   "sourceHash": "sha256:d905fcc1ee41c8c7661e1eb191b1d7ed5b1bd0dac66421a453e74fc3eb79fe91",
   "runtimeHash": "sha256:a427f88c6367a7f13a1fa0dc34a8eed63042e99c31b19e6d345bf1c139c790c9",
   "fixtureHash": "sha256:0a11ccf64afe8efb31aa9dd648c7fcc37f83550389ed1d874e3c0bfcccd56972",
   "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates.",
-  "captureReportHash": "sha256:9032c7025d7543b7b4bde720acabedf9f62c41dbebad622eb3e64771a8dfae6a",
+  "captureReportHash": "sha256:5cbc663b715174cfcc942e59f5dc85361c345b540e17924be00bf952b8587646",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:fc58c61cb95b2310998e2423d654fed52dd280cdbe734412f377fe34700e947b",
+    "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
     "inspectedFrames": [
-      "preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:52155abf6afa861cb67321d76ecc9aba1bf293e354f98fe710ec873ebda28675"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:b1f6335d65300c56c2d898f204d753f623deae2c1f4883e776ebecc860b6862b"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:bbe4728d81eb31e4a52e5ce9c12a11688daa95b8856cadfd613a08f69f955639"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:5f2ce398aacf8d09abe0c75eac34a9b1ce68dd89d22203eee3ae7eaea8ee67ad"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:bb6567adf0a6791e67c9c341d55e4c6da4d52e543e10862a2e294f4572897a2a"
       }
     ],
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.56% of the closeup was seen through in its worst view before, 0.2% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges.",
+    "captureReportHash": "sha256:5cbc663b715174cfcc942e59f5dc85361c345b540e17924be00bf952b8587646"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:fc58c61cb95b2310998e2423d654fed52dd280cdbe734412f377fe34700e947b",
-    "captureReportHash": "sha256:7e8d4577bc242b2a65dce82b5072b5d9a85208de24c2c7838c1d203e888e7ac3",
+    "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
+    "captureReportHash": "sha256:9041146512ce58215f01a2d3c823be5b833d0070dcb5e0d36a0a77f7e00cf23b",
     "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
+      "matgraph:molen.worldgen.material.concrete_boardformed": {
         "path": "materials/concrete_boardformed.matgraph.json",
         "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
       },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
+      "matgraph:molen.worldgen.material.metal_painted": {
         "path": "materials/metal_painted.matgraph.json",
         "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
       }
     },
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:632cdf770117228749b38b962ab96a9b533d8f3d17bf859e5e234f6a3c48310a"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:bda75f9a94335c6cdba8e9c8e8c969bd259e52e31d83ee9ee5ca7b9636263191"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:943f31801247feef5de581b6730de2172df4f5920895209a4eb5549df8d9d466"
       }
     ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
   },
   "geographicReview": {
     "status": "passed",
@@ -60,102 +81,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:fc58c61cb95b2310998e2423d654fed52dd280cdbe734412f377fe34700e947b",
+    "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
     "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The source master retains the individual road decks and support profiles. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:fc58c61cb95b2310998e2423d654fed52dd280cdbe734412f377fe34700e947b",
-    "captureReportHash": "sha256:616af501168b9631ca865fc52509d8ada69c2e5a1fc23a2803c606dd19122b01",
+    "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
+    "captureReportHash": "sha256:c36291de98ad3e2d1e8c159327457ab29d9f5945848acc2b01e9102f39618633",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:b52f1c7e58e49c906742289324668f983c5425279e6307bcd1249e0273a7bc36"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:1106a6d6dc3dbee4150ad03ae3fa246df6a096d6e4c6ca30840c3f5dc2e689a9"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:b52f1c7e58e49c906742289324668f983c5425279e6307bcd1249e0273a7bc36"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:b05b3da25535e6a8b9df62c09d7e9e71855acfc35c3d91725e5c5ba8898fd1ef"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:57b0bf3dc9879191d59dc8c4d27e5740d8ce80ae58d8d6fe3c9739d979d7d728"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:9c1d166a679521940942e3bc1741be024eb629defa505fbb7a0532950d684534"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:be24b2c37915ba35fb8d84388fb87d206b7a05bde06f7321c459da0d14171fe9"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:e6dd16153aedc5795706dadeaaaf1308d6ceaa49ba272e29a9274d99c43a83a5"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:9c1d166a679521940942e3bc1741be024eb629defa505fbb7a0532950d684534"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:a31f84d1090006a7726e2154850fe204bc2ffaa72f1e3837cdd0dd53bfd5b1cf"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:8630af1b4bd59451ac3b305e4ef2a582b6ce9d69b75b9d9606b7b34c39d2955c"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:e5f4197267100fe719b62944d91843c808b913205829cbb7dfce4ab361942c39"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:9cefc23c249ffa0fbb293a4161e688c4cd4f0a71f36f8104b660d4f7bf79b3be"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:632cdf770117228749b38b962ab96a9b533d8f3d17bf859e5e234f6a3c48310a"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:399b11f0cf995215c75f849d7330692d17c26ecba9b9abca22a3aa11dc55b67c"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:632cdf770117228749b38b962ab96a9b533d8f3d17bf859e5e234f6a3c48310a"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:321629c730ea0c2cec3c47857047f8c281831e893dc506ea427161dfce8d3870"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:fe75817c5950c764f78019f5ab162b8c44d48eb340cb183fd06323dac371d75c"
+        "hash": "sha256:d1dd0340ed79d02e14b1814b12505146414f416350df7ba6b1885101049a3c32"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "geometryValidation": {
     "validator": "Khronos glTF Validator",
@@ -194,7 +141,7 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:f40c19e03c94a3c40b86d85a468ab2f4dfccdd900718012dcb09d224a33bf603",
+    "recipeHash": "sha256:b5267b2b8657036fe7db563848d84818c7eae00863e4e62f9007008eabd0ba4c",
     "levels": [
       {
         "name": "skyline",
@@ -211,36 +158,36 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:1e057467fa6ae90d2b0ba49c22f5de0538884c69df8105905973ad5e731df49d",
-        "bytes": 27712,
-        "gzipBytes": 10539,
-        "triangles": 256,
-        "cpuBytes": 25008,
-        "gpuBytes": 25008,
+        "hash": "sha256:ae2921b1bd0db40b685f301a96f35a6354ad3191fedc8f82b97376fb2dd68abc",
+        "bytes": 30564,
+        "gzipBytes": 11478,
+        "triangles": 281,
+        "cpuBytes": 27860,
+        "gpuBytes": 27860,
         "errorMeters": 0.45,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:2949830009ff071d9ef0b4ba15bde142bd70dfc7288afa3a201c656ac26f9db6",
-        "bytes": 48648,
-        "gzipBytes": 16506,
-        "triangles": 472,
-        "cpuBytes": 44736,
-        "gpuBytes": 44736,
+        "hash": "sha256:96c12235b75da4bb37a5bf914cc32fe723e444e5ee13bb504ca2e9be332315ef",
+        "bytes": 57192,
+        "gzipBytes": 18808,
+        "triangles": 552,
+        "cpuBytes": 53280,
+        "gpuBytes": 53280,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:e9cc8a04733f3758430a4689725b2436fc50413542df889b4fcc537ee0c0da53",
-        "bytes": 102044,
-        "gzipBytes": 32658,
-        "triangles": 1054,
-        "cpuBytes": 98124,
-        "gpuBytes": 98124,
+        "hash": "sha256:669073385bcf0eb5744db11b44dfeeb49afa7d387fc9f6080e545293ee2bf8f6",
+        "bytes": 109124,
+        "gzipBytes": 34674,
+        "triangles": 1116,
+        "cpuBytes": 105196,
+        "gpuBytes": 105196,
         "errorMeters": 0,
         "drawCalls": 3
       }

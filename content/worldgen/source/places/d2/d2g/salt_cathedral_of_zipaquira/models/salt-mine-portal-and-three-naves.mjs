@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   rock: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.98 },
@@ -65,7 +66,8 @@ function renderLimb(out, a, b, width, d, color) {
 }
 
 function basRelief(out, detail) {
-  const d = 7.15;
+  // 3 cm before the portal's concrete, so that the figures stand out of the panel and not in it.
+  const d = 7.18;
   box(out, 'carved', -2.62, 2.62, 0.82, 3.45, d - 0.24, d, pale);
   if (detail === 0) return;
   const figures = [
@@ -468,8 +470,8 @@ function build(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

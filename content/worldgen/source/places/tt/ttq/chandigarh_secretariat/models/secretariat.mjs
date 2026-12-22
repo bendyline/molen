@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import earcut from '../../../../../../../../packages/worldgen/node_modules/earcut/src/earcut.js';
 import {
   abox,
@@ -9,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   mass: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.94 },
@@ -442,7 +444,8 @@ function hood(out, detail) {
 function build(sink, detail) {
   const out = rotate(sink);
   roofscape(out, detail);
-  abox(out, 'mass', [left, 10.37, -7.41], [right, 38.65, 7.43], c.dark);
+  // The core ends inside the end blocks, whose outer faces are their own.
+  abox(out, 'mass', [left + 0.18, 10.37, -7.41], [right - 0.18, 38.65, 7.43], c.dark);
   abox(out, 'mass', [left, 10.34, north], [right, 11.34, south], c.grey);
   abox(out, 'mass', [left, 38.68, north], [right, 39.47, south], c.grey);
   officeScreens(out, detail, 1);
@@ -456,8 +459,16 @@ function build(sink, detail) {
   circulation(out, detail);
   hood(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered(
+  outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 }),
+);
+export const buildDistrict = layered(
+  outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 }),
+);
+export const buildStreet = layered(
+  outward((out) => build(out, 2), { grade: -5, maxTriangles: 16000 }),
+);
+export const buildCloseup = layered(
+  outward((out) => build(out, 3), { grade: -5, maxTriangles: 64000 }),
+);
 export const buildMaster = buildCloseup;

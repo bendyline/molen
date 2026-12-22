@@ -1,904 +1,1906 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-  "inputHash": "sha256:5e0e5edf47a19549c924ff19f94f784e7623cf468e21a0075db0cf00a8a07fda",
-  "sourceHash": "sha256:9d3105dc52dad961bde78c1d00d098e21bb01f157d1ce46d4ad94b11b19ef406",
-  "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
     "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6"
   },
+  "sourceHash": "sha256:9d3105dc52dad961bde78c1d00d098e21bb01f157d1ce46d4ad94b11b19ef406",
+  "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-      "bytes": 96736,
-      "gzipBytes": 27887,
-      "triangles": 970,
-      "cpuBytes": 88232,
-      "gpuBytes": 88232,
+      "hash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+      "bytes": 99468,
+      "gzipBytes": 28845,
+      "triangles": 1000,
+      "cpuBytes": 90964,
+      "gpuBytes": 90964,
       "errorMeters": 1.6,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
-      "bytes": 297136,
-      "gzipBytes": 83639,
-      "triangles": 3086,
-      "cpuBytes": 288524,
-      "gpuBytes": 288524,
+      "hash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
+      "bytes": 333748,
+      "gzipBytes": 91765,
+      "triangles": 3477,
+      "cpuBytes": 325136,
+      "gpuBytes": 325136,
       "errorMeters": 0.72,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-      "bytes": 1186888,
-      "gzipBytes": 275321,
-      "triangles": 13550,
-      "cpuBytes": 1178228,
-      "gpuBytes": 1178228,
+      "hash": "sha256:8d009b6dd940ed9e4b29aabc9563dec7198a94390e556c2daf9849331ff55ece",
+      "bytes": 1307564,
+      "gzipBytes": 305228,
+      "triangles": 14744,
+      "cpuBytes": 1298896,
+      "gpuBytes": 1298896,
       "errorMeters": 0.28,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5d8e6091a61fb0303c6d13df64829775f09ed0117115fbdc4b9ecf47f5540ed4",
-      "bytes": 2849940,
-      "gzipBytes": 672905,
-      "triangles": 33144,
-      "cpuBytes": 2841272,
-      "gpuBytes": 2841272,
+      "hash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+      "bytes": 3147240,
+      "gzipBytes": 781124,
+      "triangles": 35972,
+      "cpuBytes": 3138568,
+      "gpuBytes": 3138568,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:ac8646d2db30c914b4982fdfd458fa64b95ba173d10ca4f684a40ccd5fbbd0ec"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:0db4710f6d948ebf26d9a6653d2dc6597ea420d8db77870c4edade3878fd4735"
+    }
   },
-  "fixtureHash": "sha256:ffe7623cb1ca329bc423ec447898f6d75f2c2cf26375a176f23bc2a12c25a1ec",
+  "focus": {
+    "center": [
+      -26,
+      3,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:497230437f956c1be62dd11c8ebf5e50483094d26a8165e4323bba3e853502fa",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -265,
-          160,
-          188
-        ],
-        "lookAt": [
-          -8,
-          3,
-          3
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-        "level": "street",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 782315,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3754a4164e3fc27d9fd019e4ace6c01737fa83238ce6268bc2ef5214cccd83dd",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -205,
-          -3.6,
-          -69
-        ],
-        "lookAt": [
-          -169,
-          1.2,
-          -55
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:ebcbd227881388eb9507c57c278b93308022153db1c2ab0be818440bc2b365f7",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-        "level": "street",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 764049,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          22,
+          29,
+          83
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0002176de4242c455e2c0fc1090d34c6685ee7951ee1bcc50be868fee7cab4ad",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -205,
-          -3.6,
-          -69
-        ],
-        "lookAt": [
-          -169,
-          1.2,
-          -55
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:6580c35499d32a92e1588ead9a525dad03a73231a5da1a5fd467635f9c1f5606",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-        "level": "street",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 764049,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          22,
+          29,
+          83
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a7d00ae619fecb6a51dd3a8dd6bd11ec72ebe690cb2eaf4344b4fe5871ecaa0f",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -205,
-          -3.6,
-          -69
-        ],
-        "lookAt": [
-          -169,
-          1.2,
-          -55
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:061493b4e2c06e801b9a367147642308bceb0bdda4e4a84288c02a910274e277",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-        "level": "street",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 764049,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          22,
+          29,
+          83
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9924ec4e5cc7b3dd15d1c9dd55f00a6e7db00b0ede1ef90854a0df7d78c7daed",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -205,
-          -3.6,
-          -69
-        ],
-        "lookAt": [
-          -169,
-          1.2,
-          -55
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
+      "hash": "sha256:415c234260af82993c21c31a2a31298ebba71edc0a0ed08e4b8d7802e8b011aa",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:3a1d197f672a9748e42fb233353ae75d501fd0f757ac2c7a9f74362c9ce91270",
-        "level": "street",
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 764049,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9c0f1c19623654181a87deb7e31067d9895f1089eaeaeaf45c98c15fc860cefa",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          -265,
-          160,
-          188
+          22,
+          29,
+          83
         ],
         "lookAt": [
-          -8,
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
           3,
-          3
+          0
         ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:5d8e6091a61fb0303c6d13df64829775f09ed0117115fbdc4b9ecf47f5540ed4",
-        "level": "closeup",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 801909,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ea0519ba99e97922b1436e13aa9ac9d0558739874e034d244ae63718f9d871f0",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -265,
-          160,
-          188
-        ],
-        "lookAt": [
-          -8,
-          3,
-          3
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:5d8e6091a61fb0303c6d13df64829775f09ed0117115fbdc4b9ecf47f5540ed4",
-        "level": "closeup",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 801899,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
-      }
-    },
-    {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:409cc96d7be7fbb147292fa3b8a015ad52af90c7ff2bd1e08aecc1975cc09c9f",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -265,
-          160,
-          188
-        ],
-        "lookAt": [
-          -8,
-          3,
-          3
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-        "level": "skyline",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 769735,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9c21f7e11c41c8717df5aec1097ca3dc23f64e61ce18148bb22738ed06292a2d",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -294,
-          229,
-          248
-        ],
-        "lookAt": [
-          -9,
-          6,
-          4
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 769735,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:64840a646ef974a5a0be51c6fe619a3f9d36edeea9912f574371c80321ebe135",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -294,
-          229,
-          248
-        ],
-        "lookAt": [
-          -9,
-          6,
-          4
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 769735,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5ce81e4af8ddb5b5f1669e9c180753a24f6b6556f34c403702691adbf0f610ee",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -294,
-          229,
-          248
-        ],
-        "lookAt": [
-          -9,
-          6,
-          4
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 769735,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d2881966b808fa6aa73d5dfc26b0ee21de3132c135a2f7104fdac61fe211d0c3",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -294,
-          229,
-          248
-        ],
-        "lookAt": [
-          -9,
-          6,
-          4
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:954398f6c3c1f825538def4e12a8dc322c6bb90381b031eb218e550b79e186b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 769735,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9d917d996813dc1257660b44f52f859299bdc1f70a894922f124ac604198e500",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -265,
-          160,
-          188
-        ],
-        "lookAt": [
-          -8,
-          3,
-          3
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
-        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
-        "level": "district",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 771851,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:59e75c38c756b0d09e016cafbb48d26b220f5bfd2939b7d0e743bab947073fa9",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -149,
-          65,
-          90
-        ],
-        "lookAt": [
-          -76,
-          8,
-          12
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:6244de0fc74722eef60ab9815d0e15876e16c559d8deba137092f67f05423f15",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 753585,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6fb37386ffe9341711b21438fafa8442b5e6246d94ecfb94e3ca0c752dd641ef",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -149,
-          65,
-          90
-        ],
-        "lookAt": [
-          -76,
-          8,
-          12
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:5e97234efa15c1e0879b78b8483bc62087338c85c74acd956d7d7b672c5df7d6",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 753585,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:da1ceda274c463e115c215ecf5454fd5c65144eea2b2d25193821ba26b8291e1",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -149,
-          65,
-          90
-        ],
-        "lookAt": [
-          -76,
-          8,
-          12
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:24341734b5365adbbe841c7df6a7be522f400bfae1eb50991602dd3bdc2d72a5",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 753585,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:aa011ef1b46120ed71f58de22c45c92d0ec215fe7d4b0dd2773370e3eb165fc3",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -149,
-          65,
-          90
-        ],
-        "lookAt": [
-          -76,
-          8,
-          12
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:2bf9f9d32b587f288c0ceff838cb0a45b6062c08e2ef5f9a8db119e073c00485",
       "state": {
         "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
         "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
-        "lodHash": "sha256:1cc5ae53b1296cbfe492d86df291e14aa8793e7a5309671b14f317cbcbecf0bb",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "placementId": "wien.hauptbahnhof",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 753585,
-        "visibleMemberDraws": {
-          "wien.hauptbahnhof": 7
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:9e07747666cb29f60f992e55b37c2be9edf4a2a51cee3f2cac7c43385d8f3336",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          103,
+          336
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:0b3ec93dbd9c7e3600d90b557ba1d2fb7d76d8f2bf31323f8d9e2bd15ed62285",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          103,
+          336
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:1d2e94ecf40fb33f57c5b8b2ad27e26ddf7c29f6334afbf6c6dbac4a5c22d1e1",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          103,
+          336
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:5ac6c93e759187c64739133a77c6f41d97f64252dbfbdaa01738608bf46056e2",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          103,
+          336
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:ad43351e1bbd07444af1634f99c4f571b05d7cda02edc5a367e1acd44620577a",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 194885,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          103,
+          336
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/suedtiroler-platz-clock-entrance.png",
+      "hash": "sha256:6698d1b891feed520576e0f7878c9dbdd6ac3554e8417950df9b90445e21bff4",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -207,
+          -3.4,
+          -60
+        ],
+        "lookAt": [
+          -168,
+          1.4,
+          -56.5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/fourteen-folded-roofs.png",
+      "hash": "sha256:32106a208249d3a5059452949949115997d2a9242976eed5b4e61806c3cfd76b",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -66,
+          146,
+          127
+        ],
+        "lookAt": [
+          -62,
+          10,
+          4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/clerestory-and-metal-seams.png",
+      "hash": "sha256:2189a0f887b76dda62ea37153025547b652b186a1f99cbcc5af02dc8db137ca2",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -139,
+          18.7,
+          -70
+        ],
+        "lookAt": [
+          -114,
+          11,
+          -12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/platform-canopies-and-rails.png",
+      "hash": "sha256:202882ca4ecd0c6974d0404fe2850ead1242dd9842b1cb68049fc484b31a0aa7",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          164,
+          3.3,
+          9.5
+        ],
+        "lookAt": [
+          -120,
+          4,
+          9.5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/south-concourse.png",
+      "hash": "sha256:6e126e4146e057c6702658a0ae98d07aa62260bcdcd72bd1f0ae073f20d4413f",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -73,
+          -5,
+          111
+        ],
+        "lookAt": [
+          -70,
+          -7,
+          87
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/eastern-platform-shelters.png",
+      "hash": "sha256:d66d45554f0128ba08882051b3e01409ae0a6797302917949f5c517aedb060dc",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          239,
+          35,
+          77
+        ],
+        "lookAt": [
+          125,
+          4.1,
+          2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/west-rail-deck-and-folds.png",
+      "hash": "sha256:467a0d26cc130ed24a66926ec453f64ef8967ec2cd2072fd7ffd7ce4020cbcb9",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -250,
+          37,
+          106
+        ],
+        "lookAt": [
+          -132,
+          6,
+          11
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/wien_hauptbahnhof-skyline.png",
+      "hash": "sha256:e5a35c55cd3209f7e20bee2d250b3e0c98fe4df4e5b3cea7a6b820f69cd2e92d",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -265,
+          160,
+          188
+        ],
+        "lookAt": [
+          -8,
+          3,
+          3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/wien_hauptbahnhof-district.png",
+      "hash": "sha256:23ce3246a1db6b3abb89e3c3b6718999fa35eecd03520dc280d9c9451a286c14",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -265,
+          160,
+          188
+        ],
+        "lookAt": [
+          -8,
+          3,
+          3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/wien_hauptbahnhof-street.png",
+      "hash": "sha256:ed3c16411c805e86da4fabdef78ae71cc7b9dca692311d9df15e9c0cd69bde82",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:8d009b6dd940ed9e4b29aabc9563dec7198a94390e556c2daf9849331ff55ece",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 214879,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -265,
+          160,
+          188
+        ],
+        "lookAt": [
+          -8,
+          3,
+          3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/wien_hauptbahnhof-closeup.png",
+      "hash": "sha256:64cdb0be6fc75a4170a28c4781cb95cddf82662020df6c0f82b2a425a9442782",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          -265,
+          160,
+          188
+        ],
+        "lookAt": [
+          -8,
+          3,
+          3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:5666b074570ceb3fdc6fe16101b9dcb2f370dadbfbe71d38cdf23543383fc8e7",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:f0add25fc0805ab2d50f935bb88aa5995d2c4fc52ce900e4bca9b3e43348947e",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 201135,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:5e97234efa15c1e0879b78b8483bc62087338c85c74acd956d7d7b672c5df7d6",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:ede30a495c60ed856420098cb8c9e2f015fa2ee6131784749db9c0a5ac9ece7a",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 203612,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:0422194e4e246f711238bdc212b1c74822e313fa9edc7b98d6aa850b28849b29",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:8d009b6dd940ed9e4b29aabc9563dec7198a94390e556c2daf9849331ff55ece",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 214879,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:a6a31ea74ec9ac87995b63a19bd8b1682de3faec0c0d9e0535ad7ab887db036d",
+      "state": {
+        "assetId": "molen.worldgen.structure.wien_hauptbahnhof",
+        "runtimeHash": "sha256:6cd6ac1268b7fcc3ebb7cd89125e18d72ed9792a1b699458f30f8472da30fdb6",
+        "lodHash": "sha256:4b653f0d994874727b747290d26c7a902e81e70afb18445a742f68b1c2c44e41",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 236107,
+        "groundY": -20,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/wien_hauptbahnhof/terrain-review.height.png"
+        },
+        "position": [
+          71,
+          65,
+          168
+        ],
+        "lookAt": [
+          -26,
+          14,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -26,
+          3,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 53,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 41,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "notes": "All four levels retain the fourteen folded canopy forms, the stepped eastern shelters and both concourses. The near levels add the station lettering, roof seams, triangular clerestory louvres, stairs, rail pairs and platform furniture."
+  "errors": []
 }

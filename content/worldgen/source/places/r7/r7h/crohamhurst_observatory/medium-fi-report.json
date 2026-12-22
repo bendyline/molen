@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.crohamhurst_observatory",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-    "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea"
+    "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7"
   },
-  "sourceHash": "sha256:e35c6da29988334089754ac798a9ecbd321dd7871b99db42b21344fec5b9e387",
-  "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:f0e4952e0d9f63b0093d185cc08351c11f5fc2aad3a7ea6d36d22187b5c47781",
+  "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
-      "bytes": 69248,
-      "gzipBytes": 13579,
-      "triangles": 724,
-      "cpuBytes": 61912,
-      "gpuBytes": 61912,
+      "hash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
+      "bytes": 85384,
+      "gzipBytes": 16008,
+      "triangles": 905,
+      "cpuBytes": 78044,
+      "gpuBytes": 78044,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
-      "bytes": 169344,
-      "gzipBytes": 32321,
-      "triangles": 1966,
-      "cpuBytes": 161956,
-      "gpuBytes": 161956,
+      "hash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
+      "bytes": 191164,
+      "gzipBytes": 36630,
+      "triangles": 2224,
+      "cpuBytes": 183772,
+      "gpuBytes": 183772,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:dc9405206e69af9707dfaca760c2220d09df00cae06ea043d92b5e0946e2bcce",
-      "bytes": 297548,
-      "gzipBytes": 60066,
-      "triangles": 3722,
-      "cpuBytes": 290140,
-      "gpuBytes": 290140,
+      "hash": "sha256:106432e5e5225b03e57248d199e2921d99a8a2415139f5118407a133e7773832",
+      "bytes": 329408,
+      "gzipBytes": 65970,
+      "triangles": 4106,
+      "cpuBytes": 322000,
+      "gpuBytes": 322000,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
-      "bytes": 342208,
-      "gzipBytes": 70351,
-      "triangles": 4288,
-      "cpuBytes": 334792,
-      "gpuBytes": 334792,
+      "hash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
+      "bytes": 390268,
+      "gzipBytes": 79956,
+      "triangles": 4876,
+      "cpuBytes": 382852,
+      "gpuBytes": 382852,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ae3c93ca6f42c2ed36a6d0eee83af7a33ae951096786435b4d9f26bd3e384cf6",
+      "hash": "sha256:d657b89c27e59223f5ff695bef2f89ac20a9194820833fa7853c41a5d2b6cfcf",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -133,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fb647849348268ce521930d2afcf98317a2d552ae19d80fca8c72f5d2081ef1e",
+      "hash": "sha256:b04e7cc3fd5f225a30e283c2dcd8af8e13b895b35ff0e482e71c26da7867e01f",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -177,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b144921861aaa7a02b95f77e050a858efa8387d2eea13251703f1d1102064a7c",
+      "hash": "sha256:9394b71da480de45dcff6cd278f4a98e2e07d23807da94003d6e7a38e9c74790",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -221,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1561c672ade0a1a58e261067305e1bb0afc1c46941d722fb5b459cce5709f435",
+      "hash": "sha256:b2dfbe20231b6fe1ce4ea9f10f0357941e5be9efa2c45b7d2bb3e7e71f00cf39",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -265,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2ce318c4bb29bbe667e1d6537fa5efb194be0830499b57ea70b44534d02f65af",
+      "hash": "sha256:8e8f1198685db0c68333b586054e2e69dd90793b8e4c8dd66314366e63ca597a",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40976,
+        "triangles": 41234,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -309,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7b272804d7eb10abc5b7481040ec66d88ce6233f9b9a49789ff4086038bd4c65",
+      "hash": "sha256:1a2851b258ca0dc9e0c84a83de34f89522790081f2040e7c2405f10045fa8a76",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40976,
+        "triangles": 41234,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -353,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c4d1ff8493c86b5a8047561651ee84e4ecd5d9ca6ed904cfb4ede4eb2c8fafb0",
+      "hash": "sha256:684341ae2ec75a25c81bc3fc7f229bd4de6fda39187713791e02641e46a55f6b",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40976,
+        "triangles": 41234,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -397,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f649cd40a178234168ac917701aa460ddf418dc40d6a2214fc1367a956296ddb",
+      "hash": "sha256:255f89e4d3c3f3a9378344c4be854e35cb7785b94ebede855b8268dbca46b857",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40976,
+        "triangles": 41234,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -441,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:99e83a6a1dd44e6579ee865ca634671dcd6631d13dee9ab49fb38e53666bcf77",
+      "hash": "sha256:6e1aa972c88f6fd0b5274149e31a615566e4723db532781128decdd307f90e1a",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -485,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4a3f0ae671e20cbd58600c320bd99b0f018533f7eda02d45a1be849bdf94002a",
+      "hash": "sha256:e833d5fa74fdc19882aadca4ba6c11a1cc1fe50626f4f8e163bd4e55fab15764",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -529,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0d4e966331cb33b7b1f81b5ad0643245cfc9e6f4f17944e163387758aae9743b",
+      "hash": "sha256:cab1ae5cc8cb8a28c4d2c8e0f0887c631672983b5291860f57f9ad66f854f9fa",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -573,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f28199b6df81abeea6692f2e63603f67265ff2d119a98b8c4b19b4ef86465c84",
+      "hash": "sha256:6ccc78d15228e685ee2979ba7311da8de1578c10048eded4808debba869eefcb",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -617,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6bb94076f0246ea4b18ac0dc98aebe8073b85b7ba4b3b04cfe3ece7420b7459e",
+      "hash": "sha256:b685abf0d43128d8b5a89d70ea6ebbf6179d372676de48165b5d74f84535af36",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33494,
+        "triangles": 33675,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -661,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-observatory-three-gablets-enclosed-verandas-and-instruments.png",
-      "hash": "sha256:15f5534914087d5b127517f1680ae0917bd61a41ab6d923b87c9ac7badafc7eb",
+      "hash": "sha256:ac13cede40a153606b870b12384306f46d84fd5ec4d2af28dab128a7f37ed99f",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -705,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-casements-weatherboards-entry-gable-and-open-stumps.png",
-      "hash": "sha256:4b816026cef61b4a9b588dc097f7d4d9f45e503690cd4e9bc03a927babea0dc5",
+      "hash": "sha256:05917c52ea3279f4a6c97199c3ece9c674a78b1afdb9f8df86015ebbbef41fd8",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -749,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-east-louvred-gablets-roof-and-enclosed-return.png",
-      "hash": "sha256:83425fc912e4889ebb3b4703b45178e63f4275741da008a98d3ba10311e960e5",
+      "hash": "sha256:3ae21678452e094a675e1865aa993421d1150a33a5121038328982a140ba79b3",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -793,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-west-attached-shed-hip-roof-and-timber-subfloor.png",
-      "hash": "sha256:bdacd30f02632e7f27632061122915196dbd44c280d5a0eaa22b10632329303c",
+      "hash": "sha256:6b3719fc9e003191af91847281928ea4862260593b6dcdb9662f654a6e2b3464",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -837,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stevenson-screen-pit-caps-and-surviving-instrument-stands.png",
-      "hash": "sha256:b1a5a994c9c582f04ac4e87707a41457d81eec97a2d57ab5fe588071ac2e27b3",
+      "hash": "sha256:605e1717102bd026678c72bcc04fa6e2b15dc832ca3dd6c93cce0361add55cb0",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -881,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0742b2161642ec8b822ba84c9a1223afaf0a6dbb63959c9aa83ae9ac9834661c",
+      "hash": "sha256:4e53fab9ec641a86ab3eda32bb487f76ab0b6603a7b206e322dc5ec5784c43b4",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:36e9a27038e082fe58215ac23f41bb83ae1757d3dd2bec725403a5351cb23f7e",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:30e99a6c4c362d15fc39df5b6e1a666512d5842c6792e552f02bc6764c974ab9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39734,
+        "triangles": 39915,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -925,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7b272804d7eb10abc5b7481040ec66d88ce6233f9b9a49789ff4086038bd4c65",
+      "hash": "sha256:1a2851b258ca0dc9e0c84a83de34f89522790081f2040e7c2405f10045fa8a76",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:8dd41356eceb0049cf93488f58e56d25d466059b18ec89adfb6a725850b786b8",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:dae8cf7c5fb621bff8110141a8628c1e6350040ee2e81da1d54660d981c78c09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40976,
+        "triangles": 41234,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -969,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6874ce0e7228b081182873b02a73bae2bc5d0b71ed685ece3ff788a337270563",
+      "hash": "sha256:8ac6dac334365deb275e0be1670da52e90910abcc67bf1205a453dae1e9bebca",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:dc9405206e69af9707dfaca760c2220d09df00cae06ea043d92b5e0946e2bcce",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:106432e5e5225b03e57248d199e2921d99a8a2415139f5118407a133e7773832",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42732,
+        "triangles": 43116,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -1013,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f48c2e458ca1fa54ce1c40479729c0d0dc9a83a42ee764dcd08b1e1a3a88ab7b",
+      "hash": "sha256:2708e4a8856e44d81c15e5dceed4ebbf182cb86d445c30833f4373b104b90ab7",
       "state": {
         "assetId": "molen.worldgen.structure.crohamhurst_observatory",
-        "runtimeHash": "sha256:b5ac3e597ef559b1bea6208cff74a994830cefdacb9ff1e52c409fc07ec8a0ea",
-        "lodHash": "sha256:d119f13bcada48ba16b03493fd07812d861182d1e83f40a9b700349798b3d79d",
+        "runtimeHash": "sha256:786c7b6da94baa0a3e0c471372d7d996e45646c16fd436f030266beaab79d6a7",
+        "lodHash": "sha256:5bf3792ad8e7cf867f863e988a2bea79fbf1bad2a6cb2d5579ea6f7e4c9b7ed5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43298,
+        "triangles": 43886,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/crohamhurst_observatory/terrain-review.terrain.json",
@@ -1057,6 +1234,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          2.105,
+          2.6087,
+          -1.37
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

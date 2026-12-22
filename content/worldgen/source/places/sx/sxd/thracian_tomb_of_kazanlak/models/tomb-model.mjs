@@ -5,6 +5,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -929,7 +930,7 @@ export function buildTomb(out, level = 'master') {
   forecourt(out, detail);
   if (level === 'master') chamber(out);
 }
-export const buildTombSkyline = (out) => buildTomb(out, 'skyline');
-export const buildTombDistrict = (out) => buildTomb(out, 'district');
-export const buildTombStreet = (out) => buildTomb(out, 'street');
-export const buildTombCloseup = (out) => buildTomb(out, 'closeup');
+export const buildTombSkyline = outward((out) => buildTomb(out, 'skyline'), { grade: -3 });
+export const buildTombDistrict = outward((out) => buildTomb(out, 'district'), { grade: -3 });
+export const buildTombStreet = outward((out) => buildTomb(out, 'street'), { grade: -3 });
+export const buildTombCloseup = outward((out) => buildTomb(out, 'closeup'), { grade: -3 });

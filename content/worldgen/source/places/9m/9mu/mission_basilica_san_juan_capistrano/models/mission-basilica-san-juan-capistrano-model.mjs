@@ -21,6 +21,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   white: 'e3ded0',
@@ -550,7 +551,7 @@ const basilica = pavilion(
       { name: 'octagonal-terracotta-bell-tower', position: [-22, 24, -48], lookAt: [-8, 22, -24] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = basilica;
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));

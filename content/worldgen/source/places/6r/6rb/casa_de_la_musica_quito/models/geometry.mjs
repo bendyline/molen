@@ -7,6 +7,7 @@ import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-tr
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
@@ -221,6 +222,6 @@ function performanceHall(out, detail) {
   publicStair(out, detail);
 }
 
-export const buildSkyline = (out) => performanceHall(out, 0);
-export const buildDistrict = (out) => performanceHall(out, 1);
-export const buildMaster = (out) => performanceHall(out, 2);
+export const buildSkyline = outward((out) => performanceHall(out, 0));
+export const buildDistrict = outward((out) => performanceHall(out, 1));
+export const buildMaster = outward((out) => performanceHall(out, 2));

@@ -10,6 +10,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: surface('wall', 'stone_sandstone_raw', 0.93),
@@ -51,6 +52,8 @@ const OUTER = 9.16,
   OUTER_DRUM = 7.28,
   INNER = 6.66,
   INNER_DRUM = 6.21;
+/** How far the masonry goes into the ground the plan gives, meters. */
+const FOOTING = 1.6;
 const S = [3, 6, 10, 15];
 const limit = (x, a, b) => Math.max(a, Math.min(b, x));
 const tone = (a, b, t) => a.map((c, i) => mix(c, b[i], t));
@@ -616,7 +619,53 @@ function interior(out, lod) {
     );
   }
 }
+/**
+ * The broken edge of the floor, from one end of the standing shell through the middle to the other:
+ * the rubble fill under the paving, torn off when the eastern half fell, down into the ground.
+ */
+function brokenFloor(out, lod) {
+  const steps = [2, 3, 9, 12][lod],
+    rows = [1, 2, 5, 6][lod];
+  const radii = [
+    ...Array.from({ length: steps }, (_, i) => ((i + 1) / steps) * (INNER - 0.19)),
+    OUTER,
+    9.36,
+  ];
+  const side = (angle, sign) =>
+    radii.map((r) => {
+      const [x, , z] = polar(angle, r, 0);
+      const top = r > OUTER ? BASE : r > INNER ? BASE - 0.08 : BASE + 0.031;
+      return { x, z, top, n: [-Math.sin(angle) * sign, Math.cos(angle) * sign] };
+    });
+  const line = [
+    ...side(END, 1).reverse(),
+    { x: 0, z: 0, top: BASE + 0.031, n: [1, 0] },
+    ...side(START, -1),
+  ];
+  const loose = (i, j, c) => rand(i * i * 3 + j * 5, j * j + i * j * 7, c);
+  const point = ({ x, z, top, n }, i, j) => {
+    const t = j / rows;
+    // Flush with the shell at both ends and with the paving along the top.
+    const end = i === 0 || i === line.length - 1;
+    const out =
+      j === 0 || end ? 0 : 0.12 + 1.05 * t * t + (loose(i, j, 23) - 0.5) * (lod > 1 ? 0.36 : 0.14);
+    return [x + n[0] * out, mix(top, grade(x, z) - FOOTING, t), z + n[1] * out];
+  };
+  for (const [[p, q], i] of pairs(line).map((p, i) => [p, i]))
+    for (let j = 0; j < rows; j++) {
+      const [a, b, c, d] = [
+        point(p, i, j),
+        point(q, i + 1, j),
+        point(q, i + 1, j + 1),
+        point(p, i, j + 1),
+      ];
+      const n = [p.n[0] + q.n[0], 0.3, p.n[1] + q.n[1]];
+      face(out, 'rubble', [a, b, c], n, tone(P.core, P.earth, loose(i, j, 5) * 0.6));
+      face(out, 'rubble', [a, c, d], n, tone(P.core, P.broken, loose(i, j, 9) * 0.6));
+    }
+}
 function groundWorks(out, lod) {
+  brokenFloor(out, lod);
   const count = lod === 0 ? 10 : lod === 1 ? 16 : 26;
   for (let i = 0; i < count; i++) {
     const a = mix(START, END, i / count),
@@ -624,8 +673,8 @@ function groundWorks(out, lod) {
     const r = 9.36;
     const p = polar(a, r, BASE),
       q = polar(b, r, BASE);
-    const y0 = Math.min(BASE - 0.22, grade(p[0], p[2]) - 0.29),
-      y1 = Math.min(BASE - 0.22, grade(q[0], q[2]) - 0.29);
+    const y0 = grade(p[0], p[2]) - FOOTING,
+      y1 = grade(q[0], q[2]) - FOOTING;
     const n = outward((a + b) * 0.5);
     face(
       out,
@@ -672,7 +721,7 @@ function groundWorks(out, lod) {
       face(
         out,
         'rubble',
-        [D, C, [u, t - 0.24, v], [x, y - 0.24, z]],
+        [D, C, [u, t - FOOTING, v], [x, y - FOOTING, z]],
         outward((a + b) * 0.5),
         P.broken,
       );
@@ -680,13 +729,25 @@ function groundWorks(out, lod) {
         face(
           out,
           'rubble',
-          [A, B, polar(b, r - 0.51, t - 0.17), polar(a, r - 0.51, y - 0.17)],
+          [A, B, polar(b, r - 0.51, t - FOOTING), polar(a, r - 0.51, y - FOOTING)],
           outward((a + b) * 0.5).map((n) => -n),
           P.broken,
         );
+      const along = [-Math.sin(a), 0, Math.cos(a)];
+      const cut = (p, q, level, normal) =>
+        face(
+          out,
+          'rubble',
+          [p, q, [q[0], level - FOOTING, q[2]], [p[0], level - FOOTING, p[2]]],
+          normal,
+          P.broken,
+        );
+      // Each piece stands at its own height: what shows above its neighbor is its broken end.
+      if (lod > 1) cut(D, A, y, along.map((n) => -n));
+      if (lod > 1) cut(B, C, t, along);
     }
   }
-  const pieces = [8, 32, 104, 214][lod];
+  const pieces = [0, 32, 104, 214][lod];
   for (let i = 0; i < pieces; i++) {
     const angle = mix(-91, 91, rand(i, 15)) * RAD;
     const r = mix(1.2, 8.9, rand(i, 48)),
@@ -728,10 +789,10 @@ function groundWorks(out, lod) {
         out,
         'rubble',
         x - d,
-        grade(x, z) - 0.19,
+        grade(x, z) - FOOTING,
         z - d,
         d * 1.65,
-        h,
+        h + FOOTING - 0.19,
         d * 1.66,
         tone(P.earth, P.core, rand(x * 15, z * 13) * 0.32),
       );
@@ -775,8 +836,8 @@ function build(out, lod) {
   interior(out, lod);
   dome(out, lod);
 }
-export const buildMaster = (out) => build(out, 3);
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildMaster = outwardFaces((out) => build(out, 3), { grade: -3 });
+export const buildSkyline = outwardFaces((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outwardFaces((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outwardFaces((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outwardFaces((out) => build(out, 3), { grade: -3 });

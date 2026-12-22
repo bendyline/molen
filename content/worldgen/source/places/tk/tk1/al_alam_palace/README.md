@@ -14,4 +14,4 @@ The original terrain is unmodified. Floor and threshold heights are estimated.
 
 No photograph, drawing, pattern or texture was used. The Qualla photo’s file-level public-domain label does not resolve rights in the depicted architecture.
 
-Build: `node content/worldgen/source/places/tk/tk1/al_alam_palace/models/generate-al-alam-palace.mjs`. Add `--check` to verify exact regeneration. 5188 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tk/tk1/al_alam_palace/models/generate-al-alam-palace.mjs`. Add `--check` to verify exact regeneration. 6805 triangles; 6 materials; no embedded photographs.

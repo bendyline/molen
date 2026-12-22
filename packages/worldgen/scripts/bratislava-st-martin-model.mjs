@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/',
@@ -867,10 +868,13 @@ function build(out, d) {
   body(stable, face, d);
   tower(stable, face, d);
 }
-export const buildBratislavaSkyline = (o) => build(o, 0),
-  buildBratislavaDistrict = (o) => build(o, 1),
-  buildBratislavaStreet = (o) => build(o, 2),
-  buildBratislavaCloseup = (o) => build(o, 3);
+export const buildBratislavaSkyline = outward((o) => build(o, 0), {
+    grade: -4,
+    maxTriangles: 1000,
+  }),
+  buildBratislavaDistrict = outward((o) => build(o, 1), { grade: -4 }),
+  buildBratislavaStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildBratislavaCloseup = outward((o) => build(o, 3), { grade: -4 });
 const cam = (name, p, look, fov = 48) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -886,7 +890,7 @@ export const bratislavaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -4 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

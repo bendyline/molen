@@ -1,863 +1,1082 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.kassuende_bridge",
-  "inputHash": "sha256:857dc0376e1f55b5bf00219777e738465a636e7412751fec33f3d005705dab4f",
-  "sourceHash": "sha256:dd163dbbdc3bc19d20c7048f2a44b54e9cddc1579cc08ecb60def9cb00761f95",
-  "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kassuende_bridge",
     "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7"
   },
+  "sourceHash": "sha256:dd163dbbdc3bc19d20c7048f2a44b54e9cddc1579cc08ecb60def9cb00761f95",
+  "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-      "bytes": 64640,
-      "gzipBytes": 18822,
-      "triangles": 712,
-      "cpuBytes": 60720,
-      "gpuBytes": 60720,
+      "hash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+      "bytes": 91496,
+      "gzipBytes": 26643,
+      "triangles": 1000,
+      "cpuBytes": 87576,
+      "gpuBytes": 87576,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-      "bytes": 233144,
-      "gzipBytes": 64058,
-      "triangles": 2608,
-      "cpuBytes": 229200,
-      "gpuBytes": 229200,
+      "hash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+      "bytes": 298112,
+      "gzipBytes": 76718,
+      "triangles": 3296,
+      "cpuBytes": 294168,
+      "gpuBytes": 294168,
       "errorMeters": 0.68,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-      "bytes": 1043644,
-      "gzipBytes": 290977,
-      "triangles": 12816,
-      "cpuBytes": 1039680,
-      "gpuBytes": 1039680,
+      "hash": "sha256:d06b1a92f0642bd7b559270b3b23a0679a9924fd36c8c39ad62e56338b3dbf60",
+      "bytes": 1130560,
+      "gzipBytes": 318602,
+      "triangles": 13754,
+      "cpuBytes": 1126596,
+      "gpuBytes": 1126596,
       "errorMeters": 0.3,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:eb264310e9651137716e658555792c9a46af4c7f91a977ae7d5383382ded1ef4",
-      "bytes": 1942308,
-      "gzipBytes": 441522,
-      "triangles": 24496,
-      "cpuBytes": 1938336,
-      "gpuBytes": 1938336,
+      "hash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+      "bytes": 1945512,
+      "gzipBytes": 442356,
+      "triangles": 24526,
+      "cpuBytes": 1941540,
+      "gpuBytes": 1941540,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:501eefb695c60bc6c6d557e54146605e4e04a201f27c649db91e6ac3d8ebc77d"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:7371b9ef62f1bbdcd658e7750028815094ee7937ac5ef45dfb4f729160469a4e"
+    }
   },
-  "fixtureHash": "sha256:c226137c7b3f6852c4758c3156894d3c02dc0dce3abff40edd21d91be9ecb0bb",
+  "focus": {
+    "center": [
+      0,
+      7,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9f46f34c9eea85c96addde750d3bef3783dd2bd0e9ecaca595d289e53cd1766a",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          25,
-          845,
-          400
-        ],
-        "lookAt": [
-          0,
-          7,
-          -2
-        ],
-        "fov": 62,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-        "level": "skyline",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 146173,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2f1645e5b3c8a36caee9d071f7334ba68e6a73b0deb2a046d9bb7755bf0de5fb",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -40,
-          430,
-          1100
-        ],
-        "lookAt": [
-          0,
-          7,
-          0
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 146173,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f46b8fcf7e0f1f0954be3e4c35f9e81f8a1bd6b88f34d4c732cf99c65a266411",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -40,
-          430,
-          1100
-        ],
-        "lookAt": [
-          0,
-          7,
-          0
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 146173,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d114e1a215697c3a0e84595e9d494a9e88974bc5b38750a0149aae3fe47158f4",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -40,
-          430,
-          1100
-        ],
-        "lookAt": [
-          0,
-          7,
-          0
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 146173,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:940bca21be3a5eda1e16123df85e1599bdddaed5151a004d9adb014a1240ec60",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -40,
-          430,
-          1100
-        ],
-        "lookAt": [
-          0,
-          7,
-          0
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:0e9a08d82e1bd9e907109710ba41187cc007479bc008ffc22d98662c87499893",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 146173,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:adb8665f5701a3616fba584f18a352fcef4f3e3a0b59c7c99c0bd1f9053f480c",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          25,
-          845,
-          400
-        ],
-        "lookAt": [
-          0,
-          7,
-          -2
-        ],
-        "fov": 62,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-        "level": "district",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 148069,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d3b27dd282af7534736ef20a1b2e1438b261976b352cb92a2bd01a9a090b55f5",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          283,
-          91,
-          330
-        ],
-        "lookAt": [
-          279,
-          14,
-          -4
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 146903,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ae9499c99160d6cae0220cbcf07cea8d856bcd32c56bb06de6471a694de97d38",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          283,
-          91,
-          330
-        ],
-        "lookAt": [
-          279,
-          14,
-          -4
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 146903,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7de1d1f99f3392c18fd92b7778a18be8fd0adedfb56b1c6e6e1de9504d575a89",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          283,
-          91,
-          330
-        ],
-        "lookAt": [
-          279,
-          14,
-          -4
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 146903,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:155d61afa6322f092e808218b892e7ab0d443f5a264b4a121bcbbfc888b19406",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          283,
-          91,
-          330
-        ],
-        "lookAt": [
-          279,
-          14,
-          -4
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:d27a0413c990decc6032e53971ccc69dc7417b0a2800cd7bf1ab6d573c7bc8cd",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 146903,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0ec0b153f92fa767a2d3373d08e05390d7944508ea03710bff0ce2c095c07317",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          25,
-          845,
-          400
-        ],
-        "lookAt": [
-          0,
-          7,
-          -2
-        ],
-        "fov": 62,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.kassuende_bridge",
-        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-        "level": "street",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 158277,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:53570156592012676adf7c4aca8e70d096542c8c70d4cf6c35a0828493ddd462",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          133,
-          32,
-          36
-        ],
-        "lookAt": [
-          247,
-          23,
-          -5
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:3158964df2b296c7f8e0ba12687a9effea08a8ea46d8a8460aadd36d3a40e5d0",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-        "level": "street",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 158277,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          33,
+          83
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ac724ea8882358b173ed92b5f8be049ffaa1bf63c840aca5ed3bf02a047a0dd4",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          133,
-          32,
-          36
-        ],
-        "lookAt": [
-          247,
-          23,
-          -5
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:a61832a5b5c9c20019d7f557042f7d6e52df33092520d63fcf589a38d96d7858",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-        "level": "street",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 158277,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          33,
+          83
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:40c3cc87068fb00f9475e17ac8dd5a51629a4a7cb6abb6c934998dcde6bee745",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          133,
-          32,
-          36
-        ],
-        "lookAt": [
-          247,
-          23,
-          -5
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:ea3e3577439e8e0f370384408f259bdbbff5c148307506b36450ca5a5af8ac34",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-        "level": "street",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 158277,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          33,
+          83
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:31fb3c39f9c5670aad23c46bc596258d642a79287d9bde4de4809823fd0b6f5e",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          133,
-          32,
-          36
-        ],
-        "lookAt": [
-          247,
-          23,
-          -5
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:bd559d124f5b885723ea7280fb227c8c37968268409ad21328c1878f61d0c883",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:1659ab3f7161449e9a2e236cf8599c228e0395c01ab3b048a9794e8d96dc8669",
-        "level": "street",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 158277,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:909ea5471b110af7857f850a0c36bd758d31a89f36897870bee83e47a523f6c9",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          25,
-          845,
-          400
+          48,
+          33,
+          83
         ],
         "lookAt": [
           0,
-          7,
-          -2
+          18,
+          0
         ],
-        "fov": 62,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:6275ded9acd00f97d26e8670cef371fdce325b621c70968abc75a79259564f8c",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:eb264310e9651137716e658555792c9a46af4c7f91a977ae7d5383382ded1ef4",
-        "level": "closeup",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 169957,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:0e66322dcbe3c167243d200e3a75f523d1948cdaa8ab4781221342eb63532e37",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:8cec152fe02cc57e95a8d019610043af12a819500d347704ba7188f60cdbd105",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:379355a644a1ef2a9893ab77c31a16d00a287d9cdb2394acd99d6d0bbfa86b18",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:2ffac6859238f4e2582352b67a64adf357bc1a1a7297a25b26d3c210759a285b",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          107,
+          336
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:49df25931ed154945e893c7293279bb42944f052135368e01e791bcb18e96035",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          107,
+          336
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:33dd66f2cde15c87c18020df1498634a16f6d3d1f4e0851b313e669cb1b2532e",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          107,
+          336
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:f1f02d893aca042c2432a1d3127d3f23b8a8ce8888c4a6a2f196388bafe97c30",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          107,
+          336
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:dbc5416a23bf9c53fbe4788e941d1e58685f299839f62f29a101667d320fe5f3",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:5a543eb5843a49f124266618af1f56cd04d8c44974c389f2940daff662cd8578",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 116202,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          107,
+          336
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cantilever-spans-and-piers.png",
+      "hash": "sha256:7a0872a3951d13041a0a7620b05db60a8ea77f8cc5606e1ca303da0547b7779f",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          426,
+          69,
+          236
+        ],
+        "lookAt": [
+          344,
+          12,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/red-parapets-and-lamps.png",
+      "hash": "sha256:b749e20f07210743fe05d61c4397ab5b7bd377554269582910efa75dc6bfd5be",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          78,
+          27,
+          5
+        ],
+        "lookAt": [
+          215,
+          23,
+          -6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/approach-viaduct-rhythm.png",
+      "hash": "sha256:61d61ea90d6ede3006d9f6fbda2504e6add9eb1af0a373e77ec95faa8b1d2539",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -635,
+          47,
+          160
+        ],
+        "lookAt": [
+          -439,
+          8,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tete-road-join.png",
+      "hash": "sha256:12db8683be03fd61c464671269e84f68dde4c925f717e1d71043309867c7ab88",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -823,
+          31,
+          65
+        ],
+        "lookAt": [
+          -760,
+          11,
+          -0.5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/moatize-road-join.png",
+      "hash": "sha256:f98e2409efe0081c8761ce7c159b0cb99213a514df575010066b08eb09f70e32",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          827,
+          36,
+          -82
+        ],
+        "lookAt": [
+          757,
+          9,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/under-deck-and-haunches.png",
+      "hash": "sha256:32d2d56f7c2ade88e65d6af873c39bb74d9c3720144a2eabde792d268bc29018",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          530,
+          7,
+          -58
+        ],
+        "lookAt": [
+          389,
+          16,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/kassuende_bridge-skyline.png",
+      "hash": "sha256:56e5874aaee44a866b9ffcddde815fd21df64a3e2b1900bf99c5dd121dd4a3e1",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
         "position": [
           25,
           845,
@@ -868,37 +1087,378 @@
           7,
           -2
         ],
-        "fov": 62,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/kassuende_bridge-district.png",
+      "hash": "sha256:392bd8dd84a44701d6d99172c5c6b7f46ab2a615742e68cff2cb038f030a6e33",
       "state": {
         "assetId": "molen.worldgen.structure.kassuende_bridge",
         "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-        "lodHash": "sha256:eb264310e9651137716e658555792c9a46af4c7f91a977ae7d5383382ded1ef4",
-        "level": "closeup",
-        "placementId": "kassuende.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 169957,
-        "visibleMemberDraws": {
-          "kassuende.bridge": 3
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          25,
+          845,
+          400
+        ],
+        "lookAt": [
+          0,
+          7,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/kassuende_bridge-street.png",
+      "hash": "sha256:22d6d0d6f2516d9733f1d154c2c727fc3c865a2d49b36f33632883331b0d75df",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:d06b1a92f0642bd7b559270b3b23a0679a9924fd36c8c39ad62e56338b3dbf60",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 135196,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          25,
+          845,
+          400
+        ],
+        "lookAt": [
+          0,
+          7,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/kassuende_bridge-closeup.png",
+      "hash": "sha256:6e0a6181ee55c09d695109f0ce81cd6165252884b4bcfac9cd3fe9cf58f9b0c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          25,
+          845,
+          400
+        ],
+        "lookAt": [
+          0,
+          7,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:42abfa4ff9449d5d3111e9bc833f8f643e82d84e82025be6e86bdbc6cf6e821c",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:7926e70e05ea198013073a3be40e8cba3aca3f9b1aa5b62a7d8c8a8b328cc840",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122442,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:0e66322dcbe3c167243d200e3a75f523d1948cdaa8ab4781221342eb63532e37",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:1cab5a5ac6cf7e3927e311ffb25b456f336ba615c9a3ef4e933b519fed779dae",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 124738,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:792c60391da93ec0555282f9e94ecd81c1d2d5c20113143d1b29c41991a0947f",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:d06b1a92f0642bd7b559270b3b23a0679a9924fd36c8c39ad62e56338b3dbf60",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 135196,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:c3edc668633e270274cd235bac10ec143c254f266a7494a12dcac77fda57b12e",
+      "state": {
+        "assetId": "molen.worldgen.structure.kassuende_bridge",
+        "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
+        "lodHash": "sha256:4635c5892af38f2c25927352ca88012a865a255844cbddb95e60db0aff2dd324",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145968,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/kt/ktp/kassuende_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          69,
+          168
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The approach viaducts, the deeper haunched river spans, the shallow crest and the red parapets read at all four levels. Near tiers add open rails, curved lamp arms and sidewalk and expansion joint details."
+  "errors": []
 }

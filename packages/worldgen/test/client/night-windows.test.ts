@@ -1,5 +1,9 @@
 import { NIGHT_SCHEDULE_CLASSES } from '@bendyline/molen-client';
-import { isUploadOnly } from '@bendyline/molen-client/instancing';
+import {
+  isUploadOnly,
+  isUploadReleased,
+  releaseRecoverable,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { BuildingDetailBudget } from '../../src/client/building-detail';
@@ -21,6 +25,7 @@ import { buffersToObject3D, disposeWorldgenObject } from '../../src/client/uploa
 import { prepareBuildingCells } from '../../src/kernel/building-cells';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 import { NIGHT_ROWS } from '../../src/kernel/types';
+import { FakeBuffers } from '../helpers/fake-buffers';
 
 function windows() {
   const builder = new MeshBufferBuilder();
@@ -89,7 +94,7 @@ describe('night window layers', () => {
     camera.updateMatrixWorld();
     lod.update(camera);
     expect(lod.getCurrentLevel()).toBe(0);
-    expect(lod.userData.walkCollisionLevel).toBe(0);
+    expect(lod.userData.walkCollisionLevel).toBe(1);
     expect(buildings.update(0, 0, 0, root).size).toBe(0);
     expect(local.children).toHaveLength(0);
     buildings.update(1, 1, 10, root);
@@ -123,6 +128,62 @@ describe('night window layers', () => {
     expect(buildings.stats().windowCells).toBe(0);
     expect(buildings.stats().litCells).toBe(0);
     expect(disposed).toHaveBeenCalledTimes(1);
+    materials.dispose?.();
+    night.dispose();
+  });
+
+  it('builds lights again from arrays the page gave up, and gives them up again', () => {
+    const materials = createVertexColorMaterialSet();
+    const night = new NightWindowLighting();
+    materials.nightWindows = night;
+    const buildings = new BuildingDetailBudget({ lights: 'always' });
+    const root = createBuildingDetailLod(windows(), materials, materials.materialFor('wall', ''), {
+      buildings,
+      viewportHeight: 1080,
+      maxPixelError: 1,
+      fadeMilliseconds: 0,
+    });
+    root.updateMatrixWorld(true);
+    const lod = root.children.find((child) => child.position.z === 0) as THREE.LOD;
+    const [near, plain, structural] = lod.levels.map((level) => level.object as THREE.Mesh);
+    if (!near || !plain || !structural) throw new Error('expected three levels');
+    const arrays = (mesh: THREE.Mesh): string => {
+      const { attributes, index } = mesh.geometry;
+      return JSON.stringify([
+        ...Object.values(attributes).map((attribute) => [...attribute.array]),
+        [...(index?.array ?? [])],
+      ]);
+    };
+    const first = near.children[0] as THREE.Mesh;
+    const lit = arrays(first);
+    const triangles = [...(plain.geometry.index?.array ?? [])];
+    const gl = new FakeBuffers();
+    gl.prepare(root);
+    // Uploaded, the lights, the normals and the index nothing collides with are the GPU's alone.
+    expect(first.geometry.index?.array.length).toBe(0);
+    expect(first.geometry.getAttribute('position').array.length).toBe(0);
+    expect(plain.geometry.getAttribute('normal').array.length).toBe(0);
+    expect(structural.geometry.index?.array.length).toBe(0);
+    expect([...(plain.geometry.index?.array ?? [])]).toEqual(triangles);
+    expect(releaseRecoverable(plain.geometry).freed).toBeGreaterThan(0);
+    expect(isUploadReleased(plain.geometry.getAttribute('position'))).toBe(true);
+
+    // Memory pressure lets the lights of a cell away from the camera go, then they come back.
+    const camera = new THREE.PerspectiveCamera(60);
+    camera.position.copy(lod.position).add(new THREE.Vector3(0, 0, 300));
+    camera.updateMatrixWorld();
+    buildings.update(1, 1, 0, root);
+    buildings.update(1, 1, 300, root);
+    lod.update(camera);
+    expect(lod.getCurrentLevel()).toBe(1);
+    buildings.update(1, 1, 320, root);
+    expect(near.children).toHaveLength(0);
+    buildings.update(0.5, 1, 400, root);
+    buildings.update(0.5, 1, 2500, root);
+    buildings.update(0.5, 1, 2600, root);
+    expect(arrays(near.children[0] as THREE.Mesh)).toBe(lit);
+    expect(gl.reads).toBeGreaterThan(0);
+    expect(isUploadReleased(plain.geometry.getAttribute('position'))).toBe(true);
     materials.dispose?.();
     night.dispose();
   });
@@ -818,7 +879,9 @@ describe('night window layers', () => {
     // Only the shader reads the night attributes again; positions stay for bounds.
     for (const name of [NIGHT_CELL_ATTRIBUTE, NIGHT_PANE_ATTRIBUTE, NIGHT_TINT_ATTRIBUTE])
       expect(isUploadOnly(geometry.getAttribute(name))).toBe(true);
-    expect(isUploadOnly(position)).toBe(false);
+    // Its positions and index too: nothing collides with light.
+    expect(isUploadOnly(position)).toBe(true);
+    expect(isUploadOnly(geometry.index as object)).toBe(true);
     expect(geometry.boundingSphere?.radius).toBeGreaterThan(0);
     // Once a shell's UVs have been let go, it has nothing to cut cells from.
     const released = source.clone();

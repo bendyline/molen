@@ -1,6 +1,7 @@
 /** West office and hotel tower behind the lower Meieki-dori retail and bus-terminal wing. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
@@ -137,6 +138,6 @@ function gateTower(out, tier) {
   lowerWing(out, tier);
 }
 
-export const buildMaster = (out) => gateTower(out, 'master');
-export const buildDistrict = (out) => gateTower(out, 'district');
-export const buildSkyline = (out) => gateTower(out, 'skyline');
+export const buildMaster = layered((out) => gateTower(out, 'master'));
+export const buildDistrict = layered((out) => gateTower(out, 'district'));
+export const buildSkyline = layered((out) => gateTower(out, 'skyline'));

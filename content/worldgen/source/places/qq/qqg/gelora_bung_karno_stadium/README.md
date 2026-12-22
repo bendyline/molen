@@ -16,4 +16,4 @@ The sports surface is vertically estimated from ground outside the southern peri
 
 The field markings, photovoltaic panels and seating are represented in aggregate. The scope is the named main stadium, excluding neighboring Gelora sports facilities and signage.
 
-Build: `node content/worldgen/source/places/qq/qqg/gelora_bung_karno_stadium/models/generate-gelora-bung-karno-stadium.mjs`. Add `--check` to verify exact regeneration. 27388 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/qq/qqg/gelora_bung_karno_stadium/models/generate-gelora-bung-karno-stadium.mjs`. Add `--check` to verify exact regeneration. 31256 triangles; 5 materials; no embedded photographs.

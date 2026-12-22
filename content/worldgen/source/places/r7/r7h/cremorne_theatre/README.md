@@ -20,4 +20,4 @@ Exact archival site coordinate retained as approximate anchor with about30m unce
 
 Independent96m129x129at0.75m modern terrain, fixed approach[9,18], provider9.7675m, full relative[-2.6316,4.0578]. Raw tile/grid/PNG unchanged without fitting/flattening/clipping. Oversamples4.24m output pixels/coarser DEM; current gallery grading differs from1934, precise historic foot/threshold/host contact unknown. replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cremorne_theatre`. Add `--check` to verify exact regeneration. 11768 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cremorne_theatre`. Add `--check` to verify exact regeneration. 13461 triangles; 6 materials; no embedded photographs.

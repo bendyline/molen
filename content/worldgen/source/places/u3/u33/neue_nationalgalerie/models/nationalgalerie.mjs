@@ -1,6 +1,7 @@
 /** Mies's measured steel roof and glass hall over the stepped Kulturforum terrace. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   granite: { graph: 'stone_granite', slot: 'foundation', roughness: 0.89, metallic: 0 },
@@ -227,6 +228,6 @@ function nationalgalerie(out, level) {
   hall(out, level);
 }
 
-export const buildMaster = (out) => nationalgalerie(out, 'master');
-export const buildDistrict = (out) => nationalgalerie(out, 'district');
-export const buildSkyline = (out) => nationalgalerie(out, 'skyline');
+export const buildMaster = layered((out) => nationalgalerie(out, 'master'));
+export const buildDistrict = layered((out) => nationalgalerie(out, 'district'));
+export const buildSkyline = layered((out) => nationalgalerie(out, 'skyline'));

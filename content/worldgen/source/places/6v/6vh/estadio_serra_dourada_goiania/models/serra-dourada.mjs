@@ -7,6 +7,7 @@ import {
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { courts, pitchFloor, pitchIndices, rim } from './site-outline.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   podium: { slot: 'foundation', graph: 'stone_granite', roughness: 0.91 },
@@ -301,7 +302,7 @@ function build(out, tier) {
   canopy(out, tier);
   towers(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildMaster = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['apron'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['apron'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['apron'] });
+export const buildMaster = outward((out) => build(out, 3), { ground: ['apron'] });

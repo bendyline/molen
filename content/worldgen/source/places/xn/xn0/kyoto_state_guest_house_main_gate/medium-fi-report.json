@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-    "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8"
+    "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54"
   },
-  "sourceHash": "sha256:17351d930be3b0b30bc4f2399f6335208c1aedc418ad6b2475e26628cff577a6",
-  "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d882db8b5d2375d8bd58d11cdeb1e0804fe5cfe94004ce5dd81eb5d6ad7837bd",
+  "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
-      "bytes": 75840,
-      "gzipBytes": 13625,
-      "triangles": 890,
-      "cpuBytes": 69636,
-      "gpuBytes": 69636,
+      "hash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
+      "bytes": 84568,
+      "gzipBytes": 15201,
+      "triangles": 1000,
+      "cpuBytes": 78360,
+      "gpuBytes": 78360,
       "errorMeters": 0.43,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
-      "bytes": 161372,
-      "gzipBytes": 26120,
-      "triangles": 1986,
-      "cpuBytes": 155124,
-      "gpuBytes": 155124,
+      "hash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
+      "bytes": 169320,
+      "gzipBytes": 27619,
+      "triangles": 2086,
+      "cpuBytes": 163068,
+      "gpuBytes": 163068,
       "errorMeters": 0.18,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4b8413471805b1708e0015d59d2e51c4cbfc7f6f42764dab7a9502496842b1f4",
-      "bytes": 330744,
-      "gzipBytes": 52733,
-      "triangles": 4142,
-      "cpuBytes": 323292,
-      "gpuBytes": 323292,
+      "hash": "sha256:65d6a3d801a94741f7e40a9dd56d4a02fdd76cb36fb5c481587e1359943db537",
+      "bytes": 340100,
+      "gzipBytes": 54567,
+      "triangles": 4260,
+      "cpuBytes": 332640,
+      "gpuBytes": 332640,
       "errorMeters": 0.08,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
-      "bytes": 489868,
-      "gzipBytes": 83214,
-      "triangles": 6182,
-      "cpuBytes": 482412,
-      "gpuBytes": 482412,
+      "hash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
+      "bytes": 499060,
+      "gzipBytes": 84962,
+      "triangles": 6298,
+      "cpuBytes": 491604,
+      "gpuBytes": 491604,
       "errorMeters": 0.033,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:58955c33fe5f52a4091158362b17bc6ffea18bbc5f3d6227a031b07b56ffd79b",
+      "hash": "sha256:5883b4194ca6bcce6f16232d441c116d3468512ee1797002d0930b6eb6c67128",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a4996037f575a70dda4da60630aecf97017bb1ac63808792e42a94aee288e230",
+      "hash": "sha256:b68514887111cf04b109f814d2a9fd8ad7d2f79eff03b3db3c5932076a7b1108",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:11b1e9ae961fbb529d690627629b20ed948f476f0fbcb35b8c496eb0372c7262",
+      "hash": "sha256:4961776bffafe0a8349c6b47277b31ada962f7ced28eef1ace4caf1055a1a132",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:66e1c9fba5960820879113c4c8c7769ee15e134f3c0e33395387fb7448591061",
+      "hash": "sha256:65bc1310d6ec5c99f6cafa6473254780a1d47a73819bd7aef3e977c4e35d0721",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:159bcdf68eff0d6dedc088915bd5c233a69835024a49204724c0470695371f7c",
+      "hash": "sha256:2da3762f93e3e0f5bb08df42b2e18ac077a204a3a98de967b7dcdb67eb1acda9",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1712979f761430447ab65bf52464432aa7b30cc36dd1dec7b6fe4c26fd5a7531",
+      "hash": "sha256:008bc0627a45ac88ac9d1823c4ddbc639b41a3a442fb79ac561b5743d7ae0ca9",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f33b0681ef162d7904b6ce7cad31ef50b170f83d07a896ef573330a10a16976a",
+      "hash": "sha256:bd7c0a30bebc3e4554a6387dfa88e40367e1da2c958ecc63046fed5341ca9b2d",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a86458d7cc246253058039f3ba0d5bcc47f65594949a03099f929d033bb2711d",
+      "hash": "sha256:ee2fb504cc8c560d7f59ead98871d1513af1cda05bf7c516a73e111ed20d06b2",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:90c2cd6c22ea546c882a1148658dae3f90d10ee481851ff96ae37b448d38509f",
+      "hash": "sha256:ac0749585e6b301186dc6134c7bf262a01032eb49a55c2f835a31ab55869cd35",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:52ce1fc7f50d4f3ad40fe1c34a7b21a81424e5135c3f26ea1e763c90e54354a7",
+      "hash": "sha256:883cb522662ff019906559143377721bb466540050a75aa511ec140e3e0501e4",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:12322e8ed0bcba490a0c24d845f0ce9ed6b681dea13bb68c7cc31ff015675a3c",
+      "hash": "sha256:e82a049c99e05a9e97199a413fae503b9488b8fc5588cdd56678a7491cae46d5",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3557670417756a2b76fe5c739532ddbf6897368ae861899daa9781e2f05e0327",
+      "hash": "sha256:6048c30bba6f29b433443b9fa6a668c2d8739ad0fb0cd71104ef0276670ac736",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ed41d8d1372b7e3b4cb3c5566ba758c81619ac84d1447e9aa258f3444765211a",
+      "hash": "sha256:0e45741bf8b767caf279b3abbda2249ad563bde332836555617aa115fef9a9a7",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33660,
+        "triangles": 33770,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/formal-front-and-tiled-eaves.png",
-      "hash": "sha256:e31161d12ff9f0f0d71f9d3f8175488748c48f215f59145010c77eebade9fb09",
+      "hash": "sha256:6ee673d40fba43f8e45e973ec724a8e66846e8693f51c03c9238731039f06efe",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lattice-doors-and-rafter-ends.png",
-      "hash": "sha256:dbb0dd684f70565fad3d3e2055686573c93af8d1ffe852245ad86e679603c9d1",
+      "hash": "sha256:398e250c7fe8690db7a0d313ebce5ddff190902a5ab09c650b93d964fdcdd48d",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/apron-and-plaster-wall-returns.png",
-      "hash": "sha256:d98210d838dd496876183efc2be1117d66c47ed546f76dfed94dda149944a640",
+      "hash": "sha256:ee453ec7d17dc5c060ead5b1781807713f80eb48d8e5d308d9c22284cd42348f",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kyoto-state-guest-house-main-gate-skyline.png",
-      "hash": "sha256:7d49e7427ca5c4c0ce495c2d864713c564c34cba33db808ce13d414a8a7f9028",
+      "hash": "sha256:af5c363140f1e467c83ca14e2dceac79faf246979ad98735f8abf4270adfc9f5",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kyoto-state-guest-house-main-gate-district.png",
-      "hash": "sha256:c2e51e3f670af17ecf73feb95fda951b55441312212154fc0fc7901ef90a8c96",
+      "hash": "sha256:d59a6bd31bc21989fcb7b1985de8cffae9eae06de818b15ef0b92d5f63487321",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kyoto-state-guest-house-main-gate-street.png",
-      "hash": "sha256:62b68ee4355a7d28caa1d8d3bea9a528bf4f73a66aa23bdb107fd05b30147e56",
+      "hash": "sha256:9fa873699917cb8a9388a7ca412fce72fd0a87a43e47830a593840b9d102f18a",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:4b8413471805b1708e0015d59d2e51c4cbfc7f6f42764dab7a9502496842b1f4",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:65d6a3d801a94741f7e40a9dd56d4a02fdd76cb36fb5c481587e1359943db537",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43152,
+        "triangles": 43270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kyoto-state-guest-house-main-gate-closeup.png",
-      "hash": "sha256:9bdcaeee8f3bce672906a0988de22ce24e8c741bd0da43838236d731188c4c8f",
+      "hash": "sha256:ca1a73977d6a04aad1ff5b7cd4345af573bc67cbab2b1e080d28cfb0115df5f8",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a4bfe7e39338529ca8f5445085860a9364de5e55732683fbaeb4b966134ecf9f",
+      "hash": "sha256:2d7c2ae8ba99c396107ea2788475e223b4aed8460a089ea6b3ffab93f11bcdda",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:7360174c197fe1336789f8e7dd3ccdc986b7d5f225bf4798deebe1e702988c49",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:3c9bb59c0af8aace7374f38596741458079fd047b67c255f19993f8f3e1996c2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39900,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1712979f761430447ab65bf52464432aa7b30cc36dd1dec7b6fe4c26fd5a7531",
+      "hash": "sha256:008bc0627a45ac88ac9d1823c4ddbc639b41a3a442fb79ac561b5743d7ae0ca9",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:52d507cbf321a8688d43b21f1cd75d4581c08658158d1a95ab3ff05300b45368",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:008eba3e36dedabbc97119fb8368ada547d5004ef909f7f9379fce27177199a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40996,
+        "triangles": 41096,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7a8034ee1e6870d37e4177842dd1dd8343650001558fcd535a74a40baa1b72a5",
+      "hash": "sha256:0b210ea361a2fc28c3e0eebda519cec0610e9cabfcc99f69ae0f758a3fb09e0e",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:4b8413471805b1708e0015d59d2e51c4cbfc7f6f42764dab7a9502496842b1f4",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:65d6a3d801a94741f7e40a9dd56d4a02fdd76cb36fb5c481587e1359943db537",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43152,
+        "triangles": 43270,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a7dd72b04ccff09c97ae66ee283cb8f90bd7aba32b904f86ba611c064c225308",
+      "hash": "sha256:5a730d3d56ab377eae84c9fc56bb02262ea4ab64aae3d3ffbb87c4b11f99e8d9",
       "state": {
         "assetId": "molen.worldgen.structure.kyoto_state_guest_house_main_gate",
-        "runtimeHash": "sha256:7a7fa34f463524ba4b55b112509cd2c7c06db746c660690ef116efd97b8f3aa8",
-        "lodHash": "sha256:dc3420e639e80ae2601157dfa6e3624c5117dd23eac3fc27d81e69ab0c530656",
+        "runtimeHash": "sha256:d28d9068ba3b2cb92e9239f6407e8401ea3e28a4eb9c4676e2c941be43022a54",
+        "lodHash": "sha256:c8a1298c79a26cd2d9a06ab097f14c933c3f5229f0f7da16512bf196317b6663",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45192,
+        "triangles": 45308,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

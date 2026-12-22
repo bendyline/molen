@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { default: earcut } = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -628,9 +629,9 @@ function buildLevel(out, level) {
     if (s.modern) terrace(local, s, d);
   }
 }
-export const buildSkyline = (out) => buildLevel(out, 'skyline');
-export const buildDistrict = (out) => buildLevel(out, 'district');
-export const buildStreet = (out) => buildLevel(out, 'street');
-export const buildCloseup = (out) => buildLevel(out, 'closeup');
-export const buildMaster = (out) => buildLevel(out, 'master');
+export const buildSkyline = outward((out) => buildLevel(out, 'skyline'), { ground: ['rock'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildLevel(out, 'district'), { ground: ['rock'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildLevel(out, 'street'), { ground: ['rock'], maxTriangles: 16000 });
+export const buildCloseup = outward((out) => buildLevel(out, 'closeup'), { ground: ['rock'], maxTriangles: 64000 });
+export const buildMaster = outward((out) => buildLevel(out, 'master'), { ground: ['rock'] });
 export const buildTowerLevel = buildLevel;

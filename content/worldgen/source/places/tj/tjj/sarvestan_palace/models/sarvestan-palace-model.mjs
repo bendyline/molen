@@ -12,6 +12,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   footing: surface('foundation', 'stone_sandstone_raw'),
@@ -392,7 +393,7 @@ const palace = pavilion(
       { name: 'small-domes-and-flank', position: [-21, 19, -39], lookAt: [-3, 4, -7] },
     ],
   },
-  draw,
+  outward(draw),
 );
 export const { skyline, district, street, closeup } = palace;
 export const model = { ...palace.model, category: 'palace' };

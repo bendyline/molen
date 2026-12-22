@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   W = P.workingFrame,
@@ -114,7 +115,8 @@ function sides(o, k, r, y0, y1, inward = false) {
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length],
-      n = [b[1] - a[1], 0, a[0] - b[0]].map((v) => v * (inward ? -1 : 1));
+      L = Math.hypot(b[0] - a[0], b[1] - a[1]) * (inward ? -1 : 1),
+      n = [(b[1] - a[1]) / L, 0, (a[0] - b[0]) / L];
     face(o, k, [point(a, y0), point(b, y0), point(b, y1), point(a, y1)], n);
   }
 }
@@ -449,10 +451,10 @@ export function buildHouse(o, _frame, lod = 3) {
     },
   );
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = layered((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = layered((o, f) => buildHouse(o, f, 1)),
+  houseStreet = layered((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = layered((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/d9/d9b/yellow_house_venezuela',
   front = local([0, W.frontLengthMeters * 0.5]),
   entrance = local(P.entrance.workingCenter),
@@ -470,7 +472,7 @@ export const houseModel = {
   category: 'palace',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: layered(buildHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildKazarma } from './kazarma-bridge-model.mjs';
 import { kazarmaPhotographedOutlines } from './kazarma-masonry.mjs';
+import { outward } from './outward-faces.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 export const kazarmaBrowserSurfaces = {
@@ -182,13 +183,13 @@ function coreThreshold(out, flat) {
       flat,
     );
 }
-export const buildKazarmaSkyline = (out) => build(out, 1, true);
-export const buildKazarmaDistrict = (out) => build(out, 2);
-export const buildKazarmaStreet = (out) => build(out, 3);
-export const buildKazarmaCloseup = (out) => build(out, 4);
+export const buildKazarmaSkyline = outward((out) => build(out, 1, true));
+export const buildKazarmaDistrict = outward((out) => build(out, 2));
+export const buildKazarmaStreet = outward((out) => build(out, 3));
+export const buildKazarmaCloseup = outward((out) => build(out, 4));
 
 /** Correct hidden core winding and close the crown bedding behind the face stones. */
-export function buildKazarmaCurrent(out) {
+export const buildKazarmaCurrent = outward(function buildKazarmaCurrent(out) {
   let corePhase = true;
   buildKazarma({
     addTriangle(slot, ref, points, normal, uv, color) {
@@ -235,4 +236,4 @@ export function buildKazarmaCurrent(out) {
       stone,
       false,
     );
-}
+});

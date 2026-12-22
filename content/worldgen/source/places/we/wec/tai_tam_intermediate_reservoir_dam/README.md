@@ -12,4 +12,4 @@ The published reservoir full water elevation of 58.17 m HKPD was used as the app
 
 The basin edge, depth and guardrails are interpreted from the local grade and written records. No dated water surface is represented. The valve house and its access bridge are reserved for the independent valve-house model.
 
-Build: `node content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/models/generate-tai-tam-intermediate-reservoir-dam.mjs`. Add `--check` to verify exact regeneration. 1320 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/models/generate-tai-tam-intermediate-reservoir-dam.mjs`. Add `--check` to verify exact regeneration. 1340 triangles; 5 materials; no embedded photographs.

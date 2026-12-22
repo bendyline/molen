@@ -11,6 +11,8 @@ import {
   roundArch,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (key) => JSON.parse(readFileSync(new URL(`../${key}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -278,7 +280,6 @@ function courtyard(out, level) {
         quad4(
           out,
           'stone',
-          face,
           face.P(u + ax, spring + ay, 0.19),
           face.P(u + bx, spring + by, 0.19),
           face.P(u + bx, 3.58, 0.19),
@@ -379,10 +380,10 @@ function build(sink, level) {
   courtyard(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }));
+export const district = layered(outward((out) => build(out, 1)));
+export const street = layered(outward((out) => build(out, 2)));
+export const closeup = layered(outward((out) => build(out, 3)));
 
 const recipe = 'duwisib-castle-model.mjs';
 const camera = [-34, 17, 48];

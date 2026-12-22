@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { masonry } from './site-masonry.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick_longformat', roughness: 0.93, metallic: 0 },
@@ -887,7 +888,7 @@ export function buildDomusAurea(out, tier) {
   landingRoom(out, [endOf(west.at(-1), true), northGallery, endOf(east[0], false)], detail);
 }
 
-export const buildSkyline = (out) => buildDomusAurea(out, 'skyline');
-export const buildDistrict = (out) => buildDomusAurea(out, 'district');
-export const buildStreet = (out) => buildDomusAurea(out, 'street');
-export const buildCloseup = (out) => buildDomusAurea(out, 'closeup');
+export const buildSkyline = outwardFaces((out) => buildDomusAurea(out, 'skyline'), { grade: -2 });
+export const buildDistrict = outwardFaces((out) => buildDomusAurea(out, 'district'), { grade: -2 });
+export const buildStreet = outwardFaces((out) => buildDomusAurea(out, 'street'), { grade: -2 });
+export const buildCloseup = outwardFaces((out) => buildDomusAurea(out, 'closeup'), { grade: -2 });

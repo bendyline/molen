@@ -1,31 +1,369 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.kassuende_bridge",
-  "inputHash": "sha256:857dc0376e1f55b5bf00219777e738465a636e7412751fec33f3d005705dab4f",
+  "inputHash": "sha256:e7c3b569542c4122a7fe4fdc6deff3696142563391b2719860dab2717a465a90",
   "sourceHash": "sha256:dd163dbbdc3bc19d20c7048f2a44b54e9cddc1579cc08ecb60def9cb00761f95",
   "runtimeHash": "sha256:9f1cef8aab934df9344be77ac0fd82b692413eadc1ab3be24e2e1c7ac1acf3d7",
-  "fixtureHash": "sha256:c226137c7b3f6852c4758c3156894d3c02dc0dce3abff40edd21d91be9ecb0bb",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:2a2ffe12f279c8609b4d79ef163a7983f8ec5bd0fbdc9156c3b9666506d5fbdd",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:63ff9ee721c4f0d40ba7436c6b06a831cea00590005f94aff905428df6b0af0d",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_boardformed": {
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
       "path": "materials/concrete_boardformed.matgraph.json",
       "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-kassuende-bridge.png",
-      "hash": "sha256:fcdce4b76572a694bfcf435a12f6eea301cbce674ceaf5ffff56435d93d74fc5",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:5ac20ccaa0c502943d2376bf4fa07c58ea946ef9111c0103c0585bb29150cfc8",
       "camera": {
-        "name": "detail-cantilever-spans-and-piers",
+        "name": "angle-0",
+        "angle": 0.6
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:bffa805b015e34726b9face8ade46b2ff6faabd3c1d43ba1ed9740004312c330",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:622412017d3bd06d5e4e6f9943dfcac9b28a49f6f4436a0721624bf7ce81f15d",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:72579871b0ecd7c8b657a66ccfc803328dc2894d573799c92108c70565e53a9a",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/cantilever-spans-and-piers.png",
+      "hash": "sha256:f85110bfb3dc17f7897a6606d3a174eae33dc39656e1ce3be7bf5ea619731eb4",
+      "camera": {
+        "name": "cantilever-spans-and-piers",
         "position": [
           426,
           69,
@@ -36,27 +374,642 @@
           12,
           -5
         ],
-        "fov": 60,
-        "detail": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
+        "fov": 60
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
         "placementId": "kassuende.bridge",
-        "visibleDraws": 3
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/red-parapets-and-lamps.png",
+      "hash": "sha256:24e2fd5549ed9b22da3b9326acb168d968904e9a7c25cbcc57d826e69ab010df",
+      "camera": {
+        "name": "red-parapets-and-lamps",
+        "position": [
+          78,
+          27,
+          5
+        ],
+        "lookAt": [
+          215,
+          23,
+          -6
+        ],
+        "fov": 58
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/approach-viaduct-rhythm.png",
+      "hash": "sha256:8109c60c909bb5bcd9744b629ea7ca3271a14b7fe16b1571c1f3a05a9804280c",
+      "camera": {
+        "name": "approach-viaduct-rhythm",
+        "position": [
+          -635,
+          47,
+          160
+        ],
+        "lookAt": [
+          -439,
+          8,
+          -4
+        ],
+        "fov": 61
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/tete-road-join.png",
+      "hash": "sha256:5fcc685ff06e2d60f64c2dbfd42df6587ea30a0e1de0c339504b16b1b90e6975",
+      "camera": {
+        "name": "tete-road-join",
+        "position": [
+          -823,
+          31,
+          65
+        ],
+        "lookAt": [
+          -760,
+          11,
+          -0.5
+        ],
+        "fov": 58
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/moatize-road-join.png",
+      "hash": "sha256:80ad9297fe09390f85f3470b5bf6f2c79acbc05ba7a7322ffe120ecbd99f9f4d",
+      "camera": {
+        "name": "moatize-road-join",
+        "position": [
+          827,
+          36,
+          -82
+        ],
+        "lookAt": [
+          757,
+          9,
+          0
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/under-deck-and-haunches.png",
+      "hash": "sha256:ff2c8456da20432d613f24f44b572183965aae1058edfdb55d55085471cf0328",
+      "camera": {
+        "name": "under-deck-and-haunches",
+        "position": [
+          530,
+          7,
+          -58
+        ],
+        "lookAt": [
+          389,
+          16,
+          -5
+        ],
+        "fov": 66
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 37242
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:e04b597b26f27d023dcc990e74ecb39ee0655dcd6a021973011568c2fbdfd4e9",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kassuende_bridge",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kassuende.bridge",
+        "position": [
+          -776.1823924807832,
+          0,
+          -776.060436624568
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 37240,
+        "bounds": {
+          "min": [
+            -758.2148765353486,
+            117.70671081542969,
+            -296.3378414097242
+          ],
+          "max": [
+            757.8536182614043,
+            155.1842498779297,
+            296.19932900043204
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -758.2148774370178,
+            117.70671010017395,
+            -296.3378416487195
+          ],
+          "max": [
+            757.8536659410041,
+            155.1842498779297,
+            296.19935653844885
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "f4704129-2f52-439c-a366-e2f41daf3b30",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "74d2e080-3486-46a9-bcf9-98eb66fb3f5d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9ea90b80-8a1f-48b1-a9af-4a02ad679f86"
+        },
+        "loads": [
+          "molen.worldgen.structure.kassuende_bridge"
+        ],
+        "selectionBounds": [
+          33.60864368549389,
+          -16.20013916867568,
+          33.623161282446354,
+          -16.186197529195926
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kassuende.bridge"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 37242
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "notes": "Board-formed concrete, plain concrete and painted metal each resolve once per detail level."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

@@ -22,4 +22,4 @@ Independent terrain acquired before geometry; no flattening/model-fitted heights
 
 Chosen closed shutter omits performance interior/organ pipes; inset plain plaques omit actual text. Fine Corinthian/shell/flower forms are original abstractions. Closed-shutter/side appearance follows the verified creator-CC0 oblique; hidden rear facade and roof service details remain conservative interpretations of native mapped massing, not photographic replicas. Earlier CC/aerial/plan/report imagery is excluded.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=spreckels_organ_pavilion`. Add `--check` to verify exact regeneration. 57983 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=spreckels_organ_pavilion`. Add `--check` to verify exact regeneration. 65150 triangles; 7 materials; no embedded photographs.

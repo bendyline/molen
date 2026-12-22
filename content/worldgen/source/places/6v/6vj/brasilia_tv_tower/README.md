@@ -20,4 +20,4 @@ Lower detail levels reduce truss bays, supports curves, mullions and antenna fix
 
 Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 1.35 m and the access core to 0.8 m below the approach datum. These visualization depths follow the range of the independent bare-earth samples. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brasilia_tv_tower`. Add `--check` to verify exact regeneration. 13141 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brasilia_tv_tower`. Add `--check` to verify exact regeneration. 16566 triangles; 4 materials; no embedded photographs.

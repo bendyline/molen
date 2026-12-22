@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jeddah_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jeddah_tower",
-    "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8"
+    "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7"
   },
-  "sourceHash": "sha256:c480a78db5696d9b00b93781deccae6ea53780b83bb150bdc9c8c52cf3e008ff",
-  "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:b0e74b7fbb9fb1a59a71c22a5cefac904fcf404f8a98bbeca362adb1d980a0ef",
+  "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
-      "bytes": 65880,
-      "gzipBytes": 25020,
-      "triangles": 807,
-      "cpuBytes": 61004,
-      "gpuBytes": 61004,
+      "hash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
+      "bytes": 80476,
+      "gzipBytes": 31064,
+      "triangles": 1000,
+      "cpuBytes": 75592,
+      "gpuBytes": 75592,
       "errorMeters": 5.4,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
-      "bytes": 305240,
-      "gzipBytes": 91442,
-      "triangles": 3927,
-      "cpuBytes": 300332,
-      "gpuBytes": 300332,
+      "hash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
+      "bytes": 308828,
+      "gzipBytes": 101178,
+      "triangles": 4000,
+      "cpuBytes": 303904,
+      "gpuBytes": 303904,
       "errorMeters": 3.1,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:910af5e181cafb78684dfc45ae4181fe1748466a2d9e621e759ee54a322aea34",
-      "bytes": 1170916,
-      "gzipBytes": 390011,
-      "triangles": 15241,
-      "cpuBytes": 1165976,
-      "gpuBytes": 1165976,
+      "hash": "sha256:ad12edee3facd1dca1999d9dfbf613cb184f1751b5c20d619fa54105984998b9",
+      "bytes": 1219188,
+      "gzipBytes": 422114,
+      "triangles": 16000,
+      "cpuBytes": 1214232,
+      "gpuBytes": 1214232,
       "errorMeters": 0.83,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
-      "bytes": 2236148,
-      "gzipBytes": 761396,
-      "triangles": 29037,
-      "cpuBytes": 2231192,
-      "gpuBytes": 2231192,
+      "hash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
+      "bytes": 2447284,
+      "gzipBytes": 867545,
+      "triangles": 31943,
+      "cpuBytes": 2442308,
+      "gpuBytes": 2442308,
       "errorMeters": 0.13,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7e92f2f4377498ba2229482f39e300775e3d65dde8e238485f862ca124ef52b5",
+      "hash": "sha256:c5be585d735f39d6c755932a49962579a262d2a64add46387e956992298a2796",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 68015,
+        "triangles": 70921,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f84e6ee22f9ef2188b3c759ec0b88528633e3f00c48ca1704d80b6fc3f0f7ffa",
+      "hash": "sha256:b19c041abdbdd1c7ad0e65289955bced9dbbb9c07f91d3c6d007838a7be05dd9",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 68015,
+        "triangles": 70921,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:83db875c5853bf1a616f72194614314e564291f61af1063e0fb97059efe710de",
+      "hash": "sha256:f32eb8ba7aa15fc05202578cff437292326c90549fc6126e8b52c647e522a4e3",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 68015,
+        "triangles": 70921,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:847d329fde8c97af5a8e2d7dd757725b259d5e3526f307a5e406530a8eb9c8b5",
+      "hash": "sha256:c8584934620f1b1c1ff43853ce16954a19baf392db295b5139e4df17b265e5d1",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 68015,
+        "triangles": 70921,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c533fe007b62d4bca2f7cfb6a8ef3fbf4ddfaaceb36ff963bf2733a885b4ef0d",
+      "hash": "sha256:ec658e91a7a3289ee89d47afc83140e2d1ce5ca8a35e114e4132068957791d96",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40489,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d976a59dee41a85940ae48e5bf93cd3eacaa994345847f1f814445a76e3427a4",
+      "hash": "sha256:72ab4313922a61c8f0abac1f23f83aaf48c0b00334272b638bb665a3f019c1bb",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40489,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:de55546a37f6aed646587db8960c883f0d028534d767004e63ba8958b58c4df0",
+      "hash": "sha256:43cb732be1707c26ea5b4b3f6b439f9f55d7e9348ba948fd95a079fdeec28b69",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 40489,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5517444f3cf0569d2918b23f3424ef616269b2ed11c3bc9b59a1fc1bad66776c",
+      "hash": "sha256:329b357e0ae3855264a1402b3c308b559947d5d4e0c2cded9f922e9cad2469c5",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40489,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ed44d61a51e8032322a7f76e86039a48178e813b3aa78de8474629291f37334d",
+      "hash": "sha256:036b3ff89de0de8b2d6236be2ef88eac5e024c8342a66f99acc52936af7183ca",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39817,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:03a40948db3b8defa796d9735687a01eb1736dbb7ed518aa9ec50cd1015e1abf",
+      "hash": "sha256:0f70ff49f08cca80bea9c7d15cc3957d4c444eef3be737c192b2318a72c1d845",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39817,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4b29f4ae9ee1cd858addb586cecc458da1363d99f38ac06db0fb14e525bf05c7",
+      "hash": "sha256:0a535a6484cfb61cba2913cab27c686e73817a219acd8b9d2ecad056806c9d24",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39817,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d05121ec236718132a66d7792b6d4707eec714145684a243e93bd3b581fee48c",
+      "hash": "sha256:f6f779f7f3deb970bba46795c26af0198b33121e7b2a8213074caa5e7ac011b8",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39817,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2d7480f15a838120b83fc937e417eab8a10b632155f4854002e6a1120c349e3d",
+      "hash": "sha256:51a9f94b0c5668b607834446ead2f717e37fb840a8f62970d2b665d4d02cae6f",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33577,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/grade-and-lower-curtain-wall.png",
-      "hash": "sha256:eb0b9990d89eaed0a9e52b34a2693c569d1f9093033c4b42f98525754ab7bf04",
+      "hash": "sha256:834f0b040fae85e59d228db9f33488be0eccff67fea6f1b3450e7fc1d7e033b2",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68047,
+        "triangles": 70953,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/exposed-decks-and-glazing.png",
-      "hash": "sha256:797fc259fd983b61736790809f9239273d2b50e78d2c73ed996f6b756ac66275",
+      "hash": "sha256:68155f4a3712aba34faf65dc27fdcc63da8e7816fc8ca2f7414afaf4215b1bdc",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68047,
+        "triangles": 70953,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/formwork-and-luffing-cranes.png",
-      "hash": "sha256:42b7c5fb5f45f77dcd491fd8254f271b803536af3840d7ca9103bdd512f9d1a7",
+      "hash": "sha256:ca10a7978f047bd44f8fba2355def22b3798d08e49ad4f4ccdafb03e500a8da3",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 68015,
+        "triangles": 70921,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-wing-plan.png",
-      "hash": "sha256:e4fc06052c83da4cda652e3799dbcf66157ec733f4d9b09f5930ba0b8488f090",
+      "hash": "sha256:cfdf7a20e741fbfdf72ff33c5af8830de4c9fb03c4df768df11e3c72f4136084",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68047,
+        "triangles": 70953,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-skyline.png",
-      "hash": "sha256:558ddfdb3d356abc3bfd58cadb03df716d0c02d59aac1f05d6f731f72f59a921",
+      "hash": "sha256:7c7ca78e437fc3c57c7accd60db991423de354dade28e81f9b1cd9a728e50938",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39817,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-district.png",
-      "hash": "sha256:9750d995fef0c845740bf62cb8cfba1529a36c3a4e94a912a9027ca0fa15472e",
+      "hash": "sha256:3535f3ce4e557aab317689d4159450a3f4d605b489fd03b53b8defe5273a5dd7",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42937,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-street.png",
-      "hash": "sha256:cab8466c4c1134bb334c5b1d518909ec55405fdddaf3a90d623e4ec70a75f167",
+      "hash": "sha256:812b13b8460cb3d506476f39f1e5bf0d3325864fa7edb41f6cb721ec597a702d",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:910af5e181cafb78684dfc45ae4181fe1748466a2d9e621e759ee54a322aea34",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:ad12edee3facd1dca1999d9dfbf613cb184f1751b5c20d619fa54105984998b9",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54251,
+        "triangles": 55010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-closeup.png",
-      "hash": "sha256:3ab58fcc587eda5197f718b9cf254690964518c087c9204b7799265cd93f3a2a",
+      "hash": "sha256:f14d81c67e86aefbcdea201c835165065abb34b22ca92df4925eec2d12292ef6",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68047,
+        "triangles": 70953,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9ee62467fa2761e96831d39989cc1c3ac822458aad8750146cf2f35baa7bdec0",
+      "hash": "sha256:6bbee3b053cef4b71c78d2f2528bcb97282673990b550489915b97f1430ad2d4",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:eb3c73600df2351b745f19c429210b5c3dc5ed2b75e8bcd7355da86b9313f9c2",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:6f3309c5a17dec08ff697f2747ee537b9cf396e0b0e1a38514ef51dfecb7b970",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39589,
+        "triangles": 39788,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d976a59dee41a85940ae48e5bf93cd3eacaa994345847f1f814445a76e3427a4",
+      "hash": "sha256:72ab4313922a61c8f0abac1f23f83aaf48c0b00334272b638bb665a3f019c1bb",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:0a7b1246bc7859ccb1263a912cf0bae86686b1ac1d68a521d577e538c2e25fb1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:b67704e4fecc225c5a56944aafc88ec317bb5bdbb2f392e9ff04cfa9ce8b2ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 40489,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c5a664ea9e5399a2d1be97dc04c8e1180e8b63060b694d6bf5901cea6b030913",
+      "hash": "sha256:1568f3720d12a6c93ded5216b9e12cc8191d92df88cb9a71a1b4bac122866df0",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:910af5e181cafb78684dfc45ae4181fe1748466a2d9e621e759ee54a322aea34",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:ad12edee3facd1dca1999d9dfbf613cb184f1751b5c20d619fa54105984998b9",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 47051,
+        "triangles": 47752,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1275,22 +1282,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b263f8bf8b5df8cd0da1a279bee814ffb8d9141de45735fa2735ee9cf48de17c",
+      "hash": "sha256:7468dd1ab690602237b06a7b5ecca4d9e910370c710104f77dd119a9a6445a8f",
       "state": {
         "assetId": "molen.worldgen.structure.jeddah_tower",
-        "runtimeHash": "sha256:4510544749ee318953eecfa339549daaee35d9ea6b39d3639398eee8500abfb8",
-        "lodHash": "sha256:591cecd2fbba66b20e9a030b2775106b8ae7b64f6adae7999faeb5d4e5156da1",
+        "runtimeHash": "sha256:de87f6b02cb1b41de456ed507fd9d606736961e4cfe2ea20d9a35bef101ab4c7",
+        "lodHash": "sha256:5a543919908aa40bfd15a6b0a9b352e01f174b26e345b023960e58706919add3",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68047,
+        "triangles": 70953,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sg/sgg/jeddah_tower/terrain-review.terrain.json",
@@ -1324,7 +1331,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

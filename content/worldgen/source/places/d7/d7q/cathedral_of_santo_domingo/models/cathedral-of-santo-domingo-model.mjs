@@ -15,6 +15,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { buildHistoricNorthPortal } from './north-portal.mjs';
 import { buildWestFront } from './west-front.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (filename) => JSON.parse(readFileSync(new URL('../' + filename, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -443,7 +444,8 @@ function chapelInteriors(out, lod) {
   const east = nave.east + 4.12;
   const half = surveys.aisleSpan / 2;
   const vaulted = floor + 10.51;
-  const westWall = transform(out, Math.PI / 2, [west, 0, nave.axisZ]);
+  // Just behind the dark panes of the west front's two arches, which stand 0.48 m into the facade.
+  const westWall = transform(out, Math.PI / 2, [westFront.x + 0.52, 0, nave.axisZ]);
   rect(westWall, 'stone', -half, half, floor, floor + 14.88, 0, tint.vault);
   const eastWall = transform(out, -Math.PI / 2, [east, 0, nave.axisZ]);
   rect(eastWall, 'stone', -half, half, floor, floor + 14.68, 0, tint.vault);
@@ -495,10 +497,10 @@ function build(out, lod) {
   }
 }
 
-export const cathedralSkyline = (out) => build(out, 0);
-export const cathedralDistrict = (out) => build(out, 1);
-export const cathedralStreet = (out) => build(out, 2);
-export const cathedralCloseup = (out) => build(out, 3);
+export const cathedralSkyline = outwardFaces((out) => build(out, 0), { maxTriangles: 1000 });
+export const cathedralDistrict = outwardFaces((out) => build(out, 1));
+export const cathedralStreet = outwardFaces((out) => build(out, 2));
+export const cathedralCloseup = outwardFaces((out) => build(out, 3));
 const camera = [-102, 53, -92],
   lookAt = [-4, 7, 5];
 const recipe = 'cathedral-of-santo-domingo-model.mjs';

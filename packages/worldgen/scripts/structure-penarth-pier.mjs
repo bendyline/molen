@@ -4,7 +4,12 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['wood'];
 
 const ref = 'palette:#ffffff',
   tau = 2 * Math.PI,
@@ -1157,12 +1162,31 @@ function build(o, d) {
   pier(o, d);
 }
 export const penarthPier = (o) => build(o, 3),
-  penarthPierStreet = (o) => {
-    pavilion(o, 1);
-    pier(o, 2);
-  },
-  penarthPierDistrict = (o) => coarse(o, 1),
-  penarthPierSkyline = (o) => coarse(o, 0);
+  penarthPierStreet = layered(
+    outward(
+      (o) => {
+        pavilion(o, 1);
+        pier(o, 2);
+      },
+      { grade: -4, open: ['green', 'iron', 'metal', 'seam'], maxTriangles: 16000 },
+    ),
+    { over: LAYERS },
+  ),
+  penarthPierDistrict = layered(
+    outward((o) => coarse(o, 1), {
+      grade: -4,
+      open: ['green', 'iron', 'metal', 'seam'],
+    }),
+    { over: LAYERS },
+  ),
+  penarthPierSkyline = layered(
+    outward((o) => coarse(o, 0), {
+      grade: -4,
+      open: ['green', 'iron', 'metal', 'seam'],
+      maxTriangles: 1000,
+    }),
+    { over: LAYERS },
+  );
 const surfaces = {
   railWhite: { slot: 'trim', graph: 'metal_painted', roughness: 0.86, metallic: 0.1 },
   railGreen: { slot: 'trim', graph: 'metal_painted', roughness: 0.86, metallic: 0.1 },
@@ -1220,7 +1244,9 @@ export const penarthPierModel = {
     { name: 'head-balustrade-detail', position: [140, 2.4, 15.5], lookAt: [140, 1.25, 10.9] },
   ],
   mediumFiContext: { scale: 2.0, cameraYaw: 0 },
-  build: penarthPier,
+  build: layered(outward(penarthPier, { grade: -4, open: ['green', 'iron', 'metal', 'seam'] }), {
+    over: LAYERS,
+  }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

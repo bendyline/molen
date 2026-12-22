@@ -14,7 +14,7 @@ const white = [0.87, 0.86, 0.8],
   black = [0.085, 0.105, 0.11],
   red = [0.64, 0.11, 0.07];
 const p = (r, y, a) => [Math.sin(a) * r, y, Math.cos(a) * r];
-function lanternGlass(out, y0, y1, r, frame, n = 16, diagonal = false) {
+export function lanternGlass(out, y0, y1, r, frame, n = 16, diagonal = false) {
   for (let i = 0; i < n; i++) {
     const a = (i * Math.PI * 2) / n,
       b = ((i + 1) * Math.PI * 2) / n,
@@ -32,7 +32,7 @@ function lanternGlass(out, y0, y1, r, frame, n = 16, diagonal = false) {
   for (const y of [y0, (y0 + y1) / 2, y1])
     ring(out, 'metal', y, r - 0.04, r + 0.04, 0.06, frame, 96);
 }
-function steps(
+export function steps(
   out,
   { count = 7, height = 1.4, run = 2.8, z = 3, width = 1.8, color = white, rail = red },
 ) {

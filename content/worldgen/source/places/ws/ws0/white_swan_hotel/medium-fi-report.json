@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.white_swan_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.white_swan_hotel",
-    "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95"
+    "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07"
   },
-  "sourceHash": "sha256:0d3b6ee7422672d6f3319882a740447890780e5d9ad7eb454150c0a390813ff3",
-  "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:ecdfbef3bde4a41fc3887ed5e14b8fa72bd09d49f98161256d2b2dc65912bb1c",
+  "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
-      "bytes": 76320,
-      "gzipBytes": 18353,
-      "triangles": 922,
-      "cpuBytes": 70080,
-      "gpuBytes": 70080,
+      "hash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
+      "bytes": 83444,
+      "gzipBytes": 20123,
+      "triangles": 999,
+      "cpuBytes": 77204,
+      "gpuBytes": 77204,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
-      "bytes": 293604,
-      "gzipBytes": 65096,
-      "triangles": 3722,
-      "cpuBytes": 287328,
-      "gpuBytes": 287328,
+      "hash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
+      "bytes": 317928,
+      "gzipBytes": 69884,
+      "triangles": 4000,
+      "cpuBytes": 311644,
+      "gpuBytes": 311644,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:87302ceb7fe4c55a65c4b6d2afb41a1809ca766be29ccb3bda8ba54654494c40",
-      "bytes": 546356,
-      "gzipBytes": 105551,
-      "triangles": 6956,
-      "cpuBytes": 538860,
-      "gpuBytes": 538860,
+      "hash": "sha256:94dc6f056893c7a702a968407a1546ffeffc9a2bf3de2d2872343612f66df19f",
+      "bytes": 782392,
+      "gzipBytes": 157648,
+      "triangles": 9988,
+      "cpuBytes": 774888,
+      "gpuBytes": 774888,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
-      "bytes": 1239700,
-      "gzipBytes": 233782,
-      "triangles": 15852,
-      "cpuBytes": 1232172,
-      "gpuBytes": 1232172,
+      "hash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
+      "bytes": 1854828,
+      "gzipBytes": 340382,
+      "triangles": 23744,
+      "cpuBytes": 1847280,
+      "gpuBytes": 1847280,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:62988c99ce7d5dc905b24d718ae53ac43c2b6de1447ab63980e04d41f79ae5a1",
+      "hash": "sha256:e92fa1eabc6fefdd8d5555700b24dc21000d3967d9b6898c9d5497804b6a674a",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:039df0197104ed133e2c81bc89a6be030271b83f1f5851e0052e48984212f256",
+      "hash": "sha256:848650fad1c518a47e6ee5d09c45d63aa248d0d0172b92ae3c52e34255a38e67",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:927a9c88070dec0e28b0477dffeb6dd6fd2d00bad80ceb9bda72ecff4d574eec",
+      "hash": "sha256:4a6f3dbd5199d385f032ca19dc6abc66e9297fc3c8bfff1d99f252de681bb0ac",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a2812bec6bdd25b71ef23214f5977f3978d421c035108cc09e511f33ae9b4b8e",
+      "hash": "sha256:4817a188e25c35c343bedca728b076e0ede73e45d162a277e24f42dc6a9c0401",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1748a03dad3e72434f333e06adf5783eba542ba1b4576711f0af83c3c4c189f1",
+      "hash": "sha256:9945dff4181a7920165974f24298e6ee98bf68f90a285f1901b55d6ece73c0db",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:095b48bd524d765e961240fc74d6e8248318756a6fceaa57719b7dd5a6333851",
+      "hash": "sha256:9a60bb95535f7a60ed59578a0f67049b7857edc282da09e22bd76cce8ecc77b6",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cb6e0203908317d0ca1fe9731eb5838d64587615d7ca048c43d24d912db6f12a",
+      "hash": "sha256:24c9be9982d7c7edad77603146d147911f6af3babaa206bfb50f88e4cf72d2c9",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:355af407c20a783a1bb9923b3036cedb0186366a7d288a4e6346ea65e8250ec6",
+      "hash": "sha256:d359079c439bf026e5179462e14b30dafd7b4bcfe6a08a84746fceb5a5f3f2f0",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:692f0efd490418ffa2e94336a85afcd7dbff0418c4a3526637788b5635b77a6a",
+      "hash": "sha256:3e604417e901d393bdbc708bb6946ee731fe47ab2bf88433ae6ee390f6a50ece",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b12c3743d3fe181e8791b05859e35a72ce8ad4d6d4cefd71a0b0febba839686d",
+      "hash": "sha256:3c2aa3495593ef29c03319810e530833d24915cdee52c85ba19e31df8fb32126",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:27992a7d79ed53fe4b58f27f6cbe19487cc82271d3fed85b03e6614b2834d924",
+      "hash": "sha256:e20b939481cd3cac91348fa25e1f4085700d91e17bc56be1f79d85fde854739d",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fdade8d95449089fa6c20972c9b40377dec5e1cdd26ae8106c119432c5afaa10",
+      "hash": "sha256:cc59e0ca2b45c0d9f96d7a03d51bfb8665f1225f65d0bbb57b4fdf05c6e3e44a",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0aa1b1d1217986564e4a3778cc49263fec66421b7f209252823bbb62e17ea60b",
+      "hash": "sha256:c03677ea9fd6a9f09689b717563b3620afa4c86e27e90ece1677d27f36e30a82",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 52124,
+        "triangles": 52201,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pearl-river-podium-and-angular-tower.png",
-      "hash": "sha256:367a65c243d87cfae358be4ffc47cbf50d0fc02d67dc3c52e49f90b35da3c1de",
+      "hash": "sha256:cc34a193e04ccafc89e71fc0a7762903b0da3bef2cccbaa5d0b852e13d5fc79b",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/raised-entrance-and-glass-skylight.png",
-      "hash": "sha256:4010ca3be8c9b9fc5cbd3037a281ec4f757689b25f3d988469298238dc115e0b",
+      "hash": "sha256:2502cf677a5cef3543e1bd8c56e3d79b4870f7c5e6cf19625f10553d57204ca2",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/oblique-bays-and-stepped-crown.png",
-      "hash": "sha256:e7b4e8fb47191e3556287232abd849df97d20703b6b8b0636a45f93ea6102405",
+      "hash": "sha256:8977e5bbedd2045fcd8a2be58cda33801d1cf4f9f25d13f95dbfbb07b6f3eebf",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-swan-hotel-skyline.png",
-      "hash": "sha256:bc2ba5cea192eb52482bfac1765b5d610013b3b3533a449394d59102e366d673",
+      "hash": "sha256:aa244f4209d199e4e2c002a9c8d9c36510c2537e0e61932677e9a1bb1c4a2460",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-swan-hotel-district.png",
-      "hash": "sha256:6dad36ecc3f7a2228cd7b43757c3cdab0b5d75864590ca0911a7151a6e7250de",
+      "hash": "sha256:a93c21801dd112eec7ef9201191270a6cd85e7ea7a6ce6b997bd4bc5096065e0",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-swan-hotel-street.png",
-      "hash": "sha256:d298caf5f39c82966fa4bd9c5f3aeb6dfb4bdf5f1eb7f3ef76495a31b314033b",
+      "hash": "sha256:017c3e39e384112ef04e9586d3ea668ae4d5780a9db2d855ac19efa676a67662",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:87302ceb7fe4c55a65c4b6d2afb41a1809ca766be29ccb3bda8ba54654494c40",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:94dc6f056893c7a702a968407a1546ffeffc9a2bf3de2d2872343612f66df19f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64398,
+        "triangles": 67430,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-swan-hotel-closeup.png",
-      "hash": "sha256:6c938f3fa142f7f3cbcb5bf62d71656a618620777b8cd34e537c3fd08663c999",
+      "hash": "sha256:906048ec7081d2bcbad5438e8930d6d5fbac4bb5343b3304d7c464dbc879aef2",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f4d1099cd86d49fb7dd65f964e2830bd6d6e9e5b529d70f9001eb5cdddac135f",
+      "hash": "sha256:771a60350e95b5e99e57ed44f213d6f90d9ebe581d272640b9f7ebffeadb785a",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:0de44b44c5c583978e95f2a08a849f6537580d177644eb3a719fb78e80ee1765",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7bdb316a687761e82fb017c9c0755540fe1f55648a600b89cbd6abda1e1f7f9b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58364,
+        "triangles": 58441,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:095b48bd524d765e961240fc74d6e8248318756a6fceaa57719b7dd5a6333851",
+      "hash": "sha256:9a60bb95535f7a60ed59578a0f67049b7857edc282da09e22bd76cce8ecc77b6",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:5a9975b64df4a65437e34b0dfe7d7cfc33f1e1f775d3369fefb194866508201a",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:c4b1d902581a4ee6c6c6649de49c5f8953933a0ecaeb03087761b7471f8b9cf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61164,
+        "triangles": 61442,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:69a40d559c1de4a3731fc3b8d35e98df691ea303c99a43430825d9f4dc88f5ce",
+      "hash": "sha256:2950def49b4f76b274b8b7fe9fc4201b118603d2736b923773fd140caec71d63",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:87302ceb7fe4c55a65c4b6d2afb41a1809ca766be29ccb3bda8ba54654494c40",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:94dc6f056893c7a702a968407a1546ffeffc9a2bf3de2d2872343612f66df19f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 64398,
+        "triangles": 67430,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fa05a5e16e0df34c13c5d6be778b58923c8de0d4fb1f7f8c74dc0f163b504b2f",
+      "hash": "sha256:4a175f7dcefffe87838cdacd524dd6d300e16682a02a2c507ab0f1b46c55d353",
       "state": {
         "assetId": "molen.worldgen.structure.white_swan_hotel",
-        "runtimeHash": "sha256:e15ef0a6422d50824fceb1f01eaead47be9bb11e14e26b5c19a31e2efa9cfe95",
-        "lodHash": "sha256:152b7747b0fa960be3dc20aa6f24c07b7fa12ab024c458aa3ca41381d852e801",
+        "runtimeHash": "sha256:a34112d45bc8c36a8a6d66c34927221a244392d01326108c47d30db838bdee07",
+        "lodHash": "sha256:7346215e4de58b673c593154d58779bfe422a9c35acdabd8c710e2b51c95d811",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73294,
+        "triangles": 81186,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/white_swan_hotel/terrain-review.terrain.json",
@@ -1323,7 +1330,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

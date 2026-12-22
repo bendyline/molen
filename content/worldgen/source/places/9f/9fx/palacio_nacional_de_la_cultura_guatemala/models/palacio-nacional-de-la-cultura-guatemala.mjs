@@ -6,6 +6,10 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['base', 'cut', 'glass'];
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.89 },
@@ -147,6 +151,6 @@ function make(out, detail) {
       box('cut', x, 21.38, 34.59, x + 0.34, 22.42, 34.97, stone);
   }
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildMaster = (out) => make(out, 2);
+export const buildSkyline = layered((out) => make(out, 0), { over: LAYERS });
+export const buildDistrict = layered((out) => make(out, 1), { over: LAYERS });
+export const buildMaster = layered((out) => make(out, 2), { over: LAYERS });

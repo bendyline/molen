@@ -6,6 +6,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
@@ -313,7 +314,7 @@ function build(out, detail) {
   westWings(model, detail);
   terrace(model, detail);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   const model = rotated(out);
   abox(model, 'wall', [L, upper, E], [R, deck, B], c.white);
   const front = wallFace([R, E], [L, E]);
@@ -340,8 +341,8 @@ export function buildSkyline(out) {
       face(model, 'glass', wing, 0.19, wing.length - 0.21, lo, hi, 0.013, c.glass);
   }
   terrace(model, 0);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+}, { grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { akshardhamCandidateId, buildAkshardham } from './akshardham-mandir-model.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/tt/ttn/akshardham/',
@@ -62,10 +63,10 @@ function build(out, d) {
     r,
   );
 }
-export const buildAkshardhamSkyline = (o) => build(o, 0),
-  buildAkshardhamDistrict = (o) => build(o, 1),
-  buildAkshardhamStreet = (o) => build(o, 2),
-  buildAkshardhamCloseup = (o) => build(o, 3);
+export const buildAkshardhamSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildAkshardhamDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildAkshardhamStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildAkshardhamCloseup = outward((o) => build(o, 3));
 export const akshardhamStudy = {
   id: 'akshardham',
   key: 'akshardham',
@@ -75,7 +76,7 @@ export const akshardhamStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

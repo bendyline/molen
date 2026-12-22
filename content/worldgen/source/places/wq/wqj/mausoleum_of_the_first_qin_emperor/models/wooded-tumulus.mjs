@@ -1,6 +1,7 @@
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import grid from '../qinMound-clipped-elevation-grids.json' with { type: 'json' };
 import survey from '../qinMound-surveyed-geometry.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   earth: { slot: 'foundation', graph: 'earth_rammed', roughness: 0.95 },
@@ -139,8 +140,8 @@ function build(out, level) {
   mound(out, level);
   canopy(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -5 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -5 });
 export const buildMaster = buildCloseup;

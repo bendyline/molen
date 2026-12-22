@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-    "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351"
+    "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848"
   },
-  "sourceHash": "sha256:1f2517f10a83fe822623d1cbaa676d19a6128a208b7fa66e7d25541f80b0c3f4",
-  "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:65b6fa850e5eaec03af2a75e33ebd0387426b6abc4bd675ece63012957c3aca8",
+  "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
-      "bytes": 79896,
-      "gzipBytes": 20560,
-      "triangles": 961,
-      "cpuBytes": 73772,
-      "gpuBytes": 73772,
+      "hash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
+      "bytes": 82624,
+      "gzipBytes": 21748,
+      "triangles": 1000,
+      "cpuBytes": 76492,
+      "gpuBytes": 76492,
       "errorMeters": 0.62,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
-      "bytes": 283780,
-      "gzipBytes": 70922,
-      "triangles": 3784,
-      "cpuBytes": 277624,
-      "gpuBytes": 277624,
+      "hash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
+      "bytes": 299508,
+      "gzipBytes": 76696,
+      "triangles": 3999,
+      "cpuBytes": 293352,
+      "gpuBytes": 293352,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:72cfd2f970465471839ddad77a67598fd57018ea434d1829045b495351196780",
-      "bytes": 509448,
-      "gzipBytes": 133473,
-      "triangles": 6952,
-      "cpuBytes": 503268,
-      "gpuBytes": 503268,
+      "hash": "sha256:7804288c8d2b6f3f0d319463821e752be628b112cc2a3f1943e908b35fd45be0",
+      "bytes": 543524,
+      "gzipBytes": 144334,
+      "triangles": 7423,
+      "cpuBytes": 537344,
+      "gpuBytes": 537344,
       "errorMeters": 0.12,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
-      "bytes": 588892,
-      "gzipBytes": 159986,
-      "triangles": 8392,
-      "cpuBytes": 582720,
-      "gpuBytes": 582720,
+      "hash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
+      "bytes": 630168,
+      "gzipBytes": 175916,
+      "triangles": 8994,
+      "cpuBytes": 623992,
+      "gpuBytes": 623992,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:47513a512d0eefbf190120ca8f61770f7ecff713b58bb67b43fb312e0b8810fe",
+      "hash": "sha256:5662b9489f69f66c2d841ceb0cd8ef961062d77e5737ba3dd1dab4d00bfaf0be",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:49f562eb7c6858faa890f338cc566d1d46dddbc10780248d7ad17bfaff79abc7",
+      "hash": "sha256:d898d5341fd6b74450d16ec86f6c97942b11a6aaed8b8177d7681f329af77b99",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:486e81e94eabe255d7aea4111d73b70aede5186e83bde85f9de994a1e4d4a593",
+      "hash": "sha256:7a2684ea4ed6febad7598a00d559fa03c6e7671d8d19946e0b9aa29de7a1fecd",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:51a75bd38be44546b92d371780f0ca763b77b233aa6319af17d831f9d60634b4",
+      "hash": "sha256:309ebe575b2df7bebb6b74d9ed72c465c9d7f26e00cbcb38931696642c160a61",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c98d48a9c5d4519b421f2c9e6f000e9e74a490cea58bf26f63839f138742dcfb",
+      "hash": "sha256:1af9df3d3c33641c31291aec7d017a552c644175d01220394b3150faa647562b",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c169916a27645b61541d2fe8f4f6121992c66f9a6509155ce7bf09211a8c07b5",
+      "hash": "sha256:fe5a401ac12f1178ea137e8135880c476d78f85a6722b495fddf4a447dbcecfc",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6abcae160e842a0a688fb51406f18ca3782660568460ad3ed07376c1fd2be5ff",
+      "hash": "sha256:1eea0d8d3b0be89edb28e6f8a1f3bc52848798ab3f6ea6cf91d2aac73125cd5c",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a3efdd3629cf3ed2d42db83c57e65a963200c2bdb9cee9c005535fcbdaafbac3",
+      "hash": "sha256:e0f9d0fee8ea6f07e61d69366502654631b2187764061324c7a5c30e70c454f3",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f327636039dc3f04e916e084384a926e55d7b816137711d4f633015bd695fa63",
+      "hash": "sha256:657b3b3060ed7e01f9b03af7462b3d3e5396e8a2219d6921fc428342491fd4bc",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d918aa388abed7a5178871b79deba335e1f338efdb2c765f53480a937b6cb4cb",
+      "hash": "sha256:86803d0af4d39181391db636fbd6453e8962fe64cbb7bb4c0cb47c676b2a30ec",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e33e273ea57082d4113bfe1c727ca3b24c38854e2e12f2d35314c1ed743e6444",
+      "hash": "sha256:fa2cf18549ad0bcc8e1bbfce08fa8e0e523a462ecdf55b8f3da07283de12b212",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a7204cec5fd70be5b22d06f79e3e218b008bf7c2acc9d9ac9a0d4486fed07979",
+      "hash": "sha256:d090b8cbe6ba421a9d15e24842691ab6a0b9d6ebd38ae5ac71d450fbd352d818",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d7360a2d514d2167192cd0dede9db24a6df05af24e596dc8bb5d822074943857",
+      "hash": "sha256:c6bb3cd41331b45adad9b229282bda57b286738535e3d65aa429998a81f70f96",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33731,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/operations-ceramic-gable-and-arcade.png",
-      "hash": "sha256:ed0b3138b4b5c4dea6ffa1e3388bcbc28fac9b7ef8c9bae17fa720a6f5ffee0d",
+      "hash": "sha256:501cf5de7f7348153ef40b5b89ee1eee30a5788795102c496d269bcd5ef71bae",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carme-rotunda-portal-and-water-tower.png",
-      "hash": "sha256:d9a0a22fea4c78965f94323c9d6540baabb487fb80843834f73fa413a7c1ca7a",
+      "hash": "sha256:f4bb540fbcb66a0e565a50f913bb2f4392c593e93435d5f0e9ec5d9a83ca6939",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/operating-room-apse-and-ward-roofs.png",
-      "hash": "sha256:9f40f6f0a59594d687272b4866d0f91196a452cf2857ab5352546915f0fb5d7d",
+      "hash": "sha256:72a0a12c5aa2ee9dc9404cf37168e277063a9c232a346e932522c0968689256e",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sant-pau-skyline.png",
-      "hash": "sha256:63db03ecc16f7b0ed9e5c8290737245b0b918ee8eb789bd138bffb2fe5620088",
+      "hash": "sha256:805cad04b6aed41cc1a14bd7f78b232c38ed45ad4d459fbad81b50455c8601c9",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sant-pau-district.png",
-      "hash": "sha256:c0baef72f6ed7d9bf7b890c00032a7cb3c1ea81d9d917216a320920e439ac564",
+      "hash": "sha256:448c7e7fa1670d4d4de07a3c110d953f2ca50b60c2cbe963b147d9b2a4ef8cf9",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sant-pau-street.png",
-      "hash": "sha256:2d6a9489ff70e14ccee23e52ce36fd36e83492fa3e0527a33e0b25e4813c1b73",
+      "hash": "sha256:cef3a75b03094c61540aa5dab2c197abb90f682aaba8cca78cdb4146e4908762",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:72cfd2f970465471839ddad77a67598fd57018ea434d1829045b495351196780",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:7804288c8d2b6f3f0d319463821e752be628b112cc2a3f1943e908b35fd45be0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45962,
+        "triangles": 46433,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sant-pau-closeup.png",
-      "hash": "sha256:5edcde279c9f5a87d097d94e2cc65d5fc7d08b717d0e7ab40dc503eb1d6d0e3e",
+      "hash": "sha256:f646a32082eba81e62eed76ea0c7b71b6658a94b6983c456b8f6533b6e07fbf9",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:06a4d90e54345f7dd3e0ce706594ec3a2e4a0b7352bd7ca1af709b12fedab87a",
+      "hash": "sha256:00172e28e3249734a42994deafd3f63e1e8ec796470cfdbfc4192c138cd13643",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:e2242a5112938bf2cca41f43a8f0eb26a6e4bf50a919be8981a931fcffd82f39",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:c95a1e6fbcaa417af3449a288ef86ae2140ce21a3c541ca277bc99092265f9c5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39971,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c169916a27645b61541d2fe8f4f6121992c66f9a6509155ce7bf09211a8c07b5",
+      "hash": "sha256:fe5a401ac12f1178ea137e8135880c476d78f85a6722b495fddf4a447dbcecfc",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:157a6d6c28379385a1e7c8fefee21c7d8c2eb57c479d77be500b73f9989540c5",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:e1a3fd9c3573f07b76c36a7ab3b0333cc0ee8609adebd356b4d61f8cb16354ae",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42794,
+        "triangles": 43009,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e44d934d956fbb5b11534ef1ce184b7bc3c534002b19905fe05f1943ea4f0f92",
+      "hash": "sha256:8db7c28f8e28483e3fecd8537b66f1a85cdec453be17dcd02b821ecb7798ac9e",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:72cfd2f970465471839ddad77a67598fd57018ea434d1829045b495351196780",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:7804288c8d2b6f3f0d319463821e752be628b112cc2a3f1943e908b35fd45be0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45962,
+        "triangles": 46433,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6fb618c7e6d406d11958b0c12873d8bbe3da4f28104c4a4f9b0cd048b6e0a5db",
+      "hash": "sha256:ca7269e59dcc887ea7a6000c3ee40763e8f90ea74b933f07303b281ccf80dccf",
       "state": {
         "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
-        "runtimeHash": "sha256:7065b68ef215c3fd7a93d5ef58b56b7a7715176ba00da3cd8164f8924c793351",
-        "lodHash": "sha256:3f9e4dbf8d7ea0d3a306df4cc95a786b334da17561da832e45046a00dd76f064",
+        "runtimeHash": "sha256:bf796cf318b15ecec6963c211ca5882199326616e1143a68de122ff85adf6848",
+        "lodHash": "sha256:70feb228481e857013702b925a0d9beeabb0da61b109107599e6a6deb99e2ff0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47402,
+        "triangles": 48004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

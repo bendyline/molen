@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -638,10 +639,13 @@ function build(o, _f, d = 3) {
   odeon(o, d);
   stadium(o, d);
 }
-export const acropolisOfRhodesSkyline = (o, f) => build(o, f, 0),
-  acropolisOfRhodesDistrict = (o, f) => build(o, f, 1),
-  acropolisOfRhodesStreet = (o, f) => build(o, f, 2),
-  acropolisOfRhodesCloseup = (o, f) => build(o, f, 3);
+export const acropolisOfRhodesSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -14,
+    maxTriangles: 1000,
+  }),
+  acropolisOfRhodesDistrict = outward((o, f) => build(o, f, 1), { grade: -14, maxTriangles: 4000 }),
+  acropolisOfRhodesStreet = outward((o, f) => build(o, f, 2), { grade: -14, maxTriangles: 16000 }),
+  acropolisOfRhodesCloseup = outward((o, f) => build(o, f, 3), { grade: -14, maxTriangles: 64000 });
 export const acropolisOfRhodesModel = {
   id: 'acropolis_of_rhodes',
   key: 'acropolis_of_rhodes',
@@ -650,7 +654,7 @@ export const acropolisOfRhodesModel = {
   title: 'Acropolis of Rhodes (2011)',
   category: 'archaeological',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -14 }),
   surfaces,
   brief: p.authoringDirection,
   appearance: p.appearance,

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.guangdong_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.guangdong_museum",
-    "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022"
+    "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a"
   },
-  "sourceHash": "sha256:225a8d34ba45ea3cc1e37fe37e7e84626d6a9c92fb493622b955a008d5c96fa1",
-  "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:c21f68cdd224bac0acf3ef488d484a97b9a4f853146e58521c02e3e69a8131e0",
+  "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
-      "bytes": 28100,
-      "gzipBytes": 6592,
-      "triangles": 380,
-      "cpuBytes": 22260,
-      "gpuBytes": 22260,
+      "hash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
+      "bytes": 39168,
+      "gzipBytes": 8873,
+      "triangles": 580,
+      "cpuBytes": 33324,
+      "gpuBytes": 33324,
       "errorMeters": 0.94,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
-      "bytes": 76392,
-      "gzipBytes": 18320,
-      "triangles": 1436,
-      "cpuBytes": 70536,
-      "gpuBytes": 70536,
+      "hash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
+      "bytes": 115448,
+      "gzipBytes": 27118,
+      "triangles": 2284,
+      "cpuBytes": 109572,
+      "gpuBytes": 109572,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cb25357aec8c1070074539063c94ef0727485c8e341924dbaf699e6435a6d083",
-      "bytes": 368016,
-      "gzipBytes": 105312,
-      "triangles": 9442,
-      "cpuBytes": 362112,
-      "gpuBytes": 362112,
+      "hash": "sha256:17403306df22eb56450fe1f92443df7052a5cf7292c547169601a56c097755ef",
+      "bytes": 569564,
+      "gzipBytes": 154721,
+      "triangles": 14556,
+      "cpuBytes": 563652,
+      "gpuBytes": 563652,
       "errorMeters": 0.14,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
-      "bytes": 1194568,
-      "gzipBytes": 384375,
-      "triangles": 33842,
-      "cpuBytes": 1188624,
-      "gpuBytes": 1188624,
+      "hash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
+      "bytes": 1840876,
+      "gzipBytes": 583895,
+      "triangles": 50940,
+      "cpuBytes": 1834920,
+      "gpuBytes": 1834920,
       "errorMeters": 0.058,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9180dcfb0e5b50e9907a1ac14af2f00a53c2ed661a6730b90c10f1f95dafa710",
+      "hash": "sha256:1c6e23761ebcdec73c46c6edcbad5f025d49a244034b722044ebafd86be7d6a7",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -141,22 +148,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9c71a032303433393a5f467714c08a622f4230c9e714766b1d65d8291e4d507e",
+      "hash": "sha256:1704cd152dbfbd2a1a80ad277591c7a8d1a03e934f4d38fbef428496c6bd783d",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -190,22 +197,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2dcaf4f748cf91985faab5388cb773b35084a4b910246fac8c2567c2c997d6a4",
+      "hash": "sha256:7cb58d86512d8c662196e86a130a199cc2904b11bc4e76dc2d559481bf043053",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -239,22 +246,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6c2e692860b626308138b7d4e4d4513a8bf7f52a61b0ec3d64bea79ec0d1da14",
+      "hash": "sha256:dedb44b3e543ff0cbf2a8660a4a6a48af3019bb8c62db0e9e5dc28ad33d2f174",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -288,22 +295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1dd89c0b6181d1f32e7c48a6dac5f84fdbaefb3218a501ac7f1f581848f5b05c",
+      "hash": "sha256:67b16a87dfb6e436f05a99b467d6b26af6ff6ae8823b028ebb5b1e3f6207e43a",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -337,22 +344,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:78ec269c108143d504cf250554897da7fcc83ce89105aee72750521d54edd2a7",
+      "hash": "sha256:fdc4f1d14a2789e94fb6bf9de3b44ad93e43450d39984777457104679d31d631",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -386,22 +393,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f58c5a8e81f42545b835057c3fe7e21d3a5ecbe48d0f6b9f1425f20ea491395c",
+      "hash": "sha256:b215d5a2b7e6561a44cd80307843c7babb597bdd793b0047db2ebb75f0a78362",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -435,22 +442,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2d8929e9fa7eb0a44b79e5f18f6c805b15d6e6537db159effef11bd679343627",
+      "hash": "sha256:499203b9f21867ad3d29ffb1d754752505c7ba764e3f5ef755418866a1fd15ff",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -484,22 +491,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ebaf8bd66fe9873b7a24edba9141167313e682f079b0ff61c2122e61b711f4a6",
+      "hash": "sha256:581c1890d08f6ace885bc404e213b1efbbad980cd49df21f98eee0ff6c3a0a7e",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -533,22 +540,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:49ccc3197370e22eb179828bb49117b5b2f48cdce44596e8f4c8360115793db0",
+      "hash": "sha256:756c520a929c40a86f2d449b77f4de6c66a4574b1b40ebcf843bd6e51a78a67e",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -582,22 +589,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:98abe2331edc6cd569005ffaa440a9b20fdbf2521b5bd259e9ed088bf8ab9e55",
+      "hash": "sha256:b675b38a76a64d5054131bc0ba4f7b50ddfac36b1f808f01a23a7d641623011d",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -631,22 +638,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:83b43a8636381a06036998c75fe9c37858461099707fd39b27d7a297c7e2f230",
+      "hash": "sha256:78c4bc42c8618c94aaf0faf367a47f541303345361d308fc46cc85a160d8c1c3",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -680,22 +687,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bcbf9e9f84de6cfde1600ca22487f28df8457632d5cd00bf2991433819436540",
+      "hash": "sha256:64f8b6cc1221285017f16c2d5ebfe6b8568a88eb643657322e26f8ba53fc8c07",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33150,
+        "triangles": 33350,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -729,22 +736,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carved-box-and-central-roof.png",
-      "hash": "sha256:7aeb26d52e7f9577bc6c98355414a814cea8c7f2842b901e354e953a35acc995",
+      "hash": "sha256:90de715a7e01ad56e57939fbd5c99c6a02ee73a0818f47c428c33d7e8b03fd31",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -778,22 +785,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-glazed-cut-and-red-returns.png",
-      "hash": "sha256:ed103ffbbfc631373ffc363bc43fa96aa0e98e08f8778522d90e6316cad2373c",
+      "hash": "sha256:e2f1b670085b4d8df97b69e84c77eeac5fb094d3893541f29870e54842b87be6",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-public-entry-and-overhang.png",
-      "hash": "sha256:b1e5424ea52c9bfc239ff00241b9f68861516e789bf7de6390bcb19cc1c6a453",
+      "hash": "sha256:319086f4cac4fb09517a27f965502b10bcf90a39abfeb2124def7db4bc66670a",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -876,22 +883,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guangdong-museum-skyline.png",
-      "hash": "sha256:3081560f9149b507fea505d01a0db18e0c1d2292fabce73617d432b0dd63e431",
+      "hash": "sha256:76ab8ea19ed228184675d07634a1da6c87e42e808c32336cda8fb70967f5acc1",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -925,22 +932,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guangdong-museum-district.png",
-      "hash": "sha256:627a203ec22a05126059e4d35efe738c209b35d1816a1a6ce2de92b8de7cbab6",
+      "hash": "sha256:f37e74e3a9d523003ecf4fe69de4d477647312f32c617a5048567ac418ae8a97",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -974,22 +981,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guangdong-museum-street.png",
-      "hash": "sha256:d55d69d7079a4dfa363d9e72bca636ef9e28f9d654397b7fd9c49f21e871269a",
+      "hash": "sha256:3978c251b78554563151789b76ec48f68a1a51d066108f45fc1dd500dad809d9",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:cb25357aec8c1070074539063c94ef0727485c8e341924dbaf699e6435a6d083",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:17403306df22eb56450fe1f92443df7052a5cf7292c547169601a56c097755ef",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48452,
+        "triangles": 53566,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1023,22 +1030,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guangdong-museum-closeup.png",
-      "hash": "sha256:7aeb26d52e7f9577bc6c98355414a814cea8c7f2842b901e354e953a35acc995",
+      "hash": "sha256:90de715a7e01ad56e57939fbd5c99c6a02ee73a0818f47c428c33d7e8b03fd31",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1072,22 +1079,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ef68f858171a81644251b559967bd3ed0da3bad3b2a5f6d5dce47b9a2a8a02fe",
+      "hash": "sha256:92f35e90dd3102e9899a48f02d870275533d81cfe2b6bcd8c62d9fbf4bc0c2b4",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:80cd662db5b628d0cd873c9e3b1c0a0a181c3d56e2716cccf9ad7f8e5f11890d",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:42a9d346340f37c74bdcf9d4eb2f3c72319bfbb73fd5ad28fefa58bc3201c86a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39390,
+        "triangles": 39590,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1121,22 +1128,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:78ec269c108143d504cf250554897da7fcc83ce89105aee72750521d54edd2a7",
+      "hash": "sha256:fdc4f1d14a2789e94fb6bf9de3b44ad93e43450d39984777457104679d31d631",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:fc46c84588288be5d49c92c8e5d27793981a9500c9d549da84938122ffc2f6b8",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:90d3b721bf25747913709b2fe44de3a692cfaf811dc54b3faa9bf2f40db3cf20",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40446,
+        "triangles": 41294,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c220fdaf0a85d2a171463ee221779fe39be176c98cb482b28c13706f8af10be8",
+      "hash": "sha256:62d92bde62203dc5de1ec0d740c762583edb0fa94879942e7b78954bdd867d7d",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:cb25357aec8c1070074539063c94ef0727485c8e341924dbaf699e6435a6d083",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:17403306df22eb56450fe1f92443df7052a5cf7292c547169601a56c097755ef",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48452,
+        "triangles": 53566,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1219,22 +1226,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7755b744667612aa777719e3491d6a70a3b158713135f13eece0f93e7ffcb0c2",
+      "hash": "sha256:16366170102a7bad96b64c8cd5cd165e47d021c9eec3189e9aad0906bfb30fd7",
       "state": {
         "assetId": "molen.worldgen.structure.guangdong_museum",
-        "runtimeHash": "sha256:49d7a6a27c196dc48842fc231e2fbc0cb0dd9a14e7fa4508857bd3d4678eb022",
-        "lodHash": "sha256:1ee7dc2e575f79c3d4df0b80fdb2a65b3f4f03ef97958c9d2941b7e4a7274468",
+        "runtimeHash": "sha256:e0b48d024949b31ea6d0a87f8ce624bb284749b5103cd9d6421fadce9050533a",
+        "lodHash": "sha256:92e7eab1c202ea10484bb983ffda84f9d0984d2b5dd64c9ae9e8b7e34addcff9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 72852,
+        "triangles": 89950,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/ws0/guangdong_museum/terrain-review.terrain.json",
@@ -1268,7 +1275,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

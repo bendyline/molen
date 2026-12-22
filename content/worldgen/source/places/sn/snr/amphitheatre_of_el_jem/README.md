@@ -20,4 +20,4 @@ Central visible hypogeum trench and two simple crossings are bounded exterior ex
 
 Independent400m129x129terrain field acquired at fixed south approach before geometry, original values and source tile bytes retained. CompositeDEMmay include monument/urbanreturns or outliers; no terrain flattening/fitting or surveyed datum claim. Portable/shared/context use separate flat review stage; actual street-level/threshold/arena-floor contact and compatible host attachment unverified; geographic preview/replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=amphitheatre_of_el_jem`. Add `--check` to verify exact regeneration. 29701 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=amphitheatre_of_el_jem`. Add `--check` to verify exact regeneration. 34640 triangles; 4 materials; no embedded photographs.

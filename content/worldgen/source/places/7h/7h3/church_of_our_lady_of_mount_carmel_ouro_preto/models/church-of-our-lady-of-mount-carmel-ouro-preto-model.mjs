@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -581,10 +582,10 @@ function draw(out, lod) {
   for (const [x, z] of d.towerCenters) roundedTower(out, x, z, lod);
   approach(out, lod);
 }
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { grade: -4, maxTriangles: 1000 });
+export const district = outward((out) => draw(out, 1), { grade: -4 });
+export const street = outward((out) => draw(out, 2), { grade: -4 });
+export const closeup = outward((out) => draw(out, 3), { grade: -4 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

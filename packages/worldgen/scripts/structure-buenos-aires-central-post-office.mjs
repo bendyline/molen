@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, beamPath, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
   fs.readFileSync(
@@ -576,9 +577,15 @@ function build(o, _frame, d = 3) {
     }
   }
 }
-export const buenosAiresPostOfficeSkyline = (o, f) => build(o, f, 0);
-export const buenosAiresPostOfficeDistrict = (o, f) => build(o, f, 1);
-export const buenosAiresPostOfficeStreet = (o, f) => build(o, f, 2);
+export const buenosAiresPostOfficeSkyline = outward((o, f) => build(o, f, 0), {
+  grade: -2,
+  maxTriangles: 1000,
+});
+export const buenosAiresPostOfficeDistrict = outward((o, f) => build(o, f, 1), {
+  grade: -2,
+  maxTriangles: 4000,
+});
+export const buenosAiresPostOfficeStreet = outward((o, f) => build(o, f, 2), { grade: -2 });
 export const buenosAiresCentralPostOfficeModel = {
   id: 'buenos_aires_central_post_office',
   key: 'buenos_aires_central_post_office',
@@ -587,7 +594,7 @@ export const buenosAiresCentralPostOfficeModel = {
   title: 'Buenos Aires Central Post Office',
   category: 'civic-institutional',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2 }),
   surfaces,
   brief:
     'Complete native postal palace envelope: arched entrances, rusticated lower stages, giant columned pavilions, cornices/recessed windows, perimeter mansard/dormers, northern corner cupolas, side cupolas and large south clock/glazed main cupola. Qualla-first exact public-domain originals and current primary operator facts; hidden roof sections and facade census approximate.',

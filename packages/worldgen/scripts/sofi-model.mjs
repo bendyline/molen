@@ -1,4 +1,5 @@
 /** sofi_stadium: SoFi swept canopy, sunken bowl, suspended oval and attached theater. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
@@ -95,10 +96,10 @@ function build(out, detail) {
   };
   buildSofiCanopy(emit, detail, r, sampleSofiTerrain);
 }
-export const buildSofiSkyline = (o) => build(o, 0),
-  buildSofiDistrict = (o) => build(o, 1),
-  buildSofiStreet = (o) => build(o, 2),
-  buildSofiCloseup = (o) => build(o, 3);
+export const buildSofiSkyline = outward((o) => build(o, 0), { grade: -26, maxTriangles: 1000 }),
+  buildSofiDistrict = outward((o) => build(o, 1), { grade: -26, maxTriangles: 4000 }),
+  buildSofiStreet = outward((o) => build(o, 2), { grade: -26, maxTriangles: 16000 }),
+  buildSofiCloseup = outward((o) => build(o, 3), { grade: -26, maxTriangles: 64000 });
 export const sofiStudy = {
   id: 'sofi_stadium',
   key: 'sofi_stadium',

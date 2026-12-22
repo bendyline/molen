@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.st_josephs_church_beijing",
-  "reviewedOn": "2026-10-16",
-  "inputHash": "sha256:559baf72694d8023d0afbd9dbc6fcab33ec27fe2c67bfd68382115161de5ef0c",
-  "sourceHash": "sha256:3e830a7d0d8515a279fffc3fe6596a4f2e470406cd2093b8c4185fb5cf8687b2",
-  "runtimeHash": "sha256:9664a869f948c591b13ec196b4996879b969eb015aff23f8e7aee333d99d666c",
-  "captureReportHash": "sha256:0dc348633e23523316b739dad63bf35655154b8bdf712862ca37ff3c499aa2a6",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:ae46ce741a6b50cb0f446830a0696d2b2e8588c4ece763c49eceb099feb65354",
+  "sourceHash": "sha256:27db3b831279b33c79a347f47f5c580ba4ec276b1b4e2a08dca4c27a1d0d82dd",
+  "runtimeHash": "sha256:bec56e26de2d519224844d0cb511df366b7a0c8de9237764967f749df87bb398",
+  "captureReportHash": "sha256:1e74f8457982f0eaa01222e88e17f05c7276f37e0109920cd5b114be40e2db60",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-western-three-tower-front.png",
-      "shots/three-portals-and-central-rose.png",
-      "shots/central-drum-dome-and-cross.png",
-      "shots/southern-arched-hall-and-buttresses.png",
-      "shots/irregular-eastern-rear-and-roof.png",
-      "shots/roof-and-signed-plan.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 11 current portable/source-terrain frames. Individual gray-brick long hall and mapped irregular eastern rear, three domed/crossed west towers with higher square central paired-louver stage and polygonal side crowns, small lanterns and drum oculi. Two facade orders, three deep timber portals, a central rose with cross-shaped tracery, paired round-headed side lights, pale pilasters/cornices and plaque/medallion abstractions establish identity. Tall recessed side glazing sits between stepped buttress-pilasters. Corrected collapsed Float32 clipping slivers, a repeated cornice band, dome ribs hidden inside the cap, and terrain burying the north entrance. All three portals and broad treads are visible in the corrected source-terrain view. Fine sculpture, glass artwork, inscriptions and hidden partitions remain simplified or excluded."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.59% of the closeup was seen through in its worst view before, 0.02% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 current portable/source-terrain frames. Individual gray-brick long hall and mapped irregular eastern rear, three domed/crossed west towers with higher square central paired-louver stage and polygonal side crowns, small lanterns and drum oculi. Two facade orders, three deep timber portals, a central rose with cross-shaped tracery, paired round-headed side lights, pale pilasters/cornices and plaque/medallion abstractions establish identity. Tall recessed side glazing sits between stepped buttress-pilasters. Corrected collapsed Float32 clipping slivers, a repeated cornice band, dome ribs hidden inside the cap, and terrain burying the north entrance. All three portals and broad treads are visible in the corrected source-terrain view. Fine sculpture, glass artwork, inscriptions and hidden partitions remain simplified or excluded.",
+    "captureReportHash": "sha256:1e74f8457982f0eaa01222e88e17f05c7276f37e0109920cd5b114be40e2db60"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-western-three-tower-front.png",
-      "shots/shared/three-portals-and-central-rose.png",
-      "shots/shared/central-drum-dome-and-cross.png",
-      "shots/shared/southern-arched-hall-and-buttresses.png",
-      "shots/shared/irregular-eastern-rear-and-roof.png",
-      "shots/shared/roof-and-signed-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 11 current shared/geographic frames. Five existing cached 256² brick, continuous limestone, standing-seam metal, plain wood and ashlar graphs serve seven merged groups; skyline uses one draw. Gray brick, pale trim and paving, muted metal caps, timber doors and blue-grey glass use linear tints and metric UVs. Architectural normals are flat. Actual brick courses, roof seams and stone repeats are visible. Corrected opaque louver wood mistakenly routed through the window/glass slot: it now uses trim and retains its dark tint. No embedded images, reference-photo maps, unique facade textures or baked lighting. Each graph loads once and eviction leaves zero live geometries. Actual ground opening activates while visible, restores on hiding, reopens on visibility and restores on unload.",
-    "captureReportHash": "sha256:36e9f25cebb026822370535ea916985ac89d36e38e73a983d7855f77d772b1d1"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 current shared/geographic frames. Five existing cached 256² brick, continuous limestone, standing-seam metal, plain wood and ashlar graphs serve seven merged groups; skyline uses one draw. Gray brick, pale trim and paving, muted metal caps, timber doors and blue-grey glass use linear tints and metric UVs. Architectural normals are flat. Actual brick courses, roof seams and stone repeats are visible. Corrected opaque louver wood mistakenly routed through the window/glass slot: it now uses trim and retains its dark tint. No embedded images, reference-photo maps, unique facade textures or baked lighting. Each graph loads once and eviction leaves zero live geometries. Actual ground opening activates while visible, restores on hiding, reopens on visibility and restores on unload.",
+    "captureReportHash": "sha256:e81b94793d801f66388c9826a00558e097a0532f297233d911525167779f8165"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-western-three-tower-front.png",
-      "medium-fi/three-portals-and-central-rose.png",
-      "medium-fi/central-drum-dome-and-cross.png",
-      "medium-fi/southern-arched-hall-and-buttresses.png",
-      "medium-fi/irregular-eastern-rear-and-roof.png",
-      "medium-fi/roof-and-signed-plan.png",
-      "medium-fi/whole-beijing-joseph-skyline.png",
-      "medium-fi/whole-beijing-joseph-district.png",
-      "medium-fi/whole-beijing-joseph-street.png",
-      "medium-fi/whole-beijing-joseph-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 27 current medium-fi frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 784 triangles retains three unequal domed towers/crosses, the raised center, two-tier facade, long hall, irregular rear and apron. District 1,827 adds shared surfaces and simplified door/window/louver rhythm. Street 10,038 adds actual recesses, paired side lights, rose cross, buttress-pilasters and central front drum oculus. Closeup/master 25,233 refine dome ribs, selected capitals/plaques/medallions, louver rows and small lantern/side-drum lights. Skyline omits door recesses; district window cards and street lantern omissions are intentional. Gray-brick shophouses are fixtures. The ordinary medium-fi source-terrain scene uses a documented lowered heightmap beneath the covered opening; the actual viewer lifecycle is verified separately. Physical laptop/phone timing remains pending.",
-    "captureReportHash": "sha256:66a8871e03562c13485ebe5aba00aa209dcb0ca5d8922e3270177ececcf76900"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 current medium-fi frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 784 triangles retains three unequal domed towers/crosses, the raised center, two-tier facade, long hall, irregular rear and apron. District 1,827 adds shared surfaces and simplified door/window/louver rhythm. Street 10,038 adds actual recesses, paired side lights, rose cross, buttress-pilasters and central front drum oculus. Closeup/master 25,233 refine dome ribs, selected capitals/plaques/medallions, louver rows and small lantern/side-drum lights. Skyline omits door recesses; district window cards and street lantern omissions are intentional. Gray-brick shophouses are fixtures. The ordinary medium-fi source-terrain scene uses a documented lowered heightmap beneath the covered opening; the actual viewer lifecycle is verified separately. Physical laptop/phone timing remains pending.",
+    "captureReportHash": "sha256:cc8afc96c7c443adb902f3d5f8d2a49e4ccf541aca579ea966d9335eebac7ee6"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/wx/wx4/st_josephs_church_beijing/models/source.glb\",\"hash\":\"sha256:3e830a7d0d8515a279fffc3fe6596a4f2e470406cd2093b8c4185fb5cf8687b2\",\"bytes\":3032140,\"triangles\":25233,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/wx/wx4/st_josephs_church_beijing/models/source.glb\",\"hash\":\"sha256:27db3b831279b33c79a347f47f5c580ba4ec276b1b4e2a08dca4c27a1d0d82dd\",\"bytes\":3232900,\"triangles\":26906,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.glb\",\"hash\":\"sha256:9664a869f948c591b13ec196b4996879b969eb015aff23f8e7aee333d99d666c\",\"bytes\":3031492,\"triangles\":25233,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.glb\",\"hash\":\"sha256:bec56e26de2d519224844d0cb511df366b7a0c8de9237764967f749df87bb398\",\"bytes\":3232252,\"triangles\":26906,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.skyline.glb\",\"hash\":\"sha256:08cc4cb69594b2c5098f66631ccf96128acb9014ba9e4dfbfe2ee438e01b2460\",\"bytes\":79552,\"triangles\":784,\"materials\":1,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.skyline.glb\",\"hash\":\"sha256:1d1814c0ee69922db0ab57109e3d341bd881cdd0f439da58646b9b7fe67a7957\",\"bytes\":103268,\"triangles\":998,\"materials\":1,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.district.glb\",\"hash\":\"sha256:4272b9f3caff4076b290d1d82b203077602a57150cff7b87f78522f28c79e26f\",\"bytes\":166680,\"triangles\":1827,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.district.glb\",\"hash\":\"sha256:06b44d32fbc2d61dd9d9224099c377fdc0190f7ce946ba68c49b7fd1a9f060fe\",\"bytes\":209768,\"triangles\":2250,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.street.glb\",\"hash\":\"sha256:aa1c409172c6f9bef4ac0ed8235f3c602c4652e94c9f2579df8d317e312b187b\",\"bytes\":844680,\"triangles\":10038,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.street.glb\",\"hash\":\"sha256:64e66cfc697522b0ce051f1c1ef71bc9ad6cce134940ab2529b8aed56b4e6646\",\"bytes\":914700,\"triangles\":10721,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.closeup.glb\",\"hash\":\"sha256:c9421004eb43cec9115eb373bd5762dc5d8c476e3860879b5c8be61cefd96a22\",\"bytes\":2052660,\"triangles\":25233,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/wx/wx4/st_josephs_church_beijing/model.closeup.glb\",\"hash\":\"sha256:f361452720cd5378b940511163f918d56eebeb2d9ce22a82e9848e9abd300629\",\"bytes\":2208288,\"triangles\":26906,\"materials\":7,\"images\":0,\"min\":[-40,-2.340712547302246,-16],\"max\":[36,27.950000762939453,16],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "retained-map-control-and-estimated-heights",

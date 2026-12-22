@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   white: { graph: 'concrete_plain', slot: 'wall', roughness: 0.83, metallic: 0 },
@@ -202,6 +203,6 @@ function palace(out, tier) {
   crossover(out, tier);
   tower(out, tier);
 }
-export const buildMaster = (out) => palace(out, 'master');
-export const buildDistrict = (out) => palace(out, 'district');
-export const buildSkyline = (out) => palace(out, 'skyline');
+export const buildMaster = outward((out) => palace(out, 'master'));
+export const buildDistrict = outward((out) => palace(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => palace(out, 'skyline'), { maxTriangles: 1000 });

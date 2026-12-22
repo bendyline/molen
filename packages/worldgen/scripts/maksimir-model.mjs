@@ -2,7 +2,9 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildMaksimirStadium } from './maksimir-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/u2/u25/stadion_maksimir/',
@@ -73,10 +75,10 @@ function build(out, detail) {
   };
   buildMaksimirStadium(emit, detail, r);
 }
-export const buildMaksimirSkyline = (o) => build(o, 0),
-  buildMaksimirDistrict = (o) => build(o, 1),
-  buildMaksimirStreet = (o) => build(o, 2),
-  buildMaksimirCloseup = (o) => build(o, 3);
+export const buildMaksimirSkyline = layered(outward((o) => build(o, 0), { grade: -2 })),
+  buildMaksimirDistrict = layered(outward((o) => build(o, 1), { grade: -2 })),
+  buildMaksimirStreet = layered(outward((o) => build(o, 2), { grade: -2 })),
+  buildMaksimirCloseup = layered(outward((o) => build(o, 3), { grade: -2 }));
 export const maksimirStudy = {
   id: 'stadion_maksimir',
   key: 'stadion_maksimir',

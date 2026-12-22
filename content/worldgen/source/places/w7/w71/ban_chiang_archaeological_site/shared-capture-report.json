@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.ban_chiang_archaeological_site",
-  "inputHash": "sha256:60a46b414abe130d43eb2169a883cb136e33106f487632f2b67ed3aa40fa809f",
-  "sourceHash": "sha256:9c58f45fdc7ca5ffa4e07312fb40cccdecb2f9a73b03f049909f2e11babfb8e0",
-  "runtimeHash": "sha256:4ba513fffc00f063f4f131faa80adb7fb6e109fb6ec57738c22b5cfa7f13a59a",
+  "inputHash": "sha256:2703b8149e22b63b32da70f53d54a9f37bc613773147c525d1f6948b580cd6ad",
+  "sourceHash": "sha256:089c10228dcbb1ce2caac5a7358b1d0451d769984a7d6d0c236ce3fc47a3f7e4",
+  "runtimeHash": "sha256:0ea669803fbf1b42742ad255299522fb501864e0d0a585200b347f7aff982227",
   "reviewGroundY": 175.154306,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:e73070c6e6ad92fccef065ba81c6e4606fbe96d4683db77d52181794b378fc52",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:bc25c7c8e4dc83579d738e8fe92673b9e5bf7aa55f96430e0c1df13ce237a70c",
@@ -37,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f4effb769efd822a3bdaefe07c84764a23ad75b0ac9a65137a38dab3e617589d",
+      "hash": "sha256:cb401ee1d1be0434774d502cfea033f3cd072c6391beb235a1d819f10c73f087",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -53,7 +53,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -80,11 +80,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -103,22 +103,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:06510c9da63e5067ecc4e0a6251a9fce75f295f86b3a03fe6016f766815765be",
+      "hash": "sha256:cecd2b1f291f4f0af470ea57f03513b561f8cc301f3c750283e87a77b619c9ef",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -134,7 +140,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -161,11 +167,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -184,22 +190,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:3c84f37bb68ebab78e54e45c7c682f92d1e3a63a343b1ece0ba95a5335c21c7f",
+      "hash": "sha256:b4c573790b4601d3c3b9a09a73eed84711a50aa92886f1a121b70109e4cb8dbf",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -215,7 +227,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -242,11 +254,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -265,22 +277,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:9b2d60211f028f688904f28f6bcb7b53daa27538b2f97694c7913f67053f67bd",
+      "hash": "sha256:8126a7d91082cdf3f468fe073a10fcd690b11b0ce6d1b27c222a4df093217f53",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -296,7 +314,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -323,11 +341,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -346,22 +364,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/conservation-shelters-and-site.png",
-      "hash": "sha256:bae11586abb48ed831a9983406ded2bac3f07003e30fb3ecc9e8f14a3ed7042b",
+      "hash": "sha256:a7ac205697a6b3a113d723b6cc3b8f58122b44301afe618c7b28c4a2e476ed5f",
       "camera": {
         "name": "conservation-shelters-and-site",
         "position": [
@@ -387,7 +411,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -414,11 +438,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -437,22 +461,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/preserved-excavation-and-steel-roof.png",
-      "hash": "sha256:1452fabfdff3aaa3cd5a454da63f5688e8359f4287a91fab41e1fe41684fc56b",
+      "hash": "sha256:aa5ed69d666220e64319ad104f555a3e8fd91115caf8972efe752cfde57731f8",
       "camera": {
         "name": "preserved-excavation-and-steel-roof",
         "position": [
@@ -478,7 +508,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -505,11 +535,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -528,22 +558,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/viewing-rail-and-open-archaeology.png",
-      "hash": "sha256:09116f05ab0b677ee7ff87c0b807b7d5c805cbc9cb8c785bc2fc5886df865af6",
+      "hash": "sha256:62c7c2fff9fd195c53e5bd2cbe885391b8ee37ba5397602c131640ea377ca9ae",
       "camera": {
         "name": "viewing-rail-and-open-archaeology",
         "position": [
@@ -569,7 +605,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -596,11 +632,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -619,22 +655,28 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 7,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:acd14dea7bc0f7f8cdebd82442d9a5f1b0eacb6bbec9c1eec3994ddb75b40d6f",
+      "hash": "sha256:80a1f46c6028f25178cc2762086b1c3ea7e124d91ab7fe12df8d6b72f23f95d5",
       "camera": {
         "name": "placement",
         "placement": true
@@ -650,7 +692,7 @@
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 764,
+        "triangles": 921,
         "bounds": {
           "min": [
             -1.5720690488815308,
@@ -677,11 +719,11 @@
         },
         "reviewGroundY": 175.154306,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "1a753089-0ac3-4fa5-aa70-3f495f3cec8e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c15e1498-c3a9-4e5c-917e-a02141257fe6",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "262d15a3-20e4-419d-8df9-1e9e394a64f0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c5715df2-560c-45a1-9706-679234939729",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "41ca7063-4c77-46e7-b583-ca243c3b2ae1"
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "5f0a9439-7699-46a3-9e9b-2cba1c9844d2",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "b31ef96d-b44f-4140-acb1-127d39807267",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "12d07c31-8da2-4a3d-9857-87fd6ac61d75",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0ac7f223-579f-4b3a-9aa8-519c9860648d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4a46c8f1-0553-4e77-a4b9-c46fdcfec374"
         },
         "loads": [
           "molen.worldgen.structure.ban_chiang_archaeological_site"
@@ -700,17 +742,23 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1
         },
         "draws": 8,
-        "renderedTriangles": 780
+        "renderedTriangles": 937
       }
     }
   ],

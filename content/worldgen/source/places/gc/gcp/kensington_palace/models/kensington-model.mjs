@@ -1,4 +1,5 @@
 /** 'kensington_palace': original complete three-court palace exterior. Model+X SSE,+Z WSW. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -9,6 +10,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['metal', 'roof', 'stone'];
 export const kensingtonControls = JSON.parse(
   readFileSync(new URL('../layout.json', import.meta.url)),
 );
@@ -930,7 +935,7 @@ export function buildKensingtonLevel(o, level = 'master') {
       }
     }
 }
-export const buildKensingtonSkyline = (o) => buildKensingtonLevel(o, 'skyline');
-export const buildKensingtonDistrict = (o) => buildKensingtonLevel(o, 'district');
-export const buildKensingtonStreet = (o) => buildKensingtonLevel(o, 'street');
-export const buildKensingtonCloseup = (o) => buildKensingtonLevel(o, 'closeup');
+export const buildKensingtonSkyline = layered(outward((o) => buildKensingtonLevel(o, 'skyline'), { grade: -5, maxTriangles: 1000 }), { over: LAYERS });
+export const buildKensingtonDistrict = layered(outward((o) => buildKensingtonLevel(o, 'district'), { grade: -5, maxTriangles: 4000 }), { over: LAYERS });
+export const buildKensingtonStreet = layered(outward((o) => buildKensingtonLevel(o, 'street'), { grade: -5, maxTriangles: 16000 }), { over: LAYERS });
+export const buildKensingtonCloseup = layered(outward((o) => buildKensingtonLevel(o, 'closeup'), { grade: -5, maxTriangles: 64000 }), { over: LAYERS });

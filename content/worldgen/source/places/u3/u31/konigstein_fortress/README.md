@@ -14,4 +14,4 @@ The native building polygons set plan, and selected OpenStreetMap heights help s
 
 The scope is the exterior and visible mouths of the western passages. Underground rooms, artifacts and decorative text are outside this model.
 
-Build: `node content/worldgen/source/places/u3/u31/konigstein_fortress/models/generate-konigstein-fortress.mjs`. Add `--check` to verify exact regeneration. 12252 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u3/u31/konigstein_fortress/models/generate-konigstein-fortress.mjs`. Add `--check` to verify exact regeneration. 17632 triangles; 8 materials; no embedded photographs.

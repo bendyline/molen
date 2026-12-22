@@ -1,91 +1,36 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.fnb_stadium",
-  "reviewedOn": "2026-10-12",
-  "inputHash": "sha256:a36474ba12b7a8d79c4dbdcc36ed004dec3724170ba4b14160b773c8f00b383c",
-  "sourceHash": "sha256:dd4978d5ed8b3ac3c98019a6e901c7bacbf94bd3ef07bf6bac02828e5077e4b7",
-  "runtimeHash": "sha256:3afee6ddf803ead629865b4a4eae066e55131db545ea44c04a545629904388f3",
-  "captureReportHash": "sha256:e82647bcac80347ed2254a400366e691a0ce9b67fb8d24b4cebcbd64ba02611e",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:fd591da40a519dd2fe04e35c656b16d60fe0c249fd9241542398e53eb6e560d5",
+  "sourceHash": "sha256:2f91f3fc113941a709404628602883051e3126d176bb73c96c0fc1bc0cde6c2a",
+  "runtimeHash": "sha256:ff3efe5585b1604c4308fbd998b0293e8584e551d30b4f532d63cfafd4ee2135",
+  "captureReportHash": "sha256:11f43b3cbe3787c34e4090a7ed51e8daa06fcd9f7567c0a1138e6541854167bb",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
       "preview.png"
     ],
-    "notes": "The current master summary shows the complete exterior and open seating bowl. The inspected detail and placement views are included in the shared-material report.",
+    "notes": "2026-12-20: Rows of seats under the roof, which see the sky only low over the far stand, had been turned over or left out by outward(); with its bowl option they are drawn as authored again at the street and closeup levels. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.11% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 4.39% of the closeup was seen through in its worst view before, 4.03% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The current master summary shows the complete exterior and open seating bowl. The inspected detail and placement views are included in the shared-material report.",
     "inspectedFrameHashes": [
       {
         "path": "preview.png",
-        "hash": "sha256:994d7685479993e510685ba6488f9889942a84f020784215a7b9691bc6345aef"
+        "hash": "sha256:be2cfb15c8e46b273c3fea7e305c1e8041b19b5ae63a8c5c2c6cf51ee0e3e58d"
       }
     ],
-    "captureReportHash": "sha256:e82647bcac80347ed2254a400366e691a0ce9b67fb8d24b4cebcbd64ba02611e"
+    "captureReportHash": "sha256:11f43b3cbe3787c34e4090a7ed51e8daa06fcd9f7567c0a1138e6541854167bb"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a56bb411d190a591bc8fa60132f405d89c3fccb0c028c0a2d39e72daed3abbdf",
+    "captureReportHash": "sha256:faa0be7fcb0b14c0e33f8375ae0b28c82e9f7a84455d9219e73b2cbd04259e5e",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/near-gfrc-panels.png",
-      "shots/shared/near-inclined-feet.png",
-      "shots/shared/near-roof-membrane.png",
-      "shots/shared/near-ring-truss.png",
-      "shots/shared/near-orange-bowl.png",
-      "shots/shared/near-west-hospitality.png",
-      "shots/shared/far-calabash.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all12 shared-material master views. Common concrete/painted-metal/membrane graphs plus local seat/glass/turf colors remain readable; cache reuse and unload passed. Retained stadium/roof/pitch map controls and heading align the structure. The bounded ground opening activates and restores on unload. Flat shared fixture verifies materials/orientation/cutout behavior, not surveyed site grades. Detailed master/import, placement, shared graphs and source cameras remain unchanged after final browser-only seating/rounded-bowl corrections.",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all12 shared-material master views. Common concrete/painted-metal/membrane graphs plus local seat/glass/turf colors remain readable; cache reuse and unload passed. Retained stadium/roof/pitch map controls and heading align the structure. The bounded ground opening activates and restores on unload. Flat shared fixture verifies materials/orientation/cutout behavior, not surveyed site grades. Detailed master/import, placement, shared graphs and source cameras remain unchanged after final browser-only seating/rounded-bowl corrections.",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:3a2df3c75237622d0049c81159c43744a7c17be8fd6736d946f9d34909cdc37d"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:e522dc4cc26e9cebebe1d273d492e9415676db3e51fba6c1520912adeac65246"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:42b2d6fe165796cd7b8a4882cbacb7195885ae8c9487178e0f9416e32f4cf484"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:2faf014d60139ccd586f2bf327ba41ff0f190744aebfd3153136c14f43675ef5"
-      },
-      {
-        "path": "shots/shared/near-gfrc-panels.png",
-        "hash": "sha256:772e7282d566645a03191218e5bdd9aef5b367a53cab8af11d47d88a9cd2bc1c"
-      },
-      {
-        "path": "shots/shared/near-inclined-feet.png",
-        "hash": "sha256:8bd1d69a4bc2bb63ba478ff1a1d4f4706161df466d860884f6cabd2550112cd8"
-      },
-      {
-        "path": "shots/shared/near-roof-membrane.png",
-        "hash": "sha256:49d98ca6ba2414a5fa3c297a8b500a8f789e2246928fe6647b0dffb8aa573a6e"
-      },
-      {
-        "path": "shots/shared/near-ring-truss.png",
-        "hash": "sha256:17305cfe6b6087dba291fb44228d21d86bf44a1ba00db63e477be9b21b93cd15"
-      },
-      {
-        "path": "shots/shared/near-orange-bowl.png",
-        "hash": "sha256:1c59a0e62291fffbe33672c470adc80f5c430d92b54775736f682bc47641c004"
-      },
-      {
-        "path": "shots/shared/near-west-hospitality.png",
-        "hash": "sha256:65a6b883a20b0c9f47193e5e9f9e84f0988db2696b04af31e06a5bae22782243"
-      },
-      {
-        "path": "shots/shared/far-calabash.png",
-        "hash": "sha256:93880f3cdd17fbef7822c5c21a6970c5de2d74e4b40aba1c07aedc56e70efa48"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:082b16477aa1d92b67e30bb79c4e6e5783d457138630274593802c78e23d9f0f"
+        "hash": "sha256:841f27c1e0fb7789addaaa2b2ed3eb4959e93af5e21ec51106cb7f56859ce1d2"
       }
     ],
     "materialGraphs": {
@@ -105,150 +50,15 @@
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a8861e0c1d9947915bc12d25a2063484370049f5937ee9f0a75df7030691225a",
+    "captureReportHash": "sha256:0cb83f4e3a5a078c128e48586eeaaf7764e78f3bf8952a06cb8ef15cad580dfa",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/near-gfrc-panels.png",
-      "medium-fi/near-inclined-feet.png",
-      "medium-fi/near-roof-membrane.png",
-      "medium-fi/near-ring-truss.png",
-      "medium-fi/near-orange-bowl.png",
-      "medium-fi/near-west-hospitality.png",
-      "medium-fi/far-calabash.png",
-      "medium-fi/whole-fnb-skyline.png",
-      "medium-fi/whole-fnb-district.png",
-      "medium-fi/whole-fnb-street.png",
-      "medium-fi/whole-fnb-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/near-ring-truss.png"
     ],
-    "notes": "Inspected all28 final medium-fi browser views across light, quality, identity, silhouette and four matched levels. The last near-tier corrections restore stepped rows and44 closeup aisle bands using the original rounded-bowl math. Calabash, roof/opening, three-tier bowl, hospitality asymmetry, supports and ground aperture remain consistent. Near tiers retain facade ribs, triangular roof ring, field lines and goal frames; distant tiers simplify those details.",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all28 final medium-fi browser views across light, quality, identity, silhouette and four matched levels. The last near-tier corrections restore stepped rows and44 closeup aisle bands using the original rounded-bowl math. Calabash, roof/opening, three-tier bowl, hospitality asymmetry, supports and ground aperture remain consistent. Near tiers retain facade ribs, triangular roof ring, field lines and goal frames; distant tiers simplify those details.",
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:171c8716ff1c7d8ae75ed685cb6446e408f48c5c0ce14c52df135e26a942eea7"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:7230dc3f91566fd1cbf9ae457c5b0592e0f637cdc529f12d9c77d0d1ead2ec6a"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:eb738ea47d2f97afcf117855a0178a5e434b3d25abde5aa23734188e1bcfdd08"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:9c38191e558a90e776c14f6946f282486f2aa8ae1f776a94f8236512d4c912db"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:ad04d9a7a1261acfc6a7ba0cab1c94a8aa480eae903768a88c8b023650705655"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:1fe45f59b3b72ef668e803a30eebef7ff504ebd12cfa70ca3302ed7a9fcd6a73"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:1a1b8fafd3185bc4f27cdb82f9f4e703d525ee188dda249e27df9e0230f4942a"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:bbc97605e3e2d27cc8b31db38fc30b07d7c9432c5b14afd2b820c19afda15dff"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:ad901456fb1b2e62f4282c8057cf965bc338ccdc60db2e22bda416e1df68456b"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:382b9be0e68cfdb4f22f52265ebc8601cd55c25172174aa273fba672d8021dcd"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:52ada764bc2ff4aa6a87aa37d32eb62d6dd0e4e1df2c76905b2eddd941347870"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:49b5d6a0180da384e08be7b2b7058d403cae39e12334bfee6753dcbf24ba16e7"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:4c969e920a93bbde924021c4ed411413b755ce91760103a33f50d92d5dc7ee5f"
-      },
-      {
-        "path": "medium-fi/near-gfrc-panels.png",
-        "hash": "sha256:1a8329677e3c9217328d8746777c3ddc912cf71733eca7143fd22c34160daf04"
-      },
-      {
-        "path": "medium-fi/near-inclined-feet.png",
-        "hash": "sha256:85f05ae16cd58495a6f431b1615a32b88b4c692289512f5d40a0d8de2d66891c"
-      },
-      {
-        "path": "medium-fi/near-roof-membrane.png",
-        "hash": "sha256:b760d5456bd3dd5b0081bc286c335979d25a3abeac8524dd44caede5c775f225"
-      },
-      {
         "path": "medium-fi/near-ring-truss.png",
-        "hash": "sha256:0da72c338fa640d4280b32604e0094d829e62845eab60030e2b312d24717d9b1"
-      },
-      {
-        "path": "medium-fi/near-orange-bowl.png",
-        "hash": "sha256:4a5de7c0d6a3d90f5c3bcd456cd2f6229a4853a850a227ae0764b5eef68feb79"
-      },
-      {
-        "path": "medium-fi/near-west-hospitality.png",
-        "hash": "sha256:04f225210a7f6353cb924c138fb7b3793fe3b07dddf6d180d6768299cd199384"
-      },
-      {
-        "path": "medium-fi/far-calabash.png",
-        "hash": "sha256:6340f57b884150beb769919c6f132924cbc6b609de9e89053767d246a78b07a2"
-      },
-      {
-        "path": "medium-fi/whole-fnb-skyline.png",
-        "hash": "sha256:3ba8a32f6ba52674a6d48bc722804760534e79a0f1ddc7bfc65e395a0ae603b7"
-      },
-      {
-        "path": "medium-fi/whole-fnb-district.png",
-        "hash": "sha256:59acd80869f2aa933044ae2cf3e0f96340e95b5a698aa466fb9c3a2f196e901f"
-      },
-      {
-        "path": "medium-fi/whole-fnb-street.png",
-        "hash": "sha256:dd6c800374d248908cca10019b2eb87d0d66a9021c5bec0abf4558690c2efb32"
-      },
-      {
-        "path": "medium-fi/whole-fnb-closeup.png",
-        "hash": "sha256:7f6b0ad29b526f658089bf4464185d34234a5a2d37dd758e41e33d15491d9631"
-      },
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:bf7020d4f577379094da810ebe824ef3596a5f4367278ae9f7757fe71d45a93d"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:1fe45f59b3b72ef668e803a30eebef7ff504ebd12cfa70ca3302ed7a9fcd6a73"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:b7c7f7653b48c3148b1680c9f007ff39843a035bd5c288b6da41a90913d634d6"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:e495abb08bddb603a157bd34032768ac05e4ff9ee39c869f30ee6c1ba923a046"
+        "hash": "sha256:19dea6b56617ad4a0b1ebe1130333227dd11daa3c202f0a82b96c3f8a678d042"
       }
     ]
   },
@@ -276,9 +86,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/ke/ke7/fnb_stadium/models/source.glb",
-        "hash": "sha256:ae0a53abbfab6c1f741d1baf6231eea84834b1e4d0e78bd80b86c7aaab079d01",
-        "bytes": 22988388,
-        "triangles": 278406,
+        "hash": "sha256:2f91f3fc113941a709404628602883051e3126d176bb73c96c0fc1bc0cde6c2a",
+        "bytes": 30513228,
+        "triangles": 359080,
         "materials": 7,
         "images": 0,
         "min": [
@@ -297,9 +107,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/ke/ke7/fnb_stadium/model.glb",
-        "hash": "sha256:0ca42a36babb08f158dc745f4abad158a152975d4cf2aec42e0497375daffcdf",
-        "bytes": 22987800,
-        "triangles": 278406,
+        "hash": "sha256:ff3efe5585b1604c4308fbd998b0293e8584e551d30b4f532d63cfafd4ee2135",
+        "bytes": 30512644,
+        "triangles": 359080,
         "materials": 7,
         "images": 0,
         "min": [
@@ -318,9 +128,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/ke/ke7/fnb_stadium/model.skyline.glb",
-        "hash": "sha256:51b145d8ccc47f5bb0791e1f5b66631e2f2e48876304edea002d25ce88fa9713",
-        "bytes": 84760,
-        "triangles": 858,
+        "hash": "sha256:cbdb22546b333d4b7ce9efd9f41f167d7ccb60a8741e4de8a6ee9ba4a195cf20",
+        "bytes": 99548,
+        "triangles": 1000,
         "materials": 1,
         "images": 0,
         "min": [
@@ -339,9 +149,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/ke/ke7/fnb_stadium/model.district.glb",
-        "hash": "sha256:d8167ee6b530af7aacf4a2debd592dde971634ce5b511cd29ea2004a1ca1bb30",
-        "bytes": 349220,
-        "triangles": 3530,
+        "hash": "sha256:fae0d6645955fd8da908ad01ee205dd4cba91175214e96c77e70af23f28ec23e",
+        "bytes": 401000,
+        "triangles": 4000,
         "materials": 6,
         "images": 0,
         "min": [
@@ -360,9 +170,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/ke/ke7/fnb_stadium/model.street.glb",
-        "hash": "sha256:d6302950bd7f9ca6b30ca3a9f3574ed12a26a4dcd663199a2b6d77823abfeee7",
-        "bytes": 1481536,
-        "triangles": 15228,
+        "hash": "sha256:fdbc0933b171fd7f37b9a9c68c8338ca05e6b853bd3557458164f045a3af8c95",
+        "bytes": 1548996,
+        "triangles": 16000,
         "materials": 6,
         "images": 0,
         "min": [
@@ -381,9 +191,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/ke/ke7/fnb_stadium/model.closeup.glb",
-        "hash": "sha256:ba8bb62fa2c3d000874cd27bb6594471bb1e39604c9babb99cac7a3d99e6ef2a",
-        "bytes": 6205012,
-        "triangles": 62020,
+        "hash": "sha256:2d6d8376fdbd838ac12b57f27848e73ed0d98303dc2ee678044dac40a584c880",
+        "bytes": 6624676,
+        "triangles": 64000,
         "materials": 6,
         "images": 0,
         "min": [
@@ -408,53 +218,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:31bee18792f3c97f71b5d3fa7fad602e90867eaaf8e3e8135c67201a2dd32736",
+    "recipeHash": "sha256:4dbea85ae226acc429ce987736ea63b29fd4374f6050014588448a06553d0a23",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:51b145d8ccc47f5bb0791e1f5b66631e2f2e48876304edea002d25ce88fa9713",
-        "bytes": 84760,
-        "gzipBytes": 24984,
-        "triangles": 858,
-        "cpuBytes": 83340,
-        "gpuBytes": 83340,
+        "hash": "sha256:cbdb22546b333d4b7ce9efd9f41f167d7ccb60a8741e4de8a6ee9ba4a195cf20",
+        "bytes": 99548,
+        "gzipBytes": 28737,
+        "triangles": 1000,
+        "cpuBytes": 98124,
+        "gpuBytes": 98124,
         "errorMeters": 4,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:d8167ee6b530af7aacf4a2debd592dde971634ce5b511cd29ea2004a1ca1bb30",
-        "bytes": 349220,
-        "gzipBytes": 110562,
-        "triangles": 3530,
-        "cpuBytes": 342156,
-        "gpuBytes": 342156,
+        "hash": "sha256:fae0d6645955fd8da908ad01ee205dd4cba91175214e96c77e70af23f28ec23e",
+        "bytes": 401000,
+        "gzipBytes": 122058,
+        "triangles": 4000,
+        "cpuBytes": 393936,
+        "gpuBytes": 393936,
         "errorMeters": 2,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:d6302950bd7f9ca6b30ca3a9f3574ed12a26a4dcd663199a2b6d77823abfeee7",
-        "bytes": 1481536,
-        "gzipBytes": 448158,
-        "triangles": 15228,
-        "cpuBytes": 1474416,
-        "gpuBytes": 1474416,
+        "hash": "sha256:fdbc0933b171fd7f37b9a9c68c8338ca05e6b853bd3557458164f045a3af8c95",
+        "bytes": 1548996,
+        "gzipBytes": 467018,
+        "triangles": 16000,
+        "cpuBytes": 1541872,
+        "gpuBytes": 1541872,
         "errorMeters": 1.2,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:ba8bb62fa2c3d000874cd27bb6594471bb1e39604c9babb99cac7a3d99e6ef2a",
-        "bytes": 6205012,
-        "gzipBytes": 1823822,
-        "triangles": 62020,
-        "cpuBytes": 6197856,
-        "gpuBytes": 6197856,
+        "hash": "sha256:2d6d8376fdbd838ac12b57f27848e73ed0d98303dc2ee678044dac40a584c880",
+        "bytes": 6624676,
+        "gzipBytes": 1953820,
+        "triangles": 64000,
+        "cpuBytes": 6617516,
+        "gpuBytes": 6617516,
         "errorMeters": 0.5,
         "drawCalls": 6
       }

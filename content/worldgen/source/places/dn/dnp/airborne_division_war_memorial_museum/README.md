@@ -13,4 +13,4 @@ The named footprint and state roofline establish the plan. Undocumented wall hei
 
 This exterior represents the public museum building. It excludes the exhibits, memorials, aircraft, campus circulation and other structures.
 
-Build: `node content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/models/generate-airborne-division-war-memorial-museum.mjs`. Add `--check` to verify exact regeneration. 473 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnp/airborne_division_war_memorial_museum/models/generate-airborne-division-war-memorial-museum.mjs`. Add `--check` to verify exact regeneration. 631 triangles; 5 materials; no embedded photographs.

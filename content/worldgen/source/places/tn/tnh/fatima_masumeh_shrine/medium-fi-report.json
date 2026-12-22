@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-    "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26"
+    "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db"
   },
-  "sourceHash": "sha256:ade76ed13428988b5de71eada3ad588c44706c3ed3e862c4cef7e040bd54b9b0",
-  "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:42f6b55639dcafa3c1e9f832b93390a45c9f5c4ee1f59624b6359d9a9621a405",
+  "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
-      "bytes": 82488,
-      "gzipBytes": 20076,
-      "triangles": 976,
-      "cpuBytes": 74184,
-      "gpuBytes": 74184,
+      "hash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
+      "bytes": 84360,
+      "gzipBytes": 20768,
+      "triangles": 1000,
+      "cpuBytes": 76056,
+      "gpuBytes": 76056,
       "errorMeters": 0.58,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
-      "bytes": 219228,
-      "gzipBytes": 46664,
-      "triangles": 2746,
-      "cpuBytes": 210876,
-      "gpuBytes": 210876,
+      "hash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
+      "bytes": 307276,
+      "gzipBytes": 64613,
+      "triangles": 3896,
+      "cpuBytes": 298920,
+      "gpuBytes": 298920,
       "errorMeters": 0.24,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e1b90a725b12c592c4b8af8d5b23a6a443f07605c2766121a60c4083475c7c4d",
-      "bytes": 791396,
-      "gzipBytes": 179604,
-      "triangles": 11394,
-      "cpuBytes": 783000,
-      "gpuBytes": 783000,
+      "hash": "sha256:397966dc68c1987a930b0d75a251d123a1c7210038b15a726f38e1e463531d4d",
+      "bytes": 1030088,
+      "gzipBytes": 236470,
+      "triangles": 14490,
+      "cpuBytes": 1021680,
+      "gpuBytes": 1021680,
       "errorMeters": 0.1,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
-      "bytes": 980568,
-      "gzipBytes": 228622,
-      "triangles": 14218,
-      "cpuBytes": 972168,
-      "gpuBytes": 972168,
+      "hash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
+      "bytes": 1292732,
+      "gzipBytes": 305891,
+      "triangles": 18264,
+      "cpuBytes": 1284300,
+      "gpuBytes": 1284300,
       "errorMeters": 0.04,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c0fb6b829e5f220e8e991a909854a0b48fe6fd3c52a4e012e43653338204ca04",
+      "hash": "sha256:65c0bb67f0cd27c3b1994583f4f9f608f5e4da79a3f2a34eabb1e238419cd952",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:68df8b5f1af7b3f70ebcc7c03917eafb4aabd0444b644abaf1f0ad9a350dba5d",
+      "hash": "sha256:9577f5e3431cdfc9da1bf2ae1ac83d04362081282cd935f4dc3e00865ade7b9b",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:736cfe026b7dc85cf7fad6bb543d8b2fe5712d407b1d2d52c13454985dc5c1aa",
+      "hash": "sha256:a78c2f5973429bd15bbdc2260051804734bf1da389855918e14ac77315255982",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8b3c781c5414fccb66de4fbf78011eab105ddb7665a021e75d20e82c524a3fc",
+      "hash": "sha256:ab72a4871405d6f38c2ad56e5f88622bc4a725a8987bb6eb09fff3fe98cc2e22",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b2e2b1adf4490c94a4e2e6a78e33c2373bb5b49a3517f9cd189e3b4381d1fdc7",
+      "hash": "sha256:c6579441e366183ef3a2bb3d5cd21650fd3bc50b679b855fd31b01622758049e",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:32fa963974d0f1fdde6a6bf296413ebb91bc0150e36af22654241bd6794dd353",
+      "hash": "sha256:29a8771676d19ef519a3f0a1bc1feb9ade0bf743909ea9980745f832bd722ee2",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:90918a99cd99addd4eb4480c68867c2334693e96ea287f6fd7c8a37a6b4ba8cd",
+      "hash": "sha256:27d3b24b75aa3a27c7f0f995552229de2b1b9cdf4359588c5d0af323ea625c12",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ad7c5eb858c3dfab2c72280ff05ce476eda71d7a3cca5ee0396aaeb3814f076f",
+      "hash": "sha256:e61fa56f15d2062c45acc4f8ca534e25c536dc1fc4442ebf4b07ec8b92feca7b",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cc577521348fca636c136cbf771d6ac55468b298c20605951156d13f5697fa59",
+      "hash": "sha256:b767c9575dce654ed00daf1b7fee8a3d71e3f451bed16152ac2f662be0ee2d36",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8f97f26fc541c1ebc91ab3ec0b4302342f9e9d5acb4382083a5e91282b2ca301",
+      "hash": "sha256:0be82c6c43b03d7ce010a6462bbaec9903d9aca669e9a4cb5452a2077878fd34",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b734d2129188fc7be56368701b98bf03c84dae400a1251e6a5d463a452e33d82",
+      "hash": "sha256:5d6b939d4c74bd68947a7fbcf72cad47c2c1bcbf65598dde13b6431c91d550ce",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:be2e7490a34f0184141b325973f8532b9536a7781703215b6a976ee44a567e15",
+      "hash": "sha256:e39c73295fd45720684b947098e6da8c39125e2cbcee548415620654c917eb4b",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:581b81907cdb206700f8443c63ad625a97966be108e309165407bdf645027d63",
+      "hash": "sha256:9beb3f787ff31a7501d8b30c2d8bdfc89f0832c931dcc303f17b86436ba3ddb3",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33746,
+        "triangles": 33770,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mirror-iwan-and-gilded-dome.png",
-      "hash": "sha256:061e6a4f0759ba58372d1fcfa24b1e395a0f7e2435a29080c221b12fd80f8a1f",
+      "hash": "sha256:d8f4c0cd381618af0f2c23625471a72576275a26e70546ef18e425a124042ef9",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/golden-iwan-from-atiq.png",
-      "hash": "sha256:7e850ddaea30b2f885a8866bef76d1fd8b7b6e59f83c099efda1370d86835f5d",
+      "hash": "sha256:035d6511567a1de691b56c35a410375d476b7dce0782e037078425f7903a5499",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-courts-and-six-minarets.png",
-      "hash": "sha256:c2e25a2774d121ec09628b977a368933a13e79c8c24b610d7a3bf9139f5d3384",
+      "hash": "sha256:1a755a5995adff84f60ac4ca2a739941c22a65d4c52ba4ccc5b588438fe29225",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-skyline.png",
-      "hash": "sha256:0f75b152a40c11c73d1ea91a52209ac23cd9f57224facee223680784ba633ab4",
+      "hash": "sha256:725e8c17609c01d1db46e71f17a7449fc6e65c3370797e92ecd95acb62ca22ca",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-district.png",
-      "hash": "sha256:2d27f8d15002d1fd76c96caa7b7e8da031031269ebb0cf697451f7496e4a1da0",
+      "hash": "sha256:a3460896b25db0ce2ebacc3daa97277566ddae0dc7cce5d37268e255a3555b42",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-street.png",
-      "hash": "sha256:baaeaa6686f79333201d3b48b8a5f86a6bba00ffc193d004fbbeffd599c54d70",
+      "hash": "sha256:613c8370893e17833f0bcd365b5eb1dcb45aa9f34061c6f8e9fe194f6c987721",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:e1b90a725b12c592c4b8af8d5b23a6a443f07605c2766121a60c4083475c7c4d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:397966dc68c1987a930b0d75a251d123a1c7210038b15a726f38e1e463531d4d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50404,
+        "triangles": 53500,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-closeup.png",
-      "hash": "sha256:0244c4aca5feda9e635f135f1d872196dde2e5cdb4e5f5c55122c7539db4ad92",
+      "hash": "sha256:3fd977389fd663eb017831fce288e7db16379fc3bc120253b5e7a6ba563754e8",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c00965cb9937d021580c306fbcc68374af0a178b7accf5c6152d30e63b22c4d1",
+      "hash": "sha256:980111b8d2946650f53abfc078396d4a37b4efbf25ad1ef93b0469c3d746ef9e",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:be162366cdf73ac53326e601ff199619a6afbc0121847b40c370fd9530e3c6fe",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:b5391c977be4a21415d00281fd1d1375f4f2e2d878574ed7faa8056af9642b3c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39986,
+        "triangles": 40010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:32fa963974d0f1fdde6a6bf296413ebb91bc0150e36af22654241bd6794dd353",
+      "hash": "sha256:29a8771676d19ef519a3f0a1bc1feb9ade0bf743909ea9980745f832bd722ee2",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:7e1cfa2765d2189c45b0268e158e325ef385e1c44bb2aa93548fcec3a582edc4",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:2587d7cd32cae7effd968f908d1b45e112f0b097b33e3c0faae4f50c87268da7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41756,
+        "triangles": 42906,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:107ba030d673561d038961c089ddec84f9751f520ec60b3bed8d1fe11ed68d93",
+      "hash": "sha256:07fdbd5066fb5cf812cff4a48d7ee48e630a5443803cad531b93759f551b89b2",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:e1b90a725b12c592c4b8af8d5b23a6a443f07605c2766121a60c4083475c7c4d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:397966dc68c1987a930b0d75a251d123a1c7210038b15a726f38e1e463531d4d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50404,
+        "triangles": 53500,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:36974786e86c18aa0f7cb3a07f274fe97c88fb149d8ce2c4882cb6af99f0fa0a",
+      "hash": "sha256:5e485837a773a7ed55207561cecad843a8897f4242954a02a7e2e364707e9dc8",
       "state": {
         "assetId": "molen.worldgen.structure.fatima_masumeh_shrine",
-        "runtimeHash": "sha256:ae3cf2761bcec0075719ca2903214dd9348ccf1f923195282dbc5b34b0429b26",
-        "lodHash": "sha256:85f84dfc95caa75caa4c5a3c00f7e249f735435df706e1fd172c57440e752e6d",
+        "runtimeHash": "sha256:ee51d6f035fa30d71d13dc462c46551f8295385ec8c72f8fa5bb2cc412c543db",
+        "lodHash": "sha256:c388fe81e679a566d4dc696e2062a849f752a7db25bf8b6a0ca60725c57dd80d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53228,
+        "triangles": 57274,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          42.7097,
+          14.865,
+          -24.3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

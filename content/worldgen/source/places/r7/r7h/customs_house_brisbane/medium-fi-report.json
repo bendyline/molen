@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.customs_house_brisbane",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.customs_house_brisbane",
-    "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d"
+    "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1"
   },
-  "sourceHash": "sha256:fb3d217f40fa8c8180edfff66d7f83e139307cde54d2173c4d3262a44f1d14f0",
-  "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:1b8e0d4fcbca825438b33fc39d9c1b0aee39172e5446997b200fdd6728eb5637",
+  "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
-      "bytes": 77552,
-      "gzipBytes": 19320,
-      "triangles": 966,
-      "cpuBytes": 71352,
-      "gpuBytes": 71352,
+      "hash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
+      "bytes": 81432,
+      "gzipBytes": 20457,
+      "triangles": 1000,
+      "cpuBytes": 75228,
+      "gpuBytes": 75228,
       "errorMeters": 0.69,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
-      "bytes": 291448,
-      "gzipBytes": 80074,
-      "triangles": 3728,
-      "cpuBytes": 284124,
-      "gpuBytes": 284124,
+      "hash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
+      "bytes": 315808,
+      "gzipBytes": 87700,
+      "triangles": 3996,
+      "cpuBytes": 308484,
+      "gpuBytes": 308484,
       "errorMeters": 0.33,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f442a1c6be6ac9d81b379872e40cbd2275d57f6855e5068a13718c5038e9be5b",
-      "bytes": 596276,
-      "gzipBytes": 157782,
-      "triangles": 7694,
-      "cpuBytes": 588936,
-      "gpuBytes": 588936,
+      "hash": "sha256:33e7a7a437703af558189bb042c97a020e9b69ae13141fb534c892eb1b644124",
+      "bytes": 654224,
+      "gzipBytes": 176842,
+      "triangles": 8436,
+      "cpuBytes": 646884,
+      "gpuBytes": 646884,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
-      "bytes": 982960,
-      "gzipBytes": 259474,
-      "triangles": 12380,
-      "cpuBytes": 975612,
-      "gpuBytes": 975612,
+      "hash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
+      "bytes": 1041692,
+      "gzipBytes": 278682,
+      "triangles": 13132,
+      "cpuBytes": 1034340,
+      "gpuBytes": 1034340,
       "errorMeters": 0.061,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:53f8b131c989539e448c8ce9984f28fe4ff0531d2bb397f7692ee9f2f0bdc3c4",
+      "hash": "sha256:dbad34e7494941651a530b9b81da17125523c0b46d4eb3c97f48a3bfa91dd999",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:25847df2cea91b1501f93244d417b587fcf71b8c45a527092fc545459b35bfc3",
+      "hash": "sha256:f97a7e639aadb836147d32e4f9fb5f68b37b2d2221092b7135f53ef78dc8eaa4",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7086d31cec30489c68a8f44df29ae06e0d5e902a1973899976c347c98c4afa38",
+      "hash": "sha256:caca6a0e51ce0fb16ee0ccf9cc1fdc30e2262b9824606f4b099dfa938396a874",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1b6b295cd5a4269f159c06e7edf9762f2572e5762b55fc37e68061eb29a214b4",
+      "hash": "sha256:6540e66022a5beda5930f13ac569b3aca098d912c93dac967d092c045fe28856",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4fbac90e4b34ed17d986a9d6a7378a031cdc2cd32b3a5521b0e3984accb707fd",
+      "hash": "sha256:069596bbb7d96b23aba5d8a454bbb01f4139e56b93e4ea2e24fe46d959c33b7f",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3feb695410b5aa89a2f4577c12da8357bfd18e434c4e6e2ef039232473286ccb",
+      "hash": "sha256:5e0fd9b900fb25419b0770ce2bd419bfa8f2bdede59cef5751ffa641474dfe5e",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2a77b061faf0bf2eeba3cd77ed3eba745eb9767f5b0a23cd36de84e151f8dc85",
+      "hash": "sha256:d1e3de1d913a4652b96729bc7a4accfd7fc5a721f7db2858e774fbbbf5e99334",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f30deac43d8258594b3f2596a8915531793c23c92d5bd14d3eaa9be8dc7e9d00",
+      "hash": "sha256:06fd2361eccf13dbccda648d7fd7bf8e2bdb6c42493d5232bb2b1163e529acb3",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5c5e820a7b5023de9aba22ea54dfbf3830f19fe81f47ca9221884e9f0863a7e0",
+      "hash": "sha256:099339f31160def597a7a57bb5e359cb339160cbeab67075af596dcef3682ba5",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3389e04c1b3a05c4a2c802876c949b0913f8e4c327c7e7dfc3ba4f05db807125",
+      "hash": "sha256:267cf0fda2fd0f931bb0406e4f6049cf9fd00f85000489ea37dacfe26be7a5ab",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:611957c76a8fd39d7eb5f12641bb7bdf9388d788c0a6755bee2c3f706ec6f419",
+      "hash": "sha256:6c3610dd6fc0ef0570df8659673ab85f8237d4f99690a10bfdf9664add8252fd",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:45e0d7cf77b7078ab7504f827cd257bc0115bb476bc91232e616c015671f2bdc",
+      "hash": "sha256:db02eef48469e4f6c0d88a02697c014a6d24316c46a69047c788f897a25da802",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:de31e402d48ab3bca2f8a9e21d3ed2e13c0bd056fa35520ffdf05ffe9b8cb11c",
+      "hash": "sha256:4406e5d5834ac7cb5d6830d8d47dd2e0bc43815281a8bb81c1877d3d2a45cbd8",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33736,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/queen-street-portico.png",
-      "hash": "sha256:7ba98787a1f9f891aee64c81cf4a9535a64b5dd1229f70358d144d46bdb01904",
+      "hash": "sha256:be8d6e0e673102ba277283a1870c8b787c6a06e131d455274e7c4f2ef3e80052",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/long-room-dome.png",
-      "hash": "sha256:37e08cebe8a439218d542190882eafe8c6798b4ebfc97983da2cb61260ecb7b0",
+      "hash": "sha256:04aaff8c98fcdd3ef66e75e36bcfb9da712a245987db2a78afd73d0f0dc54736",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/river-basement.png",
-      "hash": "sha256:326ea5e7642847d38cbfcbb7319236510861ecfdd49fba73bd603ea775788a17",
+      "hash": "sha256:a1e16a5989165b651ad46830cace73dfa370569705465482db1294e84398f8fa",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/customs-house-brisbane-skyline.png",
-      "hash": "sha256:f060d073a7464b0947bb2f0c42103eb0114cbdaf3c721f6f97b2d3fb38bc65d0",
+      "hash": "sha256:3629afd3d23d59625dfd312a38764dd8bf56f41bf56c8b9a4ee933fefa801024",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/customs-house-brisbane-district.png",
-      "hash": "sha256:3a195198f0f83111f60c0a702d0c3fbb7b5fc0377c25e30d40cc4a8507a10f35",
+      "hash": "sha256:8e6cc01c134abc8c4f72f0838453fa890bee613280664339f8d8883b19b329b6",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/customs-house-brisbane-street.png",
-      "hash": "sha256:5cf13abe208bdd8fbad4f1708789a0d470456bc1fba346ed2cd16f5360e7e62b",
+      "hash": "sha256:090e9f96393b1cf0b7abf30145adaddc1aaeadf60a84b3e39587a09596973fb2",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f442a1c6be6ac9d81b379872e40cbd2275d57f6855e5068a13718c5038e9be5b",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:33e7a7a437703af558189bb042c97a020e9b69ae13141fb534c892eb1b644124",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46704,
+        "triangles": 47446,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/customs-house-brisbane-closeup.png",
-      "hash": "sha256:18fe3ea1df46f466cf8bdd966b8dab4f046d35ac924f660fcb35f34645532e0e",
+      "hash": "sha256:4ef86edfaef3b95d8403f9a554729b9a9d4d13026cc9b1c99a136c54f289c663",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:faa9a1acb74163707449aa3764353fee688617c820206322e83007c46a0a59d3",
+      "hash": "sha256:421385627544dc0283d9584a49c21684e54e1234703d994d6193243dc1c6da2f",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:6b12d89905a937f891039c4c04f5d51e93998b87c938f60bd44035b3fc29e91a",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:2e8902dde97a67e289a982008ea23cbf391e0da586ccda33665866119b8a4ac9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39976,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3feb695410b5aa89a2f4577c12da8357bfd18e434c4e6e2ef039232473286ccb",
+      "hash": "sha256:5e0fd9b900fb25419b0770ce2bd419bfa8f2bdede59cef5751ffa641474dfe5e",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:76fcc3fe79681157a7d56bee032d2762d56275a09c6c6f665e4282e113273508",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:f38cf736ce83d0f97eb05141efad42d59f209fda241395d3b9619906f871ce8b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 43006,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f517536c20ef77c57e33c6f392aa44c27e08f097cfa4b4c040b25ebccb63e8b0",
+      "hash": "sha256:24fe23a43cbd31d594348b018979b21d14513cc2e27fd977fd03230321a8788c",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f442a1c6be6ac9d81b379872e40cbd2275d57f6855e5068a13718c5038e9be5b",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:33e7a7a437703af558189bb042c97a020e9b69ae13141fb534c892eb1b644124",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46704,
+        "triangles": 47446,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:86af1f03319c685ec49b65981ec09a05b918027a4836ddcc1dc1440511aca07e",
+      "hash": "sha256:a355c76a7171b64bbc8b189f174ac7b2ea0fb7e9b1331dc2bbc93ca46abf8bef",
       "state": {
         "assetId": "molen.worldgen.structure.customs_house_brisbane",
-        "runtimeHash": "sha256:fac6a838d05645938a634efb779087584e293d80fad0bf6c5f3866230919ca9d",
-        "lodHash": "sha256:f928c5c3f6f095fa9b2bb0674c70221a8a1c2b1515d65e5a0c582664e48101cd",
+        "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+        "lodHash": "sha256:4fa3bc462d77b6a340deacaeb5ee0f3418e8a6606904708f437e2133d214d3c7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51390,
+        "triangles": 52142,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/customs_house_brisbane/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.65,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

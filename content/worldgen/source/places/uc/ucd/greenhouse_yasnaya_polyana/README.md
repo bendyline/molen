@@ -14,7 +14,7 @@ Complete original medium-fi greenhouse exterior: log base on pale plinth, genuin
 
 ## Model and axes
 
-1,644 triangles; 3,660 vertices; 6 material groups; 155,236 bytes. Native bounds: -7.954, -0.085, -7.381 to 7.981, 4.838, 7.356. Source hash: `sha256:1b1da655b920d2bb7f519ae3667235c29854bdbc306bebc8a690179818a370de`.
+1,695 triangles; 3,769 vertices; 6 material groups; 159,772 bytes. Native bounds: -7.954, -0.085, -7.381 to 7.981, 4.838, 7.356. Source hash: `sha256:dbad0a8de572c8ab700fa5e0a275598cccf6d06d850592b2970be217ead8b49e`.
 
 {"x":"east","y":"up","z":"south"}
 

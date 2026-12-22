@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/node_modules/earcut/src/earcut.js';
 import { parts } from './outline-data.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   render: { slot: 'wall', graph: 'plaster_lime', roughness: 0.93 },
   stone: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.9 },
@@ -385,8 +386,8 @@ function chapel(out, tier) {
     );
   }
 }
-export const buildSkyline = (out) => chapel(out, 0);
-export const buildDistrict = (out) => chapel(out, 1);
-export const buildStreet = (out) => chapel(out, 2);
-export const buildCloseup = (out) => chapel(out, 3);
+export const buildSkyline = outward((out) => chapel(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => chapel(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => chapel(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => chapel(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sr/srx/cathedral_of_saint_mother_teresa_in_pristina/',
@@ -988,10 +989,10 @@ function build(out, d) {
   body(out, face, d);
   towers(out, face, d);
 }
-export const buildPristinaSkyline = (o) => build(o, 0),
-  buildPristinaDistrict = (o) => build(o, 1),
-  buildPristinaStreet = (o) => build(o, 2),
-  buildPristinaCloseup = (o) => build(o, 3);
+export const buildPristinaSkyline = layered((o) => build(o, 0)),
+  buildPristinaDistrict = layered((o) => build(o, 1)),
+  buildPristinaStreet = layered((o) => build(o, 2)),
+  buildPristinaCloseup = layered((o) => build(o, 3));
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -1007,7 +1008,7 @@ export const pristinaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

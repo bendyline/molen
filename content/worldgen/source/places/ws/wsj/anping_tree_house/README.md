@@ -14,4 +14,4 @@ The modern wooden visitor walk, stairs and three black steel platforms are recon
 
 The separately named merchant house, former residence, cafe, garden attractions and landscape beyond the old warehouse are outside scope.
 
-Build: `node content/worldgen/source/places/ws/wsj/anping_tree_house/models/generate-anping-tree-house.mjs`. Add `--check` to verify exact regeneration. 16248 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/anping_tree_house/models/generate-anping-tree-house.mjs`. Add `--check` to verify exact regeneration. 20052 triangles; 7 materials; no embedded photographs.

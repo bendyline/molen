@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { ruinWall } from '../../../../../structure-catalog/delphi-ruin-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_drywall', roughness: 0.98 },
@@ -246,8 +247,8 @@ function nuraghe(out, level) {
     }
 }
 
-export const buildSkyline = (out) => nuraghe(out, 0);
-export const buildDistrict = (out) => nuraghe(out, 1);
-export const buildStreet = (out) => nuraghe(out, 2);
-export const buildCloseup = (out) => nuraghe(out, 3);
+export const buildSkyline = outward((out) => nuraghe(out, 0), { ground: ['earth'], grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => nuraghe(out, 1), { ground: ['earth'], grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward((out) => nuraghe(out, 2), { ground: ['earth'], grade: -4, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => nuraghe(out, 3), { ground: ['earth'], grade: -4 });
 export const buildMaster = buildCloseup;

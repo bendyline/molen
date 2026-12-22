@@ -15,7 +15,7 @@ Five shared 256² longformat brick,raw/coursed limestone,lime plaster and painte
 
 ## Model and axes
 
-24,082 triangles; 72,246 vertices; 6 material groups; 2,893,636 bytes. Native bounds: -51.962, -3.673, -42.876 to 28.533, 36.682, -5.225. Source hash: `sha256:82754988d8f6a4c89bf65cefecf6d835c8333891fd918b61a3642b7b81a6aa50`.
+27,787 triangles; 83,361 vertices; 6 material groups; 3,338,240 bytes. Native bounds: -51.962, -3.673, -42.876 to 28.533, 36.682, -5.225. Source hash: `sha256:7193d5579a859eeafc06e5572035911a8be6122eea7166b0fb3ee410abf094df`.
 
 {"x":"approximately north-northeast along hall","y":"up","z":"approximately east-southeast toward entry"}
 

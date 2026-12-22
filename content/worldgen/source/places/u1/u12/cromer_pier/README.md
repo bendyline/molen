@@ -20,4 +20,4 @@ Independent256m129square2m all16641values/PNG/oneTerrariumtile frozenbeforegeome
 
 Nominalmainpier151m fromoperator reachesTheatrehead; physicallyintrinsicRNLIboathouse/fullseawardramp extend wholeenvelope to~232m. Whole-geometrymodelthereforedoesnottruncateat151m. Current2026permanentpaint/conditionnotcertified; selected2019weatheredgoldentrydomes andgraymetalroof palette.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cromer_pier`. Add `--check` to verify exact regeneration. 12171 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cromer_pier`. Add `--check` to verify exact regeneration. 14968 triangles; 6 materials; no embedded photographs.

@@ -1,6 +1,7 @@
 /** Original CCU6 auditorium, from the plaza fascia to the lower auditorium service wings. */
 import {abox,quad4,rgb,tri,wallFace} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import {outer,hall,service,stage,grounded,fronts,roofPanels,joinZ,top} from './retained-plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
   concrete:{slot:'foundation',graph:'concrete_plain',roughness:.89},
@@ -176,7 +177,7 @@ function build(out,tier){
   lettering(out);
   covers(out,tier);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildMaster=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict=outward(out=>build(out,1), { grade: -2 });
+export const buildStreet=outward(out=>build(out,2), { grade: -2 });
+export const buildMaster=outward(out=>build(out,3), { grade: -2 });

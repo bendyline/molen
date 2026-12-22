@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -736,7 +737,7 @@ function build(target, tier) {
 
   geometry(writer(target, tier === 0));
 }
-export const buildPontSkyline = (o) => build(o, 0),
-  buildPontDistrict = (o) => build(o, 1),
-  buildPontStreet = (o) => build(o, 2),
-  buildPontCloseup = (o) => build(o, 3);
+export const buildPontSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+  buildPontDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildPontStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildPontCloseup = outward((o) => build(o, 3), { grade: -2 });

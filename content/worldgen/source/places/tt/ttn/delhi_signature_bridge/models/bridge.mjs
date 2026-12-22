@@ -4,6 +4,7 @@ import {
   signatureBridge,
 } from '../../../../../../../../packages/worldgen/scripts/city-cable-bridge-mesh.mjs';
 import { westernTransition } from './west-approach.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { controls } = JSON.parse(
   readFileSync(new URL('../map-frame.json', import.meta.url), 'utf8'),
@@ -26,6 +27,6 @@ function build(out, detail) {
   westernTransition(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

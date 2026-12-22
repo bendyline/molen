@@ -13,6 +13,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -41,6 +42,11 @@ const front = 7.27;
 const postZ = 10.1;
 const postR = 0.184;
 const story = 4.86;
+// The broad, low main roof and the porch gable share one ridge height: the porch roof runs back
+// over the front slope until it meets the main ridge.
+const roofTop = plan.dimensions.approximateRoofHeightMetres;
+const mainRoof = { x0: -10.01, x1: 10.26, z0: -10.8, z1: 8.64, eave: 8.05 };
+const ridgeZ = (mainRoof.z0 + mainRoof.z1) / 2;
 const wallRing = outwardRing([
   [-8.64, front],
   [8.19, front],
@@ -63,8 +69,8 @@ function hip(out, x0, x1, z0, z1, eave, ridge) {
     c = [x1, eave, z0],
     d = [x0, eave, z0];
   const m = (z0 + z1) / 2;
-  const u = [x0 + (x1 - x0) * 0.23, ridge, m],
-    v = [x1 - (x1 - x0) * 0.23, ridge, m];
+  const u = [x0 + (x1 - x0) * 0.4, ridge, m],
+    v = [x1 - (x1 - x0) * 0.4, ridge, m];
   quad4(out, 'roof', a, b, v, u, gray);
   quad4(out, 'roof', c, d, u, v, shadowRoof);
   tri(out, 'roof', b, c, v, gray);
@@ -249,7 +255,8 @@ function frontPorch(out, level) {
     }
   }
   box(out, 'plaster', -4.08, -1.65, 8.95, 10.54, -0.09, 1.37, deepRed);
-  box(out, 'siding', x0 - 0.09, x1 + 0.09, z0, z1, 8.36, 9.1, carved);
+  // The porch's upper beam runs back until the main roof has risen over it.
+  box(out, 'siding', x0 - 0.09, x1 + 0.09, 5.4, z1, 8.36, 9.1, carved);
   box(out, 'trim', x0 - 0.12, x1 + 0.12, z0, z1 + 0.08, 8.32, 8.48, cream);
   const soffitHalfWidth = 4.53;
   abox(
@@ -263,8 +270,9 @@ function frontPorch(out, level) {
   box(out, 'siding', frameX - 3.99, frameX + 3.99, 10.5, 10.66, 9.0, 9.27, boards);
   window(out, facade([0, 10.68], [1, 0]), frameX, 9.21, 1.34, 0.76, level);
 
-  gableRoof(out, 'roof', [frameX, 4.92], [frameX, 10.65], 8.0, 9.26, 11.3, gray, {
-    overhang: 0.55,
+  const overhang = 0.55;
+  gableRoof(out, 'roof', [frameX, ridgeZ + overhang], [frameX, 10.65], 8.0, 9.26, roofTop, gray, {
+    overhang,
     endSlot: 'siding',
     endColor: boards,
     ends: [false, true],
@@ -275,7 +283,7 @@ function frontPorch(out, level) {
       [-4.58, -3.58],
       [3.58, 4.58],
     ])
-      fbox(out, 'trim', edge, pair[0], pair[1], 8.76, 9.03, -0.78, 0, white);
+      fbox(out, 'trim', edge, pair[0], pair[1], 8.76, 9.03, -0.78, 0, white, { bottom: true });
   }
 }
 
@@ -310,15 +318,16 @@ function carriageTerrace(out, level) {
 
 function build(out, level) {
   siding(out, level);
-  hip(out, -10.01, 10.26, -10.8, 8.64, 8.05, 9.93);
+  const { x0, x1, z0, z1, eave } = mainRoof;
+  hip(out, x0, x1, z0, z1, eave, roofTop);
   frontPorch(out, level);
   carriageTerrace(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0));
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 const recipe = 'hofilena-ancestral-house-model.mjs';
 const camera = [-27, 19, 33],
   lookAt = [-1.5, 4.4, 0];

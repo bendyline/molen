@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -463,10 +464,10 @@ function build(o, _f, d = 3) {
   cavea(o, d);
   arena(o, d);
 }
-export const elJemSkyline = (o, f) => build(o, f, 0);
-export const elJemDistrict = (o, f) => build(o, f, 1);
-export const elJemStreet = (o, f) => build(o, f, 2);
-export const elJemCloseup = (o, f) => build(o, f, 3);
+export const elJemSkyline = outward((o, f) => build(o, f, 0), { grade: -3, maxTriangles: 1000 });
+export const elJemDistrict = outward((o, f) => build(o, f, 1), { grade: -3, maxTriangles: 4000 });
+export const elJemStreet = outward((o, f) => build(o, f, 2), { grade: -3, maxTriangles: 16000 });
+export const elJemCloseup = outward((o, f) => build(o, f, 3), { grade: -3 });
 export const elJemModel = {
   id: 'amphitheatre_of_el_jem',
   key: 'amphitheatre_of_el_jem',
@@ -475,7 +476,7 @@ export const elJemModel = {
   title: 'Amphitheatre of El Jem',
   category: 'performance-sport',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [210, 142, 245],

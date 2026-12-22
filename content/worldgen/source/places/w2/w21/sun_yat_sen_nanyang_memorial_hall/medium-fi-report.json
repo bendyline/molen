@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-    "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c"
+    "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8"
   },
-  "sourceHash": "sha256:e3f413d5abfe7e37a28a2bd8a6ff5f5bf2f699ba9a59d0b3e79e372d6e406267",
-  "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:ee109d2b118e0858d734089286670a94db514446bc57c2172425ba1da6e9c16c",
+  "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
-      "bytes": 69696,
-      "gzipBytes": 17153,
-      "triangles": 878,
-      "cpuBytes": 62260,
-      "gpuBytes": 62260,
+      "hash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
+      "bytes": 78564,
+      "gzipBytes": 19496,
+      "triangles": 999,
+      "cpuBytes": 71120,
+      "gpuBytes": 71120,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
-      "bytes": 283852,
-      "gzipBytes": 78671,
-      "triangles": 3697,
-      "cpuBytes": 275196,
-      "gpuBytes": 275196,
+      "hash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
+      "bytes": 305536,
+      "gzipBytes": 85265,
+      "triangles": 3999,
+      "cpuBytes": 296880,
+      "gpuBytes": 296880,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7cfc1ddf4287503480a4528a70098236e1ae0822c9d70e2ca3738547431c19c1",
-      "bytes": 568588,
-      "gzipBytes": 147963,
-      "triangles": 7433,
-      "cpuBytes": 559908,
-      "gpuBytes": 559908,
+      "hash": "sha256:cc13dfbf7d6377026f38d1a72a2c532af4f8ba2a53ceccb2f29fa9e594ca19a4",
+      "bytes": 669316,
+      "gzipBytes": 174987,
+      "triangles": 8764,
+      "cpuBytes": 660628,
+      "gpuBytes": 660628,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
-      "bytes": 1486796,
-      "gzipBytes": 346873,
-      "triangles": 19346,
-      "cpuBytes": 1478068,
-      "gpuBytes": 1478068,
+      "hash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
+      "bytes": 1582928,
+      "gzipBytes": 375404,
+      "triangles": 20643,
+      "cpuBytes": 1574196,
+      "gpuBytes": 1574196,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3acf36fc2c4ab2a7c6f18eb2abb2912185fb1bbf0a7d7cb8b4f8bc20d802f19d",
+      "hash": "sha256:a0930edb8784a1adf236fd6d22af30fbd75414f15f19b16165e354af279260f2",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6775e606eb690a826f2ff51b509465da14ef896629763ff7c5bbf966e6010647",
+      "hash": "sha256:7529232dff7302cca7dbed852fdc474693c5c05817bee499f8e6e092e4ffe7bd",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:db50657f162f91e7fe4ff1993b90c46ace1421bc44374e56184198774a683cb7",
+      "hash": "sha256:ffb82c39f9646efe7008c8199a0ac576f57e42cf0854ac92b5d311d737a9b724",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9167a989924000cadf6dbed115508def373d224bb57d172f06b21795fbe92f34",
+      "hash": "sha256:488875daeb42146279b4507ee75e25fbbfca9db541f4c174fc79ca712600c8f5",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b271995b1c89926aa18ed66d6943c05f91fa1a4c72a44ca4aaf4fac4a60639e8",
+      "hash": "sha256:86d7f8a3953c3e15f500eeab84594290b24a597074829234b2047ee9842604e8",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:14e7c2e4c8e5861f5afd7cb80dfe16978d52ee5d2305c33b4e500e255c64441e",
+      "hash": "sha256:d4855fa0ce538626f541f77362245c68927d8085a86b415601e6191210db1569",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c5fa5f300e4a053efd9bf88423a4e95fc25f860da1946f23bef341a66f9e7098",
+      "hash": "sha256:394b20cecce58688fef2519b616b65ebef5012f7a36d5ea0e1bcd987077fb344",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0659d352fb6cbac373d4d1c27adb019f4733429e14e94714fe1b5e6f101fa6de",
+      "hash": "sha256:529f5f01812921f7324826d4529f434ef6dc2923a8564e1ab8c11e250edd1bf3",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:537e5c5903e69c9cd0a2d9dff75670e829b43133b42003e8dec92b7f8b0eab90",
+      "hash": "sha256:b37c98d4ac4ea04afeccf07cbfced6166b0ac17d5d33d9b379773bdcbce214b4",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:517aac20d984c51866dc185443fd355d68189b9fbb78802103bedb0796e8358c",
+      "hash": "sha256:de0439056538ae4d49a09d96f1bcdaf7a23298bf40f317402bacdc6eb0af4601",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f0354d881261df0b6d89e17066391bf30d29cc3b3ca661f8bb08a96072a7abf2",
+      "hash": "sha256:fe8f602244f64db22d152d68546e94df37798fe8fe3e57fdedc8a2a4334bb288",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6e97480b1cd7086628c99c0c931390e51b0d15e345c8ebc59d0b23f6a64c5f33",
+      "hash": "sha256:845e258622b6eece2ccb004ec87ef0e7b68440072d0274078a01cc8a13b5bc1c",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:29976ca4fda04cfebcfe970d517809a7ac6c08d44281a37171ef6803009eb528",
+      "hash": "sha256:d4bf550f422a35a684a45e798efe798507de00e4882268610077c6d700165e5e",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 11248,
+        "triangles": 11369,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carriage-porch-and-upper-gallery.png",
-      "hash": "sha256:3e0bb429a6f2128f603b8669b79fe67745bbe78ec60d4641696b7aa336afe024",
+      "hash": "sha256:042c29661b4fc0ae410e0d3cecdaa589bd536d7c79b283a9a753a4508cc8d122",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hipped-terracotta-and-verandas.png",
-      "hash": "sha256:948668aec459493c7805fbbc5e3c538a2ae60432ff648726140f2d4057c50730",
+      "hash": "sha256:8e35d3ba68de4f2fe4c1da8e6089f900388eea63413dfe2a4a3cb252bd3d145f",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-memorial-hall-extension.png",
-      "hash": "sha256:4e6cafc27abb3ace73a277a4343892ca32e841705e9f9e075890e510afac76bd",
+      "hash": "sha256:2dd43dc1174104bc256cd7fd47f07fc9e5c1e970d8a837c02b569671c9f2ba5a",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/louvres-and-columned-balustrade.png",
-      "hash": "sha256:7b2acde6741e1a94aba91bace5d1db341bb975691243bf46e3fa35132018ab74",
+      "hash": "sha256:ffdacc0a8f61f4bb2fd4a4b01503ba85f096e28164cc40489fe056bc611ce8d3",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sun-yat-sen-nanyang-memorial-hall-skyline.png",
-      "hash": "sha256:b6a6f83ae993ad872094c3cee6a0b4b48e70151f7a6e7d59eec7a5f8e4d14d06",
+      "hash": "sha256:ef6fcde869cb92323e33555752fec45ff6404f539722e46da92a4a35abf1e602",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sun-yat-sen-nanyang-memorial-hall-district.png",
-      "hash": "sha256:123cafb3a711e74cd13f432dd7514c60697550b3a98bfe8bef74af77c01ca341",
+      "hash": "sha256:0d74ce231f1f0ca71046d80327a3e0f8af22ad8940761c70d5effe0f946188cb",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sun-yat-sen-nanyang-memorial-hall-street.png",
-      "hash": "sha256:c3497836e50f2116a57665fd747cc631e1b3f3c91c6ff367d8d5fbe8b4205bd3",
+      "hash": "sha256:d792f3a055bc7410c039402ea6db06322a3dd020324d51ce27fb5c0d24412ccd",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7cfc1ddf4287503480a4528a70098236e1ae0822c9d70e2ca3738547431c19c1",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:cc13dfbf7d6377026f38d1a72a2c532af4f8ba2a53ceccb2f29fa9e594ca19a4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24043,
+        "triangles": 25374,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sun-yat-sen-nanyang-memorial-hall-closeup.png",
-      "hash": "sha256:656fba415636a005a74e412831e4ba95d8ae7862a381de393676a25c340b1927",
+      "hash": "sha256:795e121f7217b569fb08e637d0613e79f272d2c51321cf9f8da03574d0f27a88",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b8e5999bdcde900f43bd485fa712372a68a030c279beda94f3efdf2885b116d1",
+      "hash": "sha256:6959373958a5ed9506a97358fcb96c3148772d4130c105f28c39250b9911528e",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:8234336208aa5ea270e16f24719eb838bb35596bbabd37ec212ad50c5742e62b",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:b0f0e49f1d290cb2d3406d0477e128ae54d7323ac82be7f29b6fd1c2dca77fff",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17488,
+        "triangles": 17609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:14e7c2e4c8e5861f5afd7cb80dfe16978d52ee5d2305c33b4e500e255c64441e",
+      "hash": "sha256:d4855fa0ce538626f541f77362245c68927d8085a86b415601e6191210db1569",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:cb624f93a72d4f7a607404ffa9a4d983875aee7666a047995f45423522dd9eda",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:7a52b4aa352bbdfc447e218b152a7ce95d1e885962f49f6cf0db226dddec1526",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20307,
+        "triangles": 20609,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5d649f26afb9c62161c9d7d289e4aa261f22d337d1a8e085646ae282a94ac7ac",
+      "hash": "sha256:629a736775501f05cc3f9ada55aae1bc417b42767abe302c7a478f87de2f4c89",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7cfc1ddf4287503480a4528a70098236e1ae0822c9d70e2ca3738547431c19c1",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:cc13dfbf7d6377026f38d1a72a2c532af4f8ba2a53ceccb2f29fa9e594ca19a4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 24043,
+        "triangles": 25374,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:adf3236306a70624352376dbd6cc8635ec2a4019bdab563687f8bd9cb9c1ad26",
+      "hash": "sha256:34228be507fa0bd59706b568814f8ababb28a2a0280937c9b4e381d46d727739",
       "state": {
         "assetId": "molen.worldgen.structure.sun_yat_sen_nanyang_memorial_hall",
-        "runtimeHash": "sha256:5cefa01f107f7459bd461d2d50154d20655f305ef3ea4e9ef96b5ca40c38c64c",
-        "lodHash": "sha256:7742895a8f254583856227b8557e496386a9daecc82d93b1ff165c3657148523",
+        "runtimeHash": "sha256:732511c4864ae52d6752178c8f31645410cfb50c3ab378e5ed2141415bd7ced8",
+        "lodHash": "sha256:8335a361a5b8972fe8228b5ccdaa00d04c09b491a3019995b3ba8c7461b16f2f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35956,
+        "triangles": 37253,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/terrain-review.terrain.json",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.7,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.estadio_olimpico_universitario_unam",
-  "inputHash": "sha256:e91f4afc6534a307b39db92370225d05c8269795aa7101d260944de0c189f23b",
-  "sourceHash": "sha256:5955b671f6abbeb8751c7a404f41373cc7cc0dc0da60200e8c05931b88ff2551",
-  "runtimeHash": "sha256:e9541369d2f0f4322cb1ad6737e8b3a968e65a7642ed249909ddafcd92911684",
+  "inputHash": "sha256:4ac8d2ae1dcddb295bb7c06b9db72732abf06f651bc96c4ad6c2823832383ca8",
+  "sourceHash": "sha256:79e2e2d9531d76cf7d3306b88abda202ba2a80d7de0da08e25f43b9bce0157ee",
+  "runtimeHash": "sha256:e789e2b0772b7d01ad0b36d329543569489c427f2fd551e7f050699181e998f1",
   "reviewGroundY": -0.14,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:013a4bf286a6f20b07fcf89f47d2aabd1c2195bb174ef72a44047d8d918287af",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:81e4f95ec9426052b6378afd2813a33ad98eb2df0ac1956548a0c6440554e0e3",
@@ -37,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:947448712d85fbc58f788c58ad0a604e77c47867ac958598e3a2b96954f35c5a",
+      "hash": "sha256:83abfa327c744b5ca3d21dfcf6dde4bd5d6317417d8511ab494a134ea09037cc",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -53,7 +53,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -80,11 +80,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -103,19 +103,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:1f5a6e828ad718cf771b314418e9297b4ca187da2e067a2d753627188f01aa7d",
+      "hash": "sha256:6f934a0342cbc8671ce25d901f4697c2fbfb6487d26950e7c8a2a443394cd622",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -131,7 +143,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -158,11 +170,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -181,19 +193,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:b46938706fd872049304dd4b478899afea864ca603599580decaf42c41006c7c",
+      "hash": "sha256:0d1a4c7f49229a9fa41b5c6161099f7f7f81a9c7fe055b7837a8e5c34232d00f",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -209,7 +233,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -236,11 +260,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -259,19 +283,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d8659726a6e6015a5d11ecad4d724ea1ff1bbec3f94b4c776a36443fd669408f",
+      "hash": "sha256:1ec1aaf3a31819e99620ca7147371a2319cd34e1e5a98be31f6aaeccd18af143",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -287,7 +323,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -314,11 +350,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -337,19 +373,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/open-bowl-and-university-campus.png",
-      "hash": "sha256:19ee905ddbe6a745f7622c73495ba43a1f0f8e6fe108a874a3d8781a3e867db0",
+      "hash": "sha256:06a41c2f6a9fb55710cb297673389ccfa518e5fd2a13d57153f63d48cd9b2919",
       "camera": {
         "name": "open-bowl-and-university-campus",
         "position": [
@@ -375,7 +423,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -402,11 +450,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -425,19 +473,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/field-markings-and-grey-concrete-stands.png",
-      "hash": "sha256:35dd279e741237d633325c938029516e73e5703bc9f62c300ca27a57fef5ce03",
+      "hash": "sha256:7890d44dc54104e00cb8533c70857adfe2b83b0b5a62187a05b9576c6389847f",
       "camera": {
         "name": "field-markings-and-grey-concrete-stands",
         "position": [
@@ -463,7 +523,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -490,11 +550,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -513,19 +573,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/sunken-bowl-and-concourse-tunnels.png",
-      "hash": "sha256:45fb6e852268b5d44213ad137a77def663a915cc5549577f371b8a24c900bbd6",
+      "hash": "sha256:ae6461a7358b829c69a3d9edba8bdd7d8e51412c7d2fad6973c5ff810dd00301",
       "camera": {
         "name": "sunken-bowl-and-concourse-tunnels",
         "position": [
@@ -551,7 +623,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -578,11 +650,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -601,19 +673,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/east-lava-stone-exterior.png",
-      "hash": "sha256:09b981f6f352c6f8a881b557fc0f5baf6487bfb688f093edf6988b144b87d6d6",
+      "hash": "sha256:0ab3524e164a877ed95d4d6a3cf917a2d2aa11c3874e94bfec18f435dd7a6d36",
       "camera": {
         "name": "east-lava-stone-exterior",
         "position": [
@@ -639,7 +723,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -666,11 +750,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -689,19 +773,31 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:a540f459ff9a489d2ab46cce1e99c0c152d044de0d5d5f66f0f1085554c83295",
+      "hash": "sha256:5dd77cd66ef8a3e2301c51e44c0d322a19ee52228498f8db47b5854c94f8b18a",
       "camera": {
         "name": "placement",
         "placement": true
@@ -717,7 +813,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 26168,
+        "triangles": 27242,
         "bounds": {
           "min": [
             -165.9608917236328,
@@ -744,11 +840,11 @@
         },
         "reviewGroundY": -0.14,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d89db9ea-26a4-48e2-aaa6-87ce590b5700",
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "5416a232-abb2-4e46-b583-7636cee7cd19",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b507cb2a-0b00-44d3-af6b-cb92aadc9fd6",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b110f244-c4b0-4553-b7ac-3c3b6292ac4b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "3ae06b84-92b4-4659-8405-38f64f2dcd47"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "97a0d999-44c2-40c0-8475-a45abaf3e1bf",
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "46e8a7e6-2191-40b4-a326-80b16dc42d89",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7c3f2281-e03a-4a58-a73c-7f17112f623b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c6a6ab18-6705-493d-a05d-178814e31aa7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "7f5fbe8d-c908-4fd2-99c0-1604df9f37c5"
         },
         "loads": [
           "molen.worldgen.structure.estadio_olimpico_universitario_unam"
@@ -767,14 +863,26 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_panel": 1
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1
         },
         "draws": 10,
-        "renderedTriangles": 27099
+        "renderedTriangles": 28045
       }
     }
   ],

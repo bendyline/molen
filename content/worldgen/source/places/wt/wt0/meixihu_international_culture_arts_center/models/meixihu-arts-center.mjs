@@ -4,6 +4,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   gfcr: { slot: 'wall', graph: 'concrete_panel', roughness: 0.91 },
@@ -126,6 +127,6 @@ function make(out, detail) {
     roofBands(out, v, detail, segments);
   }
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => make(out, 'skyline'), { maxTriangles: 1000 });

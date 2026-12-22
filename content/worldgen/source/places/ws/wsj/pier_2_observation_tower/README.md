@@ -22,4 +22,4 @@ Already-cleared2015 original53500205916/NSID137596559@N07 CC0 photograph, taken 
 
 Historical2015 pre-mural appearance only. Estimated plain muted green-gray, blue-gray and pale painted metal do not reproduce later artwork. Every LOD retains the complete native base, five-level container silhouette, open bays, stairs and observation deck; fine rails/treads/castings/corrugation simplify at distance. Parent Pier2 ensemble remains independent and unfinished.
 
-Build: `node content/worldgen/source/places/ws/wsj/pier_2_observation_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 9484 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/pier_2_observation_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 9516 triangles; 3 materials; no embedded photographs.

@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 Wing heights are estimated from the Qualla facades. Court elevations, side fenestration and roof equipment use simplified geometry. The nearby sports hall and office tower are outside the model.
 
-Build: `node content/worldgen/source/places/ww/wwc/hebei_museum/models/generate-hebei-museum.mjs`. Add `--check` to verify exact regeneration. 3766 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ww/wwc/hebei_museum/models/generate-hebei-museum.mjs`. Add `--check` to verify exact regeneration. 3822 triangles; 5 materials; no embedded photographs.

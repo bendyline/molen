@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:b0f423686e0a51f1adbe4bf9da646892a86602b2947bf876d01eb78a5953762f",
   "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,24 +42,24 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
-      "bytes": 72212,
-      "gzipBytes": 13129,
-      "triangles": 900,
-      "cpuBytes": 70812,
-      "gpuBytes": 70812,
+      "hash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
+      "bytes": 75872,
+      "gzipBytes": 13758,
+      "triangles": 946,
+      "cpuBytes": 74472,
+      "gpuBytes": 74472,
       "errorMeters": 0.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
-      "bytes": 221960,
-      "gzipBytes": 45051,
-      "triangles": 2690,
-      "cpuBytes": 214752,
-      "gpuBytes": 214752,
+      "hash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
+      "bytes": 227180,
+      "gzipBytes": 46103,
+      "triangles": 2756,
+      "cpuBytes": 219972,
+      "gpuBytes": 219972,
       "errorMeters": 0.5,
       "drawCalls": 6
     },
@@ -71,12 +78,12 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
-      "bytes": 5162020,
-      "gzipBytes": 1431670,
-      "triangles": 62308,
-      "cpuBytes": 5153556,
-      "gpuBytes": 5153556,
+      "hash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
+      "bytes": 5302408,
+      "gzipBytes": 1477112,
+      "triangles": 64000,
+      "cpuBytes": 5293944,
+      "gpuBytes": 5293944,
       "errorMeters": 0.08,
       "drawCalls": 7
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f2077e4a1cccb5fe8680974d25bc95022ae7a41a524a28d88f99897c33ceaf62",
+      "hash": "sha256:b2a86762f52f4e6f1a6f81f6ad12a05f68b0c77fe0d73e16a8b22b5ce28e83dc",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -123,23 +130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4eca0e4c5bf1d5a772ff6b50b64b8988c21a28cea3b8985a0bd01635eb640ad6",
+      "hash": "sha256:07f10664acff033a460bad69dd81b2a325f5975512c3c2b66879a096da3b8ab7",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -164,23 +179,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:27f552615de75246edbe8dd73ccbc8b346c59376cc54615ada65d423adca94fd",
+      "hash": "sha256:a9f16717d98fe581f56b4965c02059709cdd7b23fe9b206a124fb929dbd57d9d",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -205,23 +228,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6b6e3940982d189805f087e518f943a364181ec2c7db37ef675853cfa8136e05",
+      "hash": "sha256:841827226c82eabc6234aded2bda9690d7fd4086da3fb27536c87629a4b87e16",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -246,23 +277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:86cab5552318bed3978dec3161de61bf781dedf3c4918971174f67ad4910784e",
+      "hash": "sha256:560189be9bbc61021dbbbbde8c1e4188023c3c3f8e66f7be491cd34e0509397b",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -287,23 +326,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:59a9ab4b6b35a7df055ccae67f16fc108b568987763dbae9fc26dfd889c7b67e",
+      "hash": "sha256:5e35fb70fa83440f5228953ec255a7636d2529c4971f5af63ff08b2dfa0f5319",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -328,23 +375,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:dc0735a83faff454db334be9ffb657624c9007cba2d803fd7026634f732393ac",
+      "hash": "sha256:7b9f5499757b8b93a23db40492571b1619eca7b029ca3d5593d483e2f4ae7d23",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -369,23 +424,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0b1ebb61554a2e2386ffaa2d6e7d66f2ec0b9aca9db4099e18e38437f461fe28",
+      "hash": "sha256:93b24f1c8f79edcdb058eaa503815c705b04793515c230d0484223a2a9370cc3",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -410,23 +473,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4bdb20041123065a9aa8b8b860e9f54e3000e7210eef948363def0c9eb5587a2",
+      "hash": "sha256:ab45e367d07437638037a6cc3ec2cf34bb3e3a2844381053510f3f2f0bc46be0",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -451,23 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b53eaced9c937844a9b8d52be2aaa7e110cf509c9189e03259bbd730fb62433e",
+      "hash": "sha256:9ae45a0cc9fecb5d9669da53c828a92fe954c7275e3e9deb6fd9188e1ef133fd",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -492,23 +571,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bf3dabc9c45dd011b32f016b0a2aa15b018c64ae1de2f14252c74723bccd9ddc",
+      "hash": "sha256:54ad5a8b7013372247920b7911349afc0d6e693edb2f087f724d90424a5f9e96",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -533,23 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:22c0a9ec917a2f4fd988d9fd7e82d451fd558a643a02dd97d67ef86140d26dad",
+      "hash": "sha256:6ae828a3a029f7b534862d5196f3f668e713d5c11db17223c1756da1884c9cb5",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -574,23 +669,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:42c8352eb203d461fc5fd43022558a1b14d445ebd619af1e22a524b5379346be",
+      "hash": "sha256:1235022f66a60467a22292db95a15eeda7cde2ba936e378b101e5890e2e52928",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 902,
+        "triangles": 948,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -615,23 +718,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-side-ensemble.png",
-      "hash": "sha256:90f5b77e3c8a2d7f0af8848110a4b745ceb27c00508df3e66ea8be75293b7a81",
+      "hash": "sha256:e67713cf3b36ba11bc15c4d1f30c64094503ca3601076132a81ec82c693bb1e7",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -656,23 +767,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/market-side-ensemble.png",
-      "hash": "sha256:7ab93d49274c4fbb18dd02e4dbfaeb455a39c2f9d94f420bc3a011a006d7dd4c",
+      "hash": "sha256:5b77b1c6022f23e214640871a56f2947ff57f23a4dd96e57349344cad5180e17",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -697,23 +816,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/renaissance-clock.png",
-      "hash": "sha256:232de20f173dd2087493edce58bd291caee4154192ce52ce77917a5404c54106",
+      "hash": "sha256:fe5eec26510b7d68eb785788e199f0f0584c30a20c916c8a00b9d0a9c33ccacb",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -738,23 +865,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/reverse-clock.png",
-      "hash": "sha256:02e8f510618547de3bfed804c505745e1ec0a975ffb0c4e9d7738a0575c182c0",
+      "hash": "sha256:7b7380b1297ff46c95f6eac988bf601a81b9fa6d1756aa818b1d970404400249",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -779,23 +914,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pastoral-arch.png",
-      "hash": "sha256:7228d712688d45c59a91a40f2e71431eb7f5d88a994c9f7f33159b94e0694142",
+      "hash": "sha256:c35779c4de63c8f97d109f08440c180cf4f520602bb8f2f270c144a909948faf",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -820,23 +963,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gothic-tracery.png",
-      "hash": "sha256:16e8ce633b7d3b0665264faeffc4c15b7fdcfe4e28e02f25b23ba568a758f80a",
+      "hash": "sha256:0e26ca5ba581a97cbd1f477e3e06d41efd7711d8341e14df91f2c74a99f3876f",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 67910,
+        "triangles": 69602,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -861,23 +1012,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ribbed-dome-and-lantern.png",
-      "hash": "sha256:85fbe76e03f456f242fa619ace1547e271efeec850e431e13739f8fdd1dde584",
+      "hash": "sha256:d5f234fcd8c74a4c9c457d6b9842440ce86a1578061936c8c973dbaf7a20f6fa",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 67910,
+        "triangles": 69602,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -902,23 +1061,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/workshop-and-fountain.png",
-      "hash": "sha256:236bf2257f4b6c6694cc487e6f3da2ff20e449c5927f2b76ccc84e0eb75b2a7f",
+      "hash": "sha256:fd67d8d787dc9294183bc4bacb4117fcf7afdab69f1a6e897df7a3f72934ed7a",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -943,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:fa5940da7220a9cbe59cbb64981e9ad5d3475c6669a80bfb8926f962c2c45445",
+      "hash": "sha256:4758aee029a6026f80b5a3e7ef2930162411e1f804f0780e63f5424442391c28",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -984,23 +1159,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-whole.png",
-      "hash": "sha256:9da40217e28cfecbdce85fcbeead393b713ff7baf59d8365bff2c395ae877fdb",
+      "hash": "sha256:e33f67e9e290fe3a4cf549f0732cf1a19bf07bf8e51245808776ae9d3f70a8f3",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1025,23 +1208,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-clock-and-arch.png",
-      "hash": "sha256:e37e7f2268e573cb232f8f5924f6fa08d458bbd8b2cdd7e631dddf8e0bb8c7d8",
+      "hash": "sha256:95571efc15e6675726508baf8b841a9a2a755e7476f802d4cb4033dd51b11b46",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1066,13 +1257,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-dial.png",
-      "hash": "sha256:8b7b44dd0a549bb234782cff7702062afcd8dcfbd1644ddc620a03d0b0487224",
+      "hash": "sha256:a7ae8eb7024b4ba15a63ef32544a043a1849b9d17fee3661bf3fe15fee2467fe",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
@@ -1107,23 +1306,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:45623e46e686d00c7bb3256e681c63e2ff06e420bcd027269c3090865dbf0e8d",
+      "hash": "sha256:c25ea984dea5c77ab4922518287365dd55058f419a1a28c2d84a070d07419c24",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:0cd5eda653f244a50addbdfebdafe89d0afa5aa07a44ace8079a1ba8a29dc579",
+        "lodHash": "sha256:56ab3c30ab14dfdf0d05c3fbef10a432a510e433b081dd56982e79d6cbc8454f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6598,
+        "triangles": 6644,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1148,23 +1355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:59a9ab4b6b35a7df055ccae67f16fc108b568987763dbae9fc26dfd889c7b67e",
+      "hash": "sha256:5e35fb70fa83440f5228953ec255a7636d2529c4971f5af63ff08b2dfa0f5319",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:44625bb2b832a6f5a831007f7d470386bc64a4a5ef1e3709efd1307c4dc36586",
+        "lodHash": "sha256:26282851099087ec9dc2d28de5a175ca65e31fd190f9e4f609fb4445f46c8987",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 8388,
+        "triangles": 8454,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1189,13 +1404,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f59d81d7547fbae8c4c92ae898eefa6cae06d5417f92ca88230a9fb29040f1f9",
+      "hash": "sha256:af2fb1a525e3e14a49fda4922206cc1799aa5b0a1ce798aedd74db097d64bbe3",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
@@ -1230,23 +1453,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2c9a19d56889dbb7428c153802d896d052132a0b50a0c839b62946de6e461fbc",
+      "hash": "sha256:79bb009abf6ad48e38772e522faab234809cf96c754418a1c401d764dd355056",
       "state": {
         "assetId": "molen.worldgen.structure.gros_horloge",
         "runtimeHash": "sha256:59b74c4b2e315e43b3da72832e2399652c21a2742c2dadb6c6282f6f83122ef6",
-        "lodHash": "sha256:83accac06f1c7ec78b34c8eab81ea67f1fde9918792918cb43544ab646e025d8",
+        "lodHash": "sha256:1d67a6b32addb8e17f1c61d880827c543751799188b55509db5940f267508a8b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68006,
+        "triangles": 69698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1271,6 +1502,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

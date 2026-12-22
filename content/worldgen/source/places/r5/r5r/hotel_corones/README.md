@@ -20,4 +20,4 @@ Main64.57mnativestreetroofedge corroboratesprimarySLQ210ftfrontage. Separatecont
 
 FourLODs preservewholemainhotel/realopenverandas/twolevels/return/shapedparapets/attachedballroomandsteppedHall/twinchimneys. Nearwindowreveals/Frenchdoormullions/closelyspacedtimberbattens/chamferedpostbrackets/dentils/relieflettering/Halldiamonds returnprogressively. Sixactualsurface slots withfivecanonicalsharedgraphs/localglazing.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hotel_corones`. Add `--check` to verify exact regeneration. 16026 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hotel_corones`. Add `--check` to verify exact regeneration. 16115 triangles; 6 materials; no embedded photographs.

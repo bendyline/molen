@@ -14,4 +14,4 @@ The tower height and stepped silhouette follow the photographs and the tourism a
 
 The mapped outline anchors the temple and approximate rear hall. The original elevation field is preserved. The coarse urban surface rises along the northern side, so contact and visible plinth heights are approximate.
 
-Build: `node content/worldgen/source/places/w2/w28/sri_mahamariamman_temple_kuala_lumpur/models/generate-sri-mahamariamman.mjs`. Add `--check` to verify exact regeneration. 18790 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w28/sri_mahamariamman_temple_kuala_lumpur/models/generate-sri-mahamariamman.mjs`. Add `--check` to verify exact regeneration. 18852 triangles; 6 materials; no embedded photographs.

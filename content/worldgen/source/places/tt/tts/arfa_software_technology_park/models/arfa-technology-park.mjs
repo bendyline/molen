@@ -8,6 +8,7 @@ import {
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { garageOutline, podiumOutline, towerOutline } from './alignment.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.87, metallic: 0 },
@@ -272,6 +273,6 @@ function park(out, tier) {
   podium(out, tier);
   garage(out, tier);
 }
-export const buildMaster = (out) => park(out, 'master');
-export const buildDistrict = (out) => park(out, 'district');
-export const buildSkyline = (out) => park(out, 'skyline');
+export const buildMaster = outward((out) => park(out, 'master'), { grade: -5 });
+export const buildDistrict = outward((out) => park(out, 'district'), { grade: -5 });
+export const buildSkyline = outward((out) => park(out, 'skyline'), { grade: -5, maxTriangles: 1000 });

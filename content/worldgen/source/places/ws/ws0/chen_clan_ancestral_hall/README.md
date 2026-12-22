@@ -22,4 +22,4 @@ Roof tile cover rolls are grouped at roughly.65mclose-detail pitch rather than e
 
 Only intrinsic native floors/platforms, low walk floors, three short entrance flights, rails and guardians are included. Trees/planting/visitors/lantern decor, museum exhibits/furnishings, utility wires/flags/cameras/bins, modern neighboring buildings and adjacent square/roads excluded. Fixed front point[0,53]precedes terrain sampling; source relief is retained without a whole-site slab, and exact footing/threshold/host-terrain contact remains unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chen_clan_ancestral_hall`. Add `--check` to verify exact regeneration. 62681 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chen_clan_ancestral_hall`. Add `--check` to verify exact regeneration. 64000 triangles; 5 materials; no embedded photographs.

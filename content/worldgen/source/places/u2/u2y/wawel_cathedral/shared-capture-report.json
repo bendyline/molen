@@ -1,15 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.wawel_cathedral",
-  "inputHash": "sha256:a437f50285f1b3ad4e1ed2cfe8a7400a958f7da253f8c752917702bc1f85d99f",
-  "sourceHash": "sha256:816765b11c4bb87a2e62048100e205957a72193561ba5464ad035bbb1add5a79",
-  "runtimeHash": "sha256:c76be28f8fc07ac998557131ae10e34103836969b1456ad5f01f52bf73c76ae6",
+  "inputHash": "sha256:3f5b5ae3a6328bf74db0a2d1be0c8c818bbc3e6e3ab01d9386731246e50107b2",
+  "sourceHash": "sha256:626a63a9e5f96040aa8659e313db394a75f993e95c3a5d3f3aa7b3435469a43a",
+  "runtimeHash": "sha256:8aeb6b2c6f1378f7a5c03ec66002c8f683cbb3adc698e29f149556be0e10ace7",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:3a145293930bdf1262b201ee4d813201b0bba43b68023c0e04ac1edbc1897a8e",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:f8a925bb3de0e5008718ee9867f4bc40ec86eb061d28268f73904804af932876",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:f89d40e44ed9e43f043c8014c88ea2cb713d5323e2af0cec796f015836304199",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
@@ -40,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:0110f975ae5887e31a1b6a50203109d33a7e320d7ed942dc81d538e714679a22",
+      "hash": "sha256:0036c2a8928fe8e67bd7beb237436ffc5b519177e7df872a419b77c9853e90fb",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -50,23 +51,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -83,32 +84,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -123,24 +115,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:36f8d672a007bfb4ed349c2a2cb29de3e128a1845973aed0c97f85448eee890c",
+      "hash": "sha256:7667e5f06d29b37a2b8ac1501b133afaccd65e8b822cac13a3aba742ae0bd993",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -150,23 +150,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -183,32 +183,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -223,24 +214,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:3c247cc216c1c474cfa736749c117ec42f4d5de744a2f951ec9b3a342f5fffaf",
+      "hash": "sha256:b934052b2285778667c48d051d5f288d948a0fa9f093d91102e58c39ae593392",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -250,23 +249,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -283,32 +282,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -323,24 +313,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:381aac31b241172bf413a77fa96b76194084edeaa8cc0f1a16bdd4e16fa456e3",
+      "hash": "sha256:227a3a1d1f6fda5a8764f37e7a6b3104dd2b3b35d96704cc47baf80e3ebe418e",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -350,23 +348,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -383,32 +381,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -423,24 +412,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/west-gable-portico-and-clock.png",
-      "hash": "sha256:0629d5a55127288e1f88455a3ffdd4241bc3115691fc99f4e14657ae5dd4193b",
+      "hash": "sha256:99b304f64f2c455a837a1420b43572125721583d84b69e05df89c53967bd6409",
       "camera": {
         "name": "west-gable-portico-and-clock",
         "position": [
@@ -460,23 +457,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -493,32 +490,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -533,24 +521,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/clock-open-copper-stages.png",
-      "hash": "sha256:24518f42b8e72b1f970328287d918a04482e7e0ff97eb2c07b91e7554446d12a",
+      "hash": "sha256:d4501e5352d9aa54c45f776d399cf36e8356fafa6dbdf53bd9e9190410b3a663",
       "camera": {
         "name": "clock-open-copper-stages",
         "position": [
@@ -570,23 +566,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -603,32 +599,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -643,24 +630,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/silver-bells-and-southern-domes.png",
-      "hash": "sha256:5d3d2cd6b554977c0a261139c5ba3c772a24d5763910a4dbb46eb53fb1742329",
+      "hash": "sha256:fb46676a6d4b7929ab3163d37e829cb96daf88102a78bead6db6a11a34cef814",
       "camera": {
         "name": "silver-bells-and-southern-domes",
         "position": [
@@ -680,23 +675,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -713,32 +708,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -753,24 +739,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/sigismund-north-tower-and-treasury.png",
-      "hash": "sha256:c059ccddb5f81ab9238b34fe1ec830d9a600b3dad0d8c758fc6cb1b3d5c0b95e",
+      "hash": "sha256:6f49203d5e298ff34f56d9ebd22fa1e70ff412bb208336b8c0060d310e949020",
       "camera": {
         "name": "sigismund-north-tower-and-treasury",
         "position": [
@@ -790,23 +784,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -823,32 +817,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -863,24 +848,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/choir-and-transept-roofs.png",
-      "hash": "sha256:2581e79ad7f0598f73da984ac9b4889d28a85da3e8046e8583aea42c24df3f77",
+      "hash": "sha256:66a5ab164fc6b9bbab7eaff0fd60c57497d4ada0b403ba118f29f556bbe18167",
       "camera": {
         "name": "choir-and-transept-roofs",
         "position": [
@@ -900,23 +893,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -933,32 +926,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -973,24 +957,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/west-entry-and-plaza-contact.png",
-      "hash": "sha256:c807196d205f5bc364eb1554c81fad890dce20b5eb2221d608145c690022db01",
+      "hash": "sha256:f1a223dc5c579e9fb4d1d035a6d3c3805332b14afda96cd22fdcbd11cabfc059",
       "camera": {
         "name": "west-entry-and-plaza-contact",
         "position": [
@@ -1010,23 +1002,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -1043,32 +1035,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -1083,24 +1066,32 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:fdecd53d04cff627d9be45e8b3dcfce4ae09300efdb374be90f580a091f72a95",
+      "hash": "sha256:68621b91541ed3346b5436acd2f5b921f23d71e627bcb9679ca2cbea5c2b6e0f",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1110,23 +1101,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "wawel.cathedral",
         "position": [
-          -128,
+          -138.3973782705143,
           0,
-          -128
+          -126.49029753310606
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 17476,
+        "triangles": 17491,
         "bounds": {
           "min": [
-            -44.377777099609375,
+            -44.37777835596353,
             -3.5280685424804688,
-            -37.03651428222656
+            -37.03651640517637
           ],
           "max": [
-            38.45378112792969,
+            38.453787500970066,
             48.20000076293945,
-            27.158340454101562
+            27.158338331151754
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -1143,32 +1134,23 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "f85f476d-b604-48a5-a81a-2433ef51f6aa",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "00ce1be2-1339-4d1a-ab00-6e3b07ba568b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "4833d227-b924-4fc4-bc0c-5b408e5ffc9e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "1185c506-1ece-44b8-acc4-43382eb92250",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "1475ebcb-6ca1-4b86-88a9-9f3ef0c52880",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db3b3571-7c57-4481-8273-51267543e763"
+          "worldgen:matgraph:molen.worldgen.material.brick": "4da6242d-f71c-457a-9d3b-db31871ac463",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "5180829d-9192-4c37-b935-4b81063ad901",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "60741817-2d87-4a16-8bba-e2ced8f83284",
+          "worldgen:matgraph:molen.worldgen.material.slate": "91cc9cad-7914-4321-9f33-fc2b2959af55",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07e8611e-607f-45b7-8c29-129d2f1d38b7",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "c8a39ddc-0f7a-49ad-81f3-a505b655e440"
         },
         "loads": [
-          "molen.worldgen.structure.wawel_castle",
           "molen.worldgen.structure.wawel_cathedral"
         ],
         "selectionBounds": [
-          19.933704595923817,
-          50.053513706659366,
-          19.93728634807618,
-          50.055813393786764
+          19.933559123923818,
+          50.05350014444445,
+          19.937140876076185,
+          50.05579983222182
         ],
         "terrainSamples": [
-          {
-            "placementId": "wawel.castle",
-            "coordinate": [
-              19.9366,
-              50.0544
-            ],
-            "height": 0
-          },
           {
             "placementId": "wawel.cathedral",
             "coordinate": [
@@ -1183,19 +1165,27 @@
         ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 10,
-        "renderedTriangles": 17478
+        "renderedTriangles": 17493
       }
     }
   ],

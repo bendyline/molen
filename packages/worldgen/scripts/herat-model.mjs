@@ -8,6 +8,7 @@ import {
   prepareOpening as basePrepareOpening,
   openingBuilder,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -690,10 +691,10 @@ function build(out, d) {
         );
     }
 }
-export const buildHeratSkyline = (o) => build(o, 0),
-  buildHeratDistrict = (o) => build(o, 1),
-  buildHeratStreet = (o) => build(o, 2),
-  buildHeratCloseup = (o) => build(o, 3);
+export const buildHeratSkyline = layered((o) => build(o, 0)),
+  buildHeratDistrict = layered((o) => build(o, 1)),
+  buildHeratStreet = layered((o) => build(o, 2)),
+  buildHeratCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const heratStudy = {
   id: 'friday_mosque_of_herat',
@@ -704,7 +705,7 @@ export const heratStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

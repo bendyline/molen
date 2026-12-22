@@ -21,7 +21,7 @@ Mapped castle/court rings reproduce attributed OSM data underODbL. Other geometr
 
 ## Model and axes
 
-7,839 triangles; 23,517 vertices; 7 material groups; 944,752 bytes. Native bounds: -79.000, -16.166, -55.000 to 93.078, 52.000, 69.000. Source hash: `sha256:1a72f7525190785b18f4e481506f4eac6fd4ff2c5a5a471fb320314e49d0c07a`.
+8,007 triangles; 24,021 vertices; 7 material groups; 964,912 bytes. Native bounds: -79.000, -16.166, -55.000 to 93.078, 52.000, 69.000. Source hash: `sha256:9db881766df889dbc7a0fe16298e001bbf4aee7901d9a6a2b7ae2a8ce65febae`.
 
 {"up":"+Y","lateral":"+X approximately east-north-east;Baroque entrance faces +X","longitudinal":"+Z approximately south-south-east","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

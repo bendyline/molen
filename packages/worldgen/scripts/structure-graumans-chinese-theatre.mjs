@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 function quad(o, slot, p, n, c) {
@@ -1464,9 +1465,19 @@ function build(o, d) {
   court(o, d);
 }
 export const graumansChineseTheatre = (o) => build(o, 3),
-  graumansChineseTheatreStreet = (o) => build(o, 2),
-  graumansChineseTheatreDistrict = (o) => build(o, 1),
-  graumansChineseTheatreSkyline = (o) => build(o, 0);
+  graumansChineseTheatreStreet = outward((o) => build(o, 2), {
+    ground: ['paving'],
+    open: ['metal'],
+  }),
+  graumansChineseTheatreDistrict = outward((o) => build(o, 1), {
+    ground: ['paving'],
+    open: ['metal'],
+  }),
+  graumansChineseTheatreSkyline = outward((o) => build(o, 0), {
+    ground: ['paving'],
+    open: ['metal'],
+    maxTriangles: 1000,
+  });
 const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
   stone: { slot: 'trim', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
@@ -1503,7 +1514,7 @@ export const graumansChineseTheatreModel = {
     { name: 'back', position: [-43, 32, -84], lookAt: [0, 11, -42] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -3 },
-  build: graumansChineseTheatre,
+  build: outward(graumansChineseTheatre, { ground: ['paving'], open: ['metal'] }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

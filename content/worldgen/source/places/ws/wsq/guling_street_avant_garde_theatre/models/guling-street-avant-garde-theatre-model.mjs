@@ -16,6 +16,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stucco: surface('wall', 'stucco', 0.86),
@@ -451,7 +452,7 @@ const theatre = pavilion(
       { name: 'lane-five-rear-and-footprint', position: [-15, 30, 21], lookAt: [0, 3.6, 2] },
     ],
   },
-  draw,
+  outward(draw, { grade: -2 }),
 );
 export const { skyline, district, street, closeup } = theatre;
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));

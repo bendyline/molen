@@ -18,4 +18,4 @@ Same exact already-cleared published Coste 1840/1867 engraving, creator died 187
 
 Whole continuous independent covered market, ordinary geographic identity. Parent Grand Bazaar remains unfinished. Four LODs preserve whole route, side gallery roof volumes, open ends and cross-passage openings. Fine roof lights and shop fronts simplify at distance. No merchant stock, artwork, people or photo textures.
 
-Build: `node content/worldgen/source/places/tj/tju/isfahan_central_bazaar_passage/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 30897 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tju/isfahan_central_bazaar_passage/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 32072 triangles; 5 materials; no embedded photographs.

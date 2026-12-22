@@ -18,4 +18,4 @@ Uppergallery/archedfrontrecess/twosideflightprofiles/railcounts/closedpedestalin
 
 Independent400m129x129/16641values/2rawTerrariumtiles frozenbeforegeometrywithoutfit/flatten/reacquire. HillDEMnotlocalsurvey; portable/shared/contextflatgroundseparate. Nativepreview/replaceFootprint=false; actualhillgroundattachment/precisestairthresholdsunverified. No outerplaza/hill/church/museum/cablecar/trees/roads/neighbours/whole-sitefloor.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=statue_of_father_cicero`. Add `--check` to verify exact regeneration. 28208 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=statue_of_father_cicero`. Add `--check` to verify exact regeneration. 28656 triangles; 5 materials; no embedded photographs.

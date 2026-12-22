@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:aaa0cc2acf737aca407aaf76a91e09c006b5501cf724a80de34e8b3a80134df4",
   "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 2720,
+  "neighborTriangles": 2460,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
-      "bytes": 19708,
-      "gzipBytes": 6543,
-      "triangles": 244,
-      "cpuBytes": 15864,
-      "gpuBytes": 15864,
+      "hash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
+      "bytes": 25100,
+      "gzipBytes": 7950,
+      "triangles": 314,
+      "cpuBytes": 21252,
+      "gpuBytes": 21252,
       "errorMeters": 0.9,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
-      "bytes": 119856,
-      "gzipBytes": 38187,
-      "triangles": 1592,
-      "cpuBytes": 115968,
-      "gpuBytes": 115968,
+      "hash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
+      "bytes": 131008,
+      "gzipBytes": 41448,
+      "triangles": 1746,
+      "cpuBytes": 127116,
+      "gpuBytes": 127116,
       "errorMeters": 0.35,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4809e9ec87fa63cb6d842571d68b2abaf632d056e875c4fbcd13f250a0a91411",
-      "bytes": 307244,
-      "gzipBytes": 89967,
-      "triangles": 4076,
-      "cpuBytes": 303348,
-      "gpuBytes": 303348,
+      "hash": "sha256:4afd25fa6c968c547a4e0a72b0fe5a1f7fca6908fd14157bc73e698ecaedb09d",
+      "bytes": 324648,
+      "gzipBytes": 95850,
+      "triangles": 4312,
+      "cpuBytes": 320748,
+      "gpuBytes": 320748,
       "errorMeters": 0.12,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
-      "bytes": 408948,
-      "gzipBytes": 120108,
-      "triangles": 5468,
-      "cpuBytes": 405048,
-      "gpuBytes": 405048,
+      "hash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
+      "bytes": 433744,
+      "gzipBytes": 129387,
+      "triangles": 5819,
+      "cpuBytes": 429836,
+      "gpuBytes": 429836,
       "errorMeters": 0.04,
       "drawCalls": 3
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:02e3da458456343a9de62e259d52607e0178fa0fa04166652800e0d9702dc69b",
+      "hash": "sha256:7ba7104df83ca8aaacf2079636ae91163619eed963da023099a48aa1940253b3",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -162,7 +169,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -181,17 +188,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e7caa76a36cf495a6bf5b544ab42cc9fc5b01b1386dee33b5cae6ab66eaeb4c6",
+      "hash": "sha256:c5d358e8c36364f3e074508dd43f08b5012fd153492bfcd3d1b011ab6af29445",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -235,7 +242,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -254,17 +261,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:201f4ecaff392b9ae9ef61184535c87d964faefc8762cd28b54079c638f2ec88",
+      "hash": "sha256:f5cb687bb75711394c7f11fdb14b7d477179fad0be52410e0797708d4a695b60",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -308,7 +315,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -327,17 +334,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:30a74d52e7a3f3877668904a4a409032c09d808565e385f5a16f801e1a335093",
+      "hash": "sha256:886c9136f6d0cb6b20d0b8792f0c9f490527e1e183c903c9fdd90daa1910850e",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -381,7 +388,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -400,17 +407,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:23b4b9f8e72519fbb224f8f76dd48376a0c479bdff72a3c208140809e5044de4",
+      "hash": "sha256:67a135d72b246a7986f06f835beed1cd9d9caad07696cb80ed62b63aec2889cf",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -454,7 +461,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -473,17 +480,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:601bf3e2537c05603ddbbf263d60c164da4e9d533e623cab23857891a8f73453",
+      "hash": "sha256:79b31aca3ec8c70fcd1ce1b676c29777ad7525127aaec53c17411b687136900a",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -527,7 +534,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -546,17 +553,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:90414411b79e98c179ade7f875ad59d650ccf21a39d54b863f8f61b66bacda80",
+      "hash": "sha256:86f0b69fbb3cee4d9d63b0236b9ec542162172d90d854eb1c9bf1b49f71eecd1",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -600,7 +607,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -619,17 +626,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:22af7a76b9be39823ac588149e70b723e4dcbaefd62cb7ade8650620f9bf60fc",
+      "hash": "sha256:5057ed3ea4d04f7368ea7fa0a1f478df6f611f02318c9f47fe8b56ea55453783",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -673,7 +680,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -692,17 +699,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:940297efd345b54f0ed3f7fc37d9f9f01b29183f8f70c29e1c532be036326af7",
+      "hash": "sha256:bdd5cbeb51362c5e17bf8eda486d09110c42ce3d303d4d4f108697621e30d860",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -746,7 +753,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -765,17 +772,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b94d984eb9503b3c5da787872a0e557dcb04a7b7fca96ca7ec715f35861d73d3",
+      "hash": "sha256:deac12ce6e9d58e254fb9291023007e7235476281a769a8198590c3134e9a5cf",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -819,7 +826,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -838,17 +845,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4e6846eafc8e802c1cd39d0b1a051296c7c5ebd0a9ca521c26089026a5a8ef30",
+      "hash": "sha256:2ca80fb7e2b922bb28e73d7dbb407c370350cd54d62b4b348a077251b2928801",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -892,7 +899,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -911,17 +918,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:692f728f894288cf0fdfbf0a96c7d3c527885fc9992da5af810b6e70c0ee506e",
+      "hash": "sha256:cd220fad01bce3ad302bfbbd1165198a183e138071f4fc1ce4d50504ffd82725",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -965,7 +972,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -984,17 +991,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0787e3874e6c3b1032949466e4fd40871fdd8807f7fb19a65271573387689b51",
+      "hash": "sha256:9fcb4afe18acd89c6c81c907912d3ae5a4058bb8d92448530929d9468361377d",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 21179,
+        "triangles": 21748,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1038,7 +1045,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1057,17 +1064,17 @@
     },
     {
       "path": "medium-fi/canal-facing-vault.png",
-      "hash": "sha256:fd9de1f5fedb5ad64a33792b0f8782b53a9803b3e68a8f4729218c3781d84d20",
+      "hash": "sha256:b8e32f96bddfb189532b5316958353b13d5a83a38a4723a6e69645285c14eef0",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1111,7 +1118,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1130,17 +1137,17 @@
     },
     {
       "path": "medium-fi/open-barrel.png",
-      "hash": "sha256:83904b2c6362ad23d2ccf6638862650851581f1efc08f0bcc503caeea4b54d1a",
+      "hash": "sha256:4a01ce2454a09160d4c43958144f5d6c2bd3ddffc403dd4bf8c47ef6ecddf3e0",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1203,17 +1210,17 @@
     },
     {
       "path": "medium-fi/granite-parapet.png",
-      "hash": "sha256:b15c65153aee464eba088351de97b227b00d36db90a1767f2c20382635200e63",
+      "hash": "sha256:05202ed7d422d5508d7620f6bf0ea45997d1cf6c75c5297e77a2f8a963aabc08",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1257,7 +1264,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1276,17 +1283,17 @@
     },
     {
       "path": "medium-fi/broad-road-and-walks.png",
-      "hash": "sha256:53e9bd7a035e07500d7bc699a093b819f001be5a1fd1c2b20d05e14fc5a992af",
+      "hash": "sha256:c18c089b4d1f7617e4ad51c2bc77db7384d54213f1a4f65daa4399c3350b78c3",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1330,7 +1337,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1349,17 +1356,17 @@
     },
     {
       "path": "medium-fi/short-walk-steps.png",
-      "hash": "sha256:e0fbf6a737d717d056691184bbc1835ae5f9ed37155fc2212cd815889ec1d316",
+      "hash": "sha256:feb7d9c1118c4f7df19981376acd6ffce9ded6d383119a2537bedefe58e2ff17",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1403,7 +1410,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1422,17 +1429,17 @@
     },
     {
       "path": "medium-fi/hermitage-bridge-skyline.png",
-      "hash": "sha256:3f850af951d76b346bc6f32d5db6625f5a9dc0163e30e15b3c999a19d8efcb48",
+      "hash": "sha256:a695488da94cb2e6873a25b856d876eae3287964a6a728a32d8caa092f0c2daa",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1476,7 +1483,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1495,17 +1502,17 @@
     },
     {
       "path": "medium-fi/hermitage-bridge-district.png",
-      "hash": "sha256:c2b4078296d807a8403d2ffae1a8106f1d87a5e7c98987d716369182d2316f64",
+      "hash": "sha256:844e1e2af02381dc404421926c055b421b95ae2919c2d81349856e19b7f09455",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1549,7 +1556,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1568,17 +1575,17 @@
     },
     {
       "path": "medium-fi/hermitage-bridge-street.png",
-      "hash": "sha256:e6a036bc602f1bb7bca124bbeaf4e5b380492fe4e31b2919333363e5be8311f5",
+      "hash": "sha256:fb1a8a130812afa53f327afb57f57eb36b7d67891b1eb768e1480b57ce0d85c2",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:4809e9ec87fa63cb6d842571d68b2abaf632d056e875c4fbcd13f250a0a91411",
+        "lodHash": "sha256:4afd25fa6c968c547a4e0a72b0fe5a1f7fca6908fd14157bc73e698ecaedb09d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27731,
+        "triangles": 28206,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1622,7 +1629,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1641,17 +1648,17 @@
     },
     {
       "path": "medium-fi/hermitage-bridge-closeup.png",
-      "hash": "sha256:121f54cd3a49fd61a14e5255ffa61d756a8b6ef24efe6ffaf7d6ee67f3a7d8c2",
+      "hash": "sha256:dc268df2b08afdf67ebc5be45b675a9c395507b261d16a64253e034858ba41dd",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1695,7 +1702,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1714,17 +1721,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4f5b76c257f2730ae09ef24ebb51fd676b49bbb269b563f45dca037b4d9bc68f",
+      "hash": "sha256:6e5f2b7550ebfc326dec36a4332a81e7cc70fecf0f90b754da0997a68b7368d0",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:ff29f08d37438b0e28afb2681452702721c0e2880d22e1ae88f05cfaf7088905",
+        "lodHash": "sha256:2a68978e97e3e5a09fe9d0e65bedc978a20d132d726d8ba3415a43a5d8f14230",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23899,
+        "triangles": 24208,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1768,7 +1775,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1787,17 +1794,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:601bf3e2537c05603ddbbf263d60c164da4e9d533e623cab23857891a8f73453",
+      "hash": "sha256:79b31aca3ec8c70fcd1ce1b676c29777ad7525127aaec53c17411b687136900a",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:e3f0a1e7c59114affc265da25d6066d0c5e275a71ccbde496bec87fb14706c3b",
+        "lodHash": "sha256:d40dccf2364c72652c91c8d15f03cd75f6cab7afd1b6fdb348eb515f23ac109e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 25247,
+        "triangles": 25640,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1841,7 +1848,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1860,17 +1867,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c210cb9e9d513fdc6e8217a30101a7f19f24a6067386f637b73fff16e1e50ec3",
+      "hash": "sha256:14903c08e413594087d9b15c61873671d429e9c6ed396459700eea74fadca94e",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:4809e9ec87fa63cb6d842571d68b2abaf632d056e875c4fbcd13f250a0a91411",
+        "lodHash": "sha256:4afd25fa6c968c547a4e0a72b0fe5a1f7fca6908fd14157bc73e698ecaedb09d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27731,
+        "triangles": 28206,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1914,7 +1921,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1933,17 +1940,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6c8fdd8442281e0d1347af1c3607384361d7d774a4f4da174e57a39840e0b59e",
+      "hash": "sha256:95067f92ea1077e2efef9eff4f18e4672c6cf684478a2c13582781e64296ef7d",
       "state": {
         "assetId": "molen.worldgen.structure.hermitage_bridge",
         "runtimeHash": "sha256:c3e342534c458d5b609099b806400f73559c29935a117fe01ece75a6dabd075e",
-        "lodHash": "sha256:1d9d5c9a0d06da3be3b06b75e0e3122d30cae85f953de5070a875a8b54b19f72",
+        "lodHash": "sha256:402921b03e57dd24093893553bfb788225823e8be12c6d83436954dca9deeb51",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29123,
+        "triangles": 29713,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/hermitage_bridge/terrain-review.terrain.json",
@@ -1987,7 +1994,7 @@
           "holes": 0,
           "triangles": 138,
           "shorelineCutouts": true,
-          "bankTriangles": 2632
+          "bankTriangles": 3666
         },
         "cameraYaw": 0,
         "reflections": "none",

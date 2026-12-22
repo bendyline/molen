@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.hohenzollern_castle",
-  "sourceHash": "sha256:e29f4d2b22153497ccfde330a25ed08ce2419d8e8960e1d470139252921c7b62",
-  "runtimeHash": "sha256:93093223ff5235dea7a53d40d84c29422073f1c5b2bc2bc2ba0b8bc2df1ca4cc",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.hohenzollern_castle",
+    "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f"
+  },
+  "sourceHash": "sha256:a28680068b5bec272c2e233968d9a43968052d1053c8081869da73627c7b298f",
+  "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cf7a6a44c69f671f6187706c9090d7ca3677834d1bf413e5e259563d480147b5",
-      "bytes": 91480,
-      "gzipBytes": 19108,
-      "triangles": 998,
-      "cpuBytes": 90048,
-      "gpuBytes": 90048,
+      "hash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
+      "bytes": 92140,
+      "gzipBytes": 20177,
+      "triangles": 1000,
+      "cpuBytes": 90708,
+      "gpuBytes": 90708,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:20df45d28db6c4049b6d7dcdee51812699e1c6737777e299599a4927e33bd088",
-      "bytes": 259844,
-      "gzipBytes": 77612,
-      "triangles": 3269,
-      "cpuBytes": 251316,
-      "gpuBytes": 251316,
+      "hash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
+      "bytes": 317180,
+      "gzipBytes": 95448,
+      "triangles": 3993,
+      "cpuBytes": 308648,
+      "gpuBytes": 308648,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:00b6f451fc1adb316952b145b9e4d2a210ee40c9b624f934714b4e887974a302",
-      "bytes": 846444,
-      "gzipBytes": 219804,
-      "triangles": 12161,
-      "cpuBytes": 836784,
-      "gpuBytes": 836784,
+      "hash": "sha256:f5a949b2d9a710819768a5c508f69be8fa43c1aa5e607985eda0456221698ff6",
+      "bytes": 1112508,
+      "gzipBytes": 296642,
+      "triangles": 15665,
+      "cpuBytes": 1102824,
+      "gpuBytes": 1102824,
       "errorMeters": 0.4,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e4b1f689ba20ed3dc16579f937e4d0f0e6916176b5eb71cb60aaaf43af7df5fc",
-      "bytes": 3434720,
-      "gzipBytes": 779758,
-      "triangles": 43413,
-      "cpuBytes": 3425004,
-      "gpuBytes": 3425004,
+      "hash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
+      "bytes": 3636152,
+      "gzipBytes": 835945,
+      "triangles": 45671,
+      "cpuBytes": 3626432,
+      "gpuBytes": 3626432,
       "errorMeters": 0.2,
       "drawCalls": 8
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bff3b80f2ea571a978acbad58bb1fb0cf15a9a27708d34172c02b4762a2aadd9",
+      "hash": "sha256:c36a2cacc92fdd0ffba4e0908e7064a0c53b5619f946fe05a4856e6f171241dd",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -114,19 +131,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a5410405e8a3e7cf69c077562c237ceda1f353500ac80a8666575f5543d15f2d",
+      "hash": "sha256:38a88426307ce4aa997a338d2d27aa887a91bbae8adada31368327eb6ea20744",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -152,19 +192,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:eecdd2598bb393038e4f8253e08f7e51d0ebc78c0177cc586b6403343aa791c3",
+      "hash": "sha256:3df1826ee0511197ad35e3648aa092fe79e813a8976bb58e5f600a3463a821ae",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -190,19 +253,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0d6b4522d0a46e83c46ef52f8647e675efb362bff67565cd3366445c9a9dcdb9",
+      "hash": "sha256:117cad1dc34b7caf18f293cf1cefd30d4b4e02d72278dcb4a5984444eaf6e676",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -228,19 +314,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:74b5020ec6dae1e15de8f3a3ac93cd0e5a52cb30319045d02fa7924a3c7fae11",
+      "hash": "sha256:e27d1a7e6f9ea67a8ee1e62953e35d512c04b82bb3071b5d5f6d5e8b55cd918b",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -266,19 +375,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c462a8f03fd7efadc102a029adcb4414aa200999b43d5e95c76cf5f5ecc07240",
+      "hash": "sha256:4f585f7f49173225dd2d5fb66cd8dc6055588665527e6351214beee33197f46c",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -304,19 +436,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8d6b6f3ccfe07a0e3ced84e6444e64463e8efb978cca0ed6b8e29f822eaba6b7",
+      "hash": "sha256:e88dd0ab54967c718cfdad2a1a28d66d8142f668a79015f6b5c873a0ad9c02de",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -342,19 +497,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4ed6369c33895d13d91bc2cc752de80775d6a9c67c10b1819af7110dcb82ca66",
+      "hash": "sha256:dd9002c96863ff9ae7626c4c21678f5edc81bf2425eb6eca9e9adc1695248b97",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -380,19 +558,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d43666914f08e1885987cf5a7edca79f8dd9894fdb8a347eafdac0192f3d773",
+      "hash": "sha256:54b140faee189dd23404b331e5f972fd63b831cecbcdff8394817bdb0b55dfec",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -418,19 +619,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ecb2c08186ceceac5bbdf999611ab11ece2f2055b2e285f713e95fb79be958f0",
+      "hash": "sha256:867fefbfc9d764cd5f44d6a8d59786b27ab4e274526093df0215e5da4f7a4f3a",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -456,19 +680,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:091b1ed617f7718bda5489e833d09fac0d06fd8ef65ff12df9e8ae9e55d592f3",
+      "hash": "sha256:6180aca55053fa22d78443ab214a069148387ffde8ddf02c76abe0b13f9799bd",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -494,19 +741,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e87fa72b2e46372f18e9aeee62bbe5aa7344c76bb53b101a264240ac05dba9b8",
+      "hash": "sha256:ce2eb26f9017532cac1c1ee4e8b1958975b72b13dcda32f025c8b5c5500df274",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -532,19 +802,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:dfa0bfa52061e799b4808a097d4d58835dd5968e90457ae12f5e1f2d313ef453",
+      "hash": "sha256:304cfd105188b39c24c02c26a916719e1ce18b27052f8c47e5d4497fea30fe3d",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1000,
+        "triangles": 1145,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -570,19 +863,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mapped-court-and-ramp-plan.png",
-      "hash": "sha256:4fd3307b1347d1960cf881be945583d4b6c3cc54bb298602219326da47e08c14",
+      "hash": "sha256:779eeb8fa628b7f4fbac8f8f8878b2277970c30c835bcf62d33b5ceeba512c45",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -608,19 +924,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-towers-and-bastions.png",
-      "hash": "sha256:8bc6662672086de412f32c415a524799c5ec3bd5872d31a49f960a5c3f0a3ec2",
+      "hash": "sha256:1a9c826e6b3ef78e2297765a783b2ac5220fcee0466405e2756760b9f7838c57",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -646,19 +985,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-palace-and-kaiserturm.png",
-      "hash": "sha256:26df4717f971274ca5feee2d968f0245346764f9031370d6d82f51a001d0800e",
+      "hash": "sha256:1d5313cbd2ab6858d54f586aef57a741e349d0c5b8dd1d3c8e869b2d0856a105",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -684,19 +1046,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-palace-and-markgraf.png",
-      "hash": "sha256:5c4303716a2992c84fea71bdc8ead659ece49e83dc14b41d5ceddb45e44b4dba",
+      "hash": "sha256:d66dc6ea8dea5d9a757923a201d3461ba4daf73579a22844fe9293b80af06816",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -722,19 +1107,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/courtyard-and-two-chapels.png",
-      "hash": "sha256:5bc99465193918d770afe11fc943e3fe417e25c5e95b56d7ec3e49485773a817",
+      "hash": "sha256:088215fa1bdcb103ba2a586e5b340bb97c50a0c51a3609b0c58d00bb253777e3",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -760,19 +1168,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/watch-tower-and-court-stair.png",
-      "hash": "sha256:d4e45507554c62b7b1c73719c6fccec63ca1d5f2eec1b7d4328d774c9fe6dcee",
+      "hash": "sha256:1188ae612770b6b35e63ef296c3e816772ac826a27e1bd6cc98ea0173d09f82d",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49638,
+        "triangles": 52028,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -798,19 +1229,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/christ-chapel-and-carriage-court.png",
-      "hash": "sha256:daf0c76bc1dc50ac010f1ee75b5d7432684429040bc11ad91012c6e24b509adc",
+      "hash": "sha256:e3356c1ce78a152a9e82be4e2fc268f8d72103ab0873ef0d588a8cc5ff37a59e",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -836,19 +1290,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/upper-gate-and-drawbridge.png",
-      "hash": "sha256:1c504e43099fb5ce4cf889f77910799f9755b13bdcc2bcdb402918270a95006e",
+      "hash": "sha256:50d4103384bbbd948a8cdfcb1e7a9f005e33c1fbcf06fd0003d604b42f463245",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -874,19 +1351,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/spiral-entry-and-eagle-gate.png",
-      "hash": "sha256:c24b1ab9f4fac92fba515ea2b2aaa984f8c1ebcc8a84d15d588e6eef5f290e99",
+      "hash": "sha256:31b3ee70ac9ae3d5c64dcfbb5ca9735df00a22a015ffdf6907d6c6c9778cd558",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -912,19 +1412,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eagle-mapped-open-passage.png",
-      "hash": "sha256:eb1e368c3f92fc8a2b55ea20617f26bcae51909896b97b0a4dfda50a897e91f2",
+      "hash": "sha256:7e6e5781f44eff4c12f06676d0110bde175d2b57ebd6429cb976851d269506fc",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -950,19 +1473,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/upper-mapped-open-passage.png",
-      "hash": "sha256:8d7f3ebb2ab942c425588be6cbc3b66896691c71bf914f63a7672e9700501331",
+      "hash": "sha256:5ef9046f1c95bc4e91508a915c36cbe5a6520ab1b9dd586e54db5efc12412eb8",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -988,19 +1534,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-hohenzollern-skyline.png",
-      "hash": "sha256:2479412277cf281191a3c7557d62665d60b7c178366fcd284699d97dd13207f9",
+      "hash": "sha256:74e1ef03667e1fd73faeb8884ca0530a5c1a91e878a609abc51330665688b4b1",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1026,19 +1595,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-hohenzollern-district.png",
-      "hash": "sha256:74830f595cd23394aaf5c6c651f14d487bb4515b9acec2e9bd0fd08ef5fa7008",
+      "hash": "sha256:fe64db8b37c2a1b80bc2aabe3ec6529207e96051b4f7af89de4537bd3b0191fb",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1064,19 +1656,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-hohenzollern-street.png",
-      "hash": "sha256:b633ee854c1de0ed65165c01494a0b176d7e713d8240dc0302f70ce18f81e0f9",
+      "hash": "sha256:49a80b180bccf82cbe42175fc41712fccae3ac861307c12a25c86e4dcf10de6e",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:f5a949b2d9a710819768a5c508f69be8fa43c1aa5e607985eda0456221698ff6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18403,
+        "triangles": 22050,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1102,19 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-hohenzollern-closeup.png",
-      "hash": "sha256:207dd9f6d945577f884e578fb464522ccedf33c83b43f3a0b9929728b916fb20",
+      "hash": "sha256:a8b4717572f6ef856683dcd3cb383ec540abf8cf5535b990bd28d36426046dc3",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1140,19 +1778,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:30737bc5c618a6e19ddcebbfe42b0c8eeed6c9c941c8a604c60b5e6ef4a495fe",
+      "hash": "sha256:71f87e53cf37b798953bd58c2769a983d545baefd13d7a241d4a99654f2fa9da",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:033bc1649cf6a40af80ee2729770853667aaf9223e2723075afb968d20ef68a6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7240,
+        "triangles": 7385,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1178,19 +1839,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c462a8f03fd7efadc102a029adcb4414aa200999b43d5e95c76cf5f5ecc07240",
+      "hash": "sha256:4f585f7f49173225dd2d5fb66cd8dc6055588665527e6351214beee33197f46c",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:df8c4a6e243faed70fac368ddb4a796c5386970c5e6f87829265a6c5e42d96c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9511,
+        "triangles": 10378,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1216,19 +1900,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a1e99b51e32cb96073cb4c8a4ae6f3a68369de1c01fe6b72805733521c573e40",
+      "hash": "sha256:e3504a1d200a3c435b1b79a0a591ff64f48ebe519c70658ac61abc644e001fe9",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:f5a949b2d9a710819768a5c508f69be8fa43c1aa5e607985eda0456221698ff6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18403,
+        "triangles": 22050,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1254,19 +1961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9195085a9942311b9dc96c4c1145ff339f8cb591be74b39ba60f4854e38b9885",
+      "hash": "sha256:68a428e09037f2f8e9255a1714dfb5f2b8c3c59d3a798762c85a65d4ed6cba1f",
       "state": {
+        "assetId": "molen.worldgen.structure.hohenzollern_castle",
+        "runtimeHash": "sha256:3518fe7175dc6e6c0d2b2f7dc6acc6f994f0e7efb97962a27a7cef027cdb002f",
+        "lodHash": "sha256:1096046b9cc9a9001784b9c584db5fb47c1ca7a3dae3d477a4586c117466533b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49655,
+        "triangles": 52056,
         "groundY": -28,
         "terrainFixture": null,
         "position": [
@@ -1292,7 +2022,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 33,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

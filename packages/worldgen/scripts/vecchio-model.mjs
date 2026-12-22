@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildVecchio } from './vecchio-geometry.mjs';
 
 const source = new URL(
@@ -96,10 +97,10 @@ function build(out, detail) {
   };
   buildVecchio(emit, detail, r);
 }
-export const buildVecchioSkyline = (o) => build(o, 0),
-  buildVecchioDistrict = (o) => build(o, 1),
-  buildVecchioStreet = (o) => build(o, 2),
-  buildVecchioCloseup = (o) => build(o, 3);
+export const buildVecchioSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildVecchioDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildVecchioStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildVecchioCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const vecchioStudy = {
   id: 'palazzo_vecchio',
   key: 'palazzo_vecchio',

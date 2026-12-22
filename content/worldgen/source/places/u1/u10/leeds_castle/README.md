@@ -21,7 +21,7 @@ Five existing shared256-square masonry/raw stone/clay tile/timber/gravel graphs 
 
 ## Model and axes
 
-11,755 triangles; 35,265 vertices; 7 material groups; 1,414,664 bytes. Native bounds: -127.916, 0.000, -86.626 to 55.786, 22.250, 74.419. Source hash: `sha256:d16b54283a0f86440f462d94a9e9e5c41b4530f2a8f7dab7e021e1bd9878df27`.
+11,805 triangles; 35,415 vertices; 7 material groups; 1,420,664 bytes. Native bounds: -127.916, 0.000, -86.626 to 55.786, 22.250, 74.419. Source hash: `sha256:8e2d49d4c6310f6e16d88fddd02b372711ca8a1d07066bf7c7580a6859e9c429`.
 
 {"up":"+Y","longitudinal":"Native +X east,+Z south; original NE/SW authoring-axis rotation is baked into vertices, runtime heading0.","origin":"Original horizontal exact-QID anchor. Local Y0=56.28m ODN LiDAR flat lake surface; reconstructed6m bailey above moat; signed East/South native axes and runtime heading0."}
 

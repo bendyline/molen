@@ -11,6 +11,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   log: { slot: 'wall', graph: 'wood_log', roughness: 0.97 },
@@ -113,6 +114,8 @@ function frameLight(out, F, u, y, w, h, level, door = false) {
   }
 }
 
+/** The log walls end under the roof, which comes down lower over the two corners of the chancel's end. */
+const wallTop = ([u]) => (u > 7.2 ? 2.7 : u > 6.9 ? 2.97 : 3.06);
 function churchWalls(out, level) {
   const walls = outwardRing([[porchPlane, f[0][1]], [porchPlane, f[1][1]], ...f.slice(2)]);
   for (const [i, a] of walls.entries()) {
@@ -134,8 +137,8 @@ function churchWalls(out, level) {
       'log',
       at(a, g0 + 0.19),
       at(b, g1 + 0.19),
-      at(b, 3.06),
-      at(a, 3.06),
+      at(b, wallTop(b)),
+      at(a, wallTop(a)),
       tint(log, 1 - 0.044 * (i % 3)),
     );
     if (a[0] === porchPlane && b[0] === porchPlane) {
@@ -368,8 +371,8 @@ function build(out, level) {
   wideRoof(o, level);
   towers(o, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

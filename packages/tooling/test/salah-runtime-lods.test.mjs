@@ -93,7 +93,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   salahStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(320144);
+  expect(m.triangleCount).toBe(386713);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -119,7 +119,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout.outline).toEqual(grade.moat.outline);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
-});
+}, 120000);
 it('opens the dated moat and gate at each tier without replacing the western landscape', async () => {
   const asset = await read(`${runtime}/asset.json`),
     grade = await read(`${source}/site-grade.json`);

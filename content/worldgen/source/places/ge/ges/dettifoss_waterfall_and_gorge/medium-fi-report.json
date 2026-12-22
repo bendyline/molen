@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-    "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035"
+    "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697"
   },
-  "sourceHash": "sha256:e37a079aa82f2ec97905488da055a346d45ccd5a4319c2f8f6f381e36fcdce28",
-  "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:5c3f24c004ded036a4e588f113856301906a49a6b476c79b5a3a211554ae1d2b",
+  "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -59,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:74f06d0ec612364a12cad7e8321dfbf0add680af8aa072815338f572f953c036",
-      "bytes": 453192,
-      "gzipBytes": 172036,
-      "triangles": 4206,
-      "cpuBytes": 447228,
-      "gpuBytes": 447228,
+      "hash": "sha256:2a2d2d3338d7cc28a83d04b6d9ca13e92d84272f1cff5f1bf75ca8f7adb4a091",
+      "bytes": 453308,
+      "gzipBytes": 172070,
+      "triangles": 4207,
+      "cpuBytes": 447344,
+      "gpuBytes": 447344,
       "errorMeters": 0.42,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
-      "bytes": 1004888,
-      "gzipBytes": 385230,
-      "triangles": 9218,
-      "cpuBytes": 998904,
-      "gpuBytes": 998904,
+      "hash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
+      "bytes": 1005004,
+      "gzipBytes": 385237,
+      "triangles": 9219,
+      "cpuBytes": 999020,
+      "gpuBytes": 999020,
       "errorMeters": 0.14,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6355502fb5f1954dc93b61647b07ccc3b823c6aff2594e18e6030ae8557d4d83",
+      "hash": "sha256:25e08066f7ee9e4167ad0e686148087dc8ab0a89498428b933f584b2482a1c3f",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -161,7 +168,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -180,17 +187,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3dd0e412a843629ca1fd5bd5752b6c0bcb23f0b6c15ef4e573f64afb6267e1d2",
+      "hash": "sha256:82e083052ae66c891dcf291d93f587646340795d5a053806f2a2fa51d4614290",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -233,7 +240,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -252,17 +259,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:427dbb5a1e6dc61932dfdef951f8a48f31e6be684ca33b36c93fcfd6044fac41",
+      "hash": "sha256:8462478492611b7161df1419ba8a9ce7925afb38521700013eecaf5dfb830a70",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -305,7 +312,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -324,17 +331,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8c234cde420c0b62a558d4616b1359b0ca84aa5f4c47ced743a846f0a63ad4e9",
+      "hash": "sha256:2f2c33afcdd6e49dd99337a86265c2ae80720932293055eaeb11e513bebc5f23",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -377,7 +384,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -396,17 +403,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dc7296368ee65925fcc10a645cd5d9ea628bd5b520b2781d12788ec0705b5cc5",
+      "hash": "sha256:8903b6a7e7201f4eec2cfdd492d94edb2d0960e42da965774ade39425ae802e7",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:b19a8ed7fbbd0a43524c17fdc4fba79186f80e01eb6cbf9a283bb41fb2c9b8e4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 60659,
+        "triangles": 61666,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -449,7 +456,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d3e3db3c35ee2530eec9f3aa418e4b298d1383df0ff9f1afd0be2b6435b8fa4e",
+      "hash": "sha256:fa01bd31910f5d6b1ae8765ed77b51a461e6c746d7dde1eeb62efeab9d3dedd4",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:b19a8ed7fbbd0a43524c17fdc4fba79186f80e01eb6cbf9a283bb41fb2c9b8e4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 60659,
+        "triangles": 61666,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -521,7 +528,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -540,17 +547,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ec784b4f884ae29c94215b14033d135ed6ca5b06d4dfbfddb02782948c691908",
+      "hash": "sha256:1d8376410ba445b0ee5efe371e32616549e1de1f29af7d2ea889aab79a63665b",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:b19a8ed7fbbd0a43524c17fdc4fba79186f80e01eb6cbf9a283bb41fb2c9b8e4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 60659,
+        "triangles": 61666,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -593,7 +600,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5079e6dd3215df2e2fd2eb5d4b69c422fb8df77f2ab04bc97334e62529aa2f95",
+      "hash": "sha256:5e10372e0ca6e06170c010c11dd715b8fcb03d5fc5cc86137e50f6c5bc2b7f21",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:b19a8ed7fbbd0a43524c17fdc4fba79186f80e01eb6cbf9a283bb41fb2c9b8e4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 60659,
+        "triangles": 61666,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -665,7 +672,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -684,17 +691,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:81662597e473e2080c2b761720266d776c5ba7518e85df866a0adf6b0e4f118b",
+      "hash": "sha256:1f94e5ba484884183c9fcf7cff5484c599502d61cecde0b26f217045621b242f",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 59763,
+        "triangles": 60770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -737,7 +744,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -756,17 +763,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9a0d941a4f44ca003cbb7d4703661a480445c18c69c6e5ff67fb956135688d45",
+      "hash": "sha256:a4419e9809eb23bf0db73dd9db33942d09ee8540a6616d3f72e5fd53417f38df",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59763,
+        "triangles": 60770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -809,7 +816,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -828,17 +835,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dd4f0f7345aa99d29dc1466159f81c6d0570d90cbff1a8169826c325d2088d7e",
+      "hash": "sha256:259284e55d80e030410a1807980ff815a10890af9960f44047da72b917b10a76",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 59763,
+        "triangles": 60770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -881,7 +888,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -900,17 +907,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b6096394c7171fde16e8818d4d8cae6aa66cd0156c147d521bc5233b64e150b6",
+      "hash": "sha256:a604dee2274a7b336e287aa31216efeb7a14cab3f50865771fa99d18d0e5524b",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59763,
+        "triangles": 60770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -953,7 +960,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -972,17 +979,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:839d2f0d585b4a34e64708d511ccc4c8acd138cbef850e18b91c3958b90a9bd1",
+      "hash": "sha256:4fc29e42a5f5839dfdb3a899bb4d9fd3b84efe0b1d3ef057b8ae7433b6af96f4",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 53523,
+        "triangles": 54530,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1025,7 +1032,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1044,17 +1051,17 @@
     },
     {
       "path": "medium-fi/west-overlook.png",
-      "hash": "sha256:cb67339a0986b20eb0db8d24eeb4ff91e9838187933e9cd68499bde594820029",
+      "hash": "sha256:1d2d1776baec713237e712b1c674ed90a01c194b2b2c7e0604c55f5216e6e57a",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1097,7 +1104,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/east-overlook.png",
-      "hash": "sha256:a09a7c401268ff7b3f99fdadddc3ec2a532b7ee229c894fc0dd9a2344cb9ef07",
+      "hash": "sha256:eff910957977262898658e3201ad2579e13bc58b5f132de2429315aee8065111",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1169,7 +1176,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1188,17 +1195,17 @@
     },
     {
       "path": "medium-fi/above-the-gorge.png",
-      "hash": "sha256:2c60086b9863f7779c08fbe169720c92b9985c2b6a2a9627cb5afe796bda1f64",
+      "hash": "sha256:f6036b4fd1f3a11c376398a3157a19b75ed333707bab482d622bff1883e03ebb",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 68194,
+        "triangles": 69202,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1241,7 +1248,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1260,17 +1267,17 @@
     },
     {
       "path": "medium-fi/crest-and-water.png",
-      "hash": "sha256:e9c95d927ef7297226fa5ef5d21f36e23ac822f682dde8fcfc21411c3405d987",
+      "hash": "sha256:b5d955df28be0b2b68e186565eb88a89b1318de32b8b51f900f9bf8c78791e37",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 68201,
+        "triangles": 69209,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1313,7 +1320,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1332,17 +1339,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:37eba4ed0269ea42dec74f4321cc11dab70082f0070254dad034c15524a79dee",
+      "hash": "sha256:288dca5f6ffca6b5acb4fc45d0198539fddf0ee0e21af2350ea455aa5b01a5e7",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:3c389f7017ae0447f8fe9678496c33a72dd2485a9c3f3977cdcdc77463d11b94",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 59763,
+        "triangles": 60770,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1385,7 +1392,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1404,17 +1411,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d3e3db3c35ee2530eec9f3aa418e4b298d1383df0ff9f1afd0be2b6435b8fa4e",
+      "hash": "sha256:fa01bd31910f5d6b1ae8765ed77b51a461e6c746d7dde1eeb62efeab9d3dedd4",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
         "lodHash": "sha256:b19a8ed7fbbd0a43524c17fdc4fba79186f80e01eb6cbf9a283bb41fb2c9b8e4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 60659,
+        "triangles": 61666,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1457,7 +1464,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:51720c66fa24d9944aecc4cc76c3c32358f6e8134361d2ac78909a44d96d137a",
+      "hash": "sha256:403ff329cc05be8b034b701bb5cbc7000a6d5fac8b2cf68a2faa85c8c64303f3",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:74f06d0ec612364a12cad7e8321dfbf0add680af8aa072815338f572f953c036",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:2a2d2d3338d7cc28a83d04b6d9ca13e92d84272f1cff5f1bf75ca8f7adb4a091",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 63189,
+        "triangles": 64197,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1529,7 +1536,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",
@@ -1548,17 +1555,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a843a38cbaa1eec5c55d1c23526dfca63f2670ad78be559e4c04982bd1da3010",
+      "hash": "sha256:a213aa320b5e5de5b38bdfe3a12d806bfd145fc9c3272a79e540403d35e936b8",
       "state": {
         "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
-        "runtimeHash": "sha256:3b27516d233dd78d070c1c91b2496455af3acceb5074b9fbd95c52c275838035",
-        "lodHash": "sha256:8ef86f76e69adcf26f0f7cf72f9adab4de9281ddffbeaf4e7acab5377bdc9533",
+        "runtimeHash": "sha256:43f96f05f55a183306c87db42daf3625e6e01740608956fa9d74d71900c82697",
+        "lodHash": "sha256:59158c0ee6287311a25df802b26f0883d6026f340917c4b28565e605c4814596",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 68201,
+        "triangles": 69209,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ge/ges/dettifoss_waterfall_and_gorge/terrain-review.terrain.json",
@@ -1601,7 +1608,7 @@
           "holes": 0,
           "triangles": 15,
           "shorelineCutouts": true,
-          "bankTriangles": 464
+          "bankTriangles": 1712
         },
         "cameraYaw": -2.94,
         "reflections": "none",

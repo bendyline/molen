@@ -1,4 +1,5 @@
 /** Original complete Christiansborg Palace and connected riding complex. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
@@ -8,6 +9,10 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass'];
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -1005,7 +1010,7 @@ function entries(o, c) {
     }
   }
 }
-export function buildChristiansborgLevel(output, level = 'master') {
+function drawLevel(output, level = 'master') {
   const c = configs[level];
   if (!c) throw Error('Unknown Christiansborg tier ' + level);
   const o = safe(output);
@@ -1016,7 +1021,8 @@ export function buildChristiansborgLevel(output, level = 'master') {
   upperTower(o, c);
   entries(o, c);
 }
-export const buildChristiansborgSkyline = (o) => buildChristiansborgLevel(o, 'skyline'),
-  buildChristiansborgDistrict = (o) => buildChristiansborgLevel(o, 'district'),
-  buildChristiansborgStreet = (o) => buildChristiansborgLevel(o, 'street'),
-  buildChristiansborgCloseup = (o) => buildChristiansborgLevel(o, 'closeup');
+export const buildChristiansborgLevel = layered(drawLevel, { over: LAYERS });
+export const buildChristiansborgSkyline = layered(outward((o) => drawLevel(o, 'skyline'), { grade: -9, maxTriangles: 1000 }), { over: LAYERS }),
+  buildChristiansborgDistrict = layered(outward((o) => drawLevel(o, 'district'), { grade: -9, maxTriangles: 4000 }), { over: LAYERS }),
+  buildChristiansborgStreet = layered(outward((o) => drawLevel(o, 'street'), { grade: -9, maxTriangles: 16000 }), { over: LAYERS }),
+  buildChristiansborgCloseup = layered(outward((o) => drawLevel(o, 'closeup'), { grade: -9, maxTriangles: 64000 }), { over: LAYERS });

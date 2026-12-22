@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sule_pagoda",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sule_pagoda",
-    "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1"
+    "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8"
   },
-  "sourceHash": "sha256:54da54228942adef9d1a51c4bdda8a03063beeb712a042ac20cd4048ee6c2e85",
-  "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:bbc02e12cacba3e2caacf05afd8b97129de57c83ded118ce98f29e503c01bc23",
+  "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
-      "bytes": 74776,
-      "gzipBytes": 24643,
-      "triangles": 889,
-      "cpuBytes": 68516,
-      "gpuBytes": 68516,
+      "hash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
+      "bytes": 80236,
+      "gzipBytes": 25707,
+      "triangles": 959,
+      "cpuBytes": 73976,
+      "gpuBytes": 73976,
       "errorMeters": 2.37,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
-      "bytes": 285724,
-      "gzipBytes": 81967,
-      "triangles": 3562,
-      "cpuBytes": 278340,
-      "gpuBytes": 278340,
+      "hash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
+      "bytes": 291188,
+      "gzipBytes": 83163,
+      "triangles": 3632,
+      "cpuBytes": 283800,
+      "gpuBytes": 283800,
       "errorMeters": 1.05,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ba6088a02f627787b664afe9da6f2a190e5bf50a2908fa4369859ebf32603c41",
-      "bytes": 756912,
-      "gzipBytes": 218223,
-      "triangles": 9656,
-      "cpuBytes": 749496,
-      "gpuBytes": 749496,
+      "hash": "sha256:b26bd9095f7a4e1cb49c7a338f905a0b7c3970026a79816487a0eae5d0455cb0",
+      "bytes": 763620,
+      "gzipBytes": 219459,
+      "triangles": 9742,
+      "cpuBytes": 756204,
+      "gpuBytes": 756204,
       "errorMeters": 0.43,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
-      "bytes": 851208,
-      "gzipBytes": 249744,
-      "triangles": 10840,
-      "cpuBytes": 843792,
-      "gpuBytes": 843792,
+      "hash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
+      "bytes": 857916,
+      "gzipBytes": 250804,
+      "triangles": 10926,
+      "cpuBytes": 850500,
+      "gpuBytes": 850500,
       "errorMeters": 0.16,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:66c27309317a964296646458ccd3e4e5291742ae5661e53c3c9f1aa92cde14c8",
+      "hash": "sha256:3a4b61d8195fae4190467127517ff3a7a0ca4a521e80cf41dbaeeeca9275499a",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:efdb8306442fde7351ff831f13e138fb05bd7849addbaedac1b5de1faedce7b2",
+      "hash": "sha256:aa8f3c8dd86f8fc6b3511beaef7a477dce6c51f5bd43c251ad5b0ab1a9850f76",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7ab33ea1807c70cc92fddba29ba992c46e54a8a22f6302867c6489531465b1ec",
+      "hash": "sha256:93c9842db93aa73b0809648f66a4c801d62eda2bb667a97c8660d71435c523e5",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7e1137bfe9664f3fa44912b1bab65341821fd910a506e1a712cfe58d2a03bb44",
+      "hash": "sha256:01ba8bcccabf75c722a97be2433a15334d5cadcb763344ef33ce92a78c04c7bf",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0397d62aeeae35c094ee4a699bc1aa2e926f4687af02daebc0f9c0e3eb4d78c5",
+      "hash": "sha256:998561c0ca917e3406cb3102496dd54ad6223e33d6f9f9c21e0a5fc89827445e",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d3715d2b7d7ca508936474d6fd763de3c52a3fa6b574ff6e45e2d13e0970686e",
+      "hash": "sha256:3cdaba8b9eb984ea31fd0114ae9ffbb3b67e0bac3a1e01178ef50fd4c5b7c416",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f5b0830d57f18f03bbc495c55724fab677673e9b0e3cd7901d8d64cb9f2af7b2",
+      "hash": "sha256:c46807c5170ded871bec8108d4b6f26e66607f340dd733957b1ddff60dff647d",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4f22aad3b7e3e494f127142f45228d50566b5c2ac117dc64de38641f812bb218",
+      "hash": "sha256:d3a0105d5d093fb5ba91826653d0290f6628d61fc7d88665b709c4df4cb84597",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:95d537da0a356428a65e63671ec52953ba9622b34e5ccff663f9f849537c82cf",
+      "hash": "sha256:c4a0f72b3bc154fb5724412cd2bf376e2f7ace37b02324863de4cad195d5e113",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:43f5b62cc19b0fabf6beb602434f2ddd07e66b453a61d19a591b5774f0de2b39",
+      "hash": "sha256:10a7f9bb60e4bf7baf76375272ecbae10ee4060944d10938e743a9b4d7df972b",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4a42a068204fb7286a62e06b404e9eecae8d8d34b2222a1f2101db1058c1b4c3",
+      "hash": "sha256:eadd833caf0ece48c2f0e1ed84e188fddcb663d72022fe76ef22b99f07684aae",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:89ecef961d127e73cd3fd142e000fc12c578e54f0920638658b910ab25db6e2a",
+      "hash": "sha256:bded08f59aeb50afcef77597cf83252dc92f2101cba00039d44517502467170a",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2f5e926f21b0bb15db1cfc913fd3a70cf966bf86abadf0bb2e48d34ae8908d2b",
+      "hash": "sha256:6ac7df69153f3fdcd9a3770c63c9af2d1feced13eee4a367efaf6342c86e70ab",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33659,
+        "triangles": 33729,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/octagonal-stupa-and-hti.png",
-      "hash": "sha256:5ca4aef0619c43561c1e7bd0be16d3ec96bcaaaf6fef2d2d7324071dfc1447e5",
+      "hash": "sha256:2ce15522607c7144e9e4dd394adc72af267139928e4512b9bb63b20ae0aea57f",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-worship-hall-and-gilded-terraces.png",
-      "hash": "sha256:b8d89babb492f60097b8dcc01b548a18d0df38d6dfcfebe72ab6450c2001a387",
+      "hash": "sha256:ae32f731cedf7b309af3412aacd8af965be401258aa1758962353e2ddee3840b",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-cardinal-worship-halls.png",
-      "hash": "sha256:9964116d3d5a0593b8258adff5ac9436ff59ecdb5068a2d27a69dc4430a601f8",
+      "hash": "sha256:f413a522df807777d698d5444b08f86decf14d4d38a24a8f26421b22f855c464",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sule-pagoda-and-precinct.png",
-      "hash": "sha256:97255dc10acf8244cf71c88ae7d920191e402570cfa97026a2f824f0f9398fd8",
+      "hash": "sha256:04f31465ccc9e83b4c5dc6eeee195ea851a1fcbb67a18b7e1fc9725a3df04b96",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sule-pagoda-skyline.png",
-      "hash": "sha256:1db836dbcda0629cc3d1e0eeb48f85c15f0f2f9c9475d5b65fd0bfbd8f5a21eb",
+      "hash": "sha256:348ca0a8d1deda29b61db11ef3f7a02604dfcd52be09ff05cf3e93a239e1833b",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sule-pagoda-district.png",
-      "hash": "sha256:f61720eff3f9fde7f60f561e4d01c2cb686965e4c7ca458ad72b2135b85131a5",
+      "hash": "sha256:55f18a3e68e0ca55c464a8ded2379978e4cd413d507a0decc66e4d17a0cea853",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sule-pagoda-street.png",
-      "hash": "sha256:997d483529eb7ca07350a1e57a4d89c69c048ab827a96dc32af58298a95b81b2",
+      "hash": "sha256:dd8dbbe87f57550811ef87818bb4d2124cef0576794efb3e494a7e7b015aaa69",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:ba6088a02f627787b664afe9da6f2a190e5bf50a2908fa4369859ebf32603c41",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b26bd9095f7a4e1cb49c7a338f905a0b7c3970026a79816487a0eae5d0455cb0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48666,
+        "triangles": 48752,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sule-pagoda-closeup.png",
-      "hash": "sha256:05a2c835f0844eef21bdfe8817d567537a97480420f6dbe76965506bebf9cc52",
+      "hash": "sha256:7bfa1eceb8821a5fdaa157be0640e79f8c45ce0dc92218f2f00b1e3a0eca3815",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:873fb3176e1ad6ecbbedd660bfdfebd2ca13e1c2af9ca18dc1f62d8bfbb34d03",
+      "hash": "sha256:e7799448210b3f06c4fd9b2e15d8ae8a2118581401586f2516ae85255f2eeb67",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:1e989957a6cf3f37cf48b418bbab843cfcde4cfe085b80d9158f110bc8210d1c",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:1c1bbac0efc2be1224926875cb4b24bf659d3d3a261e6cb14c75cff602ba451f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39899,
+        "triangles": 39969,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d3715d2b7d7ca508936474d6fd763de3c52a3fa6b574ff6e45e2d13e0970686e",
+      "hash": "sha256:3cdaba8b9eb984ea31fd0114ae9ffbb3b67e0bac3a1e01178ef50fd4c5b7c416",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:6bf31436a04b967dce6e392f5692d390350b86cac14fab846272c21ce9bafca2",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:6435154a642e7df91196d6d8a82c76d709cb6756586e46c2307c341397450e04",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42572,
+        "triangles": 42642,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3ac2cf6e9aca2cb33dd34814a0ced1a80c48559732d9cddc9c56527c37354bc7",
+      "hash": "sha256:dc2269375b5808a88250c4d1ad5b9a5688242d73c1d1af2ec156f4dd45331da6",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:ba6088a02f627787b664afe9da6f2a190e5bf50a2908fa4369859ebf32603c41",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b26bd9095f7a4e1cb49c7a338f905a0b7c3970026a79816487a0eae5d0455cb0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48666,
+        "triangles": 48752,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c3db9bd04bc3c183e5388a8278d9b665b7371ce9b15bb08d147b9c9d3c015a59",
+      "hash": "sha256:0ba5d26ff0bec5628584c3f8ca1073d6f047ea7bcbb2afd46da2ce2d27e8d3f9",
       "state": {
         "assetId": "molen.worldgen.structure.sule_pagoda",
-        "runtimeHash": "sha256:a899dfa2cd49f99de59c8277005a86016ec92b2c686b9f9e6100418bafd47db1",
-        "lodHash": "sha256:f273651dfdb8b4a14e53db5b161cc016687a8682c5ce0487b9f01bd2f568ae08",
+        "runtimeHash": "sha256:797364354cf4bc91ccc58a716f09cb2294c76e60ca11dccc467d76616da799c8",
+        "lodHash": "sha256:b54a3582a02e2a182e6f0dedcd4fe4fac08e44a331c71e324b8616830a2ac783",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49850,
+        "triangles": 49936,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w4/w4u/sule_pagoda/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

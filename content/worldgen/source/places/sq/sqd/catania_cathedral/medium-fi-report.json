@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.catania_cathedral",
-  "sourceHash": "sha256:33a8a2fedb6866ba01ca03160f5f13bb5ff2911b2f5f817494b209510603ac7e",
-  "runtimeHash": "sha256:c3ae805be46f90afd446ce95d7307c99d716f525e40b8720bd798ca2cdf99897",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.catania_cathedral",
+    "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a"
+  },
+  "sourceHash": "sha256:6b734f98b1181353f25d07207e3587511c4523edeed535a713f0b2886a9572bb",
+  "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0d48783a4f0f72e1ed86af5b06527b4af5212597e09bce297d7559c31096acf1",
-      "bytes": 97640,
-      "gzipBytes": 18448,
-      "triangles": 941,
-      "cpuBytes": 96224,
-      "gpuBytes": 96224,
+      "hash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
+      "bytes": 98324,
+      "gzipBytes": 18695,
+      "triangles": 947,
+      "cpuBytes": 96908,
+      "gpuBytes": 96908,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:447eba1e0a98ebf25dd4bc1ac2d92ca1cd0ed920527183e8625bd970e84900d4",
-      "bytes": 383092,
-      "gzipBytes": 107573,
-      "triangles": 3932,
-      "cpuBytes": 374668,
-      "gpuBytes": 374668,
+      "hash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
+      "bytes": 383776,
+      "gzipBytes": 107843,
+      "triangles": 3938,
+      "cpuBytes": 375352,
+      "gpuBytes": 375352,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b9260f1a7a3b83ad26995c83b2e71561e26a7f35c99747051576fef391415aac",
-      "bytes": 1171176,
-      "gzipBytes": 321512,
-      "triangles": 12523,
-      "cpuBytes": 1162704,
-      "gpuBytes": 1162704,
+      "hash": "sha256:c8e5bcc59052695546e89f908abb29fd1ae68af608d1a6ca4dc8b24e1cfc8882",
+      "bytes": 1171860,
+      "gzipBytes": 321767,
+      "triangles": 12529,
+      "cpuBytes": 1163388,
+      "gpuBytes": 1163388,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c0a9b8a8736c60d39fbbba3753b94f53a53be4d9124cabc5911e25d7ff4d8c14",
-      "bytes": 1357100,
-      "gzipBytes": 377535,
-      "triangles": 14403,
-      "cpuBytes": 1348620,
-      "gpuBytes": 1348620,
+      "hash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
+      "bytes": 1357784,
+      "gzipBytes": 377858,
+      "triangles": 14409,
+      "cpuBytes": 1349304,
+      "gpuBytes": 1349304,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0518d4f29a1fdfc43b38551fb7b578a96835b592b6961530e295f7c3c1e88ed2",
+      "hash": "sha256:6a9852636d03150dd86f17e8e5e94ae1f93da92a8c7d2c09abe32ea1d939d4af",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5d1525f8f63a118ffeeb60ce9740f7633b8ee3d8df62d653fff62ce740badb82",
+      "hash": "sha256:470cf974e54b9352cd034198b90872a0dcf95620c0f52318362afdc3fcfc46b8",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ef2da98b1de89e5c32776b29da38808d84c9fa1425f6b1fd22ffdb789d114367",
+      "hash": "sha256:340d618eb4fa36c19481c13dac83da3f3b8d4bd8ac70ac3eef89663e04d48158",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a3a782b4e517ae8d0f4bc6aa5948677af09de48bdeeddfaca02d1561a0d5e151",
+      "hash": "sha256:080dae60d92d0eb31a755e6ea668ce8bdb2e585e9ca99f1d056b4273cfa75d5a",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d7f904799ef64773e0f9091e1217aaff66a4430117b6b9a7dfb1878710c80e1e",
+      "hash": "sha256:9379c8ad0d52eefb91c5e713f668969aff517d2120ba12a28d81eecbc06f8052",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8806137d8a3378998e609e8a3487e696bb49c42910814cc1480f35174f157d9c",
+      "hash": "sha256:d22a0e810c3552c0d6713a28ecd8fe6e88d2aac50e53f2b2ff8662156150c41e",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:fe416bef03153885ef07066dd59bbcfd6cb591035a163c45284ecaaa51b6937a",
+      "hash": "sha256:3c3faebb0ddb4380267bccae8447bd735c4591e2f7c6e319b860b0a45362ff66",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:648fcccf480c2d756d54596c41b910e5fcec18434036e06c48c0a0cfa683dd35",
+      "hash": "sha256:86309bf1e8785dc3e2c6e08aba692f6c35c86c73fb055461bdb567b156559ff7",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -404,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:422f8de8d668869c5dd7a69372daac69a704a23f834d52e65676c83503ff1913",
+      "hash": "sha256:0b529d60ebc0467aae97419a5bd1c788243d4bbe3bfdbcd94f801a5623880c26",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -444,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:62d450d7c43f082a1c5712addd6998f5201c6ab61b513ab8cf80e84870fb5cf8",
+      "hash": "sha256:5aed4c6b03c96792547a4134058d50bd71771b00c11a0d1a7455c794aab922b9",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -484,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4acf2d2533decbef46695de0d737925bddb9bdc191ea473eb914cd10703b415c",
+      "hash": "sha256:e006cf7aada08e4753d954238741e88a0fd57868e45094f96bdeda054fe164ff",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -524,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7fcc516a6915c6752d68568125fec01d8393151058c5b455feba5c2796c1183a",
+      "hash": "sha256:090829d2910ea99db796a0db61853df84700e57487e5ee00ff5bec765f58049c",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -564,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:44d2659337893e32ec9c5039282d89ba7518813a9135f5e8f2dd7f9ee294272b",
+      "hash": "sha256:063b91f0e4c070d47e1d1ba58bc277ae6f35fd047aeded922cd697b750c9ba57",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21743,
+        "triangles": 21749,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-baroque-front-and-portals.png",
-      "hash": "sha256:9be4009d76c3a32a746105e07e85ccf08f921c5f38162d4b0d079bfaf56298ab",
+      "hash": "sha256:0d5ce0a85964d7151e863f3570476464dd1a89218688f1231727b618ba2d59b4",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-nave-and-bell-tower.png",
-      "hash": "sha256:10c9b40efeea44282e6ec4ebb9f88866c17236b80fb2038a3a4ee919fcddcd73",
+      "hash": "sha256:1b0158bff3c8b646b8d9aad2d096016afa0da365978416a871bc654eed760cf3",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-dome-drum-and-lantern.png",
-      "hash": "sha256:755ce169c514f9eb0921fdf43d699c513b4ebc48ccf30b8d275219d9870ab1b0",
+      "hash": "sha256:ad4d5cb524c00e386266c9b7592af738fe3b4765946bec6ffbf2810965d64e5b",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45069,
+        "triangles": 45075,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bell-arches-clock-and-small-cap.png",
-      "hash": "sha256:24ab7c3803070c40be607de10a7544edf5e46bb4f1b6d689866aedbba63c7c5d",
+      "hash": "sha256:6c4f39902215c76275e9ada084c91da06c41869159ad61a9eec06a393c1c619d",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-medieval-lava-apses.png",
-      "hash": "sha256:76b66b5e9615ca62dc3459f81b8584c9faa314e146bea4f65fac5d68999c5a24",
+      "hash": "sha256:a9d680f1171020b4c1cff54610ea2fb48d4726fd5f1b5b31da38dc03589278ee",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:be7e1399004c19bb5950200955d4cc5748eb843b13f948005617b105671576ca",
+      "hash": "sha256:9607ce8d4b13e42ce5851c6bc551c39cd81563103d463a919b6b6668e126a961",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -844,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-catania-skyline.png",
-      "hash": "sha256:bfdc0b2fc4b79a8bc211012e2794b5f25a55e66fc1deb7e6633cec01aaed2b3b",
+      "hash": "sha256:7670d8c8ee81458c3a1eed42e9ffc6c1d13f6df744d38fd9142b5c18d3f6c838",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-catania-district.png",
-      "hash": "sha256:b7e9a2419de2639c3b8bdf6790c0cb22014cb808b215dd1d33fbbc1743c732dc",
+      "hash": "sha256:a7cad29fc1391e1e701f49950e6993fb8f3b2ebe370438566fbde4bb14bd7125",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-catania-street.png",
-      "hash": "sha256:07488c2bb87e348e6a6e29c793228360641139e68d492516d3937345864b64df",
+      "hash": "sha256:720700b84205c79554e6c51f4e356d35463a1cd596cc0ab148fbb90d73fc4436",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:c8e5bcc59052695546e89f908abb29fd1ae68af608d1a6ca4dc8b24e1cfc8882",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43195,
+        "triangles": 43201,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-catania-closeup.png",
-      "hash": "sha256:f5fd447ea1e83af4e367820bd5110d5827a7baf0ddf2149e22a57692c7249496",
+      "hash": "sha256:3c1c1d3b05bea25828dad35f252dad14e89280b4ab14ba57101cf434ffb56914",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -1004,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:896e37122de1a0c1c9a9cd0e0478416b453d5844102bac7ebe5d3bb67d431f07",
+      "hash": "sha256:dc2c686b45475bd7357c96acec88d1104b8e4a8fded23ae8d155bd5a31d84c30",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:27fa96eee898bc8accd3efca5fdf6763d00760d6d71459be8d3dc08940b4668d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31613,
+        "triangles": 31619,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8806137d8a3378998e609e8a3487e696bb49c42910814cc1480f35174f157d9c",
+      "hash": "sha256:d22a0e810c3552c0d6713a28ecd8fe6e88d2aac50e53f2b2ff8662156150c41e",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:511e767bfd4b2723538c1aab815595b63d934fbfb4e3b9f5316f458406e4f94c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34604,
+        "triangles": 34610,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b9b1a70456202ed5463dccff1be2feefc9bf1d5cec5dbb7c96147d66c918e984",
+      "hash": "sha256:391a7edf6a4ba2038bfa003eff33bb8a8a4f2d1b05d8b62a41c7ca132472ebe4",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:c8e5bcc59052695546e89f908abb29fd1ae68af608d1a6ca4dc8b24e1cfc8882",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43195,
+        "triangles": 43201,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:478c1252faf6be1df7441c0f536b99225e7e0406912249e66aeb04f0f8c2fc51",
+      "hash": "sha256:c82ea43f1226df825ae3c058272bf9a7f7bde8a6b1350eb7b691d51526e45912",
       "state": {
+        "assetId": "molen.worldgen.structure.catania_cathedral",
+        "runtimeHash": "sha256:df782fc9d838302e6a2392a3949f9edca319d7d73747e546cd71e218d6f3048a",
+        "lodHash": "sha256:80718eeb74b98458bf34b93d4c002777d54896a1c72660af3e30fb89913b9454",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 45075,
+        "triangles": 45081,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/catania_cathedral/terrain-review.terrain.json",
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 2,
+        "reviewCenter": [
+          -0.9671,
+          27.6821,
+          -0.9089
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

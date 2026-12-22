@@ -12,6 +12,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -644,10 +645,10 @@ function build(out, lod) {
   roof(out, lod);
   westPorch(out, lod);
 }
-export const otowaSkyline = (out) => build(out, 0);
-export const otowaDistrict = (out) => build(out, 1);
-export const otowaStreet = (out) => build(out, 2);
-export const otowaCloseup = (out) => build(out, 3);
+export const otowaSkyline = outward((out) => build(out, 0));
+export const otowaDistrict = outward((out) => build(out, 1));
+export const otowaStreet = outward((out) => build(out, 2));
+export const otowaCloseup = outward((out) => build(out, 3));
 const recipe = 'hatoyama-hall-model.mjs';
 const camera = [-36, 19, 42],
   lookAt = [-1.1, 5.5, 0.6];

@@ -5,6 +5,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   sand: { graph: 'concrete_plain', slot: 'wall', roughness: 0.91, metallic: 0 },
@@ -37,6 +38,32 @@ function profile(out, slot, rings, segments, color) {
       );
     }
   }
+}
+/** The low cone that closes a round profile at its top, up to the mast. */
+function cap(out, slot, [radius, low], high, segments, color) {
+  for (let j = 0; j < segments; j++) {
+    const corners = [
+      point(radius, low, (j * tau) / segments),
+      point(radius, low, ((j + 1) * tau) / segments),
+      [0, high, 0],
+    ];
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      corners,
+      normalFor(...corners),
+      [
+        [0, 0],
+        [1, 0],
+        [0.5, 1],
+      ],
+      color,
+    );
+  }
+}
+function ceiling(out, slot, [radius, y], segments, color) {
+  const rim = Array.from({ length: segments }, (_, j) => point(radius, y, (-j * tau) / segments));
+  out.addConvexPolygon(slot, 'palette:#ffffff', rim, [0, -1, 0], ([x, , z]) => [x, z], color);
 }
 function foldedButtress(out, angle) {
   const p = (r, y, shift = 0) => point(r, y, angle + shift);
@@ -72,15 +99,33 @@ function crown(out, n) {
     n,
     terracotta,
   );
+  cap(out, 'sand', [1.92, 40.09], 40.24, n, terracotta);
+  // The vessel is open all round between its posts: its floor, its ceiling and the posts' own backs.
+  cap(out, 'sand', [4.27, 34.72], 34.72, n, pale);
+  ceiling(out, 'sand', [4.4, 37.54], n, pale);
   for (let i = 0; i < 12; i++) {
     const a = (i * tau) / 12;
     const b = a + 0.29;
-    face(
-      out,
-      'sand',
-      [point(4.28, 34.75, a), point(4.28, 34.75, b), point(4.52, 37.54, b), point(4.52, 37.54, a)],
-      pale,
-    );
+    const corner = (angle, inner, high) =>
+      point((high ? 4.52 : 4.28) - (inner ? 0.14 : 0), high ? 37.54 : 34.75, angle);
+    const post = [
+      [a, b, false, false],
+      [b, b, false, true],
+      [b, a, true, true],
+      [a, a, true, false],
+    ];
+    for (const [from, to, fromInner, toInner] of post)
+      face(
+        out,
+        'sand',
+        [
+          corner(from, fromInner, false),
+          corner(to, toInner, false),
+          corner(to, toInner, true),
+          corner(from, fromInner, true),
+        ],
+        pale,
+      );
   }
   profile(
     out,
@@ -88,7 +133,7 @@ function crown(out, n) {
     [
       [4.5, 37.51],
       [4.5, 37.74],
-      [4.22, 37.82],
+      [4.12, 37.82],
     ],
     n,
     gold,
@@ -165,6 +210,6 @@ function monument(out, tier) {
   }
   crown(out, segments);
 }
-export const buildMaster = (out) => monument(out, 'master');
-export const buildDistrict = (out) => monument(out, 'district');
-export const buildSkyline = (out) => monument(out, 'skyline');
+export const buildMaster = outward((out) => monument(out, 'master'), { ground: ['sand'] });
+export const buildDistrict = outward((out) => monument(out, 'district'), { ground: ['sand'] });
+export const buildSkyline = outward((out) => monument(out, 'skyline'), { ground: ['sand'], maxTriangles: 1000 });

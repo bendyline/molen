@@ -12,6 +12,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_drywall', roughness: 0.96 },
@@ -189,6 +190,25 @@ function church(out, part, detail) {
   for (const [outline, ...holes] of roof.cuts)
     if (!out.addCap(slot, 'metric:uv', outline, holes, lift, [0, 1, 0], (p) => p, color))
       throw new Error('Ananuri church roof cap is empty');
+  // The end walls rise to the roof: the part of each wall between its top and the two slopes.
+  const walls = outwardRing(ring);
+  for (const [i, p] of walls.entries()) {
+    const q = walls[(i + 1) % walls.length];
+    const cross = roof.axis ? part.cross : part.axis;
+    const [a, b] = [p, q].map(
+      (v) => (v[0] - center[0]) * cross[0] + (v[1] - center[1]) * cross[1] - roof.mid,
+    );
+    const stops = a * b < 0 ? [0, a / (a - b), 1] : [0, 1];
+    const at = (t, low) => {
+      const v = p.map((x, k) => x + (q[k] - x) * t);
+      return [v[0], low ? top : Math.max(top, lift(v)), v[1]];
+    };
+    for (let j = 1; j < stops.length; j++) {
+      const [t, u] = [stops[j - 1], stops[j]];
+      if (at(u)[1] - top > 0.01) tri(out, 'chapel', at(t, true), at(u, true), at(u), C.chapel);
+      if (at(t)[1] - top > 0.01) tri(out, 'chapel', at(t, true), at(u), at(t), C.chapel);
+    }
+  }
   if (part.tone === 'silver') {
     const front = ring[2].map((v, i) => (v + ring[3][i]) * 0.5);
     gableRoof(out, slot, center, front, 8.7, top + 0.45, top + 4.36, color, {
@@ -301,8 +321,8 @@ function build(output, detail) {
   for (const p of site.churches) church(out, p, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -11 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -11 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -11 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -11 });
 export const buildMaster = buildCloseup;

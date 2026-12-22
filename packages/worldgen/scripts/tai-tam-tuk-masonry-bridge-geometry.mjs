@@ -7,6 +7,7 @@ import {
   surface,
   up,
 } from './montreal-museum-pavilion-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_ashlar', 0.95),
@@ -257,7 +258,11 @@ function draw(out, lod, dims, grade) {
 }
 
 export function createTaiTamTukMasonryBridge(url, config) {
-  const bridge = pavilion(url, { ...config, surfaces }, draw);
+  const bridge = pavilion(
+    url,
+    { ...config, surfaces },
+    outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
+  );
   bridge.model.category = 'bridge';
   bridge.model.mediumFiContext.scale = config.scale;
   bridge.model.sourceLicense =

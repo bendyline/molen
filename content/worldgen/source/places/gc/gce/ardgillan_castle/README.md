@@ -14,4 +14,4 @@ Roof heights, proportions of minor rear openings and the exact grey render finis
 
 The conservatory uses its named footprint and the original photograph. Minor glazing divisions and the foundation bench are estimated.
 
-Build: `node content/worldgen/source/places/gc/gce/ardgillan_castle/models/generate-ardgillan-castle.mjs`. Add `--check` to verify exact regeneration. 9039 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gce/ardgillan_castle/models/generate-ardgillan-castle.mjs`. Add `--check` to verify exact regeneration. 9725 triangles; 7 materials; no embedded photographs.

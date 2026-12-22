@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-    "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935"
+    "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac"
   },
-  "sourceHash": "sha256:bf8e53312ade8b34c9978fe641e4c214610d022648f13a45f4ca792fd9735200",
-  "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:8b9e8f9ab308bdd20f6363f6aa2bbfee83434fbd40f5945767110bab8007da71",
+  "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
-      "bytes": 57676,
-      "gzipBytes": 13861,
-      "triangles": 693,
-      "cpuBytes": 50460,
-      "gpuBytes": 50460,
+      "hash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
+      "bytes": 67076,
+      "gzipBytes": 15937,
+      "triangles": 844,
+      "cpuBytes": 59856,
+      "gpuBytes": 59856,
       "errorMeters": 0.89,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
-      "bytes": 276532,
-      "gzipBytes": 65339,
-      "triangles": 3596,
-      "cpuBytes": 269260,
-      "gpuBytes": 269260,
+      "hash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
+      "bytes": 302184,
+      "gzipBytes": 71442,
+      "triangles": 4000,
+      "cpuBytes": 294904,
+      "gpuBytes": 294904,
       "errorMeters": 0.45,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3504f401624ce69a478a54e3cec2d7a18f5d11bcb6bbe572e0f1ea9e3d5c928f",
-      "bytes": 765132,
-      "gzipBytes": 184658,
-      "triangles": 10424,
-      "cpuBytes": 757816,
-      "gpuBytes": 757816,
+      "hash": "sha256:a221242d1956337fb32e316d3c98901755f9f5532b0e4eef3d94df16d3a5857c",
+      "bytes": 874560,
+      "gzipBytes": 226311,
+      "triangles": 12311,
+      "cpuBytes": 867236,
+      "gpuBytes": 867236,
       "errorMeters": 0.14,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
-      "bytes": 885568,
-      "gzipBytes": 205302,
-      "triangles": 11968,
-      "cpuBytes": 878248,
-      "gpuBytes": 878248,
+      "hash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
+      "bytes": 1020116,
+      "gzipBytes": 256677,
+      "triangles": 14177,
+      "cpuBytes": 1012784,
+      "gpuBytes": 1012784,
       "errorMeters": 0.057,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8d3e114e6fdb609f8e8fae10c82e4fe1675b3df7d570526353af1e37c8ac884a",
+      "hash": "sha256:dd432619ff4f5f759298ec640a31532b11032f2a68934d4374309d53e722d086",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:53deb979adc8326a9692ace506c261f24cd5c8f658ee7c2e06df87a6a1ad3016",
+      "hash": "sha256:02603268f17d8c745ee399cc15b6e444fb958a8b823730cbaf2c5af716efad47",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ff5f952fb9b589a53ae35fc80605b6341dd3d4d471db377ce20764d9dfb65604",
+      "hash": "sha256:bee6993defbc53272c71d88bdfd528eb73fb8289cffacd61a87686f3b67a1101",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7d4bbc9620fc11f23296c5fc3f92ffe6a9d7f717ac6490a6f2c03509a432373b",
+      "hash": "sha256:e249be935dccfcef46e135b7f309eae4e80242362f5cff10ba98dad1192ee76f",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:07749ffefc6a548dcb64c4d4bcf6e9ebed0083fe3fb7a8d8d672cd7583aa253a",
+      "hash": "sha256:532252cb40c9963a977b92663001e76a72f12a68b7c88820fa4280e9b10c50ed",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e25955fee1e337ce3e2938d5d8738a9dbfe66014b5c2dcfe27dccccf74b6734b",
+      "hash": "sha256:1cf701f4726296eeaa34248cc0889e8d8be592456ab30d9f1262807d3253e2f1",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b625c285aef6bee521fd4ea13a6637f78df2dab84c37c51841141ebec36d5ea0",
+      "hash": "sha256:25be00b6d38c2db9ccec8b4dc38fc3c3821e4292b143b6b21cc4f97b1d8288f3",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5464a6d043e3e61eff980d3e09b63a578e52677951bf11968be82c8d3a6a25e2",
+      "hash": "sha256:1a16f6497e4b7c3a4bb2297c11f8d6fbcdc55b3b4bca16ce3bc8c4b185d46567",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2701ad2ea3c16a5c9684ececa97b2747e0009d0e1e7d4c82646c6261f0f31c36",
+      "hash": "sha256:242bd5c7b3b297c2f548e269cf862a388e9e0dd967f0cc4d51763c287a9a58d8",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:423189a9adc13250968e8eef0fbaa063873762170e0acedf372020ba0c2bc1a6",
+      "hash": "sha256:51ada4c79fb820dca5b53a88484c885b9ec65efe1b3bee082151e8609277a03c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d9359a0d7b883e1a55340e7ada7502e042a0f99f9dec9d592299a4ca88a5ccfe",
+      "hash": "sha256:df738c50195478a529522abb113598b65c79e28349f3e5caf0d545a615e3beef",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d0363f803b8afd5eb50591cfecdcea7aec8971c8cc2e507c177b75901780d267",
+      "hash": "sha256:8609d2a45cbe397d055182ebad35eb1ea149a9e5c3a9ec8eaf550ac98ce7ce49",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2fe546e65eca5a1bd7909860eb1c55eeb8ee5f59722641db7c75bdd9080ad8c9",
+      "hash": "sha256:432a4555ac920b09a190f9b50f2eb937c5c2b682ed6accbc1822dd161b961e3f",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33463,
+        "triangles": 33614,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-triple-portal-and-spire.png",
-      "hash": "sha256:ebbee8fe4648a41f132caf40d29b4cacc5ca6aec4ce5ef5cf9d1cde7cc1d6eee",
+      "hash": "sha256:ab7935ae41bbe8c2602fe327e100420692a6e6c4d6df7a60b77d2dc45efb92bb",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/urdaneta-north-elevation.png",
-      "hash": "sha256:1d7f4a9b3bc7397c273bc93177f1902a23437f3e5f27a994ac877f0d445c0b59",
+      "hash": "sha256:3898d4e3cd62db59b4a17b8c371767f06cf4e139749f9785c3666406f519449e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bell-stage-and-steeple-detail.png",
-      "hash": "sha256:da58a9afb65c3168a7d10b914925c0447878d8793239fce8869680ea00ac9044",
+      "hash": "sha256:a5768e273615725f089acc4cf8f51419b19964a1a569170ff89e7cd3b6294b43",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nave-roofs-and-rear.png",
-      "hash": "sha256:bc4b6edb5c26a48b95086e48039bd2ec64e3378cb18d7697b2bc2184e9a72ffd",
+      "hash": "sha256:21036741fcd85f87d8e5fa59c712d86c3dd17b6f251d3a703a837948e47044eb",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santa-capilla-skyline.png",
-      "hash": "sha256:0c1e9027bb6321e7a879cd7cab86f3f3d57eb1b81aaf42f261b3e8f1cd2929c1",
+      "hash": "sha256:b006add2d0f53ec34228ac9cd5a27e9d6a08a287c58726823fa920c70e45fec7",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santa-capilla-district.png",
-      "hash": "sha256:1f27d46698e3eb71b3c9d29801c3a26c7162500072f73eb884567896200194ff",
+      "hash": "sha256:a0f58c757faccfb63d25e00afcbaaaf822cea2e02037b1b032e510f95968eee9",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santa-capilla-street.png",
-      "hash": "sha256:8da49b7af1ba6838d85a4e3102eef5130c8dbcee13d7b495c5a5205dc0030d56",
+      "hash": "sha256:6edaf08a6413467214880886dc2fad2aa9f08e64e8e51e181d243f9874255441",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:3504f401624ce69a478a54e3cec2d7a18f5d11bcb6bbe572e0f1ea9e3d5c928f",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:a221242d1956337fb32e316d3c98901755f9f5532b0e4eef3d94df16d3a5857c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49434,
+        "triangles": 51321,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/santa-capilla-closeup.png",
-      "hash": "sha256:3c7ea2b77a4e6056f83e2f3da5f8708c4045a8533d9aae0cd8d640d6b1ea9c7e",
+      "hash": "sha256:22777b2204055828c99d079322f1d394e63c1007cbe943b6969a0fcf8cd799ea",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:71539db098ba9d29e7e7f3d0c6f19b4197859080f585563a9ccf961e60775f90",
+      "hash": "sha256:6cc7d4b1e44b8a0262a503e6f1ffbb4782cee78942a3a0a68355d9ff798c448c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:5bad0b198d9ee44b056f991935d63c56b38fca9f703b486c78e88e8e67c49f0a",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aefeddc6e8b6275bc68e67a7b0ea73f42420c4aa847acad6dc56c8967818de59",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39703,
+        "triangles": 39854,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e25955fee1e337ce3e2938d5d8738a9dbfe66014b5c2dcfe27dccccf74b6734b",
+      "hash": "sha256:1cf701f4726296eeaa34248cc0889e8d8be592456ab30d9f1262807d3253e2f1",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:ed03db2d1420d33c962ce85ca1f43761b0ea7c9b899058b3b866a8ed25191f72",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:aa1dd435a7d3f0d0202a9f0b80330e2a491472c405cd5f02acf6f8446181143c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42606,
+        "triangles": 43010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5d709aa88790f01631f051d50a4fc66fc668544e1d3541bd2db6bb4720eaee7b",
+      "hash": "sha256:99b16e468b67a4a89e73f554bf579bb1166282d35f78e328c5987225cb77e150",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:3504f401624ce69a478a54e3cec2d7a18f5d11bcb6bbe572e0f1ea9e3d5c928f",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:a221242d1956337fb32e316d3c98901755f9f5532b0e4eef3d94df16d3a5857c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49434,
+        "triangles": 51321,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ea67aa79ed0be6e58a07acfede2f1104f5509b970d54d47f29f205d171e1f68f",
+      "hash": "sha256:c25d4318bfd9ff6f2c7e8fd479f1f08f36f1f3fe2d96668bda7eed2936415afb",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_santa_capilla",
-        "runtimeHash": "sha256:77a0d4a42c7e44f4c7220b5601f12412c43b9b8cb0a9cbb152440f9b9b510935",
-        "lodHash": "sha256:c31e67cf691b56e93bd9c51beab9ae760d8b5775fe5c074111bb8d9b2fb5f1eb",
+        "runtimeHash": "sha256:b9eb0328938d7549d3fb1d4d676d50a52ee527bb5eef6c049b4eda276ad93fac",
+        "lodHash": "sha256:8156cbad8169493a1ddaf03c074b37caa943ca4e990acc7e6ea0c9147df7d8ae",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 50978,
+        "triangles": 53187,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.57,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

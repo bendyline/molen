@@ -17,6 +17,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   wall: surface('wall', 'stone_sandstone_raw'),
@@ -688,7 +689,7 @@ const temple = pavilion(
       { name: 'shrine-and-porch-roofs', position: [-42, 33, -53], lookAt: [15, 19, 0] },
     ],
   },
-  draw,
+  outward(draw, { grade: -19, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 
 export const { skyline, district, street, closeup } = temple;

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/sr/sr6/castel_nuovo/';
 const read = (n) => JSON.parse(readFileSync(new URL(root + n, import.meta.url)));
@@ -254,6 +255,24 @@ function arcade(
     [0, 1, 0],
   );
 }
+/** One dark pane in each arch of an arcade, following its curve. */
+function loggiaPanes(o, length, bays, span, bottom, spring, rise, z, outward) {
+  for (let j = 0; j < bays; j++) {
+    const mid = ((j + 0.5) / bays - 0.5) * length;
+    const curve = Array.from({ length: 7 }, (_, i) => [
+      mid + (i / 6 - 0.5) * span,
+      spring + rise * Math.sin((Math.PI * i) / 6),
+      z,
+    ]);
+    face(
+      o,
+      [[mid - span / 2, bottom, z], [mid + span / 2, bottom, z], ...curve.reverse()],
+      'recess',
+      'glass',
+      [0, 0, outward],
+    );
+  }
+}
 function pane(o, x, y, z, w, h, d, pointed = false, outward) {
   const p = pointed
     ? [
@@ -384,7 +403,11 @@ function wall(o, a, b, inner, d) {
       return sum + ((a[1] + b[1]) / 2 > 25 ? Math.hypot(b[0] - a[0], b[1] - a[1]) : 0);
     }, 0);
     const bays = Math.round((c.exteriorGalleryBays * length) / galleryLength);
-    arcade(q, length, 0.8, 25, 29.5, bays, length / bays - 0.65, 27, 1.35, d, 'wall', 'sandstone');
+    const span = length / bays - 0.65,
+      inward = winding(c.bodyOutline);
+    arcade(q, length, 0.8, 25, 29.5, bays, span, 27, 1.35, d, 'wall', 'sandstone');
+    // The shaded gallery, at the back of the arches: the walls beyond are as pale as the arcade.
+    loggiaPanes(q, length, bays, span, 25, 27, 1.35, inward * 0.33, -inward);
   } else strip(o, a, b, bottom, c.bodyHeight, 'wall', 'sandstone', inner);
   if (d < 1 || length < 9) return;
   const sign = winding(inner ? court : c.bodyOutline) * (inner ? -1 : 1),
@@ -646,23 +669,7 @@ function chapel(o, d) {
     const east = local(o, [54.15, 22], 0, -Math.PI / 2);
     for (const y of [10, 18]) {
       arcade(east, 17, 0.7, y, y + 6, 5, 2.65, y + 3.6, 1.6, d, 'wall', 'sandstone');
-      for (let j = 0; j < 5; j++) {
-        const mid = (j - 2) * 3.4,
-          span = 2.6,
-          z = -0.33;
-        const curve = Array.from({ length: 7 }, (_, i) => [
-          mid + (i / 6 - 0.5) * span,
-          y + 3.6 + 1.6 * Math.sin((Math.PI * i) / 6),
-          z,
-        ]);
-        face(
-          east,
-          [[mid - span / 2, y + 0.2, z], [mid + span / 2, y + 0.2, z], ...curve.reverse()],
-          'recess',
-          'glass',
-          [0, 0, -1],
-        );
-      }
+      loggiaPanes(east, 17, 5, 2.6, y + 0.2, y + 3.6, 1.6, -0.33, -1);
     }
   }
 }
@@ -706,7 +713,7 @@ export const castelNuovoStudy = {
   wikidataId: 'Q781219',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildCastelNuovoRuntime(o),
+  build: outward((o) => buildCastelNuovoRuntime(o), { ground: ['foliage'], grade: -4 }),
   brief:
     'Five flat crenellated piperno towers on battered footings,tufo curtain wings,stacked pale marble entrance arch,open trapezoid courtyard,rose-window chapel,raised Barons Hall and nine court arcades.',
   appearance: {

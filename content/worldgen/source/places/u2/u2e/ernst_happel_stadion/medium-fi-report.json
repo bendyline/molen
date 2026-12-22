@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.ernst_happel_stadion",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-    "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe"
+    "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786"
   },
-  "sourceHash": "sha256:345ed06562de395d7f515d835fe45ead5f8f7609fc4cccdb755380d362064d54",
-  "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:418d83b1ca4c0c791d580116c051f4b9479b7d874046fc858b52ac507252832e",
+  "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
-      "bytes": 75572,
-      "gzipBytes": 19637,
-      "triangles": 752,
-      "cpuBytes": 74136,
-      "gpuBytes": 74136,
+      "hash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
+      "bytes": 99796,
+      "gzipBytes": 24588,
+      "triangles": 991,
+      "cpuBytes": 98360,
+      "gpuBytes": 98360,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
-      "bytes": 329068,
-      "gzipBytes": 89110,
-      "triangles": 3790,
-      "cpuBytes": 322764,
-      "gpuBytes": 322764,
+      "hash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
+      "bytes": 348872,
+      "gzipBytes": 98758,
+      "triangles": 4000,
+      "cpuBytes": 342568,
+      "gpuBytes": 342568,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0b20d67b8fee7ca19c7f0b01793fdc6b3c1171ea3f535a2dcd7266688cd3f01d",
-      "bytes": 1299872,
-      "gzipBytes": 370925,
-      "triangles": 15958,
-      "cpuBytes": 1293540,
-      "gpuBytes": 1293540,
+      "hash": "sha256:4b2f9f265c72c8c8b03208f1b90dad218042e3aa9f52b51112301c2d51baccf9",
+      "bytes": 1302280,
+      "gzipBytes": 371658,
+      "triangles": 15981,
+      "cpuBytes": 1295948,
+      "gpuBytes": 1295948,
       "errorMeters": 1.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
-      "bytes": 2466096,
-      "gzipBytes": 704672,
-      "triangles": 29762,
-      "cpuBytes": 2459748,
-      "gpuBytes": 2459748,
+      "hash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
+      "bytes": 2469344,
+      "gzipBytes": 705704,
+      "triangles": 29793,
+      "cpuBytes": 2462996,
+      "gpuBytes": 2462996,
       "errorMeters": 0.25,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b969790ed9a91f0c1790fabb56b1ad8c755789fc116159418aeaf39933564f41",
+      "hash": "sha256:8480f4da6921f220364738723e94242f30a88a9fca28568288101a1c03e4efef",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c9d4e532e3eaf9d3f8d00fdef5baffb5c4abdb6a96affd991a1f4975685aec48",
+      "hash": "sha256:95b46d6f48ff7a6eb46d14a05a439d2f23666e39d3a5c73ee935b45b21dcf797",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0670f2e4922b2c8b1e0f4ab78fbffa3a6bfade4949624454a2c7b240eb38f0e6",
+      "hash": "sha256:9d178e96c013a8fe62e0919dd2446a25416f900c7427adfa21b3d0c466833bdc",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e34dea332d71f23d314e6839bcf9cf19e19c3f2178233202ea701dd1ac748e71",
+      "hash": "sha256:35f2415f4d2477c9367092388683c9f097947e1944eb80a67251f756c5a0b67f",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f39e4064b8e9515d439fea531dea3c071f48a6de3c08cc5bb13ee6e3f6daf869",
+      "hash": "sha256:3e1c34deed42dfce8d031e97b164837649c0ffab639ac853639258e55aff4f3d",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f979f3c299393072254db800070332107bb600e457a12ef27c665a179ab72877",
+      "hash": "sha256:ff9f5f8185f71175a1b1500a62413c58a003a667d4d78739eb159feb1ee6d649",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2032937b05d939bde364751901bfc24d7f686f017486278fed52d09eca5f9b00",
+      "hash": "sha256:c9b2f9cbf3d212372920c11caf69c3edda41eb24a7c3caca336c3f11fffc17a0",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e0a10506061833d1467598d9d969e8159309ba61f009cc6d7d399f0aab277a7f",
+      "hash": "sha256:a9418011f5b906e0571837294dba5d84f3f34d8b328116b58e4a8bd30620f1d7",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:eb8cef0c8b3e3461244efb89d8e31f69e75ab91b301e41fdfd23cd91ffe40fb5",
+      "hash": "sha256:9c2b82d2d22a95355c30a640750380a6b7341833cc33d67e19c8feca79f4b285",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:112e7ee7337698252b38dd97d792e25ce22ceeec5fc88b697250a11b46e6092b",
+      "hash": "sha256:c1e9348064eb283c0bc961a2d78709238c317a775b8d1074ba31699908a020f7",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5667e98f5dc16138bd4e33f6c8f45dc5b97a369bf920d1ca0319f494ea29e062",
+      "hash": "sha256:f3634daf2a586a094f6d253c12edc04fa2cd744faef0a9f17f67d601aa21b348",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3b3c1b72ef11a90f4c2410297792e4f129d35267d177188145c6d89aa7509698",
+      "hash": "sha256:dd51261b3c881ef94975318d3f2efaeb80418e48132df22b21c1e14b132bf8a1",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6026d1202931d2a3516eaade28630c9bfb91aa7e4db1cc43865f870cbd0c0d56",
+      "hash": "sha256:663c60c37866ae24b40d6976c3ee44c027b5ba28948c7679e80c9c2e7543a2af",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 133874,
+        "triangles": 134113,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-pitch-blue-track-and-covered-three-tier-bowl.png",
-      "hash": "sha256:48f947463e439508fbf7bb0f9a987c46acc1f807298c358471a563cfbad7daa7",
+      "hash": "sha256:c6f0f44b552ebb930f2875073feb1bd980d963f19b06b933d6c6b185509681d2",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pale-green-frontage-and-exposed-concrete-frame.png",
-      "hash": "sha256:05c17df37240a9d7c2ebb065e4ceba17b67a52e5be1e294a970954c98b602026",
+      "hash": "sha256:09a8273b2e4e9aa6b79fdac09852c08d57345e4f2961fe6da4623260dfaf69b0",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/annular-roof-outer-collar-and-radial-supports.png",
-      "hash": "sha256:a1390b21dfb0da2f0677ca280d9868c59e6f82ff702669110d9e3531b7fab132",
+      "hash": "sha256:abf3f0f14b05009ed934885c3345011487b50be59b313f1e356c460d26bc8770",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/happel-skyline.png",
-      "hash": "sha256:c05c077bc745553808640e2b1b5fbb03ed884f2ce1097b863abadeaaa2e1f7ec",
+      "hash": "sha256:370d0e75b0819a259420249cc5f9fd657472a7cae0cfaaed1e0f94d9855bcde4",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/happel-district.png",
-      "hash": "sha256:a6114060e114c55a146322b3223e9bcebdb90ed99c5bcb0dbc57edf35d509b1d",
+      "hash": "sha256:292fcebfb1af3f99c11e28a9ad69326c0966a1f3fecb601ab5fb6827efd01894",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/happel-street.png",
-      "hash": "sha256:0287766c30b15e3a449648f0ea28a6a2eeac3068a5558186c67f91ba31670f91",
+      "hash": "sha256:3d5b239772e4957f62c9c110165d4aa0d1736ad02e0335794a2a98f1cee2622c",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:0b20d67b8fee7ca19c7f0b01793fdc6b3c1171ea3f535a2dcd7266688cd3f01d",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:4b2f9f265c72c8c8b03208f1b90dad218042e3aa9f52b51112301c2d51baccf9",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 154776,
+        "triangles": 154799,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/happel-closeup.png",
-      "hash": "sha256:1109f7ea048007f03acd4e43216a07445913fc69c2056e8251137ce5b7e550f3",
+      "hash": "sha256:514c79bca560ae80362d676705ec47a773906e0d7f4a78f0d8c07bdf79a9b36b",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:da216b9152e2fcb579bfb18e30828315e82b27e521791773569b91e3adb034a3",
+      "hash": "sha256:85bb4ef63591f5fd91fe8778a10459923b3215513249087ae886d0eb022e7e67",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:7f5e18ff1ae3e85612c3dbd4ec69828da1311577a03c96c40ab483679ab74b2b",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:9f5e860bcd8b8871b42c22e2b741986cdf70b81c12111966c7ef18c46fd2606f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139570,
+        "triangles": 139809,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f979f3c299393072254db800070332107bb600e457a12ef27c665a179ab72877",
+      "hash": "sha256:ff9f5f8185f71175a1b1500a62413c58a003a667d4d78739eb159feb1ee6d649",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:174b700a50e3412698c8c587d60a703753d495820dc5d1905022a84178af0cd3",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:2341469b25415819699d815f9ca87c79eb281387e8fbb0576880f5e5bd1755c0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 142608,
+        "triangles": 142818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b6e2206f14b82bfcd857b56d5b87f91fb7ef83dd37be25e5bce73843c6ad06e4",
+      "hash": "sha256:f06091d0b188f3121006a455a818ce9c0fee42543cbeadc784af2ee1e524e60d",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:0b20d67b8fee7ca19c7f0b01793fdc6b3c1171ea3f535a2dcd7266688cd3f01d",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:4b2f9f265c72c8c8b03208f1b90dad218042e3aa9f52b51112301c2d51baccf9",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 154776,
+        "triangles": 154799,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:beb97b63712f256c00dd0d2f1fb3f98c64ff2dd77af26f9ae9a1ffac6f917aac",
+      "hash": "sha256:82ab6454027b5766aa806cae257794330bc0dddcd9e71ecbdfc5f2371dfdc5f7",
       "state": {
         "assetId": "molen.worldgen.structure.ernst_happel_stadion",
-        "runtimeHash": "sha256:f683f48745730c813118c068245ded24f59c5f6246335ec5ee8a31a5c12ad4fe",
-        "lodHash": "sha256:4f7a1e3a7dc3a7a1ab4ff18a89b832d4c39190640fb446f12a31dac1f18167ac",
+        "runtimeHash": "sha256:8bc3320eac71a5b4b66ec8e3d5dcc9e099523f60805bea42471d036ba157c786",
+        "lodHash": "sha256:b356475e0b620edf4b1f63d569e5f86963c877d8a257445ea845a3a5b3f8e387",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 168580,
+        "triangles": 168611,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/ernst_happel_stadion/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3,
+        "reviewCenter": [
+          0.1844,
+          12.8501,
+          1.3616
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

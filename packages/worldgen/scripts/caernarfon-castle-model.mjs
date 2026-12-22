@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const frame = JSON.parse(
@@ -668,7 +669,7 @@ export const caernarfonStudy = {
   wikidataId: 'Q275128',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildCaernarfonRuntime(o),
+  build: outward((o) => buildCaernarfonRuntime(o), { grade: -8 }),
   brief:
     "Present-day Caernarfon: nine polygonal towers, three Eagle turrets, grey/warm banded river walls, two open wards, raised Queen's Gate and restored timber King's Gate decks.",
   appearance: {

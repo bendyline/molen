@@ -1,62 +1,1081 @@
 {
-  "format": "molen/structure-shared-capture-report@1",
+  "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.halic_bridge_northwest_deck",
-  "inputHash": "sha256:de0eaf330a0c18bd6ef2bde1bbe03f173e7895b2bc2583b21abce76a59398df6",
+  "inputHash": "sha256:3ed20fe4049df2d5403c8a79666e092c09b04a894d0f322effe8308b581de609",
   "sourceHash": "sha256:6238bcb78d72710e3a6f031a947cb69692c73c2196ae031fab670541254d4b5b",
   "runtimeHash": "sha256:ef2fd84e28b95e193b77f53365f7d44fe2552629f992206f2be56987217678d3",
-  "fixtureHash": "sha256:e0cbc8e1a81a59e1509a76328ce2482e8ab92aac16d043d55505a62b45ab52bb",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:0bdede774c8a674ecaef046b9ea2047b707699b45c931ee8511924f617c22ff3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:4a36ebb1b0c2139fa507f14445bf2ad7e3ce5012edaa982e951342edf9e2306f",
   "materialGraphs": {
-    "molen.worldgen.material.concrete_boardformed": {
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
       "path": "materials/concrete_boardformed.matgraph.json",
       "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
     },
-    "molen.worldgen.material.metal_painted": {
+    "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
-    "molen.worldgen.material.concrete_plain": {
+    "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     }
   },
   "frames": [
     {
-      "path": "shots/shared/native-halic-bridge.png",
-      "hash": "sha256:1f8ab531326cac6c0b0c8134f428ed9cadff781a4119246088ed19e0930bdc48",
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:67512ff300b9217d777608ec8ace692dd410ab0d83e62f9494867fc733d9f4e8",
       "camera": {
-        "name": "detail-separate-decks-over-the-harbor",
-        "position": [
-          -137,
-          55,
-          146
-        ],
-        "lookAt": [
-          30,
-          12,
-          0
-        ],
-        "fov": 64,
-        "detail": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
+        "name": "angle-0",
+        "angle": 0.6
       },
       "state": {
-        "mode": "native-geographic-standard-terrain",
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
         "placementId": "halic.bridge.northwest.deck",
-        "visibleDraws": 3
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:30f256611af59836c8efdadd96822bcfdac873c4dfb3dbc35acffb919dc9320a",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:eb0b1b1b8f7087c5a5981b1db2254ac558edd002bccc24b5527bf2be564d84f8",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:eeb08971ecc83705a3a640a4ea050c641263060bcd362da5e420f9d5b724d899",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/separate-decks-over-the-harbor.png",
+      "hash": "sha256:4477cc1ef9b7778609827246e00d30c494b75c26e457f89bbb2850c79415fdda",
+      "camera": {
+        "name": "separate-decks-over-the-harbor",
+        "position": [
+          -141.9645,
+          55,
+          176.98
+        ],
+        "lookAt": [
+          25.0355,
+          12,
+          30.98
+        ],
+        "fov": 64
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/motorway-and-metrobus.png",
+      "hash": "sha256:2ef991e0ad8e1d98a7ed542495d19e532443f418f203856b06f5e773c19fabb6",
+      "camera": {
+        "name": "motorway-and-metrobus",
+        "position": [
+          -116.9645,
+          34,
+          32.980000000000004
+        ],
+        "lookAt": [
+          96.0355,
+          22,
+          27.98
+        ],
+        "fov": 55
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/shoreline-paths-and-piers.png",
+      "hash": "sha256:21f4c74b7e48087793306f132e38bacb7aa09db073ff6dd8b40d17ce3185263e",
+      "camera": {
+        "name": "shoreline-paths-and-piers",
+        "position": [
+          -223.9645,
+          12,
+          160.98
+        ],
+        "lookAt": [
+          -147.9645,
+          14,
+          30.98
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/ayvansaray-deck-joins.png",
+      "hash": "sha256:6ddac2720cf7bc60f279086562515525995046be22a0f6a22616c1e7bb17f840",
+      "camera": {
+        "name": "ayvansaray-deck-joins",
+        "position": [
+          -530.9645,
+          61,
+          137.98
+        ],
+        "lookAt": [
+          -430.9645,
+          18,
+          30.98
+        ],
+        "fov": 66
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/halicioglu-deck-forks.png",
+      "hash": "sha256:07d2db2a8b376ca77227bfd2a5a6c1db645950d1687db1f73c4b3598dbd335ff",
+      "camera": {
+        "name": "halicioglu-deck-forks",
+        "position": [
+          499.0355,
+          63,
+          141.98
+        ],
+        "lookAt": [
+          375.0355,
+          20,
+          30.98
+        ],
+        "fov": 61
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/underside-and-separated-bents.png",
+      "hash": "sha256:a9104e0450c3e936ed75d5e87f835f220678c3e4ba62b8529e1fdabc9b939201",
+      "camera": {
+        "name": "underside-and-separated-bents",
+        "position": [
+          58.0355,
+          6,
+          -71.02
+        ],
+        "lookAt": [
+          -57.9645,
+          15,
+          30.98
+        ],
+        "fov": 62
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 14278
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:0d60a144b519bae67b16fe4e5da5cba5e4c03c8be38cae503c2e8d142b0e6f35",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.halic_bridge_northwest_deck",
+        "mode": "geographic-flat-terrain",
+        "placementId": "halic.bridge.northwest.deck",
+        "position": [
+          -445.4863282931037,
+          0,
+          -443.25423579476774
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 14276,
+        "bounds": {
+          "min": [
+            -271.9652559054084,
+            -2.2750000953674316,
+            -429.67532210610807
+          ],
+          "max": [
+            256.8881834256463,
+            31.36509132385254,
+            419.09146733023226
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -271.9652492464828,
+            -2.2750000953674316,
+            -429.6753224369724
+          ],
+          "max": [
+            256.8882118498249,
+            31.36509132385254,
+            419.091470111589
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "3850660f-a011-449e-a8ec-8c3322bf2564",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c3104310-9b99-405c-b61c-ee32b71f6ca4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "653b3e0f-5707-4dd7-a19c-5596474a8c01"
+        },
+        "loads": [
+          "molen.worldgen.structure.halic_bridge_northwest_deck"
+        ],
+        "selectionBounds": [
+          28.936411652526917,
+          41.03996742814812,
+          28.946844246816426,
+          41.04783576031384
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "halic.bridge.northwest.deck"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 14278
       }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRestored": true,
-    "waterRestored": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "notes": "Three shared graphs resolve once across all three deck models in the same scene."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

@@ -106,6 +106,36 @@ export function buildNuovo(face, detail, r) {
             h,
           );
       }
+      // Walls go on up to the roof wherever its edge stands above their top.
+      for (const ring of [p.outline, ...p.holes]) {
+        const turn = Math.sign(
+          ring.reduce((sum, a, i) => {
+            const b = ring[(i + 1) % ring.length];
+            return sum + a[0] * b[1] - a[1] * b[0];
+          }, 0),
+        );
+        for (let i = 0; i < ring.length; i++) {
+          const a = ring[i],
+            b = ring[(i + 1) % ring.length],
+            t = (mid - a[axis]) / (b[axis] - a[axis]),
+            line = t > 0.001 && t < 0.999 ? [a, a.map((v, k) => v + (b[k] - v) * t), b] : [a, b];
+          for (let j = 1; j < line.length; j++) {
+            const [q, w] = [line[j - 1], line[j]],
+              top = [h(q), h(w)];
+            if (Math.max(...top) < y + 0.02) continue;
+            f(
+              role === 'glass' ? role : 'wall',
+              [
+                [q[0], y, q[1]],
+                [w[0], y, w[1]],
+                [w[0], top[1], w[1]],
+                [q[0], top[0], q[1]],
+              ],
+              [(w[1] - q[1]) * turn, 0, (q[0] - w[0]) * turn],
+            );
+          }
+        }
+      }
     }
   };
 

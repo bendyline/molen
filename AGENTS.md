@@ -144,7 +144,8 @@ everything it rests on must allow commercial reuse. The rules are in
 
 Before any model, placement or review work, read
 [content/worldgen/source/AGENTS.md](content/worldgen/source/AGENTS.md). It covers the review loop,
-the review worklist and what counts as a finished review.
+the model check every structure must pass, the
+review worklist and what counts as a finished review.
 
 ## Git is the owner's (hands off)
 
@@ -162,7 +163,10 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   `tsc`/`vitest` in a package directly. `pnpm test:golden` additionally stages shared packs once
   and builds the examples with golden suites. `pnpm assets:test` builds its schema prerequisite,
   including when asset restoration downloads or reuses cached GLBs without compiling packages.
-- **Agents run exactly what CI runs**: `pnpm verify` (lint, typecheck, source and docs checks,
+- **Agents check what they changed**: run lint, typecheck and tests for the packages you touched,
+  once, and say what you did not run. Run the full CI set only when the owner asks. For a
+  performance, memory or visual fix, measure or capture the reported case once before and once after.
+  The full CI set is `pnpm verify` (lint, typecheck, source and docs checks,
   test:unit, test:lods, production audit), then `pnpm smoke:packed` (the release tarballs installed with npm
   into a fresh project), `pnpm docs:site:check` and `pnpm test:golden`. `pnpm all` is all of it in order.
   The Release workflow runs CI itself on the commit it releases and tags nothing until that run
@@ -173,8 +177,11 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   from `OPS_CATALOG`, sample pages from `examples/`. Preview it with `pnpm docs:site:dev`. Pages
   follow [docs-site/STYLE.md](docs-site/STYLE.md), which `pnpm docs:site:check` enforces.
 - **Model-only iteration is a targeted loop**: for structure recipes, specs and model metadata,
-  generate/import only the changed IDs, validate their geometry and source/runtime hashes, and
-  inspect the affected renders and shared-material bindings. Compare walls, roofs and distinctive
+  generate/import only the changed IDs, then pass
+  `node packages/tooling/scripts/check-structure-models.mjs --ids=<ids>` before taking any picture. It
+  finds what a still hides (flicker, holes, levels that come apart); `pnpm source:check` fails while a
+  new model has never passed; a model that has passed once is not asked for again. Validate source/runtime hashes and inspect the affected renders and
+  shared-material bindings. Compare walls, roofs and distinctive
   accents with the same daylight photos during the placed review, including at skyline and
   district distances. Record the observed colors and the basis for any muted palette in the
   existing QA notes. Use the [matched-camera color check](content/ASSET-PACKS.md#fast-authoring-loop)
@@ -182,7 +189,7 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   Do not run the repository-wide suite above, npm audit, documentation builds, packed-install
   smoke tests, or every model generator after each model or chat turn. Refresh catalogs and the
   lock for a meaningful batch; use the full source rebuild once at a batch milestone to prove
-  reproducibility. Full engine CI belongs to runtime/build-system changes and release CI;
+  reproducibility. Full engine CI belongs to release CI and to runs the owner asks for;
   dependency audits belong to dependency/security work and CI. See the targeted authoring loop
   in [content/ASSET-PACKS.md](content/ASSET-PACKS.md). This is the owner's model-workflow exception
   to the general CI guidance above.

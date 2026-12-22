@@ -11,6 +11,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -398,10 +399,10 @@ function build(out, lod) {
   roof(out, lod);
 }
 
-export const hallSkyline = (out) => build(out, 0);
-export const hallDistrict = (out) => build(out, 1);
-export const hallStreet = (out) => build(out, 2);
-export const hallCloseup = (out) => build(out, 3);
+export const hallSkyline = outward((out) => build(out, 0));
+export const hallDistrict = outward((out) => build(out, 1));
+export const hallStreet = outward((out) => build(out, 2));
+export const hallCloseup = outward((out) => build(out, 3));
 
 const recipe = 'zetland-hall-model.mjs',
   camera = [-38, 19, 52],

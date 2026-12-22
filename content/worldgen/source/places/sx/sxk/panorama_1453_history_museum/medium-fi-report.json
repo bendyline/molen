@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-    "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d"
+    "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290"
   },
-  "sourceHash": "sha256:8bac4734f262849ca3f01a3c1d2580d821b26253b006deb69f4df6cc3f01fa5e",
-  "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:9cc3cff34f0a4ac91c7aa129382709e2b29b2e4a24716a7cc77f39a8e74b0b8c",
+  "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
-      "bytes": 21624,
-      "gzipBytes": 7532,
-      "triangles": 204,
-      "cpuBytes": 15624,
-      "gpuBytes": 15624,
+      "hash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
+      "bytes": 32264,
+      "gzipBytes": 10296,
+      "triangles": 342,
+      "cpuBytes": 26244,
+      "gpuBytes": 26244,
       "errorMeters": 0.63,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
-      "bytes": 38340,
-      "gzipBytes": 14546,
-      "triangles": 418,
-      "cpuBytes": 32316,
-      "gpuBytes": 32316,
+      "hash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
+      "bytes": 57424,
+      "gzipBytes": 19389,
+      "triangles": 663,
+      "cpuBytes": 51392,
+      "gpuBytes": 51392,
       "errorMeters": 0.28,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2d19af6fbeff1390ebfe918bf5c7789dc2c0d8b18cb1ea91ad180630b30c0bee",
-      "bytes": 73708,
-      "gzipBytes": 29853,
-      "triangles": 886,
-      "cpuBytes": 67668,
-      "gpuBytes": 67668,
+      "hash": "sha256:bf50d4a986bc873d0be4b8eb2001c379de3fa7c07497266d4e2d8245c6a19276",
+      "bytes": 110204,
+      "gzipBytes": 40143,
+      "triangles": 1357,
+      "cpuBytes": 104156,
+      "gpuBytes": 104156,
       "errorMeters": 0.1,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
-      "bytes": 88132,
-      "gzipBytes": 36673,
-      "triangles": 1082,
-      "cpuBytes": 82092,
-      "gpuBytes": 82092,
+      "hash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
+      "bytes": 131824,
+      "gzipBytes": 49656,
+      "triangles": 1647,
+      "cpuBytes": 125768,
+      "gpuBytes": 125768,
       "errorMeters": 0.041,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8ef2e0fc1247f798046941db590cdfa49d664a1413ded7494365209b1d8369e6",
+      "hash": "sha256:049823d2d8ada938e14bdd5b38e492c88862daa7d3a0d06a408df69595ae881e",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:68ad1034aba38658f4c9c6c59580186e97dcdc5ef4e8b4219573b34f506b5721",
+      "hash": "sha256:d6f61fd95d0dfbb8827d11479b7acf0cdfbd109d7e7ac46ad26ca67ddeb6e17f",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7de80fbd59d2c15c0e5a46b3066035135bf1a980aa2170aa41979370586b608a",
+      "hash": "sha256:a9c18f8dc6005061bc905fc5338d6f7e7c44f45206493719a3560f77ac86a28e",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3cd5387f18bdf1edc430327c72f922f378311887fbb7e80ee798b7956fb0a41d",
+      "hash": "sha256:bf1c5c146f3fea5d129233e7c90244e3ea8094809a35a26455b5a43e2c914e67",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:daa04e5aaa8c9620429c7596cf58c480a605c6214fe723e2983299205f75c943",
+      "hash": "sha256:15c92ff4c2b262f7a336906ae2894e8c1db5023bf17301aefe21a11be15da915",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bb73c6a59674bc7b53893ad2ef2806bf457e3d6a0b7b5fa6a2d184227f62f4c7",
+      "hash": "sha256:4cdf536496cf2e986079e6046a2f6ddfc49f4706c4b8a97f7a642500d5aea7c1",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:daa7c83593259339101f747fb917985450a16c62442b9acd05c14a291b50325d",
+      "hash": "sha256:5198d8dd06611934b8bd196e08c6c6571c6dc2056a11eddedc4f6b54674653fc",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7708d20cada5d4a991d96e5a7c406584d873ec13ca58bcb852bdee9c0cb28cc2",
+      "hash": "sha256:c79391c2c09429cf6a30cadb61f5d9f36e9f9ce8193ba4db231588da7ddec51c",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e1bece7d66c62d776a771b7304fd8bfbe579fe9bd5ee2317fb5ea45063268f70",
+      "hash": "sha256:c827a910749d4433400a14f90d4d842b40bad9b3a738805dca29bc4bdc813eed",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1aaad6969324ce0051f96b32414cc68277a9a9611d0ac550c66a53c44e05a4b7",
+      "hash": "sha256:fd6bc64b17b08922f2dfcaa5ad92de9c96159dfd710bc7110decac6d2c82fd3c",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:923839a065ea560dfe5c814044132de71dac9d124d535fb850898bd7fbe31a77",
+      "hash": "sha256:41a782cdc0e136814bbd4739deb4c68452d37f27b09c335dec7442692c632b51",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5dace0d04a331be7cb705a159cd271120d35516cb31fcb4b7acccdd2b4fa1d3a",
+      "hash": "sha256:cc181573fa48025934adf01cecf260bec7b8325e4b8fb68915e5277415a398db",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1b1d54098e66e75266ff6b58dc203b5b536ac0a076f39cc990eabfceb8cd1af6",
+      "hash": "sha256:8275614613a12057e84158ad18eeba7d5602425f812e2a9b5a55ecd1b978766b",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32974,
+        "triangles": 33112,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sloped-glazing-and-timber-canopy.png",
-      "hash": "sha256:67e8210846e7eb000af31f16c1e6c41c7ece26b9a4b5d52bdb0c4151b3284682",
+      "hash": "sha256:5bcb4b3f69f670b6036740fd91570ce48dbf53b21822d792826196eded88a433",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-exhibition-hall.png",
-      "hash": "sha256:82d2560dd8f8af649dfab71ca5ecf03de7b07ad1accf5655d74e737bf52b5645",
+      "hash": "sha256:f74fcc0590aff4f3039ca5d94694e4969fc5bd4b914488747572b62955a3f2c3",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-canopy-and-circular-roof.png",
-      "hash": "sha256:214537b55f0d5791051c8fdc4b271b3102a4f3495694f01dcbbbb6e8d51745c8",
+      "hash": "sha256:b4f9f1ff004e5b6591efa5d7fd46887500d3a3d7b485f86cd676f0fe9c90d08a",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-skyline.png",
-      "hash": "sha256:9b93dd33916128056131dae6143ca90f9ad7e3d0ce9693fc088942d319b303c4",
+      "hash": "sha256:5557b957de0c7366ea23b5dfda88ee940b3a7ff343961540864c58bbd3875959",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-district.png",
-      "hash": "sha256:0198d3534cee9ed723bf7c48cb585f79b2f2ba9c62e60118301bae3086e7c778",
+      "hash": "sha256:73076a12e3d89658d0d0e27d2180c19d05e06191ef161929993560ad2b72175c",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-street.png",
-      "hash": "sha256:d3f2619dbce49a2371a9cbb07dc0646ff8cb513e17d1513c0e382c79d8f90fb6",
+      "hash": "sha256:427b0ab653fcdb03ddd3d29b43467cbc41f84cec1606ea1ceba5187c1f557981",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:2d19af6fbeff1390ebfe918bf5c7789dc2c0d8b18cb1ea91ad180630b30c0bee",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:bf50d4a986bc873d0be4b8eb2001c379de3fa7c07497266d4e2d8245c6a19276",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39896,
+        "triangles": 40367,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-closeup.png",
-      "hash": "sha256:8ec2e4d28f99994ff20be103873cd3a74c1f18f06c4b2e81e4d1219aac06a3ab",
+      "hash": "sha256:d426c0bcaa8d0c69a4257b25c5d47ddf726b6e4ca4c7e09d47ec47367fb67b92",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:90fe912c10f31bfd1b28f79e8ba4c2c077ae57e59b573aa393a32fa921693f27",
+      "hash": "sha256:1f221c75ea03a68e9936848f27aa2cc916e11a2188b92bf3a877d5edc0a7e053",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:3a021614543db666e603dddfa34ef1a548ee6320138f506b34106ae35fd7370a",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:636931d652076f6d63ae804dad4688fdd25eb2cbdad74b3a8488b30129653742",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39214,
+        "triangles": 39352,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bb73c6a59674bc7b53893ad2ef2806bf457e3d6a0b7b5fa6a2d184227f62f4c7",
+      "hash": "sha256:4cdf536496cf2e986079e6046a2f6ddfc49f4706c4b8a97f7a642500d5aea7c1",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:deee26cde67e49141e913bb7fcb41ee1f9f363d70dd84d4e68dfa2c72eccccbc",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:53e6f8e5be57902dfad8ae7a673bbbeaf67c1eceb941c2d09af62f7c192926c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39428,
+        "triangles": 39673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0263defdfc484dc006fe81282f5766e86520306c5713fbaf0aa3f89c37ed4fa7",
+      "hash": "sha256:dd55ce5a4a1030c2caa92747f0868fb709a40109053942f0e39795aa71170b36",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:2d19af6fbeff1390ebfe918bf5c7789dc2c0d8b18cb1ea91ad180630b30c0bee",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:bf50d4a986bc873d0be4b8eb2001c379de3fa7c07497266d4e2d8245c6a19276",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39896,
+        "triangles": 40367,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e26399bf63aa95b58c35e4471ed64a7a20065c4ced211c98ec252185f437fca1",
+      "hash": "sha256:199f0fc7be0984aa0d4abf36fa7a3d069dd7ca62c8a76a06495c642e7f7efe7e",
       "state": {
         "assetId": "molen.worldgen.structure.panorama_1453_history_museum",
-        "runtimeHash": "sha256:071ff0cca45df82f8a805f6401e23300d4e4dda334ec551758842475c9e4328d",
-        "lodHash": "sha256:73f3185b8def9a031d1ff72a9bd0bb8321fd9e1f63f6d229801796ee57012bb0",
+        "runtimeHash": "sha256:881ae917d459402bce88813050a2e0dd2b329df8fefdfa889f125b67dd9ef290",
+        "lodHash": "sha256:8cd39fd7e7e274e37a8f4d4950311ce500198f3ac063406845c93bc2b3b00ba5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40092,
+        "triangles": 40657,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

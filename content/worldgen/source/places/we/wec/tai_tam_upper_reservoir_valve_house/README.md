@@ -12,4 +12,4 @@ The supporting dam and its small upstream platform are mapped. The valve-house s
 
 The choice of position on the platform and ground connection use the same crest-height reference as the separate Upper Reservoir Dam model.
 
-Build: `node content/worldgen/source/places/we/wec/tai_tam_upper_reservoir_valve_house/models/generate-tai-tam-upper-reservoir-valve-house.mjs`. Add `--check` to verify exact regeneration. 524 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tai_tam_upper_reservoir_valve_house/models/generate-tai-tam-upper-reservoir-valve-house.mjs`. Add `--check` to verify exact regeneration. 776 triangles; 5 materials; no embedded photographs.

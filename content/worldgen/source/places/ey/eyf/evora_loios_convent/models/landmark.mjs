@@ -8,6 +8,7 @@ import {
   outwardRing,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lime: { slot: 'wall', graph: 'plaster_lime', roughness: 0.92 },
@@ -503,8 +504,8 @@ function build(out, level) {
   exterior(out, level);
   for (const [i, court] of courts.entries()) courtArcade(out, court, i, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['granite'], grade: -6, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['granite'], grade: -6, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['granite'], grade: -6 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['granite'], grade: -6 });
 export const buildMaster = buildCloseup;

@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 const frame = JSON.parse(readFileSync(structureSourcePath('skopje_aqueduct', 'map-frame.json'))),
@@ -270,7 +271,7 @@ function build(out, detail) {
   ])
     strip(emit, a, b, 0, 0, a < 0 ? 2 : 6.12, b > length ? 2 : 6.12, { caps: true });
 }
-export const buildSkopjeAqueductSkyline = (out) => build(out, 0);
-export const buildSkopjeAqueductDistrict = (out) => build(out, 1);
-export const buildSkopjeAqueductStreet = (out) => build(out, 2);
-export const buildSkopjeAqueductCloseup = (out) => build(out, 3);
+export const buildSkopjeAqueductSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildSkopjeAqueductDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildSkopjeAqueductStreet = outward((out) => build(out, 2));
+export const buildSkopjeAqueductCloseup = outward((out) => build(out, 3));

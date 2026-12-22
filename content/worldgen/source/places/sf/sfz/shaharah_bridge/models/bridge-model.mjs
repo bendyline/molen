@@ -1,6 +1,7 @@
 /** Shaharah's stepped masonry crossing and the narrow rock slot beneath it. */
 import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const bridgeSurfaces = {
@@ -534,7 +535,7 @@ export function buildBridgeLevel(out, level) {
   approaches(out, tier, layout.east);
   gate(out, tier);
 }
-export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+export const buildBridgeSkyline = outward((out) => buildBridgeLevel(out, 'skyline'), { ground: ['paving', 'rock'], grade: -24, maxTriangles: 1000 });
+export const buildBridgeDistrict = outward((out) => buildBridgeLevel(out, 'district'), { ground: ['paving', 'rock'], grade: -24 });
+export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'), { ground: ['paving', 'rock'], grade: -24 });
+export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'), { ground: ['paving', 'rock'], grade: -24 });

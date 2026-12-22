@@ -2,6 +2,7 @@ import { normalFor } from '../../../../../../../../packages/worldgen/scripts/aut
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { footing, inner, outer, track } from './plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_panel', roughness: 0.93 },
@@ -274,7 +275,7 @@ function draw(out, tier) {
   wings(out, tier);
   athletics(out, tier);
 }
-export const buildSkyline = (out) => draw(out, 0);
-export const buildDistrict = (out) => draw(out, 1);
-export const buildStreet = (out) => draw(out, 2);
-export const buildCloseup = (out) => draw(out, 3);
+export const buildSkyline = outward((out) => draw(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => draw(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => draw(out, 2));
+export const buildCloseup = outward((out) => draw(out, 3));

@@ -1,4 +1,5 @@
 /** Kassuende Bridge and the two approach viaducts. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -366,7 +367,7 @@ export function buildKassuendeLevel(out, level) {
   parapets(out, tier);
   furniture(out, tier);
 }
-export const buildKassuendeSkyline = (out) => buildKassuendeLevel(out, 'skyline');
-export const buildKassuendeDistrict = (out) => buildKassuendeLevel(out, 'district');
-export const buildKassuendeStreet = (out) => buildKassuendeLevel(out, 'street');
-export const buildKassuendeCloseup = (out) => buildKassuendeLevel(out, 'closeup');
+export const buildKassuendeSkyline = outward((out) => buildKassuendeLevel(out, 'skyline'), { grade: -4, maxTriangles: 1000 });
+export const buildKassuendeDistrict = outward((out) => buildKassuendeLevel(out, 'district'), { grade: -4, maxTriangles: 4000 });
+export const buildKassuendeStreet = outward((out) => buildKassuendeLevel(out, 'street'), { grade: -4, maxTriangles: 16000 });
+export const buildKassuendeCloseup = outward((out) => buildKassuendeLevel(out, 'closeup'), { grade: -4, maxTriangles: 64000 });

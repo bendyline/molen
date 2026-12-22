@@ -13,6 +13,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   plaster: surface('wall', 'plaster_lime', 0.88),
@@ -519,7 +520,7 @@ const tower = pavilion(
       { name: 'lantern-and-corner-figures', position: [-8, 17, -10], lookAt: [0, 14.95, 0] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = tower;
 export const model = { ...tower.model, category: 'tower' };

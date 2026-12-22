@@ -6,6 +6,7 @@ import nativeFrame from '../../../content/worldgen/source/places/tt/ttn/humayuns
 };
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -675,9 +676,15 @@ export function humayunsTomb(out, frame = nativeFrame, d = 3) {
       finial(out, p[0], 20.75, p[1], 0.8, d);
   }
 }
-export const humayunsTombSkyline = (o) => humayunsTomb(o, nativeFrame, 0);
-export const humayunsTombDistrict = (o) => humayunsTomb(o, nativeFrame, 1);
-export const humayunsTombStreet = (o) => humayunsTomb(o, nativeFrame, 2);
+export const humayunsTombSkyline = outward((o) => humayunsTomb(o, nativeFrame, 0), {
+  maxTriangles: 1000,
+});
+export const humayunsTombDistrict = outward((o) => humayunsTomb(o, nativeFrame, 1), {
+  maxTriangles: 4000,
+});
+export const humayunsTombStreet = outward((o) => humayunsTomb(o, nativeFrame, 2), {
+  maxTriangles: 16000,
+});
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.95, metallic: 0 },
   marble: { slot: 'trim', graph: 'stone_marble', roughness: 0.85, metallic: 0 },
@@ -691,7 +698,7 @@ export const humayunsTombModel = {
   recipe: 'structure-humayuns-tomb.mjs',
   cell: 'tt/ttn',
   title: 'Humayun’s Tomb',
-  build: humayunsTomb,
+  build: outward(humayunsTomb),
   surfaces,
   brief:
     'Main native clipped mausoleum on raised terrace, four real central stair niches and open upper-deck exits, clipped lower stone plinth and corner steps, deeply recessed pointed iwans and smaller arched bays, red sandstone with white marble inlay, four open corner chhatris and eight smaller tiled kiosks, marble double dome and metal finial. Separate gates, other tombs, gardens, water, trees and navigable interiors excluded.',

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.edificio_italia",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.edificio_italia",
-    "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378"
+    "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25"
   },
-  "sourceHash": "sha256:e94ca61523b47f87c09352bbd12153489ed910c62712a18ad7f4b56cba98a14c",
-  "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:a532ce6acd5c492f087731f29dd36fc35df27e38349798c254f2d9bdcb8ebb68",
+  "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
-      "bytes": 40440,
-      "gzipBytes": 6173,
-      "triangles": 404,
-      "cpuBytes": 39036,
-      "gpuBytes": 39036,
+      "hash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
+      "bytes": 47028,
+      "gzipBytes": 7227,
+      "triangles": 470,
+      "cpuBytes": 45624,
+      "gpuBytes": 45624,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
-      "bytes": 174416,
-      "gzipBytes": 36332,
-      "triangles": 2258,
-      "cpuBytes": 169500,
-      "gpuBytes": 169500,
+      "hash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
+      "bytes": 216892,
+      "gzipBytes": 43885,
+      "triangles": 2761,
+      "cpuBytes": 211976,
+      "gpuBytes": 211976,
       "errorMeters": 1.5,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e931b1a073eb887bf978784ca7f4e8a3f1601e90fb5544f38edbf010140ebf24",
-      "bytes": 626776,
-      "gzipBytes": 120747,
-      "triangles": 8444,
-      "cpuBytes": 621768,
-      "gpuBytes": 621768,
+      "hash": "sha256:36a9507b5d6a3f605c3d992b2512ca517f0a80105a34aefe1cb47bbe9e74e8ca",
+      "bytes": 740320,
+      "gzipBytes": 145356,
+      "triangles": 9847,
+      "cpuBytes": 735308,
+      "gpuBytes": 735308,
       "errorMeters": 0.65,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
-      "bytes": 1948236,
-      "gzipBytes": 398360,
-      "triangles": 27418,
-      "cpuBytes": 1943196,
-      "gpuBytes": 1943196,
+      "hash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
+      "bytes": 2255604,
+      "gzipBytes": 453350,
+      "triangles": 31161,
+      "cpuBytes": 2250560,
+      "gpuBytes": 2250560,
       "errorMeters": 0.3,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0032cf81c641cf2ac0956edddc5e1b02f48979e5637aff68421bda649b2b18ef",
+      "hash": "sha256:bf431530b21fd84c9c881f869ac821f5f9055f71bcf1ee650e0e9478e643ff1f",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2b25d48395560d90e9075aaa0cdc3f5904b3b123617d863db275f70ef12dad2d",
+      "hash": "sha256:7f19e8042fadcf8da93383653b72da32722b44bd56ab3e76eca9f553b89353df",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2cac6a77efc56fabe8ebce50a12ca6ef7d57ef0bf2c6504d30d772ed59a735e0",
+      "hash": "sha256:7517880dd2aee7e39f5ac1b6ef4e9b3c37575daaa605c4635029d6586eb18f07",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ed04ccf1d879fab207c5a577a6396320ceb65e92a239f5e866b5ccb96901b912",
+      "hash": "sha256:d257d6b8f22a60dd2cdcaee70a1acf23f07f7c969b4903be8aaa4a82ad039e0a",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:89fa0965b815b7eefb3add8ac6b63ed82382757b819119c962919008115457ec",
+      "hash": "sha256:883f893e57fafee50b1d681aa8364bde1f1ff4cb6bf3d212616d9267c4116162",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:184878f9f8761a62bd822b27b05bab092ea198550b0d5d92e20267b871b179bc",
+      "hash": "sha256:8af56c10b1d11ef6dfdc0e737e313965a07a42314513f53cf3559a70c3cd71a4",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f9571f3cb6fd8c5639deca4b6522debc8567986704804362d4d0e1e95eea7cfb",
+      "hash": "sha256:8098c6a0e4a61d8a119f5cb439e7d50c2321f19976c8ee5f5b6468b54aad6691",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a87fa96d026eaae1c3736887c67253167b08efe6a694f24e8b3d7e145eacc8e1",
+      "hash": "sha256:23c0aa5f605c04440db05cf03c13899cf47a5d2b390494b783ad0a5f17da5663",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2fb89916c715819a1b0a3062d5b3313a64b8e33aaf7f36142b9b063c43263669",
+      "hash": "sha256:90f0afca2688960bbd6250139b3464c853161bf160164c287e3661778e9e28b5",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:890c5c2aa4d4525b9547b37374073fce54ecb51c39e1a4ac76e079333082380d",
+      "hash": "sha256:4649cecec7e00f71f45270f3d455d3ee31d0f40147e9d61be44a2134248fe591",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1e2a5a70225bea1d5fb55486642edc61428c6c9a048931cd726e0d698b1e1e65",
+      "hash": "sha256:b4c5f6d555a22629bf9e47fc2dc7aabbe6ab76b8da8c46b0771fc38111b85f8c",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:38c5691282f5f226324abc0c83bacb8a87ed02a800502c4820cc63d9c0cc48e7",
+      "hash": "sha256:3523ee3141c99ddd0b4f5b03e020f6d69c341271e9e4fd906bc9bd1de8ea51d0",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:123252103f0006b8a9b22422704f534c388f344a5e7486b186325d48988a1886",
+      "hash": "sha256:436f70e61c68228ac15628eb06dd99f50614a94ee4f06baf991edd36e14b90ef",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21206,
+        "triangles": 21272,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sunshade-cells.png",
-      "hash": "sha256:657a7a3c491fbe250307dbffe12ff05330dda468bd378470d92e81a4a883e43c",
+      "hash": "sha256:c3e4c9d82b5e17b1459a33983f488b4be39d496a5678f893a325db7c10900cd2",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 53776,
+        "triangles": 57519,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-end.png",
-      "hash": "sha256:a3188c4acabf8467294a0fa2941541077ee36bc2d9af00f3ed2b1506b629135e",
+      "hash": "sha256:8e1873fa735d83e002ac7df4541e3eb273fe9cd16c47766b82e1bb55deb5ca20",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/restaurant-terrace.png",
-      "hash": "sha256:2c7badf93e8777ebbc3e55d4be8a926df34fc7d5defe4ea11a367e23b2777da3",
+      "hash": "sha256:ce34a31178b8d42924ce95f6220973b0f2120aa8898ff5dcd53a22e6867494b4",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 53776,
+        "triangles": 57519,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ground.png",
-      "hash": "sha256:6f70c62d0b27d3edbc9eba424115a9c5f9a0e97effeb44ff375c4b4d843d2117",
+      "hash": "sha256:887deb89224160b2e60a6c7559ced5a38183eca9dbccd0e0a50cc838266a36e6",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:071c12d83eff173968d3f1881340539ed946d9f999ce4b90a1224ac07275e5d7",
+      "hash": "sha256:3879564d7d3c9b2faac8dddb241fa78e29cb01082ff1508f4a4f0805e9f3e269",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-edificio-italia-skyline.png",
-      "hash": "sha256:b7d79b9d6515c97ea390220a70f711c99e0c46591f1bbdf8f49c1fcb342fd8f0",
+      "hash": "sha256:fde0aec9993d430505bf754224a1c4b7e969a461467c69d6cea023aa07d80883",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-edificio-italia-district.png",
-      "hash": "sha256:765c9ec5e0f31c57432ca6b525e12c048358ec0b943854716eb6320371034601",
+      "hash": "sha256:1c018e2a1ae14e6bf6b405c9d18774a37f2c8d4c42f9c007b52961c0bb65a9e3",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-edificio-italia-street.png",
-      "hash": "sha256:c38e928e670237810438e8143e42dfa2b0e8ecda75bd07036fd584c7d33198b0",
+      "hash": "sha256:469d3099e528117d15e92b2df8348b563853d454572a335bdd59250f405b8d27",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:e931b1a073eb887bf978784ca7f4e8a3f1601e90fb5544f38edbf010140ebf24",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:36a9507b5d6a3f605c3d992b2512ca517f0a80105a34aefe1cb47bbe9e74e8ca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34942,
+        "triangles": 36345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-edificio-italia-closeup.png",
-      "hash": "sha256:1fbebc7525f2c626933b39c8f2bf06e93d5b2569611f81d2389cf54171ba790e",
+      "hash": "sha256:d1041cbc75b27393b564403f51f43369c4aa0ebde1388359eb2209b0f5e8dd4a",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a9a116a19251260ca6b4f9190bd2f24246def90ab686401a803db31251486bfe",
+      "hash": "sha256:ead1ee4351370d07055ef3eb50aef973b4fb7323d45c80d1cfa516a2d7eae68f",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:fdfdfca71e8691e8855dbfb450b81748e76e7cb052450be2dd4ca146eca93d3e",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:cd75721c37077653404ad8a6332dc7e7a3a78a0ac9e07fd2b5ae42808a16452d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26902,
+        "triangles": 26968,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:184878f9f8761a62bd822b27b05bab092ea198550b0d5d92e20267b871b179bc",
+      "hash": "sha256:8af56c10b1d11ef6dfdc0e737e313965a07a42314513f53cf3559a70c3cd71a4",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:90d365e57e2c5b492a83367c59bce989196504d736a3fdc135e57d072e7b0c34",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:f1e8ad8f9dfcc383a5cedc3d7a0225a5d209160df846badb77702483a09ce947",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 28756,
+        "triangles": 29259,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -1099,23 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8693c11a2ff82e00662f9dbb07331e7b25863ac459ab27c8a0c66fa35bcd6194",
+      "hash": "sha256:6364184293b1964297dbf3f96b32fb79152c6503de666da47ffe9d4cbfd7c76e",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:e931b1a073eb887bf978784ca7f4e8a3f1601e90fb5544f38edbf010140ebf24",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:36a9507b5d6a3f605c3d992b2512ca517f0a80105a34aefe1cb47bbe9e74e8ca",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34942,
+        "triangles": 36345,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -1141,23 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3d558ebf39a595e82da3ad9069bb96ac2e342c22f7500fa67d1ae6d3033296b2",
+      "hash": "sha256:f8657a6ba8915a60b520ee5f52b006d56af259d2c97f1f149528a402bbe0340e",
       "state": {
         "assetId": "molen.worldgen.structure.edificio_italia",
-        "runtimeHash": "sha256:7126685f2034214e5bdbb38724115c6ae870e8b5f654803615507110188ff378",
-        "lodHash": "sha256:ccb38910cfbfe9e97ee7acdfb025619d64e8d52997c9c738abef8ea05273b5d5",
+        "runtimeHash": "sha256:13b1e47b339fa3d7323f8d4da6b9b16fcc030de9ca285fc22a8ebd743cdd2d25",
+        "lodHash": "sha256:4d66b837d1b2ddff403b8645964fe1a9adef2b4a4720d90a77646921391a3678",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 53916,
+        "triangles": 57659,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6gy/edificio_italia/terrain-fit.terrain.json",
@@ -1183,8 +1390,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 4,
+        "reviewCenter": [
+          0.012,
+          82.5,
+          0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

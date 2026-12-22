@@ -12,6 +12,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -337,10 +338,10 @@ function build(out, level) {
   accessory(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'hulihe-e-palace-model.mjs';
 const camera = [30, 14, 37];

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:1ebb76270b82a6c46f4c7303849c3c3c0972ac1e456eaeb0063a5906894e29e5",
   "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
-      "bytes": 75444,
-      "gzipBytes": 21505,
-      "triangles": 887,
-      "cpuBytes": 74012,
-      "gpuBytes": 74012,
+      "hash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
+      "bytes": 85444,
+      "gzipBytes": 23998,
+      "triangles": 1000,
+      "cpuBytes": 84012,
+      "gpuBytes": 84012,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
-      "bytes": 291560,
-      "gzipBytes": 79703,
-      "triangles": 3313,
-      "cpuBytes": 282932,
-      "gpuBytes": 282932,
+      "hash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
+      "bytes": 317600,
+      "gzipBytes": 85947,
+      "triangles": 3604,
+      "cpuBytes": 308976,
+      "gpuBytes": 308976,
       "errorMeters": 1.5,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:313e3657568bb923a2ab297f004547f50ce4f29e13de1a5983f21a87463791fb",
-      "bytes": 1442448,
-      "gzipBytes": 466356,
-      "triangles": 15014,
-      "cpuBytes": 1433784,
-      "gpuBytes": 1433784,
+      "hash": "sha256:961de7ab7e00b5e7f7baa32863fb4a41536e96039de41b7967d75eb91d2faa35",
+      "bytes": 1531784,
+      "gzipBytes": 492484,
+      "triangles": 16000,
+      "cpuBytes": 1523116,
+      "gpuBytes": 1523116,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
-      "bytes": 5720088,
-      "gzipBytes": 1506856,
-      "triangles": 60252,
-      "cpuBytes": 5711380,
-      "gpuBytes": 5711380,
+      "hash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
+      "bytes": 5832100,
+      "gzipBytes": 1538203,
+      "triangles": 61508,
+      "cpuBytes": 5823388,
+      "gpuBytes": 5823388,
       "errorMeters": 0.25,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c077867d7b5198684e2a4031bb63713cac1edc1cddac4c92a80f94411547d535",
+      "hash": "sha256:b8dfcc5d09f254d560bda12497b8ecf5d46d3191fe6d9e79cada5c3530e5097e",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e68d81c030dd4008ef7a52051a3a293d4a3387891a2c2673de7c378788b3c983",
+      "hash": "sha256:939a07e9a11963776ec2ea269a6ee4de1f62889ea8d7c4bdee44c1ef90181bd0",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7183b8cb77002249d95216ff596249902e43e42a2fd23007642b161d2b4006e2",
+      "hash": "sha256:b5d8e371e7f7bd733527517dc017f33ac08c201277d11f2a3eb6a7ab20d83f8f",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9988489c165c58d08616652570f60da97a6dad615308a723a4eb56360e1acf01",
+      "hash": "sha256:ea452e26704283deae404b78304cd14646ac9c4641c1cf017894e788cdd34e7b",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8b23e42f1e75ca0afab0660b16a1d4184cba5e386a2e10bdda34336cad2802c5",
+      "hash": "sha256:df86383c4122cf28f8f2d238bca690671cf791b0b5ae5cd0bd2d5ddc453f927d",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f1af955b023b0df330c9a810ae11a48c1f215b10164aa7b0c22114af713d7131",
+      "hash": "sha256:d0e9eaabbc4d702e68b799b3a88f70f2d44197812b0e0517c2be58c4b34f3d5a",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2e47a3ce66ea432e491bbeca6491de50845a5e7b30ff7d1913549092a876c4dd",
+      "hash": "sha256:b785b97432b0221728def78c0131997b15545b165f6be1bd6cd4830b31d3c4bb",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c16e3568d976cd01503e4fe295ee7ee625a8772fede07ac32763cc316dc24273",
+      "hash": "sha256:75b36d77160a5ee974b3fd1cb5f7d3a134d53d50a3b9aa1c737cff3bf6f3a853",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e3d65951741b0ad57a3764808667732800ebb54e35690aab8f0c8bf94bb83a8e",
+      "hash": "sha256:f699513d3d62832111f89ceea4a1aeebc1eff4aa2a3d6747309f7a62ecc5e83c",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:80145f6b8ec1141592ba4a744eef5e46ab242119e01517ef6458a89001c559ab",
+      "hash": "sha256:84abe0485ba894b06e0a6ac787b41a1dbc4319792625910035ed00813c2cadff",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:050645216b4758c133b148d006d04792c7d8e5afd9aa2262c53b0ce871878792",
+      "hash": "sha256:45b6c9f5fa0b62519d3ac792b914ff400a7e9429ba4b28e97b23e67f5adb0f91",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6a511ddaf00731ca237f77de40933bb4bee3d93182a3aa56e9b0cbf859e8bf82",
+      "hash": "sha256:4c7a93737377f49c009b2f4323e6d124243f3b50c656d103161db02c31f91f2e",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b6fe73be52057453134d5e2e6ca7cdb9f1bc6aa5632e9ce3825034d299af8045",
+      "hash": "sha256:aa4e7d231d91ae2774ce097065ec08041d853ab1bbb7e5a18f91250e664a72f9",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33625,
+        "triangles": 33605,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/whole-native-plan-rounded-chamber-and-complete-rear-ranges.png",
-      "hash": "sha256:dbbcc963e86316b26a6cf31ecab988e9998edea4c049b9438498a9b45a95a9a6",
+      "hash": "sha256:e9b4ddd5c2c03bb45691f5b50ba77d4fe85deadfd1cfe50342621f167abae768",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/twelve-real-columns-deep-porch-and-solid-pediment.png",
-      "hash": "sha256:3d3a032aeeb2ab54dd2200a609a54f0c9dc0c4ab446f8146b88499af95273b7e",
+      "hash": "sha256:13008183fed18f22c831125e762980add93275ea2ce707f62abe9f93b01c7d86",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/north-stair-native-corners-and-closed-door-behind-columns.png",
-      "hash": "sha256:1faeb64f1fd83f782b6bc61d91c023c4d20eb2363c072a15fa2eb2d7d730534c",
+      "hash": "sha256:f82fab96f5302d0a035d3b1b165c4ba89b31d2fe10bcbe045f6a27b6a62c57a5",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/four-column-court-portico-open-arcades-and-mansard-dormers.png",
-      "hash": "sha256:d65fd9c46da005f64c01b91cce382472ff5ec57ff17fff5ec33ecb1892cf2f82",
+      "hash": "sha256:90a8953fb128d4436d631561a949145e0a39cd77e572622dede90e663cbafbe2",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/three-real-courtyards-and-returned-administrative-ranges.png",
-      "hash": "sha256:580176c964de056f6a385fe99c7fc4d217d35f094412b2f75db8b37e2694fc36",
+      "hash": "sha256:180d167963e6f7ada2a7aef276c0e8162e44e5064ef08b43cd1157356386fe4c",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/rear-open-colonnade-corner-pavilions-and-complete-roofs.png",
-      "hash": "sha256:90e21662874bab74b913dd7e7c771337ad4070188e3dac5fd91653ea460ad3cf",
+      "hash": "sha256:f75cb5b735498a6538993577a385c0cd09a42647a45309fce9040b80b83878b3",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/whole-signed-plan-and-all-native-court-holes.png",
-      "hash": "sha256:b20b70636f845c1fb047c5612fbaae1cab7eda264ea09f0b0a67c76d0d3b9295",
+      "hash": "sha256:1adb2c8deb78c35b3704b2a9075dff9f7b47554e25ec12906a0a083b2f1a9107",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/whole-palace-skyline.png",
-      "hash": "sha256:ffb9dc61846f3b1fa5a645be0fb0f084fcf58d3cc71c0cb2cdc91c2173416d87",
+      "hash": "sha256:7a19dc281748e3f7e3d97ac37077dde6fe1afc7b66b2f64cf19b952a43ea97f8",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/whole-palace-district.png",
-      "hash": "sha256:47fa96c12745303aae3eb957a83efa81ec7bed003b72fe1cb8a71e82d178e44c",
+      "hash": "sha256:d524c05bc482faa89fe95d690c76a488338708dc9ca865f78b4f851202e69a90",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/whole-palace-street.png",
-      "hash": "sha256:9aaabb6e0bb22b3111ad4398ef00d108afbd2f776df7f1fc419ecdbf200465e6",
+      "hash": "sha256:6584881043f802602288631bdb15e9f11fd9510bf241d7edc218e846390fd500",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:313e3657568bb923a2ab297f004547f50ce4f29e13de1a5983f21a87463791fb",
+        "lodHash": "sha256:961de7ab7e00b5e7f7baa32863fb4a41536e96039de41b7967d75eb91d2faa35",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53448,
+        "triangles": 54301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/whole-palace-closeup.png",
-      "hash": "sha256:dbbcc963e86316b26a6cf31ecab988e9998edea4c049b9438498a9b45a95a9a6",
+      "hash": "sha256:e9b4ddd5c2c03bb45691f5b50ba77d4fe85deadfd1cfe50342621f167abae768",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:21c82a50dda9dc5fbc2f22337212460b3dcd2749065fbdeb844405790e040c7b",
+      "hash": "sha256:a19ed355501df78de74c9a21487a3a3186208f00b8000154471c24b73ce8817d",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:ba62fb524153db360e4d419c5eb6dd7fb209f0ba22cdbcf24d0825446e53a562",
+        "lodHash": "sha256:f9310b749cd5fd1276348d05c33013eaa66292085eb983ce45e7e01613f81a3b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39321,
+        "triangles": 39301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1497,17 +1704,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f1af955b023b0df330c9a810ae11a48c1f215b10164aa7b0c22114af713d7131",
+      "hash": "sha256:d0e9eaabbc4d702e68b799b3a88f70f2d44197812b0e0517c2be58c4b34f3d5a",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:9dd1ee12dbecda2751d9c9d21fbb61838ada2220e8bdbe553500955e24bad666",
+        "lodHash": "sha256:f8e43d39d3dfcb1a8bf1f6bc56f1d3734ab15b3562f0309e18660965987f6c62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41747,
+        "triangles": 41905,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1536,8 +1743,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1553,17 +1768,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:070bd6ca6db44d9bedeefd3c7c551fcd1c5c9d17916ab0367f33b784d533df22",
+      "hash": "sha256:6c1a1e42756efa18ce4138b946d02e3059a9c7128828bf6447ca98b33b511cde",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:313e3657568bb923a2ab297f004547f50ce4f29e13de1a5983f21a87463791fb",
+        "lodHash": "sha256:961de7ab7e00b5e7f7baa32863fb4a41536e96039de41b7967d75eb91d2faa35",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 53448,
+        "triangles": 54301,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1592,8 +1807,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,
@@ -1609,17 +1832,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f834c2b6363fdee58860d086cd583edf7a06b38b3bc04845deb83c97ecf43915",
+      "hash": "sha256:112b814ce5fd3d026802d15cc0e5ee455e6efef803d430f9216922d911b91369",
       "state": {
         "assetId": "molen.worldgen.structure.palais_bourbon",
         "runtimeHash": "sha256:5f97859f300d67a55bb28118126727e1464ba265ad6250e9e6a1ceb84a67c4c7",
-        "lodHash": "sha256:f36682b3e5e9f28d676273f0c65e3cc97aeaa3f7e72890b02be1d45b5ed644e9",
+        "lodHash": "sha256:3eb0e7f0be524cd26d35bbacc7fc7fc1e797653e95e326538eb6c9c52e4d3915",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 98686,
+        "triangles": 99809,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u09/palais_bourbon/terrain-review.terrain.json",
@@ -1648,8 +1871,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.55,
+        "reviewCenter": [
+          -2.3851,
+          8.7802,
+          -1.9197
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 198,
           "outlines": 5,

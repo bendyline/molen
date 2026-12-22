@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -398,10 +399,10 @@ function build(out, lod) {
       c.roof,
     );
 }
-export const larabangaSkyline = (out) => build(out, 0);
-export const larabangaDistrict = (out) => build(out, 1);
-export const larabangaStreet = (out) => build(out, 2);
-export const larabangaCloseup = (out) => build(out, 3);
+export const larabangaSkyline = outward((out) => build(out, 0));
+export const larabangaDistrict = outward((out) => build(out, 1));
+export const larabangaStreet = outward((out) => build(out, 2));
+export const larabangaCloseup = outward((out) => build(out, 3));
 const recipe = 'larabanga-mosque-model.mjs',
   camera = [11, 8, 15.3],
   lookAt = [0, 2.1, 0.3];

@@ -1,77 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.ponte_umberto_i",
-  "reviewedOn": "2026-10-27",
-  "inputHash": "sha256:a4ad0378d067db6c820c46a7291b344fd178fc6fdcf36a5736b402a4ac7f2641",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:04cd45de48702b55f3cf260ddb7beccf9acc5b077cfed28e7cd3b7140f58dc6c",
   "sourceHash": "sha256:2edb875f912c67edf4e949c0efa97d4808de3e404da4742538f82aa188655fcc",
   "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-  "captureReportHash": "sha256:52ec89494f8ab2519dd3f2bcc818478831220fbeedecc96e29b90b686dbcbbf9",
+  "captureReportHash": "sha256:150fea4035821db99e427ce815e020dc4556aadd61d14ae6ddf43a31cabbc77b",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/scene-preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/whole-upstream-elevation.png",
-      "shots/downstream-arches-and-piers.png",
-      "shots/road-walk-and-median.png",
-      "shots/pier-shield-and-cornice.png",
-      "shots/median-lantern.png"
+      "preview.png"
     ],
-    "captureReportHash": "sha256:52ec89494f8ab2519dd3f2bcc818478831220fbeedecc96e29b90b686dbcbbf9",
-    "notes": "Inspected 61 current frames: 10 portable, 10 shared-material/geographic, 26 medium-fi and 15 native views. Three genuine segmental arches, two round-ended pier heads, cornices, solid parapets/coping, simplified shields/laurel, asymmetric walks, raised median, six curved lamps and chain fencing remain recognizable. The four runtime models retain the full arch silhouette at their intended distances; small relief, chains and lantern curvature enter nearer levels. The original 20188-triangle body and every original grouped vertex attribute remain exact; ten small paving prisms add 120 triangles for the bank landings."
+    "captureReportHash": "sha256:150fea4035821db99e427ce815e020dc4556aadd61d14ae6ddf43a31cabbc77b",
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.6% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.52% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 8.55% of the closeup was seen through in its worst view before, 0.01% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected 61 current frames: 10 portable, 10 shared-material/geographic, 26 medium-fi and 15 native views. Three genuine segmental arches, two round-ended pier heads, cornices, solid parapets/coping, simplified shields/laurel, asymmetric walks, raised median, six curved lamps and chain fencing remain recognizable. The four runtime models retain the full arch silhouette at their intended distances; small relief, chains and lantern curvature enter nearer levels. The original 20188-triangle body and every original grouped vertex attribute remain exact; ten small paving prisms add 120 triangles for the bank landings."
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/whole-upstream-elevation.png",
-      "shots/shared/downstream-arches-and-piers.png",
-      "shots/shared/road-walk-and-median.png",
-      "shots/shared/pier-shield-and-cornice.png",
-      "shots/shared/median-lantern.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "captureReportHash": "sha256:2f8e2219a473e8401c0521e1aabd3f3deb0753276435868f2a024b06feaacab1",
-    "notes": "Five existing shared 256px graphs: stone_travertine, stone_limestone_raw, stone_granite, concrete_plain and metal_painted. Metric UVs and linear vertex tints provide variation; local lantern glass is a physical translucent material. No embedded or private images, copied photograph pixels or downloaded meshes. Each shared graph is read once and all model/support resources dispose on unload."
+    "captureReportHash": "sha256:fe2b9dabdbcbb97b00ec2b774430150b96f96e8e8f9f16b42955cc39a105fd97",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Five existing shared 256px graphs: stone_travertine, stone_limestone_raw, stone_granite, concrete_plain and metal_painted. Metric UVs and linear vertex tints provide variation; local lantern glass is a physical translucent material. No embedded or private images, copied photograph pixels or downloaded meshes. Each shared graph is read once and all model/support resources dispose on unload."
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/whole-upstream-elevation.png",
-      "medium-fi/downstream-arches-and-piers.png",
-      "medium-fi/road-walk-and-median.png",
-      "medium-fi/pier-shield-and-cornice.png",
-      "medium-fi/median-lantern.png",
-      "medium-fi/whole-umberto-skyline.png",
-      "medium-fi/whole-umberto-district.png",
-      "medium-fi/whole-umberto-street.png",
-      "medium-fi/whole-umberto-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "captureReportHash": "sha256:2fdde197a710721fca460fda626b40d0c8ee8966cdaba3e22f7f00e3b937e3ea",
-    "notes": "Detailed source master: 20308 triangles / 2440740 bytes. Browser levels: 956 / 1596 / 7532 / 14580 triangles and 80088 / 137572 / 730300 / 1422484 bytes. Initial skyline plus district is 217660 bytes, below the phone/laptop download targets. Physical-device timing is still unmeasured."
+    "captureReportHash": "sha256:389858433ecf03654bce0ac3de6fd2227f16373ecc0ccc5b740df150710477c6",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Detailed source master: 20308 triangles / 2440740 bytes. Browser levels: 956 / 1596 / 7532 / 14580 triangles and 80088 / 137572 / 730300 / 1422484 bytes. Initial skyline plus district is 217660 bytes, below the phone/laptop download targets. Physical-device timing is still unmeasured."
   },
   "geographicReview": {
     "status": "passed",
@@ -101,22 +58,22 @@
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.skyline.glb\",\"hash\":\"sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b\",\"bytes\":80088,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.skyline.glb\",\"hash\":\"sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882\",\"bytes\":81576,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.district.glb\",\"hash\":\"sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b\",\"bytes\":137572,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.district.glb\",\"hash\":\"sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45\",\"bytes\":166140,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.street.glb\",\"hash\":\"sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107\",\"bytes\":730300,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.street.glb\",\"hash\":\"sha256:a39cba732254847c9abd0be3c4c6d3f7a5803b452da3d4c9870e384bc1951bbc\",\"bytes\":765340,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.closeup.glb\",\"hash\":\"sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a\",\"bytes\":1422484,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/sr/sr2/ponte_umberto_i/model.closeup.glb\",\"hash\":\"sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87\",\"bytes\":1506732,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "arches-piers-cornices-coping-relief-lamps-bank-landings",

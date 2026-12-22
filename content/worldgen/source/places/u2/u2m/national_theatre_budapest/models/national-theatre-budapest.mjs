@@ -2,6 +2,7 @@ import {abox,extrude,facade,fbox,gableRoof,lathe,opening,outwardRing,quad4,ribbo
 import {loft, sphere} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {withFootprintCaps} from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {mappedPlan} from './site-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces={
  base:{slot:'foundation',graph:'stone_granite',roughness:.88},
@@ -163,6 +164,6 @@ function build(sink,detail){
  landmarks(out,detail);
 }
 
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildMaster=out=>build(out,2);
+export const buildSkyline=layered(out=>build(out,0));
+export const buildDistrict=layered(out=>build(out,1));
+export const buildMaster=layered(out=>build(out,2));

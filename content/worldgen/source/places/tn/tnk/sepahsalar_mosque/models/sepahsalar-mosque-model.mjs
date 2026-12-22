@@ -20,6 +20,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   brick: surface('wall', 'brick_flemish'),
@@ -844,7 +845,7 @@ const mosque = pavilion(
       },
     ],
   },
-  draw,
+  outward(draw, { grade: -3, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = mosque;
 export const model = {

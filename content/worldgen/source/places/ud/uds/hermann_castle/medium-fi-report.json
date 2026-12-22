@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.hermann_castle",
-  "sourceHash": "sha256:be6e372fe15743400d6ba928067a91185ca3db853f4ff72cffc98798a56dc5fd",
-  "runtimeHash": "sha256:bdba4e935abef7e018388e31c33494ba3bec3d24ae0140e94034a61ddf9840d1",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.hermann_castle",
+    "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9"
+  },
+  "sourceHash": "sha256:dc982f9ea9228229ce0f4d2045ca38b872073071760ba32037385100da122e47",
+  "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:42fd9db043c01b5ba787f8b9fa53934fda22d25fe4557ce3587fd018e5d9238f",
-      "bytes": 68320,
-      "gzipBytes": 11740,
-      "triangles": 660,
-      "cpuBytes": 66888,
-      "gpuBytes": 66888,
+      "hash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
+      "bytes": 103484,
+      "gzipBytes": 18022,
+      "triangles": 1000,
+      "cpuBytes": 102048,
+      "gpuBytes": 102048,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fe42ce96e83e22930351fd8daaa3dbe94aac122264914d2fe6d756946d646dd6",
-      "bytes": 136832,
-      "gzipBytes": 32814,
-      "triangles": 1462,
-      "cpuBytes": 131856,
-      "gpuBytes": 131856,
+      "hash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
+      "bytes": 157604,
+      "gzipBytes": 37492,
+      "triangles": 1683,
+      "cpuBytes": 152624,
+      "gpuBytes": 152624,
       "errorMeters": 0.7,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8052dffae29c203316b24367a750c97d4f1a229148375c8b850dd4a083c5c5fb",
-      "bytes": 262244,
-      "gzipBytes": 59749,
-      "triangles": 2900,
-      "cpuBytes": 257268,
-      "gpuBytes": 257268,
+      "hash": "sha256:3b17e4304b826fab3541b78bb7d1e64a8433df0b24f3254ce5ecee88735d13ff",
+      "bytes": 289444,
+      "gzipBytes": 65072,
+      "triangles": 3202,
+      "cpuBytes": 284460,
+      "gpuBytes": 284460,
       "errorMeters": 0.3,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6762a289b8937dbb8a626077be0c31ac4b841422fe9a454f5855feaba238a62f",
-      "bytes": 469832,
-      "gzipBytes": 100665,
-      "triangles": 5348,
-      "cpuBytes": 464844,
-      "gpuBytes": 464844,
+      "hash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
+      "bytes": 501532,
+      "gzipBytes": 108568,
+      "triangles": 5699,
+      "cpuBytes": 496544,
+      "gpuBytes": 496544,
       "errorMeters": 0.1,
       "drawCalls": 4
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:42509428c89e545be844d0f42c01e804b77ec079f4328ad543ddbb2df7463006",
+      "hash": "sha256:00e07d1df695ce7d644d653fe4403a0d098ee652b59ec92bd696de6b0e5eef5c",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -123,19 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:35740fa11eda6cbea0283a52d3d6ae1423e5415fa38af5e411d08a38fa629d64",
+      "hash": "sha256:8220324d4cd53c08f7bee7b697b3741fbaae070bc63c514cc8899d865afd0b1a",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -161,19 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:867a22d34cc9efd115d031b7329f3ba383c2d4fb27f381caf024962de9dd56d9",
+      "hash": "sha256:d018a88a3cb47855c38e4621e7251a2c67a1aa4f7eaad9d1a5b2ca474c0b2164",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -199,19 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fa79349ae013bff2379cefe53faa33ab87893bfad0762b4c2ecdb4114507437f",
+      "hash": "sha256:95decb851f95f806543c3a4bc23b5227708c8b5fee706b37245700d9e2de4baa",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -237,19 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1e92a7f2b1c85de9f69f2b2b8b7732117f8d2f93fe5cc6b39b47662cf4d97f0c",
+      "hash": "sha256:d465bd102ae696c436b76542a6e5431acd09635e1fff953892b139da036f519a",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -275,19 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:34a7e67d298bd85d401962ef6893bfab6e12b9f13dbf17a4e17a607331f2e31d",
+      "hash": "sha256:d42b1e3990b85ae32a129e2ca781518d074ebe4d61ebe6c147c8a5fc6b977c3c",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -313,19 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c1a5b27ab747afab0319d18afc411164a3355a00f6139426bafa248babedebaa",
+      "hash": "sha256:d789570002380bb7bb9944d8ef1dc96a8f747b50a6fc56e3ac346b624b0f524b",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -351,19 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9d933c5b155d76b3ff569c4946ce3c2464a9af0471bc0e65637c7189b57642cc",
+      "hash": "sha256:e51c8a7555fa033d5ccf59635485ad82915a4de06d0e2840551d34ee6c22c299",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -389,19 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:805e9fdc771d9d501611f93429c013652c8459486afce48d824ce991d150dbcb",
+      "hash": "sha256:895983c07a1678912576ac96ee11ab00ac374381da9764efd5fad7e150c36483",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -427,19 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f38415b586792877e3a94def11fa3e8635fe12d23097486d7f7c0796f6d0f1e6",
+      "hash": "sha256:ec7e59a1078b3b493a1da46e181f7a073d95f1e1c49dfd37cbdab9fceae8861c",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -465,19 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:59954215340e6e0c283534053d6ed4ff5485425c2ef30743c6aeed34aa7bcfb8",
+      "hash": "sha256:6204d4e12d1b941b9d8d0f590062ee4e1a3eb6504f78642eb9acd910944a3a02",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -503,19 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ed17f2872508a8944b2786961fe7e3f16e1bdf1db878e67310f080b49a86fc8",
+      "hash": "sha256:1a29a3a12678bc819e2b82494536720ef2e7a05d066f763e106f20e239eb617d",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -541,19 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b4e54accef3fc0fb36acf5548e05428e66f39753895399f9965eac774382c5c0",
+      "hash": "sha256:51a6fe4dce3e550910033f404f3a4c9203a0a02b4530a0e824ca5f1bc21a205f",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53142,
+        "triangles": 53482,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -579,19 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-yard-and-white-tower.png",
-      "hash": "sha256:9ccb7e55b87da7a7a253390d83817c79a42e7b47e11f6d4e698ed4c66da15c17",
+      "hash": "sha256:828fb22c5ae6dc9c1606703caa747fffa615f8b8ff5cd93eca2e065dab33663f",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -617,19 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/river-side-convent.png",
-      "hash": "sha256:322f3b1508f1fde997fd2d3993c3395acc8f43111bedf6048863dd97a7a93da5",
+      "hash": "sha256:16614df155b7d6b144d5b3d9c3e72fe1d2920833022ebb82fe99e7b463894c6e",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -655,19 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-yard-and-entry.png",
-      "hash": "sha256:93629e9ad644b6778e3a929277e1cee49ffce72d690a43294e992b7f8e136c3e",
+      "hash": "sha256:5068d445a078e87ba22cc15c7978b632f51f128d86e83ac881320779a04d090a",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -693,19 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-gable-and-hoarding.png",
-      "hash": "sha256:bd999067782bb432effefeef1723a362c602fd14e076e7c73eac501487b89454",
+      "hash": "sha256:d7e684997741c110813dc670ea2c5acc7af0fa2c3c2ecd7c32f4e4dd07e95624",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -731,19 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inward-roofs-and-open-court.png",
-      "hash": "sha256:d3f377f5cd75366f357927b228e05c43aaf0a607ea6edf134fdef89389704811",
+      "hash": "sha256:77e685c36a6f423f5737b00db2a85b1e74b800acedfb97649f09fe0549ddf841",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -769,19 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-courtyard-plan.png",
-      "hash": "sha256:3c6ac65ed0d2ef39eb7ae5eb1b1702643f27f2899995ed47fa9070185a6b67ce",
+      "hash": "sha256:f70ada689b8bb6140d0e0bc0d3bb2c97064578201fab721186eeeae74dfa73b3",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -807,19 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hermann-skyline.png",
-      "hash": "sha256:2aa57a4b8f38701c2362453bf4287829e32a844240ee63458f826cc2d3f988cf",
+      "hash": "sha256:64d5b1ab77bb5e8bab6e76fd01807639b250064a4fbddde6fa03fc7445dea1c8",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -845,19 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hermann-district.png",
-      "hash": "sha256:ed69e330a9aa34eab216bec738519dc87431c0c4e22e427577e325e9120b7e68",
+      "hash": "sha256:cd2df1103667608872c6415b9b248d407b234781f189e55f151f2e17eac3d57f",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -883,19 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hermann-street.png",
-      "hash": "sha256:178e6396f7a086550497955f3ad7cf9aeb78813bd4badf2c9935b52b67d9593a",
+      "hash": "sha256:2dd316b7c8e7b5d92cb355db2868d1f6eaeac24088d3d9a7d15a443b21bb8ea7",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:3b17e4304b826fab3541b78bb7d1e64a8433df0b24f3254ce5ecee88735d13ff",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59938,
+        "triangles": 60240,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -921,19 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hermann-closeup.png",
-      "hash": "sha256:76d8e4ead75f7753ae4e7fc3db9bfb2fea91361ea309a8cb5599a8192f0485df",
+      "hash": "sha256:a030c6c0bbc4de19b70569e0e06b17fbda89271c1c0c6ab88a0209b5bc4dd222",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -959,19 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4ca981a562b87b2a2ef1b3123983468e6ad3ab2592a14394f6099a5ef1d1b1c4",
+      "hash": "sha256:afb4e6830721ae88afcf28b8ed918ffa12461b2840e54d3cc153f3ae1bc4e56b",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:ebdb9ad8587be8166548da134af6be672592c4aea1caa54caca546e995cdff94",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57698,
+        "triangles": 58038,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -997,19 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:34a7e67d298bd85d401962ef6893bfab6e12b9f13dbf17a4e17a607331f2e31d",
+      "hash": "sha256:d42b1e3990b85ae32a129e2ca781518d074ebe4d61ebe6c147c8a5fc6b977c3c",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:6700ed8c3b5dde865d6beb02f05551a6368c3ff6d333f7cd6b14731eaaaaa9f2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 58500,
+        "triangles": 58721,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -1035,19 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9fec6f96d593cc014228ec87c360f9f43a0df5bbcb987d8ba782c459ae30f3b4",
+      "hash": "sha256:f343494b54ba4e83cd650008485a471361357808886eac9edeeecd9d2558d567",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:3b17e4304b826fab3541b78bb7d1e64a8433df0b24f3254ce5ecee88735d13ff",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59938,
+        "triangles": 60240,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -1073,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9347070112fd884fd9efcb0dbdbd6d9a1896ae3690de487768a9a94f036ed1c9",
+      "hash": "sha256:c536db12d0a10d7b2de7a5ba53aca409f0117f04533293e5786c19c1c874743b",
       "state": {
+        "assetId": "molen.worldgen.structure.hermann_castle",
+        "runtimeHash": "sha256:c50cf8a80c4154ae970c0d9c878d6dd06eaac4b644a5e156fb31a735c86e23f9",
+        "lodHash": "sha256:527325eb2ac1c5c0c7bb2600287c5c12272c1ec597ccadae132d46b402868b47",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 62386,
+        "triangles": 62737,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/uds/hermann_castle/terrain-review.terrain.json",
@@ -1111,7 +1440,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.6615,
+          19.0308,
+          -2.171
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

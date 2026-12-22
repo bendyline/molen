@@ -16,7 +16,7 @@ Specific complete mapped British Museum complex: irregular original gallery wing
 
 ## Model and axes
 
-62,718 triangles; 188,154 vertices; 7 material groups; 7,530,376 bytes. Native bounds: -135.088, -12.337, -125.233 to 143.044, 37.000, 152.528. Source hash: `sha256:71e71b581c3d111b1e6e6d9829056c803aa4a23cffb1b563967551dee545e954`.
+63,185 triangles; 189,555 vertices; 7 material groups; 7,586,412 bytes. Native bounds: -135.112, -12.367, -125.257 to 143.068, 37.000, 152.553. Source hash: `sha256:60a17852cd36ac1801af89e56461c5619596a0b26acb563c15808db194765000`.
 
 {"x":"east","y":"up","z":"south"}
 

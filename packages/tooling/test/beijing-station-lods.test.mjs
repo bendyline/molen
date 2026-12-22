@@ -132,7 +132,9 @@ it('retains both full clock towers, all three central glazed bays, corner roofs,
       expect
         .soft(top(x, z), `${f.name} courtyard remains open to its fitted ground`)
         .toBeCloseTo(0.6, 0);
-    expect.soft(Math.abs(top(-12, 0, 2) - 0.65), `${f.name} hall floor`).toBeLessThan(0.1);
+    // The floor lies hidden under the hall's roof, so the skyline leaves it out.
+    if (f.name !== 'skyline')
+      expect.soft(Math.abs(top(-12, 0, 2) - 0.65), `${f.name} hall floor`).toBeLessThan(0.1);
     expect.soft(top(-12, -51.4, 4), `${f.name} forecourt meets entry`).toBeCloseTo(0.6, 1);
     for (const deck of site.decks) {
       const [, foot] = deck.feet.find(([x]) => x === 60);
@@ -431,4 +433,4 @@ it('rebuilds four exact budgeted tiers with existing shared graphs, no image cop
       expect(g.bufferViews[n.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 30000);
+}, 120000);

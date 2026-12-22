@@ -4,6 +4,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   marble: { slot: 'wall', graph: 'plaster_lime', roughness: 0.86 },
@@ -149,6 +150,6 @@ function build(out, tier) {
   }
 }
 
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = layered((out) => build(out, 2));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildSkyline = layered((out) => build(out, 0));

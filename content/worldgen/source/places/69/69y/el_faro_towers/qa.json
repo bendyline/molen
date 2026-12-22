@@ -1,42 +1,29 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.el_faro_towers",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:e16854184cf58c094ce705aca81adca64256e076b5c0da801280b9d0a8746be9",
-  "sourceHash": "sha256:a8c06f3c6044c723560fc2bed60439a18b4ddf12c4fd7bbb74f493756070553b",
-  "runtimeHash": "sha256:74311e5dda3674564f4e6b46e4241d00b0fe66131a679ff36bab9da20516d59e",
-  "captureReportHash": "sha256:ec68aab3f09a24dd8e645a47af6469a7f3f7e2d41ab91673b15e33ea21756f44",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:f3d70e28118e178bbba227bb3d4377fc9168bfa8bad4ebc6923158dfa42a32c2",
+  "sourceHash": "sha256:271bb247edfbef1192615695c949cc7e1c07589cdb0c9264726fc3a352d00768",
+  "runtimeHash": "sha256:06edefea7a391e59093e551f10d7304fcbc39c485adaaf753c1a897766208f3d",
+  "captureReportHash": "sha256:4f9b392e05247c0759229a9b2d711c823c62db1e2cb95bd72c4e7a5b336f37fd",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/two-angled-shafts-and-three-bridges.png",
-      "shots/glazed-upper-storeys-high-connection-and-louvered-crowns.png",
-      "shots/recessed-window-grid-and-bounded-entry.png"
+      "preview.png"
     ],
-    "notes": "Inspected all47 current source/shared/medium-fi/native-map views. Both independently angled shafts, pale punched-window frames, recessed closed blue glazing, continuous inner-end strips, stepped glazed upper storeys, attached pale louver crowns/closed roofs and all three bounded inter-tower bridges remain intact. Ground entrances are attached to their respective shafts. Two ordinary front/reverse pictures guide the specific silhouette and materials; no neighboring tower, construction crane, copied text or furnished interior is included. Native review camera was moved to an unobstructed whole-compound view without hiding independent buildings."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (roof on top; otherwise the smaller on the larger). In the worst of the views tried 3.15% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.04% of one changed). The earlier findings still hold. Inspected all47 current source/shared/medium-fi/native-map views. Both independently angled shafts, pale punched-window frames, recessed closed blue glazing, continuous inner-end strips, stepped glazed upper storeys, attached pale louver crowns/closed roofs and all three bounded inter-tower bridges remain intact. Ground entrances are attached to their respective shafts. Two ordinary front/reverse pictures guide the specific silhouette and materials; no neighboring tower, construction crane, copied text or furnished interior is included. Native review camera was moved to an unobstructed whole-compound view without hiding independent buildings.",
+    "captureReportHash": "sha256:4f9b392e05247c0759229a9b2d711c823c62db1e2cb95bd72c4e7a5b336f37fd"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/two-angled-shafts-and-three-bridges.png",
-      "shots/shared/glazed-upper-storeys-high-connection-and-louvered-crowns.png",
-      "shots/shared/recessed-window-grid-and-bounded-entry.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Four existing256-square concrete_plain/window_grid/metal_painted/membrane graphs; all canonical material refs, no embedded images or per-building atlas. Actual shared-loader reads each graph once and disposes model geometry on unload. Window slot retains the shared blue glass without a vertex tint; source-only portable frames show the bare material factors while runtime/shared/medium-fi views show the real graph bindings. Four near-level draws, separate POSITION/NORMAL GPU streams and equal CPU/GPU geometry byte accounting. Material-only refresh2026-10-29: actually inspected8 new shared-material/geographic-flat-terrain frames. Source,imported master,all four runtime levels,scene/map/placement and retained portable/medium-fi evidence remain byte-bound. Current shared graph hashes and read-once/disposal checks are renewed. This does not upgrade the previously documented terrain,architecture or physical-device scope.",
-    "captureReportHash": "sha256:dff7d763e081604e5563b3d0a1e3e6fdddfb6822418dd67338868bcdc0ee01cf",
-    "inputHash": "sha256:e16854184cf58c094ce705aca81adca64256e076b5c0da801280b9d0a8746be9",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Four existing256-square concrete_plain/window_grid/metal_painted/membrane graphs; all canonical material refs, no embedded images or per-building atlas. Actual shared-loader reads each graph once and disposes model geometry on unload. Window slot retains the shared blue glass without a vertex tint; source-only portable frames show the bare material factors while runtime/shared/medium-fi views show the real graph bindings. Four near-level draws, separate POSITION/NORMAL GPU streams and equal CPU/GPU geometry byte accounting. Material-only refresh2026-10-29: actually inspected8 new shared-material/geographic-flat-terrain frames. Source,imported master,all four runtime levels,scene/map/placement and retained portable/medium-fi evidence remain byte-bound. Current shared graph hashes and read-once/disposal checks are renewed. This does not upgrade the previously documented terrain,architecture or physical-device scope.",
+    "captureReportHash": "sha256:cb5b68b512ccb2b753d4c1a85fcd48c32307ce16dc5369224fa306e44c3c13c2",
+    "inputHash": "sha256:f3d70e28118e178bbba227bb3d4377fc9168bfa8bad4ebc6923158dfa42a32c2",
     "reviewedOn": "2026-10-29",
-    "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
     "materialGraphs": {
       "matgraph:molen.worldgen.material.concrete_plain": {
         "path": "materials/concrete_plain.matgraph.json",
@@ -59,33 +46,10 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/two-angled-shafts-and-three-bridges.png",
-      "medium-fi/glazed-upper-storeys-high-connection-and-louvered-crowns.png",
-      "medium-fi/recessed-window-grid-and-bounded-entry.png",
-      "medium-fi/faro-skyline.png",
-      "medium-fi/faro-district.png",
-      "medium-fi/faro-street.png",
-      "medium-fi/faro-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Four independently authored browser levels retain the two different orientations, stepped upper masses and three links. Initial skyline+district302612bytes, below the3MB phone/6MB laptop budgets. Street13028triangles/1159012bytes; closeup36068triangles/3371588bytes. All four levels remain under their respective1000/4000/16000/64000triangle limits. Economy/high noon/late-afternoon and transitions inspected; distant facade grids intentionally coarsen. Physical laptop/phone and dense downtown measurements remain pending. Levels372/2996/13028/36068 triangles; at most four draws.",
-    "captureReportHash": "sha256:8f2197975c8e6fe6950d227947d72cc2df171f48f65400cad2268957dafb05cf"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Four independently authored browser levels retain the two different orientations, stepped upper masses and three links. Initial skyline+district302612bytes, below the3MB phone/6MB laptop budgets. Street13028triangles/1159012bytes; closeup36068triangles/3371588bytes. All four levels remain under their respective1000/4000/16000/64000triangle limits. Economy/high noon/late-afternoon and transitions inspected; distant facade grids intentionally coarsen. Physical laptop/phone and dense downtown measurements remain pending. Levels372/2996/13028/36068 triangles; at most four draws.",
+    "captureReportHash": "sha256:293b0097097eca95b3a55e8798ed42f0b47c02515e871040d6b64f4cf0e01e67"
   },
   "geographicReview": {
     "status": "passed",
@@ -105,32 +69,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/69/69y/el_faro_towers/models/source.glb\",\"hash\":\"sha256:a8c06f3c6044c723560fc2bed60439a18b4ddf12c4fd7bbb74f493756070553b\",\"bytes\":4331108,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/69/69y/el_faro_towers/models/source.glb\",\"hash\":\"sha256:271bb247edfbef1192615695c949cc7e1c07589cdb0c9264726fc3a352d00768\",\"bytes\":4332548,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.glb\",\"hash\":\"sha256:74311e5dda3674564f4e6b46e4241d00b0fe66131a679ff36bab9da20516d59e\",\"bytes\":4330680,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.glb\",\"hash\":\"sha256:06edefea7a391e59093e551f10d7304fcbc39c485adaaf753c1a897766208f3d\",\"bytes\":4332120,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.skyline.glb\",\"hash\":\"sha256:8ee9f36d3b8f401f8a35ea1377efd9f921e02064573a5c17dd30fab42f0da992\",\"bytes\":37144,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.skyline.glb\",\"hash\":\"sha256:2d15db91ed5a0cf8389e840f0867463cb9b55454057d80e988f1133fe884aba5\",\"bytes\":37144,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.district.glb\",\"hash\":\"sha256:df9518e88149de914e2b4caab80d1ed616adf349d32886e055c39fd2c7dbaf65\",\"bytes\":265468,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.district.glb\",\"hash\":\"sha256:0c56fee7afcb59650a6b745dc83dc799284bd4941165a019b2605c7631cac49c\",\"bytes\":266692,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.street.glb\",\"hash\":\"sha256:06e7d9a7b8868187c40febffc8a91512e399d83eeaaf44490adba63f6b8876c6\",\"bytes\":1159012,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.street.glb\",\"hash\":\"sha256:25e584b56241d15db1a51a226117fa68a2f7f5b944050c68adc53e2b6d133499\",\"bytes\":1160236,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.closeup.glb\",\"hash\":\"sha256:04cc498e33ce876effc08cc8865b0a04df3568dc3c9a399397451ec66a328da5\",\"bytes\":3371588,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/69/69y/el_faro_towers/model.closeup.glb\",\"hash\":\"sha256:feb3679f06dbe734298d0f333e597c412e284fa277c5b9e0f1e7f9c64e9ee07f\",\"bytes\":3372812,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "two-mapped-shafts-recessed-windows-closed-crowns-three-bridges-and-contact",

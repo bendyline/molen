@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/ez/ez6/mateus_palace/models/generate-mateus-palace.mjs`. Add `--check` to verify exact regeneration. 18009 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ez/ez6/mateus_palace/models/generate-mateus-palace.mjs`. Add `--check` to verify exact regeneration. 21223 triangles; 4 materials; no embedded photographs.

@@ -1,863 +1,1158 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.london_victoria_station",
-  "inputHash": "sha256:66cb87fea4d498819657890eb26a33b16f714714391dbe335b82bcdc5aa365cc",
-  "sourceHash": "sha256:1cd5210d028606134fd6e2c29ae24f2dd7fdf0510e0405dde04e2b97ba18604b",
-  "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.london_victoria_station",
     "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad"
   },
+  "sourceHash": "sha256:1cd5210d028606134fd6e2c29ae24f2dd7fdf0510e0405dde04e2b97ba18604b",
+  "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-      "bytes": 94044,
-      "gzipBytes": 21604,
-      "triangles": 988,
-      "cpuBytes": 85488,
-      "gpuBytes": 85488,
+      "hash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+      "bytes": 97032,
+      "gzipBytes": 22895,
+      "triangles": 1000,
+      "cpuBytes": 88476,
+      "gpuBytes": 88476,
       "errorMeters": 1.6,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-      "bytes": 334452,
-      "gzipBytes": 78459,
-      "triangles": 3680,
-      "cpuBytes": 324696,
-      "gpuBytes": 324696,
+      "hash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+      "bytes": 365676,
+      "gzipBytes": 87342,
+      "triangles": 4000,
+      "cpuBytes": 355928,
+      "gpuBytes": 355928,
       "errorMeters": 0.72,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-      "bytes": 1128076,
-      "gzipBytes": 241828,
-      "triangles": 13836,
-      "cpuBytes": 1118268,
-      "gpuBytes": 1118268,
+      "hash": "sha256:f93ffbba5801a8bd3cbeaa005d394f5040fbb1666894f59458e68a9830d8a48e",
+      "bytes": 1292872,
+      "gzipBytes": 280145,
+      "triangles": 15649,
+      "cpuBytes": 1283052,
+      "gpuBytes": 1283052,
       "errorMeters": 0.28,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8e3fcd20573319015310a837c70d67335e6daf006461f9329b3de2f0339cf379",
-      "bytes": 4291180,
-      "gzipBytes": 1031348,
-      "triangles": 47958,
-      "cpuBytes": 4281336,
-      "gpuBytes": 4281336,
+      "hash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+      "bytes": 4915068,
+      "gzipBytes": 1189637,
+      "triangles": 54268,
+      "cpuBytes": 4905212,
+      "gpuBytes": 4905212,
       "errorMeters": 0.1,
       "drawCalls": 8
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:7efd376afb264de2566c664d1c53ad981b91e664d6095b04cddba1ffeb7866fb"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:26b296e96d088255db09e93aada28793ad9c88a0941648c659ba0ae6eaca717a"
+    }
   },
-  "fixtureHash": "sha256:f00ecf5f116d459bdb742003cbb7732729cd4f2b8a323d6adc4ba5bdc82ab0b6",
+  "focus": {
+    "center": [
+      -12,
+      7,
+      16
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:13cef9b19535d1f10310d15894734b6f890e5a9dce6f1822cd4f1ee938ab7546",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          119,
-          145,
-          -179
-        ],
-        "lookAt": [
-          -12,
-          8,
-          17
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-        "level": "skyline",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 679471,
-        "visibleMemberDraws": {
-          "london.victoria.station": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2158d63987e7a5b82356018033e92ffa746d7f1615d9ed4661f1b61372f53e33",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          176,
-          173,
-          -171
-        ],
-        "lookAt": [
-          -13,
-          10,
-          20
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 679471,
-        "visibleMemberDraws": {
-          "london.victoria.station": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4774083eb16546a602c43490ba9c0b94efcc5377fb4b40eaa9b37050d05e290e",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          176,
-          173,
-          -171
-        ],
-        "lookAt": [
-          -13,
-          10,
-          20
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 679471,
-        "visibleMemberDraws": {
-          "london.victoria.station": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c99b79934a00ae69124e942a28c63075a7255341a30542fc4d79143c4989dd78",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          176,
-          173,
-          -171
-        ],
-        "lookAt": [
-          -13,
-          10,
-          20
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 679471,
-        "visibleMemberDraws": {
-          "london.victoria.station": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:894a96162c3ad857bad0c8f897a934d12f4fc58ba16ae34c9c940c4bfedbbe81",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          176,
-          173,
-          -171
-        ],
-        "lookAt": [
-          -13,
-          10,
-          20
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:850ae6edd5c6d580d7a19e1aeae3bea070d1082e8de8f472e8c340a348778e8f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 679471,
-        "visibleMemberDraws": {
-          "london.victoria.station": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:81a2c0001aea014129dc0513cc29d14123a5bf6ec5d2190efaa4b95e0ae815b6",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          119,
-          145,
-          -179
-        ],
-        "lookAt": [
-          -12,
-          8,
-          17
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-        "level": "district",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 682293,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:092c1a8c7e209fcb186c8b7d08437c91f29e5603067615bb4d7e84c8dc575a61",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          117,
-          62,
-          -113
-        ],
-        "lookAt": [
-          -9,
-          11,
-          -1
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 682293,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4e01936f9873d77f7fd7955ce7f76a325d08631f08ad82791e3e543baf5d9117",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          117,
-          62,
-          -113
-        ],
-        "lookAt": [
-          -9,
-          11,
-          -1
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 682293,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:44d9016456a7714f9d8f8a98cb004da6319bc83361834e8da69cd55e7250b56c",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          117,
-          62,
-          -113
-        ],
-        "lookAt": [
-          -9,
-          11,
-          -1
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 682293,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e8fe7fef46fd60da19ed3cc994404ff8af83a21d959e054a5a03c34dcc3cd8c6",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          117,
-          62,
-          -113
-        ],
-        "lookAt": [
-          -9,
-          11,
-          -1
-        ],
-        "fov": 56,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:e099ddd44c2585bf29d5d2835e965cf94b9f185b2370104d40c9cdd1327348dc",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 682293,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a6f9161faa87b14c68015250ab67faaf7f2ecabc1d84b62eeea73328a11aaa31",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          119,
-          145,
-          -179
-        ],
-        "lookAt": [
-          -12,
-          8,
-          17
-        ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.london_victoria_station",
-        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-        "level": "street",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 692605,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:50ab4c56e57a0d60851ec210710d5295d20c3beb0f44566fdc2db97a8a017e33",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -15,
-          8.4,
-          -123
-        ],
-        "lookAt": [
-          -43,
-          10,
-          -77
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:fd76f156af80ac07fa6104d566e29861ab1f4bd1f5867d81cf66e13fef7009ef",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-        "level": "street",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 692605,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          36,
+          33,
+          99
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3cb3577e99a705e4c8890a67de70a89ba1163803169c2d68bf4e0b56eb7917c2",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -15,
-          8.4,
-          -123
-        ],
-        "lookAt": [
-          -43,
-          10,
-          -77
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:49fbe57bc9d9f6d29d381cba9c2f561abbd15989bede2517f9c467154ee10691",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-        "level": "street",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 692605,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          36,
+          33,
+          99
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:631fdfee11ddcb540a39cba1551e20b15d47ba8bea699409fb20b5d0ebca1a24",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -15,
-          8.4,
-          -123
-        ],
-        "lookAt": [
-          -43,
-          10,
-          -77
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:6c6a566d346ce42425d945be2f413b58a9868b0b7c930e8cdf5034def722b2df",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-        "level": "street",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 692605,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          36,
+          33,
+          99
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ebb3a397563e307045d589c47d8e1a11d7b9f3808fb7ce412a43118f33ec7b40",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -15,
-          8.4,
-          -123
-        ],
-        "lookAt": [
-          -43,
-          10,
-          -77
-        ],
-        "fov": 58,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:31fa8b4610b9cfff0eb0887917c2e11a4fa4566a1f5c05b1cf2eb8f77258b022",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:27a530ac99d5d1a11e16e62cdadfc817d449dbbed198a6728f9702ad22c8f719",
-        "level": "street",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 692605,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:11be3c987dc074f939bbec387f2656c144677c6f5280694743f53e069eddfa2b",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          119,
-          145,
-          -179
+          36,
+          33,
+          99
         ],
         "lookAt": [
           -12,
-          8,
-          17
+          18,
+          16
         ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
         ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:bc863205ef704cd5fb6c866db9fd1a0d8092d5240f61010d5db9eec27a617400",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:8e3fcd20573319015310a837c70d67335e6daf006461f9329b3de2f0339cf379",
-        "level": "closeup",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 28,
-        "triangles": 726831,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:9980765dc2b8758291573bce3456b090f4ef8af1bb512e144f1feb3f4ba2a3b6",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:281f27c514759175c1326e71cb19b854f11b7a59b36d99938f7871d1b3aa3bfa",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:604f95de34dc16c7317430611fa5cd75a20d94ffc76656f35aa9845c1f69aec6",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:d96adf59c792ca96baf33f54da2af723fd64975aef8091788f447cabd71e5424",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          107,
+          352
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:99303a8dec6d6ac25ecb72d80e5bee8bd8eff0aee9d1070d6fc98ee8df07baf7",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          107,
+          352
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:cb89998ec86155b2080dccd6e4821bdcd337993dca49d5723b1929d82e74dca5",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          107,
+          352
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:dea818714d352b1e240c79ea636bf0f5aba6ae3819110cc40b0216228f7573cb",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          107,
+          352
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a3b0ac99408551c9bcb223e0f5b86804db7cd48b9d994ccb8403057a36103cfd",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:bd44bf74e181d4ba231d2848108fb29a0219cd80e13d50955b3676f6f7e4666e",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 58802,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          107,
+          352
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/clock-marquise-and-hotel.png",
+      "hash": "sha256:e5365ecbc41198a0e148de4a8b73f831ce7891b3f80b3c60c64f73d3d96feaf9",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          -40,
+          12,
+          -120
+        ],
+        "lookAt": [
+          -58,
+          12.8,
+          -75
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/chatham-gate-and-stone-frontage.png",
+      "hash": "sha256:dd116df0ae7c82d220a27b0881948ea5bc6f9d7f6d0a82ff9fe129283d964969",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 118259,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          12,
+          6.8,
+          -98
+        ],
+        "lookAt": [
+          15,
+          9.8,
+          -78
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/buckingham-palace-road-hotel.png",
+      "hash": "sha256:014df2ba756903ccfd6ca1a8391ead2d6dff6c1dd5e38c82b04bf30816771b17",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          -135,
+          13.6,
+          -97
+        ],
+        "lookAt": [
+          -94,
+          17.2,
+          -49
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/barrel-roofs-and-tracks.png",
+      "hash": "sha256:b913788c8a27cc26b613b1e6acd19c09b40acb29df27ac59cbc480ba2aa39612",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          38,
+          102
+        ],
+        "lookAt": [
+          24,
+          8,
+          13
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/sawtooth-and-victoria-place.png",
+      "hash": "sha256:11a94e0f013c648ad81d8677bce00bd5a947e2bfcf282f6cbd80440dffe66a0a",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          -151,
+          49,
+          91
+        ],
+        "lookAt": [
+          -51,
+          10,
+          25
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-platforms-and-trusses.png",
+      "hash": "sha256:a35eb9a546c4e8d14a9a87b240677dcc789ef1229f46dce1712057e80be6898f",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          14,
+          4.6,
+          59
+        ],
+        "lookAt": [
+          11,
+          7.4,
+          -32
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/london_victoria_station-skyline.png",
+      "hash": "sha256:1518e6f8cfd7340ca87954179ca7a9b6187dd9794d07528898b508d1d9b6ef1d",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
         "position": [
           119,
           145,
@@ -868,37 +1163,410 @@
           8,
           17
         ],
-        "fov": 62,
-        "lightDirection": [
-          0.53,
-          1,
-          0.8
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
         ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/london_victoria_station-district.png",
+      "hash": "sha256:8a7f61d2682e575b0050c705ff55b53b8de2275cdc0fb57f7801a460a3565873",
       "state": {
         "assetId": "molen.worldgen.structure.london_victoria_station",
         "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
-        "lodHash": "sha256:8e3fcd20573319015310a837c70d67335e6daf006461f9329b3de2f0339cf379",
-        "level": "closeup",
-        "placementId": "london.victoria.station",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 726441,
-        "visibleMemberDraws": {
-          "london.victoria.station": 8
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          119,
+          145,
+          -179
+        ],
+        "lookAt": [
+          -12,
+          8,
+          17
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/london_victoria_station-street.png",
+      "hash": "sha256:fccb22fc65e6acc6d31d3657466dbbf52a8d8cf291fffc9255afff2fc0785d3f",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:f93ffbba5801a8bd3cbeaa005d394f5040fbb1666894f59458e68a9830d8a48e",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 79977,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          119,
+          145,
+          -179
+        ],
+        "lookAt": [
+          -12,
+          8,
+          17
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/london_victoria_station-closeup.png",
+      "hash": "sha256:b9736860ace86607b5631c73e8e66d7a53cb6db001353d2f464aa67f205371c0",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          119,
+          145,
+          -179
+        ],
+        "lookAt": [
+          -12,
+          8,
+          17
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:ba243033ec7c17c055225511fe017ff5443a1b0b5b5dfff19a9617f5215eac66",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:0d81f08314a9beb49f4fa74580f1584f24bd60661981e67eb6dffc622e93cb71",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 65042,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:9980765dc2b8758291573bce3456b090f4ef8af1bb512e144f1feb3f4ba2a3b6",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:55ad4bfc07fa5b96944f9f7ce9d12b36cc7cc3b3ff6d79d05044ab1e0b39ddbd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 68172,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:ee67723b2984905b77814bcd9d33f21d38a3adb4368d383e13fa59a7a34dc0e0",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:f93ffbba5801a8bd3cbeaa005d394f5040fbb1666894f59458e68a9830d8a48e",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 79977,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:fc1809ef5f80432490ed7f495e132b1a9a3052fbb100eab41621494d92f1d318",
+      "state": {
+        "assetId": "molen.worldgen.structure.london_victoria_station",
+        "runtimeHash": "sha256:3c18a71700d6c4712bc6d23dea6a5ab084f3bee4f26f7a04ab8c63003383d7ad",
+        "lodHash": "sha256:e170f537b89a15ef561e458857db156ca31dfd27ac9c81556e997c7ee8be89bc",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 118700,
+        "groundY": -3,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcp/london_victoria_station/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          69,
+          184
+        ],
+        "lookAt": [
+          -12,
+          18,
+          16
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          7,
+          16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The mansards, paired headhouses, independent barrel sheds and sawtooth roofs read across the four detail levels. Close tiers show truss chords, skylights, shop glazing, signage and open boarding lanes."
+  "errors": []
 }

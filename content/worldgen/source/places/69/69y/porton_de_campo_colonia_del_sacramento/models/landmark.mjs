@@ -8,6 +8,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.96 },
@@ -525,8 +526,8 @@ function build(sink, tier) {
   walkway(out, tier);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outwardFaces((out) => build(out, 0), { grade: -2 });
+export const buildDistrict = outwardFaces((out) => build(out, 1), { grade: -2 });
+export const buildStreet = outwardFaces((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outwardFaces((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

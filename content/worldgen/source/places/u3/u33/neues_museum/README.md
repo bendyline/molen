@@ -16,7 +16,7 @@ Neues Museum connected exterior on its exact PMTiles footprint: warm pale stone 
 
 ## Model and axes
 
-25,632 triangles; 76,170 vertices; 6 material groups; 3,053,572 bytes. Native bounds: -67.675, -8.297, -112.278 to 123.632, 26.643, 67.949. Source hash: `sha256:9d7b58df41a9f449edfd72abf09798d2772b6a7accca801aeb6c9a3bf1666f26`.
+25,640 triangles; 76,194 vertices; 6 material groups; 3,054,532 bytes. Native bounds: -67.675, -8.297, -112.278 to 123.632, 26.643, 67.949. Source hash: `sha256:022c2a2c6609254bd9eb8b6eef3974472df1fc0fb3fdc7ab512df8257196d31a`.
 
 {"x":"east","y":"up","z":"south"}
 

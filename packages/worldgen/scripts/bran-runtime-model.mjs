@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -853,8 +854,20 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildBranReviewedMaster = (o) => buildBranRuntime(translated(o), 'closeup');
-export const buildBranReviewedCloseup = (o) => buildBranRuntime(translated(o), 'closeup');
-export const buildBranReviewedStreet = (o) => buildBranRuntime(translated(o), 'street');
-export const buildBranReviewedDistrict = (o) => buildBranRuntime(translated(o), 'district');
-export const buildBranReviewedSkyline = (o) => buildBranRuntime(translated(o, true), 'skyline');
+export const buildBranReviewedMaster = outward((o) => buildBranRuntime(translated(o), 'closeup'), {
+  grade: -4,
+});
+export const buildBranReviewedCloseup = outward((o) => buildBranRuntime(translated(o), 'closeup'), {
+  grade: -4,
+});
+export const buildBranReviewedStreet = outward((o) => buildBranRuntime(translated(o), 'street'), {
+  grade: -4,
+});
+export const buildBranReviewedDistrict = outward(
+  (o) => buildBranRuntime(translated(o), 'district'),
+  { grade: -4 },
+);
+export const buildBranReviewedSkyline = outward(
+  (o) => buildBranRuntime(translated(o, true), 'skyline'),
+  { grade: -4, maxTriangles: 1000 },
+);

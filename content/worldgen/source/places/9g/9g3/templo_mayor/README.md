@@ -15,7 +15,7 @@ Two registered recipes build the specific surviving excavation and protective co
 
 ## Model and axes
 
-4,612 triangles; 13,836 vertices; 5 material groups; 556,836 bytes. Native bounds: -44.037, -6.700, -39.169 to 45.501, 5.806, 42.204. Source hash: `sha256:7a188a71dd1c008bccfcfeb5598719b348cdaf30ac80b4abe8eff6dd5ad9af95`.
+4,629 triangles; 13,887 vertices; 5 material groups; 558,876 bytes. Native bounds: -44.037, -6.700, -39.169 to 45.501, 5.806, 42.204. Source hash: `sha256:ebfbdf5f9582f1f55c29b25bdf0d4a843808f0840f1d15f51d9e131785bfae7e`.
 
 {"x":"east","y":"up","z":"south"}
 

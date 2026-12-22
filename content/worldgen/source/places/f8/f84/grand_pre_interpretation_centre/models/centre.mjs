@@ -9,6 +9,7 @@ import {
   areaSign,
   panel,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url)));
 export const surfaces = {
   siding: { slot: 'wall', graph: 'wood_painted_lap', roughness: 0.88 },
@@ -322,8 +323,8 @@ function build(o, tier) {
       B(o, [x - 0.065, -0.1, z - 0.065], [x + 0.065, 4.25, z + 0.065], 'trim', C.cream);
   }
 }
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildSkyline = layered((o) => build(o, 0));
+export const buildDistrict = layered((o) => build(o, 1));
+export const buildStreet = layered((o) => build(o, 2));
+export const buildCloseup = layered((o) => build(o, 3));
 export const buildMaster = buildCloseup;

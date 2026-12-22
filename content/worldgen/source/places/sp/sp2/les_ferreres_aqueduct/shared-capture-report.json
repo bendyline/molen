@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.les_ferreres_aqueduct",
-  "inputHash": "sha256:8e2fb39b4d47a14804e84347fd882fa8081cb4f89a4adc3aeef639e0c327cec5",
+  "inputHash": "sha256:8844f0cefad522f39fdad2706efc65859f0f132c1785a3ac93b1e15e1f13458e",
   "sourceHash": "sha256:4b916e22b35f03b6fd10f2530242afbba6507475f21d04a0ab53265d9f0d71e9",
   "runtimeHash": "sha256:83a5e87d2b6426a30e35d3bda539ea7734ce0311d22ee07d3e25b3dff03e42c8",
   "reviewGroundY": -0.2,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:1f9c2a2ec18b5f571a146fe33f3f99dcd9ab6546c19de1441232d0d87b336b1d",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:f3f1cb44391b2ae8c71d28c7f87cea756cce10d86d44f9743fa8b87a8caf413d",
@@ -33,7 +33,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c6da2a903d66c45304408e100bbef80b710254ae0e76930138c1a286b5436d11",
+      "hash": "sha256:f74703aa991cbfd41ef57c3c76f1ee9c3e10002fd770b575dc9fd61b6c810d96",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -76,10 +76,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -107,18 +107,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:51525d639115f9222ed074aeb27c50bafaa697c5f582685e2f6ea3e00130bcdf",
+      "hash": "sha256:d17e7f8d0a23b1c087a660278c9d5e923e92bc7ed9f20e93c2e27c4ae0b30b63",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -161,10 +164,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -192,18 +195,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0e575dd44a6f319d2d2b9e145ec01890158672b1a68f805639eec0615e8fc290",
+      "hash": "sha256:3caff546ce21a1c16712c51e87314b9f50179880d5139dcbc83dd40d465dc216",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -246,10 +252,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -277,18 +283,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d2dc73f8d07752ddfaa8b6f4145a99654468be8bbc6e96a20c773da55257fe7c",
+      "hash": "sha256:604bd215079015307fdbb03777a71e330ae32b01b946138de8bf4baa1f993a4a",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -331,10 +340,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -362,18 +371,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/whole-east-arcades.png",
-      "hash": "sha256:bda8c2330853fd95145db1fc23bea7c63ff7bbfeb6e62a9cd60ca57332e8c64e",
+      "hash": "sha256:c505f5deb88835fd6aa6197bfdb5e2bce96408a147fb027d3d35bb4a46546803",
       "camera": {
         "name": "whole-east-arcades",
         "position": [
@@ -426,10 +438,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -457,18 +469,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/complete-west-elevation.png",
-      "hash": "sha256:1b39254712081929f167a0c7e1b6b546d19df247c550cdaaa9d3adf7c732445a",
+      "hash": "sha256:66cdf648a0856b3c5e88ee4a530ad465d086af8ba15d880021537fc5e76b49ea",
       "camera": {
         "name": "complete-west-elevation",
         "position": [
@@ -521,10 +536,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -552,18 +567,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/lower-and-upper-openings.png",
-      "hash": "sha256:c827da075cd757ac3794061f2c74a926bdcd6549559e0fcee2084fc9eb671067",
+      "hash": "sha256:3111d1a5e2994e59c1971029a1f1f17a1a91d72e487e0e1d402cb1edbfce908e",
       "camera": {
         "name": "lower-and-upper-openings",
         "position": [
@@ -616,10 +634,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -647,18 +665,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/upper-arch-and-impost.png",
-      "hash": "sha256:8887cfb016d80515b3756df594d8fd9528e9d914678c91f98bb5212d5eb8759c",
+      "hash": "sha256:0dc83bf7c1020fe3bc6170345dd07173cb3e16676ee10302238d40fb3803784d",
       "camera": {
         "name": "upper-arch-and-impost",
         "position": [
@@ -711,10 +732,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -742,18 +763,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/rusticated-pier-and-lower-vault.png",
-      "hash": "sha256:2236b46f4e8c423208c85e76b2799ab10ddcccb9e1fff2ff9711054c4823e5a0",
+      "hash": "sha256:b5e25da520916e572f60adcd0756017a59e6d7c7c6f687a50ef5a82cf07953ea",
       "camera": {
         "name": "rusticated-pier-and-lower-vault",
         "position": [
@@ -806,10 +830,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -837,18 +861,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/open-channel-walk.png",
-      "hash": "sha256:542adab0bf1419bcebb3c397613b2125798c20e4b6641d1cf8b51de491e91807",
+      "hash": "sha256:3787005fa922dad36813482e145d4fb2a7990c6e01ee79f751cbcfcbb650480b",
       "camera": {
         "name": "open-channel-walk",
         "position": [
@@ -901,10 +928,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -932,18 +959,21 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 5,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:161e69a82a2732f1deb37aba4fc1e160cde2029c754ede4756e41f72a27bf343",
+      "hash": "sha256:66d3eb963ce0e7fcf6dfada3646862c543f63b0d61811a68ffc6b3026e326f68",
       "camera": {
         "name": "placement",
         "placement": true
@@ -986,10 +1016,10 @@
         },
         "reviewGroundY": -0.2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "843b47dd-34f0-4d41-ae30-91258c804efd",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "79565932-ee94-4482-a866-01170056b52b",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "7b0a0f43-d552-4b1b-b2f3-de994f3ff54f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "9066353c-9d44-445d-996c-bb589f17372a"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "b7e3734f-6caa-4ad7-a8e4-c12b02193ca5",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b97a045a-2674-4e67-9afc-4c71d741c113",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "190b5a89-7888-4204-a81d-2aee25438fa9",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "448c885a-c8e8-422f-86e5-1c9143383c18"
         },
         "loads": [
           "molen.worldgen.structure.les_ferreres_aqueduct"
@@ -1017,13 +1047,16 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 6,
-        "renderedTriangles": 29336
+        "renderedTriangles": 29328
       }
     }
   ],

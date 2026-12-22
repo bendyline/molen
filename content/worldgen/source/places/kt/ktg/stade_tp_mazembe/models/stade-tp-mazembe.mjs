@@ -4,6 +4,7 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.89 },
@@ -179,6 +180,6 @@ function make(out, detail) {
       box('trim', x - 1.43, 23.2, z - 0.57, x + 1.45, 24.36, z + 0.57, steel);
     }
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildMaster = (out) => make(out, 2);
+export const buildSkyline = outward((out) => make(out, 0));
+export const buildDistrict = outward((out) => make(out, 1));
+export const buildMaster = outward((out) => make(out, 2));

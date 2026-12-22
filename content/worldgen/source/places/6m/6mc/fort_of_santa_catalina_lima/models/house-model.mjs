@@ -9,6 +9,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   ref = 'palette:#ffffff';
@@ -816,10 +817,10 @@ export function buildHouse(out, _frame, lod = 3) {
   for (const A of P.bastions) bastion(o, A, lod);
   chapel(o, lod);
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0), { grade: -3, maxTriangles: 1000 }),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1), { grade: -3, maxTriangles: 4000 }),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2), { grade: -3 }),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3), { grade: -3, maxTriangles: 64000 });
 const root = 'content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima',
   cam = (p) => toWorld(p),
   camera = cam([-165, 130, -220]),
@@ -833,7 +834,7 @@ export const houseModel = {
   category: 'palace-castle-fort',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse, { grade: -3 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

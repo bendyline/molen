@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:d6c403e199bfb6e7e1b022d95b2734fce22b305d91191f3a8586d7c620245dfb",
   "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
-      "bytes": 79068,
-      "gzipBytes": 16366,
-      "triangles": 994,
-      "cpuBytes": 70548,
-      "gpuBytes": 70548,
+      "hash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
+      "bytes": 80468,
+      "gzipBytes": 17002,
+      "triangles": 1000,
+      "cpuBytes": 71952,
+      "gpuBytes": 71952,
       "errorMeters": 4,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
-      "bytes": 125892,
-      "gzipBytes": 25759,
-      "triangles": 1742,
-      "cpuBytes": 117372,
-      "gpuBytes": 117372,
+      "hash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
+      "bytes": 160820,
+      "gzipBytes": 33000,
+      "triangles": 2215,
+      "cpuBytes": 152288,
+      "gpuBytes": 152288,
       "errorMeters": 1.6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:31b78435174b2f175f8faf441d120ae6dab209aaf29a38ca94f3e0fe22e5dc7a",
-      "bytes": 285092,
-      "gzipBytes": 51658,
-      "triangles": 3852,
-      "cpuBytes": 276552,
-      "gpuBytes": 276552,
+      "hash": "sha256:74d0f8a2e56bea6e85dfd6618dfd956dcbad158838b10648f01e3f54342fed87",
+      "bytes": 327352,
+      "gzipBytes": 60216,
+      "triangles": 4420,
+      "cpuBytes": 318804,
+      "gpuBytes": 318804,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
-      "bytes": 359424,
-      "gzipBytes": 63749,
-      "triangles": 4852,
-      "cpuBytes": 350880,
-      "gpuBytes": 350880,
+      "hash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
+      "bytes": 410188,
+      "gzipBytes": 73435,
+      "triangles": 5536,
+      "cpuBytes": 401640,
+      "gpuBytes": 401640,
       "errorMeters": 0.2,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:43d1262b7ca033820295f9e567e1079e8ce318954480b268265fa7ed643fa6db",
+      "hash": "sha256:512666edba8d2b00a866825d51ac7cdecd67b8f2bd9c073cd4f03a33ac14e807",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -164,10 +171,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0d38838702f09684c8f20d4575050f29d50247946ed9ffdbf2432688f077cd91",
+      "hash": "sha256:3973dd3874205785e2886947e4972cc960f5f655b50e66fe01607594da1506be",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -239,10 +246,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e0923ddae7094881a70dd14dd0131f8337d08bbd771860bc694e34142aa41147",
+      "hash": "sha256:b75aa58ad053d916480ca9e6a2e6b1e01a4eb2518e8213cc32fe53795f5fe568",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -314,10 +321,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e61cc553ea6c4c8daa009e3da5113bea5cabe624309865936b47b8dd3761a8b2",
+      "hash": "sha256:4445c8d924a52753f81ccfeaea489f7133ca07f3dd01af8977e55e0f847f31f2",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -389,10 +396,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7d666ed5e0c642fead0af90cd3213cce9145f290add1cd4162f526a56733f34e",
+      "hash": "sha256:8cf83c0ce79497a57c7ef1c7cfd3cfcd19a973173b93aa90583e62d4debfa196",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 101916,
+        "triangles": 106603,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -464,10 +471,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e0a196ab916eaf9fa6fe6905255989e798d5cc0be8ccb3405177173d1e34e47c",
+      "hash": "sha256:e0f949375a68dd66625d5a031e751a233268921ad83ff6f1c71e1e462f8c1d80",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101916,
+        "triangles": 106603,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -539,10 +546,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17aae269b8967febd8accd40e500b8d2f506ccaeafe64d7d24dfd367f2477440",
+      "hash": "sha256:42946f09ffad422e8610f4a99dc2ae5bff1000471d47db5100f82dae4da28755",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 101916,
+        "triangles": 106603,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -614,10 +621,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c891d38bdd9c9c6636df17e86c42c22a517ab0be8ba318e6d6535e7ac50604cd",
+      "hash": "sha256:2f174fa743a66f96b93681daa811db7751bd8be0dd3bd9090cfe41f68de14b73",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101916,
+        "triangles": 106603,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -689,10 +696,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4cff28f2fddf2c202d6ea7b78ee047b337abeaee2f5c69014341cb5e9bd8f79e",
+      "hash": "sha256:4a2753d02554f0b28727a878033baa34fc5fd24ee713c8a85334478ad2f67695",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 101178,
+        "triangles": 105404,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -764,10 +771,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:75c0ee574f07c994fd37f6153b77951e8bb222a7907d68fc82d5e93cf07b6b79",
+      "hash": "sha256:9b651b7b9890c95118bd4517f6c43f47e1c6409fb51d53213ab632799bff7fdd",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101178,
+        "triangles": 105404,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -839,10 +846,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c3dd8ff7346ec9d810f31ff631f25f52b22e9b9096b7645ac55bcaab2e948891",
+      "hash": "sha256:5111dd6bf5969444e6f98e91ab0bd8d90f68e3d8145448af3bb66747915de45d",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 101178,
+        "triangles": 105404,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -914,10 +921,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:97185bac8ac80d4f6108095069da2301c58683092c28c22ac15f9b4dc95c48df",
+      "hash": "sha256:a3633737355ecc2d275ba346f8e961eb8ca028cd9179326bef01693c0aa4bb45",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101178,
+        "triangles": 105404,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -989,10 +996,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6716d3d7b307bfc4ea55ed3689150926fc7966983992b457ff199513e3ca27b3",
+      "hash": "sha256:c9df9330cf217d01483943a1ce8ebeaa1ef764a2dd46eafcfc445f968416b77f",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 95482,
+        "triangles": 99708,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1064,10 +1071,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/spillway-and-lower-outlets.png",
-      "hash": "sha256:309f5eae3812d5327bfa2633f9162c2b49c9cb7ca6b2d9145cc107acd1bf767e",
+      "hash": "sha256:9d48e69d8135543d31713aa07060ca607be573f609ba48199be2a2b7125358c1",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1139,10 +1146,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/crest-and-abutments.png",
-      "hash": "sha256:a7cd98e0b92197b5c56280047628cf698527455fb47e81fa28f999e22dbc9227",
+      "hash": "sha256:07f7123145d36f9269c41777c018cc0e8e604c7b8ad52cec8a5308ae753c9e70",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1214,10 +1221,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/upper-reservoir.png",
-      "hash": "sha256:39d3fd12dab3472cd6ba33d39466716563e547cfffb785b590baac137f0ea41a",
+      "hash": "sha256:64d63b6d512240646bf2e416c5bd343c93bf92adfd81c62302742ad10b2c450c",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 105056,
+        "triangles": 109962,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1289,10 +1296,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/powerhouse-and-shafts.png",
-      "hash": "sha256:cb5d8e8e0a74f0f31a6edb44e0ccb23962ddc3e1d804534f856fd9c520fbdb26",
+      "hash": "sha256:ce3dc79116e233df0cf381f038bda47c0050053535539f7efcba0ed20fb0911a",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 105056,
+        "triangles": 109962,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1364,10 +1371,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/gibe-iii-skyline.png",
-      "hash": "sha256:1a5ad2fb0116a2bc9f4d0512e9a0c6fad599d3b95385865a1b2f9c75ff0fb70d",
+      "hash": "sha256:34d6ec7dbc090b81cef25434663e875c2dfec9420e8abebb6edaa5a92673219f",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 101198,
+        "triangles": 105426,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1439,10 +1446,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/gibe-iii-district.png",
-      "hash": "sha256:142bf77a6b72b8743cc31386d0315132014d9f9a8af62d8605f1f8afb6660aed",
+      "hash": "sha256:a9c04daf4fcbac4f077c55f44de76319868fe49ff4b0ea415f58454bf5a191b9",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 101946,
+        "triangles": 106641,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1514,10 +1521,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/gibe-iii-street.png",
-      "hash": "sha256:0f91d690bafa4144c6eccd898ea7905e4dcae7895f4c30fc44cbbfe269b49fab",
+      "hash": "sha256:b25fcd7ae09ed1780c4e0a2fb1752e826b6b9616b8c6d6fd0cb340ab10dc1f11",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:31b78435174b2f175f8faf441d120ae6dab209aaf29a38ca94f3e0fe22e5dc7a",
+        "lodHash": "sha256:74d0f8a2e56bea6e85dfd6618dfd956dcbad158838b10648f01e3f54342fed87",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 104056,
+        "triangles": 108846,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1589,10 +1596,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/gibe-iii-closeup.png",
-      "hash": "sha256:b6b01506e09b1d8df51920d11e164180f29e5fdd755fd1a801bcc8aa34bb9c8c",
+      "hash": "sha256:c60e669608d4ee5e452cfb73131d588fccb3363bc22ca0cba5fb03c150020907",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 105056,
+        "triangles": 109962,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1664,10 +1671,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c06b8a459ad8e9d1f27d7db5b7a0f0ab7cb9da2c1581a71b1e79d666c111c098",
+      "hash": "sha256:af365dcf1ad8490a5eb7d0303e93f3c34aacc9e836e35e04a71fdebe43ba20f0",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:06d57b3c4749ee7bc3e6c39a191c298b2a2a3f42236514912f20018129ea73f6",
+        "lodHash": "sha256:bec11e7e88c417e1521613f131ef1ea436285e95da88c5b3c19b50f4f2791060",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101178,
+        "triangles": 105404,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1739,10 +1746,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e0a196ab916eaf9fa6fe6905255989e798d5cc0be8ccb3405177173d1e34e47c",
+      "hash": "sha256:e0f949375a68dd66625d5a031e751a233268921ad83ff6f1c71e1e462f8c1d80",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:80f8abc882363583a1e9718b20fc001ad4d41a76d14ebfa3bdd437317dc7db31",
+        "lodHash": "sha256:321ef367f1125146316222b1d405814d74ee7f6b591f36279552064416312c23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 101916,
+        "triangles": 106603,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1814,10 +1821,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:96e4c014a7a54fb138b650fe5af501dc0c3678e588673f1021e23b32374f5588",
+      "hash": "sha256:45c5eb6ab96f40922314cd2c049f09c0e3fe3fb2616089413f21245c4999325b",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:31b78435174b2f175f8faf441d120ae6dab209aaf29a38ca94f3e0fe22e5dc7a",
+        "lodHash": "sha256:74d0f8a2e56bea6e85dfd6618dfd956dcbad158838b10648f01e3f54342fed87",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 104026,
+        "triangles": 108808,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a805e8c627a11bbc54786a5bb80a26a8151cbdef8cc28f900f262c83e03d5dc7",
+      "hash": "sha256:24d4430303ef858c70e2c17adca358641322b9a4c88222f04e6fdc87431ebb2f",
       "state": {
         "assetId": "molen.worldgen.structure.gilgel_gibe_iii_dam",
         "runtimeHash": "sha256:4da91c161941ddd8101d5fe325b314871c1e993f462bf02047726a4cec002f07",
-        "lodHash": "sha256:c5a2f6ce6571a9cba064900fc7e7b988c891aba0bd8739bf49ca644e7c56bce2",
+        "lodHash": "sha256:5d36e9865e29eb84fd2290a38e3c0da640b59bc0838a4db3e80fae620d38e15d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 105026,
+        "triangles": 109924,
         "groundY": -37.59545049999997,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sc/sc4/gilgel_gibe_iii_dam/terrain-review.terrain.json",
@@ -1964,10 +1971,10 @@
           "holes": 0,
           "triangles": 127,
           "shorelineCutouts": true,
-          "bankTriangles": 984
+          "bankTriangles": 5566
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 14,
           "outlines": 2,

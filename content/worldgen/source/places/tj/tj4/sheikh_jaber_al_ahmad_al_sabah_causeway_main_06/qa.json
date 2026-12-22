@@ -1,55 +1,76 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_06",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:f8c26f2cdaf1a640a9ce8a2a39ebc761ae81faa1b5ecc793a19c9631fd83d4a0",
   "sourceHash": "sha256:aa7c89c9fd61c7975784e686f3d60211f1649313148edb98f33cc5e45122043f",
   "runtimeHash": "sha256:56d75f9131493f23e68ec8bede26acf1e7c9fb8e80c2df600f6220f27b0bba5a",
   "fixtureHash": "sha256:e008e4e474b8fc5fd4bc10afdcdfae882166c3b6e5cbb2ddf02d89e3a72954b5",
   "notes": "The paired carriageways have distinct box girders, flared pier heads and pale median light poles. The navigation span has a curved pylon and a yellow fan of paired stays. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. Commercial imagery references were removed on 2026-12-15. The curved profile follows the photographed pylon.",
-  "captureReportHash": "sha256:586fcf82f43e1df392fb17a399941111052bf8debe176347ba85c7093ff7d01b",
+  "captureReportHash": "sha256:a67cfa9e3c8215367b803ea9a2b4a85fc30c038e6fb79f81f9cb878c88da6fa2",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
+    "inputHash": "sha256:f8c26f2cdaf1a640a9ce8a2a39ebc761ae81faa1b5ecc793a19c9631fd83d4a0",
     "inspectedFrames": [
-      "preview.png"
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "preview.png",
-        "hash": "sha256:c3b7459fefb8b8d80c9948fe81cacb43d3da07efc7d2fa89dbb0a0681c14d785"
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:1e49e5e9bb1d1960bd908a7b10c19ca8803c670f9f6938bad28cf42f45ab645c"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:ac60b82ff4c30e12fa1655673c899084770d6fe3d0e0a01b683b9b55f0d5d84f"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:2b2592bd5c18466a90a039728a0fb8eda2430c699dab794c4735d9ffafb2e5ad"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:16672570b7a96fce2b23f6cbe68de84d17f0856904c4743c6656a2d98e02581f"
       }
     ],
-    "notes": "The paired carriageways have distinct box girders, flared pier heads and pale median light poles. The navigation span has a curved pylon and a yellow fan of paired stays."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.68% of the closeup was seen through in its worst view before, 0.05% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The paired carriageways have distinct box girders, flared pier heads and pale median light poles. The navigation span has a curved pylon and a yellow fan of paired stays.",
+    "captureReportHash": "sha256:a67cfa9e3c8215367b803ea9a2b4a85fc30c038e6fb79f81f9cb878c88da6fa2"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
-    "captureReportHash": "sha256:449c28ffb1504454e0a7c4ec47592cc4e797bea681d74a109b01bd19d184b929",
+    "inputHash": "sha256:f8c26f2cdaf1a640a9ce8a2a39ebc761ae81faa1b5ecc793a19c9631fd83d4a0",
+    "captureReportHash": "sha256:fbfb2eb57975bdf7784811c208448bddf5662db25bd69428ba03b53964ab5243",
     "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
+      "matgraph:molen.worldgen.material.concrete_boardformed": {
         "path": "materials/concrete_boardformed.matgraph.json",
         "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
       },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
+      "matgraph:molen.worldgen.material.metal_painted": {
         "path": "materials/metal_painted.matgraph.json",
         "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
       }
     },
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/placement.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:0e3d8af86f6ba35886844372a22e57bb5120ea5cee6323659102100f59f60c42"
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:1b824ce23960df4520cdf3f9a4f2290697eed7661f15d43144bb1357f7ed4172"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:34a096942ef2fbef1ab72aaf3758a882e2799a01bac62f6c74b21117b966ca96"
       }
     ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
   },
   "geographicReview": {
     "status": "passed",
@@ -60,102 +81,28 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
+    "inputHash": "sha256:f8c26f2cdaf1a640a9ce8a2a39ebc761ae81faa1b5ecc793a19c9631fd83d4a0",
     "notes": "The paired carriageways have distinct box girders, flared pier heads and pale median light poles. The navigation span has a curved pylon and a yellow fan of paired stays. The source master retains the individual road decks and support profiles. The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native. Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos. The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
-    "captureReportHash": "sha256:9bd216762a80f4e1e697fc7b45767bda872e32b2b42cd9cbdb23dad21140660a",
+    "inputHash": "sha256:f8c26f2cdaf1a640a9ce8a2a39ebc761ae81faa1b5ecc793a19c9631fd83d4a0",
+    "captureReportHash": "sha256:32e5e474165b724d9fc0ef0891df99b1e540f6ed9bed529b1ee888bb5b51716d",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/block-late-high.png"
     ],
     "inspectedFrameHashes": [
       {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:06b955891ba06df5baa85ba4a8f368251f766c010c9e3dbd9d7951100c48b19b"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:44af42c1017954b0b41bef1a16b00a72624c1e82f76a5103695cb841f19a2044"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:06b955891ba06df5baa85ba4a8f368251f766c010c9e3dbd9d7951100c48b19b"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:93eaad98ae3aebf39b709ddaa9103bbc21b7c805d7c5e7521de1fc1e183f7c73"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:c87c8145cb8ae565b294996f51dec81cc72012ec82d2ef1c7d72e3bcce07665d"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:97edb985e2d2ed3460e5b8207f7ed9af4d777761d05a079cde188f3c2af48b65"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:c8360d141d89a77a0bde612b9dde21629aa3656242d80ac7a5ae73a5d05e6161"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:7a0e13f592a9a1dd6c9889f1d9a5af421bb65e8e91b3d9804fd3b83c5dbcf14a"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:97edb985e2d2ed3460e5b8207f7ed9af4d777761d05a079cde188f3c2af48b65"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:9c3534bd1e34b63ce205731246db5015d68e788d686dfab91cb9333041e1e098"
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:a5540bf46d2669f5932b244ffc2806db262f97d418890f7eeb27ab15f2311072"
       },
       {
         "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:0afffab43f5e5fdba4b84ab9e554e28184e6d2f2a4d5453b6056e3e080de7c30"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:f6306fc6816393e9aebfe95da8e265ad4155c1147dd2b71ab34db9e848055471"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:0e3d8af86f6ba35886844372a22e57bb5120ea5cee6323659102100f59f60c42"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:35eba00681893642e872408679704c5fafc573af94caa363985b4b1f05705095"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:0e3d8af86f6ba35886844372a22e57bb5120ea5cee6323659102100f59f60c42"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:cb85e88b18beba53a82940030b3a953f3a4733d4ae0dbc3dc6694d50ffd8b0b6"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:b47117b4d5ccdc3fe1143f60e178a51b478afb6142fe5347f296e57d8b3c20e0"
+        "hash": "sha256:0c700fb657e3b508a3e68e739a871c12fde0d5a59feb1f6d7749f9d7b85e19fb"
       }
-    ]
+    ],
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
   },
   "geometryValidation": {
     "validator": "Khronos glTF Validator",
@@ -194,7 +141,7 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:88b52352405689e5bcdf8e8f48de734c005b8a057dbe42e915275396fe879c51",
+    "recipeHash": "sha256:532719800f3e46e7f81063d30ced38e27b0ca5d582d93231cfde7068b1e54f2b",
     "levels": [
       {
         "name": "skyline",
@@ -211,50 +158,39 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:17e8b01f144ce7f9b539f58cc95399a529c1e3856d8cddff591dd927d883610a",
-        "bytes": 8156,
-        "gzipBytes": 2832,
-        "triangles": 56,
-        "cpuBytes": 5448,
-        "gpuBytes": 5448,
+        "hash": "sha256:4cf242ecc44e68bb9ee0265dd9bae2de6343a6606655372ea94d521b703c30b9",
+        "bytes": 12188,
+        "gzipBytes": 3775,
+        "triangles": 97,
+        "cpuBytes": 9476,
+        "gpuBytes": 9476,
         "errorMeters": 0.45,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:36d7381e7a3d4f2a2a1abc55c397c0f8373f714d3be8153cd8608c7b8d604fdf",
-        "bytes": 24088,
-        "gzipBytes": 6894,
-        "triangles": 244,
-        "cpuBytes": 20184,
-        "gpuBytes": 20184,
+        "hash": "sha256:f9160e4549bb0a2f370e4e46f9198e20c080e7422ab4987329f252280c591381",
+        "bytes": 29440,
+        "gzipBytes": 8036,
+        "triangles": 301,
+        "cpuBytes": 25532,
+        "gpuBytes": 25532,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:1009dadd354bf7d9f94d7722031ab0918d12e6c45774f550f30e8bb118fc46c8",
-        "bytes": 47496,
-        "gzipBytes": 13056,
-        "triangles": 532,
-        "cpuBytes": 43584,
-        "gpuBytes": 43584,
+        "hash": "sha256:5f5bc5e20d37581b0c5b0cdaee168ed3318ffdb019eef1e9af24ba8938c68139",
+        "bytes": 52148,
+        "gzipBytes": 14072,
+        "triangles": 581,
+        "cpuBytes": 48236,
+        "gpuBytes": 48236,
         "errorMeters": 0,
         "drawCalls": 3
       }
     ]
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:4af638f9103bcc81f41fd3428549a3563054dccaf197da80e435f06b70c24b28",
-      "inputHash": "sha256:def88a133ae40b3fcfed447b9d9214fe8fd92b811985dbf7f55519947ecfc0d5",
-      "sourceHash": "sha256:aa7c89c9fd61c7975784e686f3d60211f1649313148edb98f33cc5e45122043f",
-      "runtimeHash": "sha256:56d75f9131493f23e68ec8bede26acf1e7c9fb8e80c2df600f6220f27b0bba5a",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

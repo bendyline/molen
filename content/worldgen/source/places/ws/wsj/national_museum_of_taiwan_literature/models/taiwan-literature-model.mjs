@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -565,10 +566,10 @@ function build(out, lod) {
   for (const center of section.towerCenters) tower(out, center, lod);
 }
 
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const museumDistrict = outward((out) => build(out, 1));
+export const museumStreet = outward((out) => build(out, 2));
+export const museumCloseup = outward((out) => build(out, 3));
 
 const recipe = 'taiwan-literature-model.mjs';
 const camera = [61, 36, -108],

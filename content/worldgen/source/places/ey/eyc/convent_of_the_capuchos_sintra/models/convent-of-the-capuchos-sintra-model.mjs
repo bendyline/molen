@@ -20,6 +20,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -420,10 +421,10 @@ function build(out, lod) {
   for (const room of d.rooms.slice(1)) minorRoom(out, room, lod);
   surroundings(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -4 });
+export const street = outward((out) => build(out, 2), { grade: -4 });
+export const closeup = outward((out) => build(out, 3), { grade: -4 });
 
 const recipe = 'convent-of-the-capuchos-sintra-model.mjs';
 const camera = [49, 34, 49],

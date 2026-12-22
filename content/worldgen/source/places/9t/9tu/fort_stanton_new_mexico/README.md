@@ -12,4 +12,4 @@ The two standing south-parade buildings are represented. Rear elevations, roof p
 
 The parade-ground landscape, barracks, officers’ quarters, other outbuildings and interiors are outside this model.
 
-Build: `node content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/models/generate-fort-stanton-new-mexico.mjs`. Add `--check` to verify exact regeneration. 4645 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/models/generate-fort-stanton-new-mexico.mjs`. Add `--check` to verify exact regeneration. 5802 triangles; 6 materials; no embedded photographs.

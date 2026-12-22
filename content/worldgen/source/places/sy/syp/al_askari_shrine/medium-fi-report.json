@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.al_askari_shrine",
-  "sourceHash": "sha256:b5f3de6d622267dcf794b8659e7e015e4d769d7fd9cdadbb4d462ddde1b70626",
-  "runtimeHash": "sha256:2255e1964bae7e78725de43d913685d12b480b4d488652574fd4bc1f57bbfe8b",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.al_askari_shrine",
+    "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c"
+  },
+  "sourceHash": "sha256:4b1004dbd9ce7e5ef8102c0e5fae1ff13b9930e215a1a7cc25afcfddc4236232",
+  "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 10478,
+  "neighborTriangles": 12354,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:41a83dc4a1473e120ae231bd8ba38ac4a1f8a7f8ccc2fd0b649449d8d0c136bc",
-      "bytes": 59744,
-      "gzipBytes": 9829,
-      "triangles": 580,
-      "cpuBytes": 58308,
-      "gpuBytes": 58308,
+      "hash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
+      "bytes": 73024,
+      "gzipBytes": 11763,
+      "triangles": 717,
+      "cpuBytes": 71588,
+      "gpuBytes": 71588,
       "errorMeters": 0.8,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cb64e3e5c991895afcadfe97fb0d57ed895146155406e69ddd98f60add51ecef",
-      "bytes": 156228,
-      "gzipBytes": 39400,
-      "triangles": 1745,
-      "cpuBytes": 147740,
-      "gpuBytes": 147740,
+      "hash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
+      "bytes": 175028,
+      "gzipBytes": 43114,
+      "triangles": 1966,
+      "cpuBytes": 166528,
+      "gpuBytes": 166528,
       "errorMeters": 0.35,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1ec79de348dbcd582f24e308ab9e2361d19ff734192bbd90b6d378c279532c32",
-      "bytes": 469660,
-      "gzipBytes": 109795,
-      "triangles": 5358,
-      "cpuBytes": 461128,
-      "gpuBytes": 461128,
+      "hash": "sha256:596eb6f86f0194ea9e76db8bcda178d1af120190c671256df78a44b673bb4a13",
+      "bytes": 503308,
+      "gzipBytes": 117703,
+      "triangles": 5770,
+      "cpuBytes": 494776,
+      "gpuBytes": 494776,
       "errorMeters": 0.12,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d622210b862e50884cc37b72c8b0e600e11560b8d7c869d45580cc09319f8341",
-      "bytes": 743288,
-      "gzipBytes": 181669,
-      "triangles": 8564,
-      "cpuBytes": 734740,
-      "gpuBytes": 734740,
+      "hash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
+      "bytes": 783128,
+      "gzipBytes": 191601,
+      "triangles": 9084,
+      "cpuBytes": 774580,
+      "gpuBytes": 774580,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5a5aff775c1ff1718691f89d991b91bbc82041889d6f32d032dce5151264e6c1",
+      "hash": "sha256:89669c3ad30aad9cc03e7df0a836eb4ca253991fa9b3a348637cdc631b50e1d4",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -115,8 +132,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -126,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7733291cb93d0ef103c41028eb09c0349572c50a92a08d242ef85e8a6eb44d65",
+      "hash": "sha256:1cde1dc22e2dd46b9878459a1e646d0e086ca9dc76c7b3259b8962ca63ff4787",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -157,8 +196,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -168,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:05c624aad2cffb3c2d8f4d7555270af0d782d7789e8793fa6d3389e243b07b72",
+      "hash": "sha256:32c93e114cbe111e13d2c9e02186d8c3e62de5a5fe1a0bbdafeaa8b2a562e8e4",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -199,8 +260,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -210,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c722fccd58b02abaf2ac28e46dafc1d0ebf86e6f7b71c619bc14c06c0b943094",
+      "hash": "sha256:4deda63c34d48f10cc8e785ffa9009515e1e214112f61967f35de1f37cd80a81",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -241,8 +324,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -252,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cbf1423b493546fe7098f762e2f9605a14cbf17d7f9b616fd1305e01ab1703cc",
+      "hash": "sha256:231b99d1606128f3f732059bc34e78909e0cf12a142a11d0bbfd4a96202ba803",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -283,8 +388,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -294,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6bb08ab001c56c75355dba5b0843746fcb7b72db281fff039352518cd4ed23b6",
+      "hash": "sha256:b5b329a766f2ea69c1e193aa70201e25a14b2bcd8fd3406a852922aed4653be1",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -325,8 +452,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -336,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c42a81c7c2767f9b1733090aedb2d09c61bd3ae85867937a099ab334d7f8b40d",
+      "hash": "sha256:27a8246f8de8b3f9ffe7b53f8d1c9ec502fd89ace2bfe8126b2c7bc7e1c21a0e",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -367,8 +516,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -378,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:37ef66bd7dde89879b919045e13cf10138a3b2efe0b22f0116746fd701ed2a59",
+      "hash": "sha256:721c721969570d214cae50f14eb4c272dfd7e4d5cc8885745afad2b184d90259",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -409,8 +580,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -420,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:efb9ad8075dfc557d5c953b8a5a8ed7197773dad022a3fc9bb9869d3e7a8f1d8",
+      "hash": "sha256:7c7cbd06ae3f86aa3f30b54aca4b383eff45bc2e78c28008e045175ac793fd69",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -451,8 +644,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -462,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ca253867f88cbde3a3bb6d9c4d5fcb458155e0f4efe602a5da8eff717c1f1b44",
+      "hash": "sha256:bea30aac7317910ec4bf8b61096a75b3c76855d49efee268bcdeff2911b13df8",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -493,8 +708,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -504,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f26ed865d4292f150a2eea6532ff41c8291ba9573f14d87d85f7c625a18d3735",
+      "hash": "sha256:ccec952d16e83b46e589e93c4fdfad4895002647dccc89df6a91a1f068f6b764",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -535,8 +772,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -546,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:242f7f4a72b3e33e37c2e5bdb0402803e9d52be3ea9eb5686bf4a304e48f05c1",
+      "hash": "sha256:024e5c9b97489b83164fc4eaed420630a4a1686a754392164f0751685e977e43",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -577,8 +836,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -588,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8a39aeb1939b20de8e594cce2a956e742d52b18ce106844897261375d036249c",
+      "hash": "sha256:ad16959f5f500a3bfb324ab99338fae0c234b1e91c3b1c46fa73c21a50fe2367",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21382,
+        "triangles": 20952,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -619,8 +900,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -630,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gold-dome-and-blue-drum.png",
-      "hash": "sha256:8f21b43d0442c0a943caab4234dde5fd5a55594382ffebcc4042df999f681507",
+      "hash": "sha256:9b1f4edfac91a99be03088598cad2a5dd3d89cfdece116d621cd9c808a1a2d7e",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -661,8 +964,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -672,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gilded-iwan-and-marble-portico.png",
-      "hash": "sha256:c0ee4b791b381a23985a096f0a4cef4e84c3f1cd21842e76b687ca2ba1f7fa08",
+      "hash": "sha256:d2d22f565a53e4a14bae3f875e5413799e1512c8d1b4cc3ca729064516f59eeb",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -703,8 +1028,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -714,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/single-balcony-gold-minarets.png",
-      "hash": "sha256:034d1858ae8ab15ed93df52fdba289dcf3d26eaa1610e8727e3d118853f36aab",
+      "hash": "sha256:16dc990a482ca13e3c87c5a052844f6cbcc3129e64180da2dd8eaa63e4d43a3f",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -745,8 +1092,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -756,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-portico-and-rear-doors.png",
-      "hash": "sha256:9dd5153a8d7925af6d644120f628692100865748faf9a2bb1cc71d953386de21",
+      "hash": "sha256:e6a2bcfc3c1b44b6196e5b20495acc0d0ea9e2387c6eb4d30449349ef9ce12f3",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -787,8 +1156,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -798,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-and-side-window-rhythm.png",
-      "hash": "sha256:0cee94c3b1ab93476d42d32a9fc69301a36a85cf80db0a942dd136ede02d7985",
+      "hash": "sha256:b52a886ea4770e7174469364893bef6f4db5b1c4ce0dc731104b7dfa02323250",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -829,8 +1220,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -840,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-up-core-footprint.png",
-      "hash": "sha256:9e40fffb5961f825b86f7e4f06a3465837017f0c556192ae03eebf2bc478e1fe",
+      "hash": "sha256:62e7f2d3a3772e4330ce5ec7676178595b4fe5d5aa94f09b60b6a6e716077c7b",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -871,8 +1284,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -882,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-askari-skyline.png",
-      "hash": "sha256:f064b3b47a8a75e16fa177e50ea890a1a8a9bf91b7c7815b62c0848fe50a01c5",
+      "hash": "sha256:b2c9c3ee75325563fb51550691752509037e4006863f8fcb466e993b30bbfe01",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -913,8 +1348,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -924,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-askari-district.png",
-      "hash": "sha256:9916928641b9f86f232d2649211d0f4398f68f6e5158304aaf3ce5293dc3e138",
+      "hash": "sha256:155e2ae6c18f022e51c7a8d6cfc267756eb69dba50dee1bc2122e3d2e851d3a9",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -955,8 +1412,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -966,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-askari-street.png",
-      "hash": "sha256:6dc5ce2aaa7fd0c1dd70c45907c6060aaf0f6cd3009fd190bd658792a73b1fef",
+      "hash": "sha256:2fc5e0f45e6937c6dbcc8ea6c43329663a30ed3b821be377c84ff7b19f05eff6",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:596eb6f86f0194ea9e76db8bcda178d1af120190c671256df78a44b673bb4a13",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36638,
+        "triangles": 38359,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -997,8 +1476,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1008,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-askari-closeup.png",
-      "hash": "sha256:25dde601784aa5d9aec91f5777d2958718acf51b7cffc92dca28b8867b101b0c",
+      "hash": "sha256:a7571e45d08a51a6207fc6feb9cd202d9df85a0c12885fb2aac56bde5ba68501",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -1039,8 +1540,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1050,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e1c214e212bb97640f45be5b850e892f9c8348b40606e4f68b26e0e6cf57ef77",
+      "hash": "sha256:c29ce737a5563e659ac9a3ca8aaa78838de6eae86dba63ce17ab8f59e0f204ea",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:c74a0cb9df565e36d0f8cd68110bc5488199d2d7c1a327c98b9413c7a4ff133b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31860,
+        "triangles": 33306,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -1081,8 +1604,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1092,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6bb08ab001c56c75355dba5b0843746fcb7b72db281fff039352518cd4ed23b6",
+      "hash": "sha256:b5b329a766f2ea69c1e193aa70201e25a14b2bcd8fd3406a852922aed4653be1",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:79277ede6dd354c9ff339785437de7440c7f1d51eca59e474fe93e7f54918744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33025,
+        "triangles": 34555,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -1123,8 +1668,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1134,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0f79019053497726bcc5b342768ce23925187713f08c2e0e1612beec6f43248c",
+      "hash": "sha256:25cf2b0a509de8a5cd8e5fca0e5c5ab5a2d75b739071b1938088b6b5b5341a9c",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:596eb6f86f0194ea9e76db8bcda178d1af120190c671256df78a44b673bb4a13",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36638,
+        "triangles": 38359,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -1165,8 +1732,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1176,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5c090f599735d8ef69c1042ceea9778b427a1589e083a5227c33492d15ff95db",
+      "hash": "sha256:3d0b7137633b0a7dcaf1eb6c79b6c0cc214cdec0c6813e061383900ddc991853",
       "state": {
+        "assetId": "molen.worldgen.structure.al_askari_shrine",
+        "runtimeHash": "sha256:d821d0172585886c7a5426644a4beb82516d7667fcc4117f3a6f4605ee6e496c",
+        "lodHash": "sha256:072912edf448bb2804c820944c4c7a5c73baa00f4dc5f87759178fff9017c102",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39844,
+        "triangles": 41673,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syp/al_askari_shrine/terrain-review.terrain.json",
@@ -1207,8 +1796,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.plaster_lime": 1,
@@ -1218,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0321,
+          16.9307,
+          0.024
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 12,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

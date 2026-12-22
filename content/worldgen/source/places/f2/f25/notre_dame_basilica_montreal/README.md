@@ -18,4 +18,4 @@ Original NRCan bare-earth ground and dry pavement reference remain unchanged. Pr
 
 Two accepted local originals control facade/colour;three primary CPRQ full side/rear photos control lower masonry,side bays,pinnacles and copper roof. Temporary scaffolds,banners,night illumination,adjacent seminary,forecourt monuments,traffic and interiors excluded. Photos are inspected controls,not redistributed texture pixels; shared material graphs.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=notre_dame_basilica_montreal`. Add `--check` to verify exact regeneration. 34914 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=notre_dame_basilica_montreal`. Add `--check` to verify exact regeneration. 36786 triangles; 6 materials; no embedded photographs.

@@ -15,7 +15,7 @@ Five existing 256-square raw/weathered limestone, standing-seam metal, lime plas
 
 ## Model and axes
 
-9,285 triangles; 27,855 vertices; 7 material groups; 1,118,492 bytes. Native bounds: -35.894, -0.018, -22.627 to 33.062, 48.600, 22.410. Source hash: `sha256:67ab8efcb13304c0f2e4cf212ce6e43fd539b1eb0522a81230536d4830552b17`.
+10,083 triangles; 30,249 vertices; 7 material groups; 1,214,252 bytes. Native bounds: -35.894, -0.018, -22.627 to 33.062, 48.600, 22.410. Source hash: `sha256:dcb03ca6964ea9e8d4406c58db3793214aca24d5ff9bb6af08113e1fbaf99be3`.
 
 {"x":"northeast toward rear nave","y":"up","z":"southeast toward clock-tower side"}
 

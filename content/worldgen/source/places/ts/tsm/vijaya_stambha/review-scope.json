@@ -1,0 +1,46 @@
+{
+  "fidelityTarget": "medium-fi",
+  "sourceDocuments": [
+    "review-scope.json"
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsm/vijaya_stambha/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "yser_stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "shadow": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "yser_stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.5
+      }
+    }
+  }
+}

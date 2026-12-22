@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { buildMratinjeSite, fit } from './gorge-fit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 // The LOD cache keys the entry recipe. Include its source-local terrain dependencies.
 const siteInputs = {
@@ -487,7 +488,7 @@ export function buildDamLevel(out, level) {
   }
   inspectionGallery(out, d);
 }
-export const buildDamSkyline = (out) => buildDamLevel(out, 'skyline');
-export const buildDamDistrict = (out) => buildDamLevel(out, 'district');
-export const buildDamStreet = (out) => buildDamLevel(out, 'street');
-export const buildDamCloseup = (out) => buildDamLevel(out, 'closeup');
+export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'), { ground: ['rock'], grade: -10, maxTriangles: 1000 });
+export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'), { ground: ['rock'], grade: -10 });
+export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'), { ground: ['rock'], grade: -10 });
+export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'), { ground: ['rock'], grade: -10 });

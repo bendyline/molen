@@ -9,6 +9,11 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone', 'lawn', 'roof'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/gc/gcy/bamburgh_castle/',
@@ -358,10 +363,27 @@ const keepDoor = {
 export const bamburghApertures = [lowerGate, upperGate, eastGate, keepDoor];
 const base = (p) => Math.min(court, bamburghGround(...p) - 0.35);
 const forecourt = (p) => -9.5 + ((Math.max(-62, Math.min(10, p[0])) + 62) / 72) * (court + 9.5);
+/** An outline moved inwards by a step its corners share: what stands within a wall on that outline. */
+function within(points, step) {
+  const turns = points.reduce((sum, p, i) => {
+    const q = points[(i + 1) % points.length];
+    return sum + p[0] * q[1] - p[1] * q[0];
+  }, 0);
+  const side = turns > 0 ? 1 : -1;
+  return points.map((p, i) => {
+    const before = points.at(i - 1),
+      after = points[(i + 1) % points.length];
+    const a = unit([p[0] - before[0], p[1] - before[1]]),
+      b = unit([after[0] - p[0], after[1] - p[1]]);
+    const along = unit([a[0] + b[0], a[1] + b[1]]);
+    return [p[0] - along[1] * side * step, p[1] + along[0] * side * step];
+  });
+}
 function platforms(out, d) {
   const face = writer(openingBuilder(out, d ? [prepareOpening(lowerGate, 0, d)] : []), d);
   // Open courtyards stay open; the cap supplies an approximate terrace above the coarse DEM.
-  const r = frame.geometry.outline;
+  // The rock stays 25 cm within the walls on the same outline, or the two would share a plane.
+  const r = within(frame.geometry.outline, 0.25);
   const inner = clip(r, 0, 10, true),
     fore = clip(clip(r, 0, -62, true), 0, 10, false);
   sides(face, inner, (p) => Math.min(court - 0.7, bamburghGround(...p) - 0.4), court, 'rock');
@@ -640,10 +662,28 @@ function build(out, d) {
   keep(out, d);
   windmill(face, d);
 }
-export const buildBamburghSkyline = (out) => build(out, 0);
-export const buildBamburghDistrict = (out) => build(out, 1);
-export const buildBamburghStreet = (out) => build(out, 2);
-export const buildBamburghCloseup = (out) => build(out, 3);
+export const buildBamburghSkyline = layered(
+  outward((out) => build(out, 0), {
+    grade: -17,
+    maxTriangles: 1000,
+  }),
+  { over: LAYERS },
+);
+export const buildBamburghDistrict = layered(
+  outward((out) => build(out, 1), {
+    grade: -17,
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
+);
+export const buildBamburghStreet = layered(
+  outward((out) => build(out, 2), { grade: -17 }),
+  { over: LAYERS },
+);
+export const buildBamburghCloseup = layered(
+  outward((out) => build(out, 3), { grade: -17 }),
+  { over: LAYERS },
+);
 export const bamburghStudy = {
   id: 'bamburgh_castle',
   key: 'bamburgh_castle',
@@ -653,7 +693,10 @@ export const bamburghStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: layered(
+    outward((out) => build(out, 4), { grade: -17 }),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual elongated coastal castle: freestanding square keep with four corner crowns and paired arched windows; long roofed palace, unequal eastern hall towers and rounded return; separate north curtain and lower west gate, open stepped courts, rocky foundations and a low western windmill.',

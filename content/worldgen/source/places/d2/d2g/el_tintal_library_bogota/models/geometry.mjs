@@ -10,6 +10,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -368,6 +369,6 @@ function library(out, detail) {
   accessViaduct(out, detail);
 }
 
-export const buildModel = (out) => library(out, 'master');
-export const buildDistrict = (out) => library(out, 'district');
-export const buildSkyline = (out) => library(out, 'skyline');
+export const buildModel = outward((out) => library(out, 'master'));
+export const buildDistrict = outward((out) => library(out, 'district'));
+export const buildSkyline = outward((out) => library(out, 'skyline'));

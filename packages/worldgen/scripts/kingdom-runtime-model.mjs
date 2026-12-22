@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { ShapeUtils, Vector2 } from 'three';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   face,
   lerp,
@@ -291,8 +292,8 @@ function skylineOutput(out) {
     },
   };
 }
-export const buildKingdomReviewedMaster = (out) => build(out, 'source');
-export const buildKingdomCloseup = (out) => build(out, 'closeup');
-export const buildKingdomStreet = (out) => build(out, 'street');
-export const buildKingdomDistrict = (out) => build(out, 'district');
-export const buildKingdomSkyline = (out) => build(skylineOutput(out), 'skyline');
+export const buildKingdomReviewedMaster = layered((out) => build(out, 'source'));
+export const buildKingdomCloseup = layered((out) => build(out, 'closeup'));
+export const buildKingdomStreet = layered((out) => build(out, 'street'));
+export const buildKingdomDistrict = layered((out) => build(out, 'district'));
+export const buildKingdomSkyline = layered((out) => build(skylineOutput(out), 'skyline'));

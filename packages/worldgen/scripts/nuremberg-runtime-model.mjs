@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const root = new URL(
   '../../../content/worldgen/source/places/u0/u0z/nuremberg_castle/',
@@ -1085,8 +1086,8 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildNurembergReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildNurembergReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildNurembergReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildNurembergReviewedStreet = (o) => reviewed(o, 'street');
-export const buildNurembergReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildNurembergReviewedMaster = layered((o) => reviewed(o, 'closeup'));
+export const buildNurembergReviewedSkyline = layered((o) => reviewed(o, 'skyline'));
+export const buildNurembergReviewedDistrict = layered((o) => reviewed(o, 'district'));
+export const buildNurembergReviewedStreet = layered((o) => reviewed(o, 'street'));
+export const buildNurembergReviewedCloseup = layered((o) => reviewed(o, 'closeup'));

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:42ac73eaf70eedebece68e2acf4a62afb2032ce9807b8d08f69cddb26ab053ec",
   "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
-      "bytes": 78248,
-      "gzipBytes": 17543,
-      "triangles": 960,
-      "cpuBytes": 76860,
-      "gpuBytes": 76860,
+      "hash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
+      "bytes": 82844,
+      "gzipBytes": 18732,
+      "triangles": 1000,
+      "cpuBytes": 81456,
+      "gpuBytes": 81456,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
-      "bytes": 281272,
-      "gzipBytes": 50918,
-      "triangles": 3354,
-      "cpuBytes": 275148,
-      "gpuBytes": 275148,
+      "hash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
+      "bytes": 309852,
+      "gzipBytes": 56303,
+      "triangles": 3700,
+      "cpuBytes": 303724,
+      "gpuBytes": 303724,
       "errorMeters": 1.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b6724c458688f7ae71bcdc690b3084a7247e8ea7723204832f79e49f47405878",
-      "bytes": 461024,
-      "gzipBytes": 80056,
-      "triangles": 5540,
-      "cpuBytes": 454872,
-      "gpuBytes": 454872,
+      "hash": "sha256:105fa38ca0f03bbe34500f98bc8e7dc121fa6046fa309c8cfd243b95e816a66f",
+      "bytes": 476472,
+      "gzipBytes": 83556,
+      "triangles": 5726,
+      "cpuBytes": 470316,
+      "gpuBytes": 470316,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
-      "bytes": 677200,
-      "gzipBytes": 113387,
-      "triangles": 7992,
-      "cpuBytes": 671040,
-      "gpuBytes": 671040,
+      "hash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
+      "bytes": 692644,
+      "gzipBytes": 116965,
+      "triangles": 8178,
+      "cpuBytes": 686484,
+      "gpuBytes": 686484,
       "errorMeters": 0.2,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:22fec6a8794f464a7eea15bd78372f21e1a55f4b98e48ade442c853a4e36e13a",
+      "hash": "sha256:26e80385aa1a595cb79ce9a164f3083434f2095e1277e25596456a6cbb9d8e83",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -165,10 +172,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -184,17 +191,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2434fa658eec94be869a6e64086732aecbf6caf00ca879217cdddce72438e961",
+      "hash": "sha256:c830aa2651062c926bb0602d673502c96bd8acb963728115167fac313bfa43e5",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -241,10 +248,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -260,17 +267,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e389f71b29f5123926bef8d6efaa3b49c8d9973f93cd139d0658c39a5ba166b0",
+      "hash": "sha256:e91aec4811a2c391aae19ac162b3d9cd5a45270ce102f3a74ad773d93fc21d94",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -317,10 +324,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -336,17 +343,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:56334ceb18db08daa1bff7b84f91e0940c5073e33a7f515e0a4260ed87d9b9d9",
+      "hash": "sha256:4e1cc0058a4a029fa31d940fb8df4a85b9c8b3e5978cb4ecf1cef585ca4d2f07",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -393,10 +400,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -412,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fa619f9e79e5d1034b538463a848030c6d46672db944327ba211124f06b2e3c9",
+      "hash": "sha256:3d85c2854e8eb214b2032894503337a09039895e74df9d86efa1a773cf2699d3",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -469,10 +476,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -488,17 +495,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cbdda750f988b67585da612c44ced37e13942c1818e0ef56b171d42627919a4a",
+      "hash": "sha256:bf352dfee621d81732a37da797f53eea933397eb346b8d05c81c239d8293644d",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -545,10 +552,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -564,17 +571,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e9df39c08cd339bf9cca2e40faf5ed5dea85ab94c220dc6c6f02cc8048af2154",
+      "hash": "sha256:1ed578426583e6c8a396df282b1790c4c6a3e56e4be91982218c9ba4af639a8f",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -621,10 +628,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -640,17 +647,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c0e4c00c5a2000f13db151d9b4802950d55a90a71aafa9fea64dc7efbcce55ee",
+      "hash": "sha256:a1e130411a57025622c3b685198c8ef9d67eda32d998fb9a73cf87624239f922",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -697,10 +704,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -716,17 +723,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:41bd2e2727686db9ddf373f976e721224d35a7514671e82a83008b0b0930745c",
+      "hash": "sha256:0c07638637fdc26f77258f915d8a796e5b0e53b420638ea5c2a91e8a3117bdce",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -773,10 +780,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -792,17 +799,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d97af6349dd6ef298e0c377e4fc0eb2344882b5cf3145131e19f2c65c3f78d06",
+      "hash": "sha256:3f11a0f4f2e2fab204836f2b77437490950281a4f2208c891c930b42ec484e0a",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -849,10 +856,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -868,17 +875,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f2ed586e7e4152e2760aff02b8e2159fc523fb5ef39683b5b09e7c9084aa1bd1",
+      "hash": "sha256:0bf58ea6d64b2635977dcaad4a2c9535044d3e305efd4373b8148e5a3c6a005a",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -925,10 +932,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -944,17 +951,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d5ebda61d07f446ff0701bd2fde81fe12d4499c2d03bc5220681325795e24b4e",
+      "hash": "sha256:53d5c977e44402fe1611450e2661f3ff53a2d23ea39035436f0c89c6e1b8f8c2",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1001,10 +1008,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1020,17 +1027,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d4f9bea392564f8419036ac7b82ea209442ebaf60010122f800c8893b706b5f7",
+      "hash": "sha256:f9c8c3e6ad286cb869cae1c16613142c12d66744ead10087dcf58c6ce23a720f",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 111761,
+        "triangles": 113454,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1077,10 +1084,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1096,17 +1103,17 @@
     },
     {
       "path": "medium-fi/reservoir-side.png",
-      "hash": "sha256:ac7de6e4d9fb4648c287c6fac35dc8243bdcde40d68f582c53c65a7b4635a797",
+      "hash": "sha256:e36d5c5f060ab60fe2d35e11c23ccb134aa655f73994888e9d867146d8818e20",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1153,10 +1160,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1172,17 +1179,17 @@
     },
     {
       "path": "medium-fi/central-spillway.png",
-      "hash": "sha256:fdb0047e0e7e0c914b8d20ae887acaa84a3c18c436dc8a33795883fac82c5a5b",
+      "hash": "sha256:1c458f2087ef1cc600793bca0540afb9b881b97f073d4170da154f0a24ed897e",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1229,10 +1236,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1248,17 +1255,17 @@
     },
     {
       "path": "medium-fi/serbian-lock-and-tower.png",
-      "hash": "sha256:ddde32dc76c183df37fb67dc9d17f590d63822ec76aa173f07332dc38c9adafc",
+      "hash": "sha256:48f3d8ff08057a8313e60b4feb3f57d3149d400b6323e96ef06847e48858fef1",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1305,10 +1312,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1324,17 +1331,17 @@
     },
     {
       "path": "medium-fi/romanian-lock.png",
-      "hash": "sha256:b44056e89cd3bb0d5187f0e8ecad8967bb03caa2ada8a6ce2c725ee7400c49c5",
+      "hash": "sha256:e2cf736cc1262e281220855ee22f19417d3a9bd25705fe974d3f0dc36ce9e205",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1381,10 +1388,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1400,17 +1407,17 @@
     },
     {
       "path": "medium-fi/turbine-hall-and-crest.png",
-      "hash": "sha256:a78ddb949be68fbca68eab04c2267fa96943887341c983a667bda0409d3db030",
+      "hash": "sha256:23a5b363887fa271ebefb85deadb040ecb0d4d460823d4ae8bce0a37ef6fd5ea",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1457,10 +1464,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/serbian-chambers-overhead.png",
-      "hash": "sha256:051ba0e0b42b49e0b568fc892c6e4cce436c2fe818b0e57234a8446807915812",
+      "hash": "sha256:4bd0fde3391d5c4baf2e8f9b1fbd08c8b24980d3e3fa21cf555bb33d9ab0d563",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1533,10 +1540,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1552,17 +1559,17 @@
     },
     {
       "path": "medium-fi/romanian-chambers-overhead.png",
-      "hash": "sha256:a88cbff2cd012af695fd7638b05cfc5a1c4b8e29e4ef5243f67f9ca494e23598",
+      "hash": "sha256:2a03a72d2998b35b1904ffb35500502a21aa355d0dcac00ba5a3967cfd17105e",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1609,10 +1616,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1628,17 +1635,17 @@
     },
     {
       "path": "medium-fi/iron-gate-skyline.png",
-      "hash": "sha256:fbd201918e1c14c14b479aa55545acbf48da0b741dda30128000402e53bd8784",
+      "hash": "sha256:3c4a211c1f73da6201fd5938b1c54a9546162c02e1bbb858f255e9253d3f3cf5",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1685,10 +1692,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1704,17 +1711,17 @@
     },
     {
       "path": "medium-fi/iron-gate-district.png",
-      "hash": "sha256:c2290e007f2bbebe44aafdfc485388f1e0fd268f94726859118a70327dc768b4",
+      "hash": "sha256:2d606d79396b53c7916e4eef84c913a7666fb3036b0c70585eea0f32b8e57119",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1761,10 +1768,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1780,17 +1787,17 @@
     },
     {
       "path": "medium-fi/iron-gate-street.png",
-      "hash": "sha256:134747000fdbc244a36915ed8ab2c82395b4e964e031268c455502f4d22c0600",
+      "hash": "sha256:9ccc2442f11098c0cdbd0e8bc13321ab3a2d20eac7da4cab5b1a36b95075ead6",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:b6724c458688f7ae71bcdc690b3084a7247e8ea7723204832f79e49f47405878",
+        "lodHash": "sha256:105fa38ca0f03bbe34500f98bc8e7dc121fa6046fa309c8cfd243b95e816a66f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 122037,
+        "triangles": 123876,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1837,10 +1844,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1856,17 +1863,17 @@
     },
     {
       "path": "medium-fi/iron-gate-closeup.png",
-      "hash": "sha256:b9fc6341bf7048319c516b0410e73e9978659dcf709067f4ef515bc1c8c8c881",
+      "hash": "sha256:bc1982e8af123bfac8e665efee031edf7c36df958fd2bc20505088889f083a54",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1913,10 +1920,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -1932,17 +1939,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6d7dda90781a15c7ce78c6a49cb8920878f3520b011b32d5e8828654c65c794d",
+      "hash": "sha256:3b8b7c8377d2414ec37d99b81cb1279b12bb016b69cffaa68ab89e7058d8085d",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:51726ff012868a659395461d836cd1fcca41844fceae8fc74543649cbbafa2ed",
+        "lodHash": "sha256:45fe122e5e9c5aded05ea8e061b3fca3104599d4f8ed4bf3b1cbc084ecfcc531",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 117457,
+        "triangles": 119150,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1989,10 +1996,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -2008,17 +2015,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cbdda750f988b67585da612c44ced37e13942c1818e0ef56b171d42627919a4a",
+      "hash": "sha256:bf352dfee621d81732a37da797f53eea933397eb346b8d05c81c239d8293644d",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:3e24a4ecfeeadd6ffb79f01760e6b2e5c6c10e20f2b055532c730b38ad55478e",
+        "lodHash": "sha256:580050ef0390624259ac3f81e37cbe4e71408de4df4313978b49300437f139f5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 119851,
+        "triangles": 121850,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -2065,10 +2072,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -2084,17 +2091,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0df269a7ec3f6ff8a69e5e4a1d5af8712be468acea5e25736b64084f6be9a181",
+      "hash": "sha256:fa353fae4cfa6fcfb8a84d4823e0cf7e1155719d0a9ebdc993cd1f9350b25ee5",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:b6724c458688f7ae71bcdc690b3084a7247e8ea7723204832f79e49f47405878",
+        "lodHash": "sha256:105fa38ca0f03bbe34500f98bc8e7dc121fa6046fa309c8cfd243b95e816a66f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 122037,
+        "triangles": 123876,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -2141,10 +2148,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,
@@ -2160,17 +2167,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e8bdca7d7af51fc8ec72d06c478a3193de54e7ff00459a935fbf3ab14b91775a",
+      "hash": "sha256:c6b43b9ed800784f1eec7c33e3f0edcdddd69368b0c04e8ba655ea513a1ec52b",
       "state": {
         "assetId": "molen.worldgen.structure.iron_gate_i_hydroelectric_power_station",
         "runtimeHash": "sha256:df58f29d9af40d45ab275752a8f637fc0a5cc4f8d99ad86e18993d76e5f6c235",
-        "lodHash": "sha256:9354fdde4bba6998578d06b53cf8578f25590ecbcc7bbab3055cdc57b66fbf55",
+        "lodHash": "sha256:a921c51cc8ebbf3e7434a46b689a95657771e41803a2f43cb4cbc56897299fb2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 124489,
+        "triangles": 126328,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxb/iron_gate_i_hydroelectric_power_station/terrain-review.terrain.json",
@@ -2217,10 +2224,10 @@
           "holes": 0,
           "triangles": 351,
           "shorelineCutouts": true,
-          "bankTriangles": 4596
+          "bankTriangles": 7660
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 23,
           "outlines": 1,

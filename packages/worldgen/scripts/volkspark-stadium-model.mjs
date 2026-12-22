@@ -30,9 +30,9 @@ function ray(poly, a) {
   if (!hit) throw Error('Volkspark mapped polygon ray missed');
   return hit;
 }
-const outer = (a) => ray(volksparkPlan.outer, a),
+export const outer = (a) => ray(volksparkPlan.outer, a),
   inner = (a) => ray(volksparkPlan.inner, a);
-const anchors = volksparkPlan.outer
+export const anchors = volksparkPlan.outer
   .slice(0, -1)
   .filter((_, i) => i % 2 === 1)
   .map((p) => [p[0], 41, p[1]]);
@@ -52,7 +52,7 @@ function rail(out, ps, color = steel) {
   for (let i = 0; i < ps.length; i += 3)
     tube(out, 'metal', ps[i], [ps[i][0], ps[i][1] + 1.08, ps[i][2]], 0.025, color, 8);
 }
-function roofPoint(bay, u, t) {
+export function roofPoint(bay, u, t) {
   const p = mix(anchors[bay % 40], anchors[(bay + 1) % 40], u),
     a = Math.atan2(p[0], p[2]);
   const r = Math.hypot(p[0], p[2]),
@@ -253,12 +253,12 @@ function rounded(a, hx, hz, r, y = 0) {
   }
   return radial(a, t, y);
 }
-const tiers = [
+export const tiers = [
   { rows: 24, depth: 18.72, y: 1, slope: 20, offset: 0 },
   { rows: 12, depth: 9.6, y: 9.714, slope: 30, offset: 21.02 },
   { rows: 27, depth: 22.41, y: 16.957, slope: 35, offset: 32.42 },
 ];
-function seat(a, tier, row) {
+export function seat(a, tier, row) {
   const t = tiers[tier],
     start = Math.hypot(...rounded(a, 42, 60, 8).filter((_, i) => i !== 1)),
     end = outer(a) - 9;
@@ -268,7 +268,7 @@ function seat(a, tier, row) {
     t.y + ((t.depth * row) / t.rows) * Math.tan((t.slope * Math.PI) / 180),
   );
 }
-const letters = {
+export const letters = {
   H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
   S: ['11111', '10000', '10000', '11111', '00001', '00001', '11111'],
   V: ['10001', '10001', '10001', '10001', '01010', '01010', '00100'],

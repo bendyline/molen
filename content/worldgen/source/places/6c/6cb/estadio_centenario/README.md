@@ -17,7 +17,7 @@ Specific existing Estadio Centenario in neutral football configuration: own nati
 
 ## Model and axes
 
-39,674 triangles; 119,022 vertices; 6 material groups; 4,764,760 bytes. Native bounds: -118.268, -0.600, -131.590 to 132.505, 107.847, 131.998. Source hash: `sha256:9bcd3c47911f3168caac7d4a5371d91ac223c3a442f12122e36c002940c61c32`.
+39,786 triangles; 119,358 vertices; 6 material groups; 4,778,200 bytes. Native bounds: -118.268, -0.600, -131.590 to 132.505, 107.847, 131.998. Source hash: `sha256:179562eeee08405556695fe02c1b99525462fb52a1b9942f6c4267b93050d954`.
 
 {"x":"east","y":"up","z":"south"}
 

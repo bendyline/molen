@@ -6,6 +6,7 @@ import nativeFrame from '../../../content/worldgen/source/places/ws/wsq/presiden
 };
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -36,6 +37,9 @@ const inner = [
   [-46.8, -14],
   [-39, -16],
 ];
+const unit = (v) => Math.max(0, Math.min(1, v));
+/** The ground falls up to 5 m below the floor toward the south-east corner; the base goes with it. */
+const foundation = ([x, z]) => -0.35 - 6 * unit((x - 5) / 40) * unit((z + 30) / 60);
 const signed = (r) =>
   r.reduce((n, p, i) => {
     const q = r[(i + 1) % r.length];
@@ -64,6 +68,8 @@ function prism(
     points = rings.flat(),
     starts = rings.slice(1).map((_, i) => rings.slice(0, i + 1).reduce((n, r) => n + r.length, 0)),
     ids = earcut(points.flat(), starts);
+  // A foot that follows the ground is given as a function; it has no flat underside.
+  const foot = typeof y0 === 'function' ? y0 : () => y0;
   for (let k = 0; k < rings.length; k++)
     for (let i = 0; i < rings[k].length; i++) {
       if (!exterior && k === 0) continue;
@@ -74,8 +80,8 @@ function prism(
         out,
         k ? 'stone' : slot,
         [
-          [a[0], y0, a[1]],
-          [b[0], y0, b[1]],
+          [a[0], foot(a), a[1]],
+          [b[0], foot(b), b[1]],
           [b[0], y1, b[1]],
           [a[0], y1, a[1]],
         ],
@@ -83,10 +89,7 @@ function prism(
         k ? innerColor : color,
       );
     }
-  for (const [y, n] of [
-    [y0, [0, -1, 0]],
-    [y1, [0, 1, 0]],
-  ])
+  for (const [y, n] of [...(typeof y0 === 'function' ? [] : [[y0, [0, -1, 0]]]), [y1, [0, 1, 0]]])
     for (let i = 0; i < ids.length; i += 3) {
       const p = ids.slice(i, i + 3).map((j) => [points[j][0], y, points[j][1]]);
       out.addTriangle(
@@ -370,6 +373,8 @@ function arcade(out, width, bays, d) {
     return;
   }
   for (const y of [3.2, 8.4, 13.6, 18.8, 22.2]) B(out, 'stone', 0, y, 0, width, 0.28, 3.1, pale);
+  // The pale basement storey the arcade stands on.
+  B(out, 'stone', 0, 1.5, -0.05, width, 1.7, 2.9, pale);
   for (let i = 0; i <= bays; i++) {
     const x = -width / 2 + i * spacing;
     B(out, 'brick', x, 3.48, 0, 0.65, 9.85, 0.72, red);
@@ -432,43 +437,155 @@ function eye(out, x, y, z, r, d) {
     face(out, 'wood', x - r, x + r, y - 0.03, y + 0.03, z, wood);
   }
 }
+/** The mapped corner pavilions project from the tower at both fronts, as far as the arcades do. */
+const BAY = { half: 6.1, reach: 10.2, back: 2, top: 23.1 };
+/** On the long fronts they stand this much nearer the middle than the tower, as mapped. */
+const BAY_SHIFT = 0.75;
+/** The brick between a pierced front and the solid behind its window reveals, at both its ends. */
+function returns(o, half, y0, y1, front) {
+  for (const side of [-1, 1]) {
+    const p = [
+      [side * half, y0, front],
+      [side * half, y0, front - 0.33],
+      [side * half, y1, front - 0.33],
+      [side * half, y1, front],
+    ];
+    if (side < 0) p.reverse();
+    quad(o, 'brick', p, [side, 0, 0], red);
+  }
+}
+/** A pavilion's projecting bay in the tower's own frame, +z outward: gable in front, terrace behind. */
+function projectingBay(o, d) {
+  const { half, reach, back, top } = BAY;
+  const depth = reach - back,
+    middle = (reach + back) / 2;
+  if (!d) {
+    B(o, 'brick', 0, 1.5, middle, half * 2, top - 1.5, depth, red);
+    B(o, 'stone', 0, top, reach - 0.4, 8.6, 1.6, 0.8, pale);
+    return;
+  }
+  B(o, 'brick', 0, 1.5, middle - 0.16, half * 2, top - 1.5, depth - 0.32, red);
+  returns(o, half, 1.5, top, reach);
+  const holes = [];
+  for (const y of [4.8, 10, 15.2, 20.3]) {
+    const h = y > 20 ? 2 : 3.5;
+    holes.push({ r: rect(-1.05, 1.05, y, y + h) });
+    if (d > 1)
+      for (const u of [-3.4, 3.4]) holes.push({ r: rect(u - 0.4, u + 0.4, y + 0.4, y + h - 0.3) });
+  }
+  wall(oriented(o, 0, 0, reach), half * 2, 1.5, top, holes, d);
+  for (const u of [-half + 0.3, half - 0.3])
+    B(o, 'stone', u, 1.6, reach + 0.04, 0.5, top - 1.6, 0.25, pale);
+  for (const y of d === 1 ? [4.4, 13.3, 18.8] : [2, 2.8, 3.6, 4.4, 8.5, 9.2, 13.3, 14, 18.8, 19.6])
+    for (const [x0, x1] of holes.length && d > 1
+      ? [
+          [-half, -1.25],
+          [1.25, half],
+        ]
+      : [[-half, half]])
+      face(o, 'stone', x0, x1, y, y + 0.25, reach + 0.03, pale);
+  B(o, 'stone', 0, top, middle, half * 2 + 0.3, 0.4, depth + 0.3, pale);
+  B(o, 'brick', 0, top + 0.1, middle - 0.2, half * 2 - 0.5, 0.36, depth - 0.3, red);
+  const apex = top + 3,
+    foot = top + 0.4,
+    [front, rear] = [reach + 0.1, reach - 0.7];
+  for (const [zz, normal] of [
+    [front, 1],
+    [rear, -1],
+  ]) {
+    const p = [
+      [-4.3, foot, zz],
+      [4.3, foot, zz],
+      [0, apex, zz],
+    ];
+    if (normal < 0) p.reverse();
+    o.addTriangle(
+      'stone',
+      ref,
+      p,
+      [0, 0, normal],
+      p.map((q) => [q[0], q[1]]),
+      pale,
+    );
+  }
+  for (const side of [-1, 1]) {
+    const p = [
+      [side * 4.3, foot, front],
+      [side * 4.3, foot, rear],
+      [0, apex, rear],
+      [0, apex, front],
+    ];
+    if (side < 0) p.reverse();
+    quad(o, 'stone', p, normalFor(...p.slice(0, 3)), pale);
+  }
+  face(o, 'glass', -0.65, 0.65, foot + 0.2, foot + 1.4, front + 0.03, glass);
+}
+function bayFrame(out, i, x, z) {
+  return oriented(out, (i * Math.PI) / 2, i % 2 ? x : x - Math.sign(x) * BAY_SHIFT, z);
+}
 function corner(out, x, z, d) {
+  const outward = [z > 0 ? 0 : 2, x > 0 ? 1 : 3];
   B(out, 'brick', x, 1.5, z, d ? 8.3 : 9, 24.3, d ? 8.3 : 9, red);
-  for (const y of d === 1
-    ? [2, 4.4, 8.5, 13.3, 18.8, 25.5]
-    : d
-      ? [2, 2.8, 3.6, 4.4, 7.8, 8.5, 12.6, 13.3, 18.8, 24.7, 25.5]
-      : [19])
-    B(out, 'stone', x, y, z, 9.3, 0.25, 9.3, pale);
+  for (const y of d ? [24.7, 25.5] : []) B(out, 'stone', x, y, z, 9.3, 0.25, 9.3, pale);
   B(out, 'stone', x, 25.7, z, 10.4, 0.6, 10.4, pale);
   B(out, 'brick', x, 26.3, z, 7.8, 3.6, 7.8, red);
   B(out, 'stone', x, 29.6, z, 8.5, 0.4, 8.5, pale);
   hip(out, x - 4.6, x + 4.6, z - 4.6, z + 4.6, 30, 32.5);
+  for (const i of outward) projectingBay(bayFrame(out, i, x, z), d);
   if (!d) return;
   for (let i = 0; i < 4; i++) {
-    const o = oriented(out, (i * Math.PI) / 2, x, z),
-      holes = [];
-    for (const y of [4.8, 10, 15.2, 20.3])
-      holes.push({ r: rect(-1.05, 1.05, y, y + (y > 20 ? 2 : 3.5)) });
-    wall(oriented(o, 0, 0, 4.51), 8.6, 1.6, 25.5, holes, d);
-    B(o, 'stone', -3.9, 1.6, 4.55, 0.35, 24, 0.25, pale);
-    B(o, 'stone', 3.9, 1.6, 4.55, 0.35, 24, 0.25, pale);
-    for (const xx of [-2.2, 2.2]) eye(o, xx, 27.9, 3.93, 0.48, d);
-    // The front and side gables sit below the small belvedere roof.
-    const pp = [
-      [-4.3, 23.1, 4.73],
-      [4.3, 23.1, 4.73],
-      [0, 25.7, 4.73],
-    ];
-    o.addTriangle(
-      'stone',
-      ref,
-      pp,
-      [0, 0, 1],
-      pp.map((p) => [p[0], p[1]]),
-      pale,
-    );
-    face(o, 'glass', -0.65, 0.65, 23.25, 24.4, 4.76, glass);
+    const o = oriented(out, (i * Math.PI) / 2, x, z);
+    for (const xx of [-2.2, 2.2]) eye(o, xx, 27.9, 3.96, 0.48, d);
+  }
+}
+/**
+ * The middle of the long front opposite the tower: two projecting piers as the outline maps them,
+ * and between them the brick pavilion whose hipped roof stands over the wing's.
+ */
+const REAR = { piers: [-9.5, 10.6], x0: -6.9, x1: 7.5, front: -37.3, inner: -23.5, top: 28.4 };
+function pier(out, x, z, d) {
+  B(out, 'brick', x, 1.5, z, 5.6, 24.8, 5.2, red);
+  for (const y of d ? [3.2, 4, 4.8, 7.8, 8.4, 13, 13.6, 18.5, 21.4, 25.5] : [25.5])
+    B(out, 'stone', x, y, z, 5.8, 0.24, 5.4, pale);
+  B(out, 'stone', x, 26.3, z, 6.1, 0.5, 5.8, pale);
+  if (!d) return;
+  const o = oriented(out, z > 0 ? 0 : Math.PI, x, z);
+  for (const y of [5, 10.3, 15.5, 22.5]) face(o, 'glass', -0.7, 0.7, y, y + 2.2, 2.62, glass);
+}
+function rearPavilion(out, d) {
+  const { piers, x0, x1, front, inner: court, top } = REAR;
+  const x = (x0 + x1) / 2,
+    z = (front + court) / 2,
+    w = x1 - x0,
+    depth = court - front;
+  for (const at of piers) pier(out, at, -37.3, d);
+  const inset = d ? 0.32 : 0;
+  B(out, 'brick', x, 1.5, z + inset / 2, w, top - 1.5, depth - inset, red);
+  B(out, 'stone', x, top, z, w + 1, 0.5, depth + 1, pale);
+  hip(out, x0 - 0.6, x1 + 0.6, front - 0.6, court + 0.6, top + 0.5, 32.5);
+  if (!d) return;
+  const holes = [];
+  for (const u of [-4.4, 0, 4.4])
+    for (const [y, h] of [
+      [10.3, 3.5],
+      [15.5, 3.4],
+      [20.3, 1.9],
+      [25.2, 1.9],
+    ])
+      holes.push({ r: rect(u - 0.75, u + 0.75, y, y + h) });
+  const o = oriented(out, Math.PI, x, front);
+  returns(o, w / 2, 1.5, top, 0);
+  wall(o, w, 1.5, top, holes, d);
+  for (const y of [9.5, 14.2, 19, 23.4, 24.2])
+    face(o, 'stone', -w / 2, w / 2, y, y + 0.28, 0.03, pale);
+  // Over the wing's roof the sides have their own windows.
+  for (const [angle, px] of [
+    [-Math.PI / 2, x0],
+    [Math.PI / 2, x1],
+  ]) {
+    const side = oriented(out, angle, px, z);
+    for (const u of [-4, 0, 4]) face(side, 'glass', u - 0.6, u + 0.6, 26.2, 27.8, 0.03, glass);
+    face(side, 'stone', -depth / 2, depth / 2, 25.7, 25.95, 0.02, pale);
   }
 }
 function centralTower(out, frame, d) {
@@ -590,7 +707,7 @@ function entrance(out, d, back = false) {
     for (let i = 0; i < 6; i++)
       B(o, 'stone', 0, 0.05, 6.1 - i * 0.36, w * 0.8, 0.24 + i * 0.24, 2.1 - i * 0.35, gray);
     const holes = [{ r: archShape(0, 1.6, 4.4, 6.8, d === 1 ? 6 : 16) }];
-    wall(oriented(o, 0, 0, -0.16), w - 2, 1.5, 8.9, holes, d, 'stone', pale);
+    wall(oriented(o, 0, 0, back ? 0.1 : -0.16), w - 2, 1.5, 8.9, holes, d, 'stone', pale);
     rail(o, -w / 2, w / 2, 9.55, 4.25, d);
   } else {
     B(o, 'stone', -w * 0.4, 1.55, 4, 0.9, 7.45, 0.9, pale);
@@ -617,10 +734,37 @@ function facade(out, a, x, z, w, bays, d, portico = true) {
   else for (const y of [3.2, 8.4, 13.6, 18.8, 22.2]) B(o, 'stone', 0, y, 0, w, 0.22, 0.2, pale);
   cornices(o, w, 22.55, portico ? -0.1 : 0, d);
 }
+/** Half of the rear wing's roof: hipped at `end`, running into the middle pavilion at `at`. */
+function wingRoof(out, end, at) {
+  const [eave, peak, outer, inner, ridge] = [22.85, 25.6, -39, -23, -31];
+  const hipEnd = end + Math.sign(at - end) * 8;
+  for (const raw of [
+    [
+      [end, eave, outer],
+      [at, eave, outer],
+      [at, peak, ridge],
+      [hipEnd, peak, ridge],
+    ],
+    [
+      [end, eave, inner],
+      [at, eave, inner],
+      [at, peak, ridge],
+      [hipEnd, peak, ridge],
+    ],
+    [
+      [end, eave, outer],
+      [end, eave, inner],
+      [hipEnd, peak, ridge],
+    ],
+  ]) {
+    const p = normalFor(...raw)[1] < 0 ? [...raw].reverse() : raw;
+    out.addConvexPolygon('roof', ref, p, normalFor(...p), (q) => [q[0], q[2]], copper);
+  }
+}
 export function presidentialOfficeBuildingTaipei(out, frame = nativeFrame, d = 3) {
   const outer = d === 0 ? rect(-65, 65, -38.5, 39) : frame.geometry.outline,
     holes = d === 0 ? [rect(-46.7, -12, -22, 22), rect(12, 46.7, -22, 22)] : frame.geometry.holes;
-  prism(out, outer, holes, -0.35, 1.5, gray, 'stone');
+  prism(out, outer, holes, foundation, 1.5, gray, 'stone');
   // Architectural mass leaves one large open space until the lower central hall divides it.
   // The arcaded outer three sides stand forward of the recessed wall; north has no portico.
   prism(
@@ -638,24 +782,21 @@ export function presidentialOfficeBuildingTaipei(out, frame = nativeFrame, d = 3
   centralHall(out, d);
   for (const sign of [-1, 1]) {
     facade(out, 0, sign * 31.2, 38.0, 36, 8, d);
-    facade(out, Math.PI, sign * 31.0, -37.6, 35.5, 8, d);
+    // The wall's end against the flanking guard tower.
+    if (d) B(out, 'brick', sign * 13, 1.5, 36.6, 0.5, 20.9, 2.9, red);
   }
+  facade(out, Math.PI, -30.7, -37.6, 37, 8, d);
+  facade(out, Math.PI, 31.3, -37.6, 35.8, 8, d);
   facade(out, -Math.PI / 2, -64.3, 0, 51, 11, d, true);
   facade(out, Math.PI / 2, 64.5, 0, 51, 11, d, false);
   hip(out, -50, 50, 23.0, 39.1, 22.85, 25.6);
-  hip(out, -50, 50, -39, -23, 22.85, 25.6);
+  wingRoof(out, -50, REAR.x0 - 0.1);
+  wingRoof(out, 50, REAR.x1 + 0.1);
   hip(out, -65.0, -46.5, -28, 28, 22.85, 25.6);
   hip(out, 46.5, 65, -28, 28, 22.85, 25.6);
   for (const x of [-56, 56]) for (const z of [-31.6, 31.6]) corner(out, x, z, d);
-  for (const x of [-10, 10]) {
-    B(out, 'brick', x, 1.5, 37.8, 5.6, 24.8, 5.2, red);
-    for (const y of d ? [3.2, 4, 4.8, 7.8, 8.4, 13, 13.6, 18.5, 21.4, 25.5] : [8.4, 19, 25.5])
-      B(out, 'stone', x, y, 37.8, 5.8, 0.24, 5.4, pale);
-    B(out, 'stone', x, 26.3, 37.8, 6.1, 0.5, 5.8, pale);
-    if (d)
-      for (const y of [5, 10.3, 15.5, 22.5])
-        face(out, 'glass', x - 0.7, x + 0.7, y, y + 2.2, 40.42, glass);
-  }
+  for (const x of [-10, 10]) pier(out, x, 37.8, d);
+  rearPavilion(out, d);
   if (d) {
     const holes = [];
     for (const x of [-4.6, 0, 4.6])
@@ -720,7 +861,8 @@ export function presidentialOfficeBuildingTaipei(out, frame = nativeFrame, d = 3
     }
     if (d > 1)
       for (const z of [-39.03, 39.13])
-        for (let x = -49; x < 50; x += 2.2)
+        for (let x = -49; x < 50; x += 2.2) {
+          if (z < 0 && x > REAR.piers[0] - 2.8 && x < REAR.piers[1] + 2.8) continue;
           beam(
             out,
             'metal',
@@ -730,46 +872,63 @@ export function presidentialOfficeBuildingTaipei(out, frame = nativeFrame, d = 3
             0.032,
             metal,
           );
+        }
   }
 }
-export const presidentialOfficeBuildingTaipeiSkyline = (o, f) =>
-  presidentialOfficeBuildingTaipei(o, f, 0);
-export function presidentialOfficeBuildingTaipeiDistrict(out, frame) {
-  presidentialOfficeBuildingTaipei(out, frame, 0);
-  for (const [a, x, z, w, bays] of [
-    [0, 0, 38.1, 100, 23],
-    [Math.PI, 0, -37.7, 100, 23],
-    [-Math.PI / 2, -64.4, 0, 51, 11],
-    [Math.PI / 2, 64.6, 0, 51, 11],
-  ]) {
-    const o = oriented(out, a, x, z);
-    for (const y of [3.2, 8.4, 13.6, 18.8, 22.2])
-      face(o, 'stone', -w / 2, w / 2, y, y + 0.28, 0, pale);
-    for (let i = 0; i < bays; i++) {
-      const xx = -w / 2 + ((i + 0.5) * w) / bays;
-      if ((a === 0 || a === Math.PI) && Math.abs(xx) < 14) continue;
-      for (const [y, h] of [
-        [4.1, 3.0],
-        [9.2, 3.4],
-        [14.5, 3.3],
-        [20, 1.8],
-      ])
-        face(o, 'glass', xx - 0.7, xx + 0.7, y, y + h, 0.02, glass);
-      if (a !== Math.PI / 2) {
-        B(o, 'brick', xx + w / bays / 2, 3.5, 0.04, 0.48, 10.0, 0.6, red);
-        B(o, 'stone', xx + w / bays / 2, 13.9, 0.04, 0.5, 4.6, 0.6, pale);
+export const presidentialOfficeBuildingTaipeiSkyline = outward(
+  (o, f) => presidentialOfficeBuildingTaipei(o, f, 0),
+  { maxTriangles: 1000 },
+);
+export const presidentialOfficeBuildingTaipeiDistrict = outward(
+  function presidentialOfficeBuildingTaipeiDistrict(out, frame) {
+    presidentialOfficeBuildingTaipei(out, frame, 0);
+    for (const [a, x, z, w, bays] of [
+      [0, 0, 38.1, 100, 23],
+      [Math.PI, 0, -37.7, 100, 23],
+      [-Math.PI / 2, -64.4, 0, 51, 11],
+      [Math.PI / 2, 64.6, 0, 51, 11],
+    ]) {
+      const o = oriented(out, a, x, z);
+      for (const y of [3.2, 8.4, 13.6, 18.8, 22.2])
+        face(o, 'stone', -w / 2, w / 2, y, y + 0.28, 0, pale);
+      for (let i = 0; i < bays; i++) {
+        const xx = -w / 2 + ((i + 0.5) * w) / bays;
+        if ((a === 0 || a === Math.PI) && Math.abs(xx) < 14) continue;
+        for (const [y, h] of [
+          [4.1, 3.0],
+          [9.2, 3.4],
+          [14.5, 3.3],
+          [20, 1.8],
+        ])
+          face(o, 'glass', xx - 0.7, xx + 0.7, y, y + h, 0.02, glass);
+        if (a !== Math.PI / 2) {
+          B(o, 'brick', xx + w / bays / 2, 3.5, 0.04, 0.48, 10.0, 0.6, red);
+          B(o, 'stone', xx + w / bays / 2, 13.9, 0.04, 0.5, 4.6, 0.6, pale);
+        }
       }
     }
-  }
-  for (const x of [-56, 56])
-    for (const z of [-31.6, 31.6])
-      for (let i = 0; i < 4; i++) {
-        const o = oriented(out, (i * Math.PI) / 2, x, z);
-        for (const y of [5, 10.2, 15.4, 20.6]) face(o, 'glass', -0.7, 0.7, y, y + 2.8, 4.54, glass);
-      }
-}
-export const presidentialOfficeBuildingTaipeiStreet = (o, f) =>
-  presidentialOfficeBuildingTaipei(o, f, 1);
+    for (const x of [-56, 56])
+      for (const z of [-31.6, 31.6])
+        for (const i of [z > 0 ? 0 : 2, x > 0 ? 1 : 3]) {
+          const o = bayFrame(out, i, x, z);
+          for (const y of [4.8, 10, 15.2, 20.3])
+            face(o, 'glass', -1.05, 1.05, y, y + (y > 20 ? 2 : 3.5), BAY.reach + 0.03, glass);
+        }
+    const rear = oriented(out, Math.PI, (REAR.x0 + REAR.x1) / 2, REAR.front);
+    for (const u of [-4.4, 0, 4.4])
+      for (const [y, h] of [
+        [10.3, 3.5],
+        [15.5, 3.4],
+        [20.3, 1.9],
+        [25.2, 1.9],
+      ])
+        face(rear, 'glass', u - 0.75, u + 0.75, y, y + h, 0.03, glass);
+  },
+);
+export const presidentialOfficeBuildingTaipeiStreet = outward(
+  (o, f) => presidentialOfficeBuildingTaipei(o, f, 1),
+  { maxTriangles: 16000 },
+);
 const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.94, metallic: 0 },
   stone: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
@@ -785,7 +944,7 @@ export const presidentialOfficeBuildingTaipeiModel = {
   recipe: 'structure-presidential-office-building-taipei.mjs',
   cell: 'ws/wsq',
   title: 'Presidential Office Building, Taipei',
-  build: presidentialOfficeBuildingTaipei,
+  build: outward(presidentialOfficeBuildingTaipei, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Surviving red-brick and pale aggregate presidential office: two open courtyards with white internal elevations, lower central hall with curved roof, approximately60m tall cruciform central shaft and ornate arched crown/pyramidal gray cap. Four green-hipped corner towers, paired flat guard towers and present flat entrance porches, differentiated deep arcades on east/south/west with north facade solid, perforated balustrades, raised vents and green metal wing roofs. Service/security annexes and precinct landscaping excluded.',

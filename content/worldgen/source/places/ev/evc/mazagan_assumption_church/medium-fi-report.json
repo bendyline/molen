@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mazagan_assumption_church",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-    "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5"
+    "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e"
   },
-  "sourceHash": "sha256:726f0365bd02494b375bb570eb753edf142ec5b79e781a4f88bfba93843c5809",
-  "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:3e6b430c4cab3576f6079842c293091d613b74dc3d59a8601dabcb385bdca3fd",
+  "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
-      "bytes": 37764,
-      "gzipBytes": 8375,
-      "triangles": 470,
-      "cpuBytes": 31624,
-      "gpuBytes": 31624,
+      "hash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
+      "bytes": 39324,
+      "gzipBytes": 8666,
+      "triangles": 490,
+      "cpuBytes": 33184,
+      "gpuBytes": 33184,
       "errorMeters": 1.1,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
-      "bytes": 234576,
-      "gzipBytes": 47623,
-      "triangles": 3162,
-      "cpuBytes": 228388,
-      "gpuBytes": 228388,
+      "hash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
+      "bytes": 297316,
+      "gzipBytes": 62850,
+      "triangles": 4000,
+      "cpuBytes": 291124,
+      "gpuBytes": 291124,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c032aeb03b5ecb3e22130def226c1ae9c38b891937504ff58de959ed1c08f207",
-      "bytes": 827436,
-      "gzipBytes": 153306,
-      "triangles": 10806,
-      "cpuBytes": 820012,
-      "gpuBytes": 820012,
+      "hash": "sha256:14702e1e9f84760ac9f14c47fb4afa0fbe00c11d6b726311b25df0d0a0de4d79",
+      "bytes": 1145932,
+      "gzipBytes": 218185,
+      "triangles": 14922,
+      "cpuBytes": 1138504,
+      "gpuBytes": 1138504,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
-      "bytes": 967620,
-      "gzipBytes": 188040,
-      "triangles": 12618,
-      "cpuBytes": 960196,
-      "gpuBytes": 960196,
+      "hash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
+      "bytes": 1424188,
+      "gzipBytes": 293188,
+      "triangles": 18502,
+      "cpuBytes": 1416736,
+      "gpuBytes": 1416736,
       "errorMeters": 0.05,
       "drawCalls": 6
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:956c3ceecc87eb26c6f0930c4e42ea883f7ef2661c49fc1803321690906809ad",
+      "hash": "sha256:e782d80d0929c03b24547c5e3b31aa3b6cae8d708439d970baf4af560004d913",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -132,22 +139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a92522aa6f2825c5dbbfc69e07e49181fe6c3225bc7b86a2345c73d03a2167d0",
+      "hash": "sha256:b58caa701493349bda475d9207b9dec6fb286fe06399a781f17332f14824e643",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -181,22 +188,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:af224e5fae85ad92eb640f4d2aaea072bb7dc835c0e420943f00bd1672b837f6",
+      "hash": "sha256:668bd3569b957cf267b251f11964037d9768e9d7cd4290cb1e75c3204287e956",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -230,22 +237,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e7c6152be38b92148d2f451484f225acdb0ee197c2d69441027c3cf69f4c44e8",
+      "hash": "sha256:685713fbce62996e8edf8cb66060c6fe861a5ada3d41ab19ed32869ea1ca9762",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -279,22 +286,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:89f8dd60bbc1f506ef989556577927bb332a87337a6b703a1b8d78b1a332cbc3",
+      "hash": "sha256:fa7652876b7e34c51f6d9e24097b176fd55bfe0a1120f008057e9e64609bb824",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9404,
+        "triangles": 10242,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -328,22 +335,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0e87c16e295d49c8247e2b8c47cd6877ef3cb83d2744f66ac65894f95f595865",
+      "hash": "sha256:1cca56b7da4ee530fda7d5965a412534a3da88d731d6556a5cd989fb01fb7352",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9404,
+        "triangles": 10242,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -377,22 +384,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f52f569c0cfea07801688e25846b7d1d5cc89e96a46b6770f69c3be84ab10e65",
+      "hash": "sha256:0cc86e8fe0058525c901b7fb8c6102d80f1c269802e5236392296fe2d7c3424f",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9404,
+        "triangles": 10242,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -426,22 +433,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:17d1b5cfedd80d55f29ab06302c15c5e68f68c1a99da04eba9f722fe5195a53b",
+      "hash": "sha256:6ac4b94033774d747977a308b765b6bd6fcc99361d39dca730f412734438aec2",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9404,
+        "triangles": 10242,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -475,22 +482,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:53634c7f4651d59ccda1c20935b4e28ac33ef214a2353ecd25682a00c7e2cd76",
+      "hash": "sha256:44498e85c1b654514d953835ac9f2c4932385e47a6b6fb3910814f97c74335d4",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 6712,
+        "triangles": 6732,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -524,22 +531,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0eebf59667d6ec15b42f8cb840737dfdfba56209b29fb782d07e52b6a7191706",
+      "hash": "sha256:ae8fa844a858c7a9a1f41bfc69f09572eab7ffecd89693ccd61a1a4aae1acd3b",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 6712,
+        "triangles": 6732,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -573,22 +580,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:303f025a128efaaf970a9fbf228b5ade33213baadd516092b77b61cfc3fbcce3",
+      "hash": "sha256:01c0ce1495b5a5a2c2f29a30eeb447ea8783feb9f40066bf80eeaaad03962ecd",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 6712,
+        "triangles": 6732,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e56368486b550df39fea9058009cf2392891b301c202efed8240384c7745c397",
+      "hash": "sha256:1849899a3ec83a814c4124fc7105bcc974afeaf769de8687b0f3cbf91ec9c92d",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 6712,
+        "triangles": 6732,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -671,22 +678,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3245072c5aad4b0a1a610440448e33746ecf1a6b5f218e12f9ff4fc0b686756d",
+      "hash": "sha256:8e716f72ad3f903a927abe4f57f7311c0d67ab7d0c9d0920de65c5e60e7166f1",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 472,
+        "triangles": 492,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -720,22 +727,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-entrance-and-tower.png",
-      "hash": "sha256:ea6119df911b3c48fb9d7e35885bfbf7230c04e1084f10bf902b6edb9a02eb3e",
+      "hash": "sha256:e58482e5839448f8ea67bd2a9d6bdfa3b505706bca1184384f2edfc24eccd246",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -769,22 +776,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/vestibule-and-choir-windows.png",
-      "hash": "sha256:d542602eb3f97b0d2e9c398bca1139a91ef5f114f1a1a9f4520386e6dadb4fd2",
+      "hash": "sha256:bf1048b55840367e2556f2a980292582fbd27c9062a17a31bb2427a17224c427",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -818,22 +825,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-shutters-and-eaves.png",
-      "hash": "sha256:29677f1ba8e545a48c02ded1b543362070031882c88edea5c0c217a17c073fad",
+      "hash": "sha256:8d92b76bf53666443b0def2898c7d9ad795d8e8eadcc498fc3f78b6a19697ff4",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 18613,
+        "triangles": 24489,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -867,22 +874,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nave-and-rear.png",
-      "hash": "sha256:de97f57d1f818816ef98e0701c30b54ae3e5eb98093e096506c038fd388c3d9b",
+      "hash": "sha256:1139137ac4af152f6560067f79875f901e120455c423d2bffb902eb6e2e16d7f",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -916,22 +923,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:642ff6d767f1feecd2b8340ba284e0726e2ba38631cfb39f13c4f90a4fafec32",
+      "hash": "sha256:ad6df841c58c148d56a351cb9558d742c9769873f26b4ea9046ba5a15666fbe3",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:6f25816d2f0f7f5d5c49bc98e424f33ee4e43e7eaf81e9f070d08e6105301c82",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:d45beee993e710a29109fdaf415af0f75fb43ca5ea54c04043837d75255da7ee",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 6712,
+        "triangles": 6732,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -965,22 +972,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0e87c16e295d49c8247e2b8c47cd6877ef3cb83d2744f66ac65894f95f595865",
+      "hash": "sha256:1cca56b7da4ee530fda7d5965a412534a3da88d731d6556a5cd989fb01fb7352",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:5f0672b3fa09f4a5608b7341eaba69dd60cdfe944f98e95acb1a9013618b25bc",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:af0e58fcab418defc66754da4c1e0a2a4093f24b49829734ae57ea9cf6731741",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9404,
+        "triangles": 10242,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1014,22 +1021,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:946dba1899acb6e005785cbbb1b1baf8f37ea44c7bfa59ba756c0f83dbd797ef",
+      "hash": "sha256:9d87fc50c18cea8c6554d3cc3cd64b6469e4244351b1a22e8fb6bf779d891b03",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:c032aeb03b5ecb3e22130def226c1ae9c38b891937504ff58de959ed1c08f207",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:14702e1e9f84760ac9f14c47fb4afa0fbe00c11d6b726311b25df0d0a0de4d79",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 17048,
+        "triangles": 21164,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1063,22 +1070,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f57d7ed4b21d1db82363eaaf833465825cbc06e0c8588d1ef2a3ce1538cb3588",
+      "hash": "sha256:898e0802664f633901b7cf1be472199817356850436c02c03a56b287155d135f",
       "state": {
         "assetId": "molen.worldgen.structure.mazagan_assumption_church",
-        "runtimeHash": "sha256:12e7143b6e0398ff9f8bd25103e0ad2f0447465049b717e4a9f8833a802f47e5",
-        "lodHash": "sha256:762efb0763b9c5dc33d057fa37d00049d9136492543f1cf711f21d004d262a22",
+        "runtimeHash": "sha256:bea0a5f046c12ff59006c4fbf51a06eb4b5c54785e31f973580f685bc9550b7e",
+        "lodHash": "sha256:2721d09df6b589bc6a0983ce42e8e354b9f30b376cb927323b72bf70e2e02120",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18860,
+        "triangles": 24744,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1112,7 +1119,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

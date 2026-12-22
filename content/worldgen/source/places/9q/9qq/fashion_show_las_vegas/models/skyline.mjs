@@ -1,4 +1,4 @@
-// Skyline geometry sha256:66664fe5c10f84fcd52659319a9af105a41e85cc5dd40ec349206575b44c4793
+// Skyline geometry sha256:47e25a490692b412974ec8fff1a457f3b4ccac88bab04252521eb9b7adcea3ae
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'fashion_show_las_vegas');

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -887,10 +888,19 @@ function build(o, _f, d = 3) {
   ornaments(o, d);
   entranceGroups(o, d);
 }
-export const arlingtonMemorialBridgeSkyline = (o, f) => build(o, f, 0),
-  arlingtonMemorialBridgeDistrict = (o, f) => build(o, f, 1),
-  arlingtonMemorialBridgeStreet = (o, f) => build(o, f, 2),
-  arlingtonMemorialBridgeCloseup = (o, f) => build(o, f, 3);
+export const arlingtonMemorialBridgeSkyline = outward((o, f) => build(o, f, 0), {
+    ground: ['road'],
+    maxTriangles: 1000,
+  }),
+  arlingtonMemorialBridgeDistrict = outward((o, f) => build(o, f, 1), {
+    ground: ['road'],
+    maxTriangles: 4000,
+  }),
+  arlingtonMemorialBridgeStreet = outward((o, f) => build(o, f, 2), {
+    ground: ['road'],
+    maxTriangles: 16000,
+  }),
+  arlingtonMemorialBridgeCloseup = outward((o, f) => build(o, f, 3), { ground: ['road'] });
 export const arlingtonMemorialBridgeModel = {
   id: 'arlington_memorial_bridge',
   key: 'arlington_memorial_bridge',
@@ -899,7 +909,7 @@ export const arlingtonMemorialBridgeModel = {
   title: 'Arlington Memorial Bridge',
   category: 'bridge',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { ground: ['road'] }),
   surfaces,
   brief: p.authoringDirection,
   camera: [-440, 205, 630],

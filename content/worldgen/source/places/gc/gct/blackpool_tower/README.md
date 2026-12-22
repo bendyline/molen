@@ -22,4 +22,4 @@ Opaque blue-grey glazing approximates closed observation/roof-garden panes. Appl
 
 Independent220mrawTerrariumfield frozen before geometry at the fixed western entrance approach. Original tile bytes/grid/heightPNGremain unchanged, without flattening/fitting; composite coastal urban grade, beach/promenade edges and footings are approximate. No model ground platform or neighborhood terrain mesh. Flatstage is an inspection surface rather than geographic grade certification.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=blackpool_tower`. Add `--check` to verify exact regeneration. 30043 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=blackpool_tower`. Add `--check` to verify exact regeneration. 31888 triangles; 5 materials; no embedded photographs.

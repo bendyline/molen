@@ -11,6 +11,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -236,10 +237,10 @@ function build(out, level) {
   roofs(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered((out) => build(out, 0));
+export const district = layered((out) => build(out, 1));
+export const street = layered((out) => build(out, 2));
+export const closeup = layered((out) => build(out, 3));
 
 const recipe = 'dnipro-opera-and-ballet-theatre-model.mjs';
 const camera = [59, 36, 79];

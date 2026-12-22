@@ -20,7 +20,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-62,786 triangles; 185,234 vertices; 4 material groups; 7,424,560 bytes. Native bounds: -51.051, 0.000, -39.797 to 34.460, 310.000, 40.103. Source hash: `sha256:2aae42bedae507f38567b6aaa66306341b15960054b8e50d6f831fddda429676`.
+77,481 triangles; 229,319 vertices; 4 material groups; 9,187,960 bytes. Native bounds: -51.051, 0.000, -39.797 to 34.460, 310.000, 40.103. Source hash: `sha256:3bb208c542d19d43ee7b5c46ea7623d5a040081f223224094666497c6a0bf4bf`.
 
 {"up":"+Y","longAxis":"+X southeast in mapped envelope frame","shortAxis":"+Z southwest; antenna north-northwest of helipad"}
 

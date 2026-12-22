@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:519158c6be50c2b521690a636705bae2c454258c5e5b9e7f370606d77ab674f7",
   "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
-      "bytes": 7028,
-      "gzipBytes": 1780,
-      "triangles": 76,
-      "cpuBytes": 5640,
-      "gpuBytes": 5640,
+      "hash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
+      "bytes": 7184,
+      "gzipBytes": 1824,
+      "triangles": 78,
+      "cpuBytes": 5796,
+      "gpuBytes": 5796,
       "errorMeters": 4,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
-      "bytes": 20640,
-      "gzipBytes": 3740,
-      "triangles": 204,
-      "cpuBytes": 15624,
-      "gpuBytes": 15624,
+      "hash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
+      "bytes": 20796,
+      "gzipBytes": 3763,
+      "triangles": 206,
+      "cpuBytes": 15780,
+      "gpuBytes": 15780,
       "errorMeters": 2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:66755f990749502e7fad21ae403c3187a0d5253c7ca80db1d610f58605457d81",
-      "bytes": 585656,
-      "gzipBytes": 80837,
-      "triangles": 7506,
-      "cpuBytes": 580572,
-      "gpuBytes": 580572,
+      "hash": "sha256:78761c373047b2128b5f511201877bbea8b755a1e57952e06cae7d4e4e1e6171",
+      "bytes": 585812,
+      "gzipBytes": 80882,
+      "triangles": 7508,
+      "cpuBytes": 580728,
+      "gpuBytes": 580728,
       "errorMeters": 1,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
-      "bytes": 1221276,
-      "gzipBytes": 162238,
-      "triangles": 15662,
-      "cpuBytes": 1216164,
-      "gpuBytes": 1216164,
+      "hash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
+      "bytes": 1271976,
+      "gzipBytes": 170631,
+      "triangles": 16312,
+      "cpuBytes": 1266864,
+      "gpuBytes": 1266864,
       "errorMeters": 0.4,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e6424b9e64a6b558e4f8b868b79d206e1beec7d4e2bdae74b39e8c9f5c3fcf85",
+      "hash": "sha256:673bad0fac85511f0dcb81afa7f5ad4432833b81c99bce457f982d2abfbc73d7",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:424c772b79efbeec829e0ef6a19a2ae0a3ab3b90c32a9b369d23e1169a4a32a6",
+      "hash": "sha256:0f6888adeec0156b22d67271ab2d7d2359dd3bb33956308decbef9ef25ffafad",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:71be17347ca002857ec9a7a82baecc9e0500652a2efa542587562a6562d12c57",
+      "hash": "sha256:27084a45b23f81fea136e723a020da689d1fe7952576693ba9dc808c67047337",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7166f8b07d5efe9e41b459eb7168cf87ee963ed59ddfe959c429abdce1d000a7",
+      "hash": "sha256:ad1cefdc804181a46720bdd545e701826a784382b428226cafe93077db20427c",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:de16b5745129ce246793119e2e5bc57eac6655db077b0becf3450a0211410ea1",
+      "hash": "sha256:fc656a7628f1d9b0072bb1b02116168290215f83b092cdf2a38936c43a063680",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 38658,
+        "triangles": 38660,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e7d5973fc99ae3ba955b8f414f6e0a464a6f7cc053d9c65bd8cc68660f274f24",
+      "hash": "sha256:b31eb8d846907b8dfd40d80829233486e19d3417c80c6f3b743abb283e097c31",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 38658,
+        "triangles": 38660,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7b5ad77fa5b9d3ff096b74e39a860e1c2f40d5018edb1e225674d1f43a661b8d",
+      "hash": "sha256:a0e986816917003392d3cfa0b4435868dd343fa765e8f1b5d0dcbf67d1ef749c",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 38658,
+        "triangles": 38660,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:68b5b6f2619ea94c26d5a98bcacbc27255a51398529ef5f0a8bfe217465c50dc",
+      "hash": "sha256:cd9c1d89c01bb6aa0c517e39eae1d2eab1756001b9d80c136f8160bf491c9a2f",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 38658,
+        "triangles": 38660,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:8233b22a2b55e25b40633f67ffe9f3bcc5d3d9ab17782759f9404bdfee84e17e",
+      "hash": "sha256:a3b73219f1905886cbf0707ebe66c6c301b0ff08a48c6586d1f0a18f3b1aa0d3",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0148a7ef218e5731b8fd769d7a9d4ac23e5080e8559b68dbf361a14244deddaf",
+      "hash": "sha256:4ca41eed53a00e0925b39c1fa8c9edf03e4796bf66f9b9201851595c584788bd",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a32f75a7201e4a64bd58d9650834295ae1a9dfcdc260855cab29840264255e6e",
+      "hash": "sha256:6a53142f3f533204ce0ae710742b270f60f4e3f2a6fdd3b5a2be8078d64c553f",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c17f8672a923e50e0130c522502d9690a25c0b77cc1417cf529bf348b7a85603",
+      "hash": "sha256:cee652cf69e8c89c161acedea02580177e35f2e3185b0d8171e985c5fc74330e",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:673cf6b405744980b27379def3c3b5fce53d5bc02581e3a9d50961714cc6da38",
+      "hash": "sha256:153e03139fb6ade9e73e34023082de4c5867efcf0745cb86694f83d25d5786c5",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 32846,
+        "triangles": 32848,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bronze-tower-entrance-side.png",
-      "hash": "sha256:f9fb7deadc2f767ecc21abef58f9ed735fb496702418c13894acac4ba3d94cf0",
+      "hash": "sha256:5ae163b2f9b3929039e1742476fdde1952b25407c302cf6f674563cc01218e73",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-complete-tower.png",
-      "hash": "sha256:846aa083957655a1e3d1e999a4d0b1385b29236b1be7ace292b00492cc512fdb",
+      "hash": "sha256:034e476a5d57fd4b8576d30ab2e61cebce2bdb8dda17702aa727c30dc10dc632",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/flat-crown-and-roof.png",
-      "hash": "sha256:b80d5b4acbdd7ade2426b19bde1b1b3584b2029a09e2f0026d4f85170e482df2",
+      "hash": "sha256:58ab8f3c083d56930ea4496934c869ca508240d9317ea51d9ff6ad1c11f0b84a",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gold-entry-canopy.png",
-      "hash": "sha256:de897ddaac406f6e90975627666530674b54a7a710fd24a6dbdda9de8f644306",
+      "hash": "sha256:b580e5b39cd448132607150313047fa66c377581d63ab6acf2177010ac386495",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/revolving-doors-under-soffit.png",
-      "hash": "sha256:e6e26c16981f850ce87ef8d3382158943c9227ce9a37e641d9db6db1306b5176",
+      "hash": "sha256:d2651fab327bcdf12c3eaf2df3c5641c4a1f893a33edd115553a04d636d1adea",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/native-stairs-and-landing.png",
-      "hash": "sha256:d27aca7b5e0d2e65fd0627f1cfdf39888e87982f39c5f42418bb3290c914b2bb",
+      "hash": "sha256:c0ee6c131db3818f4444b42af0b129ef042fbb5402f2400d07074eed51a559a5",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curtain-wall-corner.png",
-      "hash": "sha256:cf81233d53c855834b8626caf446561db95254671c48c571e54c88018da1ca06",
+      "hash": "sha256:07bdb3b4e2b2ff7bad1cde57fbe3f7b850039a8e8b4b55795d33bc07f021b01d",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 51988,
+        "triangles": 52638,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-skyline.png",
-      "hash": "sha256:48384f91eebd49e434f3c703299541f3a9a1f4038e67d8ee35a7ea5f5e9427f3",
+      "hash": "sha256:a5849a61be196bbe9b9397bfa44c5daa4e50bceed9780cff6f8ac1cbd5e9407e",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-district.png",
-      "hash": "sha256:4df1ee5f6629f1e70bc67e68da525046206dc71190afcf452f2cc34d0d090d70",
+      "hash": "sha256:d19754a89aa1646e86b80628e33e5d86583e1564ca46540e533d0b09b8de78f8",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 38670,
+        "triangles": 38672,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-street.png",
-      "hash": "sha256:e4a1589329237b5b43f9906e607ba6cd5ad041dafecb687ee369bfecc39649d7",
+      "hash": "sha256:2a6f8f673bb087cc3bbc5ea13adacd5b325f7bf3b4db0eb3dd4f7ee4c89b4cbd",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:66755f990749502e7fad21ae403c3187a0d5253c7ca80db1d610f58605457d81",
+        "lodHash": "sha256:78761c373047b2128b5f511201877bbea8b755a1e57952e06cae7d4e4e1e6171",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 45972,
+        "triangles": 45974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-closeup.png",
-      "hash": "sha256:f9fb7deadc2f767ecc21abef58f9ed735fb496702418c13894acac4ba3d94cf0",
+      "hash": "sha256:5ae163b2f9b3929039e1742476fdde1952b25407c302cf6f674563cc01218e73",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1123,23 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-entry-canopy.png",
-      "hash": "sha256:439c49ba31c425c0d507dc64db297c7fad857aa7d37eceb25166a21818cb07ad",
+      "hash": "sha256:435d26cf6bc61938bdf82cd956470cc8f371c4f358ee4b857d3d13874ad7876a",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:66755f990749502e7fad21ae403c3187a0d5253c7ca80db1d610f58605457d81",
+        "lodHash": "sha256:78761c373047b2128b5f511201877bbea8b755a1e57952e06cae7d4e4e1e6171",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 45972,
+        "triangles": 45974,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1166,23 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-door-apertures.png",
-      "hash": "sha256:e6e26c16981f850ce87ef8d3382158943c9227ce9a37e641d9db6db1306b5176",
+      "hash": "sha256:d2651fab327bcdf12c3eaf2df3c5641c4a1f893a33edd115553a04d636d1adea",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 54128,
+        "triangles": 54778,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1209,23 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:25606ca1e5b3e1c36904e1c026f860fe803a0723bde2502a49c69557a6c5415b",
+      "hash": "sha256:30e04e651da3463c0be9d4926bd63108c4fb015eae04140cefcef834e2b3f35f",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:894f1c5dd253783cd1a19f9cfa8def8ce6a18f1876db5b6891fdabc67749cb55",
+        "lodHash": "sha256:dbb0ef54d4e53b9400db83ed8e5f634f8219379427211b88071f751a66d021db",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 38542,
+        "triangles": 38544,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1252,23 +1467,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e7d5973fc99ae3ba955b8f414f6e0a464a6f7cc053d9c65bd8cc68660f274f24",
+      "hash": "sha256:b31eb8d846907b8dfd40d80829233486e19d3417c80c6f3b743abb283e097c31",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8f18e8467147b5eda31c661579d5f83b2c0fc3c3c1484d8d374a71ee8b6e9ca2",
+        "lodHash": "sha256:18a374770078eb9029d148de78435cfd93eaedc848c3e38df5e81a86c041d446",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 38658,
+        "triangles": 38660,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1295,23 +1518,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:163d31adda0c29b6f6337d1a83caa539ecfb2e01da0bac50542f73f1470fef63",
+      "hash": "sha256:e8820bf6362a524c95329e324c09c1785339b3dc6a09d69045e3f229db8bb463",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:66755f990749502e7fad21ae403c3187a0d5253c7ca80db1d610f58605457d81",
+        "lodHash": "sha256:78761c373047b2128b5f511201877bbea8b755a1e57952e06cae7d4e4e1e6171",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 45200,
+        "triangles": 45202,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1338,23 +1569,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:71baf2e5cd1d15977c510b65fc82ea527a3b524de62c24461aa31b87e63addb7",
+      "hash": "sha256:1f9c44255c62e17deae9d0813edc78cb8f4be0eadff0134119a0747315b04777",
       "state": {
         "assetId": "molen.worldgen.structure.trump_world_tower",
         "runtimeHash": "sha256:a6c3e9c802c27c30ce793f837b5ec472f998b57fea86b165eb741277d68f19d8",
-        "lodHash": "sha256:8a54bb61fe523944c75db1e7cc7cf026694673762685ff0cda94b9edcc46f77f",
+        "lodHash": "sha256:530c0d1c1623594ffdf7d72a936f0937bce4b3275daa1be70cb9ae937733eb90",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 52144,
+        "triangles": 52794,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dr/dr5/trump_world_tower/terrain-review.terrain.json",
@@ -1381,8 +1620,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          129.7928,
+          1.4848
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

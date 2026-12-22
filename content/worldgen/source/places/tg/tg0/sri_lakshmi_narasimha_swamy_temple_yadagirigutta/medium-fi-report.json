@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-    "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6"
+    "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290"
   },
-  "sourceHash": "sha256:576e4af6d3bb5f9daaf8c201b0a8a78dfb82d08baf5fd1bf903211add3c6c06f",
-  "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:df2027ae1e40fa0bb349e53647ab6d72e96ff1e20901e7ea8c68d750951d4397",
+  "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
-      "bytes": 68220,
-      "gzipBytes": 15381,
-      "triangles": 791,
-      "cpuBytes": 60836,
-      "gpuBytes": 60836,
+      "hash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
+      "bytes": 75160,
+      "gzipBytes": 16860,
+      "triangles": 886,
+      "cpuBytes": 67776,
+      "gpuBytes": 67776,
       "errorMeters": 2.4,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
-      "bytes": 264196,
-      "gzipBytes": 53976,
-      "triangles": 3341,
-      "cpuBytes": 256784,
-      "gpuBytes": 256784,
+      "hash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
+      "bytes": 315128,
+      "gzipBytes": 66940,
+      "triangles": 4000,
+      "cpuBytes": 307716,
+      "gpuBytes": 307716,
       "errorMeters": 1.11,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c1d84b8825eb26aedae6898848e80791dd93587472738bcc6b0efdadf7b3317a",
-      "bytes": 728568,
-      "gzipBytes": 131952,
-      "triangles": 9333,
-      "cpuBytes": 721136,
-      "gpuBytes": 721136,
+      "hash": "sha256:0a9fb8be61c7e750612eb42b4ef535ee3f53ae85d10eceafffe8231df88bbf96",
+      "bytes": 819152,
+      "gzipBytes": 155846,
+      "triangles": 10534,
+      "cpuBytes": 811716,
+      "gpuBytes": 811716,
       "errorMeters": 0.45,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
-      "bytes": 1047108,
-      "gzipBytes": 189622,
-      "triangles": 13269,
-      "cpuBytes": 1039664,
-      "gpuBytes": 1039664,
+      "hash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
+      "bytes": 1137076,
+      "gzipBytes": 212044,
+      "triangles": 14462,
+      "cpuBytes": 1129620,
+      "gpuBytes": 1129620,
       "errorMeters": 0.16,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c9f61507bafab8654654924729e3ae5ea1726e4db782ae8e0b4371ffc7892201",
+      "hash": "sha256:50135eef3392b095735f1b58c13309928f1b7b6da423f7064b1d46e1279b2b64",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d4f1c40974350fcbe73016683bf1b8ab51fd1a7079ea9b2b9ebd1c8674bc4416",
+      "hash": "sha256:e546725e7446220eaae6f1034af50bc9277251138a463cae6534bc6edf8ffa40",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1f4f9eb6ea8dbdb6c0e2cf5c62c72ddf57d42aa379f88379107af8eaa5441b86",
+      "hash": "sha256:80beb012808bc139a9151482c8ee9ff423fa442b9666aac6256a89a4eb739763",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c6f664e6a4d2bb279d2d499d1424894460550d9239daff8bb1fef7f3c440478b",
+      "hash": "sha256:a595555bfa4ebb20e4a4d416721fd4664ff0d466aaf0d0bf958175a5ee73b441",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bf56d14f2927082cd77cf1cd37e27002ec3433bae78e1cc35d82cc6e0a15ea45",
+      "hash": "sha256:d6b0512ab55d9123c2da5400ad3324404b5b9f563ca97dc883b77d4a96f2988c",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8f4721680073f7a728c8237786df2d2f2a5060f653a510d4c87d9271f3c13fb9",
+      "hash": "sha256:b7c2e16e4ff5ccc040750371b4bbbf6d2bdf4cabdc6c21aef44709b86ae287cc",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d97447b5c5b23715211551b4c6778420e48b4c2a75ddc2552bfc1db8e0d442d8",
+      "hash": "sha256:0ee161822edda429f871dcc7f1f30cfbbc0073a5daa9d255b774b4efa32d813e",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1d2345ef06d851d178cb8f625f15e5725c98cf6c08fdfb44894483c61750402e",
+      "hash": "sha256:0cbd4d0e94be0ce00f22807ef02d63623edc8b1c5bdeafa90c89874be587a010",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:687214ebbfde9221710862f4e630af55730c5a6746f0cff135fb30a3d11d64b7",
+      "hash": "sha256:d1979c39a08e7ca2b0a2b0d0395f2b62244f217ca4d6b9a13c6bc7aa2f0e616b",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ad80c6c49b7c1cf8e5f4382ed6bee987976ec59796cfd7d2c1aee2e34ce5e979",
+      "hash": "sha256:460a70390a1f75ba46115d72170958d17e021b00aaca2c9aaaa1f719b2039d1f",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b7f487645ae7a3742aa69bb6e8063afe1c4ca75eb9a16b8f591edca1d8992c26",
+      "hash": "sha256:09bd4b2e4fd70647db21b88a9bbb7ba2dab483d0738b0f9da6124fb6ae13f239",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:62e9dcc124946b2af17d0924cba0d328b553ab05bba44483a8a36f2a76203b52",
+      "hash": "sha256:1401bdc85c8008d23e8bb2572faa8132e580825fed97dfd4d596260aad06ae51",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:51d466cc770cadcbf664d028e810d0364afad0367eea279dc5f32311de385831",
+      "hash": "sha256:4fc922d9ceefb90f3870ae2f551ca1af3bcd3ea1334952d3aaf5d37e3ab91ad4",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33561,
+        "triangles": 33656,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-gateway-on-the-hill.png",
-      "hash": "sha256:eaa827d02392ddeed1fe089eefe74f136571a3ea6fb43fc4a47c79edb8d7ad36",
+      "hash": "sha256:b240d21b38864dc1d66c839f8f3754ff1d00bc9a528a5046ed323bcfa444965a",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seven-tiered-main-gateway.png",
-      "hash": "sha256:0625989ab6c59d4f99f2dfc0db66f35f955fa4e5206307d270d882d38cedc3c1",
+      "hash": "sha256:ec5a36b1dd5b4ae0a73c582b795386886cf845bfa0ca022e10745b7897da47c0",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sanctuary-and-gilded-vimana.png",
-      "hash": "sha256:46979503fe705bcb8423c18b7d9b9f2e7444cd5590f54b03a4e68e9bbb4f6fda",
+      "hash": "sha256:7471b61f23a7954ad3e4192d86a64dadbd9c9bc6f3b4cf6de6bf894ba64a0f87",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-temple-enclosure.png",
-      "hash": "sha256:5aaafb931b06128c3fdbf338f0935db693b0d6e53a654d284fac0d3ce931aeab",
+      "hash": "sha256:f5f040dc6f0c1daebe653b99386e2521b60adf02c987ef437ab7f55d62f5073d",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/yadagirigutta-skyline.png",
-      "hash": "sha256:d4a0fb894b5838b1a0c89720ad837c774b1d37cf24f084c48bd344cfc45f5a04",
+      "hash": "sha256:24bb0435af576b5c75e3e0c42b449b776268380fde77d61eddde759f91ba9ec3",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/yadagirigutta-district.png",
-      "hash": "sha256:0dba8ebee108db1ae759029162a899cceecfd52bb5959b770c8582dbf50f0cce",
+      "hash": "sha256:4359ba900934f4b0925ea67804dbc4b11a69dc150ce6abf9d1dd035dfa019cd5",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/yadagirigutta-street.png",
-      "hash": "sha256:65aa34721cff51df02ea5e4772d14a1e889fe6ef6222abd4ed0b45ee9ef1f8a6",
+      "hash": "sha256:ee3d87461d821cbb25f59954b13771fd29fa9d95e4679d084a7f0552c6a5a491",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:c1d84b8825eb26aedae6898848e80791dd93587472738bcc6b0efdadf7b3317a",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0a9fb8be61c7e750612eb42b4ef535ee3f53ae85d10eceafffe8231df88bbf96",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48343,
+        "triangles": 49544,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/yadagirigutta-closeup.png",
-      "hash": "sha256:f6f662a6709950e046e5983c6b5e76d9aa1d3aa6b199c02b1a3915125ec1a391",
+      "hash": "sha256:5d1b1e643797829e30084e0697418f76e92a13eb3b9990b71491a88fa0b61719",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6307d295bb359578af3a9e4a4b9a44b8c2af812e8b3e5a14e37810fc7471b9cb",
+      "hash": "sha256:0252248427c9c558eea9f7dcc7992c1600308771861f8e49aac06db89dba8fbb",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:57989eb4dec06e85f9f26bc44c3ce3313d8207e669f4f94e1f262914ac66cdfd",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:32853e54d07805bbaf90d7424a8af43afd4ca047dfb2bb62a0515d176c75728a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39801,
+        "triangles": 39896,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8f4721680073f7a728c8237786df2d2f2a5060f653a510d4c87d9271f3c13fb9",
+      "hash": "sha256:b7c2e16e4ff5ccc040750371b4bbbf6d2bdf4cabdc6c21aef44709b86ae287cc",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:328de44950e7738311c21aa320615ee2345ad00af93364c77f98b7548d38be3d",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0727e79d6ebdabc5fafa85c201b6c9b0f689fbd26d3985e676d92f9792ff204b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42351,
+        "triangles": 43010,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e36549266e53ac108113db6ca000549a6ca499bd8519b5f1300f685bb368f717",
+      "hash": "sha256:9429273db32dce79b20e3823934bc1cd39696eecc157364d12082d686d00bb51",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:c1d84b8825eb26aedae6898848e80791dd93587472738bcc6b0efdadf7b3317a",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:0a9fb8be61c7e750612eb42b4ef535ee3f53ae85d10eceafffe8231df88bbf96",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48343,
+        "triangles": 49544,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9292493cb8a362ec03006a44b899cc5fb0e0800089c10f34fbecac5540807f65",
+      "hash": "sha256:6d4be3fc91a484fcfe886ce2f60bab1b661c131eef992609dc03138fa2ef89a6",
       "state": {
         "assetId": "molen.worldgen.structure.sri_lakshmi_narasimha_swamy_temple_yadagirigutta",
-        "runtimeHash": "sha256:ef4aa3167615e270c934df4ff49adb04e48f702b6e350e4e894b6e61726b35b6",
-        "lodHash": "sha256:8a20bafc9ae4de455089415e94bdcfbfe37b1261b1efc38d65a366f676169b1c",
+        "runtimeHash": "sha256:cfc7ee9f15ad65ff5eeebec2bba6f718c9f780a288fc75a4f3eb8550839f1290",
+        "lodHash": "sha256:f327c79424c14dabc14d4433619f346e8475e8f790227b54a7f84d147bef3c4e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52279,
+        "triangles": 53472,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildWawelRuntime } from './wawel-castle-model.mjs';
 
 const grade = JSON.parse(
@@ -62,8 +63,17 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildWawelReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildWawelReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildWawelReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildWawelReviewedStreet = (o) => reviewed(o, 'street');
-export const buildWawelReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildWawelReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -8 });
+export const buildWawelReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -8,
+  maxTriangles: 1000,
+});
+export const buildWawelReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  grade: -8,
+  maxTriangles: 4000,
+});
+export const buildWawelReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  grade: -8,
+  maxTriangles: 16000,
+});
+export const buildWawelReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -8 });

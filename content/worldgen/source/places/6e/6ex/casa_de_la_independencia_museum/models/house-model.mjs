@@ -3,6 +3,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import fs from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
@@ -466,10 +467,10 @@ export function buildHouse(mesh, _frame, lod = 3) {
     );
   }
 }
-export const houseSkyline = (mesh, frame) => buildHouse(mesh, frame, 0);
-export const houseDistrict = (mesh, frame) => buildHouse(mesh, frame, 1);
-export const houseStreet = (mesh, frame) => buildHouse(mesh, frame, 2);
-export const houseCloseup = (mesh, frame) => buildHouse(mesh, frame, 3);
+export const houseSkyline = outward((mesh, frame) => buildHouse(mesh, frame, 0), { grade: -2 });
+export const houseDistrict = outward((mesh, frame) => buildHouse(mesh, frame, 1), { grade: -2 });
+export const houseStreet = outward((mesh, frame) => buildHouse(mesh, frame, 2), { grade: -2 });
+export const houseCloseup = outward((mesh, frame) => buildHouse(mesh, frame, 3), { grade: -2 });
 const camera = [38, 21, -45];
 const lookAt = [0, 2.9, 0];
 const modelPath = 'content/worldgen/source/places/6e/6ex/casa_de_la_independencia_museum';
@@ -481,7 +482,7 @@ export const houseModel = {
   wikidataId: plan.wikidataId,
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse, { grade: -2 }),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

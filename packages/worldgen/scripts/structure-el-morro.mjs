@@ -1,9 +1,14 @@
 /** El Morro: registered masonry terraces, open parade, casemates, bridge and lighthouse. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['paving'];
 
 const directory = new URL(
   '../../../content/worldgen/source/places/de/de2/el_morro/',
@@ -998,9 +1003,30 @@ export function elMorro(o, _frame = frame, d = 3) {
     garita(q, p, p[0] > 1850 ? levels.upper + 1.7 : levels.seaBattery + 1.8, d);
   weathering(q, d);
 }
-export const elMorroSkyline = (o) => elMorro(o, undefined, 0);
-export const elMorroDistrict = (o) => elMorro(o, undefined, 1);
-export const elMorroStreet = (o) => elMorro(o, undefined, 2);
+export const elMorroSkyline = layered(
+  outward((o) => elMorro(o, undefined, 0), {
+    grade: -29,
+    ground: ['lawn'],
+    maxTriangles: 1000,
+  }),
+  { over: LAYERS },
+);
+export const elMorroDistrict = layered(
+  outward((o) => elMorro(o, undefined, 1), {
+    grade: -29,
+    ground: ['lawn'],
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
+);
+export const elMorroStreet = layered(
+  outward((o) => elMorro(o, undefined, 2), {
+    grade: -29,
+    ground: ['lawn'],
+    maxTriangles: 16000,
+  }),
+  { over: LAYERS },
+);
 const surfaces = {
   masonry: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.96, metallic: 0 },
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.93, metallic: 0 },
@@ -1039,7 +1065,7 @@ export const elMorroModel = {
     },
   },
   groundCutout: { outline: opening.outline, basis: opening.basis },
-  build: elMorro,
+  build: layered(elMorro, { over: LAYERS }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

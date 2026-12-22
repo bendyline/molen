@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   brick: { graph: 'brick', slot: 'foundation', roughness: 0.87, metallic: 0 },
@@ -261,6 +262,6 @@ function cityHall(out, level) {
   lobby(out, level);
   bands(out, level);
 }
-export const buildMaster = (out) => cityHall(out, 'master');
-export const buildDistrict = (out) => cityHall(out, 'district');
-export const buildSkyline = (out) => cityHall(out, 'skyline');
+export const buildMaster = layered((out) => cityHall(out, 'master'));
+export const buildDistrict = layered((out) => cityHall(out, 'district'));
+export const buildSkyline = layered((out) => cityHall(out, 'skyline'));

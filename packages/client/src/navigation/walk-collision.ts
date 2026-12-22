@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import { geometryBounds } from '../three/geometry-bounds';
 import { isInstanceBatch } from '../three/instance-batch';
+import { recoverGeometry } from '../three/upload-release';
 import { CollisionTree } from './collision-tree';
 import { forEachIndexedTriangle, triangleIndexFor } from './triangle-index';
 
@@ -263,6 +265,9 @@ export class WalkCollision {
       }
       bounds.applyMatrix4(matrix);
       if (outOfReach(bounds.min, bounds.max)) return;
+      // The page may have given up its copy of geometry far from the player (upload-release.ts).
+      // Not to be had back only while a lost graphics context has the tile being built again.
+      if (!recoverGeometry(object.geometry)) return;
       meshes.push({
         mesh: object,
         matrix: matrix.clone(),
@@ -438,49 +443,6 @@ export class WalkCollision {
     }
     this.octree.build();
   }
-}
-
-/**
- * The geometry's bounding box, computed once straight from a plain float position array: three's
- * per-vertex accessors made a freshly streamed building cell's box most of an aircraft's scan.
- */
-function geometryBounds(geometry: THREE.BufferGeometry): THREE.Box3 {
-  const known = geometry.boundingBox;
-  if (known !== null) return known;
-  const position = geometry.getAttribute('position');
-  if (
-    !(position instanceof THREE.BufferAttribute) ||
-    !(position.array instanceof Float32Array) ||
-    position.normalized ||
-    position.itemSize !== 3 ||
-    geometry.morphAttributes.position !== undefined
-  ) {
-    geometry.computeBoundingBox();
-    return geometry.boundingBox as THREE.Box3;
-  }
-  const array = position.array;
-  let minX = Number.POSITIVE_INFINITY,
-    minY = Number.POSITIVE_INFINITY,
-    minZ = Number.POSITIVE_INFINITY,
-    maxX = Number.NEGATIVE_INFINITY,
-    maxY = Number.NEGATIVE_INFINITY,
-    maxZ = Number.NEGATIVE_INFINITY;
-  for (let i = 0, end = position.count * 3; i < end; i += 3) {
-    const x = array[i] as number,
-      y = array[i + 1] as number,
-      z = array[i + 2] as number;
-    if (x < minX) minX = x;
-    if (x > maxX) maxX = x;
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
-    if (z < minZ) minZ = z;
-    if (z > maxZ) maxZ = z;
-  }
-  geometry.boundingBox = new THREE.Box3(
-    new THREE.Vector3(minX, minY, minZ),
-    new THREE.Vector3(maxX, maxY, maxZ),
-  );
-  return geometry.boundingBox;
 }
 
 const BOX_FACES = [

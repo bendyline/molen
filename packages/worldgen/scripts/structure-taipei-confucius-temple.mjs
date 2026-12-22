@@ -5,6 +5,7 @@ import nativeFrame from '../../../content/worldgen/source/places/ws/wsq/taipei_c
 };
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B as fullBox, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -918,9 +919,18 @@ export function taipeiConfuciusTemple(out, frame = nativeFrame, d = 3) {
   panBridge(out, frame, d);
   enclosure(out, d);
 }
-export const taipeiConfuciusTempleSkyline = (o) => taipeiConfuciusTemple(o, nativeFrame, 0);
-export const taipeiConfuciusTempleDistrict = (o) => taipeiConfuciusTemple(o, nativeFrame, 1);
-export const taipeiConfuciusTempleStreet = (o) => taipeiConfuciusTemple(o, nativeFrame, 2);
+export const taipeiConfuciusTempleSkyline = outward(
+  (o) => taipeiConfuciusTemple(o, nativeFrame, 0),
+  { maxTriangles: 1000 },
+);
+export const taipeiConfuciusTempleDistrict = outward(
+  (o) => taipeiConfuciusTemple(o, nativeFrame, 1),
+  { maxTriangles: 4000 },
+);
+export const taipeiConfuciusTempleStreet = outward(
+  (o) => taipeiConfuciusTemple(o, nativeFrame, 2),
+  { maxTriangles: 16000 },
+);
 const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.95, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_granite', roughness: 0.94, metallic: 0 },
@@ -934,7 +944,7 @@ export const taipeiConfuciusTempleModel = {
   recipe: 'structure-taipei-confucius-temple.mjs',
   cell: 'ws/wsq',
   title: 'Taipei Confucius Temple',
-  build: taipeiConfuciusTemple,
+  build: outward(taipeiConfuciusTemple),
   surfaces,
   brief:
     'Native ceremonial compound with double-eaved Dacheng Hall, seven-tier ridge pagoda and Tong Tian cylinders, separate Chongsheng rear shrine, open lower side colonnades, Yi/Lingxing gates and true side passages, four outer arched gates, south screen wall, approximate masonry enclosures and three-arch Pan Bridge. Orange ceramic roofs, red brick, gray granite columns, green/blue/gold timber and ridge ornament; own platforms and stairs only. Modern Minglun Hall, service buildings, park, pond water, interior ritual objects and temporary ceremony fixtures excluded.',

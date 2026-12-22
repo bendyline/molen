@@ -14,4 +14,4 @@ Original elevations over the known court are too coarse and slope through the st
 
 Outside the Cave 16 court, neighboring caves, extensive interiors and fine inscriptions are outside scope. Individual carved figures are conveyed by general stone relief geometry.
 
-Build: `node content/worldgen/source/places/te/tet/kailasa_temple_ellora/models/generate-kailasa-temple-ellora.mjs`. Add `--check` to verify exact regeneration. 17184 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tet/kailasa_temple_ellora/models/generate-kailasa-temple-ellora.mjs`. Add `--check` to verify exact regeneration. 17228 triangles; 4 materials; no embedded photographs.

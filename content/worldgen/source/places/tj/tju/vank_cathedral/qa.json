@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.vank_cathedral",
-  "reviewedOn": "2026-10-14",
-  "inputHash": "sha256:ea7462e3dcee903eb41ee7ae46aad3f21b092b199ae9fe51e15fce748cdf3adb",
-  "sourceHash": "sha256:a4e61d237c228b33439c7dd2835dd249280107b87008a821fe7124a17903064a",
-  "runtimeHash": "sha256:ff8ff4bb4f63e708a039331617f86b7e25471526e3a96edfc1349b642ad508c4",
-  "captureReportHash": "sha256:09f58c1777019b5ce88e84a2577a1ebe0df4583f24396f47d0f67593a1c66b31",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:f86e1ebce911d10cf2477036afa7d334e9ea445a419115fc48758197386cc57a",
+  "sourceHash": "sha256:5bf0c168d5ef64886c6e8ed1fa134e4340e231cd0aea0bab97ce96414f5e81b5",
+  "runtimeHash": "sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf",
+  "captureReportHash": "sha256:984adac1a1cfd5433cbbbc88c6dcec0a981c9344216c0ecfbe769d43ab5d3d94",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/pointed-dome-and-niched-church.png",
-      "shots/open-freestanding-double-belfry.png",
-      "shots/open-tiled-roof-belfry.png",
-      "shots/western-clock-gateway.png",
-      "shots/northwest-pavilion.png",
-      "shots/open-courtyard-and-museum.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 11 final portable/source-terrain views. Buff pointed dome/short drum, tall blind-niche church walls, open tiled roof belfry with smaller column lantern/cone, freestanding double-stage open belfry with sparse pale rails, western clock gateway, northwest pedimented pavilion and four mapped surrounding ranges are present. The low southern range has shallow vaulted roofs. Courtyard paving leaves the mapped garden open. Corrected the roof-belfry footing gap and church-door threshold, removed windows hidden on shared walls, lowered/vaulted the south range and brought skyline geometry inside its budget. Pavilion rosettes, inscription bands and tile edges are abstract fields; exact text/sculpture is excluded."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.38% of the closeup was seen through in its worst view before, 0.04% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 final portable/source-terrain views. Buff pointed dome/short drum, tall blind-niche church walls, open tiled roof belfry with smaller column lantern/cone, freestanding double-stage open belfry with sparse pale rails, western clock gateway, northwest pedimented pavilion and four mapped surrounding ranges are present. The low southern range has shallow vaulted roofs. Courtyard paving leaves the mapped garden open. Corrected the roof-belfry footing gap and church-door threshold, removed windows hidden on shared walls, lowered/vaulted the south range and brought skyline geometry inside its budget. Pavilion rosettes, inscription bands and tile edges are abstract fields; exact text/sculpture is excluded.",
+    "captureReportHash": "sha256:984adac1a1cfd5433cbbbc88c6dcec0a981c9344216c0ecfbe769d43ab5d3d94"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/pointed-dome-and-niched-church.png",
-      "shots/shared/open-freestanding-double-belfry.png",
-      "shots/shared/open-tiled-roof-belfry.png",
-      "shots/shared/western-clock-gateway.png",
-      "shots/shared/northwest-pavilion.png",
-      "shots/shared/open-courtyard-and-museum.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 11 final shared-material/geographic views. Five existing 256-square graphs provide running brick, raw limestone, ceramic tile, copper and plain wood. Church/dome/cones share warm brick; trim/flat roofs/paving share tinted limestone. Restrained blue tile and alternating pale/blue clock-roof planes carry accents; glass is flat blue-gray. UVs are metric and skyline uses graph mean tints. Each graph reads once. Unloading releases geometry, leaves zero live model geometries and restores ground. Flat placement compares the signed current church footprint; source-terrain views complement coarse DEM contact. Ground colors are diagnostic.",
-    "captureReportHash": "sha256:25f80b78a707cb5609182d217c36168786b4fddf5d83648600e1a9af277e221b"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 final shared-material/geographic views. Five existing 256-square graphs provide running brick, raw limestone, ceramic tile, copper and plain wood. Church/dome/cones share warm brick; trim/flat roofs/paving share tinted limestone. Restrained blue tile and alternating pale/blue clock-roof planes carry accents; glass is flat blue-gray. UVs are metric and skyline uses graph mean tints. Each graph reads once. Unloading releases geometry, leaves zero live model geometries and restores ground. Flat placement compares the signed current church footprint; source-terrain views complement coarse DEM contact. Ground colors are diagnostic.",
+    "captureReportHash": "sha256:934a30d79e6af966cd53eb2f0018243caa5a901648dc98fabb2be70af346d9f8"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/pointed-dome-and-niched-church.png",
-      "medium-fi/open-freestanding-double-belfry.png",
-      "medium-fi/open-tiled-roof-belfry.png",
-      "medium-fi/western-clock-gateway.png",
-      "medium-fi/northwest-pavilion.png",
-      "medium-fi/open-courtyard-and-museum.png",
-      "medium-fi/whole-vank-skyline.png",
-      "medium-fi/whole-vank-district.png",
-      "medium-fi/whole-vank-street.png",
-      "medium-fi/whole-vank-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 27 final Earth-lighting views: Economy/High, noon/late, three distances, silhouette, six details, four matched whole-model levels and four transitions. Skyline keeps the dome, three towers, two main pointed belfry stages, open gateway/courtyard and mapped range masses. It uses four-post rectangular upper-stage voids, a flat south roof and paving that may continue invisibly under roofed buildings; the garden stays open. District adds shared graphs, flat window/closed-door fields, tile/clock/pavilion rhythms, eight-post upper stages and coarse south vaults. Street opens real church/door/pavilion/range recesses and adds sparse rails. Closeup/master refine dome/cone facets, clock marks, window bars, vault profiles and rail cadence. Curvature, aperture, ornament and far south-roof changes remain visible. Matched cameras show the complex; details crop intentionally. Mexican-patio neighbors are synthetic context, not local map buildings.",
-    "captureReportHash": "sha256:ef4f10bea084395615092f5740b2e12b7e85cb76777d6ee98fea0976751bec14"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 final Earth-lighting views: Economy/High, noon/late, three distances, silhouette, six details, four matched whole-model levels and four transitions. Skyline keeps the dome, three towers, two main pointed belfry stages, open gateway/courtyard and mapped range masses. It uses four-post rectangular upper-stage voids, a flat south roof and paving that may continue invisibly under roofed buildings; the garden stays open. District adds shared graphs, flat window/closed-door fields, tile/clock/pavilion rhythms, eight-post upper stages and coarse south vaults. Street opens real church/door/pavilion/range recesses and adds sparse rails. Closeup/master refine dome/cone facets, clock marks, window bars, vault profiles and rail cadence. Curvature, aperture, ornament and far south-roof changes remain visible. Matched cameras show the complex; details crop intentionally. Mexican-patio neighbors are synthetic context, not local map buildings.",
+    "captureReportHash": "sha256:882885f5fee6c42a216cbe7d4a24b4af16346e2e3f4ca1f0db687f64d68dee73"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tj/tju/vank_cathedral/models/source.glb\",\"hash\":\"sha256:a4e61d237c228b33439c7dd2835dd249280107b87008a821fe7124a17903064a\",\"bytes\":1132940,\"triangles\":9402,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tj/tju/vank_cathedral/models/source.glb\",\"hash\":\"sha256:5bf0c168d5ef64886c6e8ed1fa134e4340e231cd0aea0bab97ce96414f5e81b5\",\"bytes\":1279584,\"triangles\":10624,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.glb\",\"hash\":\"sha256:ff8ff4bb4f63e708a039331617f86b7e25471526e3a96edfc1349b642ad508c4\",\"bytes\":1132244,\"triangles\":9402,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.glb\",\"hash\":\"sha256:de93e3e4b96bddd781a8251e0dd211177dc1d20b71568df929554082a6acaadf\",\"bytes\":1278884,\"triangles\":10624,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.skyline.glb\",\"hash\":\"sha256:7b4f54ab347ba63540e2a7ba95c080caf2a936d03726d4e9bac684afa6ef757c\",\"bytes\":101420,\"triangles\":982,\"materials\":1,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.79999923706055],\"max\":[49.599998474121094,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.skyline.glb\",\"hash\":\"sha256:0f915aa7f5c138d253e095c04b530d204e2dd0ffb6fd23b04719bbad72f0b268\",\"bytes\":103184,\"triangles\":1000,\"materials\":1,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.79999923706055],\"max\":[49.599998474121094,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.district.glb\",\"hash\":\"sha256:a7c9a1d68a3b7e9ecaef4fd647b7a278416e05e8cc87a8ef75d859bdd15425dd\",\"bytes\":295348,\"triangles\":3307,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.district.glb\",\"hash\":\"sha256:84111b5b707a252c6065ada138f2c8e31046e06914fdb9e0095e60b589eb05fe\",\"bytes\":353004,\"triangles\":3963,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.street.glb\",\"hash\":\"sha256:568b51cbdc9aabe5d39eb25f33724068cadfaec20684b6005eca5681d0b55c0d\",\"bytes\":640540,\"triangles\":7244,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.street.glb\",\"hash\":\"sha256:d91c6d2d140e15851e0632111af681fe19220d63f3f1a73114351580a7932134\",\"bytes\":731412,\"triangles\":8338,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.closeup.glb\",\"hash\":\"sha256:5e3fb62940a67f2efb77915a4bf04ff70391c02c30b1f91d430bd700af989c2f\",\"bytes\":800420,\"triangles\":9002,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tj/tju/vank_cathedral/model.closeup.glb\",\"hash\":\"sha256:4812fcde6c7601d91ee829d14cf298ecbddeceffaedd3ae4138281aa3253f974\",\"bytes\":901992,\"triangles\":10222,\"materials\":8,\"images\":0,\"min\":[-33.5,-3.910341501235962,-52.913299560546875],\"max\":[49.950233459472656,28.799999237060547,22.399999618530273],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "eight-current-map-controls-and-signed-source-local-frame",

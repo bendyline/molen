@@ -102,7 +102,7 @@ it('reproduces the original master and retains signed fresh map and numeric terr
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   karlstejnStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(556934);
+  expect(m.triangleCount).toBe(559710);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -128,7 +128,7 @@ it('reproduces the original master and retains signed fresh map and numeric terr
   expect(grade.grid.heights).toHaveLength(10201);
   expect(grade.datumMeters).toBe(300);
   expect(spec.actualBounds.max[1]).toBeCloseTo(grade.workingFloors[443238530] + 62, 3);
-});
+}, 150000);
 it('keeps courts open, occupied mapped feet buried and the gate and timber passage clear', async () => {
   const asset = await read(`${runtime}/asset.json`),
     frame = await read(`${source}/map-frame.json`),

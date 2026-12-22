@@ -22,7 +22,7 @@ Six existing shared 256-square stone, slate, timber and gravel graphs; flat glas
 
 ## Model and axes
 
-15,379 triangles; 46,137 vertices; 8 material groups; 1,850,032 bytes. Native bounds: -84.429, -25.303, -144.204 to 123.611, 40.050, 129.524. Source hash: `sha256:359b5177ad7e3ad38ac7ed1bfd96d1c9ec41e1cb3710b8d48b75832ef67cf1c4`.
+15,379 triangles; 46,137 vertices; 8 material groups; 1,850,032 bytes. Native bounds: -84.429, -25.303, -144.204 to 123.611, 40.050, 129.524. Source hash: `sha256:d21d596d0a284ad10a166f1424ffbad70cb12ea03e9ae95f9dd6ff54281091a2`.
 
 {"up":"+Y","longitudinal":"Long castle axis is NW/SE. Native +X east, +Z south; authoring major-axis rotation is baked into vertices, runtime heading 0.","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

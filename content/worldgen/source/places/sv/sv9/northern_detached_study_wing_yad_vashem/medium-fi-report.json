@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-    "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc"
+    "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde"
   },
-  "sourceHash": "sha256:59ab9e9c51c042e774ee7728a2b594510ba18c36257dbe80449ccc8ae90d5c30",
-  "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:c57cb0e3da945767e098d60280179366b14f6129292213a54b05f17a576441dc",
+  "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
-      "bytes": 45288,
-      "gzipBytes": 6689,
-      "triangles": 568,
-      "cpuBytes": 43872,
-      "gpuBytes": 43872,
+      "hash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
+      "bytes": 48096,
+      "gzipBytes": 7095,
+      "triangles": 604,
+      "cpuBytes": 46680,
+      "gpuBytes": 46680,
       "errorMeters": 0.85,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
-      "bytes": 161464,
-      "gzipBytes": 29334,
-      "triangles": 2028,
-      "cpuBytes": 155232,
-      "gpuBytes": 155232,
+      "hash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
+      "bytes": 164272,
+      "gzipBytes": 29946,
+      "triangles": 2064,
+      "cpuBytes": 158040,
+      "gpuBytes": 158040,
       "errorMeters": 0.32,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:361a0d6e0ce0f774875fc65f2740cff821ad83781854da23270a19fd415058a7",
-      "bytes": 166792,
-      "gzipBytes": 30250,
-      "triangles": 2096,
-      "cpuBytes": 160536,
-      "gpuBytes": 160536,
+      "hash": "sha256:2cd648058cf9f24bbbb2d95c675c30c9a7af9aeef9336c9563018aeb90380c68",
+      "bytes": 169600,
+      "gzipBytes": 30862,
+      "triangles": 2132,
+      "cpuBytes": 163344,
+      "gpuBytes": 163344,
       "errorMeters": 0.13,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
-      "bytes": 322180,
-      "gzipBytes": 58149,
-      "triangles": 4088,
-      "cpuBytes": 315912,
-      "gpuBytes": 315912,
+      "hash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
+      "bytes": 348856,
+      "gzipBytes": 64746,
+      "triangles": 4430,
+      "cpuBytes": 342588,
+      "gpuBytes": 342588,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7ee4cd18fbc1e7778991f362a803f4b4a24cc1f55c969c327093e6bab0e50b36",
+      "hash": "sha256:670656dbd860b081887319c2a1a4ef1f707f4c00f13a335d36699e29f46c6c11",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:53ed9b34fdba520c51bf76022bd9ad837560a35f2b92948790652a5afebd50f2",
+      "hash": "sha256:c11257a882e6ffd099e3af00389669ba51a002ec3e9d138d2ad300d41f74e977",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8d0af434fe5b18a269241193aad419dcf0bf82f41043aa86abb5274f78ceebcd",
+      "hash": "sha256:39b641794c1deecabbf0536544fe0ae49809dc7c1d07788f88e01dd61d07f403",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:897fc7d2b01990653f549b0a35a8020cc7b9fe57250a94fbc6b02150eda9a1c7",
+      "hash": "sha256:0b933efc63fea1f03a6dc2d128424b892699672ace9940d670921cec63a4619e",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a2a9a7f90277b72920cff2a44f3beb547a0c812ad2811d1cf345b9ef0080c547",
+      "hash": "sha256:718f574bd0de4433857c28a327d233267c903d3294f2802a80ca859bc6c1f266",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41554,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:48348c1f92123a8d86012aba0e5ffedc04a5c73831e8dea2e3d6f6ab098ef826",
+      "hash": "sha256:13bd084f1bf33dab3e18999977c3ede750421659c2e62dc9343ed22062dec576",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41554,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:829a6c57125ef99ba0a879f2be755b9ad54b936cc7360e53203d4020e2b5071a",
+      "hash": "sha256:1371ddb5e4f8286bb6be31711205fd3b374f11ff0299cd8ae8b149da5fe8c25e",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41554,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e049e020687ce5f50842f99618d3952ff3b2734cd2cd6d734c3c31f06bd632b2",
+      "hash": "sha256:ed8adf5bbbe7bea6d715fdc53f9a2ac2e32cf339277e8910165715583ac96e78",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41554,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f624e32c143845ae66efd4fc74143d7eaea0c7644767b81890fd2478c4d417e6",
+      "hash": "sha256:f8bc2cc3867d6f2e98a9b8ae6562b9c3a62e22f4276089ac3c33fc5c0b9586d2",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40058,
+        "triangles": 40094,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:13762f2d4422ec0294b6dc8d93c3c7dc4e4fdad54fbc64d64db1531e91c0ee6d",
+      "hash": "sha256:3f85ca928698727a4b734d54993372ed4dafc0b61f4738629ce944dad3f5fdc6",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40058,
+        "triangles": 40094,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5662947450fb32c8a111d8e8ba0e99ac13a51fcc20934465f2d390adc1fa0723",
+      "hash": "sha256:b552948fa4c384d4fda13d21aa5450b8cd6e478c67d1f77a96f11128f551b3a1",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40058,
+        "triangles": 40094,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ac4d2b191ba869ccfe9a7d3558daed2509045f16891b3bd4f4b547ec47e50418",
+      "hash": "sha256:2239b029f65e34ed924dc39c6e66fec9f4ca02496434fd322ec1c7c3434a3fdb",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40058,
+        "triangles": 40094,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:77a8b5f798182cb3727578fcef2ef7df37c4b706065532a19add4c061ad8bc86",
+      "hash": "sha256:c2bb48fdd6c2d1aaf8715b3adecd11c01a516ffc2524d36e941392799e6c3d86",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34362,
+        "triangles": 34398,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/archive-approach-north.png",
-      "hash": "sha256:066d56f54bb412a1be4397b4f042c1f20f077e6b6287c111af686cd0209d9382",
+      "hash": "sha256:fcac6abac492ab2a60bc5c783035e3daa3033fe66fb61c33f9bca59daf8b458e",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-reading-bay.png",
-      "hash": "sha256:1a7f3c435e38764f213ceee2df3efb201228649e73c55e68056931551be5f4ad",
+      "hash": "sha256:e773ddb4652572e28aa6978ef2583e94eb02f92f7a5b1517f69d4fc11eb1c9c7",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/plaza-elevation.png",
-      "hash": "sha256:4b035ec7fc9518f4a05ca32dbad7b7fb805cd0d2313036ca2c6e7bed6742f20e",
+      "hash": "sha256:5eba516bbc116c2a00d15bb6b049fd17f9e177c9743cfca31aa8eab48b2c46cd",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-west-entrance.png",
-      "hash": "sha256:11daaf93eebf42cb95f138012603a48c5750c150e00fc0a5464f2221abfdc058",
+      "hash": "sha256:f85a28d90769ad344b39fc339db33fc628534b7071fe313d2e187d63ae09cddf",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e24ac9b5053e3544612ed77d854821ef99974b90364ff8147fb6147c079a099c",
+      "hash": "sha256:7f7b7f67b27a1e35bb7d61d030f036ff11720d4724f24c79ff7d81a72ec967b2",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:cfce5edf42a7f939aba2e731d5907dcf96d0d87b3b60817d340f7d053a15d54f",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:5c6cbf59268691153b920d681ad108b42254a0d2564f982ca48d7369df3f5725",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40058,
+        "triangles": 40094,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:48348c1f92123a8d86012aba0e5ffedc04a5c73831e8dea2e3d6f6ab098ef826",
+      "hash": "sha256:13bd084f1bf33dab3e18999977c3ede750421659c2e62dc9343ed22062dec576",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:5f735219657e309cc62a8ca5e4ee52a01e1ba32d3b9598747f201005d08c8de8",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:7cff3636ff2d92ae3fab0035f9cf744e8028faaafdd52b4931d20aba2c96128e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41518,
+        "triangles": 41554,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6374b6f59742724a956704a3a9af6f90f3f6d32087e32918fd5b8ecc199f139f",
+      "hash": "sha256:9387466ee8936e11cb5bf9c792f20e2331d8a7d3d2d274c84be6c728e4f8861e",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:361a0d6e0ce0f774875fc65f2740cff821ad83781854da23270a19fd415058a7",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:2cd648058cf9f24bbbb2d95c675c30c9a7af9aeef9336c9563018aeb90380c68",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41586,
+        "triangles": 41622,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:02604e5e033112263248dceac59741a679d3b39f1cb1e50b60e488c081d860c7",
+      "hash": "sha256:aaf4c02bc031de58bc405104a0a84d2fb0e6fbfc7659178564b240e997d02cdc",
       "state": {
         "assetId": "molen.worldgen.structure.northern_detached_study_wing_yad_vashem",
-        "runtimeHash": "sha256:7d1cad2a13a59e88e9f01d745c8d41d24f5c7fc0bcf1448c904cb8de34db9dbc",
-        "lodHash": "sha256:866211edf88a4d8bbf65a1da042a9db49034420a86eb9146e687c05509822321",
+        "runtimeHash": "sha256:735de3981f5d00f8a6b4bd5917c3de315934b0ca432d612746b2806966f19fde",
+        "lodHash": "sha256:bb3f12b70e8ac1eb0e2e32210f1a103a66b5f0ef2d823f46565c73e59989929d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43578,
+        "triangles": 43920,
         "groundY": -20,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sv/sv9/northern_detached_study_wing_yad_vashem/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

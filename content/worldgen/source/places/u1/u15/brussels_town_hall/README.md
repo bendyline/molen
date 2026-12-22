@@ -16,4 +16,4 @@ Three exact published Qualla creatorPD/CC0 originals individually inspected/nati
 
 Independent500m129x12916641sample original field/fourrawtiles/fixed SW29.6266m provider datum frozen before floors/sections/geometry. No fit/flatten/reacquisition or subsequent raising to conceal contact. All geographic placement remains preview/replaceFootprint=false, exact grade/thresholds unresolved; flat isolated stage/neighborhood are synthetic review fixtures.
 
-Build: `node content/worldgen/source/places/u1/u15/brussels_town_hall/models/generate-brussels-town-hall.mjs`. Add `--check` to verify exact regeneration. 25715 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u15/brussels_town_hall/models/generate-brussels-town-hall.mjs`. Add `--check` to verify exact regeneration. 25729 triangles; 5 materials; no embedded photographs.

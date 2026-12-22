@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-    "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6"
+    "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac"
   },
-  "sourceHash": "sha256:991aa3d79b680756ad3a9dcc973269e8ad31d702e489fb05d008ad61f44e19a3",
-  "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:13d8f8fe495a495adf5de13f04060d55e54bd3ef32bcbae69930a6adb6cf4e70",
+  "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
-      "bytes": 72576,
-      "gzipBytes": 18318,
-      "triangles": 947,
-      "cpuBytes": 66344,
-      "gpuBytes": 66344,
+      "hash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
+      "bytes": 76856,
+      "gzipBytes": 18837,
+      "triangles": 1000,
+      "cpuBytes": 70624,
+      "gpuBytes": 70624,
       "errorMeters": 2.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
-      "bytes": 259544,
-      "gzipBytes": 66160,
-      "triangles": 3935,
-      "cpuBytes": 252176,
-      "gpuBytes": 252176,
+      "hash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
+      "bytes": 263532,
+      "gzipBytes": 68228,
+      "triangles": 4000,
+      "cpuBytes": 256164,
+      "gpuBytes": 256164,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e52cef4f14421e3ff4bedbadf97f49c162165c0e0348283e50ace1bbaa862d49",
-      "bytes": 951688,
-      "gzipBytes": 219033,
-      "triangles": 13941,
-      "cpuBytes": 944300,
-      "gpuBytes": 944300,
+      "hash": "sha256:1a19acc4f462656d48bc6b0d1c302fe0d40dd2800d735085d17d715f7e0df9fc",
+      "bytes": 1022332,
+      "gzipBytes": 247480,
+      "triangles": 15268,
+      "cpuBytes": 1014936,
+      "gpuBytes": 1014936,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
-      "bytes": 3881256,
-      "gzipBytes": 952290,
-      "triangles": 59183,
-      "cpuBytes": 3873812,
-      "gpuBytes": 3873812,
+      "hash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
+      "bytes": 4191400,
+      "gzipBytes": 1048709,
+      "triangles": 64000,
+      "cpuBytes": 4183948,
+      "gpuBytes": 4183948,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9494e06dacff03a3942a8b814f9ea3228cb02b841e6e202a71391f65dd62c628",
+      "hash": "sha256:afbf20122de83ec10f7608ba0a06b1a824d4bb2cadd73d1951dd0a4a40291996",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:739a4649c9487f9b3c018140efc29769a2a326992fc3f1ac9b25d2e53b93ad9d",
+      "hash": "sha256:d4917a37d33c4b4e0459316d732e3d01837f4f6b7f5499abc3d9ae0f5d9b6f07",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a8c1b40d3bcc76a7435479c867c70c4780124667043b6f9cbef11c956e847af3",
+      "hash": "sha256:2ceceba1448e2c797be2dee986d82dcfae3108e7b006d1538a7d09be8dc8a310",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:80c191233d595e09172acf7ef0649a12309d1a219d741ad7e03d911db9fce539",
+      "hash": "sha256:1eb758b0e83b634c0bcbe541352eae0d0928704bcb0ea90f55e7a617e7854b56",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:238e9c76a1f3752c77fa639ad3192862ee7d433c781154532a9fb917ece9741a",
+      "hash": "sha256:c6a824ec28e2a3b1176ef6438a7b2790c01e2c9245321e8ee03df3ec22e1c90c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d92b492c1ab0f776e4690cfe0ddad84dbe97e9f34f90b537d431998ff0e72152",
+      "hash": "sha256:9467c5c025e455af4247bea7bd90920c0a4e97437cfaf8a4e7259bace2f00ff8",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c30faae730248a6a870d64d83b6c7724b0b6571552eae908ad85ade5d0abb25f",
+      "hash": "sha256:8b9fa522364d16661879dc97502b715333d79d480f91b515035093501866b7fb",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4b6a11416f80cf3cb91110bbb3afd8264a626656f5a56103e4eea2f96541bb2a",
+      "hash": "sha256:b4016c7d5d51dc5a691977afd8da41f13ceb04bb17262e0672438b4bb711c38c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b5f8f12b5daae8231e02dd66a9916de7c1542dc8df6e99e448808a3011314921",
+      "hash": "sha256:336d819def42670a0a47a68e537bb0ee8b7eb8ce014ed250442170de39f86702",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3bf0fb1f657a9dbbc8f7dab57562446f2ba429e2e0d679349589c092997fed7e",
+      "hash": "sha256:e452c1ffd05b43284b53d81dc36944f77bb27535e6ac8af480fb2ece19e533c8",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:27cc62db47a4e806114be36cd657a797e696f0177096d0959f25891dce9a508a",
+      "hash": "sha256:c5a09f9038dd9c5cc362994f1f8bc7b25611f075b9fa32030d522876cb66d5af",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:34b2399b7319af79301515894657307cb57404e3eec2c4f0cafd7f1313bc6e98",
+      "hash": "sha256:9cd2317bed6d7c266e07bc0a22312724983a2819eecfb34c34b804a541b03d6b",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2f38f887156c6ded9b70c92706afcf925162f882b95d30902f6297c258b63a18",
+      "hash": "sha256:fabfe70e347987b2eaadc1e633e5b1ea0ef2af3cdb87903d866dd1c809d18acd",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33717,
+        "triangles": 33770,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-old-fort-four-bastions-five-courts-and-chapel.png",
-      "hash": "sha256:ac39de6b116093c983315746597170d251f02f8f0114efd7dcbb56c3bd6c7364",
+      "hash": "sha256:17d1248834b3de66197d317cf6071cb634c0c6907c13f2f920b421a9b5c34998",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-barrack-service-ranges-and-roofs.png",
-      "hash": "sha256:4d6a94b090e6f5156de5fc6c2d497e91bb8050cec0219ef04a97ccf2f38a3702",
+      "hash": "sha256:ca98a76cd360aa36393a6a7ec779f24a1f6df19c5354545e13515d9c383e7845",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/published-gate-tower-and-covered-round-bastion.png",
-      "hash": "sha256:f9b2385a8b53b2d6d4b96dba34d763b05b65d84325da4a14e3ba3d4f9b53f63b",
+      "hash": "sha256:f8aa16f8be2551b63130bbb02bbd9c4d27d26a42b58efbaddcbe8cb9ce0e252e",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inside-parade-court-chapel-and-roofed-ranges.png",
-      "hash": "sha256:f8a5247db452397ee25b56f4e479bba7197977cd7fc4f367b2750a074dfce199",
+      "hash": "sha256:43f1d01b16daf0ebb77ffa20db59d06bffd7820bbac7979d4e2d700fd775c7fb",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inside-true-neoclassical-gate-passage.png",
-      "hash": "sha256:a01bb141e4bf476781bef2566e73d366579b4339e2739d729580542576fd8a6a",
+      "hash": "sha256:f66ff4c9a9aa0390440cabeaffb17a8760d5a32851410d17709b09e99111c759",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-old-fort-skyline.png",
-      "hash": "sha256:9f620ab71e8e7086a582bb55915851987bccfd3414737ec945dfb42a0d30c492",
+      "hash": "sha256:fd08d57d1286711470ac82b74e8fcb9fc8013d56735f2f3a21277fbdd9a42a47",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-old-fort-district.png",
-      "hash": "sha256:81d7b7686b2685e8ccca6533e17550d77157f5699f4217e902803c5c2980ae2a",
+      "hash": "sha256:8e9528d5a2c68d84f660f208d3f17b0c55524e3d47699296ea5696d9b90352d0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-old-fort-street.png",
-      "hash": "sha256:25467283d1a683a1fd45c53fde19b806558b9107b0aa197efe33220875445332",
+      "hash": "sha256:098f6cafd7863d7671fe1ba05edb622b7ca084775ac6ad9b9cf30fa389902472",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:e52cef4f14421e3ff4bedbadf97f49c162165c0e0348283e50ace1bbaa862d49",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:1a19acc4f462656d48bc6b0d1c302fe0d40dd2800d735085d17d715f7e0df9fc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52951,
+        "triangles": 54278,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-old-fort-closeup.png",
-      "hash": "sha256:ac39de6b116093c983315746597170d251f02f8f0114efd7dcbb56c3bd6c7364",
+      "hash": "sha256:17d1248834b3de66197d317cf6071cb634c0c6907c13f2f920b421a9b5c34998",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:11275405c789a0087c322cf4e6469408022a01b8d153fd61d41b827a1c0003ea",
+      "hash": "sha256:881ccd03fec284d412e00945babe8de71395d7c3e0c4c5bb62408b7a329c5be3",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:578c46db6f4983f599f9aa51c0616ede3cb8014f32a4b0cc2ae553f3112eae3a",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:78c56478c0b73d3829b11123b8ef171df95b99b515c37863f027800ed26c3eab",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39957,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d92b492c1ab0f776e4690cfe0ddad84dbe97e9f34f90b537d431998ff0e72152",
+      "hash": "sha256:9467c5c025e455af4247bea7bd90920c0a4e97437cfaf8a4e7259bace2f00ff8",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:3750f510cf423f94766f37092c034091303d36b242f06abe1b544f36889889e1",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2976d8cf15df320db80162c2c7bfb3400d0b9f0f743efb832c3fcf7444376cd1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42945,
+        "triangles": 43010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3199466062ecb8a081f580441cc840cff3e4fb80e175869733b391f9a450e83f",
+      "hash": "sha256:e6407db98fd6d23db1530e6eac218eb1056e760445ea4f6fc7fd70a0bf2593dd",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:e52cef4f14421e3ff4bedbadf97f49c162165c0e0348283e50ace1bbaa862d49",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:1a19acc4f462656d48bc6b0d1c302fe0d40dd2800d735085d17d715f7e0df9fc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52951,
+        "triangles": 54278,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:04210825e7659c85e42f7a1b0dd2e3d20b7cba251548dde46ce1a805433be771",
+      "hash": "sha256:939c8d08a01eddd7096efed7e86767b31f17f2a68f254f9fd99591d820f4ffa8",
       "state": {
         "assetId": "molen.worldgen.structure.fort_of_santa_catalina_lima",
-        "runtimeHash": "sha256:e8fba162b2f5f9309b072335fea406a8464867d0aa3969cf3456d690c1da83f6",
-        "lodHash": "sha256:8f9f3a00d0010b752bcf5e6cb98426173be5b3272ab49f80db85bac8ca9d96dc",
+        "runtimeHash": "sha256:e6bf0639426fd88bf02cb5c8d7e5bff98490169c3fbcff3dbf4b7d034aa88bac",
+        "lodHash": "sha256:2d9a19cac95ee29303835d257c208d90992a355ee0047755daf8c22560842c25",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 98193,
+        "triangles": 103010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/fort_of_santa_catalina_lima/terrain-review.terrain.json",
@@ -1235,8 +1442,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -92.3725,
+          7.175,
+          77.2204
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,4 +1,5 @@
 /** Seven-opened humped stone bridge silhouette, independent of the detailed masonry master. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 
@@ -150,7 +151,7 @@ function build(out, resolution = 1) {
     }
   }
 }
-export const buildDyavolskiSkyline = (out) => build(out, 1);
-export const buildDyavolskiDistrict = (out) => build(out, 2);
-export const buildDyavolskiStreet = (out) => build(out, 4);
-export const buildDyavolskiCloseup = (out) => build(out, 8);
+export const buildDyavolskiSkyline = outward((out) => build(out, 1), { maxTriangles: 1000 });
+export const buildDyavolskiDistrict = outward((out) => build(out, 2), { maxTriangles: 4000 });
+export const buildDyavolskiStreet = outward((out) => build(out, 4), { maxTriangles: 16000 });
+export const buildDyavolskiCloseup = outward((out) => build(out, 8), { maxTriangles: 64000 });

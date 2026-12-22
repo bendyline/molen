@@ -8,6 +8,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   marble: { graph: 'stone_marble', slot: 'wall', roughness: 0.7, metallic: 0 },
@@ -161,6 +162,6 @@ function build(out, detail) {
   entrance(out, detail);
 }
 
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = layered((out) => build(out, 2));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildSkyline = layered((out) => build(out, 0));

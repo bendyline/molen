@@ -14,4 +14,4 @@ Scope covers the 1986 basilica and adjoining rooms in its mapped footprint. The 
 
 USGS bare-earth data supplies near-site grades. Entry stairs and wall contact are interpreted from the original photographs and elevation field.
 
-Build: `node content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/models/generate-mission-basilica-san-juan-capistrano.mjs`. Add `--check` to verify exact regeneration. 5272 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9m/9mu/mission_basilica_san_juan_capistrano/models/generate-mission-basilica-san-juan-capistrano.mjs`. Add `--check` to verify exact regeneration. 6389 triangles; 6 materials; no embedded photographs.

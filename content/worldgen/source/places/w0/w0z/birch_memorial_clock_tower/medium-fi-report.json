@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-    "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f"
+    "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f"
   },
-  "sourceHash": "sha256:508e35394a0d52bfe4422643cba2466af85660884c78ae530c1f2f7e86eb4fde",
-  "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:eaf9c8c24d92f3d05228c718ff5cd859381137e859fb7b01624c6b977e617dcd",
+  "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
-      "bytes": 81236,
-      "gzipBytes": 13973,
-      "triangles": 982,
-      "cpuBytes": 74940,
-      "gpuBytes": 74940,
+      "hash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
+      "bytes": 82280,
+      "gzipBytes": 14090,
+      "triangles": 1000,
+      "cpuBytes": 75984,
+      "gpuBytes": 75984,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
-      "bytes": 170912,
-      "gzipBytes": 31248,
-      "triangles": 2242,
-      "cpuBytes": 164580,
-      "gpuBytes": 164580,
+      "hash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
+      "bytes": 219320,
+      "gzipBytes": 38832,
+      "triangles": 2892,
+      "cpuBytes": 212976,
+      "gpuBytes": 212976,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8d8e7de49bc09a22b27ce89d3036f1b1fade73ffc8c6da24f679d10c34942c3f",
-      "bytes": 227872,
-      "gzipBytes": 42232,
-      "triangles": 3046,
-      "cpuBytes": 221532,
-      "gpuBytes": 221532,
+      "hash": "sha256:04ce6c472727d7b76cca01cc2d2d0affc512bbd935e328c8b4d2556ab2657db0",
+      "bytes": 300356,
+      "gzipBytes": 53039,
+      "triangles": 4024,
+      "cpuBytes": 294000,
+      "gpuBytes": 294000,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
-      "bytes": 256488,
-      "gzipBytes": 47432,
-      "triangles": 3494,
-      "cpuBytes": 250140,
-      "gpuBytes": 250140,
+      "hash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
+      "bytes": 339740,
+      "gzipBytes": 59139,
+      "triangles": 4624,
+      "cpuBytes": 333384,
+      "gpuBytes": 333384,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9b1a8fb24d9234959f5171c9cbf123718e2d07fc1d3001940d315ee160f81a3e",
+      "hash": "sha256:afd31eadbb3773d5b6d951a848eef15dc6f9c38fdfae0b12b484c452be710df3",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9f44e218fe3b976d83dd4d19b36db1decc52ddb7c0cab99da6c43dc0b7bf291c",
+      "hash": "sha256:5541a9edb62759d9480c8f211cb2700653d6164289e0ec4217a5044f8430f128",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:40dc6a91bf20d67a29ce0685cb31971af04b73d99e65f0df4a02c3bac04173b9",
+      "hash": "sha256:46e248d33146af168684a64db72302634093835c4718040a583e7c2826e23d78",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8ccc5322e66a58e34f4ddf0d6d9ef46bfffbef6feed50b181cadd96b6df35fb8",
+      "hash": "sha256:e92c10f5a9ce2a868b566a831d2068575453c530f3a720da99cb2abad87c0773",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f22afb5d4c506e8a667f9f6b55c0ccfe8e97f8b3b37bad9986e9bd1737a29e00",
+      "hash": "sha256:d99743a4daadb32ef48b446026f4f4341e0a58316e9db94478991d4a109d0bdd",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d26da514c7fc265c8ef01c01ab96b9daaac155d473a53d294bf4f527844f241f",
+      "hash": "sha256:400167698805854bb2bad166318c1f2557a9db0b0be889cf465cab17693400ac",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b7aa4767faf6a915483c5440405dfc5150c06a185adb924b40a03003b41a53cb",
+      "hash": "sha256:3924cced044c381565ed4bc4077217a91ecf0e607ee0d9fa7755605c4a6f18e3",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b6cc0e106dc93a5737af338c761c92808a4660fa72f05b03ce17d1d77fb0b5ca",
+      "hash": "sha256:a7ef4cb39db5950b9a936c0263499955649605e8eb17ceb01d954036bcae3dd1",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:11aea34b5193a57f9b386141750d87a323065baa929b037ef7ad6d6d999c1164",
+      "hash": "sha256:aaf2cd266305edc91ba6f30b3d9e85547e3dd65564915dcee91fb2ff403fe8e0",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3dd4e5c804c8d06c99a03f092a5ee2cc1f4ed918ffff8a7b32b15b67aca2b21e",
+      "hash": "sha256:2d0869535d1f23633f0e61533fda7d3eaf1da22edda484f42cfa64722b8ad67a",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d3104a0f6e400ebd6c3edbb3e6e562033c1b782a776f144123cdb40a712688e2",
+      "hash": "sha256:bba44ae1bb83416dd41a6df326e3f3301b96973bac8b1cf3a79418c84a64f044",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4c68beab9f9a2f44a2cd96c3c6665f1a81a3eb10a16426ad064e4282527230bb",
+      "hash": "sha256:6169d05a577ad95b10942b976ae92453efc1aa20223d5700601e43780495dd7e",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:06c81c269541aab1b3c21cc6403f9da4dd1621439a7336e2341be99b7224e84f",
+      "hash": "sha256:e7da4f977e6f74e04147b62b1a9324396d0541ecebb11469fdd177dd72e6e77d",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33752,
+        "triangles": 33770,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/plaza-plinth-and-painted-band.png",
-      "hash": "sha256:cc0bd3ded3a535b688ebd3989f7185197135ce995a07591fb4d18efd56612c19",
+      "hash": "sha256:8a7949dcc30bac91eec4c8dd5e7256a872ab1e469112a2980178110f7e732450",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-dials-and-bell-stage.png",
-      "hash": "sha256:1f92a704c33d20b8368960c1608177280b6f15c779a4b95111482975102c2f3b",
+      "hash": "sha256:891689e347d5f106f5eb8aba32e0255bd3d801053b860b5f7bda5d61b46715d8",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42494,
+        "triangles": 43618,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lantern-and-corner-figures.png",
-      "hash": "sha256:64309829b73d9fffa19113f0c44febe380ae50fe2f8283364579b7cb013b85ac",
+      "hash": "sha256:a793d167c02103f6303690a16d4e50fea89c3fd0a10104ebf0e45f30678717e1",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42494,
+        "triangles": 43618,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/birch-memorial-clock-tower-skyline.png",
-      "hash": "sha256:29751a14cca5b588667a0d1e807af1051b337a3aecb7ead32e450ac9986468dd",
+      "hash": "sha256:8041e7d533f3c88ea32db33fa01d81d748b8416e86d37e7295d6e89771d39617",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/birch-memorial-clock-tower-district.png",
-      "hash": "sha256:77d02b4626e127d6da239bcfbc3a2428b3d31141ff28187f93be9d8e1fe0045b",
+      "hash": "sha256:54591c7053036c5114604902039131d9555d68e97b42553ad85de4ed0718aa3a",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/birch-memorial-clock-tower-street.png",
-      "hash": "sha256:b76ddb71de4c2138cfc9b77fdc5d18aac846e4c189bf764b39ddc59096b25eb0",
+      "hash": "sha256:1d9999a78f963605f2ead8edd8f9a61bd93933a674c9e4248fab0571fe1a2bf9",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:8d8e7de49bc09a22b27ce89d3036f1b1fade73ffc8c6da24f679d10c34942c3f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:04ce6c472727d7b76cca01cc2d2d0affc512bbd935e328c8b4d2556ab2657db0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42056,
+        "triangles": 43034,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/birch-memorial-clock-tower-closeup.png",
-      "hash": "sha256:9cc41f0f97dc1f8a303e880488229fafeb651942c8f0260ae00e85803f9a0a27",
+      "hash": "sha256:a2943af35afb1ded3f1ee006151aab1cd96d56cac7d1be55cf86b646890582b2",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:36163784203ce0c0e17963bc206d00c2f154348b25628c13fde5940f870e5436",
+      "hash": "sha256:47cc25740df61d6c549ca94cfa434781a7ab1d50a6867336f9c9390a5ab03c7d",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:e4ca2ca3e3dac0c6b19460e5e66820d3c25e892cbd3c0f003de24d136e16b301",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:b7e8c37fc5368614abc6866bc0efd1bf4e91bdc270ff96e7c85007f80ee18cbe",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39992,
+        "triangles": 40010,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d26da514c7fc265c8ef01c01ab96b9daaac155d473a53d294bf4f527844f241f",
+      "hash": "sha256:400167698805854bb2bad166318c1f2557a9db0b0be889cf465cab17693400ac",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:b8cda25f065dec3b72ad6379865f14d45340e0232369948ef485c46842eef70f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:273e5790beef1e9986ff57b1dcbc6420599d302959308a6edae4c54d0e92bff3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41252,
+        "triangles": 41902,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3ed44be20ca9b60ad43010d9a2ce405102f2322564d2863bd93cf161b1871dc1",
+      "hash": "sha256:ee2289fed4fbba563ead6dccf982bf51297bad25c99a40a9bf2335be128d3210",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:8d8e7de49bc09a22b27ce89d3036f1b1fade73ffc8c6da24f679d10c34942c3f",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:04ce6c472727d7b76cca01cc2d2d0affc512bbd935e328c8b4d2556ab2657db0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42056,
+        "triangles": 43034,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a1548c721cd0f385c199a25fc2165acdc80dd3e3d3b4994f9f16bde1984c588e",
+      "hash": "sha256:a45d98c707bbe071df950eb496f3b95868a73bdbb2c84d6837ed4a992194e52e",
       "state": {
         "assetId": "molen.worldgen.structure.birch_memorial_clock_tower",
-        "runtimeHash": "sha256:6b4203bcadb956ccbbf9cc416066b98c70e72ebc76456d65792fdc3fecbfd80f",
-        "lodHash": "sha256:d8bef179876dd1cb3bfd5bcd1687b509cda78932120a2ce1980188c3a7ea7319",
+        "runtimeHash": "sha256:f3654ef593bb44f995b5676e5be8b4556c0750fa2a996dd36b12b1cfba43140f",
+        "lodHash": "sha256:d450a57870491c48b199c0cc7ea732355fede953838338760a88b8df7e0d73ce",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42504,
+        "triangles": 43634,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

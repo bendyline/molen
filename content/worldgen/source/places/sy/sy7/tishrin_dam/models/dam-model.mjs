@@ -1,4 +1,9 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['edge', 'road'];
 export const controls = {
   anchor: [38.184086288, 36.380875047],
   heading: -0.015370903072,
@@ -647,7 +652,7 @@ export function buildDamLevel(o, level = 'master') {
   tailrace(o, c);
   switchyard(o, c);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = layered(outward((o) => buildDamLevel(o, 'skyline'), { ground: ['road'], grade: -17, maxTriangles: 1000 }), { over: LAYERS });
+export const buildDamDistrict = layered(outward((o) => buildDamLevel(o, 'district'), { ground: ['road'], grade: -17, maxTriangles: 4000 }), { over: LAYERS });
+export const buildDamStreet = layered(outward((o) => buildDamLevel(o, 'street'), { ground: ['road'], grade: -17 }), { over: LAYERS });
+export const buildDamCloseup = layered(outward((o) => buildDamLevel(o, 'closeup'), { ground: ['road'], grade: -17 }), { over: LAYERS });

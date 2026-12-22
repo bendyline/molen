@@ -14,4 +14,4 @@ Stone relief, carved escutcheon, tower crossfalls, rear openings and roof detail
 
 The source field resolves the hill and slope. It cannot resolve individual steps or certify survey-grade positioning. The stair width, tread count and foundation contacts are estimates.
 
-Build: `node content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/models/generate-church-of-our-lady-of-mount-carmel-ouro-preto.mjs`. Add `--check` to verify exact regeneration. 5850 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/models/generate-church-of-our-lady-of-mount-carmel-ouro-preto.mjs`. Add `--check` to verify exact regeneration. 8449 triangles; 7 materials; no embedded photographs.

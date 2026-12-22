@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { loft, normalFor, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -615,7 +616,7 @@ export const haghtanakStudy = {
   key: 'haghtanak_bridge',
   title: 'Haghtanak (Victory) Bridge',
   wikidataId: 'Q2471370',
-  build: buildHaghtanak,
+  build: layered(buildHaghtanak),
   surfaceOverrides: { stone: 'basalt', roughstone: 'basalt' },
   mapFrameDocument: 'map-frame.json',
   brief:

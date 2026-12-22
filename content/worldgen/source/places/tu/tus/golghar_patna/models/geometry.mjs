@@ -3,6 +3,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.91, metallic: 0 },
@@ -159,6 +160,6 @@ function granary(out, detail) {
     );
   }
 }
-export const buildSkyline = (out) => granary(out, 0);
-export const buildDistrict = (out) => granary(out, 1);
-export const buildMaster = (out) => granary(out, 2);
+export const buildSkyline = outward((out) => granary(out, 0), { grade: -2 });
+export const buildDistrict = outward((out) => granary(out, 1), { grade: -2 });
+export const buildMaster = outward((out) => granary(out, 2), { grade: -2 });

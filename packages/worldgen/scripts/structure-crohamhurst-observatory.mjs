@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/r7/r7h/crohamhurst_observatory/',
@@ -519,10 +520,10 @@ function build(o, _f, d = 3) {
   building(o, d);
   instruments(o, d);
 }
-export const crohamhurstObservatorySkyline = (o, f) => build(o, f, 0),
-  crohamhurstObservatoryDistrict = (o, f) => build(o, f, 1),
-  crohamhurstObservatoryStreet = (o, f) => build(o, f, 2),
-  crohamhurstObservatoryCloseup = (o, f) => build(o, f, 3);
+export const crohamhurstObservatorySkyline = outward((o, f) => build(o, f, 0), { grade: -2 }),
+  crohamhurstObservatoryDistrict = outward((o, f) => build(o, f, 1), { grade: -2 }),
+  crohamhurstObservatoryStreet = outward((o, f) => build(o, f, 2), { grade: -2 }),
+  crohamhurstObservatoryCloseup = outward((o, f) => build(o, f, 3), { grade: -2 });
 export const crohamhurstObservatoryModel = {
   id: 'crohamhurst_observatory',
   key: 'crohamhurst_observatory',
@@ -531,7 +532,7 @@ export const crohamhurstObservatoryModel = {
   title: 'Crohamhurst Observatory',
   category: 'museum-library',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [-36, 25, -42],

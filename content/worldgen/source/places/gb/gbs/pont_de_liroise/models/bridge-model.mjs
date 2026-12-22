@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { tubePath } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const bridgeSurfaces = {
@@ -400,7 +401,7 @@ export function buildBridgeLevel(out, level) {
   supports(out, tier);
   cables(out, tier);
 }
-export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+export const buildBridgeSkyline = layered((out) => buildBridgeLevel(out, 'skyline'));
+export const buildBridgeDistrict = layered((out) => buildBridgeLevel(out, 'district'));
+export const buildBridgeStreet = layered((out) => buildBridgeLevel(out, 'street'));
+export const buildBridgeCloseup = layered((out) => buildBridgeLevel(out, 'closeup'));

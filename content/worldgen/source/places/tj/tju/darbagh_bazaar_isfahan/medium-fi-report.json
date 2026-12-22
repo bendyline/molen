@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-    "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff"
+    "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25"
   },
-  "sourceHash": "sha256:1b59604827a6aa4aa8afe2b0ef30a4a3784263db63352110d9453d20a75b2c6b",
-  "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:e0719029ae82458617db43f43fed01482b5fe7b3033d9abe77cfec52f552b080",
+  "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
-      "bytes": 63740,
-      "gzipBytes": 24365,
-      "triangles": 760,
-      "cpuBytes": 59856,
-      "gpuBytes": 59856,
+      "hash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
+      "bytes": 82936,
+      "gzipBytes": 30079,
+      "triangles": 1000,
+      "cpuBytes": 79044,
+      "gpuBytes": 79044,
       "errorMeters": 0.7,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
-      "bytes": 286808,
-      "gzipBytes": 97294,
-      "triangles": 3331,
-      "cpuBytes": 282896,
-      "gpuBytes": 282896,
+      "hash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
+      "bytes": 346620,
+      "gzipBytes": 117208,
+      "triangles": 4000,
+      "cpuBytes": 342708,
+      "gpuBytes": 342708,
       "errorMeters": 0.4,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:55111d13923bcf4bdd68dd9fcfe0678acbac37d2f95acf3ed23feef7f870db3c",
-      "bytes": 756688,
-      "gzipBytes": 271252,
-      "triangles": 9319,
-      "cpuBytes": 750392,
-      "gpuBytes": 750392,
+      "hash": "sha256:1e0b104a4a76da68df2d36009a3096a276464f4858741d4456d06c62aa0aac2c",
+      "bytes": 1132556,
+      "gzipBytes": 417528,
+      "triangles": 13893,
+      "cpuBytes": 1126244,
+      "gpuBytes": 1126244,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
-      "bytes": 3465260,
-      "gzipBytes": 1204064,
-      "triangles": 43750,
-      "cpuBytes": 3458904,
-      "gpuBytes": 3458904,
+      "hash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
+      "bytes": 3654956,
+      "gzipBytes": 1288615,
+      "triangles": 45774,
+      "cpuBytes": 3648600,
+      "gpuBytes": 3648600,
       "errorMeters": 0.01,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f9af4390f715d5ca012d4673abc04be9c308e67f0d0d3850b920231f880bb19d",
+      "hash": "sha256:1dea6d5b883b5a28a60b44cafc92bff9630653580bdff586060d3790a3c60f7a",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b49c1205ef37d0849bd7481602eba8d0e677785075bc8894eabe1a383a6e4db5",
+      "hash": "sha256:8b6436dd26e54309d488a83873e3e3f12bb656e1a5642219895e0836b868a080",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:27a8b6497260b912ec6369e9211276a8c2aee8c9d9e75d10e436c9520f5192a9",
+      "hash": "sha256:ba2f8074ffdecfe33d3b1d0babf4d4ee1ae181c24398b5314777b3ed77ef2389",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e2f51ad0cb667009459f3680538b9ff3ba1817a63d315120c9f36cd165bb38a4",
+      "hash": "sha256:9cf7345f709259da477e04f90fbb59a24525cd36bd9e8942e3650e22a97c6b0e",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6785f268e6e3fc1fbcb4999814f0ee3ac3a9cb273bfc48e3cf824e87069ffd00",
+      "hash": "sha256:517528cc93eeee60a199fd61d531514e694438fc41687797a6f1a48fcae09419",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d62cddb211b37b51d46982cb08071d24f9e08fe1c9417c24d2278e2d6e6c54de",
+      "hash": "sha256:c5eef52183500bf973ab320ae9a98250c582823c98cdb5af4e3af52013e3b288",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a0c2ff36f15656e9fc498591f025f8b036cdc9eceee9899269d5bb811896a371",
+      "hash": "sha256:eaa5644f5651df527ac5b562eefaf9d6f51d6e9e6240e10eb119f32185c313c2",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fa34f15c20559d21be8e0230709f61726885da3728203bd2a315740909eb6889",
+      "hash": "sha256:9d02751feeab86762115552e6f40272ba79ca158efc15877d069053a082a346b",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:97741cde17f423a19dce18f0fb3928691b507a7f67228dfdf62cbcd2e7f6ca55",
+      "hash": "sha256:688bbe9dfa7f9d70880564258424fd97726c6b86c1f3fa89170f10f402442e0a",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:218469d28633c8d082f02d778ca406f2a2626d56d312dfcefda633805ddf8025",
+      "hash": "sha256:f0040565143a52569790ab2b96eb016af69ec7e55a66eb15572bfbcb040f9873",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c3e0612a9c1d4d9738413d0c214910cb32573e6880ffbde90b66fcad5297ecc8",
+      "hash": "sha256:c081b51f32a78368255a8b406d480651fb9f179429cdf9f0fccd465119c8f09c",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:78f8f1f8fdd33ce6c70cbb24e670bc483e45b69692f3250eb4f3034242ee518e",
+      "hash": "sha256:acddc19210af3c2a985ac3721d0a5b0f6e11de42d04d1583292dab9924ba1ded",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6a070874b8ecc97fc5942af5e907da5d21698f84b6072965ee3090e88032cee8",
+      "hash": "sha256:d2b73cc7f5dd9df9cdb6157db083ce01b8827161efb173223b6b9978410d8d2f",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33530,
+        "triangles": 33770,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northeast-end-opening-and-whole-covered-roof.png",
-      "hash": "sha256:8f7f0fd07a8481ecd26440ddf7005210967d8dbe473fc03aa4da8445c4d41304",
+      "hash": "sha256:d457faba95e9209d92364acd1e14855482834a54fbe4907c1c3a04b63cae2603",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-original-bends-and-junctions.png",
-      "hash": "sha256:bfbc692363924a23a3e352f315140b7f4bbd873fc61d536a1232bb11f7ffddbc",
+      "hash": "sha256:ed4173514e445a291997e3650c88cee5a1923bb314754c3e33bd47ed864558ea",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-crossstreet-portals-and-oculus-vaults.png",
-      "hash": "sha256:c519185a1f1dea6e5c83781c84b0f3996569afd42186850b5b51f3748b21b2f3",
+      "hash": "sha256:1f45961c1d3bc33a9ba629ccb6b2bf634ddabd5de5db74e37823caab3348277d",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-skyline.png",
-      "hash": "sha256:d18295c645e88bd85663dc73949756ef9f5f68f1d081653138a208429bea635e",
+      "hash": "sha256:7eaf830520c67f890eed9c4c6efd7658717e7f32717df142dffba54b7e87dbf7",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-district.png",
-      "hash": "sha256:beb1d7b20f7699d1494061c49b3718307f3ca1b8a7cceaa2696421738ff55ce8",
+      "hash": "sha256:be389112fb359289b7b2ecab83b0d1571d3686c438914b9cb7cd5e87586c65c8",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-street.png",
-      "hash": "sha256:d79bdc4316d46f8332c8ea5dd314b403da67a383b7bf34957ef444787ba43448",
+      "hash": "sha256:19c9889f4b89a7c35e7d3da6902b2eef7601a3d7dc5fa787199236078b7bf757",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:55111d13923bcf4bdd68dd9fcfe0678acbac37d2f95acf3ed23feef7f870db3c",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:1e0b104a4a76da68df2d36009a3096a276464f4858741d4456d06c62aa0aac2c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48329,
+        "triangles": 52903,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-covered-market-closeup.png",
-      "hash": "sha256:7ddf037c53d00d5bde93255107b0a2bd425aeb1fcc286789b635f3f61bb385d5",
+      "hash": "sha256:e7f22d5decc67931b8acb87e3ac2f74a33d7c4227c9963db73ec9a362a85fc40",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bdbece8d8dc14a1dfc81e38ae0e4d3aa8a28bf4123ad5a8ee209b429a96516f8",
+      "hash": "sha256:03779ef8d52106ce0d81f83b3db5ecb4ae064c2c3851ffcb9b43952fc758681a",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:1fd0751800893aa9d774c9928ccff252af059715294fb25e10568eb175936d94",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:92c4fbf5b37587529a46a61b8955e4d7a018db892463f5a341ac84896ba7b483",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39770,
+        "triangles": 40010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d62cddb211b37b51d46982cb08071d24f9e08fe1c9417c24d2278e2d6e6c54de",
+      "hash": "sha256:c5eef52183500bf973ab320ae9a98250c582823c98cdb5af4e3af52013e3b288",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:e5d5b427a6712f1a2b96e96d2e2a01a33b8787d5513df62c14a8926f2225a62e",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:0cd55bab1e639d4879b627f3f1a1202a741c53376030a5041d5e6e31a033fec3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42341,
+        "triangles": 43010,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1ec7a49d673c5b3f30fa566d62260aa0298e2b747cd59486c92b407444c69166",
+      "hash": "sha256:16075aaa33c9d1b3f686018702d2f5d9f92847e9d8da47d2fce3501160d5e755",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:55111d13923bcf4bdd68dd9fcfe0678acbac37d2f95acf3ed23feef7f870db3c",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:1e0b104a4a76da68df2d36009a3096a276464f4858741d4456d06c62aa0aac2c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48329,
+        "triangles": 52903,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:dd6d1ba1348d4f8b239306eccd71a005378e1470b8943aa7fe8bb8a3c6217b94",
+      "hash": "sha256:9b666295ca654bd4900357fc75fa38ae47b0d475498a7dd183bd4d30e1039c13",
       "state": {
         "assetId": "molen.worldgen.structure.darbagh_bazaar_isfahan",
-        "runtimeHash": "sha256:45a9136fc87162f6aee82a8161d85b93606215a1fbca8b8ae8d861966251e3ff",
-        "lodHash": "sha256:5eced10f01ec85af9d35fe6af2a70d01037dee175773175791f67e69e12b0b47",
+        "runtimeHash": "sha256:00f60d488c8ade65d5da30abcebb7fd18791b0893e0726555a33c5ef82763b25",
+        "lodHash": "sha256:d636fe390f5aaf3eb7150505de6c257e79b03307dfc328fa4af27b683a00af54",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 82760,
+        "triangles": 84784,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tju/darbagh_bazaar_isfahan/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.1536,
+          1.7664,
+          -28.7861
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

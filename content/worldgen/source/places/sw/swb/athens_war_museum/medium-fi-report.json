@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.athens_war_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.athens_war_museum",
-    "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864"
+    "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982"
   },
-  "sourceHash": "sha256:438005646b8bdd114266d8ee10f15d0d13d6aa487750785c34265b5bddebb4ad",
-  "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:7f1a04473b5a5d828fb13b7a471cbb22514f2b0873b51ad08b40df79ed77663e",
+  "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
-      "bytes": 22216,
-      "gzipBytes": 5730,
-      "triangles": 185,
-      "cpuBytes": 14828,
-      "gpuBytes": 14828,
+      "hash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
+      "bytes": 28056,
+      "gzipBytes": 6786,
+      "triangles": 257,
+      "cpuBytes": 20660,
+      "gpuBytes": 20660,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
-      "bytes": 99432,
-      "gzipBytes": 23376,
-      "triangles": 1159,
-      "cpuBytes": 90800,
-      "gpuBytes": 90800,
+      "hash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
+      "bytes": 117592,
+      "gzipBytes": 26491,
+      "triangles": 1389,
+      "cpuBytes": 108956,
+      "gpuBytes": 108956,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e1357309ea8f8a5feb5f69b6e07363f0b7712ea0db6eb68207dbc011611cc509",
-      "bytes": 133216,
-      "gzipBytes": 32277,
-      "triangles": 1639,
-      "cpuBytes": 124568,
-      "gpuBytes": 124568,
+      "hash": "sha256:414d3caa5e272d654801c6e57f7b76017f96292dfdcd7696966df8a50fa87e26",
+      "bytes": 151692,
+      "gzipBytes": 35560,
+      "triangles": 1873,
+      "cpuBytes": 143036,
+      "gpuBytes": 143036,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
-      "bytes": 189176,
-      "gzipBytes": 46255,
-      "triangles": 2417,
-      "cpuBytes": 180500,
-      "gpuBytes": 180500,
+      "hash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
+      "bytes": 207800,
+      "gzipBytes": 49479,
+      "triangles": 2653,
+      "cpuBytes": 199124,
+      "gpuBytes": 199124,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b11eef0f8408d71e61b3b4ec3901e52e42a292beb93f91674e1d5877eb9bf292",
+      "hash": "sha256:d4a1fa624c5dcc2f68a959e06a2ab5259ee2f187634f0b3b303b2cc963a2ca14",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c7e17302d44346b9d6ea760ebf921d971a6d2d5d0613a43f1fc2b52f5b00a484",
+      "hash": "sha256:30603e1e882e87906acf8ba0035c9d40e79a9b999fd79122ad965936b7ec1cb9",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0374d2eeb93716bfd8e4e899fef1713881771cc9ba6ee7166e2dd432b6c33703",
+      "hash": "sha256:6382f1a498f5088c97d618bf23d428382fb62f9199677f0a0c46ea01a8591d6f",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a7e811d8b4e983da40e653585c1496452232f20492ffb75d763fa28118189b08",
+      "hash": "sha256:850198cb348c08ac63f4c3637918a756cac06f9b476b0b56bdeafc087aaf44dc",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bbd51a51723bc3ec557c47b2b640b9151dd8e71e0dbb481d6473d7d1a513e6e5",
+      "hash": "sha256:f3d9ea4fdf7194867ecd28eb8fb273831d031efc7d84cac9b6d197954028cc86",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1f6325fb32989673ebb27cdd034a8d97f676a467d0a224fbd6fd9ad09dfc8137",
+      "hash": "sha256:9f29b468b82c3ad1f44f7b04d61baf360691db5c0a9a5e12b44b106dd4fef882",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6fd8acebcc3bd4372949bd0b78d490010fcb42fb1c0008dd8cf32c2ab0dd6dee",
+      "hash": "sha256:efe9961d21d93af230ba6f1296ac497778aec08c2e94ca4f6a3f215c4b2eac11",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:54d0f70a4d5b4d1ddcfb46a1d97ce0e170490c59192e29f0a2413660bd58f22c",
+      "hash": "sha256:b7c93eb6cb14a7b9c18e50cd1b7d4609fe4202c1135a0d11fe4ff767604ef9d3",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:84be170cde048eb98acbd62c6776aa7a1b3d7c53f26cda0cd7feec0b1d4c2a34",
+      "hash": "sha256:e084d462ef7532fc644800849e68110053e2cda4d9c56a196b8527028211f636",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6d619b78b12335fb8c919cd867f946fed121d2dcc6c6f6fa20704abe40192d96",
+      "hash": "sha256:0ae087db2f610728a5b1e06f6909757a96d753bfbb84bbcfaef854604fa161b6",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3d5527fb1c03b8dd0e7634b7406450eaa5b4a155bd3772263c70db80127de4f4",
+      "hash": "sha256:2ea6ec84f9656b5800d3a964451580cba19650c75dd54f5edd1986684e55c4ef",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:60e991ee8d0f8d752cc7244ef93bd7703f592a61ac620ae9a4ec95ea2b991f1a",
+      "hash": "sha256:2c3ce7ecd170938c874ac3271c9ac4a65e786ebf8ecdbace7c27917e6fd608ec",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cbf2991bdee4ec6853dcead45292f8125ec740cf3f72cda8504921c85d5eaf5a",
+      "hash": "sha256:d2e490566fabf3af3ef808902557e16d969023685f89a8047bae379409b77d45",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 20187,
+        "triangles": 20259,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/recessed-glass-and-overhanging-north-gallery.png",
-      "hash": "sha256:192b10515114b56cf38b5edd0d2617ada9c9dcb3efb6c464306b9a959a2cda85",
+      "hash": "sha256:8291eb9b2697a55f4ced8a5653459dd9f7871033fab1d41edfeedfe7d2fdfe9e",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/square-open-atrium-and-mapped-roof.png",
-      "hash": "sha256:c65027cc25ff213a53858c430f3a9aa0ed260fb6ef3c3909e232b3222dfc9f33",
+      "hash": "sha256:0c17641437c7aa3cad08ed865ce6d0fad508ffa5371e7b4fb70b6b8e94150eaa",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rizari-side-massing-and-terrain-contact.png",
-      "hash": "sha256:a504ab84039a2629d55dc225c25369b3db8ccf1624fbd6eb7df351fb8c3db870",
+      "hash": "sha256:f7b2bd3b1b5c03520b5d2b8dfd22b3101354bc8d7cbeae760618252f493e67c5",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-terrace-and-entrance-stairs.png",
-      "hash": "sha256:5c0c109695e844facf2e12b908475ec998681b95ebabc91f40aa77f6d7d37ee6",
+      "hash": "sha256:dd4fef38d8029dac02e0124ddd0b96b72a51e5028b14f360ddde94754537546a",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/athens-war-museum-skyline.png",
-      "hash": "sha256:40b392cadd94f5c324e52008c562428514fb5f88546e6f401498c703bf003f3e",
+      "hash": "sha256:7aec79169239a763a46a2d4d2bf2f24c1bbb70a1e4bcfa4806c4056e1bb83591",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/athens-war-museum-district.png",
-      "hash": "sha256:bd786b3dafe6ad991dca7fa13ecadfe5b3449893fe6337fc2355a71835646088",
+      "hash": "sha256:ef5118b982b661e090784aca3343af278b1fe39ec12b348a302d80a9bdcded57",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/athens-war-museum-street.png",
-      "hash": "sha256:5027b6d580cef88dd8bd1fbda259a9f2a805999cd05652bc43e6c716ebd69628",
+      "hash": "sha256:49b88dd7173e62521d6680054251c3932858b7580834d2307e2997e91db0e12e",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:e1357309ea8f8a5feb5f69b6e07363f0b7712ea0db6eb68207dbc011611cc509",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:414d3caa5e272d654801c6e57f7b76017f96292dfdcd7696966df8a50fa87e26",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27881,
+        "triangles": 28115,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/athens-war-museum-closeup.png",
-      "hash": "sha256:b46f25a328c03ed6a5fe30fd1a984739311637aee9b5da9470f5a5013ab02689",
+      "hash": "sha256:8e7c02fcb404fec43417d0af3a1064ec48c2abf37f01a186d63b506edfdd98f2",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2b8d5ac06ec8c5fac6811274671b26a0cc0731bed175296e2d55885b409de4c2",
+      "hash": "sha256:1591b2bf6e46908574f0f78ba1285c599a4c83d1d795ad34c9fb2eb833ea5e7c",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:32f6a262a46dc621799e870b37564daf7622efc14ca71f3114cb2dda91c8880f",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:4826383d997c0d5c5f28be90122574355618a59f8119507d125275c0e5043866",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26427,
+        "triangles": 26499,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1f6325fb32989673ebb27cdd034a8d97f676a467d0a224fbd6fd9ad09dfc8137",
+      "hash": "sha256:9f29b468b82c3ad1f44f7b04d61baf360691db5c0a9a5e12b44b106dd4fef882",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:37591e0ecd1a9c6e94b4d00f09ae45d8fbf349bd0f4838313d670d042cd8ce25",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:e2f7f3bfe6306a75311f5226db88a5d5bbead92ba390e492f2adf5f2d89de80a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27401,
+        "triangles": 27631,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0c8f41c390afb1797aa8dacc2a48073950d32cf6d1bc23096432440d2e5033ac",
+      "hash": "sha256:1fa4964706c5cdf68b63ef459c87c08d4c5c812a140278e11f3259947dbadba7",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:e1357309ea8f8a5feb5f69b6e07363f0b7712ea0db6eb68207dbc011611cc509",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:414d3caa5e272d654801c6e57f7b76017f96292dfdcd7696966df8a50fa87e26",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27881,
+        "triangles": 28115,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1395,22 +1402,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bb67ab955f4a98999e6f3e9bfb79a2e396fc67e15c59be2f22220d04f5428568",
+      "hash": "sha256:d8e2ffb4ab2a23afd18994feedb52a98e35d995e85d9fbedb554cfbac610bec0",
       "state": {
         "assetId": "molen.worldgen.structure.athens_war_museum",
-        "runtimeHash": "sha256:610df71183911ebf97246caf2bbb88fbd65215228ed50b819c15a8cad8795864",
-        "lodHash": "sha256:1a7441fe0890531d68dac769f578026e8d8be95ebc08bff768b78741db1984b1",
+        "runtimeHash": "sha256:b129074b6bf0a1047ce3ede3c1c61bc44df6c348192a298d78398be2b35eb982",
+        "lodHash": "sha256:71a96dd75042d3567f7ba55c5a46f767e7bf5d1209570130a3a79d79b6596231",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 28659,
+        "triangles": 28895,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sw/swb/athens_war_museum/terrain-review.terrain.json",
@@ -1449,7 +1456,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

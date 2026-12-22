@@ -1,863 +1,1082 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-  "inputHash": "sha256:ddcc78db95755b336124fcc8d1c66231003eef89299955e4a5700805bd1ce815",
-  "sourceHash": "sha256:26dd491c03033db8e0964252814be994aebcfe52c83d069075c04c2065446300",
-  "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
     "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74"
   },
+  "sourceHash": "sha256:26dd491c03033db8e0964252814be994aebcfe52c83d069075c04c2065446300",
+  "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-      "bytes": 75424,
-      "gzipBytes": 26883,
-      "triangles": 876,
-      "cpuBytes": 71496,
-      "gpuBytes": 71496,
+      "hash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+      "bytes": 82800,
+      "gzipBytes": 29136,
+      "triangles": 947,
+      "cpuBytes": 78872,
+      "gpuBytes": 78872,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-      "bytes": 312588,
-      "gzipBytes": 101029,
-      "triangles": 3896,
-      "cpuBytes": 308640,
-      "gpuBytes": 308640,
+      "hash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+      "bytes": 323252,
+      "gzipBytes": 105132,
+      "triangles": 3999,
+      "cpuBytes": 319304,
+      "gpuBytes": 319304,
       "errorMeters": 0.68,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-      "bytes": 934660,
-      "gzipBytes": 293098,
-      "triangles": 11872,
-      "cpuBytes": 930696,
-      "gpuBytes": 930696,
+      "hash": "sha256:c8052ec2d4c143ba62949d49b530e061613ce1d1fd428cd4f2d600f07c1ba219",
+      "bytes": 991376,
+      "gzipBytes": 307218,
+      "triangles": 12564,
+      "cpuBytes": 987408,
+      "gpuBytes": 987408,
       "errorMeters": 0.3,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a9acf9ddbbf7d5a521b9815c998a546fdb634b21323a8aa80b0de3f7700a04e2",
-      "bytes": 4258916,
-      "gzipBytes": 1058848,
-      "triangles": 50496,
-      "cpuBytes": 4254936,
-      "gpuBytes": 4254936,
+      "hash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+      "bytes": 4383796,
+      "gzipBytes": 1100902,
+      "triangles": 51756,
+      "cpuBytes": 4379808,
+      "gpuBytes": 4379808,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:c2afd473a7b7664fab890f68f2783b26cf1512a7fb82103b7e3d6bb1103d9a44"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:09dc3c428dd0a698b95c00f621f8da9a92622d2dc177248befde1711f801937c"
+    }
   },
-  "fixtureHash": "sha256:d83c38318260222c0acbfd9bc05cf6dbabc131e6317397222f9c08dad72f7bb1",
+  "focus": {
+    "center": [
+      0,
+      2,
+      -1
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ea1035093265278e0cb0a12b75b0417dbf969b485b9336e99e9900353c945b0d",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          66,
-          310,
-          379
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 61,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-        "level": "skyline",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 498776,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7991cafd9b1e432a73717aed4257a717d6437302d7698bb7b7cb7c4a3ffebe5a",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          80,
-          325,
-          372
-        ],
-        "lookAt": [
-          0,
-          2,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 498776,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fa9834f8222af63ae2adf6400e3a8c46d70478be303be5c9327bb8481501288b",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          80,
-          325,
-          372
-        ],
-        "lookAt": [
-          0,
-          2,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 498776,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9dd02644299da8c3b92f5ba03302ba7c6b565e437e2c98c21f003371ca0a45a3",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          80,
-          325,
-          372
-        ],
-        "lookAt": [
-          0,
-          2,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 498776,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:535fd7ac0e249864ffa545d53d1b6b6beb468f5801f3ad7b49ac0d4a1dc02793",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          80,
-          325,
-          372
-        ],
-        "lookAt": [
-          0,
-          2,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:f90c2f05faea7f89af9ac40e91279a9ae6e84b00e19779aca7cbe4a848d17cb6",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 498776,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4acadcb4bc6d69eeeb24f90ec22ec5d749f510152dd92dbb7649234c80e8fa5a",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          66,
-          310,
-          379
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 61,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-        "level": "district",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 501796,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:65166086f42a9ec1468238d4e2967973e1d7cb5aa4a505b06dd46973e4e37966",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          86,
-          76,
-          177
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 501796,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8245c533275b70fc9cd6b8b44bcb9dfb710c8a9abc32f653a9fcdc4cdc85ce12",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          86,
-          76,
-          177
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 501796,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e1bd16fe04a05e5268e0c3c55e7f08648a7a16258f9c1d4e24a4e718bb7cd370",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          86,
-          76,
-          177
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 501796,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:44226507596e076a4c0b5344b81b181a700515d4db69b7f7968e711d9383bb4e",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          86,
-          76,
-          177
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:21ea4f6b4036fdb04cc5e935b9d613b535e659e0f9696d33f88f589446ab5728",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 501796,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b635553837ae682a0981695aa9d02fc1f367367facf6bf98df0366cf182c39d1",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          66,
-          310,
-          379
-        ],
-        "lookAt": [
-          0,
-          1,
-          -1
-        ],
-        "fov": 61,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
-        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-        "level": "street",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 509772,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b36a176c93c6422fd53d1a0ac9009587b42460d4f5750dc18258540f7a5b8a94",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -150,
-          9,
-          23
-        ],
-        "lookAt": [
-          -83,
-          5,
-          -4
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:5de1a8d84afb9c3f53d0741e96df4f817eb735be1f1e6fc78cd9c28e194b62a5",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-        "level": "street",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 507948,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          82
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9c1fa3f52e52e696bde2f6b3c60072799c5da0ebf012e21d05a2169dd741e390",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -150,
-          9,
-          23
-        ],
-        "lookAt": [
-          -83,
-          5,
-          -4
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:aa2f88907e4bb0d7e4475bebfa2019e1cb025730bc9f24222a9a904acf736b99",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-        "level": "street",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 507948,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          82
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:16e58150ee895662423f6ee283e206d01a4db6b4bc279c575520d05e7a986590",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -150,
-          9,
-          23
-        ],
-        "lookAt": [
-          -83,
-          5,
-          -4
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:c991f585d37b176d3498984ee7287cb0372b5dedc576222e98ac83fe18f05e1b",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-        "level": "street",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 507948,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          28,
+          82
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:692503b2412fce98ad03b2d3c4eaac99033587ecb6016a00362b0b05c1098ae2",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -150,
-          9,
-          23
-        ],
-        "lookAt": [
-          -83,
-          5,
-          -4
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:8faab45590c89b5312018a672c2252b370214d5d24095134ad19d97a3b661222",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:881782da737fa4c2f533f1c4705cb0e009b41a0893194c113f1d054b9d4c9595",
-        "level": "street",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 507948,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:357801214cf663d6a85f1d1c0d2e79a88f6c1e2034e316d4735d9ef26224c54e",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          66,
-          310,
-          379
+          48,
+          28,
+          82
         ],
         "lookAt": [
           0,
-          1,
+          13,
           -1
         ],
-        "fov": 61,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
         ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:8ce77fe21f941359d2c7772dd846c6c64c1228db7ffebfad8ac17b7c697a74b9",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:a9acf9ddbbf7d5a521b9815c998a546fdb634b21323a8aa80b0de3f7700a04e2",
-        "level": "closeup",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 548396,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:4ad2d2ac179c0c3eb28e251d5b2529e39d20bb3fb66577dc4085a7a613ad6a50",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:5b8187f1751251c62a12a7f87e45457af7451819f19d75fb50c29053dd1b7af3",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:e82e73cd758d9d4245e1dddae7e79e688da6a68e8b7f0ceec25ddb7d4a501704",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:35846d2bb26b53adb3e5253f1b8a087a2a3ec011424f5d8fa0abb59fb671ef6b",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          335
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:c44eaa22077c932eac64b38a3c5ad07177c0b29eb6caf9795ced05149f6c4ce7",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          335
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:3611996b462975b783c0dec205b2a24f3a9c9eb21998998b4867416fae003b90",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          335
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:05351676d9863a5207e9fdeedda54ae644802d55fb0c12564425bbb01eb95839",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          335
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d1a24671c2fb1e2f1b93a6b67c305c13f341a15f16d6a3f4e9cec15bf060b67b",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:656137d655ff4ef297fa2541ab43523f21672620c716337c886eaed8b4697805",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 136149,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          102,
+          335
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/two-high-trusses-and-river-piers.png",
+      "hash": "sha256:cf752fdd481bb6123939020bfc7e241f2e885c4800e874cb2d8dea4f4b2d2dc7",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          16,
+          62,
+          180
+        ],
+        "lookAt": [
+          0,
+          1,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/through-the-west-portal.png",
+      "hash": "sha256:02f8a3edd9d1b25150e8326ed3b7e862e8d4d6c01efefd5839ba56e99169b5bb",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -141,
+          4.52,
+          -7.25
+        ],
+        "lookAt": [
+          -45,
+          4.23,
+          -4.9
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tigris-waterline-and-under-deck.png",
+      "hash": "sha256:4407306bb49f4b44c4e58dad68bef5db0db2856613f8e4ffa062748d4cb52997",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          19,
+          -12.7,
+          124
+        ],
+        "lookAt": [
+          12,
+          -1,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-approach-and-sidewalk.png",
+      "hash": "sha256:c4055526b10814b10059e94da2975ae760258c6fcb4792982cc1aa8ef915a3f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          351,
+          22,
+          88
+        ],
+        "lookAt": [
+          239,
+          -1.4,
+          1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-approach-and-bank.png",
+      "hash": "sha256:9a213f6e04c9cf9fadeb41ff1d28a2fff116a0f15576d7ce8e7fa64b8c4ca648",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -381,
+          33,
+          99
+        ],
+        "lookAt": [
+          -274,
+          1.4,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cross-bracing-and-deck-separator.png",
+      "hash": "sha256:4ec14b24a0d5391f230898a9cb4395fb8a21901422376bb47fd342bee6470cd8",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -70,
+          6.35,
+          6
+        ],
+        "lookAt": [
+          -101,
+          5.4,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/al_sarafiya_bridge-skyline.png",
+      "hash": "sha256:b02162bef6a4809872f1e1a37a7ad90cb82e8d847ba55f060bdfa14fdd44e4d4",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
         "position": [
           66,
           310,
@@ -868,37 +1087,378 @@
           1,
           -1
         ],
-        "fov": 61,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
         ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/al_sarafiya_bridge-district.png",
+      "hash": "sha256:e6fe240d4be649a1e496b22e8a37a5d123815e7a04a17fc0c38e023426114956",
       "state": {
         "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
         "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
-        "lodHash": "sha256:a9acf9ddbbf7d5a521b9815c998a546fdb634b21323a8aa80b0de3f7700a04e2",
-        "level": "closeup",
-        "placementId": "al.sarafiya.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 548396,
-        "visibleMemberDraws": {
-          "al.sarafiya.bridge": 3
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          66,
+          310,
+          379
+        ],
+        "lookAt": [
+          0,
+          1,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/al_sarafiya_bridge-street.png",
+      "hash": "sha256:9425ef4e937464890e37fd2fc762f6cd9189cdcdf182787420ab51a1aef4b7df",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:c8052ec2d4c143ba62949d49b530e061613ce1d1fd428cd4f2d600f07c1ba219",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 154006,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          66,
+          310,
+          379
+        ],
+        "lookAt": [
+          0,
+          1,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/al_sarafiya_bridge-closeup.png",
+      "hash": "sha256:102aa32d9d69b67065b3983f3758c106a57651931a3307d12277cf51d26730de",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          66,
+          310,
+          379
+        ],
+        "lookAt": [
+          0,
+          1,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:0c12303a89a037ac941f7a3a5e202401aac2469eb8ee6039f2d7fe24a481b772",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:ee2a39ed13098a9b38e5a6966c10b4358e9b02867be3b0c56cd5080dc3a274e9",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 142389,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:4ad2d2ac179c0c3eb28e251d5b2529e39d20bb3fb66577dc4085a7a613ad6a50",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:9286343743093d6ced8a1030ac8f38d7588a0e7362454fe4268a86e4550403b9",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 145441,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:dfe8901f3bc920f7c88732dfbac1aba81d81cf8b1fb75497b9cdd698a467b187",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:c8052ec2d4c143ba62949d49b530e061613ce1d1fd428cd4f2d600f07c1ba219",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 154006,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:ccad41b5281569176f5149ea8828ef6e02c0492443cc6f28e55e87569747022f",
+      "state": {
+        "assetId": "molen.worldgen.structure.al_sarafiya_bridge",
+        "runtimeHash": "sha256:23326290d2d41ef7f04ff643cf499c62f0b2658273d07394a2be9504eb080e74",
+        "lodHash": "sha256:65ba89783c2b5f1c01211aaaefb16cc3509cba81a7f5bd7079a6aa31c86de8a5",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 193198,
+        "groundY": -21,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sv/svz/al_sarafiya_bridge/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          64,
+          167
+        ],
+        "lookAt": [
+          0,
+          13,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2,
+          -1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Two high steel trusses and the lower center span remain legible at all four levels. Close tiers add portal cross-bracing, laced verticals, gussets, painted separator posts and the open sidewalks."
+  "errors": []
 }

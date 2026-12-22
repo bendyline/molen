@@ -13,6 +13,10 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -363,10 +367,10 @@ function build(out, lod) {
   entrance(out, lod);
   if (lod >= 1) marketSide(out, lod);
 }
-export const tokyoSkyline = (out) => build(out, 0);
-export const tokyoDistrict = (out) => build(out, 1);
-export const tokyoStreet = (out) => build(out, 2);
-export const tokyoCloseup = (out) => build(out, 3);
+export const tokyoSkyline = layered((out) => build(out, 0), { over: LAYERS });
+export const tokyoDistrict = layered((out) => build(out, 1), { over: LAYERS });
+export const tokyoStreet = layered((out) => build(out, 2), { over: LAYERS });
+export const tokyoCloseup = layered((out) => build(out, 3), { over: LAYERS });
 const recipe = 'tokyo-stock-exchange-model.mjs';
 const camera = [-165, 99, 155],
   lookAt = [0, 32, 8];

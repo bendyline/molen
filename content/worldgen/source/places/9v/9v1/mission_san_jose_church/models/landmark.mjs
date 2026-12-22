@@ -18,6 +18,7 @@ import {
   roundArch,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   walls: surface('wall', 'stone_limestone_weathered', 0.97),
@@ -726,8 +727,8 @@ function make(out, lod) {
   roseWindow(o, lod);
   bellTower(o, lod);
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildStreet = (out) => make(out, 2);
-export const buildCloseup = (out) => make(out, 3);
+export const buildSkyline = outward((out) => make(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => make(out, 1));
+export const buildStreet = outward((out) => make(out, 2));
+export const buildCloseup = outward((out) => make(out, 3));
 export const buildMaster = buildCloseup;

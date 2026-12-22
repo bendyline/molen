@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
-  "sourceHash": "sha256:a9ac3199639ee0065d7e25dfefc7fcb1a38ba368fead48d4c2cec43515b27a00",
-  "runtimeHash": "sha256:360ff32be144da4aeec86575ff16518ea03368683b46fc1316af97243b9c42db",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+    "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a"
+  },
+  "sourceHash": "sha256:be3b63564505d9e61b4bcb07530de36dd2b44fac4f4938b65a8ef4443d534880",
+  "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 10478,
+  "neighborTriangles": 12354,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8c99fd553a8f3d9c53731dc0e5b5d0d449d55967d4f4f7eed0c6dafb8b348e2f",
-      "bytes": 71908,
-      "gzipBytes": 11996,
-      "triangles": 693,
-      "cpuBytes": 70472,
-      "gpuBytes": 70472,
+      "hash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
+      "bytes": 78032,
+      "gzipBytes": 12833,
+      "triangles": 754,
+      "cpuBytes": 76596,
+      "gpuBytes": 76596,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d936abb824333f88c4d9128e70609515a0bebe223ca208c59d75c786f2da5fe1",
-      "bytes": 181844,
-      "gzipBytes": 48846,
-      "triangles": 1862,
-      "cpuBytes": 173284,
-      "gpuBytes": 173284,
+      "hash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
+      "bytes": 195552,
+      "gzipBytes": 51416,
+      "triangles": 2010,
+      "cpuBytes": 186992,
+      "gpuBytes": 186992,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:929d12f562d0d4c4e3aa8874bad09964e2df177b1f9a1281a4d677efeed9322b",
-      "bytes": 688728,
-      "gzipBytes": 188306,
-      "triangles": 7371,
-      "cpuBytes": 680136,
-      "gpuBytes": 680136,
+      "hash": "sha256:c9af5732d52009c01f1d150a271cc6aa8fcdc71cba6d69a8c8e91b3060d44783",
+      "bytes": 707136,
+      "gzipBytes": 192564,
+      "triangles": 7559,
+      "cpuBytes": 698544,
+      "gpuBytes": 698544,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:326dd3fa524a20f9d8284e76835ce4e97a53dcd64d79b652561f7b0b13eaa516",
-      "bytes": 990452,
-      "gzipBytes": 279993,
-      "triangles": 10695,
-      "cpuBytes": 981852,
-      "gpuBytes": 981852,
+      "hash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
+      "bytes": 1014668,
+      "gzipBytes": 285192,
+      "triangles": 10939,
+      "cpuBytes": 1006064,
+      "gpuBytes": 1006064,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f5a639b96a8f927e0e8bc0bd890523d7f1bba74c3ff788d96b5f5a95839b7a2c",
+      "hash": "sha256:733f372d4115bab1cbcbd700f38148c908548009d84c21c4b89105ab98b271b8",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -115,8 +132,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -125,20 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8ef7a1e1265d8dc5ebbca2f52b47ef124a8cebf50ca28f6281879081a4a1de40",
+      "hash": "sha256:c663baf0136d8a70d8c5579b3cd8ae0eb50b207f518763faa043a1c0930b8230",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -156,8 +184,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -166,20 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ee9cf0fe9a63d2c3da2fed0ca25588f17ba8ee3779f1c16b43e6872c35d5e5e2",
+      "hash": "sha256:897afc1c85d727fb304807e74c3bef2ac6ce4be3ef7429fbdde702931c9241b4",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -197,8 +236,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -207,20 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e4ad2766c638d32fa24906ba9261fb4d5432de603898316e32cc10070e06aaf7",
+      "hash": "sha256:6e56bec11a5e7b2a56fb72cf628f79782a604e67203edf761e51ab10a20b7458",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -238,8 +288,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -248,20 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4b2dcc7c4ef4ca815ffd4060d42df78a298cb43ed79223fe467d70e0d9c34d6b",
+      "hash": "sha256:fcc4d4470fffeb9ba623fa6bc35dedc0d81a7241c2caf926713bc683a551cb73",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -279,8 +340,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -289,20 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ba55d6ae12f83d981c56c6f55cda7232d4b30859df88c35080fec659a624e88e",
+      "hash": "sha256:9c2cf648e647c668ab91f9064d787388cefb6becf916044249d5505a50e06073",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -320,8 +392,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -330,20 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:228552f469dee00bbd741a7a0fa3c4c694a9c222839c7d2bf635af92cda63a65",
+      "hash": "sha256:1ad2967059248735ce0e47cb795ed2618cb09b10bed57b91671357fc7af05415",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -361,8 +444,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -371,20 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:847587a5bf640b2b7e421931aceaf50bcc7051a48b9bc58f1de855105e3d8e9d",
+      "hash": "sha256:db9227b0d29faae2171d9ed48cdcadb6e90902bd71fc4c5fa053b85238a5cf35",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -402,8 +496,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -412,20 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7d72aade21032344e048650d2eb2aaa72eb78a9a29ed8cf9969231d17a8cdfe7",
+      "hash": "sha256:79fa63ee187f99b0249e37374fb305b2e4ce5173d3963c7cfee5075a9815e719",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -443,8 +548,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -453,20 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f5025f0a566a15ef67034a383e851756efb191a3dd97f3e7cc5c691d4abf30f3",
+      "hash": "sha256:056ecc1b097880530f04937b3cdf47ba80848e6a09d9a43f69a1ded6d9a08a47",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -484,8 +600,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -494,20 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9eb1f1c066bdd08434d902496770ac975374dc346eb73da76a5ab4d800d7de3e",
+      "hash": "sha256:e7f33c28a0109e528869becc6ea55a1ee2f0baaa4e38c4191a56bcec611be232",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -525,8 +652,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -535,20 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:43087f3116d9fa8b37d71206814629cdcc6106334c5654abefff1146ada4a191",
+      "hash": "sha256:6b5dad66fc6afd45a3f32ace1cb5406c742dccc504782bec0f765401987eac28",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -566,8 +704,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -576,20 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9f43231624c940748cb00dc48d8d4450bc03a85ff58e57d6487b6e673768cde7",
+      "hash": "sha256:0549feb6d676c3684a2c92adcf75a317535b96a445e2698843bcaddc342abc51",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21495,
+        "triangles": 21556,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -607,8 +756,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -617,20 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/square-banded-minaret.png",
-      "hash": "sha256:bc7063ea89feef7f30f95883d867b81d284737e805a9bd4f8aa174a6647243c1",
+      "hash": "sha256:2248915b72792cdd2e10fa45770a26e1358503be7881d8e3f25710a98b00cf75",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -648,8 +808,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -658,20 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closed-prayer-facade.png",
-      "hash": "sha256:a1cbcc54c6a2adf36ffa0b8488144f848630f82be11a8d0a0b6eca420a7258ef",
+      "hash": "sha256:3e9a898ee235d227ba4c126ef0d6fe8cd2ebedb814643d1f49a40303f1bcd10d",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -689,8 +860,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -699,20 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deep-north-arcade.png",
-      "hash": "sha256:31861852febc5521120a0b316b03d75e96ccd5cb59cb439ea8583d2085c90795",
+      "hash": "sha256:171f4183ff05fb1c0f54afb56de95419e9a920f75b12f1b64cd0226f601b4a01",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41960,
+        "triangles": 44069,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -730,8 +912,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -740,20 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-dome-pavilions.png",
-      "hash": "sha256:bd2868abacc2b705fc81cb9b7d544a2d03532b3f63f63c120f5315586e8478e4",
+      "hash": "sha256:4a4aa3e1addcaf31cabe3bc8c6f8e0a8499803dfbf081a8abc6cd7cc21ce991b",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -771,8 +964,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -781,20 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/prayer-roof-dome.png",
-      "hash": "sha256:de2a646d6d4e6994184011cd8357845c6c8095c6b43dd9245c0fd1e2abb446de",
+      "hash": "sha256:2bc5490622cc8c248c09554a77168046d71fbcb8854b2ed7ecbe18da16ae25ae",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -812,8 +1016,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -822,20 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-court-plan.png",
-      "hash": "sha256:182e8db6762a660448ade5edc742e6b283fd1ded80216c6b10e05f4a7988095a",
+      "hash": "sha256:bfeae7e456af5c75388cc909c7d23822ba82adbede82af62eb2ab9f02fe492bc",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -853,8 +1068,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -863,20 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-aleppo-skyline.png",
-      "hash": "sha256:b6b89681edaa647a37e722f1e6d7528b4c658c066553938c39957f63ca8b22be",
+      "hash": "sha256:c45434d48e8cee08cd1dac5b51d5dcd983a26e0a89ad1765dd8c7707d03dcbb9",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -894,8 +1120,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -904,20 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-aleppo-district.png",
-      "hash": "sha256:ac85c81c63a66e55eb15ee889f4779fcb14605f2039a87f405e19c67c78adcce",
+      "hash": "sha256:0341735be38b5286eb01dd6e32ac75b615fcd64ad80e31119e56790dd8338310",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -935,8 +1172,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -945,20 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-aleppo-street.png",
-      "hash": "sha256:36945ff898bf1c6b6a6e84adb180b2e06f1ac2e4113875036df229a5f800f579",
+      "hash": "sha256:3ca94e13c3dbd32468ae7a965233a4b445161ca7d6c4769be74f8757a3c144a7",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:c9af5732d52009c01f1d150a271cc6aa8fcdc71cba6d69a8c8e91b3060d44783",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38651,
+        "triangles": 40715,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -976,8 +1224,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -986,20 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-aleppo-closeup.png",
-      "hash": "sha256:66db1cd73d65a40f5dc0d1401cb3462110b0a58d21ca3c98e84ecbf4275ec6ac",
+      "hash": "sha256:7f563bfc8e3c278ce91e305926ca594c98d5615ae73ecc1fc398166fc0c236f3",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -1017,8 +1276,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -1027,20 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:80098bbcda20b77dc1f8c8a393594e08e903e6652fbf5612bc7c0ca4f0993964",
+      "hash": "sha256:cb66d6e9c398568b6c7d1392ff11dc26e847920e1c879c6f532c24b4ac99d1e3",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:da5081d087e71bc1c5b41a73693a0a531bb952d6138ff8363d2eac7746348a9b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31973,
+        "triangles": 33910,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -1058,8 +1328,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -1068,20 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ba55d6ae12f83d981c56c6f55cda7232d4b30859df88c35080fec659a624e88e",
+      "hash": "sha256:9c2cf648e647c668ab91f9064d787388cefb6becf916044249d5505a50e06073",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:e7ea6decf12195dc63ef35213af8e15a6384a6929fbe14efc16f4ff0a5ee52c3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33142,
+        "triangles": 35166,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -1099,8 +1380,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -1109,20 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:78b0d4f01418b66a06669db317108e17bc054a6d757476dab77340b8726898b3",
+      "hash": "sha256:9640acaca82d5b09f48a45021eb1c8d74a6def710cc03993e0024dda25fc8084",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:c9af5732d52009c01f1d150a271cc6aa8fcdc71cba6d69a8c8e91b3060d44783",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38651,
+        "triangles": 40715,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -1140,8 +1432,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -1150,20 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d86e386af5557c95f34653b1c4081e8bc277af9f2a4f061bcb794467ec2dca18",
+      "hash": "sha256:d1324362397e48c23574be310b6665f38294cf3de4138bfc7387400d97ca52b6",
       "state": {
+        "assetId": "molen.worldgen.structure.great_mosque_of_aleppo",
+        "runtimeHash": "sha256:22b9fba7a6a728eb3dc150416a468a72071a36cefc0c7e1c698eab10cfdde27a",
+        "lodHash": "sha256:cd82300370d732b5ea3e0057f80c627cd916c913e188eb598e42a4c05a87907a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41975,
+        "triangles": 44095,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/sy6/great_mosque_of_aleppo/terrain-review.terrain.json",
@@ -1181,8 +1484,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_mosaic": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
@@ -1191,8 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.0423,
+          23.5176,
+          0.0223
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

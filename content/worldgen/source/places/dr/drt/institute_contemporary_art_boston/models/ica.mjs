@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.2, roughness: 0.36 },
@@ -116,7 +117,7 @@ function build(out, detail) {
   gallery(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { steps: 4, skin: 0, window: 0 });
-export const buildDistrict = (out) => build(out, { steps: 9, skin: 8, window: 5 });
-export const buildStreet = (out) => build(out, { steps: 16, skin: 18, window: 9 });
-export const buildCloseup = (out) => build(out, { steps: 24, skin: 30, window: 14 });
+export const buildSkyline = layered((out) => build(out, { steps: 4, skin: 0, window: 0 }));
+export const buildDistrict = layered((out) => build(out, { steps: 9, skin: 8, window: 5 }));
+export const buildStreet = layered((out) => build(out, { steps: 16, skin: 18, window: 9 }));
+export const buildCloseup = layered((out) => build(out, { steps: 24, skin: 30, window: 14 }));

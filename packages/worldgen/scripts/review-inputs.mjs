@@ -1,19 +1,19 @@
 // Which input hashes a model's review may be bound to.
 //
-// A review binds to the hash of everything the model was authored from, so any edit to those
-// sources reopens it. Often the edit changes nothing that was looked at: a tidied recipe, a
-// corrected note, a moved file. On 2026-12-18 about 1,200 of 5,000 reviews were open that way
-// while the shipped model was the very one reviewed. The owner's rule of that day: such a review
-// stands when the model that ships is byte for byte the one reviewed AND the asset build made
-// those bytes from today's sources.
+// A model is reviewed once, when it is first made (the owner's rule, 2026-12-20). A review whose
+// visual pass is recorded stands through later edits, rebuilds and new detail levels; its own hashes
+// keep saying what was looked at, and are never rewritten. Until that first pass, a review has to be
+// bound to the model's current inputs.
 //
-// `accept-identical-models.mjs` (packages/worldgen-earth/scripts) checks that and adds a record to
-// qa.json's `identicalModel`. The review's own hashes are never rewritten. A record counts only
-// for the inputs, source and runtime hashes it names, so the next edit reopens the review.
+// `identicalModel` records in qa.json are the earlier, narrower rule of 2026-12-18
+// (`accept-identical-models.mjs` in packages/worldgen-earth/scripts): a review that has not passed
+// stands for the inputs, source and runtime hashes such a record names.
 
-/** @returns {Set<string>} the current input hash, and the reviewed one where a record still holds. */
+/** @returns {Set<string>} the current input hash, and the reviewed one where the review stands. */
 export function acceptedInputHashes(qa, inputHash) {
   const accepted = new Set(inputHash ? [inputHash] : []);
+  if (inputHash && qa?.inputHash && qa.visualReview?.status === 'passed')
+    accepted.add(qa.inputHash);
   for (const record of qa?.identicalModel ?? [])
     if (
       inputHash &&

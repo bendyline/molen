@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.igreja_santa_rita_paraty",
-  "inputHash": "sha256:75aed32666f5759c41b38156a33da1491df968d5799ce7315f7c26a66b14f020",
-  "sourceHash": "sha256:2826e2941079281bae2f84c8bf85f15996437e22b16bb390655ded20ad577f7c",
-  "runtimeHash": "sha256:56f41896afd3b6a87cc8d88961a38764692f0e797edcbecccf7ffdba528f0122",
+  "inputHash": "sha256:80430147e7037b0cbf4158db477c123b669d123d45fc2844d3f93762271ea315",
+  "sourceHash": "sha256:fcc1a999236c3a9c644acfe7a52fed2df5fa92926f796a83e7deec329227bcf0",
+  "runtimeHash": "sha256:5d79de431b713c03bc17861e4c907dc8cdfba9d5a5ba8cff4889b66a163ae804",
   "reviewGroundY": 7.901,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:b989431e849a9cda11d35032ffc06c7a8ab2dbfff55a394585e83d62a578cf77",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:0c59801de8f59407f94b988ebcc4622d92562769330d3d9f6b91a9762d263aba",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f660ada35e509f645d84d403d9df2a86c6924ee914da41bbba19da2ff201138e",
+      "hash": "sha256:3a827f8411ab10cfcaec191cd83f75e3a7eb44507973beaee945de25b4c60f11",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -61,7 +61,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -88,13 +88,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -113,21 +113,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:855d722df0dd2e741c86274127362344f8508253f3faf2319788741a09fb48b8",
+      "hash": "sha256:cf92f96abc2eaa3c284b78bf4cb790e3888b06aaa4823e0cee831601abd130e4",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -143,7 +150,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -170,13 +177,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -195,21 +202,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:e7fe35f103861ffaca2d3057755169a7497d1283e0ec90cc3c6042e755a1c1e4",
+      "hash": "sha256:a4fd0466644cada8096bcb9bd744a91c13145dc6621fb71589a6294e2ee8b2db",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -225,7 +239,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -252,13 +266,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -277,21 +291,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:e2b0a436ea7c51d7f6d6ea67e1b5c4035e9be35c5108514ece618b77d8a60fa6",
+      "hash": "sha256:c4d0061180a1bbe1827a8114013cb169602434defc322ab2a2f4e38831a4bf22",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -307,7 +328,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -334,13 +355,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -359,21 +380,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/harbor-front-teal-choir-arches-and-clock.png",
-      "hash": "sha256:4fc3f5b2162dc729b547e58be821839dea159e9fb8381d90cd0c6fd7a955b5f2",
+      "hash": "sha256:f4820d6a4cf40413b7ff5bf2269b060ea660e5cc09c052387417716c4d5f437c",
       "camera": {
         "name": "harbor-front-teal-choir-arches-and-clock",
         "position": [
@@ -399,7 +427,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -426,13 +454,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -451,21 +479,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/south-cemetery-gate-and-approach.png",
-      "hash": "sha256:fc6e4d2988c851fb679d6262a08c1c6f3e3896f01ddf2596d0bb88749686f70c",
+      "hash": "sha256:3ec791024cfd4a959794022f52d14a4d87570c14991517016c920f8aef72e713",
       "camera": {
         "name": "south-cemetery-gate-and-approach",
         "position": [
@@ -491,7 +526,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -518,13 +553,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -543,21 +578,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/stone-jambs-and-recessed-seafront-door.png",
-      "hash": "sha256:352e94c50d4def706106adb48f30277dd74bd27a68f6bdddda26b5124a7db0b1",
+      "hash": "sha256:a5773fe055566131aed965b24cdebb28be7cc3695722cdfb125cc257b8da989e",
       "camera": {
         "name": "stone-jambs-and-recessed-seafront-door",
         "position": [
@@ -583,7 +625,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -610,13 +652,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -635,21 +677,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/open-bell-chamber-and-dark-dome.png",
-      "hash": "sha256:e3a44d899662167ea71d50a230f4f5fc9a4dc5adf3297232772e86f8ff349ad3",
+      "hash": "sha256:30865bf2227993b84bce8276c3c0fd6e452ef73223806c7ad8432ecb373bd152",
       "camera": {
         "name": "open-bell-chamber-and-dark-dome",
         "position": [
@@ -675,7 +724,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -702,13 +751,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -727,21 +776,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/tile-nave-and-unroofed-cemetery-yard.png",
-      "hash": "sha256:aaeb23cd318d1d1953c0890e53bffa791324eddc82130e112361d4212c2c9f4c",
+      "hash": "sha256:c5cde33cca941e900a5f2afbfee81467f06a995caa829f3902c4c3e6acc86cbe",
       "camera": {
         "name": "tile-nave-and-unroofed-cemetery-yard",
         "position": [
@@ -767,7 +823,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -794,13 +850,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -819,21 +875,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 9,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:304222d7df755e3da86c3296a865637c4b54b3de8f6c7dbec0f18239d4654dac",
+      "hash": "sha256:d4c3146709363709f9c563d731b055b9e6afa877352f19a8ce05af8c021fba80",
       "camera": {
         "name": "placement",
         "placement": true
@@ -849,7 +912,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 5684,
+        "triangles": 6560,
         "bounds": {
           "min": [
             -20.698256476782262,
@@ -876,13 +939,13 @@
         },
         "reviewGroundY": 7.901,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "75109a85-ca6a-4829-aff7-6a672b3e8ea7",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "3a1431cc-20aa-4b6c-bd0f-3d7bbcd34cff",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "f86207bb-939b-4d74-b212-a6345ecc578a",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cfe1d534-223b-42b0-8035-a275940af92a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "0d73da42-df2e-492d-a583-a85f68b9a5c2",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "926518cc-500c-48e9-88a8-99613345ce20",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9c97ba4d-3d73-4b1c-a0e7-2cbde90d6dff"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "41746a69-28b9-4031-935a-9ae6df798541",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "42797e08-0b63-411f-9483-c8b41ce7ee0b",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "344bffd4-32e4-4066-bd5e-8eeb9331035c",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e6f4bea4-f4b9-431a-b686-68f92a04d6d8",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "6830ed14-1aed-4823-b081-6823d7da306c",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ef9244f5-bc93-4284-8cad-6e07f3d48be3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "833b12ba-4fd7-4b82-ac6c-8d8a2c99ae9f"
         },
         "loads": [
           "molen.worldgen.structure.igreja_santa_rita_paraty"
@@ -901,16 +964,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 10,
-        "renderedTriangles": 5686
+        "renderedTriangles": 6562
       }
     }
   ],

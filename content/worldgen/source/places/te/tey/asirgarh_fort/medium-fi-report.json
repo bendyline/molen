@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.asirgarh_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.asirgarh_fort",
-    "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1"
+    "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77"
   },
-  "sourceHash": "sha256:8519ea51b9cbc644b25a59dbf3ecbc77f95f2c2bb818d95c31121123ef6efd9f",
-  "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:7f255ced97cd3444721e85de3f0d8eb166fbd006adf2b938ca7297c618f3630c",
+  "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
-      "bytes": 64596,
-      "gzipBytes": 22753,
-      "triangles": 812,
-      "cpuBytes": 60672,
-      "gpuBytes": 60672,
+      "hash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
+      "bytes": 79196,
+      "gzipBytes": 27748,
+      "triangles": 1000,
+      "cpuBytes": 75264,
+      "gpuBytes": 75264,
       "errorMeters": 2.2,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
-      "bytes": 232252,
-      "gzipBytes": 72080,
-      "triangles": 3270,
-      "cpuBytes": 225936,
-      "gpuBytes": 225936,
+      "hash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
+      "bytes": 288332,
+      "gzipBytes": 87430,
+      "triangles": 4000,
+      "cpuBytes": 282012,
+      "gpuBytes": 282012,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b2911bb6ff75a4c7944e2c5b1ae034376771fca27e48d566988b8cfe35ec5bfe",
-      "bytes": 568496,
-      "gzipBytes": 167579,
-      "triangles": 8080,
-      "cpuBytes": 562164,
-      "gpuBytes": 562164,
+      "hash": "sha256:8a7c63c60dae38825945d31e553abecfe9203e9bc66b5261450049f818fbd9aa",
+      "bytes": 789932,
+      "gzipBytes": 229551,
+      "triangles": 11522,
+      "cpuBytes": 783588,
+      "gpuBytes": 783588,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
-      "bytes": 787208,
-      "gzipBytes": 233364,
-      "triangles": 11554,
-      "cpuBytes": 780864,
-      "gpuBytes": 780864,
+      "hash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
+      "bytes": 1113316,
+      "gzipBytes": 339513,
+      "triangles": 16878,
+      "cpuBytes": 1106964,
+      "gpuBytes": 1106964,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:726d211a184a061e71fc5e2d624d8c3fc25043dcfb94944de67124d5f5396fc3",
+      "hash": "sha256:dbcc7f3d3bc5d9eef7d5bbfac4c6ed1f396f8a0b521fdebf64b801c1a0aab5ac",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ac56fc1363cb786a1c2205f4970dd3e09cef5bf398b49443366fbf9e5c87208e",
+      "hash": "sha256:feec4fbb541ae2a5279e94c3865175bd5ee6783408da51cfb08f192e833b828a",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3459a3fd5b3c649984cbe4f73d9a49b45ba130c07a295ca1c4198270d711b80b",
+      "hash": "sha256:4cb2774b4cee334b8a23ebe3fb20d3c2e2492b61bf0811f06e469b2b9cdd4bd0",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3e47586de3305f0938bf9726404716a8e37e884b00612349260e72ce1ab801f0",
+      "hash": "sha256:0a8b6a353e6e1f534691595932c86ecad7b94befc1f2da259b9269b5dbd3cec2",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d182f7609503829e6ce9430d5af793e5837c694518f58fd931716bc61bd812e5",
+      "hash": "sha256:bbfe5d65d5983791fb1b435f552451e8ecd4326584e61b6f250b23fe37088fd6",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7e56c43263af95238b2866c67ca76578bfb74edf2b4f9cee69e630b08391740a",
+      "hash": "sha256:6dd6101fd4180fae2e34c9f114d5ecebefb350867a94375ef7e18f227c311528",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c807a950d740e92dfbaf2e9a0fe55b46c73f7eff1ec81d9e6e31cd264954e681",
+      "hash": "sha256:73a9f2163804e1928ac73ddfec15f0406c3d122e8e9934e31434755efea63fba",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e907d34cc9d4d73e1d8c27040861ec5413a801da327c5fbe301256d33e428ecd",
+      "hash": "sha256:9b67bb0ccdcc06f12cf0cd629701653658426849fb6af6c84b98408137223248",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:128559cfb1e88bd93d82581c89d4bbf265e4e9b80ae96af4e26affcc1c22bd42",
+      "hash": "sha256:1e6cb7d3fedde97891ce38e09e18973b2e8ef3ee169023cf6a673d115f1c4377",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:46158e58de6623f3a5f769747c5595a23ff847b890b6b5d7539f6047901ac771",
+      "hash": "sha256:33335e47af28f2fd8b9d812a405f387723715515055f37498c1b1b9398acce6c",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1663ec428f014245b99b70ab5852958f520b45a005a82c4c752832a1f4827701",
+      "hash": "sha256:3ce0622e5fd0c4d547d5660d2db54dfc5bbda0f3005d7cc925d15b6948e073b8",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8faecf00d7073b39f80a6472c7429702ea9377d8136a9d0279b35f020664938c",
+      "hash": "sha256:e8b826acc204a4fcbb319d4b279a94c1a465da13124f59d2761124e9ce65d44d",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fe911b97523ca0b99ccafcdab6c24363221e8f5ffea6b1c717c9fe8fbc1dd7f6",
+      "hash": "sha256:4f4ece8a02ec4477c4fce003aaa8fb09f36184ad9abb00973b4c0fa0e9c9b09a",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 101166,
+        "triangles": 101354,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-level-asirgarh-escarpment.png",
-      "hash": "sha256:eb461c6da95591f454ff18cc536d1973c26be38d4a3749418802afd0295d267d",
+      "hash": "sha256:025c40b8332104a3caffba48cabd3441eddc107f205b6aa46d99bd87720cef8f",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-gate-and-stepped-rampart.png",
-      "hash": "sha256:1d74d1e4d75fad7324bb2e56a721acc74bc7d7c684b7c5f17f1e01a08db942c6",
+      "hash": "sha256:f79a7e66882d14c450dac03c481c4cf5a3287bc5c6ea9448c6cdd395a9dc60e0",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/jami-masjid-and-summit-rampart.png",
-      "hash": "sha256:12048876b8f4618ad94a9e82aee78f2d9c5025e670a4e3ea931957e1e43509c5",
+      "hash": "sha256:7b4a7fe51ebb17fae9b226400148bd8c6af511ef4e91b872f88efaa83af03ed9",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/summit-reservoirs-and-walls.png",
-      "hash": "sha256:ff2032b5aafe7e780b6c5d8e13f302f824b74367ba6ccab67271edd948e094eb",
+      "hash": "sha256:d871246e7fd91cc7e2b06ed3a5f68f3211a127a568ca4fc0eb045bdb81c4275e",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/asirgarh-fort-skyline.png",
-      "hash": "sha256:ec94dbd1a2f3a5f5379f08d20576b2b109dd1cd6ae0a2c21cff8b8f8fcd8627c",
+      "hash": "sha256:e5a432cd55cb4b97ae03e8f441123f1e9db6f68a10a9e5d2f0dd6db1256105a0",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.10913745919710612,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/asirgarh-fort-district.png",
-      "hash": "sha256:65049801731400685a11f1012ed76a095d629d66ef00f0616a44f2835b44d183",
+      "hash": "sha256:6a861c266a48824435f8f8c6cca30dea1c135ffbcff0801bb215e4af757c6294",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.10913745919710612,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/asirgarh-fort-street.png",
-      "hash": "sha256:c907746eae8c377a7559d96778c50e088a5ae7dbdebba6e8a1d6206bd9c5d519",
+      "hash": "sha256:3a6242b15ad1f6776cabbf2e819aafd3bf39a89e8b71887493fa442387c2fa54",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:b2911bb6ff75a4c7944e2c5b1ae034376771fca27e48d566988b8cfe35ec5bfe",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8a7c63c60dae38825945d31e553abecfe9203e9bc66b5261450049f818fbd9aa",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 114674,
+        "triangles": 118116,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.10913745919710612,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/asirgarh-fort-closeup.png",
-      "hash": "sha256:30ab79c5bb56dffc14bcef02a3928aee532ff2f1248fa10f8a1b7f22b3dd8f48",
+      "hash": "sha256:402adcfddb6e640ec1afec4804fe6da93246a15dab6158c8ff9039fd3ab38875",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.10913745919710612,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7f62ea52ae00a48780336567f66820f8218c7808dd911bae9e5ecb9f148e353d",
+      "hash": "sha256:5a19364a1fd0fc66a4592e1ae6062c23a2b5dae6a382449f43480b585b16b556",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:ec4167890183fc41d35cf4794141eeb5fe364c8494a65c4fa34011b0fc4cc218",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8de27a977452465aee70b28d3033b5ab4ba5c0cdb1f4d30b5fc3dc414e94338f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 107406,
+        "triangles": 107594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7e56c43263af95238b2866c67ca76578bfb74edf2b4f9cee69e630b08391740a",
+      "hash": "sha256:6dd6101fd4180fae2e34c9f114d5ecebefb350867a94375ef7e18f227c311528",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:441a684a05365b17ea1791c1702a600d1f2cead9b97b7d199042861765c8706d",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:2d9dd61e6b8a440cdcfde0b9298170db2d37cd2087cc673af00cde0fdca9abe5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 109864,
+        "triangles": 110594,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c82a6aae4afdd7f96a26e2a2393ed2a36bb4dd6e76f63d7fb47736f0acfbd5a9",
+      "hash": "sha256:fe7afbf32e196bf9a8fabc5a654b40d00f18766272f18935c07705b66c7d6635",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:b2911bb6ff75a4c7944e2c5b1ae034376771fca27e48d566988b8cfe35ec5bfe",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:8a7c63c60dae38825945d31e553abecfe9203e9bc66b5261450049f818fbd9aa",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 114674,
+        "triangles": 118116,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:34ccd57f92ae34b2d9b5d44b280417fc92b5d9320c9d4c860f056143e1348d09",
+      "hash": "sha256:148df18ad62e5ae7d43f1964c38e8b9bcedc0e4fb0b0547859c79797cdbcc62f",
       "state": {
         "assetId": "molen.worldgen.structure.asirgarh_fort",
-        "runtimeHash": "sha256:9b3c60608b3f24e782e24a90992b9a29adcadee0cf460fcac0ba5fcffb3d0bd1",
-        "lodHash": "sha256:2e4c60278616fe5fa06a10e8b23af384bb79a10148a13e1f7af43e6d4365c97e",
+        "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+        "lodHash": "sha256:d2fe3852d7848c703b98615272f6a88a8e11aef56faeec108561f323917aecd6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 118148,
+        "triangles": 123472,
         "groundY": -276,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tey/asirgarh_fort/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.74,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

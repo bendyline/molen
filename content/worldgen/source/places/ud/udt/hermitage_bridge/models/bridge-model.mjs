@@ -3,6 +3,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 // Individual bridge controls from the retained plan, ordinary exterior pictures
 // and current viewer PMTiles. Heights and concealed sections are approximations.
@@ -406,7 +407,7 @@ export function buildBridgeLevel(o, level = 'master') {
   deck(o, t);
   walks(o, t);
 }
-export const buildBridgeSkyline = (o) => buildBridgeLevel(o, 'skyline');
-export const buildBridgeDistrict = (o) => buildBridgeLevel(o, 'district');
-export const buildBridgeStreet = (o) => buildBridgeLevel(o, 'street');
-export const buildBridgeCloseup = (o) => buildBridgeLevel(o, 'closeup');
+export const buildBridgeSkyline = outward((o) => buildBridgeLevel(o, 'skyline'), { ground: ['road'] });
+export const buildBridgeDistrict = outward((o) => buildBridgeLevel(o, 'district'), { ground: ['road'] });
+export const buildBridgeStreet = outward((o) => buildBridgeLevel(o, 'street'), { ground: ['road'] });
+export const buildBridgeCloseup = outward((o) => buildBridgeLevel(o, 'closeup'), { ground: ['road'] });

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { buildAmazoniaStadium } from './amazonia-stadium-model.mjs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/6x/6xm/arena_amazonia/',
@@ -65,10 +66,10 @@ function build(out, detail) {
   };
   buildAmazoniaStadium(emit, detail, r);
 }
-export const buildAmazoniaSkyline = (o) => build(o, 0),
-  buildAmazoniaDistrict = (o) => build(o, 1),
-  buildAmazoniaStreet = (o) => build(o, 2),
-  buildAmazoniaCloseup = (o) => build(o, 3);
+export const buildAmazoniaSkyline = layered((o) => build(o, 0)),
+  buildAmazoniaDistrict = layered((o) => build(o, 1)),
+  buildAmazoniaStreet = layered((o) => build(o, 2)),
+  buildAmazoniaCloseup = layered((o) => build(o, 3));
 export const amazoniaStudy = {
   id: 'arena_amazonia',
   key: 'arena_amazonia',

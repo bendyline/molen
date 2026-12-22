@@ -1,4 +1,5 @@
 /** Whole, explicit browser representations; the detailed fabrication-like master is retained. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
   beam,
@@ -287,7 +288,7 @@ function build(out, level) {
   for (const x of pods) platform(o, x, level);
   supports(o, level);
 }
-export const buildHelixSkyline = (out) => build(out, 'skyline');
-export const buildHelixDistrict = (out) => build(out, 'district');
-export const buildHelixStreet = (out) => build(out, 'street');
-export const buildHelixCloseup = (out) => build(out, 'closeup');
+export const buildHelixSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });
+export const buildHelixDistrict = outward((out) => build(out, 'district'), { open: ['glass', 'mesh'], maxTriangles: 4000 });
+export const buildHelixStreet = outward((out) => build(out, 'street'), { open: ['glass', 'mesh'], maxTriangles: 16000 });
+export const buildHelixCloseup = outward((out) => build(out, 'closeup'), { open: ['glass', 'mesh'], maxTriangles: 64000 });

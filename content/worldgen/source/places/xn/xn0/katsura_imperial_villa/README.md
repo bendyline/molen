@@ -12,4 +12,4 @@ The main residence’s documented building sequence and overall perimeter are fi
 
 Only the main residence, Gepparō, Shōkintei and Omotemon are represented. Other tea houses, walls and garden structures are outside this model.
 
-Build: `node content/worldgen/source/places/xn/xn0/katsura_imperial_villa/models/generate-katsura-imperial-villa.mjs`. Add `--check` to verify exact regeneration. 7252 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn0/katsura_imperial_villa/models/generate-katsura-imperial-villa.mjs`. Add `--check` to verify exact regeneration. 8696 triangles; 6 materials; no embedded photographs.

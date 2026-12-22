@@ -14,6 +14,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { yserTower } from '../../../../../../../../packages/worldgen/scripts/yser-tower-model.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['concrete', 'metal', 'glass'];
 
 const map = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 function components(tier) {
@@ -715,12 +719,12 @@ function components(tier) {
 
   return { build, base, trunk, crown, carillon, cap, solid, letter, shaft };
 }
-export const yserStreet = (out) => components('street').build(out);
-export const yserDistrict = (out) => components('district').build(out);
+export const yserStreet = layered((out) => components('street').build(out), { over: LAYERS });
+export const yserDistrict = layered((out) => components('district').build(out), { over: LAYERS });
 export const yserComponents = components;
 
 /** Complete distant landmark; small roof/rail details aggregate without changing the plan. */
-export function yserSkyline(out) {
+export const yserSkyline = layered(function yserSkyline(out) {
   const target = out;
   out = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
@@ -1049,10 +1053,10 @@ export function yserSkyline(out) {
       );
     }
   }
-}
+}, { over: LAYERS });
 
 /** Preserve detailed near geometry, adding the reverse of its otherwise single-face banner. */
-export function yserCloseup(out) {
+export const yserCloseup = layered(function yserCloseup(out) {
   const wrapped = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
       method,
@@ -1068,4 +1072,4 @@ export function yserCloseup(out) {
     ]),
   );
   yserTower.build(wrapped);
-}
+}, { over: LAYERS });

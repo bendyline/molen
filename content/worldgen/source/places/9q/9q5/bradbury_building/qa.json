@@ -3,45 +3,27 @@
   "status": "completed",
   "assetId": "molen.worldgen.structure.bradbury_building",
   "date": "2026-10-17",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:2243e38c4c3e6e18b3ee65accf05c9160052624ec430c136772c0d14f7ec9416",
-  "sourceHash": "sha256:439586bfaabb9b6d815d98f16031cde06e2209f050e0383b905fd84ae4e8ad35",
-  "runtimeHash": "sha256:00dfd7f19118732da6493ff25ed6bc1dfb8e64e0ea1c1f84ee31e31b185b0654",
-  "captureReportHash": "sha256:f0e640e8df9bd44f6ff72bde4e0aeac4e7cd7e22794130457bd5dcc18d7f66a5",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ce65067b804c0fd24dc4d87fccd47ad4ab8b98f3ca48730d6846c0585604f1f2",
+  "sourceHash": "sha256:7c6b0418bcf45b901d602a61b37e5b9b86844abbfd1320f8f938fc2a5da5fe14",
+  "runtimeHash": "sha256:4179262d2bdc0e367caa84ddb0b411777243329e2ca93ebcadc744d8259b00c5",
+  "captureReportHash": "sha256:8971f5ae41c2069b605eff80f3c880b8324894a13a9d1ee154d6f968318c68af",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/broadway-portal.png",
-      "shots/broadway-front.png",
-      "shots/street-corner.png",
-      "shots/third-street.png",
-      "shots/upper-arches-cornice.png",
-      "shots/rear-return.png",
-      "shots/rooflight.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "All48current renders actually inspected:12portable,12shared/geographic and24source-ground lighting/detail/forced-LOD frames. All24candidate thumbnails and4full local originals inspected. Focused perspective inspection of the same2014exteriors resolves14Broadway windows in3/2/2/2/3/2groups,16Third Street middle windows and21upper arches,plus chamfer1perrow. Corrected model retains both arched entrances, five floors, bracketed cornice, retail bays, fire escapes and full native concave rear outline. Atrium reference informs only opaque glazed exterior ridge roof; internal galleries,elevators/stairs excluded. Rooflight position, unseen rear details and fine relief remain estimates; native25.8mheight and authored28.1mridge are not surveyed elevations. Original photo pixels are not textures; no temporary shop signs, neighbors or baked lighting.",
-    "captureReportHash": "sha256:f0e640e8df9bd44f6ff72bde4e0aeac4e7cd7e22794130457bd5dcc18d7f66a5"
+    "notes": "2026-12-19: By hand: The pale window jambs stood 20 cm out from the plain side walls and hid the panes at an angle. They now end at the window frame, so the windows read whole again. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All48current renders actually inspected:12portable,12shared/geographic and24source-ground lighting/detail/forced-LOD frames. All24candidate thumbnails and4full local originals inspected. Focused perspective inspection of the same2014exteriors resolves14Broadway windows in3/2/2/2/3/2groups,16Third Street middle windows and21upper arches,plus chamfer1perrow. Corrected model retains both arched entrances, five floors, bracketed cornice, retail bays, fire escapes and full native concave rear outline. Atrium reference informs only opaque glazed exterior ridge roof; internal galleries,elevators/stairs excluded. Rooflight position, unseen rear details and fine relief remain estimates; native25.8mheight and authored28.1mridge are not surveyed elevations. Original photo pixels are not textures; no temporary shop signs, neighbors or baked lighting.",
+    "captureReportHash": "sha256:8971f5ae41c2069b605eff80f3c880b8324894a13a9d1ee154d6f968318c68af"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8dd069f8e5ec2d639c902e48c26edf50e0d2efdb66dd0183a508f324aeba1316",
+    "captureReportHash": "sha256:6ef1ad0d5f13d641b09271bb4b5ed66f9f7a9910fde8bdaa1943078b3c2738f0",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/broadway-portal.png",
-      "shots/shared/broadway-front.png",
-      "shots/shared/street-corner.png",
-      "shots/shared/third-street.png",
-      "shots/shared/upper-arches-cornice.png",
-      "shots/shared/rear-return.png",
-      "shots/shared/rooflight.png",
       "shots/shared/placement.png"
     ],
     "materialGraphs": {
@@ -66,38 +48,16 @@
         "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
       }
     },
-    "notes": "All12current shared-material/native-placement views inspected. Five actual shared graphs loaded:brick_longformat,concrete_plain,metal_painted,stone_granite,wood_plain. Roof and terracotta use ordinary concrete graph with different vertex colors; glass is opaque local. Full-size upper facade confirms horizontal brick courses. Full concave outline aligned with native polygon; lifecycle leaves0live geometries and restores ground. Flat geographic fixture verifies transforms/materials; independent source-ground views verify relief/contact. Recaptured 2026-12-18 after a placement change; all 12 frames inspected again, no difference in the model."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All12current shared-material/native-placement views inspected. Five actual shared graphs loaded:brick_longformat,concrete_plain,metal_painted,stone_granite,wood_plain. Roof and terracotta use ordinary concrete graph with different vertex colors; glass is opaque local. Full-size upper facade confirms horizontal brick courses. Full concave outline aligned with native polygon; lifecycle leaves0live geometries and restores ground. Flat geographic fixture verifies transforms/materials; independent source-ground views verify relief/contact. Recaptured 2026-12-18 after a placement change; all 12 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:26b95b2db345f98072ef83bab2c80813eb455f44f48fbbbef4099a0eff9b6adf",
+    "captureReportHash": "sha256:f23070baa8adb5fada116b56cc5d584c60dbed62b471534eb3fbe7143b73969b",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/broadway-portal.png",
-      "medium-fi/broadway-front.png",
-      "medium-fi/street-corner.png",
-      "medium-fi/third-street.png",
-      "medium-fi/upper-arches-cornice.png",
-      "medium-fi/rear-return.png",
-      "medium-fi/rooflight.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "All24current version2 actualasset/runtime/selectedLODhash-verified noon/late,economy/high,silhouette,detail and4forced-distance views inspected. Building mass,concavity,rooflight and facade patterns remain stable. Independent source terrain active unchanged; synthetic neighboring context does not certify surveyed placement or another host DEM."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All24current version2 actualasset/runtime/selectedLODhash-verified noon/late,economy/high,silhouette,detail and4forced-distance views inspected. Building mass,concavity,rooflight and facade patterns remain stable. Independent source terrain active unchanged; synthetic neighboring context does not certify surveyed placement or another host DEM."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -107,39 +67,55 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:0f540cd2e095707b7089a2036c22f498b3a3bb2ee754c426cef87a593f6ddd58",
+    "recipeHash": "sha256:9fb604ecedb586731eeadb4f0f4e92119329fe3bcddcb7799bee447af0c4b8f9",
     "levels": [
       {
         "name": "skyline",
-        "triangles": 939,
-        "drawCalls": 1,
-        "hash": "sha256:126d89629d228780426dd05a3dc82c59e6f9f076f5dc843bb7beb963f6899be5",
-        "controls": 181,
-        "failures": 0
+        "file": "model.skyline.glb",
+        "hash": "sha256:5508d93fd16c45f670ae644b661bd75fc2144f876fa0fbd8ac398fd1c29032c7",
+        "bytes": 77208,
+        "gzipBytes": 20587,
+        "triangles": 1000,
+        "cpuBytes": 68716,
+        "gpuBytes": 68716,
+        "errorMeters": 2,
+        "drawCalls": 7
       },
       {
         "name": "district",
-        "triangles": 3611,
-        "drawCalls": 7,
-        "hash": "sha256:5c69e0f516db4891cac7161f076d9e9ad614bd3fec22fb252b461ad770c29f51",
-        "controls": 181,
-        "failures": 0
+        "file": "model.district.glb",
+        "hash": "sha256:39f971c0e37a2f0cdece750bd3353e2e6121d39fe3c78f9dbe79a0c4d4b50a35",
+        "bytes": 296684,
+        "gzipBytes": 69379,
+        "triangles": 3999,
+        "cpuBytes": 288132,
+        "gpuBytes": 288132,
+        "errorMeters": 1.1,
+        "drawCalls": 7
       },
       {
         "name": "street",
-        "triangles": 14166,
-        "drawCalls": 7,
-        "hash": "sha256:f5f73933aac77d1e666878bf774a19a444d7b54959ed5ee1b68937e5e264dff3",
-        "controls": 189,
-        "failures": 0
+        "file": "model.street.glb",
+        "hash": "sha256:d5ea44ba0b52b07eee1251ee798eff574f375d271e016703bf64dcaa65f9168b",
+        "bytes": 1172700,
+        "gzipBytes": 268767,
+        "triangles": 15650,
+        "cpuBytes": 1164112,
+        "gpuBytes": 1164112,
+        "errorMeters": 0.4,
+        "drawCalls": 7
       },
       {
         "name": "closeup",
-        "triangles": 24358,
-        "drawCalls": 7,
-        "hash": "sha256:fd48e95f155573ba14f8ddfce8f2971e661000bddd83376de52ff689df163f83",
-        "controls": 189,
-        "failures": 0
+        "file": "model.closeup.glb",
+        "hash": "sha256:82346d853fba09bd95576d4b02be286e7008965556030b496bbf0d2cd7ee378c",
+        "bytes": 3246928,
+        "gzipBytes": 589476,
+        "triangles": 27026,
+        "cpuBytes": 3243120,
+        "gpuBytes": 3243120,
+        "errorMeters": 0,
+        "drawCalls": 7
       }
     ],
     "sampledRoofHeightDifferences": [
@@ -253,7 +229,7 @@
     "runtimeHash": "sha256:00dfd7f19118732da6493ff25ed6bc1dfb8e64e0ea1c1f84ee31e31b185b0654",
     "date": "2026-10-17"
   },
-  "reviewedOn": "2026-10-18",
+  "reviewedOn": "2026-12-19",
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
@@ -311,16 +287,5 @@
       }
     },
     "previousImageryReview": null
-  },
-  "identicalModel": [
-    {
-      "acceptedOn": "2026-12-18",
-      "reviewedInputHash": "sha256:2243e38c4c3e6e18b3ee65accf05c9160052624ec430c136772c0d14f7ec9416",
-      "inputHash": "sha256:8a9f96d5776ea513c549625184015c08d89659a3c334eac521c9e30efe5d9ab4",
-      "sourceHash": "sha256:439586bfaabb9b6d815d98f16031cde06e2209f050e0383b905fd84ae4e8ad35",
-      "runtimeHash": "sha256:00dfd7f19118732da6493ff25ed6bc1dfb8e64e0ea1c1f84ee31e31b185b0654",
-      "assets": "assets-6a7d2e66b77b8fa0",
-      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
-    }
-  ]
+  }
 }

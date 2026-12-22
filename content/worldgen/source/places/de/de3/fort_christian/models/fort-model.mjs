@@ -8,6 +8,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -447,10 +448,10 @@ function build(out, _frame, lod = 3) {
   walls(out, lod);
   tower(out, lod);
 }
-export const fortSkyline = (out, frame) => build(out, frame, 0);
-export const fortDistrict = (out, frame) => build(out, frame, 1);
-export const fortStreet = (out, frame) => build(out, frame, 2);
-export const fortCloseup = (out, frame) => build(out, frame, 3);
+export const fortSkyline = outward((out, frame) => build(out, frame, 0), { maxTriangles: 1000 });
+export const fortDistrict = outward((out, frame) => build(out, frame, 1));
+export const fortStreet = outward((out, frame) => build(out, frame, 2));
+export const fortCloseup = outward((out, frame) => build(out, frame, 3));
 
 const recipe = 'fort-model.mjs';
 const camera = [52, 27, 53],
@@ -463,7 +464,7 @@ export const fortModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: outward(build),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

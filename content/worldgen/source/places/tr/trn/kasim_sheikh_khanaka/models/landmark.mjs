@@ -7,6 +7,7 @@ import {
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: surface('wall', 'brick_longformat', 0.96),
@@ -713,16 +714,16 @@ function build(out, lod) {
   drumAndDome(out, lod);
   attachedRange(out, lod);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+});
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+});
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
+});
 export const buildMaster = buildCloseup;

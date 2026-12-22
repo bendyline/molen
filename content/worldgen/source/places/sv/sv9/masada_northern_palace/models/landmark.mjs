@@ -9,6 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../palace-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   cliff: { slot: 'foundation', graph: 'stone_limestone_raw', roughness: 1 },
@@ -428,8 +429,8 @@ function build(out, stage) {
   lower(out, stage);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['cliff', 'earth'], grade: -34, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['cliff', 'earth'], grade: -34 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['cliff', 'earth'], grade: -34 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['cliff', 'earth'], grade: -34 });
 export const buildMaster = buildCloseup;

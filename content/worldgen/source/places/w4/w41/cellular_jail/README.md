@@ -20,4 +20,4 @@ LowerLODsgroupwingarchesandomitfinebars/vents/battlementswhilepreservingallthree
 
 Independent360m91x91/8281heightsand4rawsourceTerrariumtilesretainedunchanged. Fieldextendsintoverydeepcoastalwaterandcontainsurbanreturns; notsurveyedprisonfloorlevels. Allintrinsicfloor/footingsmodeldatumapproximate,flatQAgroundonly; currentlivehostthresholdcontactunverified. PreviewreplaceFootprint=false,nogradingorwholeparcelpad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cellular_jail`. Add `--check` to verify exact regeneration. 63130 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cellular_jail`. Add `--check` to verify exact regeneration. 63147 triangles; 6 materials; no embedded photographs.

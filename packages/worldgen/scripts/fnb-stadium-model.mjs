@@ -2,6 +2,7 @@
 import { beam } from './authored-structure-mesh.mjs';
 import { fnbPlan } from './fnb-stadium-plan.mjs';
 import { transformed } from './lighthouse-models.mjs';
+import { outward } from './outward-faces.mjs';
 import { curve, face, seatBand, soccerPitch } from './stadium-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
 
@@ -483,7 +484,7 @@ export const fnbStudy = {
   key: 'fnb_stadium',
   title: 'FNB Stadium',
   wikidataId: 'Q163521',
-  build: buildFnb,
+  build: outward(buildFnb),
   metricTriangleUv: true,
   smoothNormalSlots: ['trim'],
   previewCamera: { position: [220, 124, 245], lookAt: [0, 17, 0] },

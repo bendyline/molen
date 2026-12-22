@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL('../' + file, import.meta.url)));
 const requireGeometry = createRequire(
@@ -644,10 +645,10 @@ function build(out, level) {
   arcades(out, lod);
   court(out, lod);
 }
-export const skyline = (o) => build(o, 0);
-export const district = (o) => build(o, 1);
-export const street = (o) => build(o, 2);
-export const closeup = (o) => build(o, 3);
+export const skyline = layered((o) => build(o, 0));
+export const district = layered((o) => build(o, 1));
+export const street = layered((o) => build(o, 2));
+export const closeup = layered((o) => build(o, 3));
 
 const recipe = 'jamkaran-mosque-model.mjs';
 const camera = [373, 301, -526],

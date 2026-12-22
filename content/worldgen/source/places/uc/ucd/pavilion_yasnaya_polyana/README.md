@@ -16,7 +16,7 @@ Complete enclosed wooden pavilion exterior at Yasnaya Polyana: compact mapped re
 
 ## Model and axes
 
-1,474 triangles; 3,270 vertices; 6 material groups; 139,264 bytes. Native bounds: -2.982, -0.200, -3.080 to 3.053, 5.255, 3.202. Source hash: `sha256:4677adfc9f2f55f3a8ced46e831ee2cd997ebb539c2d0d5ab5ad5afc32092a6a`.
+1,604 triangles; 3,546 vertices; 6 material groups; 150,760 bytes. Native bounds: -2.982, -0.200, -3.080 to 3.053, 5.255, 3.202. Source hash: `sha256:e285460e0fd3c745579ce0c17a629fd1995274e10de53d4c371dfa752504f2bb`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -14,4 +14,4 @@ The unaltered elevation field fixes the east stair and footprint grade. The ston
 
 Carved jali, badges, balusters and finials use simplified original geometry. Written architectural records and the named outline establish the exterior; the historical photograph’s current record leaves its release unresolved.
 
-Build: `node content/worldgen/source/places/te/tek/aga_khan_palace/models/generate-aga-khan-palace.mjs`. Add `--check` to verify exact regeneration. 18083 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tek/aga_khan_palace/models/generate-aga-khan-palace.mjs`. Add `--check` to verify exact regeneration. 19939 triangles; 6 materials; no embedded photographs.

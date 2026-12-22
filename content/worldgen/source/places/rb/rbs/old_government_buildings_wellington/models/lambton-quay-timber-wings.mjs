@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   facade,
   fbox,
@@ -324,8 +325,8 @@ function build(out, detail) {
   porches(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, ground: ['roof'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, ground: ['roof'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3, ground: ['roof'], maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3, ground: ['roof'], maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

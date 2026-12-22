@@ -1,15 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.amsterdam_bijlmer_arena_station",
-  "inputHash": "sha256:f381f1b794f5433bd417e968b2d4ac6538a4121572003f889b0800cf7f4a400d",
-  "sourceHash": "sha256:77eb0a84e975f277de65f25b4edf9939b3af13dc3933c065467d94ded7e5ce01",
-  "runtimeHash": "sha256:ba51923c038017adbf6512812fb1ea3caf15ca11b552948daf90e5d74641aee7",
+  "inputHash": "sha256:10d882e6aeb1c9891ff57232b51d79f41db9dcb9b8c635411f337250a9ebda24",
+  "sourceHash": "sha256:0bd43b6db1ac329ab8eb225d3c10444d4e198baf77137db48a636e41240dbd58",
+  "runtimeHash": "sha256:91f8acb8c4cec3d8944745b01459275a46a3b09189363ffcf8152e9e3878a49d",
   "reviewGroundY": -0.58,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:6627a187c1b69d514f28a705bf3e86b5b94530b0cfa7d98d7aa9eaad7fdc3823",
   "footprintLabel": "Native full station platform and diagonal hall geometry; roof sections estimated",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:9215d506190f910a241f418dea49f3fe8ea048f92f4d42def7ac9274dda35ef3",
   "materialGraphs": {
@@ -29,7 +30,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:87f061398b8728e508d71a345cd600974e1faeb67e43fda7192736ff69a323ce",
+      "hash": "sha256:4640049054b7f581f2e107c24062c2a4c9c4bd1cf568271e2b9b92c9e5f5d149",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -45,24 +46,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -90,17 +91,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:a67f401afbeb012ac216787971617c5a007cf09a78de912225cd70bf58547f6a",
+      "hash": "sha256:c32255798f92ae29738fa2ca67cdb7960310b49ce51ac71654ed60b713d988dc",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -116,24 +136,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -161,17 +181,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:8f826ea501d424748dea35aedbff7055d6e94c443ec31be19052484275aa6f6e",
+      "hash": "sha256:08e58690ff75955684589f52a318aade21d98b64d9e0a6dcab1a87bb4e0ad9c8",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -187,24 +226,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -232,17 +271,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:1c0c5baf03521e21d280bb64e569d6a5f0cc3fef59c3720738fc1578a9f862a4",
+      "hash": "sha256:435adc6b79b8a0ee7055a1cc2122bb8e91bbef4e53dd907fa58cd56326bd0099",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -258,24 +316,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -303,17 +361,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/five-folded-ribbons-diagonal-cleft-eight-track-open-station.png",
-      "hash": "sha256:c160685d6ab4e465faad716edd6d21c12dfba04f176ca5a47db0d8315efb0800",
+      "hash": "sha256:c110a4d9d7c135985812076ef2687564e6764c43ea699fc9c52564cfbe1a31e2",
       "camera": {
         "name": "five-folded-ribbons-diagonal-cleft-eight-track-open-station",
         "position": [
@@ -339,24 +416,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -384,17 +461,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/open-concourse-viaduct-piers-and-stair-escalator-banks.png",
-      "hash": "sha256:4696e3c1d0c1b6e6f59f0db3c842ef604ed392d8870657d97eb36c9db156c79c",
+      "hash": "sha256:5932e5b8505ffeeddd7c474da889152db8536fe306331ea4986cbfc56d9a031a",
       "camera": {
         "name": "open-concourse-viaduct-piers-and-stair-escalator-banks",
         "position": [
@@ -419,24 +515,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -464,17 +560,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/timber-soffits-steel-ribs-glass-strips-and-platforms.png",
-      "hash": "sha256:4090cab41c4d986df5871e473b5b6b79deaecce17768fa9dab1e4830c05c2b91",
+      "hash": "sha256:6e54c5fedb2b8cee92785073f21cd2256a9e52e2a482d454f2135867f60fbe63",
       "camera": {
         "name": "timber-soffits-steel-ribs-glass-strips-and-platforms",
         "position": [
@@ -499,24 +614,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -544,17 +659,36 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:31d4adc0da634a2e298c7cb5722bdbc22a9f06077b366bb438a53932e44e274b",
+      "hash": "sha256:d6a5a74b3d14cc5521da3ba970eeec56a98a61cfe044bfd0dfd50d52e2d5d906",
       "camera": {
         "name": "placement",
         "placement": true
@@ -570,24 +704,24 @@
         ],
         "heading": 0.5267165265019327,
         "meshes": 6,
-        "triangles": 36784,
+        "triangles": 36938,
         "bounds": {
           "min": [
-            -147.28283140185366,
+            -142.66452494434677,
             -0.4000000059604645,
-            -206.6553813257055
+            -182.02972423404407
           ],
           "max": [
-            146.82567876860884,
+            135.0445084390518,
             25.520925521850586,
-            207.01096099087147
+            189.42182531451203
           ]
         },
         "reviewGroundY": -0.58,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "0369952d-96bb-45d7-8129-b5270f81b814",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "45bab9cc-fccd-481c-83a5-7664f5b50642",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "136d6a32-d02e-4518-b3f9-5a6fde42434d"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "c45bbd71-fdc6-42d3-8188-3bff9bd7a8ac",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "154e86d2-870d-4d69-878c-f6a1a625a8dc",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fd6afce-9014-495d-aa5b-4db7a37e71a1"
         },
         "loads": [
           "molen.worldgen.structure.amsterdam_bijlmer_arena_station"
@@ -615,12 +749,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_sliding": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 8,
-        "renderedTriangles": 36786
+        "renderedTriangles": 36940
       }
     }
   ],

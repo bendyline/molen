@@ -4,6 +4,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'stone_limestone', slot: 'wall', roughness: 0.89, metallic: 0 },
@@ -223,12 +224,21 @@ function palace(out, detail) {
   }
 }
 
-export function buildMaster(out) {
-  palace(out, 2);
-}
-export function buildDistrict(out) {
-  palace(out, 1);
-}
-export function buildSkyline(out) {
-  palace(out, 0);
-}
+export const buildMaster = layered(
+  function buildMaster(out) {
+    palace(out, 2);
+  },
+  { grade: 0 },
+);
+export const buildDistrict = layered(
+  function buildDistrict(out) {
+    palace(out, 1);
+  },
+  { grade: 0 },
+);
+export const buildSkyline = layered(
+  function buildSkyline(out) {
+    palace(out, 0);
+  },
+  { grade: 0 },
+);

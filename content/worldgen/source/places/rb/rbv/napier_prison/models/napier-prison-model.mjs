@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -576,7 +577,8 @@ const roofTriangles = Array.from({ length: capMesh.indices.length / 3 }, (_, i) 
     capMesh.positions[j * 3 + 2],
   ]),
 );
-const eaveRuns = [7.4, -18.7, 2.45];
+// Two ridges, the foot of the southern one, and the service range.
+const eaveRuns = [7.4, -18.7, -12.3, 2.45];
 const ridgeRuns = [-29.05, -25.1];
 
 function splitAt(ring, axis, value, sign) {
@@ -637,11 +639,33 @@ function wings(out, lod) {
     const ground = (u) => Math.min(grade(f.map(u)) - 0.22, eave(f.map(u)) - 2);
     const plinth = (u) => ground(u) + 0.54;
     const count = Math.ceil(f.width / (lod ? 1.65 : 5.8));
-    for (let j = 0; j < count; j++) {
-      const u = (j * f.width) / count,
-        v = ((j + 1) * f.width) / count;
-      const roofA = profile(f.map(u)),
-        roofB = profile(f.map(v));
+    // The roof is cut along its ridges and runs straight between the cuts; the wall ends at that
+    // edge, not at the curve the cuts were taken from.
+    const cuts = [0, f.width];
+    for (const [axis, runs] of [
+      [0, ridgeRuns],
+      [1, eaveRuns],
+    ])
+      for (const value of runs) {
+        const t = (value - a[axis]) / (b[axis] - a[axis]);
+        if (t > 0.0001 && t < 0.9999) cuts.push(t * f.width);
+      }
+    cuts.sort((p, q) => p - q);
+    const roofEdge = (u) => {
+      const k = Math.max(1, cuts.findIndex((cut, n) => n > 0 && u <= cut + 1e-9));
+      const [p, q] = [cuts[k - 1], cuts[k]];
+      const [low, high] = [profile(f.map(p)), profile(f.map(q))];
+      return low + ((high - low) * (u - p)) / (q - p);
+    };
+    const stations = Array.from({ length: count - 1 }, (_, j) => ((j + 1) * f.width) / count)
+      .filter((u) => cuts.every((cut) => Math.abs(cut - u) > 0.05))
+      .concat(cuts)
+      .sort((p, q) => p - q);
+    for (let j = 1; j < stations.length; j++) {
+      const u = stations[j - 1],
+        v = stations[j];
+      const roofA = roofEdge(u),
+        roofB = roofEdge(v);
       panel(
         out,
         f,
@@ -719,10 +743,10 @@ function build(out, lod) {
   roof(out);
 }
 
-export const napierSkyline = (out) => build(out, 0);
-export const napierDistrict = (out) => build(out, 1);
-export const napierStreet = (out) => build(out, 2);
-export const napierCloseup = (out) => build(out, 3);
+export const napierSkyline = outward((out) => build(out, 0), { grade: -8, maxTriangles: 1000 });
+export const napierDistrict = outward((out) => build(out, 1), { grade: -8 });
+export const napierStreet = outward((out) => build(out, 2), { grade: -8 });
+export const napierCloseup = outward((out) => build(out, 3), { grade: -8 });
 
 const recipe = 'napier-prison-model.mjs';
 const camera = [47, 49, 73];

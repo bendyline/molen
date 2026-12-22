@@ -24,6 +24,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs vic
 
 - Carved saints, heraldic roses and portcullises are original polygonal relief and figures, not casts of named artworks or transcribed royal inscriptions. The visible facade divisions, lanterns and crown follow the restoration architect’s photographs.
 - The permanent exterior is modeled without temporary 2025–2031 repair scaffolding. The Union flag represents an ordinary non-sovereign-present state; flag motion and archive interiors are outside this static exterior asset.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

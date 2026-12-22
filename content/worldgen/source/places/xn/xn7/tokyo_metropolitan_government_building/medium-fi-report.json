@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-    "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e"
+    "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c"
   },
-  "sourceHash": "sha256:8941b033f875e3f2b09cd69fea438b9155fdf41283425d97051a2e0feaff3a57",
-  "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:5276ebdbc27cfdffc2a083b34a6168a2b96a4f69d97a0afc687e97a25c2ada14",
+  "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
-      "bytes": 59504,
-      "gzipBytes": 16779,
-      "triangles": 778,
-      "cpuBytes": 54564,
-      "gpuBytes": 54564,
+      "hash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
+      "bytes": 76144,
+      "gzipBytes": 22185,
+      "triangles": 1000,
+      "cpuBytes": 71196,
+      "gpuBytes": 71196,
       "errorMeters": 1.89,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
-      "bytes": 301376,
-      "gzipBytes": 71296,
-      "triangles": 3882,
-      "cpuBytes": 295164,
-      "gpuBytes": 295164,
+      "hash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
+      "bytes": 309040,
+      "gzipBytes": 75314,
+      "triangles": 4000,
+      "cpuBytes": 302824,
+      "gpuBytes": 302824,
       "errorMeters": 0.84,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d4de0e9cb17a63150ce3b0705f9255440e7a5f21bc0d5043751d6d00e550f9f4",
-      "bytes": 1027096,
-      "gzipBytes": 206700,
-      "triangles": 13160,
-      "cpuBytes": 1020864,
-      "gpuBytes": 1020864,
+      "hash": "sha256:c19785463e4af99008c2d365488a702f63091e88728e917fd49cdf90ecf5b347",
+      "bytes": 1094032,
+      "gzipBytes": 221880,
+      "triangles": 14091,
+      "cpuBytes": 1087796,
+      "gpuBytes": 1087796,
       "errorMeters": 0.34,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
-      "bytes": 1751264,
-      "gzipBytes": 354077,
-      "triangles": 22444,
-      "cpuBytes": 1745016,
-      "gpuBytes": 1745016,
+      "hash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
+      "bytes": 1818200,
+      "gzipBytes": 368983,
+      "triangles": 23375,
+      "cpuBytes": 1811948,
+      "gpuBytes": 1811948,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:879b2ba042aedfa4c7b3ed1f433c1c75e0725dba690283b5b2b44bf7aec777df",
+      "hash": "sha256:22037f4377b299667dc8b46225b324850bcdb33a1ef740cceedafd5980d23f0b",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d24fc0a8b8b24b19e525db5a42f73804d876e359cc6c81b53e060e727368d453",
+      "hash": "sha256:3d57ef5af83b64ca88d2c43a347709c707e4dbdb33e025c912b92786bfc7b943",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:33f57ed91f014e1a2b6b61bd6c2ed73a1321b5883c633c57eb1a93ef6bf0face",
+      "hash": "sha256:eb618d56a0a7719433c5d2039ed6335cc96c20792ad4c70fc43dc4b22ef442c5",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fa73ea7766d44ce647acf276b25bd660721f01bb124497fd9560e7f4100d28d3",
+      "hash": "sha256:5c8543295f644b5482974e1b631a1a880a2ae0c39c6e963ca697c6ae80ddfe6a",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2101c62b97b6540cc759da9cd4f29a9a2f3efd0521bdda92a36a8718011c8037",
+      "hash": "sha256:fc91502777f6980790d7087313fc93dff079db2b0be8bf552ad2152ad0e0941d",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c86fb1f6fc15c10e51fe22bf1ef3c5e7c4eee32abeb627a8026339a67bcff280",
+      "hash": "sha256:858c46bec4c3d74fd27ce5c378fb9a0b0e489517397528ccba74a410d80c1eab",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4a335878609b5b13e8c5d5738834bc633aaee75149f5e68c6b11905cb7bc8e70",
+      "hash": "sha256:6261f4518712b8c0f8b95c2c6734231165ec0d77952e9d36d0e9dbfdc7490983",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b700601a9d0185732d56d085738c3eff137c4d234d2379388071aec278244f36",
+      "hash": "sha256:c4687a3ae99167c06c75953dce52de7064583fdeb6190b60a73b2736a00dcd5d",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:81e20fe0c9c9b007ef89f599075b6d5074abdbd1ce444c4f3828c1ce77ea4a69",
+      "hash": "sha256:dd54f895a4aa86f9d61c1a812b2323bc858dffa8a083b30927f540108b66d7ba",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c12bf76091e5fd568aaf3725ae1b70d8e5802213f3d9e2652a61f39be01887d1",
+      "hash": "sha256:1c46bd4bf41e583d94b024e2420778748caa5bdf7c3fca1984bb0560b409b9ed",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:99f3bc1a4034267d0f870ee70c28ae50afec035f4978db84d83048c28da69f4c",
+      "hash": "sha256:cc431f3665c07691116719119b1edfabf5d952fead571112f6be4d717cd958d2",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3e38a9ade37923cdac16fca0db90482b5ba7b0b9472e9fde19b7041ad95df460",
+      "hash": "sha256:38be2f6289b5b8c69347d78ee11a047ad45a25f218af7e5939d439b092b13a00",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:32f7e66c0553c8fc72e3b19e2ee38debe393da6a5bd8f7290d508f1df69697d7",
+      "hash": "sha256:10cbdcb6f4f93fdbe6d1031e438eac837fc52de86542b74c3387fe7dd1b2403d",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33548,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-towers-from-the-civic-plaza.png",
-      "hash": "sha256:b217dc47053a95ee92beab175495979a6aa0ccf01c9cfe01f385c0c654ea57fd",
+      "hash": "sha256:0ab2597dac9144b841ef58f81c86e0a4be29c47102fec52e405963292474b5b9",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stone-entrance-and-window-grid.png",
-      "hash": "sha256:0a4e022d90c1466c6dbad3d14ae2b7511a8bc9448217cdf9780a71a74a74a662",
+      "hash": "sha256:2e5b777f0831fd081e88620c6b98c7f9b06a018a4a76715aa086fde356b2877e",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 61254,
+        "triangles": 62162,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-crowns-and-mechanical-frames.png",
-      "hash": "sha256:ef619952e5532753215541727cb1fdfb61848ea983088c85ca3b47332f8d2bec",
+      "hash": "sha256:8d8d0d0ffe2f3ac4fe6edee4be5a3487bdfc6cdd600e5245974473c563e5a66a",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 61330,
+        "triangles": 62149,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-towers-and-rear-setbacks.png",
-      "hash": "sha256:3944a200898f0adaa3f260d38707809a62ea235f746747b5e6533a3378133f0e",
+      "hash": "sha256:c427c05dd6480b250203e3875f7a265cc487da793cf5a7062829f3b828ee3c6d",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tocho-skyline.png",
-      "hash": "sha256:86b3a66c4767ca3f630473b9f29810d92b607282f0e8131423bcde7a064186aa",
+      "hash": "sha256:c042e4f86755cd803a3f9707c6161bf7d1cc4f1f32bbd012cafeb59a9b95142a",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tocho-district.png",
-      "hash": "sha256:8dadeae9d3685394708489a68bd3b599b63cccfd50c80ab330df6dc144f889a3",
+      "hash": "sha256:3e08185320e7154801039b3bd1f60884c77fe82c9255af6c097244582c301e23",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tocho-street.png",
-      "hash": "sha256:8c0395f2b66dadef0f635455ec4efdabef142a83491a40eec28f3f624b1434c5",
+      "hash": "sha256:6505ca849efe2ea11f4debd0bba98713bc1009ce38703ebe39fa98b388ee5ba6",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:d4de0e9cb17a63150ce3b0705f9255440e7a5f21bc0d5043751d6d00e550f9f4",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:c19785463e4af99008c2d365488a702f63091e88728e917fd49cdf90ecf5b347",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52170,
+        "triangles": 53101,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tocho-closeup.png",
-      "hash": "sha256:b217dc47053a95ee92beab175495979a6aa0ccf01c9cfe01f385c0c654ea57fd",
+      "hash": "sha256:0ab2597dac9144b841ef58f81c86e0a4be29c47102fec52e405963292474b5b9",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:60bdf1d46908febf5cf4b668e43978ee1aa3f8abf294b244e4200d9fbcca4bda",
+      "hash": "sha256:f3b815c4eb0c003738f470363cb56dbe47116a44e0f6c06a237c96951e5baac3",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ef6890345e2f218338f1223f621bde33540f4eeedbb854eeab88185ccd12abc3",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:aa6d7d58694c3198676af4641e1233ae217fe7b83847afa845e57422f01c5b80",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39788,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c86fb1f6fc15c10e51fe22bf1ef3c5e7c4eee32abeb627a8026339a67bcff280",
+      "hash": "sha256:858c46bec4c3d74fd27ce5c378fb9a0b0e489517397528ccba74a410d80c1eab",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:066adccca0534c69bdf4917272e9130a40978531a305ebad9e3d64d5cea2ec5a",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:738f72163cefe391b5d5ac28467d5bb023fbd846347c6729de38b4ecca4e0e6a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42892,
+        "triangles": 43010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a1c64a814f831f1a72b7ff5fa09c15963c8530f2c738e037d78a0e238ae713f1",
+      "hash": "sha256:0884cbb4532a968aca589094600c861fab57e807029267621b36cd39342edd46",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:d4de0e9cb17a63150ce3b0705f9255440e7a5f21bc0d5043751d6d00e550f9f4",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:c19785463e4af99008c2d365488a702f63091e88728e917fd49cdf90ecf5b347",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52170,
+        "triangles": 53101,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cc0c22c37ba6c50ad4c71b00f85089cd6c75e5ed76c9d462c1ba399ac2e169d2",
+      "hash": "sha256:69c97fa00947028522ada4e0621c84071357cde7cf2b2319733e7e99644c4465",
       "state": {
         "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
-        "runtimeHash": "sha256:75c29932f626bec08f2d989eab59c0e7434f51ce7b8b6f1f875c2c890651d87e",
-        "lodHash": "sha256:ce278117061ce646f0b03399c147be654718383926b85158fae48da691c6b835",
+        "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+        "lodHash": "sha256:d7e7ba7bf60f985439bc63e740d11b0b2cf4210a3b6563d1264cb71289364090",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 61454,
+        "triangles": 62385,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/terrain-gsi-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.29,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

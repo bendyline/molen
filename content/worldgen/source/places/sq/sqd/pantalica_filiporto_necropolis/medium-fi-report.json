@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:794be8ac83250cd64a17103a3fbcafd7a378b67cd0c814c29ad30f7b2a76ce11",
   "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f645b611a5eb4028bd9c45be410a2f2009306cd66bc5352454447a40028b6dcd",
+      "hash": "sha256:1ed61c87084eacefcb76afeb3905a895f83a49e593604b40325835841b15a028",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:24511bbbdcde993e8c90fc290aafff094e58f042671de1d44df45b217d853956",
+      "hash": "sha256:1250a6605caa8dbea30f510ae7a3542e1848657e898f9a061e415f026bf429d1",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2615ae612f785981d735e4209da94e11d21ada70bede9be7de27d93e4a4ad7ca",
+      "hash": "sha256:e24d31cce6a6fe869aff05c011ba8e217bb7a27182f55227c27e564dbe262bb1",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7bdb21888282027f4c61172657fb73ee84b25680baebd61f715563f34fb5b7cf",
+      "hash": "sha256:559004f3ab6301d56a690ebbae0c5cccfa7f2ddf7298f6224cdca828168f21ab",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2b4b9e750af4c3728bf796cfd8c545e9ad06287caf65375dad8b4c763f24e168",
+      "hash": "sha256:50026aac0d35a2dae0e0c67e05db7f1a00e46b480c76d4f6d4f8c1d2a807cc4a",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14557,
+        "triangles": 14546,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6ecb944fbba74835765ba61a63bd7d47cd58089fd4f4f2453398fec822801ee2",
+      "hash": "sha256:6d65e1a3bbe7ef8cadb9179214c87d0c28c8ae55fc62f38416b9b3f0e1a50eac",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14557,
+        "triangles": 14546,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d30c40fd2245d994bbc8774929aac78549acee8f3c215825988efda3ed98d69b",
+      "hash": "sha256:4235873269cda932f6fd2dd51dd629f7288dc806bee2add9006d8bf1ff2a104c",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14557,
+        "triangles": 14546,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fda85c441f4b25b83b41fc8a1e2771d8365d5c4c1aec2ff224da2313c31e4ce5",
+      "hash": "sha256:a2c0b5d09455a1686272600929d9b9388a12865251f0d5f55589d4c772ad6864",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14557,
+        "triangles": 14546,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:36827ae94257c8d8d006d9a3e32d37fe9e750b5702edaa4f367d122d570d5768",
+      "hash": "sha256:e2c9f9bf383e9c62b0dbad30561b619432a75eb09a94e2315ccc44537acd4964",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14365,
+        "triangles": 14354,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:eb532ba8c02a6065a293cefb24665b6fa495caad1ea76c5f08e70b2e6648d29c",
+      "hash": "sha256:13143e165a369687343828c9d39a3fa52e217de0facca5144d8aa7516945227e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14365,
+        "triangles": 14354,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4fb74bfab6b987d1530347101424bb9cb33ea09f85fa41cdd98e7d3a12b8f5fd",
+      "hash": "sha256:151c85fa19ac573d85ff0191cc91d098c8b17eddd16a22e75b263ba2f66fdc7e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14365,
+        "triangles": 14354,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:53a0b6fd7c03be40ba084acf5700bade0d50632c69c5af6c7d47a2e9a90f5a62",
+      "hash": "sha256:ed05afbae0fa129ac01225b278eeb69599736931fa192d19d967bb11a3804591",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14365,
+        "triangles": 14354,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:96d90de7e8674de49959be1240855305065f390a60504b137b3a451df659c80d",
+      "hash": "sha256:500da6a44e57a2a8957aeb9aadda4b8303550ea155746db53d1515833913b9db",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8125,
+        "triangles": 8114,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/rock-ledge-in-context.png",
-      "hash": "sha256:072cb854e6769bce88179203f7cb42574596ef72ebb47e1879ac12505ff63a26",
+      "hash": "sha256:5cbb855e1475858d91ed4857d5b5bfb49b295314cbd2024120c1732f76eb921a",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/accessible-limestone-face.png",
-      "hash": "sha256:01b65f4222722460691dac89c8e5e214447bad789873c4ec812b4d3f09fb83f2",
+      "hash": "sha256:ea2b7bd34c0740a3113e5a4c8412217b188f57a851ca7b859cde9186b3be5d1e",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/slope-and-upper-bench.png",
-      "hash": "sha256:6c02f9a9bdbcfa55af8fc60204ad771198808ebe9f9b99a3baabe508f0a1fa9f",
+      "hash": "sha256:569c18e241dce45b8ca9ddd3799d3a3d5b2dede5ce20103daffccebfba5a0080",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:33b9a7b734a3bef08ef141d69ff51107e55f1ff4123979261d7811c111adbf78",
+      "hash": "sha256:6b888ac53618dbed9b0c92728ff4594b7bbff456dc0290baf8f70ac3d85fa040",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14365,
+        "triangles": 14354,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6ecb944fbba74835765ba61a63bd7d47cd58089fd4f4f2453398fec822801ee2",
+      "hash": "sha256:6d65e1a3bbe7ef8cadb9179214c87d0c28c8ae55fc62f38416b9b3f0e1a50eac",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14557,
+        "triangles": 14546,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a2da2c3060825321c5f6b4fb4e8807e4446ce387b0930fb37b8e389aeef8c2f7",
+      "hash": "sha256:6504f64f27999ba60a346761762a16cb27507f8865bdbee3555a24aafc5fbb6c",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:159a0ac27a3fd0330a93a0595a4b50d6adfc4a053c6b95167f3188541d4edf51",
+      "hash": "sha256:22d4f834d26f2039e778a9d653219a132953807a1c7b1857d2a5b285c3a9158f",
       "state": {
         "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
         "runtimeHash": "sha256:00ca08cbb3d87c57c6dd17c7176284f17e3d3a4f206dce1c661f05007b979f6d",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14591,
+        "triangles": 14580,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/pantalica_filiporto_necropolis/terrain-review.terrain.json",

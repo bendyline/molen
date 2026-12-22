@@ -6,6 +6,7 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from './site-controls.json' with { type: 'json' };
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.83, metallic: 0 },
@@ -201,7 +202,7 @@ function build(out, level) {
       block(out, 'frame', [x, 0.06, 3.04], [x + 0.045, 2.36, 3.13], dark);
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildStreet = (out) => build(out, 'street');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildStreet = outward((out) => build(out, 'street'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

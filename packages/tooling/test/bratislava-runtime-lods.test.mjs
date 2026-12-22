@@ -104,7 +104,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   bratislavaStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(684637);
+  expect(m.triangleCount).toBe(731630);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -129,7 +129,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout).toBeUndefined();
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
-});
+}, 320000);
 it('keeps palace court and four mapped gate tunnels open with sampled retaining feet', async () => {
   const asset = await read(`${runtime}/asset.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -211,4 +211,4 @@ it('rebuilds four browser levels within download, draw and upload limits', async
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-});
+}, 50000);

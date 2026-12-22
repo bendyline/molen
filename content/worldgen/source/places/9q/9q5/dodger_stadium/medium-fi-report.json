@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.dodger_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dodger_stadium",
-    "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0"
+    "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc"
   },
-  "sourceHash": "sha256:8d4663f8afe891e1a231ab106a47aaebaf1f588c36252c85f6d5ab223aafa615",
-  "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:d1a12b87c860860a6d85e4b9393b322d26ce786cb92f839a27273eea5b2876ab",
+  "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
-      "bytes": 83200,
-      "gzipBytes": 28257,
-      "triangles": 976,
-      "cpuBytes": 77136,
-      "gpuBytes": 77136,
+      "hash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
+      "bytes": 88180,
+      "gzipBytes": 30074,
+      "triangles": 1000,
+      "cpuBytes": 82112,
+      "gpuBytes": 82112,
       "errorMeters": 8.3,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
-      "bytes": 331868,
-      "gzipBytes": 106622,
-      "triangles": 3670,
-      "cpuBytes": 324564,
-      "gpuBytes": 324564,
+      "hash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
+      "bytes": 373348,
+      "gzipBytes": 122607,
+      "triangles": 4000,
+      "cpuBytes": 366044,
+      "gpuBytes": 366044,
       "errorMeters": 3.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2a42df3868c279f7b98d0c6f6c060b6aee5cf5558a2c3e107425bbbd825ebd85",
-      "bytes": 1146736,
-      "gzipBytes": 379007,
-      "triangles": 12454,
-      "cpuBytes": 1139388,
-      "gpuBytes": 1139388,
+      "hash": "sha256:d4b8f3b97f067fd38d475e997e19e64c7af2917f3cd1299241c31a45aafa9d67",
+      "bytes": 1522484,
+      "gzipBytes": 548475,
+      "triangles": 16000,
+      "cpuBytes": 1515124,
+      "gpuBytes": 1515124,
       "errorMeters": 1.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
-      "bytes": 3501476,
-      "gzipBytes": 1233217,
-      "triangles": 36722,
-      "cpuBytes": 3494100,
-      "gpuBytes": 3494100,
+      "hash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
+      "bytes": 5548924,
+      "gzipBytes": 2006636,
+      "triangles": 57219,
+      "cpuBytes": 5541540,
+      "gpuBytes": 5541540,
       "errorMeters": 0.4,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8067b4fa5d41fc69e07c2997646052e98c1f1bd52aad32b9ed49664f7e4edf22",
+      "hash": "sha256:a6b5ea2dd1b23a7b2378e963b3d2d26c910ec84aaf14eb6556a0f3a9f840cfcc",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8be90bd15c671ebd2fb5ee3c44397d122b6ecf48308097e4a7c3cdff28ed9a28",
+      "hash": "sha256:9ffae2cfb4091f48467ebce493378b745ab532b0082da8b08cda1ab1f9ddb492",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bb7e47ffb090d79f52d53f5f29587f96dc4738a240f76a73b5be6a812b88366c",
+      "hash": "sha256:ed995413bfcfdfeac8343fef18b3cf589b998af30176f0bdfc19a8d2eae9ea42",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:811b060eece6fad0ceb887eb23c32b7774704573c6c55dfcbbd92da6c6cd53a4",
+      "hash": "sha256:6033d42179ae9d72455a4375d8ebbbc84087b8a1938c83432698e6141ffe81a4",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9e761d1c65b1a2cd617fb03eba832a1a93eadd9050e9070af83d8807057964a0",
+      "hash": "sha256:53ce0fa810ca581b25e71cbf0ba3b843abaf45f5741dfa785134be42c566b2fe",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8a1a1320255be9654587f0ea7befb1e1ac3c848db88adb79527ecae1597d2cdb",
+      "hash": "sha256:b1c7166255051c7dd74342a14aaa59da77ac6d76a211993197dc4003b42793e9",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a2747483fb44486455924d727e9531d0e66e23027af2ea761ba4cdf810ecb313",
+      "hash": "sha256:684a2192be4141a1f79b77b5f4e6669ea6a2d90e8d78089782c06623e100d48c",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:aee66501d31adfdb9a489d196a52f0640f444d1145b5f5bba12fe7982b4bc6c4",
+      "hash": "sha256:f09d2768d61574948cf390dc00780abf2f12860a3306e6706e7c933e7cd6ce40",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fdac17435e057641a6590a87ca0b451886e76fb4086f4e6e01766613e3a81047",
+      "hash": "sha256:a18ccf233a16c2fd589929ec55673ea44511c0854bd621d56ec2396202d66d41",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0cad537f59d0e9535cee22772212abd2709a625b4bf00c717529c9c5322ba77a",
+      "hash": "sha256:700dbcb8e7e6cbb481bf4e73e301f16484979777d18560b373443434894f2478",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3eed88d0a5c7c823e30e7905eecb58b3b1e70fd3b4a4b46918188356b385e132",
+      "hash": "sha256:5977b8f915000482f5ae58b8f186dd29ba1875ed5d14c971c700ce93bd2374e4",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7085bf8b2bdf5042e48e3642dba9babebc0bc117430721ff8a235b356a9d65ae",
+      "hash": "sha256:247f7cac2249bb618da0ea222ea28c364dfdc2236868f22509ef5b82535afbaf",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:056e9ac638d47dfb492506832eb00d0b454cde34ae70acd8db1a125680d1d821",
+      "hash": "sha256:9619f882dae6e896c9cf67b640d86056ef4a060907bc9b4ad2d2d42f9a7504a8",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 132050,
+        "triangles": 132074,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/from-home-plate-to-center-field.png",
-      "hash": "sha256:46d62528f313758e2ac475b44d9759b31b53fe50d346354fd5a6a18583474935",
+      "hash": "sha256:8bcd754234c1e569ec2b400c392c02374fbe5662c34324b2ad7c3628e256c7b0",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/outfield-pavilions-and-scoreboards.png",
-      "hash": "sha256:39f7611e5062a32f1a65b80df0c080f1b1d2e5930062ce2f8c1d2f1d30813c7a",
+      "hash": "sha256:e0e21133fffd1319f581822823aff92b42a45118daed8768519286f51278c1ba",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/grandstands-from-the-west-lot.png",
-      "hash": "sha256:22d02090d8457ebadd8497613439d4013925156563be62e2779c052136775e5c",
+      "hash": "sha256:490a190b7a70915c045f7de06454ec38de3054ef09653edf68a82859b44c3d56",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-bowl-from-right-field.png",
-      "hash": "sha256:7c69f57536ede8d44f3cd2c2c42f24749ec006ec83185bec5af7c717d45cf711",
+      "hash": "sha256:6ac061d9cfaff5deff580cc4a4ab7199a74c082adcc73ae0bfd99a02afb5ea87",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dodger-stadium-skyline.png",
-      "hash": "sha256:b030c170ab83a7cbe4f4814811ef0af3e8b2daf017b35fa84a9e59ec38c00d9b",
+      "hash": "sha256:3cf12671bc485e0d47fd157cbcbb23b2b399d669179f0f7d8d795292e3feb3fd",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dodger-stadium-district.png",
-      "hash": "sha256:99fb18eec25ab9dc5abaf6dbb872b03802265734eb53a9df0728917e25a65e00",
+      "hash": "sha256:29755f1653774eafde50c1fafaa5464655ceb00f7fea237a921c8a77970fd969",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dodger-stadium-street.png",
-      "hash": "sha256:82e90e1be5a4399947a5fcc4632889eaa6f9cf77aa0ac36507a3fc6f2f56d8c7",
+      "hash": "sha256:28b33e96e40d61e6b2d5a6bfe00cc4c783de512b66a9bdffcc69957df6c29f9b",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:2a42df3868c279f7b98d0c6f6c060b6aee5cf5558a2c3e107425bbbd825ebd85",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:d4b8f3b97f067fd38d475e997e19e64c7af2917f3cd1299241c31a45aafa9d67",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 149768,
+        "triangles": 153314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dodger-stadium-closeup.png",
-      "hash": "sha256:52a10f4627f5b2b4ca17818800635dbad3299bad66a507a57509f71560b4c68d",
+      "hash": "sha256:c614fbf664a6c991c3d9b7f4d84a9ea6a0e3d3e45c5d8993a3d0a0365b11c4fd",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a09cf1d75d4fcfcd6202c38aae9c36486ca55315d60c68a3d032f611c5f95c1f",
+      "hash": "sha256:0900fd6e2c58c54954cd71ea6f71fee9d214802a59b22bc6b80687fee05c74df",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:d197d58285fb3cbc2a06f5686dfd861c8b1b4c5bbb657e4f946ca08a6fb96ea6",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:cfb5d610601255111aa45d47f0d0b6a10d7b308bb1db6f5e044a06c060a48364",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138290,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8a1a1320255be9654587f0ea7befb1e1ac3c848db88adb79527ecae1597d2cdb",
+      "hash": "sha256:b1c7166255051c7dd74342a14aaa59da77ac6d76a211993197dc4003b42793e9",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:7a41eaf7f81bc44e05b7ecb8e91325d1502ae66b0020f7387ee01f4462832a0b",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:1166cb28723e40c1eb73a5b6b5068dfbbc07609c4bbb6ccebb0ec7b8321e817f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 140984,
+        "triangles": 141314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:da027ad37a5c655f115c1a035f087a9990a3fc361c9a90aa963f3f3ddc7d0ff0",
+      "hash": "sha256:88f997783426a20da715195541d0506167a491068a376b58c4aba931477359a4",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:2a42df3868c279f7b98d0c6f6c060b6aee5cf5558a2c3e107425bbbd825ebd85",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:d4b8f3b97f067fd38d475e997e19e64c7af2917f3cd1299241c31a45aafa9d67",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 149768,
+        "triangles": 153314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:466e1f78328baada888d0ab0fec6cb0bf3e65ea0c626830010ca391a2fe5a4b8",
+      "hash": "sha256:ec1d8a67a556713f6725ea177141da70759faab1f2e6a871b1bbedff3551f54b",
       "state": {
         "assetId": "molen.worldgen.structure.dodger_stadium",
-        "runtimeHash": "sha256:184dd01888de85ca586f789c0c95de0c0124539515909b1b02b305c7470a3be0",
-        "lodHash": "sha256:ce68f7798ffd3f5a77a2f937972d0d76ba81a376a33882c0fb3158cb38cd66ab",
+        "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+        "lodHash": "sha256:5e1e705aad61bedd11a5dea2e9a68f95db670cb4d9688b210a3c107afa55969e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 174036,
+        "triangles": 194533,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q5/dodger_stadium/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.25,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

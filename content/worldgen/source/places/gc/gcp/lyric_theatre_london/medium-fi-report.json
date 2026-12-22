@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.lyric_theatre_london",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.lyric_theatre_london",
-    "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51"
+    "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac"
   },
-  "sourceHash": "sha256:0e955b6f983472bf32cc1dd6a7ddd89e0bac76edf1ca2786516bc99d7147fad6",
-  "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:83c8d16db226f05b2d0ebdd2cdf6c58095ba22940e47f5670caa8b6c1f70fdb0",
+  "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
-      "bytes": 66024,
-      "gzipBytes": 17681,
-      "triangles": 650,
-      "cpuBytes": 58764,
-      "gpuBytes": 58764,
+      "hash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
+      "bytes": 76832,
+      "gzipBytes": 20203,
+      "triangles": 770,
+      "cpuBytes": 69568,
+      "gpuBytes": 69568,
       "errorMeters": 1.05,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
-      "bytes": 149432,
-      "gzipBytes": 36271,
-      "triangles": 1634,
-      "cpuBytes": 142140,
-      "gpuBytes": 142140,
+      "hash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
+      "bytes": 161708,
+      "gzipBytes": 38748,
+      "triangles": 1770,
+      "cpuBytes": 154408,
+      "gpuBytes": 154408,
       "errorMeters": 0.48,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:30a53d81e2f50be31cdbe27bec3991c82a43ef8870334d8deedc12bc7bd1223b",
-      "bytes": 378348,
-      "gzipBytes": 84459,
-      "triangles": 4480,
-      "cpuBytes": 371040,
-      "gpuBytes": 371040,
+      "hash": "sha256:504833512d6e0a09c6ba20e5f32fd6361bedde67f11248994b2ef685727d2d2e",
+      "bytes": 397760,
+      "gzipBytes": 90628,
+      "triangles": 4721,
+      "cpuBytes": 390452,
+      "gpuBytes": 390452,
       "errorMeters": 0.17,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
-      "bytes": 401388,
-      "gzipBytes": 89679,
-      "triangles": 4708,
-      "cpuBytes": 394080,
-      "gpuBytes": 394080,
+      "hash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
+      "bytes": 421272,
+      "gzipBytes": 95580,
+      "triangles": 4955,
+      "cpuBytes": 413960,
+      "gpuBytes": 413960,
       "errorMeters": 0.065,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d462b2d7fdceea9321abdadde27738f83e5952fe46215a3d4482581f44f5e888",
+      "hash": "sha256:90af28e721d7755ca49a1f806e7d714c3d167fb175de9e212503c3d038f47645",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1d843ad1eff676b77f514bb643b6ff65b70b85fa44a67d4a0419c9c25675148c",
+      "hash": "sha256:347c3d3566a0f2176c17296ed1531cbc39ba1fc7799d5cff9e3e57950ff13dda",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4a9bca1f251de303d0ca42b90ec3dcbe9be8a76d7673dd97c99c07ea03b2fac9",
+      "hash": "sha256:35e79b5b513be1280088df1d07f4a8b26da2585ed1361ea23e451a8624a0b3f0",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4f4f9ec2218749b1c82daab16ae457d80ee712b2eb6e6d0edb5624a97470968a",
+      "hash": "sha256:7690c4e824a0b581a06d9e66dbcbff8af7f8b5c6b41b0ecc7d9056fe301ed645",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a2ba008b396223c9962cf7816937d1081cd4e3d265b7e8e04ac77b645cc9109f",
+      "hash": "sha256:4a97f968a5279717b768e65fb6517308a093cc068334677e414ed7e70089ca00",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:acea80561c86bef512ce6a881052877d4c5432d858f3a8a8b34b3236d74830d1",
+      "hash": "sha256:1430981c43c049de679b1ebec5a6a369f06bb9dc717a1ca7d7943194aa75f629",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9a447609c6197bf5f4c50f227d564b6af2fab7706f3891dbaad7dc1ba97e37b2",
+      "hash": "sha256:87f5abea6b2a28dcd34c5ce76bb6da2dee92b4faed2f1cc85cdebb8dc8dae3f3",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:32ba83ef78dda66dea19908233a419c6ecf461d9d2e190c2bc00be7aae697e3b",
+      "hash": "sha256:587fda169f74f56d0857eacf3c7934c50bdcb998c844e66f4c4cd90dea0fc4f3",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:342eddd493276511754ea6ce6e39d7483dd49749cf2715b3057c52bc07a99290",
+      "hash": "sha256:4e818f4d6c7101ec5b1cf85ef775311911e789100c4debab4711da7f1ada852d",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:52fac80e0958cc3b10d4e9c1570eedf232bb51c683125816458e4f7cc96d77c6",
+      "hash": "sha256:8dc950600128e59f80f9b26d1c3c32e691987754a11e335c43d1c48b9bbd1194",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0f5611b0678e16833f567e33e1b3a1a03b4e02a2a3b60230dc37e2def5316af2",
+      "hash": "sha256:51cdb1bd1878e87a28f96caae17fb2df77dd22624f249cd680e2ee8528786136",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fb06b4c9ca5afe4c841845cf4fcaa94c7b7ff1e40740a5b5493543b3b3c5efd6",
+      "hash": "sha256:d02e72146cb872de148516bf47570bea6be3cb45199be727651255622bb7da83",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c84445bc0712d16f6c0ec30b09a085bf9e4fdd3255c93eecbb48a87d36ecd4d7",
+      "hash": "sha256:b0f2f6ae247043542ddc578cf11b319e6a6d944eda369d301f1a80c253a5a194",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33420,
+        "triangles": 33540,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/shaftesbury-avenue-pavilions-and-canopy.png",
-      "hash": "sha256:b7cbbcca0d30a70d34b467d80323d0112434d9ec60277a8f50a8e51865c9e0a4",
+      "hash": "sha256:b1d5b8a43434679d77946640f83d0729786223cc11bfaa9714cacb03608f9300",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/right-hand-entrance-and-signs.png",
-      "hash": "sha256:9f2d114d20fcb94add6adfee6427d93d6df6ff5a65712cfc998dcfff8f0276ad",
+      "hash": "sha256:0e7f2c19f2b57d654b307187a55b291d5d901cfac9be10208c8906236ad9ee73",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hunter-house-and-stage-roofs.png",
-      "hash": "sha256:8390dff4f98f494873960d187261c34ee4e3602631fa122739217769de6d23f8",
+      "hash": "sha256:2e14ee4a19c4c6ec79d5a81e5841b6d41e6478ab8df8ea7a2b8e3ed2c281a2ca",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-theatre-skyline.png",
-      "hash": "sha256:bc5e121deea463cbcf641b53cf9ff9072d9f34c1c1d997d42540e221ec487bcb",
+      "hash": "sha256:9a5a0d2472f6a0d153558a67af18cde55ef4658d1a24a322d29ff65f0da3c01a",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-theatre-district.png",
-      "hash": "sha256:ebbeabbc05fa89a9c50aa6f1a2f0c1b780b9d81667d5cb0bf07e4c4a05abe7e3",
+      "hash": "sha256:7d29aff95c89fdedf0f749f9e31ba1039e5b50698f8cd50e3435dd8cfae92389",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-theatre-street.png",
-      "hash": "sha256:a23c38b40097d773fa8eb529612ac3fb0b7963545b23465fe88176a50a4524a0",
+      "hash": "sha256:d3da8b51e071266c9180ea9a2b4bbc45811b0359a941a930aeb45bc120d5adc9",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:30a53d81e2f50be31cdbe27bec3991c82a43ef8870334d8deedc12bc7bd1223b",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:504833512d6e0a09c6ba20e5f32fd6361bedde67f11248994b2ef685727d2d2e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43490,
+        "triangles": 43731,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-theatre-closeup.png",
-      "hash": "sha256:e5a4f278bbb32730c657701c588f53ae7c56839ca70f92a07462bac50d210a94",
+      "hash": "sha256:99e5baaf6688f4801fded958b5267cce033d4098a1425da43f918e938d4b8ec0",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ed0e3d07868db13b8f3863046f5cc1ff8bafbf6fb27d565f3b22f07e76c6d13a",
+      "hash": "sha256:3ecbc14a28ba38a94757904b013379e1092c19618faadb7cc54c6e42864d1220",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:acd1dbee8e2a267cbddfe2d2f8a5d2ec393bef0865b6d7278c511cc67860da7c",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:a1e54639c85becdce373a0dd7b7b2328286b0e59fddf8cc9d2fbe00a9d8e1ec0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39660,
+        "triangles": 39780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:acea80561c86bef512ce6a881052877d4c5432d858f3a8a8b34b3236d74830d1",
+      "hash": "sha256:1430981c43c049de679b1ebec5a6a369f06bb9dc717a1ca7d7943194aa75f629",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:d10f44d39377bb1e462ae54db70daa956b395e5e3f6c262fc2ed7bcd1cf58ed8",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:32467c9881b1b9847af3aaceb3dd06d2de21f92554df7e0bbcfb4112cf59ba38",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40644,
+        "triangles": 40780,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:95b4af3b780c0ae9d816a293231a4b2f23cd1af97064171ea543f4081e08562d",
+      "hash": "sha256:b0b30b97691c402e22c82e2c1d141d263bdfe6b67de32d15a69f1f21150c6a8d",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:30a53d81e2f50be31cdbe27bec3991c82a43ef8870334d8deedc12bc7bd1223b",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:504833512d6e0a09c6ba20e5f32fd6361bedde67f11248994b2ef685727d2d2e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43490,
+        "triangles": 43731,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3e798935365c2a462fb047c2f5764837dd8cd32caf2d82ab53471e659933bd92",
+      "hash": "sha256:aa40dd53b47bf240b7e4d9a588e93717fa967f8eb056aef0784b9776752c1d71",
       "state": {
         "assetId": "molen.worldgen.structure.lyric_theatre_london",
-        "runtimeHash": "sha256:d84fae21a26d34c67b4fb5228a170dc45a85a74125de61fb46deacf40b65bd51",
-        "lodHash": "sha256:e245d7673bb001c763f7c871a09e1e2f652364b6466ca92a1f05fb66fa087e4a",
+        "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+        "lodHash": "sha256:3788218af3947e927e2fd6f51f11812b35dbd06164964f4e792faf582e64017c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43718,
+        "triangles": 43965,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/lyric_theatre_london/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          -1.7243,
+          9.7674,
+          2.5112
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

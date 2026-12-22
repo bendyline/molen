@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:62d3d4f631fbff6643369e0699118debed36452ed54c9e279bac7a18e30490ed",
   "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
-      "bytes": 80060,
-      "gzipBytes": 21489,
-      "triangles": 990,
-      "cpuBytes": 78660,
-      "gpuBytes": 78660,
+      "hash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
+      "bytes": 82280,
+      "gzipBytes": 22221,
+      "triangles": 1000,
+      "cpuBytes": 80880,
+      "gpuBytes": 80880,
       "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
-      "bytes": 205928,
-      "gzipBytes": 52158,
-      "triangles": 2406,
-      "cpuBytes": 196208,
-      "gpuBytes": 196208,
+      "hash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
+      "bytes": 218208,
+      "gzipBytes": 55071,
+      "triangles": 2539,
+      "cpuBytes": 208488,
+      "gpuBytes": 208488,
       "errorMeters": 1.2,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:44141be77bd03de5d4d769fdea853c17c72c4d95cec710c72313b5d4dcb82648",
-      "bytes": 678200,
-      "gzipBytes": 180395,
-      "triangles": 7575,
-      "cpuBytes": 668440,
-      "gpuBytes": 668440,
+      "hash": "sha256:22455533bf64e4464c85f5848f9d2a44bcf7e0aaed7b5e019e753c0ccd95f191",
+      "bytes": 696888,
+      "gzipBytes": 184741,
+      "triangles": 7774,
+      "cpuBytes": 687128,
+      "gpuBytes": 687128,
       "errorMeters": 0.5,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
-      "bytes": 1668792,
-      "gzipBytes": 480153,
-      "triangles": 17693,
-      "cpuBytes": 1658988,
-      "gpuBytes": 1658988,
+      "hash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
+      "bytes": 1688644,
+      "gzipBytes": 486182,
+      "triangles": 17887,
+      "cpuBytes": 1678840,
+      "gpuBytes": 1678840,
       "errorMeters": 0.18,
       "drawCalls": 8
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f0f5675a6365c19b79cb77b22420b55044892b3e4c999cb2cd81867220cab9f4",
+      "hash": "sha256:ce506d5ef6485b2eac4c313d013990e586239140e1552ade49c97e269e6caaa9",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -135,7 +142,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -151,17 +158,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8b17b33a4c1f2e46e30367ebd904287d3f24dd550853b8fef451c8a50240a82b",
+      "hash": "sha256:0557c153aa763911a1a68962bb5aa1a1820c8730f5aa4fad4b021432ed862eaf",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -198,7 +205,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -214,17 +221,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7b7a4e4a9fc865fda472e282abf29ec871abc8b47ed0f58b8e70eae9e2d16106",
+      "hash": "sha256:6ad9fc67b146b8ef4afdaabb67f5b26611fd5a6d3c65c8625e11a922a6c32515",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -261,7 +268,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -277,17 +284,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:231cf17747e7e86d3cbbd243dc45c83b09d92a84d32ecc6bcc6d214dc9db6f6d",
+      "hash": "sha256:03e1a650239f0f94adaacfc12d0fa883b392c7942b39d2fea0287111b154b47a",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -324,7 +331,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -340,17 +347,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d1c07e5a0c9e2691cbb659fcab9b291d2e5ba65fe361f582303a4d9e59b34fa8",
+      "hash": "sha256:75818a2db1f79435b7536116a4d7a38c1f0ff11c475048c2a2b1d7eb612f0a0a",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -387,7 +394,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -403,17 +410,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0c72bd5417bb1a2fef8b9d797e16072ad490c38f6a3792eaebd69c6a17977748",
+      "hash": "sha256:c497a5c6f65f6cb5476b02cbee66201d8432b582be52233e785e901fbf7f7a75",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -450,7 +457,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -466,17 +473,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b1f38b49129c4075d5021ce88e13fa369a7bbf8777b6fe937600097ba371309e",
+      "hash": "sha256:8a235d2168bc223ec7d00371d5a8f34951436e076f5d430d641ad330a22321a4",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -513,7 +520,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -529,17 +536,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:18c4d3638980591ff956e94a2f7b053cdb1c84b8cc7cdce3bf5699e991a825c8",
+      "hash": "sha256:05f62a4af2e74b34dc7e5c41e5448de08a566c9fb5ae25fdcf1028bd2b03804f",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -576,7 +583,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -592,17 +599,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ec2b8430a0ad4ce99d9c6166f7bd71205c815e6e0fadba24b967a81ffeac719b",
+      "hash": "sha256:56fc384a98a980097145e345f66be4e48ee9ed5dd3a14e53affcb1327c1833b3",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -639,7 +646,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -655,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:16b4df6ceb2692bf9b9c231455bfe2720e78ce5bf96f7bfc402346b56985001b",
+      "hash": "sha256:9ce35e22fc35b3980289b3bb4025baa4cc8ddec6fe8f794379e48380e62ec990",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -702,7 +709,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -718,17 +725,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8dab9269ed3d9d4b451d7983fe5f3e79f3da384f26ede718f4af8575bfb53b5e",
+      "hash": "sha256:2e8dfeca8b3c824c4cf6220e9332589c59528e0406b5b92dd446c04c32b4e1f8",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -765,7 +772,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -781,17 +788,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8ad7e74fea29d011a82bf0a12128e664aed09bbc88356f8d3abc81fe0f01b14b",
+      "hash": "sha256:a73b266fe7beec17f26f8772c0d13873031f561da6eb30f9581d4733beccd3eb",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -828,7 +835,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -844,17 +851,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1bdc1fc8178d773266cedb3822c17fff949df245cac33c74bae7f1bdcc74fefc",
+      "hash": "sha256:2bcf126c3238fffaf19f61f6587a924e6c907a7112a19a5a54f45e24637b992f",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1138,
+        "triangles": 1130,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -891,7 +898,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -907,17 +914,17 @@
     },
     {
       "path": "medium-fi/spire-and-ceramic-frieze.png",
-      "hash": "sha256:3fc59dfd2505ca9309816e56fcedb22e5109fa905bde61e76b960b9c8751d0cb",
+      "hash": "sha256:5334232c2ccd458a00665aa2af1e7910a44235b6978c97f3adb9afbbb3036cea",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -954,7 +961,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -970,17 +977,17 @@
     },
     {
       "path": "medium-fi/main-flared-roof-and-entry.png",
-      "hash": "sha256:935d7118d024a718c749d9c72eb15a18c3ad7d61ca7aafbe70f0c2e8731078b4",
+      "hash": "sha256:be9295fba2d957f6136baf55d8328896397bbaf3350bacb6d92fcd34b54d4606",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1017,7 +1024,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1033,17 +1040,17 @@
     },
     {
       "path": "medium-fi/modern-concourse-and-canopy.png",
-      "hash": "sha256:3ad651e4909ecc06abfcc18806037a46028087bfa9811e96c527bb409712e313",
+      "hash": "sha256:8363f0954bfe9332acd42f8037334693b11b1af0273e7f7b3f82a5c41f8ee71b",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1080,7 +1087,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1096,17 +1103,17 @@
     },
     {
       "path": "medium-fi/whole-passenger-platforms.png",
-      "hash": "sha256:a1ce7019b843d97e428334990db41ac2746b6c2d38a4b101e921848ac0a00e8d",
+      "hash": "sha256:42f5f69157342394ea53bc0c22e06a15ffaecc10875da41934813268f069f889",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1143,7 +1150,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1159,17 +1166,17 @@
     },
     {
       "path": "medium-fi/boarding-canopy-soffit.png",
-      "hash": "sha256:af5307f6e18514291e7afe922a77e4200573681155f37827fdb952ac505a71bc",
+      "hash": "sha256:e1686091c8bb89f737f9449f644236267c09dbc13a5e3b52fd1fb549c1b1c522",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1206,7 +1213,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1222,17 +1229,17 @@
     },
     {
       "path": "medium-fi/whole-yaroslavsky-skyline.png",
-      "hash": "sha256:c4107ae8499d0fa591c3450d16f961888dc110b601d44fba7fd6efd911f16af7",
+      "hash": "sha256:9c427373945ef4a063456ae31a9c78b27e6e71cc836890cfd619de6a887131d8",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1269,7 +1276,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1285,17 +1292,17 @@
     },
     {
       "path": "medium-fi/whole-yaroslavsky-district.png",
-      "hash": "sha256:f4593ebf944e6eeab439cf5d100ed68a3747df0d7d42c86fd4f97d0ec797231d",
+      "hash": "sha256:52ba8df9b4b37591df2a3dbe0ff97a997c134b26e05000f5cb50f70028fc43fb",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1332,7 +1339,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1348,17 +1355,17 @@
     },
     {
       "path": "medium-fi/whole-yaroslavsky-street.png",
-      "hash": "sha256:107f9c338fc38edce9bcfc878bba5b21168a24affe56901930971b4264efe768",
+      "hash": "sha256:6edcd5e68f7160fe374bf2d7f93054c7b0728d1c7df5d43d172f06fe4c4857ac",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:44141be77bd03de5d4d769fdea853c17c72c4d95cec710c72313b5d4dcb82648",
+        "lodHash": "sha256:22455533bf64e4464c85f5848f9d2a44bcf7e0aaed7b5e019e753c0ccd95f191",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13419,
+        "triangles": 13600,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1395,7 +1402,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1411,17 +1418,17 @@
     },
     {
       "path": "medium-fi/whole-yaroslavsky-closeup.png",
-      "hash": "sha256:359e0aee6228ee121c028b97cdf05567c78c7572b033121c42a64551eaa6b4dc",
+      "hash": "sha256:81e8aa4c799f44a321492045c766935e5e8d00b2207fac16bbe907a738ba6e88",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1458,7 +1465,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1474,17 +1481,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ed76d857c36e9f6d4b9f103cd554b3eacf0c491a5961037f2ba2433f956cae81",
+      "hash": "sha256:799230504def2a2de3f697e6ec7e365a6a077cbda77cc098ab1b92895c9028ae",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:9d91fc9b4a43ef940803b16e08292a5097d8c77c15975f855ef732b32574fd9c",
+        "lodHash": "sha256:c997a498de95aad2297153254c19f4da55e0910e5c0c46ed44248f1386909a68",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6834,
+        "triangles": 6826,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1521,7 +1528,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1537,17 +1544,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0c72bd5417bb1a2fef8b9d797e16072ad490c38f6a3792eaebd69c6a17977748",
+      "hash": "sha256:c497a5c6f65f6cb5476b02cbee66201d8432b582be52233e785e901fbf7f7a75",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:93bc40af827eae65a8d183c77eaa419b53caa91c1c6fe5bfc38eda480958c91d",
+        "lodHash": "sha256:36b872d5c1af2f51653b046221621674e5bf9c190ff8720c066345da02c36fd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 8250,
+        "triangles": 8365,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1584,7 +1591,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1600,17 +1607,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3aae09cab34edf3476362bc4ad16483dbdf2f82611f2d05a559d747daa224f7c",
+      "hash": "sha256:3ec1a35f85a87ebe26a872b0cf67021aa8541f248645c4efc0a011de98ebffc7",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:44141be77bd03de5d4d769fdea853c17c72c4d95cec710c72313b5d4dcb82648",
+        "lodHash": "sha256:22455533bf64e4464c85f5848f9d2a44bcf7e0aaed7b5e019e753c0ccd95f191",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 13419,
+        "triangles": 13600,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1647,7 +1654,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,
@@ -1663,17 +1670,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d954f455de25d357e7ccf4126814bec1c50e4dfe289d4731f1200465ca36c96d",
+      "hash": "sha256:9cdda0fb84fc4937cac8feed172e9be4c3dd9af53dc62d92979eedafe942db85",
       "state": {
         "assetId": "molen.worldgen.structure.moscow_yaroslavsky_railway_station",
         "runtimeHash": "sha256:3bcb5ab5a72e18b0d7cda13d6b18f5353053312408f90321e1b035ac6bbeca2a",
-        "lodHash": "sha256:03f7aac43d1436b9d02f58a72f906a7f0dca62d14555df43cf15f6ac6ec6ed61",
+        "lodHash": "sha256:fe8fa823f7e65fc862b32038f4ca6ab9c3d1f730e65e25a5a2bee14d1e1737ce",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 23537,
+        "triangles": 23713,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1710,7 +1717,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 45,
           "outlines": 1,

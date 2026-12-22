@@ -4,6 +4,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.93, metallic: 0 },
@@ -178,6 +179,8 @@ function vault(out, detail) {
     quad(out, 'roof', points, normalFor(...points.slice(0, 3)), slate);
   }
   paneArch(out, 'plaster', 0, back - 0.025, y - 0.07, y, width, 6.18, rust, 8, -1);
+  // The courtyard end is closed the same way, behind the three stained-glass lunettes.
+  paneArch(out, 'plaster', 0, front - 0.025, y - 0.07, y, width, 6.25, rust, strips);
 }
 
 function courtFacade(out, detail) {
@@ -295,6 +298,6 @@ function scene(out, detail) {
   courtyard(out, detail);
 }
 
-export const buildSkyline = (out) => scene(out, 0);
-export const buildDistrict = (out) => scene(out, 1);
-export const buildMaster = (out) => scene(out, 2);
+export const buildSkyline = outward((out) => scene(out, 0));
+export const buildDistrict = outward((out) => scene(out, 1));
+export const buildMaster = outward((out) => scene(out, 2));

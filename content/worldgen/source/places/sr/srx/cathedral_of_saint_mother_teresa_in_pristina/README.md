@@ -16,7 +16,7 @@ Five existing256-square ashlar,raw limestone,ceramic tile,granite and plain wood
 
 ## Model and axes
 
-19,100 triangles; 57,300 vertices; 7 material groups; 2,296,148 bytes. Native bounds: -37.812, -2.781, -45.948 to 58.863, 71.800, 21.187. Source hash: `sha256:c1bf5e61c56bdbb51de66cb04785738486bfb0f2ee20768c6aa1aa87ae9328a4`.
+19,100 triangles; 57,300 vertices; 7 material groups; 2,296,148 bytes. Native bounds: -37.812, -2.781, -45.948 to 58.863, 71.800, 21.187. Source hash: `sha256:c0d0993515de4d91f9938786d197ccd4f2263d4325d6b3b0b5a5d786a1c97c22`.
 
 {"x":"toward northeast-facing main porch","y":"up","z":"toward clocked tower left of the front"}
 

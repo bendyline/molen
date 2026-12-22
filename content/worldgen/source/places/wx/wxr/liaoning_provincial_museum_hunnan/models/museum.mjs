@@ -1,6 +1,7 @@
 /** Continuous cantilevered roof lines around the Hunnan museum's court. */
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_granite', metallic: 0, roughness: 0.87 },
@@ -107,7 +108,7 @@ function build(out, detail) {
   tiers(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { bays: 0, steps: 2 });
-export const buildDistrict = (out) => build(out, { bays: 8, steps: 4 });
-export const buildStreet = (out) => build(out, { bays: 15, steps: 8 });
-export const buildCloseup = (out) => build(out, { bays: 26, steps: 14 });
+export const buildSkyline = layered((out) => build(out, { bays: 0, steps: 2 }));
+export const buildDistrict = layered((out) => build(out, { bays: 8, steps: 4 }));
+export const buildStreet = layered((out) => build(out, { bays: 15, steps: 8 }));
+export const buildCloseup = layered((out) => build(out, { bays: 26, steps: 14 }));

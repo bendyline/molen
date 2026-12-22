@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-    "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298"
+    "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b"
   },
-  "sourceHash": "sha256:ffb5e19893dfa341d5b506445613887cffa28166341effe42eeb0e4fcec0c4a5",
-  "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:e2b05c4a8d6a340090ed1ac00dfa9d556780778931035399da93b99bf1104f04",
+  "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
-      "bytes": 69064,
-      "gzipBytes": 16639,
-      "triangles": 799,
-      "cpuBytes": 61712,
-      "gpuBytes": 61712,
+      "hash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
+      "bytes": 78268,
+      "gzipBytes": 18888,
+      "triangles": 917,
+      "cpuBytes": 70916,
+      "gpuBytes": 70916,
       "errorMeters": 0.92,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
-      "bytes": 287752,
-      "gzipBytes": 59896,
-      "triangles": 3628,
-      "cpuBytes": 280356,
-      "gpuBytes": 280356,
+      "hash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
+      "bytes": 313496,
+      "gzipBytes": 65512,
+      "triangles": 3958,
+      "cpuBytes": 306096,
+      "gpuBytes": 306096,
       "errorMeters": 0.39,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:63b5cab6104b040992b12bf8cc8ad48211a7d1a508993a3117f9841bc47519ed",
-      "bytes": 1092684,
-      "gzipBytes": 201241,
-      "triangles": 14327,
-      "cpuBytes": 1085252,
-      "gpuBytes": 1085252,
+      "hash": "sha256:8e19f0ef0aeec09e58d0f4266f8643f589b15d653b8198efb31a12ebaddd1941",
+      "bytes": 1145948,
+      "gzipBytes": 213315,
+      "triangles": 15068,
+      "cpuBytes": 1138516,
+      "gpuBytes": 1138516,
       "errorMeters": 0.18,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
-      "bytes": 1116788,
-      "gzipBytes": 205828,
-      "triangles": 14708,
-      "cpuBytes": 1109352,
-      "gpuBytes": 1109352,
+      "hash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
+      "bytes": 1172812,
+      "gzipBytes": 219239,
+      "triangles": 15495,
+      "cpuBytes": 1165376,
+      "gpuBytes": 1165376,
       "errorMeters": 0.07,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f945aa33287a225df34e60c81123bb5d0975728fab066b240f0bc583c57dc407",
+      "hash": "sha256:058b8e8d2562b867d3d5fbe0704fe98cf92f21974d641bec5d59edd0600e361d",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e8a382fdf1b5ed4eada4e42ae4481feaca31deaa79a919a68f3ad2d97e8b0aba",
+      "hash": "sha256:5730277652dd32d4d9a5a5e278ca8128f77905369b1d375ff5116133be759c31",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0cc0ee8125ff1e6cb74139ccd89ee542f1eeaaaff6c628d865632a420d7b3185",
+      "hash": "sha256:2c673117abb64693b5b0c3d72bf4bbf829b1410587151efb238a1eee3a3026ba",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:53691c500c6fd8407b6bbe318bc0a8336356b5a8ae6e65207cc2d548f86342b5",
+      "hash": "sha256:7194816b191f9a1de952c32f592cdc9d1c3d6692ef78258c5d7499ffb895efed",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:def71539894b6870335622d56abdff2dbb1cea3e0332d29d8f2e742435b1f121",
+      "hash": "sha256:ad66ac4d269a3576ca3d9d07a2998c6d127a58746c9c73c2f11f43cec03e7d31",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b6db3615d416b59bdcff8a4141fb71b5e22496c2fb514eff11c316f8eb08e820",
+      "hash": "sha256:6dcb71b8f9d9e4e3906dd3bea5ae0d1b6c477908ac388415255bf3e04a86d577",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ee01294a6f425abac1bff88973cc6d70b1c209b0bb6173c9f80e640c224cbe4f",
+      "hash": "sha256:2143ef8fe35c01dccad7d88d7091ce8d4ef26d49386d4c818384ec21bb3d2f7a",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:967edef8e0c58d8152cc44e9a9560bffaea97611dc3880ee8482733741f303a8",
+      "hash": "sha256:08c566afdbb64d266b7e7bfcbf360e4ea45bf2144065be758072ea50aefdab62",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b1602d406b372b4f5cf66c309095792d452c6575b663a8a900798d57924a0fc5",
+      "hash": "sha256:cf5a4200060bd7afe6f8c50a3fe2ff79ddb082dc95b0e9cd070937b61f256d8d",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ee009a95b10c10f368cf887814963227e84b9d125fed3e2a4cf88396b3b061d4",
+      "hash": "sha256:fdf9d677aa214c30bee5a214c41e9774941dc76e932ff362e3676ceaec3f1137",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1043dcdbf93592ed0b2ad20cdf57cc8490f80a56548b877231af649a58799273",
+      "hash": "sha256:74a2fc88d60e7537fdb486fa6592c6e0fb1479990641a7e2f426d36278397518",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ebf355f9695ed0aacdeab583c918a99341ae105e49d5a27367795d4b22a344a",
+      "hash": "sha256:7f2683da45f4cc1e6017549903eb9cf1a8ad4ef931555a78059ee9ba9d97ce8b",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:124aee15884bebbe34a185daf240608d4f9e4a1efcae80d769a4c455ef9eda40",
+      "hash": "sha256:8477b92bb5595cd687d9a279e3e1e47f02374e0b6f50053158ad7a2d056488b7",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33569,
+        "triangles": 33687,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gregory-terrace-concert-hall-and-towers.png",
-      "hash": "sha256:fd38a8e840df5b813d14b70edc83cef76a7c9878d8c5e86964ba16a3cc9b0cab",
+      "hash": "sha256:5a234f19145c3d61d208ba13d63c2f4f866df31dc21fc13800c2572b15bfe3ff",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/exhibition-entrance-banded-brickwork.png",
-      "hash": "sha256:23805cbe11bd07d959de56677beda55b92082ec72a201288ca323bbd5618e51e",
+      "hash": "sha256:39c7e27f5d3c7fc26b9edaa579987dda659d50ba372fd76c37469c74e82ecc1d",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-halls-and-north-verandah.png",
-      "hash": "sha256:1d496632fc86e872f4cfb75148f1426ab3d739904a6ccce2e5f266a11c0e6d33",
+      "hash": "sha256:6e446f53618b7aa7cd43cdccf9d8d92c2dcccd98120f4bf73a38afaae76828a5",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-old-museum-skyline.png",
-      "hash": "sha256:1a8a2c63eb9a09f7da040ef2ef058fef00908f23a9e3c481da84b4e8386ecdae",
+      "hash": "sha256:50cb6a1276869da70dbb0958b8aa538f2bcb3aec1bcd12a3f78d030a3e541b1e",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-old-museum-district.png",
-      "hash": "sha256:6a91e98d7f57a228213ce654849f4e06b18afa40c98241cbdd7a4d353b9f4e87",
+      "hash": "sha256:b7fc1a64288cc2d7497c38e7c4d59a59fa3d03f0c61fe2ea95881e375411f05c",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-old-museum-street.png",
-      "hash": "sha256:55285bfb78ed2e99960f5b0d8ae7905e52bc56f8439d6d6cd608fc1c3499155c",
+      "hash": "sha256:0a34bd5a42e3942a3131878385b2206b27594e699457195e8c2cbe48e9aec2fe",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:63b5cab6104b040992b12bf8cc8ad48211a7d1a508993a3117f9841bc47519ed",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:8e19f0ef0aeec09e58d0f4266f8643f589b15d653b8198efb31a12ebaddd1941",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53337,
+        "triangles": 54078,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brisbane-old-museum-closeup.png",
-      "hash": "sha256:52624cd848687dcd2c783430cfb9ad7a6b3d01e589705c2e571823a2792ee9ba",
+      "hash": "sha256:5a6032d9f2b6d750fa7f407cb89fe944a73385e5fa169859a8a68398257e87c4",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:eac9e516a4a0b039880191449d3c0e957070c8a6b9aa152378613b78d1679f72",
+      "hash": "sha256:04da32a7f687552c040a885ae9ee5a61e76dbd84d6d772565686ec4ef145b63f",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:bd64c47182f6eeacbd9f536b06e556eed790ac5ddb11be820854bc4c0d5cf073",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:b569cbf5ef86044f7fb7a67e3c4d02073f57348604b3b39f0852effc3f6782a2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39809,
+        "triangles": 39927,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b6db3615d416b59bdcff8a4141fb71b5e22496c2fb514eff11c316f8eb08e820",
+      "hash": "sha256:6dcb71b8f9d9e4e3906dd3bea5ae0d1b6c477908ac388415255bf3e04a86d577",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:c648a83b4790ef9ff45e252b6415c523c8ab97c0a81e4382a4f37c3076d28b9b",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:d4b6e0ccb632fffe282c07414438b12e03b757d98b97c7ea4fa0d3d8bd213ba1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42638,
+        "triangles": 42968,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:07c89f46e25afe170659d428c01e85b8b1213437774ff7fbfe3d82cf0ff7529a",
+      "hash": "sha256:87190035ee7c29a170b28e25b0b4258d4de9c9fc913e66a2066ad46dadeb5cfb",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:63b5cab6104b040992b12bf8cc8ad48211a7d1a508993a3117f9841bc47519ed",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:8e19f0ef0aeec09e58d0f4266f8643f589b15d653b8198efb31a12ebaddd1941",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53337,
+        "triangles": 54078,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:05f7d301cd9e9490328f44bb1500f69601b6f2107cdb628900c5682b4f1daa8c",
+      "hash": "sha256:1a6c7311f51cee5649f7cd8484011916c7c6a1ab585a1b24f20bdbc322d5252f",
       "state": {
         "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
-        "runtimeHash": "sha256:69fc19856771c1e6b75744fae4c726174977e33e7a0b8363cfbb4d12f701c298",
-        "lodHash": "sha256:a4a3a3f341c11d2fae2ef31e437b1e3c691febd7d31247344e280bc85cdbe88f",
+        "runtimeHash": "sha256:15089180119fafc446c950d381ac68b50e5824abd8ab7e725b4288900b94826b",
+        "lodHash": "sha256:c41d69425ca7b550b200df756a34a8315a649e49e1bfaeb7d22a72e4d67bbd6c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53718,
+        "triangles": 54505,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.84,
+        "reviewCenter": [
+          -1.5445,
+          11.165,
+          6.0935
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

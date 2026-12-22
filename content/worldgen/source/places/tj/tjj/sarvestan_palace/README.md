@@ -14,4 +14,4 @@ Roof and wall losses, decayed ornament, secondary room dividers, roof profiles a
 
 Original terrain stays unchanged and fixes approximate grade, not survey thresholds.
 
-Build: `node content/worldgen/source/places/tj/tjj/sarvestan_palace/models/generate-sarvestan-palace.mjs`. Add `--check` to verify exact regeneration. 5164 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tj/tjj/sarvestan_palace/models/generate-sarvestan-palace.mjs`. Add `--check` to verify exact regeneration. 5475 triangles; 7 materials; no embedded photographs.

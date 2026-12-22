@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-    "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94"
+    "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45"
   },
-  "sourceHash": "sha256:ba9dd4b0cf05c243c2b9ed1064c77bf9865e0c736d9e868d16bce6d79a6b1603",
-  "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:b4b5bc595bc227efa37032ce14fc967d61bd20ff3befefb98a7a822c1331b2ad",
+  "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
-      "bytes": 60140,
-      "gzipBytes": 16890,
-      "triangles": 674,
-      "cpuBytes": 51636,
-      "gpuBytes": 51636,
+      "hash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
+      "bytes": 84544,
+      "gzipBytes": 21288,
+      "triangles": 994,
+      "cpuBytes": 76020,
+      "gpuBytes": 76020,
       "errorMeters": 0.81,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
-      "bytes": 91372,
-      "gzipBytes": 25553,
-      "triangles": 1096,
-      "cpuBytes": 81672,
-      "gpuBytes": 81672,
+      "hash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
+      "bytes": 130484,
+      "gzipBytes": 33251,
+      "triangles": 1622,
+      "cpuBytes": 120756,
+      "gpuBytes": 120756,
       "errorMeters": 0.42,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:332f83274f8f8d7390ec887b30ae2066ff0b9c5751878cf41511cb4e3c906f6a",
-      "bytes": 198932,
-      "gzipBytes": 55353,
-      "triangles": 2548,
-      "cpuBytes": 189168,
-      "gpuBytes": 189168,
+      "hash": "sha256:e4084807cc744c99ea84dde8e433218070d89174fc149f4a785c4105f90904d8",
+      "bytes": 246992,
+      "gzipBytes": 65200,
+      "triangles": 3212,
+      "cpuBytes": 237216,
+      "gpuBytes": 237216,
       "errorMeters": 0.17,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
-      "bytes": 265012,
-      "gzipBytes": 73416,
-      "triangles": 3432,
-      "cpuBytes": 255240,
-      "gpuBytes": 255240,
+      "hash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
+      "bytes": 314952,
+      "gzipBytes": 83000,
+      "triangles": 4122,
+      "cpuBytes": 305172,
+      "gpuBytes": 305172,
       "errorMeters": 0.066,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:606e44369f089579ea0fe0862025a7a33a82de6d9f9e40fc7e80be945911f112",
+      "hash": "sha256:2dd5dea4d9196011f33b9573993e57b154ae600616eb486392ab7afd6704cf4c",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -146,22 +153,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f464089ecc94b7b517b8684c699e35e13d4c2ae4bda373a584155e68d9f6efd9",
+      "hash": "sha256:1df137bb2b0b35ff3965bcf88d0bd531101acca6c19911b130a05023815415b9",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -200,22 +207,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:23db7dfdbaf7af7df1578e0fcc981a0bb55845af00bc7363ac5acb13141760a1",
+      "hash": "sha256:ee286080708f63bdeea009778974e136e682fc730f09c2625be0494cc96f2e15",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -254,22 +261,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0380c8c17f0dd0d90d389afba75e7b6ecfb72e5f5bddc1ea18a18e97369c8b4e",
+      "hash": "sha256:167d91778faeedff6459d7d1800079ac743950f14a0fd500cf9cad8c5848770b",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -308,22 +315,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2c3d2bb209c9336f131742669e2eef3c3647a4244ffebc54411f1fbd4d1f7be5",
+      "hash": "sha256:779f4beb7dba9b222af561bf48eb964514a588ba85b01f7bb08e2836261a537e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -362,22 +369,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:14bd174ac0fcf8c388d7dcc67386c9a06dc2375c03e654ff59af800e156a59cc",
+      "hash": "sha256:0b5294f98da39cfa24c53174e9f262e2d34c7b50e1b57fafc228dbbbdbe6f433",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -416,22 +423,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a8a687f8bfd943c0217126a917c44008c3def34388ec97a1dea4d291eff1d817",
+      "hash": "sha256:19cd2c8865496e444a14157dee04f681db10ab427c2d7878b0c4efbf9a7adb9d",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:da2d302f064b4062146616795d6cc4f186176659a5d9b823f6b931bafa858b3b",
+      "hash": "sha256:d70bded98827332ac1f92bfe87f362622027772d338d66e697a26b912f88c83e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -524,22 +531,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e6cddfd4fc56c6a784ba65014227383acebf3d2637fd115d59c9957d02f32138",
+      "hash": "sha256:d25c3a4ebc17cbb1589c98b5c25a37e4a4c74adfe26956cd943955572572f813",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -578,22 +585,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5a654831c9f77cd634c76078f55a2e75eb6b95ad4a2b175afb595d0395fd6f20",
+      "hash": "sha256:d32a3ca9a442cd7290ea32d20a50278019dcad8c88fcb438a221001a810f0f25",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -632,22 +639,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:926e7ca9e9c584a1015737688aefce378c16fe02d4dfa461fb22b171d9f4532d",
+      "hash": "sha256:4e9e07abd1715091e388124968e451221913e44e9621a0984a6af3baa41b9aea",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -686,22 +693,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bdda8b4e889ff50d7baa063d3a135c9f4dc41abe9f9bd99e196938e9ffe95904",
+      "hash": "sha256:5f42e84276e138c7d5ece03429041d4c34a67929ba1d095c84dd0e90ab0f956c",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -740,22 +747,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f84a7b8d8860e3cbcd22b1a0a5c31d1ef5148e6d441de1382883dc66799e1f24",
+      "hash": "sha256:0ce916d4af164de7fbca8b3aeceb730f8dd4be2709b122df080de95076afaa9c",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33444,
+        "triangles": 33764,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -794,22 +801,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/masonry-narthex-and-tiled-roof.png",
-      "hash": "sha256:1062d94a9179dbfa79b8626a48491abe5f5b2cc53105e41e916dc4bca79f05ed",
+      "hash": "sha256:9640fa38fcf1af3a69ddecade5989575656eb5dd378a8b89dcadc1657b184aef",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -848,22 +855,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-iron-bell-and-northern-roof.png",
-      "hash": "sha256:f622026d1f837b97f90352ae13c737f2cd1efc8c8b152a337294069128d37f70",
+      "hash": "sha256:cb47f86271fcf72ee94dde9cd7db6825bd3fc423c56362a0d8cc433282932fdd",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -902,22 +909,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/standing-church-and-precinct.png",
-      "hash": "sha256:01482d2c140d4e5f36182641257971e53b7352a10f221f4399260c6a92cb8a16",
+      "hash": "sha256:13798d8ee6cbafd1324a52647d588e3f43b933826478b3cb08eb897e8e54c64c",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -956,22 +963,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-st-mary-of-blachernae-skyline.png",
-      "hash": "sha256:19dc12babb09c73add2871717a5d647e743d95b9ff73a83e9f2c28ff3aea286a",
+      "hash": "sha256:3d8367c8a66d8ce268a9a3846cf4a1489c83a2a5baf78e11af1771b4a5c4de60",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-st-mary-of-blachernae-district.png",
-      "hash": "sha256:4f881a00c0c19a6470c9c5fe249a13dfe1ceb3702c43640a4409dddfb571f192",
+      "hash": "sha256:63c7ec8446f0ff5f9ad6e05c072932a41c55831883dde3a5a297ce42cabf523e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1064,22 +1071,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-st-mary-of-blachernae-street.png",
-      "hash": "sha256:18ebee132d4ff16ee1c90a53bee7dd7857ac3d74772c8a2bd359624dbee03e20",
+      "hash": "sha256:be9cd22c38030d288224d5d62d997986d8807493b87fab3b8746e91a61a33598",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:332f83274f8f8d7390ec887b30ae2066ff0b9c5751878cf41511cb4e3c906f6a",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:e4084807cc744c99ea84dde8e433218070d89174fc149f4a785c4105f90904d8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41558,
+        "triangles": 42222,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1118,22 +1125,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-st-mary-of-blachernae-closeup.png",
-      "hash": "sha256:db3b5da2c6e5876a9fe55bdca28a18fe7b0b04021f472f8081a83623e28dd8d8",
+      "hash": "sha256:1910f546c123de99b970425068db7b3894cdacd4beb753412b73777d7dcfb8f3",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1172,22 +1179,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ab9d029a10d5a21575821930f088795c0c2b4d8ca56060200fcdc99455a1feec",
+      "hash": "sha256:6ef0c153a254b09c9dc4ffd5e3529da430a824b1d339d773d5c5068b770891e6",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:dfec28d594998dbd67d532505f6c9ba56ff1b40ce773385437ddd4625a5bced5",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:ceb0cb6933adb48d65a07b26c679f794088b8fb85cbe6a93f04b700f2f825109",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39684,
+        "triangles": 40004,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:14bd174ac0fcf8c388d7dcc67386c9a06dc2375c03e654ff59af800e156a59cc",
+      "hash": "sha256:0b5294f98da39cfa24c53174e9f262e2d34c7b50e1b57fafc228dbbbdbe6f433",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:4059ed4097f0b22640f279248e63c088d73199b23ccb514832393b22eadc212e",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:08fe28386738a6e5e3741b79853555cf39c728d70b18e5ad8faf33db0721fead",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40106,
+        "triangles": 40632,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1280,22 +1287,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:10b36232aebc557e2462d8e37335a3a7e8dd4875e62111e48efc421242704892",
+      "hash": "sha256:a47084b892f359d97d486a1e701857c3091bd89c6d231c49643fb08a4c23c923",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:332f83274f8f8d7390ec887b30ae2066ff0b9c5751878cf41511cb4e3c906f6a",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:e4084807cc744c99ea84dde8e433218070d89174fc149f4a785c4105f90904d8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41558,
+        "triangles": 42222,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1334,22 +1341,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4169090d111ece6cf6969ac119e457af36c011976a90e9cc60935e2fa639b4f6",
+      "hash": "sha256:327ba9206e463df0ca6b7b9b89c58922121eee38a7988b673cd35b8619f7ce3f",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_st_mary_of_blachernae",
-        "runtimeHash": "sha256:679fd3d3e31a30e166d9a84f4b739d22bd54a3f57ea63f575a9a75be4df4bb94",
-        "lodHash": "sha256:3433c7e618231b255529807c2176b4a95311cb232fa0a652dcfbe8c57d6217f6",
+        "runtimeHash": "sha256:c999f340697efb36e0f5abab08ee5ca4d62b9aafe940b31de344cee43e246e45",
+        "lodHash": "sha256:a9a9517078359ae4d3e867c01572642b16cf1b919eea99ada80a762eca9e4286",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42442,
+        "triangles": 43132,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/terrain-review.terrain.json",
@@ -1388,7 +1395,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

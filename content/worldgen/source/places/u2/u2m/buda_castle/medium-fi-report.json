@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.buda_castle",
-  "sourceHash": "sha256:1d97816eb981d0488e6cf01589b58b5f70463bda674568a5abc5d6e3c227883e",
-  "runtimeHash": "sha256:d79edaa294d821438070d7880a0eb2bc6609b096c41ef5c2141f2bb738c80210",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.buda_castle",
+    "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97"
+  },
+  "sourceHash": "sha256:78479c620f0d763bcc7c0bce6f49b16be8342f009df7ff4d2978e625affc038d",
+  "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c6e0812f22d62dfa744409a94681201a93593ab1593774a48360cb64b8b3b795",
-      "bytes": 79004,
-      "gzipBytes": 14187,
-      "triangles": 950,
-      "cpuBytes": 77628,
-      "gpuBytes": 77628,
+      "hash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
+      "bytes": 79208,
+      "gzipBytes": 14231,
+      "triangles": 952,
+      "cpuBytes": 77820,
+      "gpuBytes": 77820,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a93a80b816dec295f40de9bbbd20857f0319a05813c1609143cd009448cf25cc",
-      "bytes": 173684,
-      "gzipBytes": 43538,
-      "triangles": 2290,
-      "cpuBytes": 166416,
-      "gpuBytes": 166416,
+      "hash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
+      "bytes": 173856,
+      "gzipBytes": 43574,
+      "triangles": 2292,
+      "cpuBytes": 166572,
+      "gpuBytes": 166572,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2d74456fb1738deeb92188b41347959592e0c242d7f5df8fce769b9b25a1c7b7",
-      "bytes": 1130192,
-      "gzipBytes": 247057,
-      "triangles": 14771,
-      "cpuBytes": 1122836,
-      "gpuBytes": 1122836,
+      "hash": "sha256:c48e9f29691401966f81c4705e59007d0c1984ddaabc4b6978bfd863e259a5b3",
+      "bytes": 1132860,
+      "gzipBytes": 247945,
+      "triangles": 14805,
+      "cpuBytes": 1125488,
+      "gpuBytes": 1125488,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fd58d15416ad362e995c034c2604dd7c002d1bae3eac50f5cda0aabde9bb5d6b",
-      "bytes": 4221912,
-      "gzipBytes": 928345,
-      "triangles": 57385,
-      "cpuBytes": 4213308,
-      "gpuBytes": 4213308,
+      "hash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
+      "bytes": 4233676,
+      "gzipBytes": 930496,
+      "triangles": 57525,
+      "cpuBytes": 4225056,
+      "gpuBytes": 4225056,
       "errorMeters": 0.2,
       "drawCalls": 7
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:a90447c544ffa8c0b3dab7b767b7ed590b077c8def82408d972f67abe84ffc23"
+      "hash": "sha256:bcca037bee9867472b84589a175561956d350fe2045f908b53a0635a20530ff6"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,26 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:eca9cfbc790b0c6451b494cfe8a5fc93f000f27b88dbc8b67e419596b4cdb116",
+      "hash": "sha256:346a5d6745e15a899551061e4782001ee3e5307488c58aaeebe86b21a3bf2334",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          144.5097,
+          144.515,
           99.0744,
           241
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -126,31 +143,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c5b6d427fbbf46d4a1380fe080ca504274b79ba4ba45f4681f3782f9accc3633",
+      "hash": "sha256:27bfc67870b4efdde70abd6a5638fad27328a51fece1ef89a5b068264f12548d",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          144.5097,
+          144.515,
           99.0744,
           241
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -167,31 +196,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3ed32db92f1783c210530b40c5a51b740e757f10c523fb79ab7b2cbcb29c4064",
+      "hash": "sha256:b598f19f4a4d0d2726de0c9c179c2649157d0b4385921aadcf76343d57377211",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          144.5097,
+          144.515,
           99.0744,
           241
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -208,31 +249,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:279933b2b375d2b4311502ccca59069fb7fb688a2e2364b2577a2384f5d81496",
+      "hash": "sha256:5d353d5265e77be411fb7e46d32f550c7fd247b389393d89862b150fceef86d9",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          144.5097,
+          144.515,
           99.0744,
           241
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -249,31 +302,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cfa8f4c1e2aec32e44f2fd8b309fe40f8231ce412b6d75cc51370c7ab61d7e4e",
+      "hash": "sha256:9f8d09f4bcd27ad0f4937ec0933f92a4c325547292bcf70dddc3615a1fcf7118",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -290,31 +355,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5fd3c0ff6a1ec840ace6bf102e7896f7290c7ce00be57047827cc46aeb7acee4",
+      "hash": "sha256:9e0415d8399a91374c4124da2e9f415d8eba1a72929350d70eeb9a5ba72ffc1c",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -331,31 +408,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f37524720da9f14c1e91a3929dd17aaa422e50aa577d9813083224a41d835820",
+      "hash": "sha256:4e08e4ab45041d406f9a4110956ef4a5485e088ef691e09ba0b23ee5bbb00d11",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -372,31 +461,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2bd0fd86874287f84da13156cbd64fdd6d999b44babc5d85226205db7ec08952",
+      "hash": "sha256:cd5a3877b68e729e1fd08d4aa3349fdc28c49c59cf49aca09cd8b75386d513d9",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -413,31 +514,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:34da954cd69342925223460ab0251a39bdde1e5fc829fa80b7f20ad89126a139",
+      "hash": "sha256:f2d8e7658bc37fb24b7adb1b76427271938b00aefda47c71df811f8e3deb2a04",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          582.5097,
+          582.515,
           321.0744,
           1000
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -454,31 +567,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2365131cfc96c4c42f4033f191ddb268e2684838e25a0f4c8ef6324347d8ef1e",
+      "hash": "sha256:153b10080fd9336dcd80bab53462c353386f255592eb51dc2c1b1b72860cc0ba",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          582.5097,
+          582.515,
           321.0744,
           1000
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -495,31 +620,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a00525bb03957db187b4d136cfbd1724fbd6df7473c3eeec0a3ea7a3396e4abe",
+      "hash": "sha256:5cc472472dc66f67870d2bbdc0d58bddd3ca7dd0d98497893a1d05f877e6848a",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          582.5097,
+          582.515,
           321.0744,
           1000
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -536,31 +673,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2095c87e877ad8565bccd10cc47f2ddf0bfbefca48403addbd26dcca8502205f",
+      "hash": "sha256:73deb225b18bb21e77bee6a4f7391f95a69fad144ce0eacd4d46cbc51b61a4f1",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          582.5097,
+          582.515,
           321.0744,
           1000
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -577,31 +726,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b8d0043d244b810f964b69df277002868f7ad0dbaee872d353563e0f3ba86ae1",
+      "hash": "sha256:0d95c456ba8839f07391eff961d84568cd7001a03e1e3a35a34907568d734f89",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34744,
+        "triangles": 34746,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          582.5097,
+          582.515,
           321.0744,
           1000
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -618,19 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/six-wings-and-open-lions-court.png",
-      "hash": "sha256:9d545fdea936cfe61e79620de246888411aba5a8e1c93f9cfe283d9dca74d316",
+      "hash": "sha256:a92d3a793edcb73905fdd82f171e1f6f92c13cb56315f44911bc02f537f4f43b",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -659,19 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/danube-frontage.png",
-      "hash": "sha256:a18df070475034b06a2a4e64276a5f7f8b00695ac023ab91d45bb710bdd2261f",
+      "hash": "sha256:bde2b748dd04e9ba2dc9a902486ab59c1158e1028fb42be939129987a7ad0199",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -700,19 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/postwar-dome-and-ribs.png",
-      "hash": "sha256:932b14210666ab32dcd62880c4214718a53a7ff475ee1bc171164c2d4b7e4ae3",
+      "hash": "sha256:731cf5f63803a71c9d6f74fda15e2c417ba8c1eb734bd9c6114bccba2e09e2a7",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -741,19 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-a-and-b-pavilions.png",
-      "hash": "sha256:9d7815888873634829420ea83840f133b892f3b491fd2f54b7c394671066c839",
+      "hash": "sha256:3d7af03accb25d11ed35dc0f03017830ad3fbbd9c5fae70bec335303fbf781c6",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -782,19 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lions-court-and-library.png",
-      "hash": "sha256:e437a2b93c18469c7d9dc28c36034202aca7f89a00add3f3c9c77e6bdeb2a86e",
+      "hash": "sha256:e42909840f219b12b2d483a60e4e9d2f02e94cabdfe7580beb212c79fed54952",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 96623,
+        "triangles": 96763,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -823,19 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/restored-south-range.png",
-      "hash": "sha256:99dc465a317f464d291f962a4bd94f9a5d599bb1f4e4837024b464c5463de3f9",
+      "hash": "sha256:0abc0ef8c670d881a311e931cfd71bec91654c38a902dd5e7ec41f2af1ade38d",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -864,19 +1097,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/library-west-front.png",
-      "hash": "sha256:15dfcc8934f8395817d1a6e5fe13d0222d03e954038bde66fad76d497361089b",
+      "hash": "sha256:1e2d37e37947fb61c314102e60a890a18a108185e2459151d7c376b5e9a40f42",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -905,19 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-history-museum-wing.png",
-      "hash": "sha256:511563f869b8241daf666ca7bbcb871543e4b00933178a2b7d95d11f1219fd00",
+      "hash": "sha256:80b8175383470480eeff7b62d3e03da566bf6edd13d1a1354de1aa4bf6404ecb",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -946,19 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terrace-and-central-portico.png",
-      "hash": "sha256:e787eca5301ee4a70482ce752763d3018a1a8982791fca30e5f4123fd68ffb85",
+      "hash": "sha256:773650568be3ae36d3b2398a54f0a06132e5c442cbc07ade6adbdca5ce8e565b",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -987,19 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-south-range-gate.png",
-      "hash": "sha256:7f019d7abd12356a0c95b28beac4d7768bb05308844c950e5f4954b592908b8e",
+      "hash": "sha256:9381378debd3de53d139d27425a6171855415af75b53bda6b62e3abec83dae3c",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1028,19 +1309,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fitted-river-terrace-feet.png",
-      "hash": "sha256:7f3967f658dbfa9e27678f90858ca404ecc86b434d67600e5d78cacbf78b5fd0",
+      "hash": "sha256:93eb24ba3988282f412c6a9ea8f3c0a803365c3a944f3bd8cfeb7795dc8c6a86",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1069,19 +1362,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/library-platform-and-retained-hill.png",
-      "hash": "sha256:2175887347da534c0f0e33edeff5e37f8676969dbd7c1b2b96be29d67f2992d0",
+      "hash": "sha256:58bc2ed2540a30b54c23c0699bd414b49f676d382ebeeff85cdd215cb9d944bd",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1110,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-buda-skyline.png",
-      "hash": "sha256:ef9b8e41f62ae7ab975701eb16d699eb9ae534c34eb19b2bd426068582b85de9",
+      "hash": "sha256:36ba17a9f122de2108c8fb2e71e39f7b0db0e2868ae1ace872111578326a0140",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1151,19 +1468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-buda-district.png",
-      "hash": "sha256:e4dc0eb8dcd2e9777f9a9b685849ffe55d7c59fb8a46ab4ea8a4947cacd5fd55",
+      "hash": "sha256:5cb9a07f4b5e46b646db802fe5a4d523c48a4cb11f2f8e9d12083de01b6d4e78",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1192,19 +1521,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-buda-street.png",
-      "hash": "sha256:7efdbbf243c0ca96fcb5bc5a7afed9a6ce7def6c0a87a7c9faea1ab48bddbf44",
+      "hash": "sha256:f9f936691814e9b50350b47bef9dd0bb7d8cf6548592137bfdf8d1632054eabb",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:c48e9f29691401966f81c4705e59007d0c1984ddaabc4b6978bfd863e259a5b3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54805,
+        "triangles": 54839,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1233,19 +1574,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-buda-closeup.png",
-      "hash": "sha256:4f87b7e23a88e36ecdcf9b7ce7d5913c00dd4877f3fc435eb3714335925077f8",
+      "hash": "sha256:23af71e6ffe49d9b1a4a6e95e53be659d81ea749a0cebfa6985dd0cef9307207",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
@@ -1274,31 +1627,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6c77e805d30f07b589ee724da8ce064a37dea901112b4669baa62f273fb7c01d",
+      "hash": "sha256:cca169ce7a23c3a0c24a6b5be906f694c9e972c594e3d541ac09bdf286a0064c",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:108b263ea90728a815b7f5b52b8d06ae0a1a1609c92ac82064d0b5131e8e8ad5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40984,
+        "triangles": 40986,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -1315,31 +1680,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5fd3c0ff6a1ec840ace6bf102e7896f7290c7ce00be57047827cc46aeb7acee4",
+      "hash": "sha256:9e0415d8399a91374c4124da2e9f415d8eba1a72929350d70eeb9a5ba72ffc1c",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:44e0b27957f49b7686a1f4bd71318ff427b5c8629af7dd94e6dfded385088154",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42324,
+        "triangles": 42326,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -1356,31 +1733,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7276b8574806c26f4c32cf260e9e35590162378cad587262d3267efb0d80d35d",
+      "hash": "sha256:02eb72083766594dfb1d1f7e8e775282ee9c3a727d46d293cab900937b1e57d5",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:c48e9f29691401966f81c4705e59007d0c1984ddaabc4b6978bfd863e259a5b3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54805,
+        "triangles": 54839,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -1397,31 +1786,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e3495eb265a597f238aa4db4666b6278fd8dbf4b25f7772657b18226a8e39a68",
+      "hash": "sha256:c83df35b91ab797c789706eef57719894ac10405a0002fd6af62910a30daab18",
       "state": {
+        "assetId": "molen.worldgen.structure.buda_castle",
+        "runtimeHash": "sha256:e5f1c3e977943e0d56fbb6df4d510b313916f026a945db412af01ecd3a57ae97",
+        "lodHash": "sha256:1f513227733de0722675266672b58019f70470508a5e5b8a2a3085aa5d469e34",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 97419,
+        "triangles": 97559,
         "groundY": -61,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u2/u2m/buda_castle/terrain-review.height.png"
         },
         "position": [
-          291.5097,
+          291.515,
           207.0744,
           496
         ],
         "lookAt": [
-          0.5097,
+          0.515,
           54.0744,
           -8
         ],
@@ -1438,7 +1839,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.515,
+          21.0744,
+          -8
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

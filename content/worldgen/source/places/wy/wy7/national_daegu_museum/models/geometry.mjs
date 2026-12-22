@@ -7,6 +7,7 @@ import {
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { apron, footing, outline, ramp, stair } from './plan.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.95 },
@@ -372,7 +373,7 @@ function draw(out, tier) {
   accessibilityRamp(out, tier);
   landing(out);
 }
-export const buildSkyline = (out) => draw(out, 0);
-export const buildDistrict = (out) => draw(out, 1);
-export const buildStreet = (out) => draw(out, 2);
-export const buildCloseup = (out) => draw(out, 3);
+export const buildSkyline = outwardFaces((out) => draw(out, 0), { grade: -2 });
+export const buildDistrict = outwardFaces((out) => draw(out, 1), { grade: -2 });
+export const buildStreet = outwardFaces((out) => draw(out, 2), { grade: -2 });
+export const buildCloseup = outwardFaces((out) => draw(out, 3), { grade: -2 });

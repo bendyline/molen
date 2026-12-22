@@ -16,4 +16,4 @@ Physical Silk-reeling Plant Q107020325 only; broader site Q7818931/east and west
 
 Independent400m129x129 source field,16641 values/two rawtiles frozen before floor0/sections; fixed166.0464m provider datum retained. Exact threshold/footing/grade contact unresolved; geographic preview/replaceFootprint=false. No fitting, flattening, reacquisition, landscaping or surrounding ground plate.
 
-Build: `node content/worldgen/source/places/xn/xn6/tomioka_silk_mill/models/generate-tomioka-silk-mill.mjs`. Add `--check` to verify exact regeneration. 21828 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn6/tomioka_silk_mill/models/generate-tomioka-silk-mill.mjs`. Add `--check` to verify exact regeneration. 21858 triangles; 6 materials; no embedded photographs.

@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sr/srb/florence_cathedral/',
@@ -925,10 +926,10 @@ function build(out, d) {
     sides(face, rec.tower.polygons[0].outline, footing, 0, 'foundation');
   }
 }
-export const buildFlorenceSkyline = (out) => build(out, 0);
-export const buildFlorenceDistrict = (out) => build(out, 1);
-export const buildFlorenceStreet = (out) => build(out, 2);
-export const buildFlorenceCloseup = (out) => build(out, 3);
+export const buildFlorenceSkyline = layered((out) => build(out, 0));
+export const buildFlorenceDistrict = layered((out) => build(out, 1));
+export const buildFlorenceStreet = layered((out) => build(out, 2));
+export const buildFlorenceCloseup = layered((out) => build(out, 3));
 export const florenceStudy = {
   id: 'florence_cathedral',
   key: 'florence_cathedral',
@@ -938,7 +939,7 @@ export const florenceStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: layered((out) => build(out, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual Florence cathedral exterior with mapped nave/tribunes/buttress bodies, ribbed octagonal red dome and open lantern/gold crown, polychrome west facade with three closed pointed portals and rose windows, and adjacent square Giotto campanile with open triple belfry.',

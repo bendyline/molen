@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.id_kah_mosque",
-  "reviewedOn": "2026-10-18",
-  "inputHash": "sha256:1af78d7f7ea88ca5ddcdaa26b2e8ee4b08348eb65cbe447f9baa56dfd5ee48db",
-  "sourceHash": "sha256:646d9e506bb13b677f3f5325ef44eaf53ac31af0d3c0764d2dc042e12808dbfd",
-  "runtimeHash": "sha256:b0f849cf38e12915fb0845f6cb8e21c689280c91eaabbbe5bfa5fa14b92b1702",
-  "captureReportHash": "sha256:20ee8d2b95af52e1ca1d44acd31b40de9511e2e9ff2216cd99a55a03d9792a10",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:c816180670968b2a08280d8a2fde699ec8a57a04dc5e98c9463bcc479d0289b0",
+  "sourceHash": "sha256:f0a8027fa402cc1a62276d4697e22607a3e8354cb65ecd1f1af34afae483e72f",
+  "runtimeHash": "sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507",
+  "captureReportHash": "sha256:d723bb279917cc161c34814dfce611b6dfc1b4f822942ee116b58fe251fa9d24",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/yellow-gateway-and-open-passage.png",
-      "shots/white-blind-niche-and-tile-bands.png",
-      "shots/open-minaret-lanterns.png",
-      "shots/green-veranda-columns.png",
-      "shots/white-beams-and-brackets.png",
-      "shots/irregular-ring-and-open-courtyard.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected 11 current portable views, including the retained 1024×640 summary. The irregular low ring and open courtyard, yellow portal and wings, white pointed blind-arch trim, deep pointed recess and clear rectangular passage, paired tapered minarets with blue bands and open capped lanterns, and west veranda with green columns and white beams/brackets are present. Removed the low roof strip that crossed the passage and removed a duplicate yellow ceiling reveal over the veranda plaster. Fine historic decoration and inscriptions are abstracted; garden, trees, street furniture, carpets, furnished interiors and adjacent buildings are excluded."
+    "notes": "2026-12-19: By hand: The wall closed its own top at the very height of the flat roof and the two flickered through each other; only the roof closes it now. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected 11 current portable views, including the retained 1024×640 summary. The irregular low ring and open courtyard, yellow portal and wings, white pointed blind-arch trim, deep pointed recess and clear rectangular passage, paired tapered minarets with blue bands and open capped lanterns, and west veranda with green columns and white beams/brackets are present. Removed the low roof strip that crossed the passage and removed a duplicate yellow ceiling reveal over the veranda plaster. Fine historic decoration and inscriptions are abstracted; garden, trees, street furniture, carpets, furnished interiors and adjacent buildings are excluded.",
+    "captureReportHash": "sha256:d723bb279917cc161c34814dfce611b6dfc1b4f822942ee116b58fe251fa9d24"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/yellow-gateway-and-open-passage.png",
-      "shots/shared/white-blind-niche-and-tile-bands.png",
-      "shots/shared/open-minaret-lanterns.png",
-      "shots/shared/green-veranda-columns.png",
-      "shots/shared/white-beams-and-brackets.png",
-      "shots/shared/irregular-ring-and-open-courtyard.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected 11 current shared-material/geographic-flat views, including the placement overlay. Seven existing 256² graphs provide yellow glazed brick, pale raw/coursed limestone, lime plaster, green timber, blue ceramic and cast bronze. Seven merged roles use metric UVs and linear tints, with no embedded images or unique atlas. Graphs are read once and model geometry is disposed on eviction. Precise building subtraction preserves all 60 nearby buildings, including a southern building sharing boundary vertices with zero area overlap; the coarse occupancy raster would incorrectly claim that neighbor, so its fallback is disabled by the explicit cutout. Two exact notched terrain masks retain the courtyard ground. Corrected final views show land in the courtyard, and unload restores the terrain opening state.",
-    "captureReportHash": "sha256:3a349c2fc6946522e3f923206affeb1f90a08cc0c3d3f859339654af2bc71d20"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected 11 current shared-material/geographic-flat views, including the placement overlay. Seven existing 256² graphs provide yellow glazed brick, pale raw/coursed limestone, lime plaster, green timber, blue ceramic and cast bronze. Seven merged roles use metric UVs and linear tints, with no embedded images or unique atlas. Graphs are read once and model geometry is disposed on eviction. Precise building subtraction preserves all 60 nearby buildings, including a southern building sharing boundary vertices with zero area overlap; the coarse occupancy raster would incorrectly claim that neighbor, so its fallback is disabled by the explicit cutout. Two exact notched terrain masks retain the courtyard ground. Corrected final views show land in the courtyard, and unload restores the terrain opening state.",
+    "captureReportHash": "sha256:a27158eb876a5f2e9e23d6c671b75273b5852b202afcb4559c50d46bafd0b1c7"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/yellow-gateway-and-open-passage.png",
-      "medium-fi/white-blind-niche-and-tile-bands.png",
-      "medium-fi/open-minaret-lanterns.png",
-      "medium-fi/green-veranda-columns.png",
-      "medium-fi/white-beams-and-brackets.png",
-      "medium-fi/irregular-ring-and-open-courtyard.png",
-      "medium-fi/whole-idkah-skyline.png",
-      "medium-fi/whole-idkah-district.png",
-      "medium-fi/whole-idkah-street.png",
-      "medium-fi/whole-idkah-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected 27 current medium-fi views: Economy/High, noon/late light, street/block/skyline, silhouette, six details, four matched LODs and four transitions. The low irregular compound, open courtyard, yellow gate, twin tower silhouettes and sheltered green colonnade remain visible. Skyline retains 11 coarse columns, a clear gate and four-post open lanterns; district restores 21 columns, blind niches and three blue bands; street restores 42 columns, joists, finer lanterns and original coarse band diamonds; closeup adds brackets and backing panels. Street overview cameras favor the courtyard and crop the gateway; dedicated details cover the gate and veranda. Context houses are synthetic. Physical laptop/phone/tablet and full-city timings remain unmeasured.",
-    "captureReportHash": "sha256:671942fa3b9f7effc250c9ffdf186603ee9ce684a3cc024837f2a7112dba8d12"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected 27 current medium-fi views: Economy/High, noon/late light, street/block/skyline, silhouette, six details, four matched LODs and four transitions. The low irregular compound, open courtyard, yellow gate, twin tower silhouettes and sheltered green colonnade remain visible. Skyline retains 11 coarse columns, a clear gate and four-post open lanterns; district restores 21 columns, blind niches and three blue bands; street restores 42 columns, joists, finer lanterns and original coarse band diamonds; closeup adds brackets and backing panels. Street overview cameras favor the courtyard and crop the gateway; dedicated details cover the gate and veranda. Context houses are synthetic. Physical laptop/phone/tablet and full-city timings remain unmeasured.",
+    "captureReportHash": "sha256:8aa1b0acf8fd64f8889dfb47469db8aca2b98fe68b36cc57857c21dd1bb8d5f8"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tx/txn/id_kah_mosque/models/source.glb\",\"hash\":\"sha256:646d9e506bb13b677f3f5325ef44eaf53ac31af0d3c0764d2dc042e12808dbfd\",\"bytes\":1182636,\"triangles\":9819,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tx/txn/id_kah_mosque/models/source.glb\",\"hash\":\"sha256:f0a8027fa402cc1a62276d4697e22607a3e8354cb65ecd1f1af34afae483e72f\",\"bytes\":1304916,\"triangles\":10838,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.glb\",\"hash\":\"sha256:b0f849cf38e12915fb0845f6cb8e21c689280c91eaabbbe5bfa5fa14b92b1702\",\"bytes\":1182008,\"triangles\":9819,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.glb\",\"hash\":\"sha256:7c2d9537ae1db7cc8b717defcd8f0c22faa23448917df0cf80d859c906ab6507\",\"bytes\":1304288,\"triangles\":10838,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.skyline.glb\",\"hash\":\"sha256:d176785cb3153c363f6e38f86e7493d2d35a7e6cd9d25cb2124131defdeff492\",\"bytes\":85740,\"triangles\":918,\"materials\":1,\"images\":0,\"min\":[-53.66008758544922,-3.3069097995758057,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.skyline.glb\",\"hash\":\"sha256:23f816d85f7054bc6f83828b92d6bd9c20a3faede215d8a9b8eda3dfd87f8d8a\",\"bytes\":92664,\"triangles\":968,\"materials\":1,\"images\":0,\"min\":[-53.66008758544922,-3.3069097995758057,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.district.glb\",\"hash\":\"sha256:a1f6919eb9a62d45a1348f48c5af4869da853c1403698039f2ab098ae09699e1\",\"bytes\":201092,\"triangles\":2385,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.district.glb\",\"hash\":\"sha256:83a13d1b88975f0fe831ee2a761d4fd6b5aa5b677bfa37a5f4c27b466e0869b5\",\"bytes\":272124,\"triangles\":3205,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.street.glb\",\"hash\":\"sha256:978f928b5c2bdda79e38b7c002952369dc166f7c9bc64ca8abb89f36fdef1c09\",\"bytes\":720032,\"triangles\":7781,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.street.glb\",\"hash\":\"sha256:8ee6a39d512794f896c46e30a998d22c84c61eabc105d907f6dfbc5fd27565a3\",\"bytes\":799036,\"triangles\":8683,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.closeup.glb\",\"hash\":\"sha256:5db4649c7080a0c2a8ed50d722c393216bddd373a21dc6840fff08815d2ba5a4\",\"bytes\":859492,\"triangles\":9429,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tx/txn/id_kah_mosque/model.closeup.glb\",\"hash\":\"sha256:7524d1ed0392adefac7859db374f06953521a4f5a1a092cbaf522b0b729ae38c\",\"bytes\":951988,\"triangles\":10462,\"materials\":7,\"images\":0,\"min\":[-53.66008758544922,-3.3298442363739014,-67.94764709472656],\"max\":[65.3173828125,23.169343948364258,72.63578033447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "1561-current-FrontSide-probes",

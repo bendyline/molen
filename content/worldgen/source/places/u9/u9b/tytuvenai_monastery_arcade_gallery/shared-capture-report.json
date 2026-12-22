@@ -1,11 +1,11 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery",
-  "inputHash": "sha256:2c3a7b26a8567fd02895e41cdcfa2277f136244b8f69dff818f20ac8a20664df",
-  "sourceHash": "sha256:3fea3c476283b30bf646531fba6c876f8ba31a653d6694d26553bbc2919a327a",
-  "runtimeHash": "sha256:7e3b59ee96e3d0821729888489efe3d5aa892c7a0dbaf60fff8ceb8549a6d544",
+  "inputHash": "sha256:657e3e00663aadd30bc30ac6bbfaf8124d7ddbc1f153741bd30fe54503946310",
+  "sourceHash": "sha256:b0e8edd07328ea63aab2c8ce8e9febd722bd85b0eb86b90afedc4504680fc257",
+  "runtimeHash": "sha256:fff27b3d9ee621b7917caf2fcebff0321b19fae804118b7c24e3dcf805021e84",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:42cd40e91adbcd92e61c6877a04c8338a723b3fd5a56a53054958c97ba01c91d",
   "footprintLabel": "Mapped exterior envelope",
   "reflectionMode": "sky-pmrem",
@@ -38,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:0d476b871f532864583c7ce11f86e0308349f873b964214ba44c01e70b7d8dbc",
+      "hash": "sha256:b28c2a4140b3d652d2173417e4699c027787fdb00377d283861cddd2284445dc",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -54,43 +54,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -100,30 +97,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -140,21 +113,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8202c400620246793ca83ed878b659172c86112263e5a8e5789c9dbb1509e4e6",
+      "hash": "sha256:7a1133369315af7a03e894e76ce76315f5c7ddce213d6394e6fc8a23238d7629",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -170,43 +145,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -216,30 +188,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -256,21 +204,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:11185f7a939e1bd35fc0506496c03c847952100983d9012714f57c086e10f7e3",
+      "hash": "sha256:603c35ea5d9699aa4146ff38adaeed68c41c8aba2dbe3ac41a2d0da255cca7ed",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -286,43 +236,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -332,30 +279,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -372,21 +295,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:425d1e187192e9c7fab55c30260570d37a130532434e1226ba3304431220aa03",
+      "hash": "sha256:4807e67e2d20018b6d58c1e02c303cc347939de4ee4b300744267bf4298ef248",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -402,43 +327,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -448,30 +370,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -488,21 +386,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/tile-roofed-gallery-around-the-court.png",
-      "hash": "sha256:471fa22a5ee10dad0714ea2ab3da6acd92f2ed1a6acad655f754546efd6773ee",
+      "hash": "sha256:1291b67a2314c3ea85261ee5c7fea903ed4f41f536237234d941d3971169f7ac",
       "camera": {
         "name": "tile-roofed-gallery-around-the-court",
         "position": [
@@ -527,43 +427,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -573,30 +470,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -613,21 +486,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/open-arches-and-recessed-paving.png",
-      "hash": "sha256:88278921b34441c2edd052403e78a9b7e93970e34763381bbf4a81e63663f06c",
+      "hash": "sha256:8b6af45e8dfa0e4073d6ebfdd5c48b21a2a550262506c98fbcca692c263a33d7",
       "camera": {
         "name": "open-arches-and-recessed-paving",
         "position": [
@@ -652,43 +527,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -698,30 +570,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -738,21 +586,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/west-portal-and-corner-chapel.png",
-      "hash": "sha256:b592dbca587efd9582e38bc6faafcb57e295bca155e40ef1b8d1b615544e5ff7",
+      "hash": "sha256:fa83f852dcacf33bc424fb5f6ed1ff4708436d9994cd2ab84e578af35df5fe43",
       "camera": {
         "name": "west-portal-and-corner-chapel",
         "position": [
@@ -777,43 +627,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -823,30 +670,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -863,21 +686,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 6,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:bb74c67a63b74076aa3445e06cbf48ac3986d7e83f1f048ce6d8c6dbd8931b45",
+      "hash": "sha256:629b1fa336f4b5373b3dda75828fbe4dd4961152e7c8f2c66f376cbf85b225f3",
       "camera": {
         "name": "placement",
         "placement": true
@@ -893,43 +718,40 @@
         ],
         "heading": 0,
         "meshes": 5,
-        "triangles": 5413,
+        "triangles": 6059,
         "bounds": {
           "min": [
             -35.6467208864633,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.03812427632511
           ],
           "max": [
             37.002296447521076,
             7.190000057220459,
-            36.67639140971005
+            36.639678763225675
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
             -35.64672088623047,
-            -1.2888251543045044,
+            -1.373242974281311,
             -39.038124084472656
           ],
           "max": [
             37.002296447753906,
             7.190000057220459,
-            36.6763916015625
+            36.63967514038086
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "03c9dd30-7f88-4757-be0c-3ea54371f70d",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f588217-10b3-4256-b663-89e6a3c19d98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f5d00892-e050-4f03-aac5-93edf4a2549a",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "0d41665e-09eb-4037-b5ba-fe62045087e0",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "6b670c96-05a3-4fcb-976c-07f092880dc1"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "421cdf52-9fd7-46d3-855a-cbe6eb422c02",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "2a9d1cef-e74d-4064-b91a-d69e64305546",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "5f7abdd1-1ab4-4acc-8652-1beb1c7db018",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "f2219acd-2c6c-44da-b30d-de87b939c0a6",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "b0f6ae75-3721-43f5-8d1d-7118b7a80a37"
         },
         "loads": [
-          "molen.worldgen.structure.tytuvenai_bernardine_monastery_house",
-          "molen.worldgen.structure.tytuvenai_church_of_the_virgin_mary",
-          "molen.worldgen.structure.tytuvenai_holy_stairs_chapel",
           "molen.worldgen.structure.tytuvenai_monastery_arcade_gallery"
         ],
         "selectionBounds": [
@@ -939,30 +761,6 @@
           55.597568782679986
         ],
         "terrainSamples": [
-          {
-            "placementId": "tytuvenai-bernardine-monastery-house",
-            "coordinate": [
-              23.200931354797337,
-              55.596593386940654
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-church-of-the-virgin-mary",
-            "coordinate": [
-              23.20098859125974,
-              55.59679146600387
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "tytuvenai-holy-stairs-chapel",
-            "coordinate": [
-              23.200113906821137,
-              55.59694310136379
-            ],
-            "height": 0
-          },
           {
             "placementId": "tytuvenai-monastery-arcade-gallery",
             "coordinate": [
@@ -979,16 +777,18 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 5415
+        "renderedTriangles": 6061
       }
     }
   ],

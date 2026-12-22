@@ -1,6 +1,7 @@
 /** The interlocking Q1 office blocks and the glazed courtyard along the campus axis. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.84, metallic: 0 },
@@ -127,7 +128,8 @@ function officeBlocks(out, tier) {
       [x1, z0],
       [x0, z0],
     ];
-    for (const side of idx < 2 ? [0, 1, 2, 3] : [0, 2]) {
+    // The top link stands clear above the lower block, so its long side there is an outside wall.
+    for (const side of idx < 2 ? [0, 1, 2, 3] : idx === 3 ? [0, 2, 3] : [0, 2]) {
       if (mask.includes(side) && ((idx === 0 && side === 1) || (idx === 1 && side === 3))) {
         const a = plan[side],
           b = plan[(side + 1) % 4];
@@ -221,6 +223,6 @@ function q1(out, tier) {
   officeBlocks(out, tier);
   atrium(out, tier);
 }
-export const buildMaster = (out) => q1(out, 'master');
-export const buildDistrict = (out) => q1(out, 'district');
-export const buildSkyline = (out) => q1(out, 'skyline');
+export const buildMaster = outward((out) => q1(out, 'master'), { open: ['glass'], maxTriangles: 16000 });
+export const buildDistrict = outward((out) => q1(out, 'district'), { open: ['glass'], maxTriangles: 4000 });
+export const buildSkyline = outward((out) => q1(out, 'skyline'), { open: ['glass'], maxTriangles: 1000 });

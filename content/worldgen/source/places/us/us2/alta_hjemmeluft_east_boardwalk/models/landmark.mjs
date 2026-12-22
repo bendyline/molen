@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -217,8 +218,8 @@ function build(out, tier) {
       }
   }
 }
-export const buildSkyline = (out) => build(out, 0),
-  buildDistrict = (out) => build(out, 1),
-  buildStreet = (out) => build(out, 2),
-  buildCloseup = (out) => build(out, 3),
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 }),
+  buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 }),
+  buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 }),
+  buildCloseup = outward((out) => build(out, 3), { maxTriangles: 64000 }),
   buildMaster = (out) => build(out, 4);

@@ -11,6 +11,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -461,10 +462,10 @@ function build(out, lod) {
   crown(out, lod);
   for (const offset of plan.escalators.offsets) escalator(out, offset, lod);
 }
-export const umedaSkyline = (out) => build(out, 0);
-export const umedaDistrict = (out) => build(out, 1);
-export const umedaStreet = (out) => build(out, 2);
-export const umedaCloseup = (out) => build(out, 3);
+export const umedaSkyline = outward((out) => build(out, 0), { open: ['tube'], maxTriangles: 1000 });
+export const umedaDistrict = outward((out) => build(out, 1), { open: ['tube'], maxTriangles: 4000 });
+export const umedaStreet = outward((out) => build(out, 2), { open: ['tube'] });
+export const umedaCloseup = outward((out) => build(out, 3), { open: ['tube'] });
 const recipe = 'umeda-sky-building-model.mjs';
 const camera = [-181, 94, 262],
   lookAt = [0, 86, 0];

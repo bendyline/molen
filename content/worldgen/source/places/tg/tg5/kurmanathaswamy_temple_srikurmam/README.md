@@ -12,4 +12,4 @@ The July 2021 model covers the mapped temple and courtyard ranges. Heights, roof
 
 Original source elevation samples are preserved. The modeled court pavement and entry threshold are approximate. Ground contact varies slightly around the precinct perimeter.
 
-Build: `node content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/models/generate-srikurmam-temple.mjs`. Add `--check` to verify exact regeneration. 16652 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tg/tg5/kurmanathaswamy_temple_srikurmam/models/generate-srikurmam-temple.mjs`. Add `--check` to verify exact regeneration. 16916 triangles; 5 materials; no embedded photographs.

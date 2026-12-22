@@ -1,768 +1,832 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.italia_viaduct",
-  "inputHash": "sha256:b039579bcc48f6ec3a59a90bcfbf484a9cbcd7803a34b3aee622665d3c929d8d",
-  "sourceHash": "sha256:a46fea7a61e57ad2cc88bf330ceb4d95dbdfb97263992c3d23857d8518c1eb00",
-  "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.italia_viaduct",
     "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772"
   },
+  "sourceHash": "sha256:a46fea7a61e57ad2cc88bf330ceb4d95dbdfb97263992c3d23857d8518c1eb00",
+  "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-      "bytes": 91484,
-      "gzipBytes": 30445,
-      "triangles": 932,
-      "cpuBytes": 87564,
-      "gpuBytes": 87564,
+      "hash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+      "bytes": 99272,
+      "gzipBytes": 32981,
+      "triangles": 1000,
+      "cpuBytes": 95352,
+      "gpuBytes": 95352,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-      "bytes": 362956,
-      "gzipBytes": 94048,
-      "triangles": 3812,
-      "cpuBytes": 359004,
-      "gpuBytes": 359004,
+      "hash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+      "bytes": 387852,
+      "gzipBytes": 103263,
+      "triangles": 4000,
+      "cpuBytes": 383896,
+      "gpuBytes": 383896,
       "errorMeters": 0.68,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
-      "bytes": 1069256,
-      "gzipBytes": 290533,
-      "triangles": 11960,
-      "cpuBytes": 1065288,
-      "gpuBytes": 1065288,
+      "hash": "sha256:2f989f89dce94d8fac730c3905c45131b35ccf04c63061a6d436f7b861adb7e9",
+      "bytes": 1309112,
+      "gzipBytes": 353184,
+      "triangles": 14573,
+      "cpuBytes": 1305140,
+      "gpuBytes": 1305140,
       "errorMeters": 0.3,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:09a82197d62fbc51e3e0cf5d41a3aecafc3ef8ebc81653a3d00eac3bdb293498",
-      "bytes": 2522180,
-      "gzipBytes": 576379,
-      "triangles": 30360,
-      "cpuBytes": 2518200,
-      "gpuBytes": 2518200,
+      "hash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+      "bytes": 2743468,
+      "gzipBytes": 643120,
+      "triangles": 32519,
+      "cpuBytes": 2739488,
+      "gpuBytes": 2739488,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:6ad1298e519bd9cc465250c8940d42aac4c41380d4b4800f03cb9fbf3778d615"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:60c110e464ef51ca1d5f245dd0f107db9bde95365ec5d7f62024fb6c01176ae7"
+    }
   },
-  "fixtureHash": "sha256:5c14da667b21e905184b74d2d2e3e3718e9f77ea16df1fc8037a3a0bf83afdc4",
+  "focus": {
+    "center": [
+      0,
+      122,
+      56
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f8136d294bf23470a3a98ae53a5660f2ddab37d3bc0ab8709b408b9f436d0c33",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          10,
-          396,
-          685
-        ],
-        "lookAt": [
-          3,
-          122,
-          56
-        ],
-        "fov": 67,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-        "level": "skyline",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 493690,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d9f63911224687805cfb596983e5c4dcc6db701c9f9003c277100d823369520",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          24,
-          441,
-          730
-        ],
-        "lookAt": [
-          5,
-          120,
-          58
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 493690,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6a52b1620f3a47aff52deeed7aa075f14b6ae5eaac2ed3da90ae7a2c63f7fdbb",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          24,
-          441,
-          730
-        ],
-        "lookAt": [
-          5,
-          120,
-          58
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 493690,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5557fe0b3b2c476a1dad4fc5506b9738d16f5b334b3d7a8a8677673b673ae2bb",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          24,
-          441,
-          730
-        ],
-        "lookAt": [
-          5,
-          120,
-          58
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 493690,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2ddb5441092c4eb00bd7df43ac862bd42fb4ab9a96ec3f57e82b0ee1867690d2",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          24,
-          441,
-          730
-        ],
-        "lookAt": [
-          5,
-          120,
-          58
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:e2de99e8a69394499ef56085e84591633da83465847069e664ac75a013667410",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 493690,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:18fe6d4c374959991c83b62600ea7c42472abdf522772a80cf797bb7fa7f331c",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          10,
-          396,
-          685
-        ],
-        "lookAt": [
-          3,
-          122,
-          56
-        ],
-        "fov": 67,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-        "level": "district",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 496570,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a6b70e453f5740d7c7395806784918b81992486a1566016404cacc6312dd2395",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -22,
-          197,
-          374
-        ],
-        "lookAt": [
-          -43,
-          95,
-          61
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 492020,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:875f0d531f43bfa8fc34c00723fcdf86e22d931adac6a651f732ddccb18a06c4",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -22,
-          197,
-          374
-        ],
-        "lookAt": [
-          -43,
-          95,
-          61
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 492020,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d399730ead88761064eb3768a3e1f31bfeb07d251a17a2210d043eda0eed126e",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -22,
-          197,
-          374
-        ],
-        "lookAt": [
-          -43,
-          95,
-          61
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 492020,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3393b81288826fd8446af56e4566654ba703f9f203959fa6000dbf3637cbdfc5",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -22,
-          197,
-          374
-        ],
-        "lookAt": [
-          -43,
-          95,
-          61
-        ],
-        "fov": 66,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:6f4affe69a88df2541d3b8174d4345a312728099d57774aac6915e10afeab8bc",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 492020,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:127e81887b90da1c25b7ada58d5f36b894594e76755d9235e4110ab10d15f601",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          10,
-          396,
-          685
-        ],
-        "lookAt": [
-          3,
-          122,
-          56
-        ],
-        "fov": 67,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
-        "level": "street",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 504718,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:babfc86ffae4a132626a9d62215e96d3feedd1dbf78514e3105214ea45049f94",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -353,
-          210,
-          50
-        ],
-        "lookAt": [
-          -108,
-          177,
-          62
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:13eff6159e95365e9e351da1158d8ba848bc49a4882db6cf9e51f4be51f1caaa",
       "state": {
         "assetId": "molen.worldgen.structure.italia_viaduct",
         "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
-        "level": "street",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 503954,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          148,
+          139
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:248cf498df533a8b3af4b04d122790ee1fab3f08c06729c4a6fd0dcfac900d25",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -353,
-          210,
-          50
-        ],
-        "lookAt": [
-          -108,
-          177,
-          62
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:1468b19a44282e02b384505f8e543eb3b45ed279fef14a453dd3f2d34f11d364",
       "state": {
         "assetId": "molen.worldgen.structure.italia_viaduct",
         "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
-        "level": "street",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 503954,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          148,
+          139
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e36c6d569d86e59d5e5d5ce8722680c56d832c751e1ff3a380f20eb5156bbeda",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -353,
-          210,
-          50
-        ],
-        "lookAt": [
-          -108,
-          177,
-          62
-        ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:ae7afa1f76fd393d6b8377f785ff6be9343772941db8da5d55c7cb2eb9470843",
       "state": {
         "assetId": "molen.worldgen.structure.italia_viaduct",
         "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
-        "level": "street",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 503954,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          148,
+          139
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9c4c21fb5b67d23934adae8350e82fa6b31f8614115065c22d42a03da83a5fd0",
-      "camera": {
-        "name": "main-street-late-high",
+      "hash": "sha256:a2f21dda277dd7b0134cf57284a0610ce2d1427f8b0fe16ba5c54b63abb44906",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          48,
+          148,
+          139
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:125ffa3a85ad8704170b9c4ee4c3f28f265b0aca89d70326cd842e83b78ac912",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:424295d870cedc9a4de2d6d8b8a25cbe7a413668fe56223e0cb724b6605f4a28",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:8974ca49c71c29e0450c956133639fa5f6bd0f394a4937685f5354cc70c23f4f",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:e100dff428a898ef5b724a09aad41f2528034061bad9f7560408a22d20456e7f",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:56d7dd12e24c41c179dc2d66353ec4fc5b5ea71cca4e12be69d450b5cf993ef3",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          222,
+          392
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:2004dbcaab5474a4d57b291d79942d9b48eae5a15707bdbb20311b78ac42cae7",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          222,
+          392
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:0c11f4e26d4a5aecd7374d7b1318d91b1e2ad34abbfab23b85f3ef6c7d9aba31",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          222,
+          392
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:6f84b5eaa8e87a311cb260c7750c7b198ea5f904436cf9f786bcf041eec34f98",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          222,
+          392
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:1bd37ef2156a6d6aad6ccbef6d69dac290ede4b002da4c108b3b1ff651e82441",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 248810,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          222,
+          392
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/red-steel-girder-and-gorge.png",
+      "hash": "sha256:1fada36c6416628c246d9f3455514a7be404c85017ff108b1104e15f5a6cb37a",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -125,
+          226,
+          397
+        ],
+        "lookAt": [
+          -49,
+          105,
+          60
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/paired-carriageways.png",
+      "hash": "sha256:7bb7e8247ffe8f6d4da66d0810e0644af55cdaa19396f090b6e26a6d0f70b27e",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
         "position": [
           -353,
           210,
@@ -773,132 +837,628 @@
           177,
           62
         ],
-        "fov": 54,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
         ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/gorge-piers-and-footings.png",
+      "hash": "sha256:a3053095435c38756a8b34e0dde187d99c15f31eb5c76164eb316cf3b50c7616",
       "state": {
         "assetId": "molen.worldgen.structure.italia_viaduct",
         "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:965fca5aaa366e90922f58b7f873696bbf26ba4b92b98ea5d3301ef5e02c4ecb",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -188,
+          110,
+          -125
+        ],
+        "lookAt": [
+          -46,
+          99,
+          61
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-bridge-and-tunnel-joins.png",
+      "hash": "sha256:96fa20653448950a02030f0c177023f6c22fd71d2914898f0e9a949663ad6f9f",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -590,
+          243,
+          121
+        ],
+        "lookAt": [
+          -490,
+          173,
+          12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/southern-curved-approach.png",
+      "hash": "sha256:bbc3da1a1b0f646d12716fc5e3ff9a6c185dcc268a3c5dd3d2154fc24367070c",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          592,
+          213,
+          -133
+        ],
+        "lookAt": [
+          466,
+          148,
+          23
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/under-the-main-steel-span.png",
+      "hash": "sha256:3bc376a53cdccdcef550730e1f5bd31bd0acf74c0db29e17307ddf35e08659ba",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          -20,
+          95,
+          226
+        ],
+        "lookAt": [
+          -37,
+          144,
+          59
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/italia_viaduct-skyline.png",
+      "hash": "sha256:c19bbaa5feebe84098def951016edad28164206fbfc02de73b09cdd45a0f3161",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          10,
+          396,
+          685
+        ],
+        "lookAt": [
+          3,
+          122,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/italia_viaduct-district.png",
+      "hash": "sha256:f7dab01ad43b06e531fd5471302c1539bc44b6d13f1c3c6d9bdb4057eea654b3",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          10,
+          396,
+          685
+        ],
+        "lookAt": [
+          3,
+          122,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/italia_viaduct-street.png",
+      "hash": "sha256:a5327bd7cabce266b3433b5bd713b4a87ea9216040b192c6d66071277f6414bc",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2f989f89dce94d8fac730c3905c45131b35ccf04c63061a6d436f7b861adb7e9",
         "level": "street",
         "distance": "street",
-        "time": "late",
+        "time": "noon",
         "mode": "high",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 16,
-        "triangles": 503954,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
+        "drawCalls": 9,
+        "triangles": 268623,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          10,
+          396,
+          685
+        ],
+        "lookAt": [
+          3,
+          122,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/italia_viaduct-closeup.png",
+      "hash": "sha256:6d2d9a57fd7b1928d4ea619be3cac573507ce813e8986eb96d2e5207affe2bcf",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          10,
+          396,
+          685
+        ],
+        "lookAt": [
+          3,
+          122,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:67ab45df64953944ef70fc2d2ecf6a226e9648368f47f399c3663ac7908141e6",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2784f407d72ffa757bda18fa4a479bca9f28d60585a1d756a45aea3ada3faaee",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 255050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:424295d870cedc9a4de2d6d8b8a25cbe7a413668fe56223e0cb724b6605f4a28",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:22d5239ab46881fb23d797a2a809b025aab72c366bbeae939a2f3c194a7aa538",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 258050,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:cf2f273ea11fc5e15faf0d436f0c3f3038f44e0cdc4f1693a8d2d226a2ca35ca",
+      "state": {
+        "assetId": "molen.worldgen.structure.italia_viaduct",
+        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
+        "lodHash": "sha256:2f989f89dce94d8fac730c3905c45131b35ccf04c63061a6d436f7b861adb7e9",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 268623,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          184,
+          224
+        ],
+        "lookAt": [
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          122,
+          56
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e6d4241c613d488b955bccb5d9d46a48ae2f6da8fca571f7f35eece4d3f8ed70",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          10,
-          396,
-          685
-        ],
-        "lookAt": [
-          3,
-          122,
-          56
-        ],
-        "fov": 67,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ]
-      },
+      "hash": "sha256:2e2758b718e41696fffb89cbb6f6b26fb94ce510a1a3f5343dba5d9fd126a1a3",
       "state": {
         "assetId": "molen.worldgen.structure.italia_viaduct",
         "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:09a82197d62fbc51e3e0cf5d41a3aecafc3ef8ebc81653a3d00eac3bdb293498",
+        "lodHash": "sha256:bc73bd69a2bdb8cbd55c665b2c1372b7f216edfa6602c373940075c3fdd5039d",
         "level": "closeup",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 523118,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 286569,
+        "groundY": -56,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/sr/sr5/italia_viaduct/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0eb74096d6bbd2816c94dcbfecd20a408721f55477dbebddd840113b9b507d40",
-      "camera": {
-        "name": "main-silhouette",
         "position": [
-          10,
-          396,
-          685
+          97,
+          184,
+          224
         ],
         "lookAt": [
-          3,
+          0,
+          133,
+          56
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
           122,
           56
         ],
-        "fov": 67,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.italia_viaduct",
-        "runtimeHash": "sha256:2d30fff46c334c146a3dbfb19d6ff06462461a8fc0d3a3cf1eac284569ff1772",
-        "lodHash": "sha256:09a82197d62fbc51e3e0cf5d41a3aecafc3ef8ebc81653a3d00eac3bdb293498",
-        "level": "closeup",
-        "placementId": "italia.viaduct",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 523118,
-        "visibleMemberDraws": {
-          "italia.viaduct": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The curved red steel deck, tall concrete piers and open gap between the two carriageways read at all four levels. Near tiers add distinct guardrails, paint, expansion joints and bearings."
+  "errors": []
 }

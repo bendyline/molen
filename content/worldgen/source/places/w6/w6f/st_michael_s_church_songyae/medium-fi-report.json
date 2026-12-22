@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-    "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc"
+    "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626"
   },
-  "sourceHash": "sha256:36817b4909aa6850d45ecd9e9bdc38b2a313e3a832c956dd1a047e296e864f6e",
-  "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:619635202b31c424f5a08bd3ececc32fd81764709dedf89227c43189ee25cc03",
+  "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
-      "bytes": 79640,
-      "gzipBytes": 13926,
-      "triangles": 931,
-      "cpuBytes": 72336,
-      "gpuBytes": 72336,
+      "hash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
+      "bytes": 84732,
+      "gzipBytes": 14719,
+      "triangles": 999,
+      "cpuBytes": 77424,
+      "gpuBytes": 77424,
       "errorMeters": 0.72,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
-      "bytes": 207292,
-      "gzipBytes": 30100,
-      "triangles": 2567,
-      "cpuBytes": 199944,
-      "gpuBytes": 199944,
+      "hash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
+      "bytes": 215344,
+      "gzipBytes": 31296,
+      "triangles": 2673,
+      "cpuBytes": 207996,
+      "gpuBytes": 207996,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d91db861723e09ad19df848ed45671114db7ffa850d6cf13be117f1fcdbaefa2",
-      "bytes": 639368,
-      "gzipBytes": 114762,
-      "triangles": 8162,
-      "cpuBytes": 631996,
-      "gpuBytes": 631996,
+      "hash": "sha256:9010a03de4311cf604e787988e672059ad42e28d2ff7308296ab4b73f068edd2",
+      "bytes": 690132,
+      "gzipBytes": 124558,
+      "triangles": 8822,
+      "cpuBytes": 682756,
+      "gpuBytes": 682756,
       "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
-      "bytes": 779780,
-      "gzipBytes": 140236,
-      "triangles": 9962,
-      "cpuBytes": 772396,
-      "gpuBytes": 772396,
+      "hash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
+      "bytes": 830664,
+      "gzipBytes": 150163,
+      "triangles": 10624,
+      "cpuBytes": 823276,
+      "gpuBytes": 823276,
       "errorMeters": 0.046,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ac0a97e79e571c5b83fbdb684a14fea97779cf6e38930e88a7f6b9ac8a65a24b",
+      "hash": "sha256:c1e9bc3ac6105af67cc9d3395906a6b93f5b277de6979d6fc9e136d41a0dcb98",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1ddbced84862e4f21cb10312a621567293d6af6216a1211bb72934d2be32437e",
+      "hash": "sha256:6e69b0fe7872996c519eba920047994e3cbe876e2c8ac317586a0b27fb010c6c",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:342a7f2205b0b7c885fb2e31c9e17c93eb90a83d95bb077044da22ed2d4933a0",
+      "hash": "sha256:a67e90a2787853a0752641c2c33d0dae4fdec085f3a625062b746815cdded932",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:03bb6e21a91a332d09a62e42b43cc49e1c76e09a309f29c356e2dea061360186",
+      "hash": "sha256:6029b5c3e32d2910535c89063e642d3177200b65e142d95c23572205da0dd958",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:27a15a68008e66d7da8b86838cb26a7c6688922f43889fb17beef0fbdba85fc1",
+      "hash": "sha256:4b081184c45b3c8498f4845e7002411c0c8972f2c0e8e93d8d5049656b283c1a",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f94f69a065c989a252069dca376a0b01925bfeb7efa171dcdb39616539d6928e",
+      "hash": "sha256:f4e77cf8da1f49d0c01d3e989ab663fb7ae16abf5ae087b53f3bd4825615a367",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6177c6e737e45fd76006c37cb1a66198409b3b74ab758004e2de122bb5bd7138",
+      "hash": "sha256:ce2ee89c08f403f0b34ba5a7aea812f254c99e1d415df474bc791d55a67a4cb4",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e65d42ec11a2c79b95902b8611a9927e79a3bf7995ae4ec77ac6ac175572e9b2",
+      "hash": "sha256:abdc34b9f2e6e4c62d0835d8acad1e5523b82b46272dcac80b3b41237236753a",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f31ba44e99eff7d1b1f51f64a12cdef6f940d83e6307175a4cd2c4e378b3b740",
+      "hash": "sha256:0b7f485755fae128b709c795edb64a0f06d0cc7f7747aaf25264215901a0d566",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3715ca108aa75f5bfc107252c7bea9f9c03268b5c31520d8f227f8b2bc743dc9",
+      "hash": "sha256:90c3750e72528f48654e64ea2664f97b210530b72c333ea54a1483ce7963fac6",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:24749ad6223d72677affb278afdb093eb581e112e39d59ac816afbb72358e58e",
+      "hash": "sha256:c98747b27df8ffb54f1859e635cef7ec96133ef9cdea11eaf3913b6d3be9952f",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f2b8bcc03d2756c2d4973dca798794b6891d0c8282bb3e7f7a70ebfe77cd14b9",
+      "hash": "sha256:d6f9f6b1f2f071fc1e6721452f9f43f4f9a33af14db458a6f41456a7a8e34421",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:078e6429d3c9d47f54916841f486d939254e4f4342aefd4e2987007d4841074c",
+      "hash": "sha256:04ef334a0daae46981bf327c75972c54cf2923ff7cadae7db5c2c591d27a71d1",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33701,
+        "triangles": 33769,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gold-gable-and-open-bell-tower.png",
-      "hash": "sha256:e155f0c444f330f2e64cce3959a6314cb14687f7cf8aca8af87cca993a58d1f6",
+      "hash": "sha256:78b51ab20dae0c26579f6accc0e3722022586c8b6b532604050c1d7c0f968266",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-shingle-roof-and-timber-footings.png",
-      "hash": "sha256:ce152ff8b74b26df6e049f4c995f149e5c9851ac9c581fc62c359780c72efd8e",
+      "hash": "sha256:17fbc47ae271d1b43ade2bfc8a2739b392d6d5d15924f70496393acdc8b2522c",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/porch-stairs-and-leaded-glass.png",
-      "hash": "sha256:22d894b92f6d2a3f7aab9687bf9240cd337237e4e8386fa65c81a63e93d28e8b",
+      "hash": "sha256:6a6a6a6fbfb1cc9c420786bf2c0c3d9c72906f4c9e8e7d4d3c8fee9496acdb0b",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-michael-s-church-songyae-skyline.png",
-      "hash": "sha256:6d6b295e0fbb64f2d9d767a6adc9539b45643dd91bed86bdffc763141528dafb",
+      "hash": "sha256:9c421b7ea1adf20dbba94fd47bea168ed2a5bd748d199eb2c27d3807a8627181",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-michael-s-church-songyae-district.png",
-      "hash": "sha256:32d9e54e4daa380d392ba8efffbe38777c7caa672cc6cfbf65aae6a0a4108264",
+      "hash": "sha256:6f01d3b0d546183e2f8ad9d70ea148350d6eb64d08434982e596f83cefccde4d",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-michael-s-church-songyae-street.png",
-      "hash": "sha256:c3e709789419d1b746ceff35c21fffe21511a00507059f26ac118cf817e16816",
+      "hash": "sha256:9ca2af07fe189e87be7edf831fc33b9a70c8195a4921998a5b0ce151e636d9ea",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:d91db861723e09ad19df848ed45671114db7ffa850d6cf13be117f1fcdbaefa2",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:9010a03de4311cf604e787988e672059ad42e28d2ff7308296ab4b73f068edd2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47172,
+        "triangles": 47832,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-michael-s-church-songyae-closeup.png",
-      "hash": "sha256:8a2715e140ded21d05983e4fb6fb1d7a18677367d46d83857d63a527fd267839",
+      "hash": "sha256:4d196a6932bfa9527cbc13417bc4ad508a90e4449d3e5756463c01a1cffcfac3",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3fcc10ee928d87327ec2a0af6bab5ff18232ea0b9d16c6a650057ec33287a4d2",
+      "hash": "sha256:96d863d113c9b6faad431424e8ed1e0b23e4489f9dd7766bfac083687e05d4dc",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:2dcd4d827ad590fb1142cd2f0e4dbf040ef16226bff6dc05d60a6675ccb1682e",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:2d038d4a430a171d72619206404b5edda974d1d544ed1e40700d46f8aabdd372",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39941,
+        "triangles": 40009,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f94f69a065c989a252069dca376a0b01925bfeb7efa171dcdb39616539d6928e",
+      "hash": "sha256:f4e77cf8da1f49d0c01d3e989ab663fb7ae16abf5ae087b53f3bd4825615a367",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:e2e555109b33902902d57871823e08d1850867ad56fd577c12f252268d70b8f7",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:0645a84a2730381e75bc0ba9f6a1d262ab8c93cb6442cd234c90aa25c296695d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41577,
+        "triangles": 41683,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a223bb75dff99d74ee9423e4061b82daf3257cbc17204cce645b505e4076b0a5",
+      "hash": "sha256:c4c833310b014667767bcce5310812376bae26db3d5c37f9fef8d3546ce78447",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:d91db861723e09ad19df848ed45671114db7ffa850d6cf13be117f1fcdbaefa2",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:9010a03de4311cf604e787988e672059ad42e28d2ff7308296ab4b73f068edd2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47172,
+        "triangles": 47832,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:66e38f6a2cda591efd16616cae63bccdbb2a4c9a9c295bcfc214964400d9f366",
+      "hash": "sha256:d65b546b95ac31a41772d4258fa0d73e1e8b33cbfc729786eb4c436870dd6ba7",
       "state": {
         "assetId": "molen.worldgen.structure.st_michael_s_church_songyae",
-        "runtimeHash": "sha256:aa5bfd8888dff805a667342a2a13a299ead2ff8f2b7826daee5668be4c6a6ddc",
-        "lodHash": "sha256:fd7ad20a9ddaca3ab6b1596145ba6930535ddbb6607b37c1187d22d5452e9034",
+        "runtimeHash": "sha256:062ee0a80c6fda04e332cc6e6e36644c675dfbf9e7f1db2729ad754cb266a626",
+        "lodHash": "sha256:d6c1d9941b487b65b62722aa3af1121f6b746200a11e5aea2a631b926fe07c60",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48972,
+        "triangles": 49634,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

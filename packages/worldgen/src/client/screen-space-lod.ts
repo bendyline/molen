@@ -12,7 +12,8 @@
  * and while a preparing renderer still holds a level back (its guard wraps `update`), the level
  * changes at once as before. A fade cut short by the camera turning back ends on the level the
  * camera wants, at once. A camera that draws beside the view (molen-client's `keepViewLevels`)
- * chooses nothing.
+ * chooses nothing. A fade ends in `update`, which three calls only for a level it walks: one
+ * whose owner was hidden or let go mid-fade is ended by a timer instead (`endOverdueLodFades`).
  *
  * Related: molen-client's three/lod-fade.ts (the twins and the shader test), building-lod.ts,
  * instanced-lod.ts (instanced batches, which swap materials through `setLodFadeMaterial`).
@@ -61,6 +62,52 @@ export interface ScreenSpaceLodPolicy {
 
 /** How often a level of detail asks for its levels' twins until they are built, ms. */
 const WARM_EVERY_MS = 500;
+
+/**
+ * How long past its end a fade waits for its level's next `update` before it is ended without
+ * one, ms: a level drawn from a kept list is walked again within half a second.
+ */
+const FADE_OVERDUE_MS = 1000;
+/** How often the levels mid-fade are looked through for fades overdue, ms. */
+const OVERDUE_CHECK_MS = 500;
+
+/**
+ * The levels of detail mid-fade. A fade ends in its level's `update`, and three calls that only
+ * for a level it walks: a building cell whose owner was hidden, or let go, in the 400 ms of a
+ * change kept its fade for as long as it stayed out of sight, and the fade its twins. They never
+ * went back to their pools, so each later fade made its own: a minute's flight over Seattle left
+ * 4,600 materials where 730 stood at rest, each with its own uniforms, and a twin a live mesh
+ * still knew led through its fade to every mesh of an owner long evicted.
+ */
+const fadingLods = new Set<ScreenSpaceLod>();
+let overdueTimer: ReturnType<typeof setTimeout> | undefined;
+
+function watchFade(lod: ScreenSpaceLod): void {
+  fadingLods.add(lod);
+  scheduleOverdueCheck();
+}
+
+function scheduleOverdueCheck(): void {
+  if (overdueTimer !== undefined || fadingLods.size === 0) return;
+  overdueTimer = setTimeout(() => {
+    overdueTimer = undefined;
+    endOverdueLodFades();
+  }, OVERDUE_CHECK_MS);
+  // Never the reason a process without a page stays up.
+  (overdueTimer as { unref?: () => void }).unref?.();
+}
+
+/**
+ * End every fade whose time ran out a second ago with no `update` since to end it (its level is
+ * hidden, or gone from the scene), each on the level last selected. Runs by itself, twice a
+ * second while any level is mid-fade; returns how many it ended.
+ */
+export function endOverdueLodFades(nowMs: number = performance.now()): number {
+  let ended = 0;
+  for (const lod of fadingLods) if (lod.endOverdueFade(nowMs)) ended++;
+  scheduleOverdueCheck();
+  return ended;
+}
 
 /** Screen-space error with conservative bounds and 15% hysteresis. No GPU readbacks. */
 export class ScreenSpaceLod extends THREE.LOD {
@@ -187,6 +234,7 @@ export class ScreenSpaceLod extends THREE.LOD {
       .attach(fromObject, { builtOnly: true });
     this.crossFade = { from, to: selected, fadeOut, fadeIn };
     this.shownLevel = from;
+    watchFade(this);
   }
 
   /**
@@ -206,6 +254,7 @@ export class ScreenSpaceLod extends THREE.LOD {
     const running = this.crossFade;
     if (running === undefined) return;
     this.crossFade = undefined;
+    fadingLods.delete(this);
     running.fadeOut.detach();
     running.fadeIn.detach();
     const from = this.levels[running.from]?.object;
@@ -218,6 +267,16 @@ export class ScreenSpaceLod extends THREE.LOD {
   cancelFade(): void {
     this.endFade();
     this.shownLevel = this.selectedLevel;
+  }
+
+  /**
+   * End a fade whose time ran out `FADE_OVERDUE_MS` ago, as `cancelFade` does; whether it did
+   * (see `endOverdueLodFades`).
+   */
+  endOverdueFade(nowMs: number): boolean {
+    if (this.crossFade?.fadeIn.done(nowMs - FADE_OVERDUE_MS) !== true) return false;
+    this.cancelFade();
+    return true;
   }
 }
 

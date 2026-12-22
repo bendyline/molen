@@ -19,6 +19,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap, clock } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
@@ -203,6 +204,7 @@ function colonnade(out, detail) {
 function pediment(out, a, b, eave, ridge, s, d) {
   const mid = (a + b) / 2;
   tri(out, 'plaster', f.P(a, eave, d), f.P(b, eave, d), f.P(mid, ridge, d), ivory);
+  tri(out, 'plaster', f.P(b, eave, s), f.P(a, eave, s), f.P(mid, ridge, s), ivory);
   beam(out, 'plaster', f.P(a, eave, d + 0.11), f.P(mid, ridge, d + 0.11), 0.29, 0.29, pale);
   beam(out, 'plaster', f.P(mid, ridge, d + 0.11), f.P(b, eave, d + 0.11), 0.29, 0.29, pale);
   fbox(out, 'plaster', f, a, b, eave - 0.18, eave + 0.06, d - 0.1, d + 0.26, pale);
@@ -304,7 +306,24 @@ function wings(out, detail) {
     }
   }
   cap(out, 'tile', ring, 14.46, clay);
-  gableRoof(out, 'tile', [0, -8.1], [span, -8.1], 15.43, 14.48, 18.1, clay, { overhang: 0.18 });
+  const roofWidth = 15.43,
+    eave = 14.48,
+    ridge = 18.1;
+  gableRoof(out, 'tile', [0, -8.1], [span, -8.1], roofWidth, eave, ridge, clay, { overhang: 0.18 });
+  // The side walls close the two ends of this roof as far as they go; the gables above them follow.
+  const half = ((roofWidth / 2) * (ridge - wallTop)) / (ridge - eave);
+  for (const [u, s] of [
+    [0, -1],
+    [span, 1],
+  ])
+    tri(
+      out,
+      'plaster',
+      f.P(u, wallTop, -8.1 + s * half),
+      f.P(u, wallTop, -8.1 - s * half),
+      f.P(u, ridge, -8.1),
+      ivory,
+    );
   for (const [a, b, deep] of [
     [0, 16.81, -28.98],
     [35.35, 46.08, -28.97],
@@ -330,8 +349,8 @@ function build(out, detail) {
   plaza(local, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

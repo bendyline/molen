@@ -14,4 +14,4 @@ The nine named footprints are mapped. Roof spacing, unsurveyed facing heights, f
 
 The original East Gardens terrain is retained. The nearby moat surface and broader landscaping are supplied by Earth context, and original coarse terrain cannot resolve every masonry step.
 
-Build: `node content/worldgen/source/places/xn/xn7/edo_castle/models/generate-edo-castle.mjs`. Add `--check` to verify exact regeneration. 15186 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/edo_castle/models/generate-edo-castle.mjs`. Add `--check` to verify exact regeneration. 22660 triangles; 6 materials; no embedded photographs.

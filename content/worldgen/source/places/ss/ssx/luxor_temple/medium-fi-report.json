@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.luxor_temple",
-  "sourceHash": "sha256:b66e57d07d0302e45dd3b5f04702f496fc4ec10ccf8cd1ab926ab3fca57c75e6",
-  "runtimeHash": "sha256:c9ed133d044df763d249e7e4c2e9fe022c11a17761624ba24bc168045958830a",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.luxor_temple",
+    "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e"
+  },
+  "sourceHash": "sha256:99f97c140967de0a3c374069b0c1077429b8f9308368e519a18ef1c1e974caee",
+  "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:75dd3fe29536b37a307fee4e90e32467f4ae0255e7da720fb09703476932d1e9",
-      "bytes": 99884,
-      "gzipBytes": 18262,
-      "triangles": 954,
-      "cpuBytes": 98460,
-      "gpuBytes": 98460,
+      "hash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
+      "bytes": 102532,
+      "gzipBytes": 18844,
+      "triangles": 981,
+      "cpuBytes": 101108,
+      "gpuBytes": 101108,
       "errorMeters": 7,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:483f9e6b4b726a89980dc75d0aa1a0bb0a4c8557ecd1f886e17f2ce833f458ec",
-      "bytes": 387336,
-      "gzipBytes": 111865,
-      "triangles": 3762,
-      "cpuBytes": 381168,
-      "gpuBytes": 381168,
+      "hash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
+      "bytes": 389964,
+      "gzipBytes": 112558,
+      "triangles": 3792,
+      "cpuBytes": 383796,
+      "gpuBytes": 383796,
       "errorMeters": 5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e49996658c191b1ca218a57462fe244feff2cee5e849e3c89480ade2a4e7dcc3",
-      "bytes": 1565052,
-      "gzipBytes": 468041,
-      "triangles": 15179,
-      "cpuBytes": 1558868,
-      "gpuBytes": 1558868,
+      "hash": "sha256:b982a0f26edef41a54e5c5e07b4194c645c9307cb8c507bf08ab1278b624de7b",
+      "bytes": 1568316,
+      "gzipBytes": 468936,
+      "triangles": 15217,
+      "cpuBytes": 1562120,
+      "gpuBytes": 1562120,
       "errorMeters": 1,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5063eb81717c1fa6504ddcbde6059859a3ab7b5056f8c00428c22827a7708ce9",
-      "bytes": 2987804,
-      "gzipBytes": 949483,
-      "triangles": 26923,
-      "cpuBytes": 2981612,
-      "gpuBytes": 2981612,
+      "hash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
+      "bytes": 2991116,
+      "gzipBytes": 950374,
+      "triangles": 26961,
+      "cpuBytes": 2984912,
+      "gpuBytes": 2984912,
       "errorMeters": 0.3,
       "drawCalls": 5
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:efe317288459dbd54cd7849eaebfff9dd0a9af1947f0af83d81d5215992dbf66",
+      "hash": "sha256:ad25e4c1f768196bc07ef33651322687d44e1dad810013b5da76600c9ce9d130",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -106,12 +123,12 @@
         "position": [
           67.1721,
           41.1853,
-          93.095
+          93.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -124,20 +141,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cebc8001d652708fbe9cc89d6b2a7e1ae7049f8afdd7ce4193397a127c03097f",
+      "hash": "sha256:7e404e1bb55d888085e975b8f568ccfbdd57f208357db6e5682de493358ee4ca",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -146,12 +185,12 @@
         "position": [
           67.1721,
           41.1853,
-          93.095
+          93.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -164,20 +203,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0003ecbbea31db5426d00e527e2ba4a50db758c75a90186cac9ff9f9f95ff880",
+      "hash": "sha256:97a79c7640134ddd10635f2f521018d48721d0679d52e168af792b7584de00ca",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -186,12 +247,12 @@
         "position": [
           67.1721,
           41.1853,
-          93.095
+          93.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -204,20 +265,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5812bb4fe29c38c9c875f03f2bdd1df34386eaa045b773bc51f0c65952b10e4e",
+      "hash": "sha256:cfd603e1b9d1a2f5e05a5824065c6dbfb22aa317e54d7f389179fffbe62c9283",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -226,12 +309,12 @@
         "position": [
           67.1721,
           41.1853,
-          93.095
+          93.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -244,20 +327,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f5f3c6cbfa833e5a4b3048d5aa8a919c91b94b5e7016dc381dd937fbb4b5c175",
+      "hash": "sha256:8cb90f3ae5f78a45018471a56d49cd2bd9d02858f7b22125b370d9c11db3cf97",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -266,12 +371,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -284,20 +389,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5a25c8ae3c6bcc85784552e641c45a1b5051a356ce322a5c09ee4c9ed890ea36",
+      "hash": "sha256:0f64fe09a60cd20aaa54418ea94c85da80739687d7793343aa47902d9ae5c228",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -306,12 +433,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -324,20 +451,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:36ad2614cd71194e7842c927f05fe03d35b6c52e23fed607624c40afc007eb55",
+      "hash": "sha256:fe745dd3f35fee31881a729e34ce81158f9cdbe89ee22193afa68c0bcce5624e",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -346,12 +495,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -364,20 +513,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:46b66814c3ea6eaa23ad10499a306e2983a1215a0dbbe007aaa33b4114baf555",
+      "hash": "sha256:497f6abd34adf487190d15261773cc756ef2b8c5d826f70df78137ef11af6217",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -386,12 +557,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -404,20 +575,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7e756aa01e61886fa842a3db5a35670f873465004eed6eb8f81fbee936eb47dc",
+      "hash": "sha256:2c6e4495fe5942fb2128bff8ad0712b7a691febbb073907b65fc0fcdbd9c8cd0",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -426,12 +619,12 @@
         "position": [
           213.1721,
           115.1853,
-          346.095
+          346.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -444,20 +637,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:deb81eaecd02006084ce8755d73640c26f60432788ca474ddf312c28ee9e1fe9",
+      "hash": "sha256:720b9359bb43f7c08c0c9c89d6f2b5e55ce406320cab5d2da072cc731c591a1a",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -466,12 +681,12 @@
         "position": [
           213.1721,
           115.1853,
-          346.095
+          346.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -484,20 +699,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e4999d183df64fafcc328a823a333d4257152995f6208a5e4260da57d2fe34a1",
+      "hash": "sha256:c5b68d46ea43bf9e2c9271b6a15e5e04c1910de474cd9511fcbc59cf80f2984d",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -506,12 +743,12 @@
         "position": [
           213.1721,
           115.1853,
-          346.095
+          346.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -524,20 +761,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:65c6e9422df58c4aca8d1ee8fd4fe3ab7ad99198d98bac477f01a35841f19893",
+      "hash": "sha256:bd7dd81a30673e363745266df8b9817cf17c2e6aea48500acadcec68894353aa",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -546,12 +805,12 @@
         "position": [
           213.1721,
           115.1853,
-          346.095
+          346.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -564,20 +823,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b2e7b5734bf3db621afda1bd44a89a73257aa88dbefcd317744eac534a78cc88",
+      "hash": "sha256:547abc854688d0c3bc2409519694600d9569c3ae2f93b91e9df0d31e242556a5",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34748,
+        "triangles": 32749,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -586,12 +867,12 @@
         "position": [
           213.1721,
           115.1853,
-          346.095
+          346.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -604,20 +885,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/entrance-wings-and-obelisk.png",
-      "hash": "sha256:2c2a01ac42a4d8230ec38032ec7ade0e0e36e4a0ee057e9cd54189c504642faa",
+      "hash": "sha256:b3b1b3a13c2245332caea5a88602117d52f7b9bd5c37f7dd27bb60d124650881",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -644,20 +947,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/entrance-open-portal.png",
-      "hash": "sha256:474868abbba07b509ba3827d5779c1c2d4a372b1b874686475fd5c668ac34829",
+      "hash": "sha256:2d87a20a07a1e81235338ef5638806ea563d927f92454d209ecf02baeda59e3d",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -684,20 +1009,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/first-open-court.png",
-      "hash": "sha256:efca66d5d66c8e0f9b61be7c91ffcc178bb528e5bd11a63fcfc09baa1001a7ec",
+      "hash": "sha256:ff395079ec77e13a0bc8c38946509862bbcf0a85911cde11bc3a5d5477753e5d",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -724,20 +1071,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/mosque-raised-exterior.png",
-      "hash": "sha256:c89ea1a5428bdd3e2b46eb2d90db6798515f49496f490791d42b83a47566e703",
+      "hash": "sha256:9d2d201ebac0228c523f65b21e892c9a54e00b693f4e3998fc7bb76575eb8494",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -764,20 +1133,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/seven-pair-colonnade.png",
-      "hash": "sha256:00e4c5fb5c7d8689d82a614b8a6fca8589d897c94f6311f77056d86bef307d13",
+      "hash": "sha256:8591461884b89adbe1a962c26b00b8aa6605f069d98bac435df68781481087f6",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 65132,
+        "triangles": 63132,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -804,20 +1195,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/colonnade-capitals-and-beams.png",
-      "hash": "sha256:036af4c3cf502ee76c5c6f49bd50efa43643aec9ff0ff2614890d2ad1edcaa7c",
+      "hash": "sha256:837dad24766528339d2019fe62f8afc145418e6366d5c54a8676b85b0c0e4cbf",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -844,20 +1257,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/second-court-peristyle.png",
-      "hash": "sha256:e7d73c68a3ec8c44aab763023abcbbefc873574fd2c47a3d24e08b2af85a998c",
+      "hash": "sha256:37367152269f1e9bf4955edfa3162e228ea88647a368f0c63ef5f1556505818c",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 65132,
+        "triangles": 63132,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -884,20 +1319,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/rear-sanctuary-ranges.png",
-      "hash": "sha256:dc534785c111c0e63c7e4b6b499c6648eecef4c11ee0f25481c98627aa6cb2d4",
+      "hash": "sha256:5c6783d0891be4fee6386ca570a13be5c5b4e1e7e1838ec0f0839b63a63805e7",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -924,20 +1381,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/serapis-open-range.png",
-      "hash": "sha256:174435e967adc766220b723d03faf570635860f4e9b0d528a0aee699726b9038",
+      "hash": "sha256:dc6cf7bc47e516683ed08365e415b6af29efe917a8f040f89025cfed379188b3",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -964,20 +1443,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/tetrastyl-and-forecourt.png",
-      "hash": "sha256:cfb9a0941a96b83d26c3bc838646d7820cc31025669079160afc95739a95bc02",
+      "hash": "sha256:93b9ebbc0d8573913bcf2f55df8eb118879e0331d58d6dd78e305681817e87d5",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1004,20 +1505,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-complex-plan.png",
-      "hash": "sha256:7500092e4a73f3523d5ceb0af203ec1dcdeff49da6cc0e63c0711ed16584271c",
+      "hash": "sha256:2421ef81e4fd5f8fdfbc20b86f18d842e2858e43d6ab78443bda85619b9bb840",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1044,20 +1567,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-site-skyline.png",
-      "hash": "sha256:1ccdaca8bae7cf962f8544d6942c3f7b3b80bd71af146ce7eb1b55a2f6db7492",
+      "hash": "sha256:293f0deee732cdc6c7c4a48e13d265ce207e26997819d582c4817e434ff25fda",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1084,20 +1629,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-site-district.png",
-      "hash": "sha256:f667b29f931ac5abfd2527ce6481686b69b521c6d32622a8c05c600312b8b64a",
+      "hash": "sha256:821ff99904bbe146076bfe6275416bbe878d3666b5753d51aa2ce855466d66a7",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1124,20 +1691,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-site-street.png",
-      "hash": "sha256:3ca62747914b456e43cc6eb755685d2854d70ededc355399b1be0f03ec1579bd",
+      "hash": "sha256:9cf026d90cfa89d4aac89232c41826f6926526a307a2951ed04604824e08bb14",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:b982a0f26edef41a54e5c5e07b4194c645c9307cb8c507bf08ab1278b624de7b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54669,
+        "triangles": 52681,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1164,20 +1753,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-site-closeup.png",
-      "hash": "sha256:b2568af992210d4c07bba9ffa74bd9fce4ae7f268709d642f2d67fec35ae1b40",
+      "hash": "sha256:80bccffef36fbab77e745ec3b9d361ecb21672da7ddc156d5df8d1ccce2953e7",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1204,20 +1815,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:544f9a2c167997b1f70995f0e084b7898c5ddcc5564c547642173eaadb570b9c",
+      "hash": "sha256:150d6639a6e0504663a5e79783d23f571e8bf5ed3c352544cc140f8ac2a67d03",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:9bbf52765f6697e1f41fdde04c8660d614731302cc05e59c623638eaa9bb8308",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 40444,
+        "triangles": 38445,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1226,12 +1859,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1244,20 +1877,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5a25c8ae3c6bcc85784552e641c45a1b5051a356ce322a5c09ee4c9ed890ea36",
+      "hash": "sha256:0f64fe09a60cd20aaa54418ea94c85da80739687d7793343aa47902d9ae5c228",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:3d838bcc74c45ed1ad02d4c9f3189f5d4e861925cb91d102f01b6734d38d762e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43252,
+        "triangles": 41256,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1266,12 +1921,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1284,20 +1939,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5c58d8142d5b386cb9b3cf78a236156ae37f7f55162af041f11c511d4c8b11e3",
+      "hash": "sha256:d35794dfa868202b58fa35c3d67653264a19c8951e57d63d6197ce5fb482bf59",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:b982a0f26edef41a54e5c5e07b4194c645c9307cb8c507bf08ab1278b624de7b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54669,
+        "triangles": 52681,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1306,12 +1983,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1324,20 +2001,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e90f418a0a270156fb16942968a979e979f61aff0622ecd0303aca44b3880c6a",
+      "hash": "sha256:04c139048a5062db765e7012b700f6d8f80f99be28a6cecbd57ba3f2bb6529a3",
       "state": {
+        "assetId": "molen.worldgen.structure.luxor_temple",
+        "runtimeHash": "sha256:2651deab877b8fc308adead3cf9b7eb230e662cfa7218dccdc39b1f91e33418e",
+        "lodHash": "sha256:8c147744b4666f9da632be27b8e2972982c65acc0255d88c3e5af67aa301fe11",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66413,
+        "triangles": 64425,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ss/ssx/luxor_temple/terrain-review.terrain.json",
@@ -1346,12 +2045,12 @@
         "position": [
           116.1721,
           77.1853,
-          178.095
+          178.0801
         ],
         "lookAt": [
           19.1721,
           26.185299999999998,
-          10.095
+          10.0801
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1364,8 +2063,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          19.1721,
+          15.1853,
+          10.0801
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 56,
+          "outlines": 7,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 62,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

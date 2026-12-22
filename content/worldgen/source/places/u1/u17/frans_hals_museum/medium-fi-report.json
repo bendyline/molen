@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.frans_hals_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.frans_hals_museum",
-    "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37"
+    "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7"
   },
-  "sourceHash": "sha256:63cc734611774c12fd543e410299e62fdc4e69914a934f2dc50471b1056cdf9a",
-  "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:77978088b57bf21ee040038ef90fb8f4f80f4edec938a50e90c20f5faa87c735",
+  "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
-      "bytes": 44496,
-      "gzipBytes": 11084,
-      "triangles": 480,
-      "cpuBytes": 37152,
-      "gpuBytes": 37152,
+      "hash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
+      "bytes": 49420,
+      "gzipBytes": 11562,
+      "triangles": 544,
+      "cpuBytes": 42072,
+      "gpuBytes": 42072,
       "errorMeters": 0.71,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
-      "bytes": 172940,
-      "gzipBytes": 45885,
-      "triangles": 2128,
-      "cpuBytes": 165552,
-      "gpuBytes": 165552,
+      "hash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
+      "bytes": 198068,
+      "gzipBytes": 49916,
+      "triangles": 2452,
+      "cpuBytes": 190680,
+      "gpuBytes": 190680,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:16458d8c56f10fe6d894e6f579d39bb2934f16d3bf3e3aed1a98799c2b5e8910",
-      "bytes": 338804,
-      "gzipBytes": 84907,
-      "triangles": 4258,
-      "cpuBytes": 331404,
-      "gpuBytes": 331404,
+      "hash": "sha256:e13f2d27a4a624b0c4c74be50b647ebcddf76f54c81f6c434c24e48548517c01",
+      "bytes": 373920,
+      "gzipBytes": 90829,
+      "triangles": 4710,
+      "cpuBytes": 366516,
+      "gpuBytes": 366516,
       "errorMeters": 0.17,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
-      "bytes": 342860,
-      "gzipBytes": 86041,
-      "triangles": 4310,
-      "cpuBytes": 335460,
-      "gpuBytes": 335460,
+      "hash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
+      "bytes": 377976,
+      "gzipBytes": 92086,
+      "triangles": 4762,
+      "cpuBytes": 370572,
+      "gpuBytes": 370572,
       "errorMeters": 0.062,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0d7f6bc83fed83aad7963a9404c0bb60abd2917f8f3afd30955b11df68b189c5",
+      "hash": "sha256:4034a4e56c7d1c012cc1ef83b4eb2c179d552ff78e280d4eb40a76dff1d1463d",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f69d7ff92f497907c46c803637959085358794bacb543c4ec4823d68777e9e2a",
+      "hash": "sha256:f947a31d5a84b902c0eddb8a6de8cdba04b80c53457d687e0a3b035d6497a738",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:29190ced797c3524c739415694bc6fa6558b9ea6fd46f53fd8cecfccf73480eb",
+      "hash": "sha256:5f91cbf3fc475cac5448066608c858f7f054e737f1eb68d923110634560ad1c9",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bd3036182fc5f86658eb78b010ed69e16dbab14fdded09597a74d88ea3f9f16e",
+      "hash": "sha256:40c0ead5be05f7458476c135e31484bb0bb31ad8a45afcd923a67b97068011eb",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:333e3839a96f100e294bfee526e4fc04c4ddb9f81b5f02bb5fb6b48e2be8dfa5",
+      "hash": "sha256:98c7b88a97ba017bb7b17f7d1ed9af0ecc9cd4dfbba5525e633d34e9bec5670b",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:17fb75d4746567a63eb642c545ec24e117f9e6b8343aab809022417f5933211d",
+      "hash": "sha256:820628f79b5492a2b7cac098a76f72b6fe9787b128593601b8d3114a95bfd28d",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f150e8143729cc547ec9cd47578ea023ee3367432f9281ccb4024b609921f1b1",
+      "hash": "sha256:d6af7ab644bbb89b9a36e419b319364e419039daaa780f5f1a52e8afe051eb57",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:83c1de76e1f4ba1630b9253f217e3cb6252c8632e0e800d81529afda58004973",
+      "hash": "sha256:0540fc851190112e3db5dbe8a284b140f57df85e239d2fd6fa28795d4f40a55a",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7b3308038124b8e47d345163d67a3ee5707bddf0be43a1484d34e21428859142",
+      "hash": "sha256:00be5e205f610801fbedc20ea2e052723d48e45e66d47ab44ceb697fc10aebfb",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a80a3b303a8b61a5e52ddd2d3163227113a15b6d7d2cb93e5af24bc6df2ee93f",
+      "hash": "sha256:9bcf8470b7a2f938ea70155bb63c69762472e1bb5f3453d1c7f2c9420a8951ea",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9687c44d892c48ef6e9ea4b4005f75f7ffec9f4d436afc5468063156b0dc8938",
+      "hash": "sha256:fd6606b4e956de76276fe206317f530d08d987448900cafa8811756e3ea0bbea",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:db816de765a6eb2de8e5f6f4976d7ef1774ab56e103b5efae598ab64584ed8a7",
+      "hash": "sha256:8dc7d50ae7c439b267aeda404486c1f3b264a837394fe54585ca3e9a8c28cb07",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fd8c000dc1024c39d89126ae0b5fa4caa301a7e5a433a1e4f41ec7ac254ecf4d",
+      "hash": "sha256:d4a1fcd0dbdd1f10cc7e03584c5d744c56291dc32a6f642eda7a9165876bd90d",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33250,
+        "triangles": 33314,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/groot-heiligland-street-shutters-and-doorway.png",
-      "hash": "sha256:c261a9baea6eec5b372ddcec38e505fcb9389710b1f66c92a3f92b148ef3d458",
+      "hash": "sha256:abff0bfe4b9957585ad27503eb9cf7a2903c2678c330325bf22ced5ab881dc65",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/regents-wing-and-courtyard-lantern.png",
-      "hash": "sha256:8492ab6a5b3e2039122f5c9d11d2f7c6e79689057f52c815e21ccec4be68fc94",
+      "hash": "sha256:07a26ef8cbf11411dc6e19ab7e7a3793352ff3774425b5b87a1c91e8878d0a22",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/historic-quadrangle-and-courtyard.png",
-      "hash": "sha256:e0a6902669bfbf01c62dffe3a192dd1e4f290837f3bd0346debed6acd6b9d16b",
+      "hash": "sha256:a5a4e09e4f7e2d2fab77d87dc208ffb1ddf2ef767273a6a0540f0f7541c08c02",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/frans-hals-museum-skyline.png",
-      "hash": "sha256:6fa3ced8471a83cfa7d6adda0f778b4c4d75724d1d5f4537a4c11dd152340190",
+      "hash": "sha256:82793ccc93a4768a5d2bc62fa34171f8977b3fee67200cf72b94daf85f4487fd",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/frans-hals-museum-district.png",
-      "hash": "sha256:f1abe5d1ffcb8096f1c26c39f9e8ec01cebbc8c9d17fc49b15523fd60b1b9b1f",
+      "hash": "sha256:9f7acf394502cdb22cc29528b0719ff83d7956a36973796a7dd2e1d7c6833ed1",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/frans-hals-museum-street.png",
-      "hash": "sha256:994f392add2d6b30c23d2ab692faa31b015dcaa462df400353bbf38e67b3f4d1",
+      "hash": "sha256:1dc0fe22ecd8352156b7beb99a59c378afe5803d36c43482e78c692cf08edcc4",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:16458d8c56f10fe6d894e6f579d39bb2934f16d3bf3e3aed1a98799c2b5e8910",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:e13f2d27a4a624b0c4c74be50b647ebcddf76f54c81f6c434c24e48548517c01",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43268,
+        "triangles": 43720,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/frans-hals-museum-closeup.png",
-      "hash": "sha256:b0504a0080f1c0a213959f3877accb18962a0340d03c339c48c143c555e45204",
+      "hash": "sha256:5fd99171f30b4d81a03adc860a6162b789ac826939e54b0622fba810d8068118",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a11f8b27a3dbaf08db94e9852f860f3ed17bb44ab9b3179d83d7617a2106d57c",
+      "hash": "sha256:fe1589b7752ec8d2f2b862b88a39ecfc1282fc01c9e0251eabe32b2db4a4d310",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:4c3305f4db05b1df866c7a77fe5fefc0c01a66e7332c330852b1164815a54ce3",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:2059133fea58152ea38973102abab53773acfeb8a759a90160b8e8ea8b2f7c06",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39490,
+        "triangles": 39554,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:17fb75d4746567a63eb642c545ec24e117f9e6b8343aab809022417f5933211d",
+      "hash": "sha256:820628f79b5492a2b7cac098a76f72b6fe9787b128593601b8d3114a95bfd28d",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:71c7d235af9ffedb9b385282cd2de9fed3faf90e897913ddc399c4f25efc46bc",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:485a6305a711d5ebbe36ca533d90e8aa205a4ffa54259f2a03ad9e042ce53f0e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41138,
+        "triangles": 41462,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:aaa14e7314a3744ae255b73b689508305834d7e2d01ce9158700248a55e57f82",
+      "hash": "sha256:05b068604a925778f1c15a23faeacdb7ee3d530366de82597f8e7217f1025a22",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:16458d8c56f10fe6d894e6f579d39bb2934f16d3bf3e3aed1a98799c2b5e8910",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:e13f2d27a4a624b0c4c74be50b647ebcddf76f54c81f6c434c24e48548517c01",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43268,
+        "triangles": 43720,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9e39360645cf8f6dfa176d172698f58fbc0961b51db10b1741b7abde90ff0cf3",
+      "hash": "sha256:3bd893498ed2f956ed3ada7f64f7a5eab1ce48962bab9073542659c8cae32442",
       "state": {
         "assetId": "molen.worldgen.structure.frans_hals_museum",
-        "runtimeHash": "sha256:696200810902851596440f82102dadb47ab13a70bfc34d7dead70eba8b066a37",
-        "lodHash": "sha256:672ae5758426b898f3c9f228ab1d713a6ff93e62302f69a8c6db0b58dccea960",
+        "runtimeHash": "sha256:eb479f9fcc3543c2845971a288f3f7d78422d6b25eb0e017409e5d5b6a4a35e7",
+        "lodHash": "sha256:659fd9ee1d01cb6d95d11239ed098d51eb6383433c1903a860e52f0bf85a5d9f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43320,
+        "triangles": 43772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u17/frans_hals_museum/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

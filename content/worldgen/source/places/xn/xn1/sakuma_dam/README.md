@@ -20,4 +20,4 @@ Five lowered full-width spillway slots/closed roller-gate panels, six-pier opera
 
 Only intrinsic dam body/crest crossing, maintenance catwalks/rails and bounded near-end support blocks are included. Separate converter/power station, visitor museum, Toyogawa diversion, adjacent bridges/road tunnels, planters/people/forest, reservoir/water/riverbank/gorge landscape are excluded. Original DEM is preserved with a fixed northwest crest approach; portable ground below foundation is an inspection stage, not a surveyed riverbed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=sakuma_dam`. Add `--check` to verify exact regeneration. 9770 triangles; 2 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=sakuma_dam`. Add `--check` to verify exact regeneration. 10020 triangles; 2 materials; no embedded photographs.

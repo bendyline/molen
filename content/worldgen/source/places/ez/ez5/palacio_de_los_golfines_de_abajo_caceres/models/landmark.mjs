@@ -21,6 +21,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ashlar: surface('wall', 'stone_ashlar', 0.89),
@@ -134,12 +135,13 @@ function wallPanel(out, slot, w, x0, x1, y0, y1, d, color) {
     color,
   );
 }
-function wall(out, w, b, t, openings, lod, slot = 'ashlar', c = C.stone, seed = 1) {
+function wall(out, w, b, t, openings, lod, slot = 'ashlar', c = C.stone, seed = 1, crown = []) {
   const upper = [t[0], t[1]];
   const boundary = [
     [0, b[0]],
     [w.length, b[1]],
     [w.length, upper[1]],
+    ...crown.toReversed(),
     [0, upper[0]],
   ];
   planarFill(
@@ -350,6 +352,20 @@ const front = edge(P[12], P[13], sign),
   crestBlock = edge(P[14], P[15], sign);
 const naveEave = 11.58;
 const getEave = ([, z]) => naveEave - 0.058 * Math.max(0, -z - 4.6);
+/** Into how many parts the roof cuts each side of its triangles, by detail level. */
+const ROOF_PARTS = [1, 2, 3, 7];
+/** Where the roof's edge leaves the straight line from a to b: the eaves start to fall halfway. */
+function eaveBends(a, b, lod, end = 1) {
+  const n = ROOF_PARTS[lod],
+    run = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return Array.from({ length: n - 1 }, (_, k) => (k + 1) / n)
+    .filter((t) => t < end - 0.001)
+    .map((t) => [run * t, getEave(mixPt(a, b, t))])
+    .filter(([, y], i) => {
+      const t = (i + 1) / n / end;
+      return Math.abs(y - mix(getEave(a), getEave(mixPt(a, b, end)), t)) > 0.001;
+    });
+}
 const exposedPortal = {
   c: 4.36,
   r: 1.25,
@@ -713,6 +729,7 @@ function exteriorWalls(out, lod) {
       i === 12 ? 'ashlar' : 'rubble',
       i === 12 ? C.stone : C.rubble,
       9 + i,
+      eaveBends(A, B, lod, i === 10 ? 1 - 0.204 : 1),
     );
     for (const q of bays) {
       if (q === exposedPortal) bigDoor(out, w, q, lod);
@@ -922,7 +939,7 @@ function roofWings(out, lod) {
   const points = P.concat(...courts);
   const holes = courts.map((_, i) => P.length + 4 * i);
   const triangles = earcut(points.flat(), holes),
-    regions = [1, 2, 3, 7][lod];
+    regions = ROOF_PARTS[lod];
   for (let i = 0; i < triangles.length; i += 3) {
     const [a, b, c] = triangles.slice(i, i + 3).map((j) => points[j]);
     const at = (u, v) => {
@@ -969,6 +986,7 @@ function interiorCourts(out, lod) {
         'plaster',
         C.plaster,
         21 + j,
+        eaveBends(a, b, lod),
       );
       for (const q of holes) reveal(out, w, q, lod);
       if (lod > 0)
@@ -984,8 +1002,8 @@ function build(raw, lod) {
   roofWings(out, lod);
   interiorCourts(out, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -6, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -6, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -6, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -6 });
 export const buildMaster = buildCloseup;

@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -621,7 +622,10 @@ function mainBody(out, face, d) {
   for (const h of hs) finish(face, h, d);
   band(face, r, 0.18, 0.22, 'trim', 1.005);
   band(face, r, 10.7, 0.45, 'trim', 1.005);
-  band(face, r, 11.65, 0.35, 'trim', 1.008);
+  // The cornice is only a rim round the roof: two sheets at one height would flicker.
+  const rim = scaled(r, 1.008);
+  sides(face, rim, 11.65, 12, 'trim');
+  cap(face, rim, 12, 'trim', [r]);
   if (d >= 2) {
     for (const e of edges(r)) {
       if (e.length < 20) continue;
@@ -853,10 +857,10 @@ function build(target, d) {
   dome(out, face, d);
   minarets(face, d);
 }
-export const buildAskariSkyline = (o) => build(o, 0),
-  buildAskariDistrict = (o) => build(o, 1),
-  buildAskariStreet = (o) => build(o, 2),
-  buildAskariCloseup = (o) => build(o, 3);
+export const buildAskariSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildAskariDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildAskariStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildAskariCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const askariStudy = {
   id: 'al_askari_shrine',
@@ -867,7 +871,7 @@ export const askariStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

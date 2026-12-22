@@ -6,6 +6,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -623,6 +624,9 @@ function church(out, stage) {
       0,
       tint(ochre, 0.976),
     );
+    // From the aisle's front to the nave's, which stands a little behind it.
+    const link = side === 0 ? face([inward, 0], [inward, 0.25]) : face([inward, 0.25], [inward, 0]);
+    plane(out, 'wall', link, [rect(0, 0.25, lowEave - 0.05, 6.55)], 0, tint(ochre, 0.976));
     plane(out, 'wall', farF, [endSection(5.98, lowEave + 0.14, side === 0)], 0, tint(ochre, 0.913));
     const stepV = chancel + 0.075;
     const stepF = face([Math.max(edge, inward), stepV], [Math.min(edge, inward), stepV]);
@@ -669,7 +673,7 @@ function church(out, stage) {
     out,
     upperLeft - 0.35,
     upperRight + 0.35,
-    -0.08,
+    0.2, // Behind the recessed windows in the front of the tower, which the roof runs into.
     chancel + 0.4,
     eave + 0.02,
     ridge,
@@ -749,8 +753,8 @@ function church(out, stage) {
   tower(out, stage);
 }
 
-export const buildSkyline = (out) => church(out, 0);
-export const buildDistrict = (out) => church(out, 1);
-export const buildStreet = (out) => church(out, 2);
-export const buildCloseup = (out) => church(out, 3);
+export const buildSkyline = outward((out) => church(out, 0));
+export const buildDistrict = outward((out) => church(out, 1));
+export const buildStreet = outward((out) => church(out, 2));
+export const buildCloseup = outward((out) => church(out, 3));
 export const buildMaster = buildCloseup;

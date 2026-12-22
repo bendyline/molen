@@ -14,4 +14,4 @@ The model represents the excavated remains, including only the visible portions 
 
 The original bare terrain sampling is preserved. A local clearance exposes the arena and its pit where the coarse field cannot resolve the excavation.
 
-Build: `node content/worldgen/source/places/ey/eyg/amphitheatre_of_merida/models/generate-amphitheatre-of-merida.mjs`. Add `--check` to verify exact regeneration. 5273 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ey/eyg/amphitheatre_of_merida/models/generate-amphitheatre-of-merida.mjs`. Add `--check` to verify exact regeneration. 7023 triangles; 5 materials; no embedded photographs.

@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
   panel: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.86, metallic: 0.22 },
@@ -395,10 +396,10 @@ export function buildHouse(o, _frame, lod = 3) {
   }
   evidence(lod, r);
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/' + P.cell + '/' + P.model,
   camera = [-30, 24, 35],
   look = [-1, 6.5, 1];
@@ -409,7 +410,7 @@ export const houseModel = {
   title: P.title,
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

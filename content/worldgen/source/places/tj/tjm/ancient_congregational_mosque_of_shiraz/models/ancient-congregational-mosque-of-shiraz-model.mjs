@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -782,10 +783,10 @@ function draw(out, lod) {
   khudaKhane(out, lod);
 }
 
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { ground: ['court'], grade: -11, maxTriangles: 1000 });
+export const district = outward((out) => draw(out, 1), { ground: ['court'], grade: -11, maxTriangles: 4000 });
+export const street = outward((out) => draw(out, 2), { ground: ['court'], grade: -11 });
+export const closeup = outward((out) => draw(out, 3), { ground: ['court'], grade: -11 });
 const id = plan.model,
   slug = id.replaceAll('_', '-');
 const camera = geo([126, 114, 131]),

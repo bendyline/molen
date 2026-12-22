@@ -9,6 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { glassWall } from '../../../../../structure-catalog/curtain-wall-landmark-geometry.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -148,8 +149,8 @@ function build(output, detail) {
     );
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

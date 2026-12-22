@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   masonry: { slot: 'wall', graph: 'stone_limestone', roughness: 0.92 },
@@ -147,6 +148,6 @@ function make(out, detail) {
   for (let i = 0; i < 7; i++)
     abox(out, 'paving', [-31.5, 0, 46.1 + i * 0.7], [32.3, 1.2 - i * 0.16, 47.02 + i * 0.7], gray);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => make(out, 'skyline'));

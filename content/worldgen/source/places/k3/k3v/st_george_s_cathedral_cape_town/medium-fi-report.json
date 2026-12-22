@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-    "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043"
+    "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0"
   },
-  "sourceHash": "sha256:9abe64f84870021421a316b4069a616476f5f182b9d2c382e1864c84d6e52967",
-  "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:4765cb33acd92f2b8e7a06fb6f4d10af681f1dcd414fa2e146e24538c8ea55a6",
+  "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
-      "bytes": 87392,
-      "gzipBytes": 24405,
-      "triangles": 948,
-      "cpuBytes": 80068,
-      "gpuBytes": 80068,
+      "hash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
+      "bytes": 91168,
+      "gzipBytes": 25715,
+      "triangles": 1000,
+      "cpuBytes": 83836,
+      "gpuBytes": 83836,
       "errorMeters": 1.3,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
-      "bytes": 203380,
-      "gzipBytes": 60241,
-      "triangles": 2376,
-      "cpuBytes": 196024,
-      "gpuBytes": 196024,
+      "hash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
+      "bytes": 235312,
+      "gzipBytes": 67895,
+      "triangles": 2776,
+      "cpuBytes": 227940,
+      "gpuBytes": 227940,
       "errorMeters": 0.48,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65fecf28ce6a36e597488ff063bf4024a38bb8824a8bb4ecceb7970645685481",
-      "bytes": 269348,
-      "gzipBytes": 80711,
-      "triangles": 3122,
-      "cpuBytes": 261988,
-      "gpuBytes": 261988,
+      "hash": "sha256:833aa548567022aff30d809aa91033752375c39f0ae4711f306380394f6ee206",
+      "bytes": 304636,
+      "gzipBytes": 89078,
+      "triangles": 3564,
+      "cpuBytes": 297256,
+      "gpuBytes": 297256,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
-      "bytes": 273524,
-      "gzipBytes": 82517,
-      "triangles": 3170,
-      "cpuBytes": 266164,
-      "gpuBytes": 266164,
+      "hash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
+      "bytes": 308812,
+      "gzipBytes": 90657,
+      "triangles": 3612,
+      "cpuBytes": 301432,
+      "gpuBytes": 301432,
       "errorMeters": 0.065,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d2a6b581e48f1c24275fda09d178b620b85ac20479cf07247bac65fd6eaa6a3d",
+      "hash": "sha256:c325792598304c1c7dc2a45649e0b89914be7ee011c7916380ebacc74923bc30",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:210f1e280ff42e06ce4f1463183091cce53ad7908300535e19ffcb7460a725e5",
+      "hash": "sha256:aba3ed86a7a560f6c3b50f7c693620d87ac61c7af22b1a7f459a5f8b2d6a81ed",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:67651b4a1b17bcd70d6be6ea9fd1753f8c2cfd8864899ec87c3d20dca2705530",
+      "hash": "sha256:58ca48e483af95978ddf9729affcc18d27528f4327f6716758a4f06349668147",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5d9dd0848446682d5d4babac05ef9e01bf641c52e3e9e57f7ea66b91dad24ea7",
+      "hash": "sha256:def10e8e1360daa9b7c724a0aafbf1d209d2f44cfb3ab6dd1162eded32a064ee",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3da8c005db04a5a7e5afed37828406d92115645b5e804331981e3fff92d10d88",
+      "hash": "sha256:5eec914c334bdf0c2bd00ad05e0f79030d1ccf912c802849598c0c63c4fc03db",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:654f4bda51ed50b0c33d6fbcc4e253a63e71b2b9e2e9ec0ccda69a3eee283d44",
+      "hash": "sha256:5017d4c061001907d8d45b7a05b8fef32a476262d3a3a54c2ad23671c64f8e31",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bcedd34ad93cf154df479890ceffb8aa94a63ce33410d6969206edaff23509cc",
+      "hash": "sha256:6a64c64e79e2c4383367a843fddf264d568e88f35eed8c4dda18fc7db68d66f5",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8ac7ff1ee214f57137da91c48066702bc0074fa7be036432a5fe402094a45b71",
+      "hash": "sha256:0002aa96c6a6b604308005627a8c0aae9e4f2a6b91082e116bee24cbb0005579",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4e20818857f55fb98bf17e06a723297691693ab784659567ed73e634dbee7237",
+      "hash": "sha256:0548bbd26ff861467ec31ce9db3501d0c8de90ace729d16fd1a6fb2c3bfa965d",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:914fb97c70d81d6bcd96abf270bef7efa9912fa09e540d2f380a02b6bb2b31ba",
+      "hash": "sha256:cd099f6e9565c47542da215e3cd9f0b9d9977479a02a45f55fa2d294d8f3fdfe",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c7f043bdcc207ba9026329af5368d40f5739a4dcffdf86978a8170ea434ccfd1",
+      "hash": "sha256:3aafd1bc7058e10eef7ccd9c83b08dcb2aadda31fb75de021d87c6869d715b80",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:44bdeef1ae2de92796c228b32a01a7ff64bb0a8c1b8e47f0aa0e82c9ebf74946",
+      "hash": "sha256:027ebb3fdc1b7a680ca0f3dd93a397659003b69ce5f4af6ea8106ff10b5b700f",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:dbde58d696a95a84686f33829c711d85ca4b57d7d887248f40cb13d3b1f3747c",
+      "hash": "sha256:db6b36a5000734fb269874ce29febbad6e0184f855cba416392b3223fec02f23",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33718,
+        "triangles": 33770,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wale-street-transept-and-twin-porch.png",
-      "hash": "sha256:4a182e0b57592182158a303998f159e20c15c825eccc2e9f28b59c69b818f482",
+      "hash": "sha256:59fa58f084c3b8f4b3fee212b3223c82b7f8faeca97ec6b75feca5868de54934",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transept-tracery-and-stepped-buttresses.png",
-      "hash": "sha256:24a1457cf520b17931235868ade8cb283e299b8a226358824ab578ccb70a88b1",
+      "hash": "sha256:6477772d29b00ae75c8669805211e61ee82b4d3f8322eefeb4ef872fc444d9de",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rounded-chancel-and-crossing-roofs.png",
-      "hash": "sha256:21fc92a925e5f447a535a80b9657c2f4ea65d9212b9acd43edc001df7605a0fa",
+      "hash": "sha256:27b4ef6fc8558c23caa3707f92459ba22d9cadb4a9779f2aa974eb407a249af8",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wale-street-skyline.png",
-      "hash": "sha256:e82a220d9d9641d780dc9afa81016de4c748c2d4261cb26e2bc7d0f330b2a0dc",
+      "hash": "sha256:1cf800d13ab717d75c5c348151c783873b5310e17a009bd9353144fe84584119",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wale-street-district.png",
-      "hash": "sha256:53b4a1741db4e34bae4655933123429a2fc34a2244bcea4002440347829d10ab",
+      "hash": "sha256:2a5a91d302203da95d6b61f24f7d6354d6950a7f8204bfc73fa3333131bcd129",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wale-street-street.png",
-      "hash": "sha256:d8e0d5be3f0dac2aff7ab71803e0877705152f5d673f1b14847f769ae47ac2da",
+      "hash": "sha256:f80d7772830e0c8a6baf48b7a353a55ee4bc8892945c7a57e7bacd22d31040b1",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:65fecf28ce6a36e597488ff063bf4024a38bb8824a8bb4ecceb7970645685481",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:833aa548567022aff30d809aa91033752375c39f0ae4711f306380394f6ee206",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42132,
+        "triangles": 42574,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wale-street-closeup.png",
-      "hash": "sha256:116db5ca93a913a5b374dcf37b877739612e27a69e3b978d0ae3ac4a7b02a4ca",
+      "hash": "sha256:dc3d3f13737dc2096961a295791a242fd41603e9e881faccab975c40d43b1d43",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:30cd1d5b340f5e76cef29348b4ede13e73b785903eaf0e985e856a2ad942584c",
+      "hash": "sha256:894ad0f60d170ebb5fa2f049bcbc5d4f1214108e2c9bcf9e9138ed9c315736c7",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:6b1b4d5c70490b8f958fc2765bda9492595ad1cfded162d64125835213efcb11",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3b1cae56cbb854f39192e9c32e790c35992530fc932d52aa3ab6b077db3b2d38",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39958,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:654f4bda51ed50b0c33d6fbcc4e253a63e71b2b9e2e9ec0ccda69a3eee283d44",
+      "hash": "sha256:5017d4c061001907d8d45b7a05b8fef32a476262d3a3a54c2ad23671c64f8e31",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2b5591b5bb4e9901684a07b8fc07942c2f2ffa28c50bf4fa68db2ac2faf1402d",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:3e29b162f5206aa323cda06d175b5fd6a3b301116d69f443804d6f99b2173d35",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41386,
+        "triangles": 41786,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3fcd3c0b2294cfd4b8198e07004bf7bdf0af1ac4e11a73d3fdb91c9cbb60f3d2",
+      "hash": "sha256:0b81df865b949641fb34096db14da692af981430550a05d627f48a07f0621f65",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:65fecf28ce6a36e597488ff063bf4024a38bb8824a8bb4ecceb7970645685481",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:833aa548567022aff30d809aa91033752375c39f0ae4711f306380394f6ee206",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42132,
+        "triangles": 42574,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3b58c28685999bdc6d986ea7ee291c5cd345e071cbfbb9a7c5b749eab9d1a6ee",
+      "hash": "sha256:339729f81da886720358f6a130776d0140486b5058396ce60cd4394b2a6b339b",
       "state": {
         "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
-        "runtimeHash": "sha256:1ab757ece827576e2bfacc0348450c28eb6fb6d323f465fd749a1afc45547043",
-        "lodHash": "sha256:2bfa6802f3a7517690522ce551ddaa0734d8bdb49d575a5aaea6a8260bc6e635",
+        "runtimeHash": "sha256:0f03e2e801e6e43d786801e41f3c45b3af79f833dbe9832d4ddb0ff05c22e4b0",
+        "lodHash": "sha256:22359b4af307b036b0e92cbd78659da3b4377f179d6c6e20677c4c768cc4fcf9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42180,
+        "triangles": 42622,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

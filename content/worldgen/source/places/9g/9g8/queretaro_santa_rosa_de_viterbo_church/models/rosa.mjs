@@ -17,6 +17,10 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone', 'limestone'];
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.95 },
@@ -1040,8 +1044,8 @@ export function buildLevel(out, level) {
   belfry(out, level);
   dome(out, level);
 }
-export const buildSkyline = (o) => buildLevel(o, 0);
-export const buildDistrict = (o) => buildLevel(o, 1);
-export const buildStreet = (o) => buildLevel(o, 2);
-export const buildCloseup = (o) => buildLevel(o, 3);
+export const buildSkyline = layered((o) => buildLevel(o, 0), { over: LAYERS });
+export const buildDistrict = layered((o) => buildLevel(o, 1), { over: LAYERS });
+export const buildStreet = layered((o) => buildLevel(o, 2), { over: LAYERS });
+export const buildCloseup = layered((o) => buildLevel(o, 3), { over: LAYERS });
 export const buildMaster = buildCloseup;

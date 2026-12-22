@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildTopkapiFelicity } from './topkapi-felicity-geometry.mjs';
 
 const source = new URL(
@@ -70,10 +71,13 @@ function build(out, detail) {
   };
   buildTopkapiFelicity(emit, detail, r);
 }
-export const buildTopkapiFelicitySkyline = (o) => build(o, 0),
-  buildTopkapiFelicityDistrict = (o) => build(o, 1),
-  buildTopkapiFelicityStreet = (o) => build(o, 2),
-  buildTopkapiFelicityCloseup = (o) => build(o, 3);
+export const buildTopkapiFelicitySkyline = outward((o) => build(o, 0), {
+    grade: -10,
+    maxTriangles: 1000,
+  }),
+  buildTopkapiFelicityDistrict = outward((o) => build(o, 1), { grade: -10 }),
+  buildTopkapiFelicityStreet = outward((o) => build(o, 2), { grade: -10 }),
+  buildTopkapiFelicityCloseup = outward((o) => build(o, 3), { grade: -10 });
 export const topkapiFelicityStudy = {
   id: 'gate_of_felicity_topkapi_palace',
   key: 'felicity',

@@ -25,6 +25,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_travertine', roughness: 0.95 },
@@ -532,7 +533,7 @@ function build(out, detail) {
   cloister(mesh, detail);
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   const mesh = local(out);
   shell(mesh, 0);
   const { faceX, halfSpan: L } = site.mainFacade;
@@ -610,8 +611,8 @@ export function buildSkyline(out) {
     fbox(mesh, 'stone', F, u - 2.97, u + 2.97, y + 22.04, h, -5.56, 0, stone);
     spire(mesh, 'slate', [x, z], 3.01, 4, h, 10.46, slate, { rotation: Math.PI / 4 });
   }
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+});
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

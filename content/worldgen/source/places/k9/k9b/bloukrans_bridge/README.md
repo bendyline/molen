@@ -16,4 +16,4 @@ Static exterior only: no traffic, people, operator logos, active bungee ropes or
 
 Bank reference and source terrain are approximate. Actual216m gorge/forest/river are supplied by the host landscape, not authored into the bridge. Gorge/rock contact is not surveyed and no source elevation is fitted to the model. Original photos remain in Qualla and are not textures.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bloukrans_bridge`. Add `--check` to verify exact regeneration. 9700 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bloukrans_bridge`. Add `--check` to verify exact regeneration. 9704 triangles; 3 materials; no embedded photographs.

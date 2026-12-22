@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   column: { slot: 'wall', graph: 'wood_painted_lap', roughness: 0.83 },
@@ -117,6 +118,6 @@ function gateway(out, detail, cx) {
 function build(out, detail) {
   for (const x of [-31.777, 31.777]) gateway(out, detail, x);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

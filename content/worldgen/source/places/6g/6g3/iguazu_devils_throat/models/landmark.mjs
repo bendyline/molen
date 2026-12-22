@@ -3,6 +3,7 @@ import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scr
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../gorge-plan.json' with { type: 'json' };
 import terrain from '../rim-samples.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   basalt: { slot: 'wall', graph: 'stone_basalt_raw', roughness: 0.94 },
@@ -256,8 +257,8 @@ function build(out, lod) {
   for (let i = 0; i < rim.length - 1; i++) sector(out, i, lod);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['basalt', 'river', 'terrace'], open: ['flow', 'mist'] });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['basalt', 'river', 'terrace'], open: ['flow', 'mist'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['basalt', 'river', 'terrace'], open: ['flow', 'mist'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['basalt', 'river', 'terrace'], open: ['flow', 'mist'] });
 export const buildMaster = buildCloseup;

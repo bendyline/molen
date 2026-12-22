@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hearst_greek_theatre",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-    "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b"
+    "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172"
   },
-  "sourceHash": "sha256:56956836bd18f9db39df5be8aaa862b64be571e05e5677e4bc72c70a5321f399",
-  "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:f293b688dc1d02117a2174ed6b144fabc5cc340831458e9d33a4b8ce9fae92b2",
+  "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
-      "bytes": 73100,
-      "gzipBytes": 17736,
-      "triangles": 882,
-      "cpuBytes": 63540,
-      "gpuBytes": 63540,
+      "hash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
+      "bytes": 79736,
+      "gzipBytes": 20050,
+      "triangles": 1000,
+      "cpuBytes": 70152,
+      "gpuBytes": 70152,
       "errorMeters": 1.25,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
-      "bytes": 187200,
-      "gzipBytes": 47356,
-      "triangles": 2528,
-      "cpuBytes": 177600,
-      "gpuBytes": 177600,
+      "hash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
+      "bytes": 235004,
+      "gzipBytes": 58901,
+      "triangles": 3258,
+      "cpuBytes": 225396,
+      "gpuBytes": 225396,
       "errorMeters": 0.58,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:67e9caba5fc679b79d035df1796d7ce49b3a790ab43075e0e4ba1448f11a3f2b",
-      "bytes": 390384,
-      "gzipBytes": 97418,
-      "triangles": 5212,
-      "cpuBytes": 380760,
-      "gpuBytes": 380760,
+      "hash": "sha256:65ef4817d8dd84307af435d2d000ec60a0a018e682f5a44be3dfe8c248b59779",
+      "bytes": 487396,
+      "gzipBytes": 124371,
+      "triangles": 6572,
+      "cpuBytes": 477768,
+      "gpuBytes": 477768,
       "errorMeters": 0.16,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
-      "bytes": 748644,
-      "gzipBytes": 219243,
-      "triangles": 10628,
-      "cpuBytes": 738984,
-      "gpuBytes": 738984,
+      "hash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
+      "bytes": 945224,
+      "gzipBytes": 285829,
+      "triangles": 13390,
+      "cpuBytes": 935556,
+      "gpuBytes": 935556,
       "errorMeters": 0.065,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:19c025cc56647ef1f5d33b5d22c198ec4a42f895172ee227e5c491f404b43665",
+      "hash": "sha256:b318de93a352e08f9b7c86bdf1e8bef3e270583b6b8cd48fddae2b2661b26692",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:87cddd583b8ceddfd03084cd2320e2b98d0f2bc1197649044ac31074a94a5bad",
+      "hash": "sha256:0e16de8d7424a31a6a53d513a1831fee6fecb905aaa2025cf356e7e8e6a925ed",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c6fa363e4bbc16fb02639151aceabe4d80152d886a9e78fe7663a60500069f31",
+      "hash": "sha256:495acedc119aaff439ebbbf65207d0727d8ec8142fd3f698b98c8b761ade1783",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e3bef86cb03d6a33028e15b7e67611d8b2239da394c045e5e99eed85ee4e1baf",
+      "hash": "sha256:b36849604824601b65f85217fba6065c2535920dae1d767b88d50923fdcc74e9",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:80b9b9d95fd9486996a2b99b7830a172e313b5b6caeaa2c75a9da35f936f320d",
+      "hash": "sha256:ae4ca566ec621e648ef525061eb0ad36a5f5828eceaaca4850af60548a89e856",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:82ea71f2df0da6235106829ec38905d4a66be7035806505d59da6b0cf65fc2bc",
+      "hash": "sha256:3068000e36bb7bfb43ad52d071e0ff66a878e6161310ef8c7563aadb96669825",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b365ce4aa74f43f4638995624cb846661fdfc13afd770b62155eccd4d4d96ae1",
+      "hash": "sha256:4756f2070e3c7a82990721723916ae923dcf9388639f9ffe0f84dc38e687fc2d",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b78f3f929462df9b316338e46716bca258acf9ac377004a7a7bbf67260353ba3",
+      "hash": "sha256:2cd99ddf341786cf51907af29a7b66b3b10147c18618017430ea28c7bd03f94a",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:688a420c8cd2a4f69752d12c1012ef0b1da2ce28e77231b797bf9bc2bc1bcb20",
+      "hash": "sha256:e08911ba41c59307ca302345f9ea80493bc47fdb559df058d7eee2668026ab63",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cf4980372f6c4c48b9c515ed4d941df341e9a1b8550183fb33d83a0168fb97d0",
+      "hash": "sha256:15492c4777c4e39d6cd82e2392b336963f072cf99c02bf3a0a0d1ead56d504e1",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ab520254f2d7adb8c0364e738fb5b4610aea2ed39623aa827c6032ed15793efa",
+      "hash": "sha256:3db8b57537dec265d161d0acdd481f69a1e86655a4c01e375be1faf3be06e6fe",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b367980ec20566eded2ce0488792f48ce58a9bcf532af594cbce8a7fca8220cf",
+      "hash": "sha256:3af70867f89065b4ecb2facb69ceade743dfb1672f5b8e73458f606657bae74e",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:44aec5bf647ba45efa28ac52f7b1bf3e032c01d56a61c60963d5e61d4f985dcf",
+      "hash": "sha256:0206392d47b726fb8a16e198cc5ff1bed2f317818cec42a2a424cea49000e018",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 33652,
+        "triangles": 33770,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-bowl-and-doric-stage.png",
-      "hash": "sha256:f6a3d3836a87dc81de88a037647fdc1f3e270e26a703cae91675ebc921061df8",
+      "hash": "sha256:95cf00e61ef872d1d21ba60efebfa8984f8379abddf74805330ae87fe164b089",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stage-enclosure-and-monumental-door.png",
-      "hash": "sha256:05eacb4b93e1e4f46d4eb5506938d2223b4411d52c7f83fa1c8e3f4b8172d0c8",
+      "hash": "sha256:16418d9a43d619aed252b7b5f9bcf1e7963f819b2afa9d6ae749a58fbe014dcc",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stepped-concrete-audience-bowl.png",
-      "hash": "sha256:e344880b47a3a32ff10be448b4a61985363cab469554fe57a1a21ad24ac75320",
+      "hash": "sha256:6cf11dacbb3ebf92a00edb799874afcc54d18a2758cdd20e19e427da18221562",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hearst-greek-theatre-skyline.png",
-      "hash": "sha256:0ca653f30e17ddf153d3eb4288491dd34c3dc1410a5ec96610577e89314ba764",
+      "hash": "sha256:6519634824237eb47ed1649a35565fa3b0ad3d811d3186c90147fd453a95c2b3",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hearst-greek-theatre-district.png",
-      "hash": "sha256:8f7d687c8ddcb8741def4145c34f4d9f17e737a6010257a5d931de3516e37f84",
+      "hash": "sha256:9665e31154a5f50937efd599176f5a50d52951af15031c1bef6f3c5cbb44f07a",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hearst-greek-theatre-street.png",
-      "hash": "sha256:28a6d52bb66aa782795023245ccb0070fc360b8a9aca0af34ed9f00921aa3f19",
+      "hash": "sha256:170eb48726957173aa2b7fc569771c065cbbe5f408306f3e84ffddea5db77316",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:67e9caba5fc679b79d035df1796d7ce49b3a790ab43075e0e4ba1448f11a3f2b",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:65ef4817d8dd84307af435d2d000ec60a0a018e682f5a44be3dfe8c248b59779",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 44222,
+        "triangles": 45582,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hearst-greek-theatre-closeup.png",
-      "hash": "sha256:f6a3d3836a87dc81de88a037647fdc1f3e270e26a703cae91675ebc921061df8",
+      "hash": "sha256:95cf00e61ef872d1d21ba60efebfa8984f8379abddf74805330ae87fe164b089",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0955c21eb075c233966cb42f0324b81a884966b082989db8a6240ab03fc08550",
+      "hash": "sha256:22ca6605621b9c4f22a6210b794b2047f2e5a77f83e021f57c9afed18c689c31",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9762c4630936af00124db00872962bb4d626ada2d7956cfaefadde23df937552",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:86a30eff04281fb8570d4a3138561ef2ca150604ee3ce4452e5371ae9949ffb9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39892,
+        "triangles": 40010,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:82ea71f2df0da6235106829ec38905d4a66be7035806505d59da6b0cf65fc2bc",
+      "hash": "sha256:3068000e36bb7bfb43ad52d071e0ff66a878e6161310ef8c7563aadb96669825",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:9429ea80c89c8c1b2d6dbb26a4f80f6c2101c815e37efa7a7e06f4e68b1be131",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:7fc95631a96eaadf2a3a41d58a3371d25215b241e2046fab0e76f1d1b1a3f452",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41538,
+        "triangles": 42268,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8f6b0c26be2559003738bbf1e551b19e3edc1aa4b9b4c32acc625a22da7a908d",
+      "hash": "sha256:9ccf76a3d7043626228849e4e4980b7ec0eb5addb34bb34ca37482b286922d82",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:67e9caba5fc679b79d035df1796d7ce49b3a790ab43075e0e4ba1448f11a3f2b",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:65ef4817d8dd84307af435d2d000ec60a0a018e682f5a44be3dfe8c248b59779",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 44222,
+        "triangles": 45582,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:128b0df901d9cfb6d3937e411992614fb0c35863f5100c1054d6f33abea9bbb4",
+      "hash": "sha256:822cc924569c38058e44354b1ec7ade2473bf3efefe5b73a8346b767133834ee",
       "state": {
         "assetId": "molen.worldgen.structure.hearst_greek_theatre",
-        "runtimeHash": "sha256:c212f88ad3c43ae6036b34a897138c843c787c299b3028f6c7c18b5167fa625b",
-        "lodHash": "sha256:2f453117fc8a26ab6dcd2c679b5a83c13ceb5f467e4f646855e2855389ac314a",
+        "runtimeHash": "sha256:ec891f30983d7d276fcf111efb5738330b2cdbce78f8bcc0a27daf88202fc172",
+        "lodHash": "sha256:fae41203f66fe123da4057df6154d8e54b59c1a2de44f4bbdeca2869700958b6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49638,
+        "triangles": 52400,
         "groundY": -18,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/hearst_greek_theatre/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

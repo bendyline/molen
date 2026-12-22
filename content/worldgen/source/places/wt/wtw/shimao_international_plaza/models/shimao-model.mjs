@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -566,7 +567,7 @@ export function buildShimaoLevel(o, level = 'master') {
   entry(o, c);
   plant(o, c);
 }
-export const buildShimaoSkyline = (o) => buildShimaoLevel(o, 'skyline'),
-  buildShimaoDistrict = (o) => buildShimaoLevel(o, 'district'),
-  buildShimaoStreet = (o) => buildShimaoLevel(o, 'street'),
-  buildShimaoCloseup = (o) => buildShimaoLevel(o, 'closeup');
+export const buildShimaoSkyline = outward((o) => buildShimaoLevel(o, 'skyline'), { grade: -3 }),
+  buildShimaoDistrict = outward((o) => buildShimaoLevel(o, 'district'), { grade: -3 }),
+  buildShimaoStreet = outward((o) => buildShimaoLevel(o, 'street'), { grade: -3 }),
+  buildShimaoCloseup = outward((o) => buildShimaoLevel(o, 'closeup'), { grade: -3 });

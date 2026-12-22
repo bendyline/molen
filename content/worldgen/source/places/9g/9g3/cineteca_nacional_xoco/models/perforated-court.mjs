@@ -7,6 +7,7 @@ import {
   prism,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   aluminum: { graph: 'metal_painted', slot: 'roof', metallic: 0.23, roughness: 0.58 },
@@ -197,6 +198,6 @@ function build(out, columns, rows, tier) {
     }
   }
 }
-export const buildSkyline = (out) => build(out, 6, 4, 'skyline');
-export const buildDistrict = (out) => build(out, 12, 8, 'district');
-export const buildMaster = (out) => build(out, 18, 14, 'master');
+export const buildSkyline = outward((out) => build(out, 6, 4, 'skyline'), { ground: ['court'], grade: -2, open: ['skylight'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 12, 8, 'district'), { ground: ['court'], grade: -2, open: ['skylight'], maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 18, 14, 'master'), { ground: ['court'], grade: -2, open: ['skylight'] });

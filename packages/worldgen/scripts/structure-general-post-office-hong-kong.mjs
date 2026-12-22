@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -347,10 +348,10 @@ function build(o, _f, d = 3) {
   parapet(o, p.high, 29.25, 30.1, d, true);
   canopy(o, d);
 }
-export const generalPostOfficeHongKongSkyline = (o, f) => build(o, f, 0),
-  generalPostOfficeHongKongDistrict = (o, f) => build(o, f, 1),
-  generalPostOfficeHongKongStreet = (o, f) => build(o, f, 2),
-  generalPostOfficeHongKongCloseup = (o, f) => build(o, f, 3);
+export const generalPostOfficeHongKongSkyline = layered((o, f) => build(o, f, 0)),
+  generalPostOfficeHongKongDistrict = layered((o, f) => build(o, f, 1)),
+  generalPostOfficeHongKongStreet = layered((o, f) => build(o, f, 2)),
+  generalPostOfficeHongKongCloseup = layered((o, f) => build(o, f, 3));
 export const generalPostOfficeHongKongModel = {
   id: 'general_post_office_hong_kong',
   key: 'general_post_office_hong_kong',
@@ -359,7 +360,7 @@ export const generalPostOfficeHongKongModel = {
   title: 'General Post Office, Hong Kong',
   category: 'civic',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [100, 65, 105],

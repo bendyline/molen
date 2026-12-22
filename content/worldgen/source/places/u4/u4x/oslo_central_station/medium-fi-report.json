@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.oslo_central_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.oslo_central_station",
-    "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1"
+    "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf"
   },
-  "sourceHash": "sha256:a2ae6942104cd759eecb8684efa74d40c809edec4cf8e543c4b5a13c5ff44eaf",
-  "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:b3538587c13c862a5000ec0394756e4cd99e64f5d8389e7902a785c49238f112",
+  "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
-      "bytes": 362476,
-      "gzipBytes": 90855,
-      "triangles": 3815,
-      "cpuBytes": 352760,
-      "gpuBytes": 352760,
+      "hash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
+      "bytes": 367376,
+      "gzipBytes": 91633,
+      "triangles": 3879,
+      "cpuBytes": 357644,
+      "gpuBytes": 357644,
       "errorMeters": 1.2,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65aa89639431e314ea97bf6f29e101b846b5db7eae789fca27d97eeb07d3bb0c",
-      "bytes": 1457080,
-      "gzipBytes": 346564,
-      "triangles": 15793,
-      "cpuBytes": 1447316,
-      "gpuBytes": 1447316,
+      "hash": "sha256:84b311468fd3ce0ef6370dfc57f79a3756ae2b82dc63653e3bbd7f3821ffb162",
+      "bytes": 1463684,
+      "gzipBytes": 348076,
+      "triangles": 15877,
+      "cpuBytes": 1453904,
+      "gpuBytes": 1453904,
       "errorMeters": 0.5,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
-      "bytes": 5623568,
-      "gzipBytes": 1322933,
-      "triangles": 57655,
-      "cpuBytes": 5613764,
-      "gpuBytes": 5613764,
+      "hash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
+      "bytes": 5644596,
+      "gzipBytes": 1327463,
+      "triangles": 57885,
+      "cpuBytes": 5634776,
+      "gpuBytes": 5634776,
       "errorMeters": 0.18,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:12254cbdef1aebfa4e72d9bf2efab4fb99fe6fe02d924c833c1dc27e6262ce30",
+      "hash": "sha256:148ced40898510fa43cc92366aa0536e849c7ce51c7219cda7f0238758007470",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           203.8254,
-          42.44,
+          42.425,
           131.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -137,8 +144,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -154,17 +169,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5c733e40654364df973c1d23ddd889751931cae07b15532b69a2568eaa53cae5",
+      "hash": "sha256:e15c9489d26b561c4de0ab22fe2e88129774ff9dc99887f14cbb6733ec92d5d0",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -172,12 +187,12 @@
         },
         "position": [
           203.8254,
-          42.44,
+          42.425,
           131.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -194,8 +209,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -211,17 +234,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:873cf0795f9606a0046fc4a4e9bcb2c92a8c7f8a5967e20f4f88aa2fde3af3e5",
+      "hash": "sha256:619b4d833e4a62b5de2f419d5be2659a63f5a898ba6e88e6d751b1524ed45fcb",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -229,12 +252,12 @@
         },
         "position": [
           203.8254,
-          42.44,
+          42.425,
           131.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -251,8 +274,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -268,17 +299,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:89c777235477e02cdbd259155311eaa03160a3de25432a183351ce005e4dcaa1",
+      "hash": "sha256:0924f4eadc5540278dccf189fd6ae67f379df476cd47f7f133bb8c7ac02aeae1",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -286,12 +317,12 @@
         },
         "position": [
           203.8254,
-          42.44,
+          42.425,
           131.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -308,8 +339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -325,17 +364,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:736e3ccd46360801ae2474585905cf101d183699963fb6e2ab08f5732bcad09e",
+      "hash": "sha256:a8b4cb44adb3d001a338620af969aa03476c4f36b58798490191400171978fa2",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -343,12 +382,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -365,8 +404,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -382,17 +429,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f227a11470d1e9c59dee8a248daf25dbeac6e1ccb01f36165ecee8f9540fc4d7",
+      "hash": "sha256:ab985d509c2cb3444eba2d6dae33fec29684ae01b405e95fea7e6dae5dabc539",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -400,12 +447,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -422,8 +469,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -439,17 +494,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6a2fae92ea8d5955b71828d1a94d97dfc76083b382c49a7f8014e6b02c27f4f3",
+      "hash": "sha256:91ca7723bff558745e8e21b3ed073c530324d5a634344af7c394291d626901bc",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -457,12 +512,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -479,8 +534,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -496,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7e27eece4659979ff040d626caf15959db4337887373ba25789add07a6838f7f",
+      "hash": "sha256:9b2d2751f559ecdaf5261599fe9c0ee549ae2f9e9d2a242f379ea695acc0d992",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -514,12 +577,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -536,8 +599,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -553,17 +624,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:8a797d17185afcd15a6495e19ff6373ee4dbd2351826f735808970a0d08176c8",
+      "hash": "sha256:4d2554ee5dd4f08402c55bc21842a59d8ebc10d202b9992b02553a47caa4e821",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -571,12 +642,12 @@
         },
         "position": [
           408.2254,
-          146.04,
+          146.025,
           485.5668
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -593,8 +664,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -610,17 +689,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:81cf6c463cd70ebaa9fc3edfaf55469afe7d48a81e0fc04e541e1a2b338920e0",
+      "hash": "sha256:63b44f0e802e30ca7dedf78b11e8e09d95aa7f7c9cbe4bb1c413c6fe80979b5b",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -628,12 +707,12 @@
         },
         "position": [
           408.2254,
-          146.04,
+          146.025,
           485.5668
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -650,8 +729,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -667,17 +754,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6f401bcc505c3958b0da85caa63b7b0f5a3dee47942f61033f14fb4e024c82fc",
+      "hash": "sha256:c7a0d62e945ab8fd7aafbbe7317272a95fd370fd66d6898b450dec18d2c35b41",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -685,12 +772,12 @@
         },
         "position": [
           408.2254,
-          146.04,
+          146.025,
           485.5668
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -707,8 +794,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -724,17 +819,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:91b69094916316bb2ca8123e1551353a1bba113a6f4e6bb45bc655429189c41d",
+      "hash": "sha256:3f2f9de0076eb5098fab0217815537da113206c765ecf33d04fe7b0246f7ead6",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -742,12 +837,12 @@
         },
         "position": [
           408.2254,
-          146.04,
+          146.025,
           485.5668
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -764,8 +859,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -781,17 +884,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:00b90d2413cacf75a0ace56223c7b459e5048758cec57584e9a1d2f45076dcc3",
+      "hash": "sha256:7d7297f86fba3cda6f85c37eff4bd40c48fb27ff44cbe64689c136155401e9ac",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 132033,
+        "triangles": 131904,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -799,12 +902,12 @@
         },
         "position": [
           408.2254,
-          146.04,
+          146.025,
           485.5668
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -821,8 +924,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -838,17 +949,17 @@
     },
     {
       "path": "medium-fi/historic-western-front.png",
-      "hash": "sha256:27f5a44143178c7570273a510fb334050e1971b71036810239293040138b1b3a",
+      "hash": "sha256:cf425795a2b9946531389183de221b964ba7dc6f3fdc5fbf34365bfc72e3257e",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -878,8 +989,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -895,17 +1014,17 @@
     },
     {
       "path": "medium-fi/modern-west-main-entry.png",
-      "hash": "sha256:d5dfccabb5da5f5c264f9ad81b3f9de273f363ec5e39461f2e3991c1e859bd21",
+      "hash": "sha256:807eb1fefb0c5c5e04126bdfa80ea2bf2001e1e336560e0051e17ceff91e04d9",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -935,8 +1054,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -952,17 +1079,17 @@
     },
     {
       "path": "medium-fi/all-eleven-platforms.png",
-      "hash": "sha256:a12962a939099dc856e11d95bfc289018baa553fe540fced853bb986a0c6b8f7",
+      "hash": "sha256:62e58ec8784d9c4b2d047ceb34c25175ef55dbfc3d791f9435ba275dbf7dde44",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -992,8 +1119,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1009,17 +1144,17 @@
     },
     {
       "path": "medium-fi/old-hall-and-open-courts.png",
-      "hash": "sha256:ae3c70491222fe7067508f41b8899e5cb0db3e40adef5fe35c10641cc1d10efd",
+      "hash": "sha256:0efd52872c2a207a7bb37817cabae0ec75c686cdf0152c0f165cc40cf7e8943f",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1049,8 +1184,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1066,17 +1209,17 @@
     },
     {
       "path": "medium-fi/whole-oslo-skyline.png",
-      "hash": "sha256:ae87bdde16a04805761040f576100efa8461db75215f9c706d4b4267621ed653",
+      "hash": "sha256:ba8900cee8554ede543743d102874ac2d82ce4034e3df47851931749e79b2639",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1106,8 +1249,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1123,17 +1274,17 @@
     },
     {
       "path": "medium-fi/whole-oslo-district.png",
-      "hash": "sha256:2871c99b83cf994ab332577c45184a0f531b66a1688819467a24c6b5af57b4ae",
+      "hash": "sha256:27c4c3ea70140587eb34a1ee8011716e53fd37708df37d87bcb65ce97cfdd570",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1163,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1180,17 +1339,17 @@
     },
     {
       "path": "medium-fi/whole-oslo-street.png",
-      "hash": "sha256:78fcdf9d75e417b9be822b32c6e937a08f001607c8ef3231b7c0e52db9958873",
+      "hash": "sha256:7a84c61e1cb7a2106193ecc5a4f8637169dae1c7aec86660aff1379d1e5689a0",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:65aa89639431e314ea97bf6f29e101b846b5db7eae789fca27d97eeb07d3bb0c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:84b311468fd3ce0ef6370dfc57f79a3756ae2b82dc63653e3bbd7f3821ffb162",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 152556,
+        "triangles": 152511,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1220,8 +1379,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1237,17 +1404,17 @@
     },
     {
       "path": "medium-fi/whole-oslo-closeup.png",
-      "hash": "sha256:ec65e7007ce319f73daf358804c741ca63c4d1f8f6731351f39c5603dd7e2c01",
+      "hash": "sha256:765b67f3843460a808d1bd4669f0d185c7e2b8538260999589f58fb57735e5ae",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1277,8 +1444,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1294,17 +1469,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f5b66fbcb3a1ea542778b4a22a24f9a00f56e5a07c919a5215a048b2e3fc74c8",
+      "hash": "sha256:68832e288cadd428796e2816cc4074f489541aa57795782ffab54c1a57a70411",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
         "lodHash": "sha256:f09d2f604fb2d2e22c1d8c6233b8854e9cad4a3165f8b975d9234623403575f1",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137729,
+        "triangles": 137600,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1312,12 +1487,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -1334,8 +1509,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1351,17 +1534,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f227a11470d1e9c59dee8a248daf25dbeac6e1ccb01f36165ecee8f9540fc4d7",
+      "hash": "sha256:ab985d509c2cb3444eba2d6dae33fec29684ae01b405e95fea7e6dae5dabc539",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:22f978fa8b99db52fd92d3a82de28c5c9d7eea9bcb7c1a47d3334607136906c9",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:7e520e2c8bc4bffc175f9f21065328b27f072e32e141958cc7215520de3fa9d5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 140578,
+        "triangles": 140513,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1369,12 +1552,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -1391,8 +1574,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1408,17 +1599,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:860695d1981f8d0cc0587b6a179caaaf511010d5ffb0b574fcf744a9dfa26819",
+      "hash": "sha256:a9c4502adf8763a9f9e5713182d1eb2381c2fd47c3c07884154fb37241aff112",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:65aa89639431e314ea97bf6f29e101b846b5db7eae789fca27d97eeb07d3bb0c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:84b311468fd3ce0ef6370dfc57f79a3756ae2b82dc63653e3bbd7f3821ffb162",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 152556,
+        "triangles": 152511,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1426,12 +1617,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -1448,8 +1639,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,
@@ -1465,17 +1664,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:68bcf71110829cb3f0e06615bf7c0bb76ea62ca9fed4bd703ac8f9dacdfbf726",
+      "hash": "sha256:e9a843718b982975ddd892337b103ec27e421614db08e547bfd723476c93f008",
       "state": {
         "assetId": "molen.worldgen.structure.oslo_central_station",
-        "runtimeHash": "sha256:42b251290f22d464c214bdb6de81f5b94f80bac9ff3e8a40619104ff49e636f1",
-        "lodHash": "sha256:1a416142ecea196a6480fb1f5a761f234961934dd5773e26e895e438d287b82c",
+        "runtimeHash": "sha256:e909497fab7f61b761f6111e67052db85a9487b6c7928d5e32e5dc4f123653cf",
+        "lodHash": "sha256:d1251b57955ba475a57b3927497145f4b2a840d4117ade5290e543915085f5e9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 194418,
+        "triangles": 194519,
         "groundY": -6.625264,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u4/u4x/oslo_central_station/terrain-review.terrain.json",
@@ -1483,12 +1682,12 @@
         },
         "position": [
           272.42539999999997,
-          92.84,
+          92.825,
           250.36679999999998
         ],
         "lookAt": [
           136.6254,
-          21.439999999999998,
+          21.424999999999997,
           15.1668
         ],
         "graphReads": {
@@ -1505,8 +1704,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.4,
+        "reviewCenter": [
+          136.6254,
+          6.025,
+          15.1668
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 113,
           "outlines": 7,

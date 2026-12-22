@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-    "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259"
+    "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e"
   },
-  "sourceHash": "sha256:c409dd3e33efbcc776a83089411eecf4dc4da8bf73e7f2b85f70a7c25a884a30",
-  "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:3ffcc1fffde7597e80bd36e4f11b642086517c2a6fb4bf36fa8535ea04a15663",
+  "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
-      "bytes": 66400,
-      "gzipBytes": 18001,
-      "triangles": 830,
-      "cpuBytes": 61396,
-      "gpuBytes": 61396,
+      "hash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
+      "bytes": 78260,
+      "gzipBytes": 21141,
+      "triangles": 999,
+      "cpuBytes": 73244,
+      "gpuBytes": 73244,
       "errorMeters": 0.49,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
-      "bytes": 214932,
-      "gzipBytes": 57781,
-      "triangles": 2742,
-      "cpuBytes": 207544,
-      "gpuBytes": 207544,
+      "hash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
+      "bytes": 251084,
+      "gzipBytes": 66635,
+      "triangles": 3222,
+      "cpuBytes": 243688,
+      "gpuBytes": 243688,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c885e3fb05ecd55291666b8ba4be9fe18c15e61e2017a865c463c038e5de28db",
-      "bytes": 916696,
-      "gzipBytes": 213678,
-      "triangles": 12008,
-      "cpuBytes": 909268,
-      "gpuBytes": 909268,
+      "hash": "sha256:e7bb8a0499e27ea8df0d9535afd7d5f6069788493481479075fdc499fb719f74",
+      "bytes": 963580,
+      "gzipBytes": 227912,
+      "triangles": 12598,
+      "cpuBytes": 956152,
+      "gpuBytes": 956152,
       "errorMeters": 0.099,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
-      "bytes": 1258708,
-      "gzipBytes": 291065,
-      "triangles": 16292,
-      "cpuBytes": 1251268,
-      "gpuBytes": 1251268,
+      "hash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
+      "bytes": 1322644,
+      "gzipBytes": 312870,
+      "triangles": 17096,
+      "cpuBytes": 1315204,
+      "gpuBytes": 1315204,
       "errorMeters": 0.039,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9198eff2791cf4a9d53cfa5662c0d31d05a916531ae231756939c528e6e6b23f",
+      "hash": "sha256:26a63ce33ae3ffb27077e56b2c2f22ffe359811e86576720989f72bcff82acaf",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a240889d6d81d9f9d5eea992a4226fbd36ac7466d16f686bec599a9e1bb9c9fe",
+      "hash": "sha256:5e1dbeea7669e1f500c135048c4c9508334cb4f1657a369b7e4add8da1129ac8",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b40a3db1044f35eff5c92fb6fd4a1d882395d5847f72a4ce6b21032dc0194ca0",
+      "hash": "sha256:e11060a63ad206d3b000aa680eb84c5f4c913dcaacbe686c44c7150560c99dd3",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2afc5a93b478538da715dbdfadc7976c4e4a8b222758be37cff2afb21de0dd7f",
+      "hash": "sha256:0c949a53c3083368fea9074569753dfe3eb9b84e95d93c8d87235bd33bda26b9",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7400738157315305fe171a4489e9be5b78464636f48bd25a2b71c17528243ff1",
+      "hash": "sha256:5bb037873987f69e8049c4b13f9bdd16a97c810d6e6686835bc33ab573aac52f",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a0d1c623b25e86da1d8f4ab1cc51808c110085c9ccc643768313548304bc1ba5",
+      "hash": "sha256:a0ddac6c84e8b880882c6fc72dc71189736ac52f413bd6571b900241030d6bc1",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f347c923a4c093a4a0b1eb1b4aa947d057d5fb389dd26c4282c0a81bd588546a",
+      "hash": "sha256:5db215cef572a647ac6df59afe7d4bf878f3d79e5462463c0b1cd9e3852a4bb6",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:332217137c5d53c32102a1f552899547c1acc41aeb116a4398fc07146dbb96b9",
+      "hash": "sha256:1daf16dd08981072c082e8a6a48aca4b2f3d6072fe353a22be0b501f64272861",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:545d8a7eff2b692e6a275e726879ba40f2aa5873bb0e6196b34136ed8396b74a",
+      "hash": "sha256:84f99d33d8e368e5cf33beca07c6d0e609c032714b18cd2663f30eba9a76d794",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e3d61e6f8aaa2cd8893f7e92e85349ed187669373e9719784ceff7bc44705b99",
+      "hash": "sha256:7f5c576458f96cf1fd11ae4eb1ff5dabf090dc11b1201c9d92543a6150afd534",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5033ca977dd00660a93f0418fbf2f6b1197b387bacfbae2c82398429ec180bf2",
+      "hash": "sha256:9a43006ac56cd240a4ea2681b400d4c0e60dee5bddb579c33ae8ae48adfb87e6",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f80f6c2f93144c9b86b1552610a190c80b64e41141967046b790aaaf595bd0f7",
+      "hash": "sha256:dfb15a5235ecc9451cae94b468e59dd8cc41dcd0547a76b4cbd09557d332ed26",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0ca19c3a28ea293c5b7ef1cd00f50314a686b22c8497ad4686ab0632f9a4ad10",
+      "hash": "sha256:539d91d02bb3cda806d460821e7a91083dfd7ffcb7c92661df3461c2f774e1eb",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33600,
+        "triangles": 33769,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parque-colon-and-the-historic-clock.png",
-      "hash": "sha256:2b7432d6668d24464d7a463387b04f35620cc66e02e152c41ef25dd2ed31cfdd",
+      "hash": "sha256:e24f5d46dd7234adb1589fa06b519c69d66debc2871c771be79c7f811cad7d8d",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-front-and-paired-doors.png",
-      "hash": "sha256:3ae613f97b91aa4ed4c59b2415f08ca984d5f977abc42d941cf2198d6dd83242",
+      "hash": "sha256:a4e28c7aa1b1e54928f772987a0273f21136797ef0c0da8cc1714d4cb3243bbc",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gothic-nave-ribbed-vaults.png",
-      "hash": "sha256:3e0784af519f3e573bdd92e05dc0c6a3c9361a431419cecb05733faf5680b281",
+      "hash": "sha256:ed324b8da17102939266909468c8927ecff5dc1651b464e77fcc676df812671e",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 55298,
+        "triangles": 56102,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/apse-and-chapel-buttresses.png",
-      "hash": "sha256:368823ce5e9b92c9341d3fba7cdb861bc4c4b1e28be35f481063e14ce6ce1108",
+      "hash": "sha256:a66896ca86466eef04ecfcab780aa05259d3f0d8bd3ff205b4b71be839192215",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-skyline.png",
-      "hash": "sha256:25016eae1cc0b09fd28ea6fcf41b2061c4bb3ca2c595bb9cc7fe2626267b5a71",
+      "hash": "sha256:d3bd93676fd90a79f31d69abe3dcc124d947ded81e97b974ad585cea87246ba7",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-district.png",
-      "hash": "sha256:60f086f42c566b6d4d5923c4790689ab31fc1a05c98343b7809e11cac143032c",
+      "hash": "sha256:d68b0135d82e17f03e460080ebe4e0f5efe8b5e6759884c7c6fee4a4803d49ea",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-street.png",
-      "hash": "sha256:975d914bc3c8a32f710e4f13ef5f82a5f67d3a8aafe10c36b5a2fae7c9926560",
+      "hash": "sha256:2d41ee00523ed07f8c32e9fa3a068fa07d609ca02485be39f378590b3dd512a0",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:c885e3fb05ecd55291666b8ba4be9fe18c15e61e2017a865c463c038e5de28db",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:e7bb8a0499e27ea8df0d9535afd7d5f6069788493481479075fdc499fb719f74",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51018,
+        "triangles": 51608,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-closeup.png",
-      "hash": "sha256:49783becafddc6ecf10b3d33dcbfb5317333a243652ff5905532fe2166c5e677",
+      "hash": "sha256:80bc9ef18540bd0e7113259cb663079fcd3e1a31559ca96cfa828883870eefba",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e8e3e72e755a93dd086e2e922d46dffa8dce6a5ed495e96794a1b0c3f362440a",
+      "hash": "sha256:223f0a45f8ebcd9bce5b0e88f070271de07efb6c261b7a827375023844830d73",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6dbf50c8dcc6e50cc6396be1c9e5d88c2217986f8a183ebf6159a8c712135ce7",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:691ee32e90603ea0be47d3b5e758bc97a370ef2248cead5354ccf3e724a2dd6b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39840,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a0d1c623b25e86da1d8f4ab1cc51808c110085c9ccc643768313548304bc1ba5",
+      "hash": "sha256:a0ddac6c84e8b880882c6fc72dc71189736ac52f413bd6571b900241030d6bc1",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:6352c84a9bebf907d3237175484eeab0fee6a1c05521ca557617789196b0b10b",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:f44af1eb9dd0e35952013d19cbb14a876771a872309868db95d560ca8c8947cd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41752,
+        "triangles": 42232,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4639ee04a6a48779cf6e5c3d7f9024afabfd2763df8c4eb970f5e14962c0737f",
+      "hash": "sha256:8fd28674598a58b2dac2eedbab024829e79c2c8094514c6a44b962d30c92af7d",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:c885e3fb05ecd55291666b8ba4be9fe18c15e61e2017a865c463c038e5de28db",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:e7bb8a0499e27ea8df0d9535afd7d5f6069788493481479075fdc499fb719f74",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 51018,
+        "triangles": 51608,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b7a1b14776cbaa5086b9bfc5671a13fffe28318947a8a6cef5d7d0f17dcb9d92",
+      "hash": "sha256:63b1c1916616dd578994d1a11aa99229eeff353eef3e1712265bc2d462c92a57",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_santo_domingo",
-        "runtimeHash": "sha256:258bf977f53256498552275de739642933772b5537f989147c93d542e0f64259",
-        "lodHash": "sha256:7a246d6287703c77c1b7229941a67c516e1ed0cd3d29c4181f737964be55a5f1",
+        "runtimeHash": "sha256:699c710ddf8562ed13f1e3b2c1704c1c472c24ae892114af5cc72cb0b8520e6e",
+        "lodHash": "sha256:16855c9f33f91f4ac065e9e9ff0c3be3316b40d33111a73d5a43ebd997de75ac",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55302,
+        "triangles": 56106,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -6,6 +6,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { floorPlan, foundation, passage } from './plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.9 },
@@ -16,6 +17,8 @@ export const surfaces = {
   inset: { slot: 'window', localRef: 'palette:#56605a', roughness: 0.53 },
 };
 const displayDatum = 31.47;
+/** Where the portico leaves the front of the main block. */
+const porchLine = 14.65;
 const stone = rgb('9e725a');
 const plaster = rgb('e5ddc8');
 const white = rgb('efead9');
@@ -47,6 +50,17 @@ function wallY(x) {
   if (x < 61) return 6.7;
   if (x < 71) return 6.09;
   return 5.25;
+}
+/** Wall tops along one side of the plan: each part's walls end under its own eave. */
+function wallTops(p, q) {
+  const [west, east] = [Math.min(p[0], q[0]), Math.max(p[0], q[0])];
+  const [north, south] = [Math.min(p[1], q[1]), Math.max(p[1], q[1])];
+  if (east < -32.2 && north > -2.5 && south < 10.4) return [7.5, 7.5]; // the west bay
+  if (west > -9 && east < 4.5 && north > porchLine - 0.01) return [6.07, 6.07]; // the portico
+  const tops = [wallY(p[0]), wallY(q[0])];
+  if (west > -17.3 && east < -7.4 && north > 1.2) return tops.fill(Math.min(...tops)); // the link
+  if (west > -1.5 && south < 2.1) return tops.map((y) => Math.min(y, 7.08)); // the eastern range
+  return tops;
 }
 function frameOf(p, q) {
   const cost = q[0] - p[0],
@@ -93,11 +107,13 @@ function roofHip(out, x0, z0, x1, z1, eave, peak, ridgeLength, across = false) {
 }
 function wings(out) {
   roofHip(out, -32.9, -11.3, -16.1, 19.55, 8.46, 12.31, 18.05, true);
-  roofHip(out, -42.1, -2.72, -30.5, 10.65, 7.0, 9.45, 5.3);
+  roofHip(out, -42.1, -2.72, -30.5, 10.65, 7.62, 10.07, 5.3);
+  roofHip(out, -19, 0.95, -6.4, 7.45, 7.7, 8.9, 9.4);
+  roofHip(out, -8.75, -16.9, 0.2, 2.5, 7.73, 9.5, 10.4, true);
   roofHip(out, -8.58, 0.85, 9.08, 15.5, 7.73, 10.88, 7.6);
-  roofHip(out, -1.84, -21.94, 17.25, 0.72, 7.28, 10.25, 11.18, true);
-  roofHip(out, 16.22, -20.7, 32.26, -0.42, 7.12, 9.67, 9.74, true);
-  roofHip(out, 31.05, -6.2, 39.65, 0.46, 6.68, 8.04, 3.3);
+  roofHip(out, -1.84, -21.94, 17.25, 1.1, 7.28, 10.25, 11.18, true);
+  roofHip(out, 16.22, -20.7, 32.26, 1.55, 7.12, 9.67, 9.74, true);
+  roofHip(out, 31.05, -6.2, 39.65, 1.9, 6.9, 8.26, 3.3);
   roofHip(out, 38.42, -19.6, 56.98, 2.39, 6.81, 9.55, 10.6, true);
   roofHip(out, 55.45, -11.46, 62.56, -4.48, 6.6, 8.26, 3.3);
   roofHip(out, 61.35, -20.7, 73.65, 4.76, 6.26, 9.35, 12.0, true);
@@ -110,7 +126,7 @@ function exteriorWall(out, tier, p, q, bottom, covered) {
   const base = [baseY(p[0]), baseY(q[0])];
   const stepEdge =
     (p[1] > 25.7 && q[1] > 25.7) || (Math.max(p[1], q[1]) > 26.5 && Math.min(p[1], q[1]) > 14.6);
-  const top = [wallY(p[0]), wallY(q[0])];
+  const top = wallTops(p, q);
   if (covered) {
     strip(out, 'wall', p, q, [passage.underside, passage.underside], top, normal, plaster);
     return;
@@ -140,6 +156,7 @@ function exteriorWall(out, tier, p, q, bottom, covered) {
     const u = 0.7 / length;
     const h = base[0] * (1 - t) + base[1] * t;
     for (const y of [h + 0.82, h + 3.74]) {
+      if (y + 1.69 > Math.min(...top)) continue;
       strip(
         out,
         'wood',
@@ -199,7 +216,13 @@ function façade(out, tier) {
       Math.max(p[1], q[1]) < minZ ||
       Math.min(p[1], q[1]) > maxZ
     ) {
-      exteriorWall(out, tier, p, q, floor, false);
+      const t = (porchLine - p[1]) / dz;
+      if (t > 0.01 && t < 0.99 && p[0] > -9 && q[0] < 0) {
+        const at = [p[0] + dx * t, porchLine],
+          level = floor[0] + (floor[1] - floor[0]) * t;
+        exteriorWall(out, tier, p, at, [floor[0], level], false);
+        exteriorWall(out, tier, at, q, [level, floor[1]], false);
+      } else exteriorWall(out, tier, p, q, floor, false);
       continue;
     }
     const cuts = [
@@ -237,7 +260,7 @@ function façade(out, tier) {
 function entry(out, tier) {
   const x0 = -7.65,
     x1 = 4.18;
-  box(out, 'wall', [x0, 1.15, 14.65], [x1, 6.99, 15.13], plaster);
+  box(out, 'wall', [x0, 1.15, 14.65], [x1 + 0.2, 7.62, 15.13], plaster);
   box(out, 'wood', [-3.17, 1.3, 15.14], [0.25, 4.53, 15.27], timber);
   for (const x of [-6.38, 2.0]) box(out, 'inset', [x, 2.43, 15.14], [x + 1.37, 4.24, 15.19], inset);
   box(out, 'base', [x0, 1.12, 14.85], [x1, 1.3, 29.1], stone);
@@ -278,7 +301,7 @@ function build(out, tier) {
   wings(out);
   entry(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -4 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -4 });
 export const buildCloseup = buildStreet;

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-    "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f"
+    "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70"
   },
-  "sourceHash": "sha256:0a0a40363505836277d22bc11e090e21a7274c47b8fdfa9f3a5605da224c4b1b",
-  "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:92939240c4ac6ddcf047876f29ea9cbfc709be0b24d9ec21e17caf79af3df0ca",
+  "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
-      "bytes": 76108,
-      "gzipBytes": 15436,
-      "triangles": 924,
-      "cpuBytes": 68832,
-      "gpuBytes": 68832,
+      "hash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
+      "bytes": 80816,
+      "gzipBytes": 17101,
+      "triangles": 1000,
+      "cpuBytes": 73536,
+      "gpuBytes": 73536,
       "errorMeters": 1.12,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
-      "bytes": 252164,
-      "gzipBytes": 49907,
-      "triangles": 3242,
-      "cpuBytes": 243660,
-      "gpuBytes": 243660,
+      "hash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
+      "bytes": 308012,
+      "gzipBytes": 62150,
+      "triangles": 4000,
+      "cpuBytes": 299508,
+      "gpuBytes": 299508,
       "errorMeters": 0.45,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0413d8ad0581751767f1da8dd5ea8bcaef829dcd4c3203217b21a0a0142219b5",
-      "bytes": 1115408,
-      "gzipBytes": 249400,
-      "triangles": 14546,
-      "cpuBytes": 1106868,
-      "gpuBytes": 1106868,
+      "hash": "sha256:619eecd495a6108ea6aa1ee3e03f242d7f302d321134766e527eec77371c9dfd",
+      "bytes": 1222596,
+      "gzipBytes": 276494,
+      "triangles": 15999,
+      "cpuBytes": 1214048,
+      "gpuBytes": 1214048,
       "errorMeters": 0.2,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
-      "bytes": 3417584,
-      "gzipBytes": 750563,
-      "triangles": 41444,
-      "cpuBytes": 3409020,
-      "gpuBytes": 3409020,
+      "hash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
+      "bytes": 3908724,
+      "gzipBytes": 859437,
+      "triangles": 47576,
+      "cpuBytes": 3900156,
+      "gpuBytes": 3900156,
       "errorMeters": 0.052,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8d42cae46a9d8fea335b81d802a94eb6abd8cf6d7183fb476040ff0aab2f57b7",
+      "hash": "sha256:f0d5e88d59c6115e9d549f5de0e14b42dbcbe9ede33acdebe5ed68d2a878080e",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7e92f938d044744cd249e2fbc727a0ead48d5df92ec0b35325cb5991b5a9a1d4",
+      "hash": "sha256:dd1353d0564b98ac2b876543d4944900d4bca8690c5426b3711484e32a224431",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9d44820f165e4a89ad01cb0519555ae7197e6888923d8555e6a5a725d76783a0",
+      "hash": "sha256:fe5bc8c036dd3f0b457be77d2ced5ed5c5b122f45fd84c7b671b23a3fd21fe25",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:51c5ff27ae3b65f7227abc29f3ebd23aa95530962b9242d98e5b4313a3035544",
+      "hash": "sha256:147f09894ac7c924b01ea12ed391793bbb2cea080e082dd00f021f427fc7eac0",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:13a0b8097d5d24644d27c6a5529dab3a2716ecc650de9b6e5e6a770c337d7d72",
+      "hash": "sha256:38fe96c6825bd216005b6d3f58f4f32ce69997d1b2df303f8fe5396bd434790a",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5a74adc4e0df1ea977d6947420d2a2a8c57fbdc6218a2a360245cf321bfbc6a4",
+      "hash": "sha256:20a879c6784079cc1768c549807fb64a027ff2c1cc181c925f77bb2446a9c684",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5f15c4b343eb863b86cca73d23c9be10d28348f67e1916a0610b9cbc1fcb694d",
+      "hash": "sha256:1ee4b6a233b7406de74e233289171195ba8fcfa52585eccdd330fe526f77ecf7",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0108bacf0d6586b79b87b4071ef78e9a60b697fcc34cbae78ef721e6ec414d5d",
+      "hash": "sha256:cc978caf46ba047f2a70cee02897fbff74bf19be3c4bb27175dc1704ee315feb",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4fa4b8fd49e6f20370e785039a7a79cd9a6db554ef1577b4036f561b50c288bd",
+      "hash": "sha256:15e55a20d4c7b1b43f069ee5409408ee64ceaa89a8d0d302ad1038c894b5fae7",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:49154547246c4c912bd03b4a0d16115cdf4cc60f640ce36bb540cf0dddb960d3",
+      "hash": "sha256:fcc1c00d05de1c0e2e51ba6b9453376d9bd4fe190dcbe22b7ea5b52e48b7b15b",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f149843bd14e62dc1fe2e702064c303d30d1279dbdedd10e12d92476198d66ab",
+      "hash": "sha256:d9a063dec086f9072cf40a0d6bc62bef1042e6b95fb85d0ed5e2910a1704b03c",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b7c24f84136a34026567e79663b7b34d539a76296a03998556e0bd49816c5ca4",
+      "hash": "sha256:59a671b196ceeff9f0fb9860993870203e3053399bbf74fa9050981bb0b7b83e",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8e7af40327362596598e01961a0e27d83da42462ba4bf6caefd492265c6f85c6",
+      "hash": "sha256:4166626a1d0f030fb29d4100003080625f0b719141c9e17762b664ebce5d080b",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 13726,
+        "triangles": 13802,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/harbour-facade-and-cupola.png",
-      "hash": "sha256:d10c226e5115867e7e9449fa5f1700ecae48b45ab7b5deb41543eab8618992ba",
+      "hash": "sha256:d0b0a72f2c58e6b10a0e62353b1dcad2060dcb4733d798f3672f188c11f20684",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-arrival-stair-and-verandahs.png",
-      "hash": "sha256:957b315cd2947dfaf06668cc8f9fa824b1720c4aa6ac3de3d0b4e96e40ad6617",
+      "hash": "sha256:6f3ec1e98782913682b2f6e6ecc0941a39fbd399834a3824580ff26ecf38fa07",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gallery-layout-from-above.png",
-      "hash": "sha256:e72ad042adf96a5e6267ea0526411aea2843cdfe7bda50a9d2cd4fa2e35b770a",
+      "hash": "sha256:97783676a7a3ff44f641b99f2600e549d07b9bdbd7f93d0967b6c333db2940cb",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marble-hall-hong-kong-skyline.png",
-      "hash": "sha256:9027f3336c09a931abf1e9b410125d452d9bdf061350bcf8a554d8f15849311a",
+      "hash": "sha256:39a7acb073305a2cc6433f887e3d415d6404365d6a9ae54da824696ff41f8ec4",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marble-hall-hong-kong-district.png",
-      "hash": "sha256:1e9d5bdd27e13ebf16e6773fb17225c74d0b59b21983943252a9d3fa2772f3d6",
+      "hash": "sha256:867fae0dc28d066129644a5d93156c8c6868d999056d9cc0b3fe03e782010186",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marble-hall-hong-kong-street.png",
-      "hash": "sha256:f077b81753e91cec4a6d4d2918294f1a427ec39d4551a4c7bae11dce77064b1b",
+      "hash": "sha256:da531809879a9ac685075950a7d781eed1431bead9f7205fa3abe55a5915795b",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:0413d8ad0581751767f1da8dd5ea8bcaef829dcd4c3203217b21a0a0142219b5",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:619eecd495a6108ea6aa1ee3e03f242d7f302d321134766e527eec77371c9dfd",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33588,
+        "triangles": 35041,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/marble-hall-hong-kong-closeup.png",
-      "hash": "sha256:d10c226e5115867e7e9449fa5f1700ecae48b45ab7b5deb41543eab8618992ba",
+      "hash": "sha256:d0b0a72f2c58e6b10a0e62353b1dcad2060dcb4733d798f3672f188c11f20684",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1d520715ffa1a4247864cebec7dad3e8a432fd7de4025af0ac3f09cee3557de9",
+      "hash": "sha256:fa1badb65842f0736f8a76b835c36e400dcc6277685d51c4114f4c992bae61d2",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:e53568965d092c8b9765262418e7fa31fb62edd4e1814e4f3f32c69898152d73",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:38cebcbcd2707922f3b164e366a4f1fa11315fd278fa46ddc63a954e976ac33b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19966,
+        "triangles": 20042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5a74adc4e0df1ea977d6947420d2a2a8c57fbdc6218a2a360245cf321bfbc6a4",
+      "hash": "sha256:20a879c6784079cc1768c549807fb64a027ff2c1cc181c925f77bb2446a9c684",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:a889da2981ce7bdc1ebc1e2b26d7b433da4d32fd593b6bd3c0a73bb86c8f06b7",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:69a0c2659c0f28c42d85715e681611c6a444855b74d1075f62efa90a1b6c1b62",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 22284,
+        "triangles": 23042,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d32dfcad65c72b8836d0f6d1e0b2f8828b6b5b4a00de29cf755aac1f577ce3c5",
+      "hash": "sha256:00af2247f4abdf88a7c78dd1fac3fa31bb9d15fdda7d80ee1b75e4dc438dcda7",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:0413d8ad0581751767f1da8dd5ea8bcaef829dcd4c3203217b21a0a0142219b5",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:619eecd495a6108ea6aa1ee3e03f242d7f302d321134766e527eec77371c9dfd",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33588,
+        "triangles": 35041,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:17596fd74f1fe8592e3b6bc8439486c3ac600e5424e6d205553020319ca3f1ae",
+      "hash": "sha256:c66f111cc30b3ed9d2b753f0b02bac3caef6cb04a4aa520f035f61c350ebe8ec",
       "state": {
         "assetId": "molen.worldgen.structure.marble_hall_hong_kong",
-        "runtimeHash": "sha256:f19d26517f2cf108f6a478b76a1135a404fe6f0844bebf124fd498b8c526063f",
-        "lodHash": "sha256:7d9040826dc9786c6fac5e4bb6cb1302f67d7bec3030be78345bbe79bd3d856b",
+        "runtimeHash": "sha256:e768813d8a1090d65bc942ad41c5a81199936843c6e66fb8170a228da6b27f70",
+        "lodHash": "sha256:0f6fdb20faf5e7266c2a7ef9edee5b758f78c89219e4f937621b09b59cdfbabd",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60486,
+        "triangles": 66618,
         "groundY": -45,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/marble_hall_hong_kong/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

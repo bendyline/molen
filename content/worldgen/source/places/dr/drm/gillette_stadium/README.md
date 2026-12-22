@@ -14,7 +14,7 @@ Specific renovated2023-reference Gillette Stadium: own mapped open stadium/field
 
 ## Model and axes
 
-62,272 triangles; 186,816 vertices; 5 material groups; 7,476,040 bytes. Native bounds: -138.419, -4.962, -153.631 to 148.507, 74.792, 151.529. Source hash: `sha256:18a0e0e2c52f2feed2c41147be22706edecb4dbb1f7813306007f84948f04770`.
+62,708 triangles; 188,124 vertices; 5 material groups; 7,528,360 bytes. Native bounds: -138.419, -4.962, -153.631 to 148.507, 74.792, 151.529. Source hash: `sha256:fed1913bd37f38025f2567f0e166f165546bc67fab035e215eeefdd7572db4fb`.
 
 {"x":"east","y":"up","z":"south"}
 

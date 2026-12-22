@@ -1,901 +1,1833 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.hofburg_palace",
-  "inputHash": "sha256:bf1dd4a59540ed1cfd41b933afb0b7b45075adabb65e0da7fb2eb0ddc82a6935",
-  "sourceHash": "sha256:4bcc77b97b5a6f5f618e315cb52c0b732ac66ebcf1525704e226f46f8c4d50ed",
-  "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-  "fixtureHash": "sha256:26ac473a2033171a1666ece62539bf4423e1aae45143911f00f9ebeb14889eba",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hofburg_palace",
-    "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21"
+    "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a"
   },
+  "sourceHash": "sha256:d6697c93e69a823a06ade67f16d66916bf1d93360700d781dec6777d866d6501",
+  "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-      "bytes": 74068,
-      "gzipBytes": 14233,
-      "triangles": 912,
-      "cpuBytes": 72648,
-      "gpuBytes": 72648,
+      "hash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+      "bytes": 80968,
+      "gzipBytes": 15913,
+      "triangles": 1000,
+      "cpuBytes": 79548,
+      "gpuBytes": 79548,
       "errorMeters": 9,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-      "bytes": 291620,
-      "gzipBytes": 92413,
-      "triangles": 3761,
-      "cpuBytes": 283104,
-      "gpuBytes": 283104,
+      "hash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+      "bytes": 314736,
+      "gzipBytes": 100198,
+      "triangles": 4000,
+      "cpuBytes": 306208,
+      "gpuBytes": 306208,
       "errorMeters": 3,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:669f22b9606350b14bbdc924bad4fc0e3049686645f309fbc5fb6a855236c445",
-      "bytes": 1020468,
-      "gzipBytes": 275072,
-      "triangles": 13487,
-      "cpuBytes": 1011892,
-      "gpuBytes": 1011892,
+      "hash": "sha256:6562d566fd3036890147279cd45c0edf22602d3c0ee9edb4a4d532ddc59722fe",
+      "bytes": 1209976,
+      "gzipBytes": 340073,
+      "triangles": 15900,
+      "cpuBytes": 1201396,
+      "gpuBytes": 1201396,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
-      "bytes": 4272624,
-      "gzipBytes": 1133854,
-      "triangles": 55792,
-      "cpuBytes": 4262788,
-      "gpuBytes": 4262788,
+      "hash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+      "bytes": 4926724,
+      "gzipBytes": 1276984,
+      "triangles": 61533,
+      "cpuBytes": 4916888,
+      "gpuBytes": 4916888,
       "errorMeters": 0.3,
       "drawCalls": 8
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:44f9e7e49919af58b655dc10625cc9130ca4c1d2fea167081d5797a31042716e"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:ed35919ad3aeca5f013ed0880be0e2b8e3186baf5d5985833930e6f8959d93f8"
+    }
   },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f94dca28561c30e9401708a6f53ef53f003df40dfb03ce4321505c83c9f929b3",
-      "camera": {
-        "name": "state-hall-and-hofburg",
-        "position": [
-          -110,
-          101,
-          130
-        ],
-        "lookAt": [
-          4,
-          16,
-          1
-        ],
-        "fov": 43,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 787985,
-        "visibleMemberDraws": {
-          "austrian.national.library": 4,
-          "hofburg.palace": 1
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 1
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6259b966b633e8b14874c973c1dd1ed560fa3ec9df0464aebf9f8e22268e20cd",
-      "camera": {
-        "name": "state-hall-and-hofburg",
-        "position": [
-          -110,
-          101,
-          130
-        ],
-        "lookAt": [
-          4,
-          16,
-          1
-        ],
-        "fov": 43,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 787985,
-        "visibleMemberDraws": {
-          "austrian.national.library": 4,
-          "hofburg.palace": 1
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 1
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f94dca28561c30e9401708a6f53ef53f003df40dfb03ce4321505c83c9f929b3",
-      "camera": {
-        "name": "state-hall-and-hofburg",
-        "position": [
-          -110,
-          101,
-          130
-        ],
-        "lookAt": [
-          4,
-          16,
-          1
-        ],
-        "fov": 43,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 787985,
-        "visibleMemberDraws": {
-          "austrian.national.library": 4,
-          "hofburg.palace": 1
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 1
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3630b431d69f3908ca244959f6e5881436f38238197f54061748f23f01a6690d",
-      "camera": {
-        "name": "state-hall-and-hofburg",
-        "position": [
-          -110,
-          101,
-          130
-        ],
-        "lookAt": [
-          4,
-          16,
-          1
-        ],
-        "fov": 43,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 787985,
-        "visibleMemberDraws": {
-          "austrian.national.library": 4,
-          "hofburg.palace": 1
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 1
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b946127912fd3cbb30b7412358d5d955e60944c367ee799f9a5debdce5bc1139",
-      "camera": {
-        "name": "state-hall-and-hofburg",
-        "position": [
-          -110,
-          101,
-          130
-        ],
-        "lookAt": [
-          4,
-          16,
-          1
-        ],
-        "fov": 43,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 787985,
-        "visibleMemberDraws": {
-          "austrian.national.library": 4,
-          "hofburg.palace": 1
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:67ba7d350812b5c34c229cc70dd0ad235393488c57d3ec5e12d624733a0a421e",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 1
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:aff40d6a260bfc1c94bcacfc06fc7847fbb8159f262be8cd80e25ddd5d4dd785",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c054be79dc79e5f2db9bc49a4b1ab98a617720f9f2f176a64ff2695bb6a07558",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": true
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9edf4bb59dc5d1c00729491970b4aba4828c6859c995d81c41c1d934721ea2d8",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:aff40d6a260bfc1c94bcacfc06fc7847fbb8159f262be8cd80e25ddd5d4dd785",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:26570465df015fce7d2eeec648e7a63958fe00c3b23962a1e662abfbd12f3ab6",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a5875919e235e7cdc314ee1620279c7937e3d3efbe15995f99dd3132eba540c8",
-      "camera": {
-        "name": "josefsplatz-overview",
-        "position": [
-          17,
-          36,
-          49
-        ],
-        "lookAt": [
-          4,
-          14,
-          8
-        ],
-        "fov": 49,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 793760,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:37d742e61e1d125be20bef6ae49da5c810cf78b3304367a8f63a8e6ef45bc22e",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:de8f0569cc9c578c4d92c9f5e37484b5bb35856e3b1cb888f8ed88aa1424fea3",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 30,
-        "triangles": 811855,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 6
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:669f22b9606350b14bbdc924bad4fc0e3049686645f309fbc5fb6a855236c445",
-        "level": "street",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:459f5dd3387cc51bd78bef6a7b38a7bf14ee0a4bd89cd914bfbee73fa870dd5e",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 865285,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b9ab77440685a00aaf122f6b5c9aa8a484b39afc4dab7df49880baafc0b0e52d",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 865285,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:4cb343f03cfef3936a19816d222c188f9d5840142192adf32fbf946c0a931247",
       "state": {
         "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          47.7136,
+          54.35,
+          94.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:459f5dd3387cc51bd78bef6a7b38a7bf14ee0a4bd89cd914bfbee73fa870dd5e",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.82,
-          1,
-          -0.63
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 865285,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+      "hash": "sha256:6b7f2378a6a9dbe1901ca105f8ed3f55bf8d2fb92a38f027e423e94e9528593f",
       "state": {
         "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          47.7136,
+          54.35,
+          94.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1a7ab7564ffb50390a4fa2ac412a576fa0c0a9538a3af6fdbd6005c29025a444",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 865285,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:7ef686c7af533957ccb716aecef513955c80865b94c3506b92619668b9dcbe67",
       "state": {
         "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          47.7136,
+          54.35,
+          94.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:967e8c1cd1882ec62bc22ef2c1d028e8b6251b251ff3eb1182758ff3ca87d5f3",
-      "camera": {
-        "name": "josefsplatz-facade",
-        "position": [
-          -30,
-          10,
-          51
-        ],
-        "lookAt": [
-          1,
-          14,
-          9
-        ],
-        "fov": 54,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          0.42,
-          -0.87
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 31,
-        "triangles": 865285,
-        "visibleMemberDraws": {
-          "austrian.national.library": 7,
-          "hofburg.palace": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+      "hash": "sha256:bff41016cee50060dd84c8a36dbc488e6252b9b9b16d5a8d7748e0a3baccecd1",
       "state": {
         "assetId": "molen.worldgen.structure.hofburg_palace",
-        "runtimeHash": "sha256:319b414f617d25afb370bf3f130b35de2c90820aee6c18c4da7976c110bebd21",
-        "lodHash": "sha256:380a2af9f0d9f2373c733b7a9887063a1b1f8b9e82db01a2fef9a043107d4920",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "hofburg.palace",
-        "visibleDraws": 7
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          47.7136,
+          54.35,
+          94.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:1ae9b8d6da8447c88e0cc7be4859953e12b888a870104844db681d1c74fcb1a6",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:7d1701d4b2464659daac205aff04f2924be746beb2b868aa2983ec1dd60c7319",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:35e3178012deec9aafcb03fda5fc5de6682e57bb636d8b537ee4e9c4a3683c41",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:feb7d59dfd2ae59232ee9c2584ad9dd21d8b4232c40930b65a50fd985fea4dd2",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:0a9580e230d873698570edef2a46049c34afdffd420999a9efbf800a15d9bd6e",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          193.7136,
+          128.35,
+          347.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:8a48a04b53c240c6684f8f3cc0165647a2a966643a65f1648e18323b8a20b9f5",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          193.7136,
+          128.35,
+          347.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:bb14118fea20327b247ec7ee33d2336d3de4029086bea329cda8f2f430a83321",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          193.7136,
+          128.35,
+          347.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:0906df5e0177630da3a12243f8770bc0ef3787c5df9fd3525ba8650a0a8603d3",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          193.7136,
+          128.35,
+          347.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:d75b860672c98fabde3fbbfaca4e3e79290d9d8fff928adb855aed4065e5af85",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 3,
+        "triangles": 34794,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          193.7136,
+          128.35,
+          347.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/michaeler-three-domes.png",
+      "hash": "sha256:f67c116beed8bf16881a8e5f9502bf37e839b8664243b8955bd0bfd3f3dc6834",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          70,
+          121
+        ],
+        "lookAt": [
+          157,
+          23,
+          18
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/neue-burg-curved-front.png",
+      "hash": "sha256:b1643e6e2a931189cdcbedb7a69aa2d61662170cf8a4b191ca94d0545fd0543b",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          11,
+          63,
+          -183
+        ],
+        "lookAt": [
+          -101,
+          20,
+          -93
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/amalien-clock.png",
+      "hash": "sha256:066ded0e227b44da9c8b5800f83930aedfd380838bc3415861643f7e2352c218",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 101279,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          124,
+          40,
+          -58
+        ],
+        "lookAt": [
+          179,
+          22,
+          -111
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/inner-burg-and-chancellery.png",
+      "hash": "sha256:37ad297aab9919e6267e24064fb56e19e82a4b4b052379391d3b9d57369e8718",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 101279,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          94,
+          55,
+          -94
+        ],
+        "lookAt": [
+          155,
+          17,
+          -51
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/swiss-court-roofs.png",
+      "hash": "sha256:06e2f1c2e869e6f2994fcc51b62222af0ba3955edd1c582f7a8f2698f561031d",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 101279,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          93,
+          120,
+          49
+        ],
+        "lookAt": [
+          63,
+          16,
+          -6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/stallburg-and-riding-school.png",
+      "hash": "sha256:c74469eea9bba29de7cc51bf074f1a5f3bbb33e742d029e70657e63933bd2691",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          180,
+          100,
+          175
+        ],
+        "lookAt": [
+          103,
+          15,
+          101
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/library-and-augustiner.png",
+      "hash": "sha256:5cf2f7c61d9a4e2064a19576d9214138f3a60d71ef83f40c5ec9e49c73738908",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          25,
+          108,
+          215
+        ],
+        "lookAt": [
+          -43,
+          21,
+          100
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/albertina-and-palmenhaus.png",
+      "hash": "sha256:c4bb730daf6d62140d3dec12ce9facc63f1f8b77f1d051daeb80c16650e0e865",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          -302,
+          98,
+          162
+        ],
+        "lookAt": [
+          -155,
+          14,
+          130
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/complete-open-courtyard-plan.png",
+      "hash": "sha256:0a6f73cad2708227e71c712943a83f8dd4ab2fd7093fb528abdf3573a2565fb3",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          15,
+          580,
+          15
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/michaeler-low-passage.png",
+      "hash": "sha256:0172ff2bab2e37027d6dbe6b309a4015269d156646b08db9dc8a426a8997e92a",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 101279,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          3.2,
+          37
+        ],
+        "lookAt": [
+          120,
+          3.2,
+          -25
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/raised-albertina-canopy-pylon.png",
+      "hash": "sha256:657e139c66e41a8866a9486314658dd86ab36c0f92fc02bd6a3eb1a6dc5509f6",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          -270,
+          25,
+          267
+        ],
+        "lookAt": [
+          -200,
+          13,
+          198
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-hofburg-skyline.png",
+      "hash": "sha256:c56b314b284da25ee30093ede142ee43387592a419f3a6c94ffa10f0d23d2982",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          420,
+          275,
+          370
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-hofburg-district.png",
+      "hash": "sha256:224063bde79eb82b0ac5873e8073ccc65559a74a8e6e0addbac5e9504347e008",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          420,
+          275,
+          370
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-hofburg-street.png",
+      "hash": "sha256:39957ece16dfac080a7eef457440ba6b2440c4689965bd3a99ac6d1b88690e12",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:6562d566fd3036890147279cd45c0edf22602d3c0ee9edb4a4d532ddc59722fe",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 55934,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          420,
+          275,
+          370
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-hofburg-closeup.png",
+      "hash": "sha256:972a179b94b0b59b9b51d9998b2f27127486d861b9f9c8897db252b0b970162c",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          420,
+          275,
+          370
+        ],
+        "lookAt": [
+          0,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:9c1998463f79b1bb377a0624a0690b0b317891964b5ed3dfb2ee37536b64c4dc",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:5b0676ac572ff8b221d4d931f9a902e7b6d9b5f319a1d5a58fefe2912bc6e61f",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 7,
+        "triangles": 41034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:7d1701d4b2464659daac205aff04f2924be746beb2b868aa2983ec1dd60c7319",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:59956462d38e7a5909b475b807fd0dfbf4c889ea1892c112631eeaf926a79f21",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 44034,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:3878b79c9bb5e3853908d35a893832f508087cc9e767b0e410f6d2c76a6a6c38",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:6562d566fd3036890147279cd45c0edf22602d3c0ee9edb4a4d532ddc59722fe",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 55934,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:68bd0354a3aa7045fb7c4dbd2bb0b571a2c47d109f55de457eb2510432bc893b",
+      "state": {
+        "assetId": "molen.worldgen.structure.hofburg_palace",
+        "runtimeHash": "sha256:fe5f9313a2656e2589ba9be8986ca2798846b7d21f66e90a514e28f4986f1e4a",
+        "lodHash": "sha256:087a5147c53be40846fedd7e413bda99dc9e4727af66b682bdfe475d484b545e",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 101567,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u2/u2e/hofburg_palace/terrain-review.height.png"
+        },
+        "position": [
+          96.7136,
+          90.35,
+          179.248
+        ],
+        "lookAt": [
+          -0.2864,
+          39.35,
+          11.248
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.2864,
+          28.35,
+          11.248
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

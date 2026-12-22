@@ -9,6 +9,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   ref = 'palette:#ffffff';
@@ -1205,10 +1206,10 @@ export function buildHouse(out, _frame, lod = 3) {
   thinSpire(o, lod);
   stairs(o, lod);
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/tk/tkr/frere_hall',
   cam = (p) => toWorld(p),
   camera = cam([66, 41, -90]),
@@ -1222,7 +1223,7 @@ export const houseModel = {
   category: 'civic-institutional',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

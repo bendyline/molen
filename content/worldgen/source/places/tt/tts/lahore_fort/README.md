@@ -14,4 +14,4 @@ The Picture Wall repeats an original geometric interpretation of the documented 
 
 Some roofs, interior-facing facades, rear passages, unbounded court ends and masonry heights are estimates. The British Library photograph documents a historical state and is used for persistent features.
 
-Build: `node content/worldgen/source/places/tt/tts/lahore_fort/models/generate-lahore-fort.mjs`. Add `--check` to verify exact regeneration. 37053 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/tts/lahore_fort/models/generate-lahore-fort.mjs`. Add `--check` to verify exact regeneration. 41669 triangles; 8 materials; no embedded photographs.

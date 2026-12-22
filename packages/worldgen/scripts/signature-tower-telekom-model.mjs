@@ -2,6 +2,7 @@
 import { beam, loft, normalFor, radialRing, sphere, torus } from './authored-structure-mesh.mjs';
 // `**` rounds differently on Windows and Linux builds of Node, which changed this tower's bytes.
 import { pow } from './deterministic-math.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   commonLimit,
@@ -556,7 +557,7 @@ export const telekomStudy = {
   title: 'Telekom Tower',
   wikidataId: 'Q118214',
   height: 310,
-  build: buildTelekom,
+  build: outward(buildTelekom, { open: ['clear_glass'] }),
   brief:
     '310m Menara Telekom with two separately curved and tapered office wings, central core,22 planted open sky gardens, bowed cyan transfer trusses, recessed ribbon glazing with three metal sunshade blades, clad antenna sail and the236m bowl-supported helipad.',
   sourceFacts: {

@@ -12,4 +12,4 @@ Current cathedral building exterior. Separate support buildings and interiors li
 
 The mapped outline controls the individual exterior footprint; heights other than the belfry and concealed details are estimates.
 
-Build: `node content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/models/generate-st-nicholas-cathedral-da-lat.mjs`. Add `--check` to verify exact regeneration. 10735 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/models/generate-st-nicholas-cathedral-da-lat.mjs`. Add `--check` to verify exact regeneration. 10743 triangles; 6 materials; no embedded photographs.

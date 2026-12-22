@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -990,10 +991,10 @@ export function buildBrusselsTownHall(o, _frame, lod = 3) {
   porticos(o, lod);
   fineFacade(o, lod);
 }
-export const brusselsSkyline = (o) => buildBrusselsTownHall(o, null, 0),
-  brusselsDistrict = (o) => buildBrusselsTownHall(o, null, 1),
-  brusselsStreet = (o) => buildBrusselsTownHall(o, null, 2),
-  brusselsCloseup = (o) => buildBrusselsTownHall(o, null, 3);
+export const brusselsSkyline = layered((o) => buildBrusselsTownHall(o, null, 0)),
+  brusselsDistrict = layered((o) => buildBrusselsTownHall(o, null, 1)),
+  brusselsStreet = layered((o) => buildBrusselsTownHall(o, null, 2)),
+  brusselsCloseup = layered((o) => buildBrusselsTownHall(o, null, 3));
 export const brusselsTownHallModel = {
   id: 'brussels_town_hall',
   key: 'brussels_town_hall',
@@ -1004,7 +1005,7 @@ export const brusselsTownHallModel = {
   recipe: 'brussels-town-hall-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildBrusselsTownHall,
+  build: layered(buildBrusselsTownHall),
   brief:
     'Whole Brussels Town Hall: native Gothic front/side wings and intrinsic later rear wings around an open central courtyard, steep slate roofs/dense dormers/stepped side gables, off-center square tower/open octagonal belfry/turrets/tall slender spire/original simplified gilt finial, real ground-gallery/central-passage voids and deep pointed window reveals. Pale stone, original buttress/niche/balcony/tracery approximations, covered courtyard porticos. Exact native two-component built envelopes/all52ringvertices retained; property/GrandPlace/neighboring guild houses/signs/flags/people/interiors and copied detailed sculpture excluded.',
   quality: 'medium-fi-exterior',

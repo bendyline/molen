@@ -12,4 +12,4 @@ The exterior footprint follows the current map. The undimensioned heights, turre
 
 Rattenbury remodelled the courthouse in 1899–1901 and the museum occupied it from 1965 until the public venue closed in 2014. The exterior reflects the standing building. Museum signage, exhibits, later tenant interiors and temporary site details are omitted.
 
-Build: `node content/worldgen/source/places/c2/c28/former_victoria_law_courts/models/generate-former-victoria-law-courts.mjs`. Add `--check` to verify exact regeneration. 14986 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/c2/c28/former_victoria_law_courts/models/generate-former-victoria-law-courts.mjs`. Add `--check` to verify exact regeneration. 17416 triangles; 7 materials; no embedded photographs.

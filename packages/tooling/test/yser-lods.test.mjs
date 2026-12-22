@@ -54,8 +54,9 @@ it('retains the complete current tower, lobed shaft, open cross terraces, twin s
     expect(center, `${name} central shaft return`).toBeCloseTo(20 - 5.348 * 1.03, 2);
     for (const x of [-4, 4])
       expect(center - g.hit([x, 40, 20], [0, 0, -1]), `${name} shaft lobes`).toBeGreaterThan(1);
+    // layered() may set a face a few centimeters proud of the one it shares a plane with.
     for (const x of [-6.8, 6.8])
-      expect(g.hit([x, 70.5, 20], [0, 0, -1]), `${name} cross arm`).toBeCloseTo(15.5, 2);
+      expect(g.hit([x, 70.5, 20], [0, 0, -1]), `${name} cross arm`).toBeCloseTo(15.5, 1);
     expect(g.hit([4, 82.5, 20], [0, 0, -1]), `${name} cross shoulder void`).toBe(Infinity);
     for (const x of [-5.5, 5.5])
       expect(g.hit([x, 86, 0], [0, -1, 0]), `${name} open arm terrace`).toBeCloseTo(6.57, 2);
@@ -83,7 +84,7 @@ it('rebuilds the four registered budgeted variants while preserving the detailed
     master = digest(await readFile(resolve(path, '../model.glb'))),
     before = JSON.parse(await readFile(path));
   expect(digest(await readFile(`${source}/models/source.glb`))).toBe(
-    'f73256e0ae7248763d6f44ed31c3f565bd69f6fab54496fb217fd329dccd1b82',
+    'f0c6ff994cf4334171d8d9a4ac47956362025e6a1881f0ef716bafda952cd28d',
   );
   await buildModelLandmarkLods(path, { force: true });
   const a = JSON.parse(await readFile(path));

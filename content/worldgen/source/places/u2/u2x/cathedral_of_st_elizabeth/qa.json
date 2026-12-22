@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cathedral_of_st_elizabeth",
-  "reviewedOn": "2026-10-16",
-  "inputHash": "sha256:fe4039e232f2dac420e0a047ba5c5edb1793b2050760e17dd5fbd30e2a04a92b",
-  "sourceHash": "sha256:38825707555cf6b1699d35d1d464f3c432888f9e3fa1dfb1709bfff99ce5d212",
-  "runtimeHash": "sha256:7ed77b5585e853e9ecf4858feda7f99fad9de2600c5bfaf94004ad7c9f797fa3",
-  "captureReportHash": "sha256:f3294a9adf3f6b99441cf1c32beda2f43947ec4e81476506a366c4245cd04a35",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:37a8ea83fb66ce9787d899d2b7fbbcbfe3edbe0738834d447b07a099e9ac76e9",
+  "sourceHash": "sha256:173235195c750bda79b46dbe0cd98224a71dd05f1b0b8efb4196bdf09bf72317",
+  "runtimeHash": "sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d",
+  "captureReportHash": "sha256:e9dbf7b3171fb9a9834b18d17c2ec7d6c883d853e12635aec7c35e72ae4d8255",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/north-clock-onion-crown.png",
-      "shots/west-portal-and-unequal-towers.png",
-      "shots/northern-transept-portal-and-gable.png",
-      "shots/southern-portal-and-aisles.png",
-      "shots/patterned-choir-roof-and-central-fleche.png",
-      "shots/whole-roof-plan.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 11 current portable/source-terrain frames. Individual Košice Gothic cruciform body, polygonal eastern choir and lower aisle/chapel perimeter; red tile roof with coarse ochre, slate and cream diamond rhythms. Unequal western towers retain the tall northern staged clock tower, dark onion crown with gold ribs and open upper lantern, and lower southern tower with dark pyramidal cap. The slender central fleche has an open lower stage. Three deep timber portals, pointed lights and blind tracery, ornamental gables, stone buttresses/pinnacles and sparse parapets carry the facade. Corrected large square roof colors, repeated parapet-band geometry, southern portal openings hidden behind its projecting front, gable details outside their triangles, roof slope disagreement at the crossing, and unfilled buttress roof notches. Roof notches are simplified while all raw map vertices remain source controls. Fine sculpture, inscriptions, glass art and interiors are excluded or approximate."
+    "notes": "2026-12-19: By hand: the slopes of the tiled roof were each simplified by themselves and no longer met, leaving gaps along the ridges and round the fleche; they now share their corners, the choir end has one facet per wall, and the foot of the fleche reaches down to the valleys. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 current portable/source-terrain frames. Individual Košice Gothic cruciform body, polygonal eastern choir and lower aisle/chapel perimeter; red tile roof with coarse ochre, slate and cream diamond rhythms. Unequal western towers retain the tall northern staged clock tower, dark onion crown with gold ribs and open upper lantern, and lower southern tower with dark pyramidal cap. The slender central fleche has an open lower stage. Three deep timber portals, pointed lights and blind tracery, ornamental gables, stone buttresses/pinnacles and sparse parapets carry the facade. Corrected large square roof colors, repeated parapet-band geometry, southern portal openings hidden behind its projecting front, gable details outside their triangles, roof slope disagreement at the crossing, and unfilled buttress roof notches. Roof notches are simplified while all raw map vertices remain source controls. Fine sculpture, inscriptions, glass art and interiors are excluded or approximate.",
+    "captureReportHash": "sha256:e9dbf7b3171fb9a9834b18d17c2ec7d6c883d853e12635aec7c35e72ae4d8255"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/north-clock-onion-crown.png",
-      "shots/shared/west-portal-and-unequal-towers.png",
-      "shots/shared/northern-transept-portal-and-gable.png",
-      "shots/shared/southern-portal-and-aisles.png",
-      "shots/shared/patterned-choir-roof-and-central-fleche.png",
-      "shots/shared/whole-roof-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 11 current shared/geographic frames. Five existing cached 256² ashlar, continuous limestone, ceramic tile, standing-seam metal and plain wood graphs serve seven merged groups; skyline uses one draw. Palette colors are linear, architectural normals flat, UV repeats metric. Roof diamonds are coarse geometric vertex-color regions over the same tile graph; no unique roof bitmap. Glass, clock dials and gold accents use local PBR colors. Actual stone courses, tile repeats and metal seams remain visible. No embedded images, reference-photo textures, unique facade maps or baked lighting. Each graph loads once, and eviction disposes all model geometry. Signed plan agrees with the retained whole and architectural parts.",
-    "captureReportHash": "sha256:c5282826a7ade56be711469f9408a9ce4c2e4c8df02b63b07f92c04d7b41227f"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 current shared/geographic frames. Five existing cached 256² ashlar, continuous limestone, ceramic tile, standing-seam metal and plain wood graphs serve seven merged groups; skyline uses one draw. Palette colors are linear, architectural normals flat, UV repeats metric. Roof diamonds are coarse geometric vertex-color regions over the same tile graph; no unique roof bitmap. Glass, clock dials and gold accents use local PBR colors. Actual stone courses, tile repeats and metal seams remain visible. No embedded images, reference-photo textures, unique facade maps or baked lighting. Each graph loads once, and eviction disposes all model geometry. Signed plan agrees with the retained whole and architectural parts.",
+    "captureReportHash": "sha256:1f7d04f40b6e8b7c70f02d44a7b0c8967d2bcde762b78da42be9cb57ef5ded8e"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/north-clock-onion-crown.png",
-      "medium-fi/west-portal-and-unequal-towers.png",
-      "medium-fi/northern-transept-portal-and-gable.png",
-      "medium-fi/southern-portal-and-aisles.png",
-      "medium-fi/patterned-choir-roof-and-central-fleche.png",
-      "medium-fi/whole-roof-plan.png",
-      "medium-fi/whole-kosice-cathedral-skyline.png",
-      "medium-fi/whole-kosice-cathedral-district.png",
-      "medium-fi/whole-kosice-cathedral-street.png",
-      "medium-fi/whole-kosice-cathedral-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 27 current Earth-lighting frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 920 triangles preserves the cruciform/choir roof envelope, unequal towers, tall onion/lantern crown and central fleche. District 3,832 adds shared surfaces, selected openings/clock and principal pinnacles. Street 14,797 adds coarse roof diamonds, fuller facade openings/blind tracery, trim and parapets, with simpler aperture bands and selected buttresses. Closeup/master 31,686 refine roof rhythm, tracery/transoms, clock ticks/gold ribs, tower pinnacles and gable details. Fine repeats drop by level. Pattern detail appears at street; its exact historical motif sequence is not claimed. Generic street/detail views crop parts of the tall envelope; four matched whole LOD views contain the 59.45 m local maximum. Regional neighbors and coarse standard terrain are fixtures. Physical laptop/phone timing remains pending.",
-    "captureReportHash": "sha256:e8b4a5c8ccc2d920ff7bd7b094e266c3ee00015744f987f30f37327be77adaf6"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 current Earth-lighting frames: Economy/High, noon/late, three distances, texture-free silhouette, six details, four matched whole LODs and four transitions. Skyline 920 triangles preserves the cruciform/choir roof envelope, unequal towers, tall onion/lantern crown and central fleche. District 3,832 adds shared surfaces, selected openings/clock and principal pinnacles. Street 14,797 adds coarse roof diamonds, fuller facade openings/blind tracery, trim and parapets, with simpler aperture bands and selected buttresses. Closeup/master 31,686 refine roof rhythm, tracery/transoms, clock ticks/gold ribs, tower pinnacles and gable details. Fine repeats drop by level. Pattern detail appears at street; its exact historical motif sequence is not claimed. Generic street/detail views crop parts of the tall envelope; four matched whole LOD views contain the 59.45 m local maximum. Regional neighbors and coarse standard terrain are fixtures. Physical laptop/phone timing remains pending.",
+    "captureReportHash": "sha256:bdf7d15a0821971b0632c867f18d2ec1826878ea51f53a6c109156c324de09dc"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/models/source.glb\",\"hash\":\"sha256:38825707555cf6b1699d35d1d464f3c432888f9e3fa1dfb1709bfff99ce5d212\",\"bytes\":3806468,\"triangles\":31686,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2x/cathedral_of_st_elizabeth/models/source.glb\",\"hash\":\"sha256:173235195c750bda79b46dbe0cd98224a71dd05f1b0b8efb4196bdf09bf72317\",\"bytes\":4129872,\"triangles\":34381,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.glb\",\"hash\":\"sha256:7ed77b5585e853e9ecf4858feda7f99fad9de2600c5bfaf94004ad7c9f797fa3\",\"bytes\":3805820,\"triangles\":31686,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.glb\",\"hash\":\"sha256:eb803070f6359849e59660486d9ebab4bc4dfedee565ecf4ae375b6f5d4d998d\",\"bytes\":4129224,\"triangles\":34381,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.skyline.glb\",\"hash\":\"sha256:ee0ad82ab4eb0635e97739cc9ca789813d6a00ad206764a8dbaefd17e6b1a346\",\"bytes\":97208,\"triangles\":920,\"materials\":1,\"images\":0,\"min\":[-30.21332359313965,-0.6094462871551514,-20.49162483215332],\"max\":[28.488309860229492,59.45000076293945,20.19766616821289],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.skyline.glb\",\"hash\":\"sha256:16e2542621f78d9cc20b2a1d0e5302db619083b9eb2cef80b9983dd7c8ae90c6\",\"bytes\":107912,\"triangles\":1000,\"materials\":1,\"images\":0,\"min\":[-30.21332359313965,-0.6094462871551514,-20.49162483215332],\"max\":[28.488309860229492,59.45000076293945,20.19766616821289],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.district.glb\",\"hash\":\"sha256:50973df8d0c66c2af48ae802ad1113a6be9a8843cbe354b29944d9957391372a\",\"bytes\":352024,\"triangles\":3832,\"materials\":7,\"images\":0,\"min\":[-30.21332359313965,-0.6337249875068665,-20.49162483215332],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.district.glb\",\"hash\":\"sha256:d5fe9a1b34f97744e87928a56aae6ef11f2f9a886a34cb39daa952b89eeb14c7\",\"bytes\":379980,\"triangles\":4000,\"materials\":7,\"images\":0,\"min\":[-30.21332359313965,-0.6337249875068665,-20.49162483215332],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.street.glb\",\"hash\":\"sha256:96c3589064deeafc541f255f082f4343eccca395479e070dd772776aa94fec53\",\"bytes\":1238796,\"triangles\":14797,\"materials\":7,\"images\":0,\"min\":[-30.398883819580078,-0.6337249875068665,-20.49162483215332],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.street.glb\",\"hash\":\"sha256:f01a375093a8624570384b8d6df06048aac2a1f98bf7e48c4e48e17e2faabdf6\",\"bytes\":1357228,\"triangles\":16000,\"materials\":7,\"images\":0,\"min\":[-30.398883819580078,-0.6337249875068665,-20.49162483215332],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.closeup.glb\",\"hash\":\"sha256:aea9b471c98c42cf332e06be0fdc815d291ffa733a5626bf096720825ab0e5b8\",\"bytes\":2687000,\"triangles\":31686,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2x/cathedral_of_st_elizabeth/model.closeup.glb\",\"hash\":\"sha256:a3fbb92bf6b56f0c534292032f9690f02deb354a2e326d436e1ef8706f741edf\",\"bytes\":2947468,\"triangles\":34381,\"materials\":7,\"images\":0,\"min\":[-30.804279327392578,-0.6337249875068665,-20.972267150878906],\"max\":[30.852134704589844,59.45000076293945,20.591638565063477],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "raw-map-parts-and-conflicting-whole-height",

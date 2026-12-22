@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildYazdEastDakhma } from './yazd-east-dakhma-model.mjs';
 
 const source = new URL(
@@ -83,10 +84,10 @@ function build(out, detail) {
   };
   buildYazdEastDakhma(emit, detail, r, sampleYazdEastTerrain);
 }
-export const buildYazdEastSkyline = (o) => build(o, 0),
-  buildYazdEastDistrict = (o) => build(o, 1),
-  buildYazdEastStreet = (o) => build(o, 2),
-  buildYazdEastCloseup = (o) => build(o, 3);
+export const buildYazdEastSkyline = outward((o) => build(o, 0), { grade: -7 }),
+  buildYazdEastDistrict = outward((o) => build(o, 1), { grade: -7 }),
+  buildYazdEastStreet = outward((o) => build(o, 2), { grade: -7 }),
+  buildYazdEastCloseup = outward((o) => build(o, 3), { grade: -7 });
 export const yazdEastStudy = {
   id: 'east_maneckji_tower_of_silence',
   key: 'east_maneckji_tower_of_silence',

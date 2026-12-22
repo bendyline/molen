@@ -3,6 +3,8 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { buildAkershusRuntime } from './akershus-fortress-model.mjs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -67,8 +69,34 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildAkershusReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildAkershusReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildAkershusReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildAkershusReviewedStreet = (o) => reviewed(o, 'street');
-export const buildAkershusReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildAkershusReviewedMaster = layered(
+  outward((o) => reviewed(o, 'closeup'), {
+    ground: ['foliage'],
+    grade: -22,
+  }),
+);
+export const buildAkershusReviewedSkyline = layered(
+  outward((o) => reviewed(o, 'skyline'), {
+    ground: ['foliage'],
+    grade: -22,
+    maxTriangles: 1000,
+  }),
+);
+export const buildAkershusReviewedDistrict = layered(
+  outward((o) => reviewed(o, 'district'), {
+    ground: ['foliage'],
+    grade: -22,
+  }),
+);
+export const buildAkershusReviewedStreet = layered(
+  outward((o) => reviewed(o, 'street'), {
+    ground: ['foliage'],
+    grade: -22,
+  }),
+);
+export const buildAkershusReviewedCloseup = layered(
+  outward((o) => reviewed(o, 'closeup'), {
+    ground: ['foliage'],
+    grade: -22,
+  }),
+);

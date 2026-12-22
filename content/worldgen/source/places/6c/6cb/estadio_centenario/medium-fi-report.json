@@ -4,38 +4,47 @@
   "assetId": "molen.worldgen.structure.estadio_centenario",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.estadio_centenario",
-    "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af"
+    "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628"
   },
-  "sourceHash": "sha256:9bcd3c47911f3168caac7d4a5371d91ac223c3a442f12122e36c002940c61c32",
-  "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:179562eeee08405556695fe02c1b99525462fb52a1b9942f6c4267b93050d954",
+  "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+      "hash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
       "bytes": 72596,
-      "gzipBytes": 19233,
+      "gzipBytes": 19617,
       "triangles": 868,
       "cpuBytes": 71160,
       "gpuBytes": 71160,
@@ -45,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+      "hash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
       "bytes": 292528,
-      "gzipBytes": 71969,
+      "gzipBytes": 72646,
       "triangles": 3332,
       "cpuBytes": 285096,
       "gpuBytes": 285096,
@@ -57,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8e45ea266e3c1082bbebce810a2513c8013a5af556b8c53e6b7aaa5a48b3d75f",
-      "bytes": 878828,
-      "gzipBytes": 196042,
-      "triangles": 10118,
-      "cpuBytes": 871356,
-      "gpuBytes": 871356,
+      "hash": "sha256:ff58fe324bb347a59d2109045a98b76351aa8ea5a34dacfeb49d0856d8199be4",
+      "bytes": 883636,
+      "gzipBytes": 198102,
+      "triangles": 10175,
+      "cpuBytes": 876164,
+      "gpuBytes": 876164,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
-      "bytes": 3437456,
-      "gzipBytes": 741321,
-      "triangles": 39674,
-      "cpuBytes": 3429948,
-      "gpuBytes": 3429948,
+      "hash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
+      "bytes": 3446840,
+      "gzipBytes": 745640,
+      "triangles": 39786,
+      "cpuBytes": 3439332,
+      "gpuBytes": 3439332,
       "errorMeters": 0.25,
       "drawCalls": 6
     }
@@ -86,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:798694aed221368d34c47d4fd1c1607fc97cccdcdeb571f9d710583fe1efd992",
+      "hash": "sha256:d41a2e7c50573c0a4a7bbad531e72e3cd38ab5bb3f7f289ce8ca2ef172b1527d",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -122,8 +131,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -139,17 +156,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:48d18b93fc90e5dde5f603942d52d6ccd738e4bb2c35005165065a8962067d14",
+      "hash": "sha256:56c4e22c5d5e077782b0f486ef6c861eefa84a52859d2095733f4012bf8c9ded",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -175,8 +192,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -192,17 +217,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dfc8ce1aaf44bf81e0d4a83197525ee28549e6202b6ad1e843041f0833e182c4",
+      "hash": "sha256:057118f71c1c81b4dbb9728a1799ea1e73630a8acd6f398a71ecc44c548d99d3",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -228,8 +253,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -245,17 +278,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:251c134c361d62a03c7fb093d3a5603afbd12ae3a052541bd4c370ea4e704a37",
+      "hash": "sha256:472607b234d0320f432720e6baffdfd8a125c104e4764740a8640838ad66cc6e",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -281,8 +314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -298,17 +339,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:491020ba5fe430113762766ef6dbefa82872831b1503709936c019fa70c22ef3",
+      "hash": "sha256:4d4f8e07ff6041e94fcd4e8a01f6bae2af856bf82877cd7640cfda4364a6167e",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -334,8 +375,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -351,17 +400,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e9984b0388d4816e46c682aa3073741c50d0ef8cdbf3b3b44e964893153b5f21",
+      "hash": "sha256:4ae0401a9eeb8bb29183e4c11c1979bea4092e06d0ce9455f215539acb92af7d",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -387,8 +436,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -404,17 +461,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e70fe85fc4b5580333fa11376fb63454d6512fa3870214b67c1a2c16d8db674b",
+      "hash": "sha256:ec3a9594b879df9ed340adb6bdfb3d621a8cd16359c4bed8da3770a47589e9e1",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -440,8 +497,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -457,17 +522,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4c52cd681527a9d6ec4ded94f7425140e3736b3044aa63d2b5c094cb9539edbf",
+      "hash": "sha256:ec34db4239767509c3e9889a60fc6d657a092d9c847ce025b7e7c91833496346",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -493,8 +558,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -510,17 +583,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:807f0b506c621203e1f006d16ddd99062ed0b7ddac5aa267e4e8be49c5890b9a",
+      "hash": "sha256:654ce6142db117b086719bc2442ddc081d713dbbaddfc59619c5f1527f08067f",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -546,8 +619,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -563,17 +644,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d508fccc1fe80ddf6d41c09e7a452ba5a07703a52741ed252a2f90ce3a8d1c32",
+      "hash": "sha256:b3b60c8cb285c4b7a1a0fd2373675dce568cd493f15c686acdbbb7e76ae9cbde",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -599,8 +680,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -616,17 +705,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ea44d9145db43ec7ee60c093a9df41eb70c7217bd3b7cba3372f225e24fc767a",
+      "hash": "sha256:a0714fb7d673ae45260a4eccf88cedc1725d4642b62cb63c6a9d00bc6fccad74",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -652,8 +741,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -669,17 +766,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b14c9ca8ea2299e540e6201407d62fd3ff36b100bd70128915ec9d3267a9166b",
+      "hash": "sha256:66314a01c3fa73e680db0b698b072ce363f20f104320e59ce9d065d74d3d413d",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -705,8 +802,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -722,17 +827,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d6b70eb065c6b1358e4add61c4657f0cacc5ba5986cfaf0d79f5e8b4b531947d",
+      "hash": "sha256:70d50987056815e608ca9b7b4aa99a0b7b2d3c50964f9101c7f39a15ac5cb915",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1551,
+        "triangles": 1453,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -758,8 +863,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -775,17 +888,17 @@
     },
     {
       "path": "medium-fi/fluted-tower-nine-side-ledges-and-upper-spine.png",
-      "hash": "sha256:01addb111b48aa6093330dfc6631fd21327313980fc56167b9dd1df8a2807521",
+      "hash": "sha256:bf98ee6be5e48db2cefa0ae000e3faaa6fb3a8cecbfc596e3514ee52bdad88a1",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -811,8 +924,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -828,17 +949,17 @@
     },
     {
       "path": "medium-fi/olympic-three-banks-apron-and-tower.png",
-      "hash": "sha256:3f14865a43fe1ee9ac3c77ff3fcb5a8db4fe8e46496c9bc78c14f442bb0ccd1c",
+      "hash": "sha256:3d4b96c4139703a0421c11fbebfb305bd0a18d25ae9ccac77caf3fe14c6dcaba",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 45961,
+        "triangles": 45975,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -864,8 +985,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -881,17 +1010,17 @@
     },
     {
       "path": "medium-fi/america-canopy-press-gallery-and-frame.png",
-      "hash": "sha256:66a25891e3dbad0c550bba560548d9446e7417cee1838e08872c124ca78f1582",
+      "hash": "sha256:5c994b77eb62238780c75a878131bf921546f5d43740f31f05d6e450cfb12987",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -917,8 +1046,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -934,17 +1071,17 @@
     },
     {
       "path": "medium-fi/centenario-skyline.png",
-      "hash": "sha256:2313336f952a04ed0796e7ad3185266a2d1b34f504fa4fc038f002c9299c652f",
+      "hash": "sha256:9c706d9f926c1dca909e8b60d93c29d5c33e9cc58c8ce6d5f8dc8b4d4e0ec431",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -970,8 +1107,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -987,17 +1132,17 @@
     },
     {
       "path": "medium-fi/centenario-district.png",
-      "hash": "sha256:3fa515416341be1ed148b9170743002f8cb309568ea327a2ca0fe6709aa7d667",
+      "hash": "sha256:dec64ad1d99d2b7ea90daa5e1a9d4bd69de9167650b9c93715151768a934fb93",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1023,8 +1168,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1040,17 +1193,17 @@
     },
     {
       "path": "medium-fi/centenario-street.png",
-      "hash": "sha256:149c19261f349f3e025a234cb8164c91872cacf0b6ff41e94adce939320d021e",
+      "hash": "sha256:8b36a60dcd1a7345e45e734080047616f80c43ab152bd88ef4b5a4b35366f69e",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:8e45ea266e3c1082bbebce810a2513c8013a5af556b8c53e6b7aaa5a48b3d75f",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:ff58fe324bb347a59d2109045a98b76351aa8ea5a34dacfeb49d0856d8199be4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16497,
+        "triangles": 16456,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1076,8 +1229,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1093,17 +1254,17 @@
     },
     {
       "path": "medium-fi/centenario-closeup.png",
-      "hash": "sha256:f776ab7a6e3c9500f0b7afa3d0f06bedae91f5e00e56adafa332abf46e974497",
+      "hash": "sha256:e5a72badd6d3ee468dbc9b6132aebbd2dcdf0c0c6a8424d806eb512e1110d49e",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1129,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1146,17 +1315,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:567ea6401233c9011844319e61b4323ad52b1812887c817de792d748b9af9683",
+      "hash": "sha256:755899cde489edf402dbabe7172495bc5b7f51ebb2bb4cb9e11c39b2e5b08c4a",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:35eb8a9bb2b49af5423dce8a6728ddd77456a71937e6f8c3207787cd3c3e63cc",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:0bead8f6d39f6ce071efbf07e0646fdc3517c3f01985a028ee13415b87a494f7",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7247,
+        "triangles": 7149,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1182,8 +1351,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1199,17 +1376,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e9984b0388d4816e46c682aa3073741c50d0ef8cdbf3b3b44e964893153b5f21",
+      "hash": "sha256:4ae0401a9eeb8bb29183e4c11c1979bea4092e06d0ce9455f215539acb92af7d",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:1eec3b522ab672c35c3499d0be4accc330f79921445f2d7d272dbb98fbba28e6",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:fd0b87a5033b030495b94e59930f39169c7b07e0896cbb3c5631899085cfab00",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 9711,
+        "triangles": 9613,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1235,8 +1412,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1252,17 +1437,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c975601826a2fb74ae51a4eba77a052496d67d88e37f41cbd7e9b6277f1e6171",
+      "hash": "sha256:9bb0af01854c1680ceda7dc571eb16f3acb137cb5094caafa2eccef03018101e",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:8e45ea266e3c1082bbebce810a2513c8013a5af556b8c53e6b7aaa5a48b3d75f",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:ff58fe324bb347a59d2109045a98b76351aa8ea5a34dacfeb49d0856d8199be4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16497,
+        "triangles": 16456,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1288,8 +1473,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,
@@ -1305,17 +1498,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8af1c3be2d2f328edc3381c8d0c514ab6c37b1235613590fd226210774c5e662",
+      "hash": "sha256:e79de68de44b7f52436f64f3021e175e506f9c7d5ce151765f48155549b5eef1",
       "state": {
         "assetId": "molen.worldgen.structure.estadio_centenario",
-        "runtimeHash": "sha256:35b6803f0e5b1920a4e186a6fc1a10bef71c85a464b0091698fd165fd8bae0af",
-        "lodHash": "sha256:5192ab26dc1c66e90baf48477926a6c0d2e9709959411897940a1e621ead9e8a",
+        "runtimeHash": "sha256:70a48fb73cd6c9a3a9a19f7b50bb4fbd117ab060fcb61a571f422cb1bb9f7628",
+        "lodHash": "sha256:580130b8937e7e9f01b5f356c63ea0a0939b4c2c48e663045249bc2fa228d3c0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 46053,
+        "triangles": 46067,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1341,8 +1534,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 78,
           "outlines": 1,

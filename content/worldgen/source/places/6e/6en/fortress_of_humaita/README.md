@@ -28,4 +28,4 @@ Allied siegeworks/river/natural banks/marshes/ships/people/modern town excluded.
 
 Three chain-boom strands and intrinsic anchor support are simplified, with uncertain exact historical waterline/sag. No bathymetry certificate.
 
-Build: `node content/worldgen/source/places/6e/6en/fortress_of_humaita/models/generate-humaita.mjs`. Add `--check` to verify exact regeneration. 13012 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6e/6en/fortress_of_humaita/models/generate-humaita.mjs`. Add `--check` to verify exact regeneration. 15775 triangles; 6 materials; no embedded photographs.

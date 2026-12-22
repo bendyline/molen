@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const surfaces = {
@@ -283,10 +284,10 @@ function build(out, lod) {
   tower(out, lod);
 }
 
-export const gateSkyline = (out) => build(out, 0);
-export const gateDistrict = (out) => build(out, 1);
-export const gateStreet = (out) => build(out, 2);
-export const gateCloseup = (out) => build(out, 3);
+export const gateSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const gateDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const gateStreet = outward((out) => build(out, 2), { grade: -2 });
+export const gateCloseup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'folsom-state-prison-model.mjs';
 const camera = [10, 17, 55];

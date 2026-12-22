@@ -15,7 +15,7 @@ Six existing shared 256² stucco, continuous limestone, membrane, painted metal,
 
 ## Model and axes
 
-9,676 triangles; 29,028 vertices; 7 material groups; 1,165,344 bytes. Native bounds: -53.784, -3.360, -42.042 to 53.638, 56.175, 41.880. Source hash: `sha256:0f8cab5833ef32df64bb4ddc740c4475324bab3043c2f35af5a8f4cd29414dd3`.
+9,740 triangles; 29,220 vertices; 7 material groups; 1,173,024 bytes. Native bounds: -53.784, -3.360, -42.042 to 53.638, 56.175, 41.880. Source hash: `sha256:83173018bcf81e900141aab0e5c89c0b0adb2d6d3ac3b9e1859fb074fa3d03ae`.
 
 {"x":"east gate","y":"up","z":"south minaret side"}
 

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.saint_michaels_castle",
-  "sourceHash": "sha256:ca6dcc23f4a5d5e80f59de2bb600ef71c45d1996b8494e412a6becacc471b24c",
-  "runtimeHash": "sha256:45d0d6d2c71f982bd53ea40a494dce4c151050069c43e688ee39c4636b1e1d78",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.saint_michaels_castle",
+    "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f"
+  },
+  "sourceHash": "sha256:c7c1814f758d8eb1a41378edaa5ffd0f5ad3b4ad3ddc495e1b33131ed95dbf16",
+  "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:87f8a74042f095ab30b071d68a0d2f4772da6ab38f9274bf194bc11237e7fd2a",
-      "bytes": 68280,
-      "gzipBytes": 15141,
-      "triangles": 615,
-      "cpuBytes": 66908,
-      "gpuBytes": 66908,
+      "hash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
+      "bytes": 78216,
+      "gzipBytes": 16958,
+      "triangles": 705,
+      "cpuBytes": 76844,
+      "gpuBytes": 76844,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:95c22beb61e8a61b0e33b1010390ede94ff5af92aa66aaf77bcfa023b864b89a",
-      "bytes": 180816,
-      "gzipBytes": 56324,
-      "triangles": 1835,
-      "cpuBytes": 172368,
-      "gpuBytes": 172368,
+      "hash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
+      "bytes": 198660,
+      "gzipBytes": 60208,
+      "triangles": 2013,
+      "cpuBytes": 190212,
+      "gpuBytes": 190212,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1f196ab975b458cac2f53d956d6551c3a84c04e2115e79138733e0eac4998254",
-      "bytes": 1154724,
-      "gzipBytes": 338549,
-      "triangles": 12663,
-      "cpuBytes": 1146224,
-      "gpuBytes": 1146224,
+      "hash": "sha256:86d2c56a6b2549cd6b0724590bbdac4dca7a0f955660b8fc0cc30e1c56c026d5",
+      "bytes": 1304816,
+      "gzipBytes": 381497,
+      "triangles": 14241,
+      "cpuBytes": 1296312,
+      "gpuBytes": 1296312,
       "errorMeters": 0.3,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5b810213139fd771415e133fab52da48ae81ad760f15c09eb5092091af6f8d29",
-      "bytes": 1556748,
-      "gzipBytes": 461208,
-      "triangles": 17138,
-      "cpuBytes": 1548232,
-      "gpuBytes": 1548232,
+      "hash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
+      "bytes": 1712944,
+      "gzipBytes": 505992,
+      "triangles": 18784,
+      "cpuBytes": 1704416,
+      "gpuBytes": 1704416,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8ba3da503ef6e742efa44e492969adbb5e468b406765b894894e3d2f000a185c",
+      "hash": "sha256:a99638ef40c63d72c0eb45b5cac41300cf8311c352c86d78b24baa47a54de981",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -125,19 +142,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3ae07305edf1cc99fdcb242cd1470fdbc41a5199d14073a358ce22bc71d8eaea",
+      "hash": "sha256:64e5be7c34b613c9ae55416068e494d8956f3f009500dade82d08be64eda9518",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -165,19 +205,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:86c93c0c3c49d64435e120251c95d5ab4dff11cc6b90220465af4cfe96ae799d",
+      "hash": "sha256:0dc8e44768537a12006239dfa0fe7f5fcb37c0bcef167d251b3722c7c874f80e",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -205,19 +268,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2b93ce0b40fdf2835f0ce016b57affa1c307c8096cdebc26f8f70308b7c48f65",
+      "hash": "sha256:3a664f6f08a1820493040475222af93959117bc189f77099533307dd89d45d50",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -245,19 +331,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5829655f3ed81b101d2216b32ab85a62eed948a2dcd8e85a772d0c3cd44fb22b",
+      "hash": "sha256:e44a37ee06740db0249107943c2cfdf2bc05f5848473219877e51e67acd1df0e",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -285,19 +394,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b7de4b9e950c20d0c1278309a2c6de907a5655918b2052a941c359875038f91e",
+      "hash": "sha256:ee7209ab66f52eb0c110a5d5bc39067be09bf2e62f0f53b9d458b023ab8a0fc0",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -325,19 +457,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9cea5067e8647f68acf4358caff8b6b6b05351dd2a44a8ba0c894a1dcdbbda03",
+      "hash": "sha256:1ff051c46971d842e7f3123ce139c0e02250f554bb04aa4be159c44fc7d5174e",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -365,19 +520,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bae290bc55b6a151b5abdbfd44ae02fd0df5a70ab1f8811cd2f283f5cad65b0c",
+      "hash": "sha256:f6049b1504deed1ef6335a53e024840ee2b62639ef5594a2b55580fec32102b3",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -405,19 +583,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:69219d82f371076d81d285926b84b2680fe825c3122fa8f07088e71385670666",
+      "hash": "sha256:4fef1d6a8e08c4676bb583b2b29cebfd2d5707f2cfa0f0e9c917f347e2b4f42d",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -445,19 +646,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:582b1ea907367ad19997717ed28655353aba1f0c4e635dc3b0937e50f39d8a14",
+      "hash": "sha256:71d94834a6b43668dd275dded1e38faa4d19e5e1b810f9babd2e785920ce626a",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -485,19 +709,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:eb530321506d7e970e347790e0da0f5f97ada6cfa6df6106614a95fd272926e3",
+      "hash": "sha256:4285c05cc0bc4340820a9b529494c537b44c22a946b46f2bbabcac25cff8fee6",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -525,19 +772,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ff19f16b5d3a43da71c6451fcc3de2f52752d81ee69223e376d375e21cb0d8b",
+      "hash": "sha256:ad6639634fc73cff74e375c5829dec3e00fd9a7e4e5f78ae3709aa0b3ac11229",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -565,19 +835,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fe1a59bf08aae947c95fb00ca8dbf62df1b11cc288f8473b0a07e667798ea134",
+      "hash": "sha256:a485b3698f85628669ce35b1d36ca2e4a85eaa7eecad013b4de4e5f20c8f96c0",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53097,
+        "triangles": 38992,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -605,19 +898,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-pediment-and-entry.png",
-      "hash": "sha256:ea5c6ce717989bdec213f9e3e89344e48748ce95632833557d08137a60edca0a",
+      "hash": "sha256:6515b54672f402198c4097ee7e3cbee5c68d56dd1f923a73e72a55ac587ea896",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -645,19 +961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-colonnade.png",
-      "hash": "sha256:23053415ab8d72849d7c2b56b35d4957bb2f7ded49d476b7aec84fda8a5f29ed",
+      "hash": "sha256:5b71dfe7d9014b01ca941c92cb9e9c59b5093b7e12fec8dc41dcdb8a574ace55",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -685,19 +1024,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/church-and-west-facade.png",
-      "hash": "sha256:736957a722ccaf8cd2623c817fdeda390d382f3956981489dca03f05a9f43dbf",
+      "hash": "sha256:4425a12556e2d0ff04310dbc77b68e49daacc8dadddd1860a85d5ec3f57162a9",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -725,19 +1087,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/river-dome.png",
-      "hash": "sha256:8900de653667328d21957b25e2e15fd1eb6e39fc4d5d05cc7357e26eb27919e3",
+      "hash": "sha256:ecb5792e23b07bc396c1e7c62cfc01f646e03eb6417e7c90c698493696a78e25",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -765,19 +1150,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/court-plan.png",
-      "hash": "sha256:f00944f9deb27a165406f2cda8927fbc49b83a8b25cc2216e95e8b3ed3b72ea6",
+      "hash": "sha256:2931fbb50719889a9a48c414d58071379d8a5e0e5f07ef7bd9c90162df05b0f3",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -805,19 +1213,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/open-courtyard.png",
-      "hash": "sha256:70650cffa200489a842fc266c5093c47af12744aef11853ba7ea71ac518c59b5",
+      "hash": "sha256:2b13c8a0a0a3fbc68f3abbeff17d9d58515b1e7c3dea2608e30ec2a1da952cbb",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -845,19 +1276,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-saintmichael-skyline.png",
-      "hash": "sha256:c6bcfb479736bcaa7cfea9752ef6774e2d805a973f4a1c5221b06966d0802361",
+      "hash": "sha256:8e3ae31e053de16f871c9724342e27992d92ae31647bb3cac7ba60866bf946ea",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -885,19 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-saintmichael-district.png",
-      "hash": "sha256:62cdce56484f68528cdcef1ee55fb52c4f60bd895e7288d444401103f9f59123",
+      "hash": "sha256:0ba7fe2a58a3c87a865d66febf8274b55a0ff3eb218cad97d43fbfe709bb5ccf",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -925,19 +1402,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-saintmichael-street.png",
-      "hash": "sha256:dc6a45df79c2b51b861b12b3b0525a86774755bb041c7766b33fc89ef36763f7",
+      "hash": "sha256:de1198387a0e095b1d289e9aa78b69cbd2d9648bb3543e9ecd345164c9127f92",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:86d2c56a6b2549cd6b0724590bbdac4dca7a0f955660b8fc0cc30e1c56c026d5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 75015,
+        "triangles": 62398,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -965,19 +1465,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-saintmichael-closeup.png",
-      "hash": "sha256:1472fb7b0a5f0bcd826927e03d0501d08d3bc9cb64c704c6096c206f73e8c469",
+      "hash": "sha256:baf90ec63abe5ee17ae957e1aa7123d413064a6d21f4d53094a67ac6b06bf0d5",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -1005,19 +1528,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:01c2e704b79e556f94f3e0934de6e3e387d907f7802bb60c0709ac145ae98477",
+      "hash": "sha256:315f8ebeee100589d96a34ce3e1b7bf08454cdb216508846ebf62843730ca80b",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:b49fd9c53934e80706e73a89ee878fd2c726476534b34d6ba4576afab07a5323",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 62967,
+        "triangles": 48862,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -1045,19 +1591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b7de4b9e950c20d0c1278309a2c6de907a5655918b2052a941c359875038f91e",
+      "hash": "sha256:ee7209ab66f52eb0c110a5d5bc39067be09bf2e62f0f53b9d458b023ab8a0fc0",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:406bb6cfe45cd85bbee6014ea36e366f3112ce012328c6c265aceaefabc608d7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64187,
+        "triangles": 50170,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -1085,19 +1654,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3a1de3ca2fe76ded5dccc2b271d831bf734b0e3ff1110fc7c116b40af618c2f1",
+      "hash": "sha256:867ae96049fbf12f31a0023b11612e6569ceb7fc5dabe69a0d63211f8f1d7d48",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:86d2c56a6b2549cd6b0724590bbdac4dca7a0f955660b8fc0cc30e1c56c026d5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 75015,
+        "triangles": 62398,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -1125,19 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1603a8ad534050785f0523f8146f1b0afeae18c575c03389ea78cfcea4bf5f23",
+      "hash": "sha256:78f640e44cadd914a8a1ba47b3eff951300c33175c0712e3f8dc60b960739d9f",
       "state": {
+        "assetId": "molen.worldgen.structure.saint_michaels_castle",
+        "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
+        "lodHash": "sha256:adc76b64afeae71f6acc5c95911072eae5650145fdc10574dcd283d80759c25a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 79490,
+        "triangles": 66941,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udt/saint_michaels_castle/terrain-cutout.terrain.json",
@@ -1165,7 +1780,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 3.6,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          1.5,
+          5.5505,
+          1
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

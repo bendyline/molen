@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-    "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d"
+    "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9"
   },
-  "sourceHash": "sha256:de40c0b9841af000b0cf0d6c15565170a5a862053df61ac9d8faf7845d24b58a",
-  "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e93f24ca66af8cc1ccfd19ee4b347994a3a3c70d7d5c3dbfd0c6b1076ea3f506",
+  "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
-      "bytes": 57716,
-      "gzipBytes": 11773,
-      "triangles": 694,
-      "cpuBytes": 51612,
-      "gpuBytes": 51612,
+      "hash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
+      "bytes": 59348,
+      "gzipBytes": 11937,
+      "triangles": 714,
+      "cpuBytes": 53244,
+      "gpuBytes": 53244,
       "errorMeters": 0.74,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
-      "bytes": 217124,
-      "gzipBytes": 41561,
-      "triangles": 2776,
-      "cpuBytes": 210984,
-      "gpuBytes": 210984,
+      "hash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
+      "bytes": 218360,
+      "gzipBytes": 41838,
+      "triangles": 2790,
+      "cpuBytes": 212220,
+      "gpuBytes": 212220,
       "errorMeters": 0.39,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b00e9ac984e3b8e7b7689b9ba28e5cb96bcc2f7fa5a1073e85c706ad14746cce",
-      "bytes": 521368,
-      "gzipBytes": 100527,
-      "triangles": 6728,
-      "cpuBytes": 515208,
-      "gpuBytes": 515208,
+      "hash": "sha256:c14b453ca67b7cdf46a350046057776aed600d1cdbd65c2fe0e28a575655df26",
+      "bytes": 722684,
+      "gzipBytes": 165704,
+      "triangles": 9350,
+      "cpuBytes": 716520,
+      "gpuBytes": 716520,
       "errorMeters": 0.14,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
-      "bytes": 751004,
-      "gzipBytes": 163806,
-      "triangles": 9768,
-      "cpuBytes": 744840,
-      "gpuBytes": 744840,
+      "hash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
+      "bytes": 1103724,
+      "gzipBytes": 282082,
+      "triangles": 14390,
+      "cpuBytes": 1097544,
+      "gpuBytes": 1097544,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:17923fc4ce352a20b5defb6c6715c1b8ba98677a691d1bf82a868f6eac836635",
+      "hash": "sha256:cbf81b91b8ade53b384011261d5d05fb360a5af93138169c3afd879eaebb38d2",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -116,12 +123,12 @@
         "position": [
           48,
           31.3664,
-          84.3963
+          84.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -137,28 +144,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ffc2717303280de0e232f24f06f7fe26ca33b8750bf30603f77a5a6684ccf8eb",
+      "hash": "sha256:5d2f0a761c0326c151c0a47683236404318801478231806692afcfd8c2a0d979",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -167,12 +174,12 @@
         "position": [
           48,
           31.3664,
-          84.3963
+          84.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -188,28 +195,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2f46cd7d3075976e66e31e381f7d1d33cee03958d30cafca68c65b7f741812b0",
+      "hash": "sha256:0dda2afe0a98d399b3a82001226f8cb5ee21b2a2cd51d887265245a1bc2e1a60",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -218,12 +225,12 @@
         "position": [
           48,
           31.3664,
-          84.3963
+          84.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -239,28 +246,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:134e124635146525c6d9b9db0a9d97933be8823cdf76d2f278a7df4714257891",
+      "hash": "sha256:9fdf780fa0a5750caba7eb690664f7187181d8d342e3432267a062df88a6dbb8",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -269,12 +276,12 @@
         "position": [
           48,
           31.3664,
-          84.3963
+          84.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -290,28 +297,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:961971a0e19f470f4c969cc8726f963d131c8bb621faad48cf98769cc3466474",
+      "hash": "sha256:aba5cad75e71229482c5fdfc74507259c3a9187b963ad660d824428f922c560f",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -320,12 +327,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -341,28 +348,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3a3a3dde6deebc8173aca9cf7e6ac259073c1e494dc40103f30a46cc0007e153",
+      "hash": "sha256:268c67a0a7d71ebf9cca10dedfe74ea2bd12fe885ba5222a29dcf02644098aea",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -371,12 +378,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -392,28 +399,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:52c5e6f03fa4f196e6bf471250c8bc6976e24d494f153823c2023bb00b3f6807",
+      "hash": "sha256:ffb9f4c0d34b31203a4e5e0f452d7b476d09c8b35ab810a15fe12a8635048598",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -422,12 +429,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -443,28 +450,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6d0020d2ebfd8d2cc6787d92750734b18a24fdb51090ecb166eeb4b75585fedf",
+      "hash": "sha256:897dfad966b65ffddef52a12c87d61718daa690f8d38aea4711f6ae6e8894d25",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -473,12 +480,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -494,28 +501,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a1f4557117b83881647ca22843d7c7f7cbee1eefbaeca6c0861f17609e5a1f98",
+      "hash": "sha256:9c552f17bc18a9798d50de92b006ae8490cd2d67b78256e24b491abc559dba74",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -524,12 +531,12 @@
         "position": [
           194,
           105.3664,
-          337.3963
+          337.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -545,28 +552,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ab027de277864605fc0e28851c15afee44a72a53b1a19a274ee0e4034ae6d29b",
+      "hash": "sha256:6134d3b34041b97a01ff6ec610da2a758a9a2e36ea7b6a89cc17660d38d1bf31",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -575,12 +582,12 @@
         "position": [
           194,
           105.3664,
-          337.3963
+          337.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -596,28 +603,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:183a00c757ce34dc5f2e1fc0f0e47e29c46f6be64b02bfb994ab26746f8b302c",
+      "hash": "sha256:add0145f88a3491695b79fba73f2c8383b25ac23e78b8c4d1688a6bdcbd29e59",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -626,12 +633,12 @@
         "position": [
           194,
           105.3664,
-          337.3963
+          337.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -647,28 +654,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9df1f74fd86aedf8467062faf0b8d89069ffae4c36a2a2f640316ac5bc334ef8",
+      "hash": "sha256:48e37178b8aa58db176428c33d27038d06d01fdb447a193f8570537e52061f25",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -677,12 +684,12 @@
         "position": [
           194,
           105.3664,
-          337.3963
+          337.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -698,28 +705,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:45ec8a4af6722c2de13c9779c94854a723c752b67d958d668d543f03fa3b276a",
+      "hash": "sha256:7c6b57e4bcc2bebd77c365251d6c77242394479f5d3ffe15ca84a21ef017889f",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33464,
+        "triangles": 33484,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -728,12 +735,12 @@
         "position": [
           194,
           105.3664,
-          337.3963
+          337.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -749,28 +756,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seven-timber-bays-and-stone-approach.png",
-      "hash": "sha256:b5d0bf0909b0c82b5662fa68944bb49aa9a2b6e0277fe91b783248d77f8ecaac",
+      "hash": "sha256:7279779a7b07988223981bf057221770bb17e2eaa52d365eeb0d3fe99f88f4fe",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -800,28 +807,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rolled-gray-tile-roof-and-side-gallery.png",
-      "hash": "sha256:b62db0ed1b6c2ba72325804105579bf49736c40c7f846bdafb0a38d29521b8d2",
+      "hash": "sha256:a34f5005f879556adcde30a43d02eddab15e7eb98b2c629eac432ed56c22a817",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -851,28 +858,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-porch-and-nanmu-framing.png",
-      "hash": "sha256:a4bba85d01a059322d8e7dd80ed66ac9eeb61c340cb187907e4a78c13bab8b72",
+      "hash": "sha256:82722a4a2c18256e3eff6f61e55c8cd5ee5e9a12f5ae040eb423cb86711f9453",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -902,28 +909,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/danbo-jingcheng-hall-skyline.png",
-      "hash": "sha256:84a7dfd97718e6ab89dda37d3610a72e921ca1134d7d0d07cbc196ac9e870740",
+      "hash": "sha256:f5c3a2652802bd35bca870fb38b2cc51d8035b9cbb38c7969bf655b953158e3c",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -953,28 +960,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/danbo-jingcheng-hall-district.png",
-      "hash": "sha256:e39ef2f6af5c9be77966e8178cb0dff0b19761a2c40d8ba53754afde49dfea3d",
+      "hash": "sha256:07903139e5e1e2a47e33598bfa16c1f5df497e54dcdfd2bd4bc9e2bd1cbd602b",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1004,28 +1011,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/danbo-jingcheng-hall-street.png",
-      "hash": "sha256:ea5236e20db7ece5e085b7ce290b383506a38983004b9e580609c480354d835d",
+      "hash": "sha256:9204137e582ce6079fc2a145f24698091b2e87d40f82af5233e8c419229f58b1",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:b00e9ac984e3b8e7b7689b9ba28e5cb96bcc2f7fa5a1073e85c706ad14746cce",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:c14b453ca67b7cdf46a350046057776aed600d1cdbd65c2fe0e28a575655df26",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45738,
+        "triangles": 48360,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1055,28 +1062,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/danbo-jingcheng-hall-closeup.png",
-      "hash": "sha256:840397efb768f2f350154dade2138b5fd451a793f838f44e99a2a903946aaf82",
+      "hash": "sha256:dcdd313b22ed38337d7f953d9401bf8257acca8e66140ea0b6d69c7b15cfcfa1",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1106,28 +1113,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3893c1ad83dfcdaf0a2e100d2d547967a362ce3cd7e2c3f2b0974b412731827f",
+      "hash": "sha256:e4020171e5f1eece68bf6479b9f7ff0f919fd4d9b6ec0a55c79a234826ecd463",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:0f827d0d1488234d380941e3b6eff222d41d3a6595e48ac87651346213e0a7c6",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:1ef12ef79eb162edf1ad934047570545fda3c06546546b4ceeb401c9aa357765",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39704,
+        "triangles": 39724,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1136,12 +1143,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1157,28 +1164,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3a3a3dde6deebc8173aca9cf7e6ac259073c1e494dc40103f30a46cc0007e153",
+      "hash": "sha256:268c67a0a7d71ebf9cca10dedfe74ea2bd12fe885ba5222a29dcf02644098aea",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:c6bf0fbb1e87c4f23a65d714ddea6e2e146a2d52c66bf7ab2968760f81523f93",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:543f75d2984f9fd9e2029d1afa3ba0fbb602beacffef359b025dcf5b4f355199",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41786,
+        "triangles": 41800,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1187,12 +1194,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1208,28 +1215,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:506d3dd54e235b53c9f7b9657b6024eaf686690dd391e49c23f2a2d2455628b1",
+      "hash": "sha256:e5a0c33b86ce5c9e63553dc43a00daa55c38ff76b4bd5fac356b2a431b2aa522",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:b00e9ac984e3b8e7b7689b9ba28e5cb96bcc2f7fa5a1073e85c706ad14746cce",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:c14b453ca67b7cdf46a350046057776aed600d1cdbd65c2fe0e28a575655df26",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45738,
+        "triangles": 48360,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1238,12 +1245,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1259,28 +1266,28 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:15e34d5003a7be7e86322b045731059410f248554cc616b38d599f891885e709",
+      "hash": "sha256:c546b63b6788dc87175d6725086a97fc70a37c91bbc38ded32ea21e4d16ef21d",
       "state": {
         "assetId": "molen.worldgen.structure.danbo_jingcheng_hall",
-        "runtimeHash": "sha256:8df986391fffeb69c29b309fab5a26a0f7c1f2cbeeb12fcefd81795f555b493d",
-        "lodHash": "sha256:13e3deb267220c37462ff6341be07ce8d9dcfff47ff9fe6d42cbd1fad565c981",
+        "runtimeHash": "sha256:350e389ead569994750f6c04e9b4db6e8e6de9cffc05961d08fcda6608123ea9",
+        "lodHash": "sha256:34ff7ea72788a5df502d99985a6167c7de83b8bfdbe5b3ffae50a821dceedd56",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48778,
+        "triangles": 53400,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx7/danbo_jingcheng_hall/terrain-review.terrain.json",
@@ -1289,12 +1296,12 @@
         "position": [
           97,
           67.3664,
-          169.3963
+          169.3986
         ],
         "lookAt": [
           0,
           16.3664,
-          1.3963
+          1.3986
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1310,13 +1317,13 @@
         "reviewCenter": [
           0,
           5.3664,
-          1.3963
+          1.3986
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

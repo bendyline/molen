@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-    "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888"
+    "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32"
   },
-  "sourceHash": "sha256:ba76c360d6d70adb35d55c84f58509a36041be720e2cda04fc38cf42b0a3d85b",
-  "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:15679e1bb050ee1726c59ac7840d29eb5b710fb64d3f42a3fd9c7ee94f1095b6",
+  "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
-      "bytes": 55320,
-      "gzipBytes": 12735,
-      "triangles": 646,
-      "cpuBytes": 47868,
-      "gpuBytes": 47868,
+      "hash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
+      "bytes": 63412,
+      "gzipBytes": 14329,
+      "triangles": 752,
+      "cpuBytes": 55956,
+      "gpuBytes": 55956,
       "errorMeters": 1.18,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
-      "bytes": 70428,
-      "gzipBytes": 16335,
-      "triangles": 846,
-      "cpuBytes": 62964,
-      "gpuBytes": 62964,
+      "hash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
+      "bytes": 81968,
+      "gzipBytes": 18686,
+      "triangles": 998,
+      "cpuBytes": 74496,
+      "gpuBytes": 74496,
       "errorMeters": 0.64,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e7b7c2a70e30c4624f41ecbf5c5f4b57dc1722bf8f3bd08cac168e21c195f57d",
-      "bytes": 102368,
-      "gzipBytes": 24565,
-      "triangles": 1248,
-      "cpuBytes": 94896,
-      "gpuBytes": 94896,
+      "hash": "sha256:e0b6244201b12c808a97e8f545d0c0c50dc5e8bec44f50aa46b0e3e99161c40f",
+      "bytes": 114960,
+      "gzipBytes": 27010,
+      "triangles": 1412,
+      "cpuBytes": 107472,
+      "gpuBytes": 107472,
       "errorMeters": 0.29,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
-      "bytes": 112468,
-      "gzipBytes": 27018,
-      "triangles": 1370,
-      "cpuBytes": 104988,
-      "gpuBytes": 104988,
+      "hash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
+      "bytes": 124948,
+      "gzipBytes": 29582,
+      "triangles": 1534,
+      "cpuBytes": 117456,
+      "gpuBytes": 117456,
       "errorMeters": 0.1,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bbee2bdf02fb9259fcdf0ba1c8eeea6f9e8cdcba009109478edaea2d1e6b9872",
+      "hash": "sha256:203492c8cf7e751352b6463e927b1b09835e8f22e953447b9b9699e89d5f276d",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4834148d66afdb125aedaad8ea6b59379aee1fbff77ea490cdc1858ace80d9b9",
+      "hash": "sha256:34f54928f2f324b6a87549d8a6864492c083f13cf3770d426eba1bbff8e84318",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:616004c7596afeacf449d9e1a947bfb181c2f3b88b772650898e26be6a9c50d0",
+      "hash": "sha256:3cc76e3145303078124b9dc5bb21202aee875dcf0651ac67adf36918b34dd697",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7f2d828fa8111299cc2fc652437f848b1ab01d42979b38a8d35f5c4c32a98cab",
+      "hash": "sha256:0eeeb552815dd74b767a9b1f718d9a85638bbf93b0aa29196cc980237128aa53",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6e091c8e4ab0ae82d0fe6c6f1c169e2f709cf2f196a7875b13f63d9654e5e448",
+      "hash": "sha256:4f373bb22fde5612643d39fe241b7ad7d12e92981ea2ddfbadbea594b1b820e5",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:678e8474a7e79eba60fa7e9f962f42971e6da38e85d8c3ca423823d8a57a0304",
+      "hash": "sha256:95c6686fbee948a7e728ebce1685aaff8d036f19e2490f30abfbfa57898d45a8",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:acabe7133503845aee8f0ea2399d95894b42e6f31a727a81217188ffae3e4d6e",
+      "hash": "sha256:9b387816bf0c56d30979352f75e104f1add8ce20f0ce6ff0b1a7ba39870a0584",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2c247b85da446c831f45ca472dfe0b38be9343d980c9277af2b8d223184012e0",
+      "hash": "sha256:46b46fc559112e6711f57eee8ff48cdcb13ba8ff44e5c985685e0ba11696c3a9",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:625f574c11803ab40de2fd8366ea0bd859fb3993b043934406c4fc59d35f91bb",
+      "hash": "sha256:16b5337f3d2f4c262299726987abbe9d18941c3ddc9c215b35e031675f24d0d5",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9b42c8dd4919d7eda41c1f75e9e764583f17c06cf9f23dff3c7a5d0d12032ed6",
+      "hash": "sha256:d5a8ebbe4b364f473f753daa20992ff44100b2b8281dfbb63450c7a7c6b548ad",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c1eafb4d53f1e0bea852b002f3e1467c6199e416b55ceedfba70fe6b648ec561",
+      "hash": "sha256:bf24c160e43ef4ab27bf79d1e0502e805778eb2c34001fcae75ced3437c82c0f",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c5aebd1118ee0a8403e3b2a2d067fd65d956720b6913944afd23930dd6366122",
+      "hash": "sha256:b27bbb24c601c791e4aec64ba83d8a80474dcd0f82ed43bbd5b175f1f4192bf3",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8799d424384616103fa6d06af745c071cf5abcb5e413de2a5bebec86432a44e7",
+      "hash": "sha256:6ca3b6143f4fbca0ff81f95626790026401a47085683a6a5a9c8b3031d7f169d",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33416,
+        "triangles": 33522,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/adelaide-street-covered-approach.png",
-      "hash": "sha256:4a67c2ff0de8c0397495e03e2d3b1cee9bbdd9a8d0927c501b31ea56b935cc6d",
+      "hash": "sha256:ef59733c6f3aee01db2e64a0fb5b1affa0cd0267605422fb445d7f8f5e809260",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/former-ward-and-yard-buildings.png",
-      "hash": "sha256:f72bc320aaad06a2d9f174c1183049b2a6066c3d33a00ce09f0cbb77d90f364f",
+      "hash": "sha256:adccb291c42a2c71ab9def871c1b9aaf628a4be1d54ea7c9ec556fbef7f14dc9",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hospital-and-tanks-from-rear.png",
-      "hash": "sha256:2389075acc4192322599df93f0f572e66599e5515fab6b4f585de048a9e8f472",
+      "hash": "sha256:99d0e432be967104ad9fa13058068c738fae6ff3efafa458e239341732da45b3",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/australian-inland-mission-hospital-birdsville-skyline.png",
-      "hash": "sha256:10cbe7d3cf912d7abe714efa505ef10b0b65fd2028fe4a191c52f43a495036e7",
+      "hash": "sha256:972eb18a80901a6b53b9077bde9339cecca3b0b66c0a62df603b16c0cca8ff46",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/australian-inland-mission-hospital-birdsville-district.png",
-      "hash": "sha256:8982f3202cade4ed5cc662489a50e816682373f09a9a8c3ee825d10d9062b688",
+      "hash": "sha256:f00b185b330f7364dc3d8636f4a590e717844bce14c98492472312da48678575",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/australian-inland-mission-hospital-birdsville-street.png",
-      "hash": "sha256:1202c43b06e9c171d1862bbb15903e53fc6da15a34497d8cd46d8b5c717026fc",
+      "hash": "sha256:b1eac90b6ca2f8b16c84e01f82963d3dd483e18706877358b9f5655c07cb296b",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:e7b7c2a70e30c4624f41ecbf5c5f4b57dc1722bf8f3bd08cac168e21c195f57d",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:e0b6244201b12c808a97e8f545d0c0c50dc5e8bec44f50aa46b0e3e99161c40f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40258,
+        "triangles": 40422,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/australian-inland-mission-hospital-birdsville-closeup.png",
-      "hash": "sha256:f8ad073575217f55edd75b86c15e9b276c79c87879fdae74933f406a11cb1f15",
+      "hash": "sha256:13fe9a83966c29b3979610974cffe8b57e2a2069c05ebe374cbbd7cbe93092c8",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6fac0ba57557cca762afac362f9700a3a6a4f44dd242766db95580d73968fee3",
+      "hash": "sha256:b1dbb0b4fd295626f89f8deb6ea6f42c853b38aabd23b6ccbe5b44057530d3ee",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:d35ce29f6192a9e03c30e4f15659ed3f846d65a67b83ccdee247eac1ff43126c",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:103ffbd5609583642919fc1533c7e9258c0616fc9e6c97e8066c31a1d5cf6cd2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39656,
+        "triangles": 39762,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:678e8474a7e79eba60fa7e9f962f42971e6da38e85d8c3ca423823d8a57a0304",
+      "hash": "sha256:95c6686fbee948a7e728ebce1685aaff8d036f19e2490f30abfbfa57898d45a8",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:4cddb464718e495c2d381157de1fa8ac03b359b728c54894c0695a8c38f8b7af",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:aa47c60a09ccf1415d36668d592a20ee23de8050c39ffe4aa58a501f6990d2ce",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39856,
+        "triangles": 40008,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2ee6c9f29426a89dc16b962e69848d9703f6408d85136d1e123502029ea766f8",
+      "hash": "sha256:75dc3685cc16ad4adbecebb930201c5fbaa1a06d9502631bad180e0fe53da18a",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:e7b7c2a70e30c4624f41ecbf5c5f4b57dc1722bf8f3bd08cac168e21c195f57d",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:e0b6244201b12c808a97e8f545d0c0c50dc5e8bec44f50aa46b0e3e99161c40f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40258,
+        "triangles": 40422,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4f3a5820a12f5b46e4eec3f0ef2a8e1eda54ba56ae06c1d99dbf4cddb80d905b",
+      "hash": "sha256:6e79326b42d29f2dce3f7489be44c86cce9ac7fc4f0f36b028ceca430403f706",
       "state": {
         "assetId": "molen.worldgen.structure.australian_inland_mission_hospital_birdsville",
-        "runtimeHash": "sha256:d21f91523ac2decf1c08603aa2f3b3071928ef9af0a0765a256c243addf84888",
-        "lodHash": "sha256:b800d4bd0296eaa56436b25cc99565275ec5ed25e00fa94908729713615c1473",
+        "runtimeHash": "sha256:4f923334ebf6898c468fe58ad512223139d152dc2ced085290c0391c33901e32",
+        "lodHash": "sha256:85d4baf71573de2d8a74ed8005b7509bcc78aaccadf3d68aafd4b5cb5f028d74",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40380,
+        "triangles": 40544,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.72,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

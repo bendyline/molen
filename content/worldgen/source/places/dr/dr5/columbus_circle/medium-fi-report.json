@@ -1,904 +1,1822 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.columbus_circle",
-  "inputHash": "sha256:0423c0c2ac7e9ba57ed0ef5f7ddf6c8ce25b20db396d220ad14ff66eae35298c",
-  "sourceHash": "sha256:18814c07de139b07644c0a7595fb82200adeebe21298fb1e39c3f450aaa48b32",
-  "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.columbus_circle",
     "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c"
   },
+  "sourceHash": "sha256:18814c07de139b07644c0a7595fb82200adeebe21298fb1e39c3f450aaa48b32",
+  "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-      "bytes": 89528,
-      "gzipBytes": 32818,
-      "triangles": 955,
-      "cpuBytes": 84572,
-      "gpuBytes": 84572,
+      "hash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+      "bytes": 93936,
+      "gzipBytes": 34281,
+      "triangles": 1000,
+      "cpuBytes": 88980,
+      "gpuBytes": 88980,
       "errorMeters": 1.3,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-      "bytes": 323132,
-      "gzipBytes": 104153,
-      "triangles": 3620,
-      "cpuBytes": 318112,
-      "gpuBytes": 318112,
+      "hash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+      "bytes": 357524,
+      "gzipBytes": 113930,
+      "triangles": 4000,
+      "cpuBytes": 352504,
+      "gpuBytes": 352504,
       "errorMeters": 0.56,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-      "bytes": 892624,
-      "gzipBytes": 262008,
-      "triangles": 10442,
-      "cpuBytes": 886444,
-      "gpuBytes": 886444,
+      "hash": "sha256:7b6b51ca7369bf89f543007b2e764f699dfc03088eec6fb7dd18e17b74ff2a6e",
+      "bytes": 985128,
+      "gzipBytes": 293425,
+      "triangles": 11477,
+      "cpuBytes": 978944,
+      "gpuBytes": 978944,
       "errorMeters": 0.22,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2948f450ea98067de6c57a2d90ec4be322a8202fe7e8d25690120f324e578d38",
-      "bytes": 1490328,
-      "gzipBytes": 449984,
-      "triangles": 17864,
-      "cpuBytes": 1484116,
-      "gpuBytes": 1484116,
+      "hash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+      "bytes": 1607948,
+      "gzipBytes": 493127,
+      "triangles": 19190,
+      "cpuBytes": 1601728,
+      "gpuBytes": 1601728,
       "errorMeters": 0.07,
       "drawCalls": 5
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:772645492dba711adc4f7e99f6603df24798c8e7ff08deceae4d66074fb21e62"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:9be1289fd332831a86c2c25f1872bf67af8f83311de453669db2c4fba62f6881"
+    }
   },
-  "fixtureHash": "sha256:4e70d84443f3ad51036a7ea8966d81644a6e3c0e9f3d1549cb4e0b71a16eade3",
+  "focus": {
+    "center": [
+      0,
+      8,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5458c5323e9d0f096796171e332600d24463af72b7c5555fdec6075effa444d7",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          23,
-          15,
-          61
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-        "level": "skyline",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 659353,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:35ac9ca7f818566c02055d1c726ddd581d5d0391e26a7afb2f711ee7f4a6405c",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          81,
-          108,
-          -172
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 659387,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4f35bcac53d501753e06271d66e5018d6e7b4ebd923afaee37370242a09225a9",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          81,
-          108,
-          -172
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 659387,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5f0907ee7f04d38ecb0a731e49a1942bee0b36d076a6ce2942389c30bce4806e",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          81,
-          108,
-          -172
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 659387,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1ff78003fcabd01e4a94a3bc71405f52bec28bdc942fe91d3dbf041eafb37158",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          81,
-          108,
-          -172
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:7a2df7a925389ca7e0727f90a9b8f5611f4a126fdaad9c09f009beec87f46079",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 659387,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d6589a3ffee0ffc0e7b2bb34d13285c297e7fc61891a12494fbf4321148b3cc1",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          23,
-          15,
-          61
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-        "level": "district",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 662018,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b92d122f3d3cace0f9bf7b3856348d5f574d0a2f9ad7c6ca27dcfc149670da9a",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          49,
-          54,
-          -105
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 662052,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7431c3d64659403114e7071072736897d4d92c14dd343e6d8fa3a5ed0dca7e51",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          49,
-          54,
-          -105
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 662052,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c4004945445d7afb22b251bdafd786d807ed60a5fd29cc274a43c6fc0845adf6",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          49,
-          54,
-          -105
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 662052,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4b109e6ece3a59a1aa08d98c2e31be61c1736fe04539bded501be15282ec9f23",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          49,
-          54,
-          -105
-        ],
-        "lookAt": [
-          0,
-          10.1,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:d864d371ecad6bc540d5f7f73babe2f5dc3902690eb02777650bc6a8a24827af",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 662052,
-        "visibleMemberDraws": {
-          "columbus.circle": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:59c3ff29d92b05db877f9f3c40feaac403d14d8628264b81f9057c602b874da2",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          23,
-          15,
-          61
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.columbus_circle",
-        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-        "level": "street",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 669680,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:23bcaf736853cc9ca368d86cbd35ff99a327134ecb1519e8b8db723ddd74d622",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          21,
-          7.2,
-          55
-        ],
-        "lookAt": [
-          0,
-          9.5,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:a8cc9e0e9d6461e01b04113bbd270377c661e7da05dede6df27ef9cda5b3201f",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-        "level": "street",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 669680,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          34,
+          83
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5f10d545e3bda62d0661ee3c8cb7ba5e9b597707bcbe6462e4f89f4e7cdbbe7b",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          21,
-          7.2,
-          55
-        ],
-        "lookAt": [
-          0,
-          9.5,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:5979b2f98afa7e0587bcd362e83d500e53012a5abf6f9ab6ca320b4449a66d9d",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-        "level": "street",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 669680,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          34,
+          83
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b2eed5767bdcb04d491cad8b4651e8eb2b3443a9fb4ab44e9092593e4859b677",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          21,
-          7.2,
-          55
-        ],
-        "lookAt": [
-          0,
-          9.5,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:483502654e6c00fb9dac57431e2962a09f46241792633478659a79bee2426763",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-        "level": "street",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 669680,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          34,
+          83
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5e60f1879234d127616cf9be8d2b4bb9115fd0645e5ed3a6a4aab53aefd4001a",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          21,
-          7.2,
-          55
-        ],
-        "lookAt": [
-          0,
-          9.5,
-          0
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          0.71,
-          0.51,
-          -0.6
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:93655260fff8b9c3ba902f92cf52ad907a71bebfb91f477028610b2bcb9b0eab",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:9e10c532689f1d1447ea4016615e5906d2ea00d78378178b78a9fd0819bbf4c5",
-        "level": "street",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 669680,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          34,
+          83
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:45bed5f68311dab489ccbda6323c2f7766a2c508f3111c81529ca2d9084d02d7",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          23,
-          15,
-          61
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:1afcbc02438efbb558a542186d0fe589788e15debb2a42fd2fc1822a7979aeb4",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:2948f450ea98067de6c57a2d90ec4be322a8202fe7e8d25690120f324e578d38",
-        "level": "closeup",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 680138,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:d4cdee16189ffa02a8585c88e959740183500cc082f358328d7f40434b6713ca",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:04fd55e81ef436584e9b96916b754245ab9e9f8a9ab04f3eaf75e9dba63760be",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:1eb0db9ad57398f7cebd7825c355db32b176fe8d10eb967ae00f5821f4177e22",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:8a26895aef5d88642b98022aa4390a9a86dc2c8a9541c3a1e2f41e30355e7072",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          108,
+          336
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:5daeb66b3f6b6db04d0bf17d96b4a6d38f5a06680aa3c2f0a5b0a0a84c59af99",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          108,
+          336
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:1e8e5aa11210818a88cfff3b91062431437aa181276965ebd0d5ba1c1dcb648b",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          108,
+          336
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:d743791108f344759f04d006fac8e5e63652117acd04f6c92b3b8ee93d60e95d",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          108,
+          336
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3cfea204c349ee1453d41221f3e7f5666f2b8d2e21ef333eb9331239892959ab",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          23,
-          15,
-          61
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 51,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          0.15,
-          1,
-          0.22
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:596dee90345858246c121ad6abcb3560e2e3da35eee4474f33e05e048927afc9",
       "state": {
         "assetId": "molen.worldgen.structure.columbus_circle",
         "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
-        "lodHash": "sha256:2948f450ea98067de6c57a2d90ec4be322a8202fe7e8d25690120f324e578d38",
-        "level": "closeup",
-        "placementId": "columbus.circle",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 676262,
-        "visibleMemberDraws": {
-          "columbus.circle": 5
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 6,
+        "triangles": 132382,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          194,
+          108,
+          336
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/south-genius-and-column.png",
+      "hash": "sha256:34c02312f78b57946fdaefe2d5d843bed45cad7badb24b37bcdeafeb0f571f78",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          0,
+          5.5,
+          38
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/ship-prows-and-anchors.png",
+      "hash": "sha256:1c601eef8a82f685b313e2b11938ab3a54a8e683d809c2b1d0a4cd29e015a8d6",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          8,
+          14.2,
+          14
+        ],
+        "lookAt": [
+          0,
+          12.6,
+          0.35
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/marble-summit.png",
+      "hash": "sha256:f5fef32704ea51d41c9d14f36c1f7b0fd93a216219ccb18484832bce604c0f82",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          6,
+          24.5,
+          11
+        ],
+        "lookAt": [
+          0,
+          21.12,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/genius-with-globe.png",
+      "hash": "sha256:518aab60ba1c217920d32a966e84bdf0e4ba567cd146bfbe8622a1e980edf4f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          5.4,
+          6,
+          11.2
+        ],
+        "lookAt": [
+          0.15,
+          3.65,
+          1.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/north-eagle-and-relief.png",
+      "hash": "sha256:e8731f3d85d63a3ef4eb872d0c627f4fb6a771bd8a19e33d2cfa9bb835e7d739",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          5,
+          6.8,
+          -13
+        ],
+        "lookAt": [
+          0,
+          4,
+          -1.55
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/fountain-seating-and-jets.png",
+      "hash": "sha256:6730813b366c335b0d7e33eb533bc4361820c8a1c1f78816ccae03cfd7619945",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          -22,
+          6.1,
+          20
+        ],
+        "lookAt": [
+          -13,
+          1,
+          1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/three-arcs-and-street-joins.png",
+      "hash": "sha256:6ce44e8c281032b24b8774d162e6cf452ad78ef9d69be741c549615cc8189038",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          -27,
+          53,
+          20
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/columbus_circle-skyline.png",
+      "hash": "sha256:1d9bc01fd9c82c6fe3cdbd54fe3e2c398dbad2f8b8208dd93817845d337a2661",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          29,
+          24,
+          64
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/columbus_circle-district.png",
+      "hash": "sha256:6c9bff781f08c4f0726c63eda33d9eee448e2cc1df760707ba9f61494f05ee42",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          29,
+          24,
+          64
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/columbus_circle-street.png",
+      "hash": "sha256:b5c46ecf52cd105732707629fb365b82d1ca8e3b7d238238dfc879cc219469da",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:7b6b51ca7369bf89f543007b2e764f699dfc03088eec6fb7dd18e17b74ff2a6e",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 149939,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          29,
+          24,
+          64
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/columbus_circle-closeup.png",
+      "hash": "sha256:7ed24e8398ee1fa76c0688ac16e59e7f7bbd83e70369edf12afabd7c18b71d1b",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          29,
+          24,
+          64
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:994fbb41810993697481942f4392026a0969a77d2c76206c57ca940a6a3568c1",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:31ca93baa5f85bb30230339dbcd5de351eb1767ef0c1367e3e365a1c9cf711de",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 138622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:d4cdee16189ffa02a8585c88e959740183500cc082f358328d7f40434b6713ca",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:37118ca37993c480159e23d579a9a521a6ad87640171bef70364f79aaba244bd",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 141622,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:d8513ec4b89b8a2fa8f0264396584bf7256546f1eb215689b53fcf644c7553ba",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:7b6b51ca7369bf89f543007b2e764f699dfc03088eec6fb7dd18e17b74ff2a6e",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 149939,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:d6f5759008de1c2a6683d60d1e38f78ada9a2559c44713f902b064e6ac4fb6f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.columbus_circle",
+        "runtimeHash": "sha256:38851fab32e2637d314c69c0f2a549149011dea1660ddda2fa85840d8f1ee24c",
+        "lodHash": "sha256:5b3a5d670ed69baa0fe51f5139b43988b67653fa54a78b4da7ccc6dc7daff171",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 160688,
+        "groundY": -14.329999999999998,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/dr/dr5/columbus_circle/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          70,
+          168
+        ],
+        "lookAt": [
+          0,
+          19,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.stone_marble": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          8,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 62,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 17,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers on standard terrain and PMTiles. All tiers keep the three fountain arcs, the granite steps, the six prows and the marble summit. Near tiers add fountain jets and terrace bands, the distinct Genius and eagle, feathering, reliefs and facial detail."
+  "errors": []
 }

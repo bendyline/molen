@@ -17,7 +17,7 @@ Five existing shared256² lime plaster,brick,raw limestone,painted metal and pla
 
 ## Model and axes
 
-29,679 triangles; 89,037 vertices; 7 material groups; 3,565,576 bytes. Native bounds: -67.108, -8.646, -65.989 to 67.125, 72.500, 66.085. Source hash: `sha256:99c2be61f8d3ee24695f2cd26754c925b20dccd0885ebb5f6e527119a0e687bf`.
+30,113 triangles; 90,339 vertices; 7 material groups; 3,617,656 bytes. Native bounds: -67.108, -8.646, -65.989 to 67.155, 72.500, 66.085. Source hash: `sha256:58c091db38ad9cfcf7e845a6b922d4c27331162ddd29c34b39105f969b5432df`.
 
 {"x":"east-southeast toward polygonal apse","y":"up","z":"south-southwest toward separate tombs and Sultanahmet Park"}
 

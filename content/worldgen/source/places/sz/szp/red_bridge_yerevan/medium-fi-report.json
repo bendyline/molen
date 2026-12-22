@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+    "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2"
+  },
   "sourceHash": "sha256:680b961d019685af24bbf9cb69d1bb3dd49b299d4270f0a6ecc1a69f95326512",
   "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5312,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:682ce67f90666764adf47735bae4d147e41f313788fbde2dea75220cf8ce7334",
-      "bytes": 68580,
-      "gzipBytes": 12940,
+      "hash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
+      "bytes": 68600,
+      "gzipBytes": 13049,
       "triangles": 910,
       "cpuBytes": 67164,
       "gpuBytes": 67164,
@@ -40,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d202841292c2e53b90a759dc9b680904476a7c968ff8ef3b4aad42308125bcc3",
-      "bytes": 308048,
-      "gzipBytes": 54829,
-      "triangles": 3886,
-      "cpuBytes": 304188,
-      "gpuBytes": 304188,
+      "hash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
+      "bytes": 308536,
+      "gzipBytes": 55021,
+      "triangles": 3892,
+      "cpuBytes": 304656,
+      "gpuBytes": 304656,
       "errorMeters": 0.6,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f48920e82b2aced1cebe5e8738ac3f4701fdddfae0a9e30f7f7003348200a255",
-      "bytes": 626312,
-      "gzipBytes": 114457,
-      "triangles": 8050,
-      "cpuBytes": 622428,
-      "gpuBytes": 622428,
+      "hash": "sha256:5c7464b4c9d88d7bffb02bd8ec93ffe8f2304f3014a1a0e21888a328fc8062c4",
+      "bytes": 626820,
+      "gzipBytes": 114703,
+      "triangles": 8056,
+      "cpuBytes": 622896,
+      "gpuBytes": 622896,
       "errorMeters": 0.3,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:48b669e0d97c90a773bff1349b20bf8d2c66530773c031e3a57621a59cfffde6",
-      "bytes": 1095616,
-      "gzipBytes": 199134,
-      "triangles": 14194,
-      "cpuBytes": 1091724,
-      "gpuBytes": 1091724,
+      "hash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
+      "bytes": 1096124,
+      "gzipBytes": 199293,
+      "triangles": 14200,
+      "cpuBytes": 1092192,
+      "gpuBytes": 1092192,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4992dd62eae594702ab5179292eca1a843cf36c6e9912aa786eb4759b7b9ea3a",
+      "hash": "sha256:b52285139dc4aa59074ddaef5d43a496e26950a950604eba74195dc3671b7578",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -123,19 +140,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:be46df71826a78fad8044952a09b191c10c7d508041584c12af57c27fc1ffec4",
+      "hash": "sha256:887274c24ef9becf028232b862c9a81574a41cd203b62e82c7fbf3d1348a93f2",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -161,19 +201,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4ad17d0ff5981a37ac1df60d4e39d60be0a64f5eca29b56a5e5c4a24742a459b",
+      "hash": "sha256:c1b3ff42a8103faad84c6fc07cfd46c504fe01c75eda520ae28babac7f5a6438",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -199,19 +262,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:432a5a340a619e05d95aeb63f5993f9d6b55736560cccf8d36c288cc85e5b30b",
+      "hash": "sha256:f42b1727b00f7467d4a1bb21c67afcb3d61041e222c90e05dad2a06be8ea3ff5",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -237,19 +323,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:62adeb44aa5562f99d7d8cfa348491f0974bb249f594ff0dd03003b586bee96c",
+      "hash": "sha256:c64da3a9dec122bb00502db29b197e06ab9552a5aacf908dc3cfa335d5705226",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -275,19 +384,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f1dc50137aa2d852e49a88f31a5d5438ba09fa1715202ba83afbe47812afb116",
+      "hash": "sha256:c99433e671f621adb771cfb1843b2a8060ea2c9c3af2c427b715d19cc46b1f78",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -313,19 +445,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:08abeeb6ffa31014e4d8d6f67aea6dd5e3b55c0704dc93399c9da0a2d5bc6954",
+      "hash": "sha256:cd3bd36dca4405ddb7207444dc6189f64e1d2669da662d161191f1eb033914b8",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -351,19 +506,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:afee88e48b7c1399da255a978e0fd3acd2440211cde7c1eb6261ee0f68220df0",
+      "hash": "sha256:d83328311827101779351b7c27c40a61b0edbc63ff0ecc0fc789d03a827b5679",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -389,19 +567,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cb4c155b125f9857fada138bc6be05c7415a6cda7e8992ea15c388118266d030",
+      "hash": "sha256:1415f297dbf698f48afb6b51de54b79c5d7f913ce991a71842279884691cd20e",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -427,19 +628,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b91ea656aed244cfed3a64f77661035f13be403a91ebab389054b614d2f4e0b0",
+      "hash": "sha256:d756e7994f672a535d7e350bf905c9c78b1e11944a8ce430d8082fb17e044d2f",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -465,19 +689,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:faacd83416f06a8de0310297d09084fcb388b9a6e29c9345abb77e2ca78837f0",
+      "hash": "sha256:5c715fa11d0c92a16bf8f4056deb89a2fdf8be98b7990e15c8f2fbfb9e773bcd",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -503,19 +750,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d32e01dd758f5a4920af727f52140facbbe0abd654f1fd22a566e65336955fec",
+      "hash": "sha256:76dbdfdc656647c9776af96760b85a046116ce28bc043d38da998fa9a8f1cf10",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -541,19 +811,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cc7656e3fc61d1ac62ffee8c1c86fe6c49f8e838f3363f3b4d70f71f779c8246",
+      "hash": "sha256:6a9aad4daf07a0419c2fa052eab39fa5b34c7cde4b2729a798aeb945a503929a",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53392,
+        "triangles": 53112,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -579,19 +872,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/downstream-elevation.png",
-      "hash": "sha256:c31a8272ae1f94a0e3d216cdc9d3fc90f2b4c165d1729433e4905123ca479be0",
+      "hash": "sha256:d49033c92d7bd838e51484174ca36ac3f8c80ec76327f2b0b17adbd3d827ce61",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -617,19 +933,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/pointed-vaults.png",
-      "hash": "sha256:6156009cf48fe410461aa9914a3060e985e7da8aaaf31c5a915109eba8df3b89",
+      "hash": "sha256:79aa000203ba64c90b3eff3600c7b75104678ba0488dc7cb74d4e7542db4d033",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -655,19 +994,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/round-cutwater.png",
-      "hash": "sha256:88a8ae35ddd5e4d4a17f5107e3f447d48a8853e7b9ff696a65cad3bb4c991091",
+      "hash": "sha256:6ebc76695c1c743f85e5878aaa4e2cbc14b6e45e46c80fd2e5d6e30eb2155adf",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -693,19 +1055,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/historic-basalt.png",
-      "hash": "sha256:67b832b66ef7bb2c040632a6fef39407cb79f0b04aaae1df460a6433760de961",
+      "hash": "sha256:e8cf6dd7614ecb506b02a496ee63d9ccfe7af2d6c8255b7f1b7f4d8f932ee0b8",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -731,19 +1116,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/brick-passage.png",
-      "hash": "sha256:a23f6472d51f98eb62fc5b6e0e589b759fa6ec09e51528572198195a6aa81b24",
+      "hash": "sha256:0459f3fefd910885516de4dc33f5b3fa36043dd65a6b9688d3c309147674269b",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -769,19 +1177,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/cobbled-walkway.png",
-      "hash": "sha256:d129010f7a5f0681d8514345e75376d1dee0847d3222fc33794df7f2e3902025",
+      "hash": "sha256:d09252103f2a29dca5ed964024971c94e2048a839b6d371efda8420e01224de2",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -807,19 +1238,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-bend.png",
-      "hash": "sha256:bacbc1c547e63163e4b580046239e4b7e886003afe14469f092ab33ad63ddd17",
+      "hash": "sha256:62641b73eaa8d739cfa644fe4dfde838e231e234699f375cb2e5785b63bb10c1",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -845,19 +1299,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/arch-soffit.png",
-      "hash": "sha256:7f97f503eb14ce57c8ef356a76a14e1f0b41d2513c24cffbe8ed1fa3914fe54f",
+      "hash": "sha256:f3d289eeb30cef16caa9522d25274b961229fa06370ac4f376897d195757a957",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -883,19 +1360,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-red-bridge-skyline.png",
-      "hash": "sha256:62417b3256f1e8596d5dc2d63b9f5f17ff342d73aa4033b8c118e4cff08144a5",
+      "hash": "sha256:1a5c5b7e94bd9a2a1fe34af881e8cd96ec1e0c51393eefddb0ee5eb1abf12415",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -921,19 +1421,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-red-bridge-district.png",
-      "hash": "sha256:63be6ddc9a841feac6b9925cd74f294600ea626466ea7f0722730c289ca0f1ea",
+      "hash": "sha256:9250f8773a31a84a999b9d94c96e47d94707d7efaca205a7c9bbad27cd56665a",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -959,19 +1482,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-red-bridge-street.png",
-      "hash": "sha256:e0646a815d0621e530e27763351b8062fc4066c942827900f1d752ccc846c555",
+      "hash": "sha256:f21a312385dfe31fce03b85a9adb10a339dc3c098972b7acd01bd362940ce9ec",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:5c7464b4c9d88d7bffb02bd8ec93ffe8f2304f3014a1a0e21888a328fc8062c4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 65844,
+        "triangles": 65570,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -997,19 +1543,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-red-bridge-closeup.png",
-      "hash": "sha256:a3fcea4c19c5f22843ba22431d6700d43a141a2156aab87a947813eeb36f5ea1",
+      "hash": "sha256:ca06bcbda4a5dddc8cdbfc755f7abe7b2875b95b71806d55f4df8465852a1bae",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -1035,19 +1604,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9a9b388d10144329fbbb667318974f8780e4f609712584d14b7919c08d74c535",
+      "hash": "sha256:1668313b2882de4e6f7cc18188579004dde6326e2923801512e913f898fc2d9a",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:1f9b58e8060b104a0586a7d5c61ef95dce3d2aece664cdc6faf2f30645e1f68e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58704,
+        "triangles": 58424,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -1073,19 +1665,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f1dc50137aa2d852e49a88f31a5d5438ba09fa1715202ba83afbe47812afb116",
+      "hash": "sha256:c99433e671f621adb771cfb1843b2a8060ea2c9c3af2c427b715d19cc46b1f78",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:a8ec1a8df98c3590ab313e59f3f78755de834886eafc532b6fc1e3846a26e0c5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61680,
+        "triangles": 61406,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -1111,19 +1726,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7590ec2cdbc3364eff2e5f6cf4874f711238171fd5162db388fd2b7e7a78c784",
+      "hash": "sha256:471d6b5a7f8a64951b53ffce22d9815bb87e95b00230b834407e49f21505702a",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:5c7464b4c9d88d7bffb02bd8ec93ffe8f2304f3014a1a0e21888a328fc8062c4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 65844,
+        "triangles": 65570,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -1149,19 +1787,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7d88a15ad9cbd74342f36dd48807678ff3cb0d7ae878488ef335fb056fe0843f",
+      "hash": "sha256:e3190cc6a1ece79f74c496a9bbffcaa4794b7814692e3a9a62eee73c6b46d05f",
       "state": {
+        "assetId": "molen.worldgen.structure.red_bridge_yerevan",
+        "runtimeHash": "sha256:64441df37692c04d54eec242fd62efc3c77bccbca1202f9f76a02f0e34c1edc2",
+        "lodHash": "sha256:e02f7500d8940f9cf7d09b33e3c77c29b1df5929622210bb5062ad041f9990da",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 71988,
+        "triangles": 71714,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szp/red_bridge_yerevan/terrain-fit.terrain.json",
@@ -1187,7 +1848,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1.8,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.0865,
+          5.49,
+          -0.9365
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

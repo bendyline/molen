@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:ffd544c3a6cb60c20884ce1583a169e70f0b802e2cc88cbdfcb7371d899ecb8a",
   "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
-      "bytes": 88100,
-      "gzipBytes": 23630,
-      "triangles": 996,
-      "cpuBytes": 86652,
-      "gpuBytes": 86652,
+      "hash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
+      "bytes": 89816,
+      "gzipBytes": 24099,
+      "triangles": 1000,
+      "cpuBytes": 88368,
+      "gpuBytes": 88368,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
-      "bytes": 341692,
-      "gzipBytes": 79898,
-      "triangles": 3808,
-      "cpuBytes": 331872,
-      "gpuBytes": 331872,
+      "hash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
+      "bytes": 349536,
+      "gzipBytes": 81531,
+      "triangles": 3896,
+      "cpuBytes": 339712,
+      "gpuBytes": 339712,
       "errorMeters": 1,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ac79b1ccb2da9217a8b44c52e1aa41fcbdc0e205fc82a1996c33fa6e9219aa7a",
-      "bytes": 1424768,
-      "gzipBytes": 352878,
-      "triangles": 15862,
-      "cpuBytes": 1414896,
-      "gpuBytes": 1414896,
+      "hash": "sha256:1c3d04b0a1936e9e05e1b79215f5e336395e0f55d61ae3a6471e9271d3aefc00",
+      "bytes": 1438596,
+      "gzipBytes": 356866,
+      "triangles": 16000,
+      "cpuBytes": 1428724,
+      "gpuBytes": 1428724,
       "errorMeters": 0.4,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
-      "bytes": 5926768,
-      "gzipBytes": 1482934,
-      "triangles": 63450,
-      "cpuBytes": 5916852,
-      "gpuBytes": 5916852,
+      "hash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
+      "bytes": 5967972,
+      "gzipBytes": 1495388,
+      "triangles": 64000,
+      "cpuBytes": 5958056,
+      "gpuBytes": 5958056,
       "errorMeters": 0.15,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c05daef1e67a5e53e074b1a597c72a782913ba53d63248af00a27f8530808f4c",
+      "hash": "sha256:e7ea5a8d309e8919058d4872efc097737fd4d76f86efd73b532629d124c3bb21",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -138,8 +145,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -155,17 +170,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7130f01ce4c4c7f1b6117956f71eee2d5537c540ca300996532b36e4d8987557",
+      "hash": "sha256:90b9ec604de2de9e785b9aa01f9478d322102eff32884b7119cd8d313173fd82",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -196,8 +211,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -213,17 +236,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0f404c56a35a8fb72cd4ad4bb2d9aefc2b92d3727ffb24b43074f0a1e71ca5a3",
+      "hash": "sha256:989803bc1087de49d66affafee7a80cd1f1796b77d85ce17a0001a85637546ef",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -254,8 +277,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -271,17 +302,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7dd5780186e8451a60fdedd266efc35aa9f2f172a846eb75465007cea15ad451",
+      "hash": "sha256:95e3aebda2193a4d72c65a34c9e36eab0aae8a651c2c84f85b4dcaee2587587a",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -312,8 +343,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -329,17 +368,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:91bd3ce108d37d6cf490f6d7d2a267bb9cf3955364117ece1edd1a58edd1bf44",
+      "hash": "sha256:781404a4a8740744fa9d75f4bb0135a8ce29bee1c2e36a06d858aeb5e50b680c",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -370,8 +409,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -387,17 +434,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ee0d62bc26a89b91ff88c55a7763a6390c7cf2010ee86967977f79274db57bf7",
+      "hash": "sha256:9af814dab51507db14f87ea3cc4d74d67bc4462c836886879ed70f8740f5e8e1",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -428,8 +475,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -445,17 +500,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:339ce643119778056caf37195fb5a08fc8f426b381dcce5a5a77dba93da978b2",
+      "hash": "sha256:51e69828af16f680652ac334f162bf598bdce8c4691229f2cca794c8e9ef9202",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -486,8 +541,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -503,17 +566,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8e07f6e4d68bc9129d4b85315504df470e30e98c4e6048f6a55f659945536e7b",
+      "hash": "sha256:2857fd05f697732d42a83e252906927550b1b202937ad3b3440cf214a3933d2f",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -544,8 +607,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -561,17 +632,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:31fe5057bf4e4394c1bf21c23088ba047428f6c7f1f042eaf1a0b47c9dfdf8a0",
+      "hash": "sha256:c978e7d831edf36efb99a0c77362453cbc09dfd6c5bbad203bce38a0365efac8",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -602,8 +673,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -619,17 +698,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d33fa3166e22edd1164a1bc98d8be33f8748a184eb6d8984d734a47b6890520d",
+      "hash": "sha256:18438566490bee32502760084416d93f52e2eb3f928fe1cab85b02b41f321dfd",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -660,8 +739,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -677,17 +764,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:465877352b4c9315b1eb1423c46d52f7683e03857e2837d6b5d50688e45c2755",
+      "hash": "sha256:9821f1df6b5df312f1306b56b28fa8c5d88202586a0345a575fc29c618cd2526",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -718,8 +805,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -735,17 +830,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:454558efda29b137a8a25d4d06346db240345dc2673a3b382b5171210b1b31a2",
+      "hash": "sha256:ef663fea8188f5381bd58758f4ce738c29881e70f5a71f06a629e36f5e0ec74f",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -776,8 +871,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -793,17 +896,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:afed75fd48b060265d5d23240c75330032ccef2ee60f0c95e7450e4debb738a9",
+      "hash": "sha256:b5e38182bd9d396ff7ec8bc27e2e74a79c2a1eb5bbbb90b67e5a72608573fc26",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 131264,
+        "triangles": 131260,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -834,8 +937,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -851,17 +962,17 @@
     },
     {
       "path": "medium-fi/whole-open-track-end-connected-wings-and-concourse.png",
-      "hash": "sha256:af3084518c1035f5fbb5013c1c773065f1c93f1f2038cabc11e3cd7144efe9e9",
+      "hash": "sha256:e6c24aaba8fe742edb679a0eb9d9ef3bc56e8b73c2261551a7ac9616152eccfe",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -892,8 +1003,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -909,17 +1028,17 @@
     },
     {
       "path": "medium-fi/street-closed-entrances-and-open-upper-galleries.png",
-      "hash": "sha256:4e008f3641315c5c8ce882df3e94d064c0ebcac18fa6f7a5efa4555807274a8b",
+      "hash": "sha256:e5aadea08f50e1a3593a4c04843137e30179d5236d1d1e71e843f289d98aea40",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -950,8 +1069,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -967,17 +1094,17 @@
     },
     {
       "path": "medium-fi/domed-pavilion-clock-ribs-and-recessed-arched-windows.png",
-      "hash": "sha256:c5e0f8da6b0360d6067c53998d8be907fb61a9f17eaa9fedae6df6fd796e6e54",
+      "hash": "sha256:7329d864da543e69b7f5514e36360ff93707f59623908c81a97a15ef8cae7662",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1008,8 +1135,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1025,17 +1160,17 @@
     },
     {
       "path": "medium-fi/courtyard-side-ranges-and-open-covered-passages.png",
-      "hash": "sha256:02ecdef3212da2271108ef2655aa7b1ac51c972bf9a147819f023c8e65b0533a",
+      "hash": "sha256:c25176c2d11a4a030961fc93cecccf12ab6fec358844d9d980db95b12b082b81",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1066,8 +1201,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1083,17 +1226,17 @@
     },
     {
       "path": "medium-fi/whole-budapest-nyugati-skyline.png",
-      "hash": "sha256:c807db6be6350a2d4a19fbeac24745d26d98cf91d2cdd02e73274a29e89c3ffc",
+      "hash": "sha256:ca45444da9abe3732b55402681e6edc24d70b9b01da62be5e83916eefb16dd7d",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1124,8 +1267,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1141,17 +1292,17 @@
     },
     {
       "path": "medium-fi/whole-budapest-nyugati-district.png",
-      "hash": "sha256:7e1e9438b9c087461afd2cdc65fe981c117e838de6e305997aa04dfd80bc6ac9",
+      "hash": "sha256:de0814ed2a6c22dcad14fbaab394d31e54156df2a7360e0c9136f6d1b5d76382",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1182,8 +1333,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1199,17 +1358,17 @@
     },
     {
       "path": "medium-fi/whole-budapest-nyugati-street.png",
-      "hash": "sha256:bffb529732a1db05edfcef62e49b891014c5d7485202966ef53c248b5d9af312",
+      "hash": "sha256:348abf4d5fed01243d00a50a02f23797675c7e2d80210aa9f105d5e53c79b05d",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:ac79b1ccb2da9217a8b44c52e1aa41fcbdc0e205fc82a1996c33fa6e9219aa7a",
+        "lodHash": "sha256:1c3d04b0a1936e9e05e1b79215f5e336395e0f55d61ae3a6471e9271d3aefc00",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 151826,
+        "triangles": 151956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1240,8 +1399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1257,17 +1424,17 @@
     },
     {
       "path": "medium-fi/whole-budapest-nyugati-closeup.png",
-      "hash": "sha256:08dcc49336a864e1e2d0ae6d53c33e3c1decb6a3c142e3e7e5e7e86bdceea4f1",
+      "hash": "sha256:6fcc9c6ae010e23dfe8a5a594477e9f90bd4dd9723d475063542b52e9192c11c",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1298,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1315,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e744d9fe61886c3d831537081db4a0166c154f60d9ced482e1f923207cbe4d69",
+      "hash": "sha256:fc6694a2af2c455ce5111e768ef2885935104bfde60faa0d9fc55d5c1a73e1aa",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:040deeac25b8eb96a39d1b9f50b99cb6af38e9a1e7cfc3716cabb7cc85fb7bf5",
+        "lodHash": "sha256:9e5d07a389cd019a16127ec95961693a63cf66dbddb776ccdd7cf9c492345910",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 136960,
+        "triangles": 136956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1356,8 +1531,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1373,17 +1556,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ee0d62bc26a89b91ff88c55a7763a6390c7cf2010ee86967977f79274db57bf7",
+      "hash": "sha256:9af814dab51507db14f87ea3cc4d74d67bc4462c836886879ed70f8740f5e8e1",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:222f8a1600658d4fe71c9c8c7083d6234a26360f53fd81e22f562ddc7ccb0472",
+        "lodHash": "sha256:cff77ae26ccfcbf19e8c54c1b94c64ad51de31e1753e5bcfaca82779b26e75f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 139772,
+        "triangles": 139852,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1414,8 +1597,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1431,17 +1622,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:703074b35ce69bdeb2166bb129dd5a36fdee55065b6256136f53feaecb836a4a",
+      "hash": "sha256:45718b1eeed8b13508882ac1f1d0eb402fd9222b34dce8fe579ee46a55066227",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:ac79b1ccb2da9217a8b44c52e1aa41fcbdc0e205fc82a1996c33fa6e9219aa7a",
+        "lodHash": "sha256:1c3d04b0a1936e9e05e1b79215f5e336395e0f55d61ae3a6471e9271d3aefc00",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 151826,
+        "triangles": 151956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1472,8 +1663,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,
@@ -1489,17 +1688,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f6039e853711c4f5c13e7d255aad5232a106ee73a39c2eb37b6d291fb5e4e50d",
+      "hash": "sha256:49c6aa94105a0692cf8202581781788d071fa86b77515edbfe8598dbdd4d2ab4",
       "state": {
         "assetId": "molen.worldgen.structure.budapest_nyugati_railway_station",
         "runtimeHash": "sha256:84072ec411b86821095a614946589060fa8b95ca38d8539e87b6f3ebade3d1fc",
-        "lodHash": "sha256:0381de40dcd103c2db6cacc6c6648f90c1b59a7e958dc438956ad83577f6a803",
+        "lodHash": "sha256:22e406baef7844dd77804f82679c193c0d2694564a8c512ea1f340c6135dc65e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 199414,
+        "triangles": 199956,
         "groundY": -8.954286333333329,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2m/budapest_nyugati_railway_station/terrain-review.terrain.json",
@@ -1530,8 +1729,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.7,
+        "reviewCenter": [
+          10.6206,
+          15.25,
+          -22.8101
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 120,
           "outlines": 17,

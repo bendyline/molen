@@ -2,6 +2,7 @@
 import earcut from 'earcut';
 import { beam, beamPath, loft, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { block, color, ringTower } from './las-vegas-geometry.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad, tube } from './structure-mesh.mjs';
 
 const west = -Math.PI / 2;
@@ -1846,7 +1847,7 @@ export const centerModels = [
       'Standard World Explorer surface grading over retained original effective zoom-14 elevation.',
     limitations:
       'Medium-fi exterior. The support and platform dimensions approximate the above-grade structure within its mapped surroundings.',
-    build: highRoller,
+    build: layered(highRoller),
   },
   {
     id: 'harrahs_las_vegas',

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.nijo_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.nijo_castle",
-    "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845"
+    "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31"
   },
-  "sourceHash": "sha256:ea3e10d3f0c97c4b3b8106eb8c1574dea15a2834e0a7daa40a5eed37d49eb77e",
-  "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e6e74b8f3938522b48d87fb7941a4dbd6c76e148c7a31769d896c5e5a0aaf193",
+  "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
-      "bytes": 86396,
-      "gzipBytes": 28172,
-      "triangles": 994,
-      "cpuBytes": 80128,
-      "gpuBytes": 80128,
+      "hash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
+      "bytes": 86864,
+      "gzipBytes": 28449,
+      "triangles": 1000,
+      "cpuBytes": 80596,
+      "gpuBytes": 80596,
       "errorMeters": 5.75,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
-      "bytes": 269352,
-      "gzipBytes": 87822,
-      "triangles": 3098,
-      "cpuBytes": 263032,
-      "gpuBytes": 263032,
+      "hash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
+      "bytes": 351588,
+      "gzipBytes": 109718,
+      "triangles": 4000,
+      "cpuBytes": 345264,
+      "gpuBytes": 345264,
       "errorMeters": 1.63,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5d80ae43483ba4327ac76fca41f29843d332515fcb29d3e08b3677aca7b88124",
-      "bytes": 1122864,
-      "gzipBytes": 301354,
-      "triangles": 13622,
-      "cpuBytes": 1115332,
-      "gpuBytes": 1115332,
+      "hash": "sha256:f902c58082a48de604cd272462a6f295352b981a2619fed2502016c00d0f1ada",
+      "bytes": 1329096,
+      "gzipBytes": 369070,
+      "triangles": 16000,
+      "cpuBytes": 1321552,
+      "gpuBytes": 1321552,
       "errorMeters": 0.42,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
-      "bytes": 3863028,
-      "gzipBytes": 864755,
-      "triangles": 45330,
-      "cpuBytes": 3855476,
-      "gpuBytes": 3855476,
+      "hash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
+      "bytes": 4373952,
+      "gzipBytes": 1030034,
+      "triangles": 50987,
+      "cpuBytes": 4366380,
+      "gpuBytes": 4366380,
       "errorMeters": 0.096,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:11195e3a2b4c38d84c1cdc78e6f42b6d3bcaf3aa1a49f78e6bd0b0f696a8c3e5",
+      "hash": "sha256:bee66f7bf4c9176acfc3eb42ba284927b0517312eb16453fe6080ba7295410f5",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -165,7 +172,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -184,17 +191,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b107f5ab24f192624541936daefa091be74903fcbec2cb16f7bd1059e29d1143",
+      "hash": "sha256:700b487eea4f156d845ee814c7765660d74876905f3b3f1ace93e652b39bd752",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -241,7 +248,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -260,17 +267,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:567cc92845340479dad09f6b77e8e5b32479492a64979bc34d9123c4c485b9c6",
+      "hash": "sha256:e1a3fc75fcff32767ab4211f365bbcc0d4def158828f627ae1aaa1bcecaca0aa",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -317,7 +324,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -336,17 +343,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8eb995686c377488ade918d2327fb02e0b144bc5f5580a91340aebe0002c32b",
+      "hash": "sha256:29f1ec3af6fd1e658a14503acfd8c78035addf66921c9e7a0c15f6a5efc8baf1",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -393,7 +400,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -412,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9653c1e31094b3364db8e2e4b3fdadd22e06d53c998303bbb54ded570ae711c8",
+      "hash": "sha256:674523820866834758e605062707b2770a77c553c2f5c307433845276f509334",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20267,
+        "triangles": 23104,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -469,7 +476,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -488,17 +495,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c23291028baf0f3c40313454a50a155104a4f44ccdf30bfe091f7512ba3c3d86",
+      "hash": "sha256:9ee60462711ef885bf09169dba2124ec036730da67cf84801b593c23f53438e5",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20267,
+        "triangles": 23104,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -545,7 +552,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -564,17 +571,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:044af6be90b00d7b0dfb0e2743ebcb411c63b28f134cc94e0193b6443f777532",
+      "hash": "sha256:9f3f9f884de2d204e58e160a0b183efbfb74b64e853afd013a6bad2291adaceb",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20267,
+        "triangles": 23104,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -621,7 +628,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -640,17 +647,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4ad06b117c92bda82c8c76340846aa0b165a825696f290553cb6c51f0fa0afbb",
+      "hash": "sha256:80ca17830dd26ed6aa6f9b9aa718830f0ffa0d0323ec5d61d639f9c1fe8d041e",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20267,
+        "triangles": 23104,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -697,7 +704,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -716,17 +723,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:83a56b9abb35f9ac59bc1223e43d269b5508a320fac65d5f698ad6cd51f89016",
+      "hash": "sha256:e203dea00f742693663a25c59998c0bea230a907ee8f944e06945a40609cbb14",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 18183,
+        "triangles": 20144,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -773,7 +780,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -792,17 +799,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:62efd4b9263708ea3fe17bf767d6f2948c0419784118f8368bd182f13bd7257f",
+      "hash": "sha256:0a3f2202f7aa4af21d5a02ca9e111649998c14f075321d03dd872581f0247320",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 18183,
+        "triangles": 20144,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -849,7 +856,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -868,17 +875,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b1e62c7b7139498885b918a601038db26cda7b7f86510f84273a8512a4cfe218",
+      "hash": "sha256:1e99253bbacd904bb72906e3a4ed03f9968369edfafe87788b33f1e413a8aa28",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 18183,
+        "triangles": 20144,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -925,7 +932,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -944,17 +951,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ed43b5619f37dc29f7fb1752ca897621e6eea0d95096ad202e3b894222bb3587",
+      "hash": "sha256:f3d29b3abd94b8fc432237e3bd309285dba3dcdf8d48483f7de86ab422fe12e4",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 18183,
+        "triangles": 20144,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1001,7 +1008,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1020,17 +1027,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0dc2554eda4351e5dd1ecfa61d111a3781b8d1a11dce448327da83ef7c47e425",
+      "hash": "sha256:0e662d82477b315431644017f72a7a2e6c6588ffcb2461bdc4d03abfd5704cf4",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 11943,
+        "triangles": 13904,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1077,7 +1084,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1096,17 +1103,17 @@
     },
     {
       "path": "medium-fi/kara-mon-open-gilded-passage.png",
-      "hash": "sha256:da2d9d22086c4b90352959b05179ac138d451a904a198a6ea133b4bcf31acf1f",
+      "hash": "sha256:aff36715d847d67a72cd1df5addfec74d4de1be5465562cf54704e589c7aed96",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 62519,
+        "triangles": 70131,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1153,7 +1160,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1172,17 +1179,17 @@
     },
     {
       "path": "medium-fi/ninomaru-staggered-roof-ranges.png",
-      "hash": "sha256:dec1e27d42d1fc0967e4d0f5436b4c6effb4e9c8a0751dd98080e2c6e80bf28a",
+      "hash": "sha256:dc0b8565dd2006bb42385c5d2a0314b9e2195a513ff932ffebf63daa252afdc6",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1229,7 +1236,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1248,17 +1255,17 @@
     },
     {
       "path": "medium-fi/honmaru-east-gate-and-bridge.png",
-      "hash": "sha256:b102ca73c1b7651d77d9ff4d4fd8050fdfd1a644e0f1ed7240932331f8a2febc",
+      "hash": "sha256:6b87b471317f88d830e42476c111461a7ef1bdf3f72ccf44ac39a1349daa84ca",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1305,7 +1312,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1324,17 +1331,17 @@
     },
     {
       "path": "medium-fi/surviving-donjon-base-and-moat.png",
-      "hash": "sha256:6a4ca6d1a34aaf1f4e70a776ef669332be3697a8d89b99ea83329557fb57b5d6",
+      "hash": "sha256:28c8ca2ea8a9fa9bd5339e0c132401a9dd8bec743a360018945ace72b149cf9f",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1381,7 +1388,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1400,17 +1407,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:43692b66e23bcc1a8a1c3241608e57f0c8d9d3de78d85f2412a9c9c6743591c5",
+      "hash": "sha256:0e49292f4cf52040f5b0b05d2735bffabc41cc34237fa4f3625266e4e8754fc3",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:189c5bc86a78e4f472d07c33d253c2fcb0bcd0fdaa24ea60a7a7d111597e0062",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:af523b7ffc3f662fb2e18d1696bab96536a7f205eb42501567c717135661a500",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18179,
+        "triangles": 20140,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1457,7 +1464,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c23291028baf0f3c40313454a50a155104a4f44ccdf30bfe091f7512ba3c3d86",
+      "hash": "sha256:9ee60462711ef885bf09169dba2124ec036730da67cf84801b593c23f53438e5",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:c28ccca297db7bb03e2873888839e4c5436571ae284be65e8e6de046a813eb95",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:52fe077042885b0c42253b7024779670834ffbb00e48420bd96f5dba7536048d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20267,
+        "triangles": 23104,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1533,7 +1540,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1552,17 +1559,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ba990ceee0b95e4afc31ef5204f0440b46835dc34be4f52f71cdec2bc8c95648",
+      "hash": "sha256:0f112369af7a4d5759df1c0ea98cbd62e1b52aaf8b3efa301b4d823ea82f08da",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5d80ae43483ba4327ac76fca41f29843d332515fcb29d3e08b3677aca7b88124",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:f902c58082a48de604cd272462a6f295352b981a2619fed2502016c00d0f1ada",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 30719,
+        "triangles": 35016,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1609,7 +1616,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",
@@ -1628,17 +1635,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a2d330eac75d1eb02c8480bdc0d68082e9a16d3b10290f911425d1d2426a6110",
+      "hash": "sha256:21466f91d524ebcbb42c17a124a5e9a7cffae2ecfd30d11e90fccda49baff852",
       "state": {
         "assetId": "molen.worldgen.structure.nijo_castle",
-        "runtimeHash": "sha256:d80ca2ef7958f317829e90918f23e6982f1fc92116b96ce1da308c9fbd1a9845",
-        "lodHash": "sha256:5f06b3f1e1f4d06b06fe918c9dd86479b01759cc66fedab4013481a4e3793f7d",
+        "runtimeHash": "sha256:428ba8f1cac5699c16c5f7fc14a49a33ab1c5349ed8ad99e01ac947615fecc31",
+        "lodHash": "sha256:e392b37b93673a2ed754e095080ff184059cca74721148e15bce82187f366bc4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 62387,
+        "triangles": 69931,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn0/nijo_castle/terrain-review.terrain.json",
@@ -1685,7 +1692,7 @@
           "holes": 1,
           "triangles": 70,
           "shorelineCutouts": true,
-          "bankTriangles": 1246
+          "bankTriangles": 3312
         },
         "cameraYaw": 0,
         "reflections": "none",

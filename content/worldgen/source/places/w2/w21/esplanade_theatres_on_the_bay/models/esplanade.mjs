@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   podium: { slot: 'wall', graph: 'stone_granite', metallic: 0, roughness: 0.87 },
@@ -135,11 +136,15 @@ function build(out, detail) {
   dome(out, { cx: 50.2, z: -38.46, width: 44.6, depth: 36.4, rise: 27.6, slope: -0.3 }, detail);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { sides: 12, rings: 5, shades: 1, fin: 2.02, panes: 0 });
-export const buildDistrict = (out) =>
-  build(out, { sides: 24, rings: 8, shades: 2, fin: 1.62, panes: 10 });
-export const buildStreet = (out) =>
-  build(out, { sides: 42, rings: 11, shades: 3, fin: 1.37, panes: 19 });
-export const buildCloseup = (out) =>
-  build(out, { sides: 70, rings: 18, shades: 3, fin: 1.08, panes: 28 });
+export const buildSkyline = layered((out) =>
+  build(out, { sides: 12, rings: 5, shades: 1, fin: 2.02, panes: 0 }),
+);
+export const buildDistrict = layered((out) =>
+  build(out, { sides: 24, rings: 8, shades: 2, fin: 1.62, panes: 10 }),
+);
+export const buildStreet = layered((out) =>
+  build(out, { sides: 42, rings: 11, shades: 3, fin: 1.37, panes: 19 }),
+);
+export const buildCloseup = layered((out) =>
+  build(out, { sides: 70, rings: 18, shades: 3, fin: 1.08, panes: 28 }),
+);

@@ -6,6 +6,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import plan from '../shelter-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lime: surface('wall', 'plaster_lime', 0.91),
@@ -1134,8 +1135,8 @@ function build(out, level) {
   clock(out, level);
   campanile(out, level);
 }
-export const buildSkyline = (out) => distant(out, 0);
-export const buildDistrict = (out) => distant(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => distant(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => distant(out, 1), { grade: -4 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -4 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -4 });
 export const buildMaster = buildCloseup;

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.wawel_castle",
-  "sourceHash": "sha256:d64a83cf5b14811c835793ad8808a37da26f2bf1eb7bab825c69d038262c075f",
-  "runtimeHash": "sha256:8bb6c1691d436e212cf4d3e870143672e8235c1e1e4e505e174a55c2371aa3d0",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.wawel_castle",
+    "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f"
+  },
+  "sourceHash": "sha256:eb6479775abc2ac3574015e5fe6dd4ab41c1aea7f3962d17d3eb9ec18370d124",
+  "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 8272,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:40f4ed1b6f8ed45c05630ea7b3fb4b139835e080a2dc26c49b39cebdb1b89097",
-      "bytes": 105532,
-      "gzipBytes": 21674,
-      "triangles": 984,
-      "cpuBytes": 104112,
-      "gpuBytes": 104112,
+      "hash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
+      "bytes": 107140,
+      "gzipBytes": 22023,
+      "triangles": 1000,
+      "cpuBytes": 105720,
+      "gpuBytes": 105720,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:55915b3740842ea96658bcfca252357af7b0134181f6a95812610419611cd582",
-      "bytes": 365528,
-      "gzipBytes": 102631,
-      "triangles": 3935,
-      "cpuBytes": 357012,
-      "gpuBytes": 357012,
+      "hash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
+      "bytes": 378344,
+      "gzipBytes": 110458,
+      "triangles": 4000,
+      "cpuBytes": 369824,
+      "gpuBytes": 369824,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9d11a8e0b0ce9b2a45aa47e6c1619b429f3de97a577cb25f78b8ed3f4b26acd6",
-      "bytes": 1252740,
-      "gzipBytes": 314834,
-      "triangles": 14551,
-      "cpuBytes": 1244172,
-      "gpuBytes": 1244172,
+      "hash": "sha256:c6615d1b94b447569dcb05fc5e8d84ede091a9791f04d7efa5510ced59dc38df",
+      "bytes": 1392808,
+      "gzipBytes": 358411,
+      "triangles": 16000,
+      "cpuBytes": 1384232,
+      "gpuBytes": 1384232,
       "errorMeters": 0.3,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ae1f83c747a4c10be96904ec5980f057a21372d36761b3aa757790dd1647ef85",
-      "bytes": 1906664,
-      "gzipBytes": 465479,
-      "triangles": 23061,
-      "cpuBytes": 1898088,
-      "gpuBytes": 1898088,
+      "hash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
+      "bytes": 2334684,
+      "gzipBytes": 582804,
+      "triangles": 27453,
+      "cpuBytes": 2326096,
+      "gpuBytes": 2326096,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9abebefd46cce45cf3a42407ad4b5cbe8291b975d08e6960ea2cf4e170ae86c2",
+      "hash": "sha256:f9f1cd3997961937df66bdea2bf7b3cee554fe51f2bee4f245ec6d0dfba77b19",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -124,19 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a4d44df4f0a30818613783e2e7207babbebf466f9091eface9f4d659954253c8",
+      "hash": "sha256:2c43766c595a1465bcc864285e35fa4bee09f6e8871b62e1c756eb7bd75fa5e7",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -163,19 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8bb9b8da02360ed621d8f652f9041adefefe3f90a7a15cd1894fc67b61d1221a",
+      "hash": "sha256:90e4be4db1e5346e56737ffa6e6a3849a68e4a24c9aa99fe082760370a4bc312",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -202,19 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:428e7a2f4f511dd067a92e89106a2cf66cfcc86a7f44a8cc5f97d20925235bfa",
+      "hash": "sha256:451b5d2176775decf977c108d30a9230583d8a57b9eeace0cf62bf0790d5c01f",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -241,19 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5fca040f5e89be1bfd5340f8b150a94fb859a388b5ee1594b188fffded3fbfb6",
+      "hash": "sha256:a6288978e7179c29019bf7b12af47ac2b3faafe20913b3c5f998e0459a7c0d77",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -280,19 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1b30b26b010afcdc349172db3825fc0c54a64b9e2c8e4cb05433be858fdc758f",
+      "hash": "sha256:75687004c8c9808663ca467da6296655af0327c48719bf7fe1e569d94586659d",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -319,19 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4120002acd853a80675e78eb302454369f3807fca6e2f4cce88cfed6c905603f",
+      "hash": "sha256:a70be14ed1c2be5507bcb16760b55c8583f091889c0e74bac246aae635365c01",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -358,19 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:889d3dd7386cb51de9b95acb2dd6a50eb051e3b1d7d7b5a85411433318b5da19",
+      "hash": "sha256:43f4693c061c8af6166573d0cb6004f8fccce87c9e8d430a2e59c7a4e53d0c4d",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -397,19 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6bbff4cf8678e0afb5501d17ed3363b0623dbd4f232c1ddb26d475c3a925aa6a",
+      "hash": "sha256:8ef50516c5e7e423105119e9afaf8a1f6e85562619be55a2a804db72c90655df",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -436,19 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5702164e92858d8fe8142dc64ff1d6b9ac63e01b26f586a11ad4ab552776db62",
+      "hash": "sha256:00388f4ddd8f6f937101584442b1494178f857c20659f10a57d2bc04d16cfef8",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -475,19 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:307d3bdc7092e440e8b4caaba90a737f3f640b1148b1b9bf4f28a2a26ab37579",
+      "hash": "sha256:1f2f5c3e369a1ef9c2d97ee755a644528fdb308d124c91f3e8c566d0bb83e907",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -514,19 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9f4db33922817c00845cb03a191df1be8511eac55fef5baf85c13a61f1eec4d3",
+      "hash": "sha256:6142a740874a63d6d47bf6a81a1c6fc1e921f28d31d413e4dcaa0a8b6ae29691",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -553,19 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e5683e3adba64424ad605fd04fddf3872fb32e7c7285d1a13c03f45f3e5e9326",
+      "hash": "sha256:882f8421cebdc86f1954af71c36a6907a94c3c9419473b66878027543eee890a",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53466,
+        "triangles": 53482,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-galleries.png",
-      "hash": "sha256:a82bfc0e4961446578c2fd178bb9682f7549f3b9aed8fc9311ed744c365c6023",
+      "hash": "sha256:7f77f727dab1f2dd253e8e7d9d4c37ade231e9b2ec87f1ca5b7a3481dbdb7217",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/court-plan.png",
-      "hash": "sha256:6499887ea2598d0ca83c2d28ad634dbeb01b69d5cabf86573aa75f0a1a2e61fb",
+      "hash": "sha256:52773245cf45cac00feb3c74c763ce3bdba5435bd11e8f37c5f5bb26d617defb",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-copper-helms.png",
-      "hash": "sha256:7738b492c1fd65fb8cd4a63a2168439df5258b697b7d4e04696c3c45b1a471ae",
+      "hash": "sha256:ee1b9ee7449ebe435cd3f529b77894533b616c3a59950914dc658c4e1727ffd4",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/senator-and-south-wall.png",
-      "hash": "sha256:686cc470dfdf9842ee952db38d8d4788f7de6d9e6b9328dc8edc674771ebc37e",
+      "hash": "sha256:0881c040b3a266353a29791787ef0366d90c1b515b815b97fecab9bef9fbfad4",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/berrecci-entry.png",
-      "hash": "sha256:18880a7b4297d44fb0858af3dcc1ec7474c2678421a812682e4c89b188b587bb",
+      "hash": "sha256:d13b3fbd5209d8cf310b1d23257bae8a80c33d35d0eceb78215e9669df025756",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-pavilion.png",
-      "hash": "sha256:ba4d63d3a525fc6f7f254e0d04797e68e305f70fba8c67a9260e0567b8bebb79",
+      "hash": "sha256:18bab2392c788b6375c4cdf31e71bfdf527299c4dc11e7bc6b68afdb3d32ad7d",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wawel-skyline.png",
-      "hash": "sha256:27324368934b1d7e3b0bbafb42bc85922312ebbd5e9a8bbd3bcef8f685bb5a11",
+      "hash": "sha256:acc03ba1d8902eddd009dfff3eefcb679c86be26f76b4c42cf191cbb2c8752b6",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wawel-district.png",
-      "hash": "sha256:e0d0edc7f274cf1b9ad24400c0a5a8030886ac59052de1da2557bcb42c5c9625",
+      "hash": "sha256:374c69a1c662b612409d3199dd1e27a790faa2df9998e58416665c283935d618",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wawel-street.png",
-      "hash": "sha256:4efa4bc1d0a228aa90614edfb4d78d36770220ac8d3ceda7b19a0683bd857418",
+      "hash": "sha256:033c863102044751de74d0267804b25e2e89736de417a3cae7b6b3d993232385",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:c6615d1b94b447569dcb05fc5e8d84ede091a9791f04d7efa5510ced59dc38df",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 75305,
+        "triangles": 76754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-wawel-closeup.png",
-      "hash": "sha256:e57f4c555d960ac53a8642c4befce49315db65bbf0f6a65363be8880f5ea71b5",
+      "hash": "sha256:13e61c68b784f09461b47f94c38843da87ba67734d13967116464d7bf06b4217",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -982,19 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ec3416cd9a6783af9fcfb1f524a0ea41d5cc619884a5e750e404727dc0e14dba",
+      "hash": "sha256:4acc56d3640f11944caeb25a5cd7a0a58e0f9f60c596589738edec74dc001267",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:31ddd8afe35365290a648be24ee93be1d9cc11451306d322925ee2cabfc95457",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 61738,
+        "triangles": 61754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -1021,19 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1b30b26b010afcdc349172db3825fc0c54a64b9e2c8e4cb05433be858fdc758f",
+      "hash": "sha256:75687004c8c9808663ca467da6296655af0327c48719bf7fe1e569d94586659d",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:03ccec9c92d2fb2e93e41b69ced4b50ba30378a01aca422005f7342b1f0d9703",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 64689,
+        "triangles": 64754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -1060,19 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f32b9560b887c0783bb6a4de2c744bc72207799b5f71c7329efd5730264f962f",
+      "hash": "sha256:6e0e2c562369b3f138f3ae5f1a6d6a31f0838c8c58c7dcf05b5f7abedb6563ab",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:c6615d1b94b447569dcb05fc5e8d84ede091a9791f04d7efa5510ced59dc38df",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 75305,
+        "triangles": 76754,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -1099,19 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9c9d98d67c8818b68cae78fba394e1092c10ddea5fc34385c5aac686ee5a2471",
+      "hash": "sha256:0cfa56de0ece52be4d52dc5e9733d5ea254a39f68aa10e525a9f57599c46100d",
       "state": {
+        "assetId": "molen.worldgen.structure.wawel_castle",
+        "runtimeHash": "sha256:b73a9ba3a92719127fda8efa4c56e76d25bd2781cc6f140f16a92236aa557c9f",
+        "lodHash": "sha256:6e63f0b6adc0c1ba6cc7f168a49facab82e77d4e570dad3009f52bc53b619fa4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 83815,
+        "triangles": 88207,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2y/wawel_castle/terrain-review.terrain.json",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.german_fachwerk",
         "contextScale": 3.3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.573,
+          14.1365,
+          -1.4249
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

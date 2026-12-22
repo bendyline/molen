@@ -16,4 +16,4 @@ Original terrain stays unchanged; door thresholds and foundation elevations are 
 
 No reference imagery was used. The archive candidate is excluded because its applicable rights are unresolved, and the other candidate does not depict this property.
 
-Build: `node content/worldgen/source/places/rh/rhu/normanton_gaol/models/generate-normanton-gaol.mjs`. Add `--check` to verify exact regeneration. 2036 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/rh/rhu/normanton_gaol/models/generate-normanton-gaol.mjs`. Add `--check` to verify exact regeneration. 2528 triangles; 8 materials; no embedded photographs.

@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.96 },
@@ -477,7 +478,7 @@ function stairs(out, detail) {
     );
   }
 }
-function skyline(out) {
+const skyline = outward(function skyline(out) {
   const mesh = rotate(out);
   for (const side of ['east', 'west']) {
     const height = isWest(side) ? eaveWest : eaveEast;
@@ -496,7 +497,7 @@ function skyline(out) {
   foundations(mesh, 0);
   entry(mesh, 0);
   stairs(mesh, 0);
-}
+}, { grade: -2, maxTriangles: 1000 });
 function build(out, detail) {
   const mesh = rotate(out);
   shellWalls(mesh, detail);
@@ -506,7 +507,7 @@ function build(out, detail) {
   stairs(mesh, detail);
 }
 export const buildSkyline = skyline;
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

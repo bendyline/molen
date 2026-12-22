@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -353,9 +354,18 @@ function build(o, _f, d = 3) {
   rail(o, d);
   for (const path of plan.sidePaths) canopy(o, path, d);
 }
-export const friendshipBridgeBrazilParaguaySkyline = (o, f) => build(o, f, 0);
-export const friendshipBridgeBrazilParaguayDistrict = (o, f) => build(o, f, 1);
-export const friendshipBridgeBrazilParaguayStreet = (o, f) => build(o, f, 2);
+export const friendshipBridgeBrazilParaguaySkyline = outward((o, f) => build(o, f, 0), {
+  grade: -53,
+  maxTriangles: 1000,
+});
+export const friendshipBridgeBrazilParaguayDistrict = outward((o, f) => build(o, f, 1), {
+  grade: -53,
+  maxTriangles: 4000,
+});
+export const friendshipBridgeBrazilParaguayStreet = outward((o, f) => build(o, f, 2), {
+  grade: -53,
+  maxTriangles: 16000,
+});
 export const friendshipBridgeBrazilParaguayModel = {
   id: 'friendship_bridge_brazil_paraguay',
   key: 'friendship_bridge_brazil_paraguay',
@@ -364,7 +374,7 @@ export const friendshipBridgeBrazilParaguayModel = {
   title: 'Friendship Bridge (Brazil–Paraguay)',
   category: 'bridge',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -53 }),
   surfaces,
   brief:
     'Whole original Friendship Bridge: both complete native national halves/full554.1388mroute,13.5mdeck/9.5mconcrete road/raised walks, single fixed three-cell box-arch exterior on circular spandrel columns, massive intrinsic springing bases and approach supports, two-course concrete rail from cleared QuallaCC0detail, native three covered side-path halves and one open half, representative curved metal pedestrian covers/open security grids. Primary owner/engineering dimensions and native whole geography; box/support/canopy fine profiles and ground contact are estimates. No newer Integration Bridge/river/city/border posts/traffic/painted lettering.',

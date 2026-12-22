@@ -14,4 +14,4 @@ The native survey establishes the building envelope and yard. Roof pitch and div
 
 The bell frame follows the 1947 description. Its present form and exact garden position are uncertain. Interior spring, paintings, fixtures and sculptures are outside the modeled exterior.
 
-Build: `node content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/models/generate-church-of-st-mary-of-blachernae.mjs`. Add `--check` to verify exact regeneration. 3432 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/church_of_st_mary_of_blachernae/models/generate-church-of-st-mary-of-blachernae.mjs`. Add `--check` to verify exact regeneration. 4122 triangles; 8 materials; no embedded photographs.

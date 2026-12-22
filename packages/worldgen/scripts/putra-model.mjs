@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -746,10 +747,18 @@ function build(target, d) {
   }
   minaret(face, d);
 }
-export const buildPutraSkyline = (o) => build(o, 0),
-  buildPutraDistrict = (o) => build(o, 1),
-  buildPutraStreet = (o) => build(o, 2),
-  buildPutraCloseup = (o) => build(o, 3);
+export const buildPutraSkyline = outward((o) => build(o, 0), {
+    ground: ['paving'],
+    grade: -13,
+    maxTriangles: 1000,
+  }),
+  buildPutraDistrict = outward((o) => build(o, 1), {
+    ground: ['paving'],
+    grade: -13,
+    maxTriangles: 4000,
+  }),
+  buildPutraStreet = outward((o) => build(o, 2), { ground: ['paving'], grade: -13 }),
+  buildPutraCloseup = outward((o) => build(o, 3), { ground: ['paving'], grade: -13 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const putraStudy = {
   id: 'putra_mosque',
@@ -760,7 +769,7 @@ export const putraStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { ground: ['paving'], grade: -13 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

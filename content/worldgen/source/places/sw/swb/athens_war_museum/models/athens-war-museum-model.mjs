@@ -18,6 +18,7 @@ import {
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const C = palette({
   clad: 'b5aa9e',
@@ -310,7 +311,7 @@ const museum = pavilion(
       },
     ],
   },
-  draw,
+  outward(draw, { grade: -2 }),
 );
 export const { skyline, district, street, closeup } = museum;
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));

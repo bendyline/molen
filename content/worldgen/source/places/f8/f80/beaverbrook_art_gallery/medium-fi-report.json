@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-    "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702"
+    "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e"
   },
-  "sourceHash": "sha256:cf1ef2160f74e149eafd2827a1ced71f3233d5b315425d61886882407d70df89",
-  "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:038395e01697c790b904c7195eb8c2793ea875d0166bf4d2ab79c50ce11236e2",
+  "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
-      "bytes": 64540,
-      "gzipBytes": 16112,
-      "triangles": 733,
-      "cpuBytes": 57104,
-      "gpuBytes": 57104,
+      "hash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
+      "bytes": 85448,
+      "gzipBytes": 20840,
+      "triangles": 1000,
+      "cpuBytes": 78004,
+      "gpuBytes": 78004,
       "errorMeters": 0.93,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
-      "bytes": 145012,
-      "gzipBytes": 36354,
-      "triangles": 1731,
-      "cpuBytes": 137540,
-      "gpuBytes": 137540,
+      "hash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
+      "bytes": 191824,
+      "gzipBytes": 46258,
+      "triangles": 2296,
+      "cpuBytes": 184348,
+      "gpuBytes": 184348,
       "errorMeters": 0.52,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d2d0e0c8e9663c1b8c42cd0ca80368529add93274777a87cf97f34b027ed16ec",
-      "bytes": 237176,
-      "gzipBytes": 57644,
-      "triangles": 2869,
-      "cpuBytes": 229688,
-      "gpuBytes": 229688,
+      "hash": "sha256:87f1165eacdd5beb533bb5f651961a48d5bc7bb37c59d4bd7a9d2019613675fc",
+      "bytes": 310868,
+      "gzipBytes": 73244,
+      "triangles": 3762,
+      "cpuBytes": 303376,
+      "gpuBytes": 303376,
       "errorMeters": 0.19,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
-      "bytes": 307208,
-      "gzipBytes": 73367,
-      "triangles": 3741,
-      "cpuBytes": 299720,
-      "gpuBytes": 299720,
+      "hash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
+      "bytes": 405368,
+      "gzipBytes": 96725,
+      "triangles": 4920,
+      "cpuBytes": 397876,
+      "gpuBytes": 397876,
       "errorMeters": 0.058,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:faab8304cdf0dd0fc7eb44a592f7b191123d967b4174984f82a2e1af4440b350",
+      "hash": "sha256:d615454fc635519c583514ad098664bac992c3faa6a7db2df245c0dc28647d45",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dc029e3b80c0eec1e5a2f0c66e7430adb01591004258aa312a3fbdebf5077f8f",
+      "hash": "sha256:77e22dc5e8b76ae7e80135c42659b6130e50e0911865ecf9a0e997eb86bac54f",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6f02c620d24125c91f7f16b8bccff0b604cb3f6afeb06b7e96f129ee1bdeecfc",
+      "hash": "sha256:3a7786524ead0194bcd85d0da6ab46d1ecb54a5aad18dbd9eb71bc8069fbac8d",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:001c7d66061ed0c2c69f0335967fd4c59d09fa75b74245f870ade4e95ec3c3c3",
+      "hash": "sha256:773d547fd91f3072ce79b4c6d36274e98103dda92cfabafb55ea5a3633b10817",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cdf76106759f2cfe3ae791312a84043aa6ee79581543badea3ba26845fe89c6e",
+      "hash": "sha256:a60a2b2396a2c6c45289841e3350d8e86f0fdcf552b35cefe9c9f6762edfa38e",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:448a0bf843d5cea3bd163b9200c42c6ea4b75c0ff6013436234bec687f538455",
+      "hash": "sha256:1c256ad0908f762a8b40c061ed10ca98f7f3a523e368902dab8c3de316e74964",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4942d9c5f5f90fb27f7df3404d2b202c402bdc35c53f29700c9e14b368b69f3a",
+      "hash": "sha256:22314eeb85cc333b41485c7ade110f6f5be0b73eef8069b82a500550fc52d0a3",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ce5040d2accf46fb0743ecc189c499d2fa1413df1dcdc5bf0c591c89ce1dbdc4",
+      "hash": "sha256:5b08f1ac10c1fba0a9aecf36a4e0173c8012d80f93f1b3be9edf032a2e82b8da",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7daf02c5ca9cb13d81111e88f1835c4e321315d5df9271946f56d08bf6db279c",
+      "hash": "sha256:b19e4276a40fc44ae1464434382e43d973ebad0532494f5768f9c57b89faa290",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7d3d339956f7c6d862d954e89c9ea65fc113c8f0dda6823578985b585f8b4ae3",
+      "hash": "sha256:84b1a971d4bddfde22b2a6577ce1a412a16d2acfba0045632113003efc9f42ec",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c381b294804ad678f7bfe0ef2ab6b93e7f5a33a304ba6e37e1e670e82a1301e8",
+      "hash": "sha256:832fb5882a3c8d2c5bd8f7978dfa24fc617fbe18be53558429b0a7d7a7dd4a9a",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4f9e28589b905a4138fcecfdc7352b1fc999092c4686b268ec2b28d39fc727d5",
+      "hash": "sha256:9696a2b465053fbe1e2e89860d042a254f053a2e6fe0b553275d21aeaee6c184",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6aa7e85490ce86c9519752199210ea5920a37a87f3cbee9903f7d598070f58be",
+      "hash": "sha256:b7e9cbf7cf8ab2e9d244135d391f93d90bb61c2a04cc5205d992ffa6a6aa771f",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33503,
+        "triangles": 33770,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/queen-street-colonnade.png",
-      "hash": "sha256:6ae4ba33e8ac506ec2e4aeb1742862a6614530c7e021b6172461e0c9e2e92c81",
+      "hash": "sha256:80ffea30f68ca76f8985df25bd42c46aff56e5ed638bce389534f724e6a84364",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42713,
+        "triangles": 43884,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-pavilion-and-sculpture-court.png",
-      "hash": "sha256:ccc6f91d0c283d8b6f803aed3c49185096358cfb01088415edb85cdcb52d2907",
+      "hash": "sha256:b12dd6450d6518126294388a5be23cdd63269945b6eccfcf8b6c722fafd3d726",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/riverside-gallery-wings.png",
-      "hash": "sha256:9e6eaaaa6027af659c069084725e3c02ba1c4ab7f8bfe0d5055351a8b4d2ea9c",
+      "hash": "sha256:29fdb1d1ab254700403de670b754dcc46387ea5d2a94db50f50d7581fbf458c7",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/beaverbrook-skyline.png",
-      "hash": "sha256:ebb1c19963e6297ba18a0f317032fbc78bf406110b104bd0c3a185369277fc8f",
+      "hash": "sha256:b9bed1ad2277431874d3126b1b5b25333a64bd1d94f6b9aadb8a57ee9c3a91f1",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/beaverbrook-district.png",
-      "hash": "sha256:ca68737effb6bf964be38784e78c9a95061dfd122134eaf55abfa914a198de46",
+      "hash": "sha256:33f90b9fb84c253a090b78f53342cbef07694aa99b32b2ac73ebbe2ab2bb96a8",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/beaverbrook-street.png",
-      "hash": "sha256:72604544beb8e62730628fa5cf582022372a53bdddccd782e101eef48b4750b5",
+      "hash": "sha256:e76a65c1c7a15e4334fdeb8f3497943d4609aecb4602c410d64a7c135694e194",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:d2d0e0c8e9663c1b8c42cd0ca80368529add93274777a87cf97f34b027ed16ec",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:87f1165eacdd5beb533bb5f651961a48d5bc7bb37c59d4bd7a9d2019613675fc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41879,
+        "triangles": 42772,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/beaverbrook-closeup.png",
-      "hash": "sha256:b9b3837e0cd60b7f3e68aa83ee315793cb9a895a6588939fddf222a3be26224d",
+      "hash": "sha256:bcdf28715b195f5ceb540c86504ac331e754c29dd3247141c439c653f5c722a0",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:386896f890288e7ed1c365b37d7b56af78420f4578055449920e4f2428b59dd5",
+      "hash": "sha256:313f40610e7b909cb276ecc78f3ca4c2b93dc37056da5254b0f90c579701fd7a",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:0c2dd9a07d9d302c87850d42fcf911b3a499948e24e12c5d7a833cb79989e5c4",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:ba3a7f0c74a94bcb6cfe81f530cac15ff5647e2de2ac5a8f02e8063ed52c9677",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39743,
+        "triangles": 40010,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:448a0bf843d5cea3bd163b9200c42c6ea4b75c0ff6013436234bec687f538455",
+      "hash": "sha256:1c256ad0908f762a8b40c061ed10ca98f7f3a523e368902dab8c3de316e74964",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:7cd8b87c5b6c4b7f5fe2bb250de5765dea7b401ae3e1a9fc6debf53b114213d5",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:f34e2bbe9abc0ed1199a688806bfda08bcf9d02d5b0ce5e5160f1b22c8fcbdeb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40741,
+        "triangles": 41306,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:491bdd1ef85130fc73763ce1cbb2bc0b7b9b73b19373e24118027c4a371aff19",
+      "hash": "sha256:3fddacf59a11728961704d49dcc841de976d7abe5f7c014ed94f4f37e79b3976",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:d2d0e0c8e9663c1b8c42cd0ca80368529add93274777a87cf97f34b027ed16ec",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:87f1165eacdd5beb533bb5f651961a48d5bc7bb37c59d4bd7a9d2019613675fc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41879,
+        "triangles": 42772,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2800fd8438c46548db0c740d0436c488fc77859666f146aafb49e1c82322e8d6",
+      "hash": "sha256:8de8a968b094abc83fe1a50ea5ca782e035ed21637868dc1e1ddc46991017442",
       "state": {
         "assetId": "molen.worldgen.structure.beaverbrook_art_gallery",
-        "runtimeHash": "sha256:464ded1210f95e389868154ee50b86fe1c56ef9bdec00a36e0a001a9832c0702",
-        "lodHash": "sha256:caa722b39dde97513a3ef71cc58b4d6b5575a01d7f7ed74123bfcc1bf31a95cc",
+        "runtimeHash": "sha256:7d6464c708e87f21ff26d19009eccedf2d36b820e2463b7a905b506a1aa52e7e",
+        "lodHash": "sha256:17bbe4dcf82d5c31187a60e5e587554e458f34b1480665ed458fca04fee632b9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42751,
+        "triangles": 43930,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

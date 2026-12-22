@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
-  "sourceHash": "sha256:f60dec979709bc2a381ac7fc2bc164dcb8d87eecadf19ae897ad23b8a1dd6f89",
-  "runtimeHash": "sha256:b041271b85e908912b2b32e2900ce8d143c21546d0a117aefa70619d5a8716a8",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+    "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33"
+  },
+  "sourceHash": "sha256:14f0f3e5fd0e0761fe7afdb91f5719edeae9bcacf2f13f361e37ec05633afeb5",
+  "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f16fba05a1048fcb262972d58e78dda84b4dd1b81c1958d5e489fba44a5cb6a0",
-      "bytes": 65152,
-      "gzipBytes": 11184,
-      "triangles": 630,
-      "cpuBytes": 63720,
-      "gpuBytes": 63720,
+      "hash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
+      "bytes": 66880,
+      "gzipBytes": 11543,
+      "triangles": 648,
+      "cpuBytes": 65448,
+      "gpuBytes": 65448,
       "errorMeters": 0.35,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:47f0c4cbd469c1faa74aeb3082e901f1ca577b6ba986cf7811a557937883462f",
-      "bytes": 169156,
-      "gzipBytes": 48432,
-      "triangles": 1830,
-      "cpuBytes": 164088,
-      "gpuBytes": 164088,
+      "hash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
+      "bytes": 170136,
+      "gzipBytes": 48757,
+      "triangles": 1843,
+      "cpuBytes": 165068,
+      "gpuBytes": 165068,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9454441a824a690b83edf1956cffaeb09babfab66eeb76773020a59e9120031c",
-      "bytes": 323152,
-      "gzipBytes": 90349,
-      "triangles": 3494,
-      "cpuBytes": 318072,
-      "gpuBytes": 318072,
+      "hash": "sha256:2a983ff70697ae4f6364304d6c21540d9a70b403513d14ce853899e6009eeb61",
+      "bytes": 324360,
+      "gzipBytes": 90725,
+      "triangles": 3509,
+      "cpuBytes": 319280,
+      "gpuBytes": 319280,
       "errorMeters": 0.06,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:df1ed8d8aa3f72935fc6a118bc64a04de5419cfe0b89e0e6c90f6c30c32c48f9",
-      "bytes": 503812,
-      "gzipBytes": 141177,
-      "triangles": 5486,
-      "cpuBytes": 498720,
-      "gpuBytes": 498720,
+      "hash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
+      "bytes": 505660,
+      "gzipBytes": 141700,
+      "triangles": 5512,
+      "cpuBytes": 500568,
+      "gpuBytes": 500568,
       "errorMeters": 0.02,
       "drawCalls": 4
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0a0cfe2064dd2a50e9de1bd1637de229e252fed58d16f4233ae4cc9b52ec01c2",
+      "hash": "sha256:44717bfef1d6a82218b4c89c9992658cc1782086ab49d1b2cf757f729888c7de",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5a6a998f8166f8cd9ed0989da40c3bf8991f2ff158f0b0b5d71e09445d5880a8",
+      "hash": "sha256:a9bfad6c6043b545d1219b13fc773d65b84b48950220f29b4192a3a81afb094f",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0fe7ea2a3a86012ee6a0b8144920521dcd08fbbb757f44f44f8242e3ac2b1007",
+      "hash": "sha256:4a885813b0ca2d455392ab04c82829f42d07ba48ae98c07b8ef2ce2cc8f3257f",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:49534efa1be2ac02a8cef68a143510f9aec0f53906dec08635df40ad3492a3a8",
+      "hash": "sha256:23b97101c4783a42a017d755a7547de74329265f3da3c400e412de8fa4247f7a",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:48292bac730e56ed207d31f56458b5b90a8bb640b3f7987d756667909e00b770",
+      "hash": "sha256:16b13849e02327c84b89f7cb8f1ce292b0bfcac9e38eccd50b89bae4798bf66c",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:2bc5112353b6a0767bf44a57e467e784b4b5d459ea6a8a3d6e8e955bad447d5f",
+      "hash": "sha256:88f8f047dde0e32fbba105a9025147eae5b0c0422c0fc1e509d2c81c005bccc2",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8b73ccfce6eba2c3692fbf2dc20ccf32304962bd2e340147195e28d4e8de55ef",
+      "hash": "sha256:0226271ef25b4e2f302b47cc5a3d128d3320aa21249f9abfcce6b177ae1f755d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2a571d1130075cc76412e340b8bb6beed8befbf43f159e49ab9576b92e411727",
+      "hash": "sha256:d3e69e5ebe32f65ea60aa3ca62ca68c752a03dae1933c390f8f7cdd723a413b4",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -404,20 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:720c208ae6f6a4a1a190506d2efb035837f8ae34e3ccbeb374ad8871873ec697",
+      "hash": "sha256:2b4ac2ff7ef9270c3a1f3740ae613dd85991faccc8a31a18bc2d78d97e18ff39",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -444,20 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:70f7ae5a4617da9e2777a9398a7b65bc99eeeff40aada5310bbd2c9cb68fd536",
+      "hash": "sha256:af05cea4fcb9dd6aeaa9bb52924a8d255c0ce77d200a91e2b4682081f4bbba6c",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -484,20 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0602080cd34da49c376164db42862fe40a128824a89696b2b6ddbae97a891a94",
+      "hash": "sha256:cb71de6e8f1651c8471e6dbe9bbc727f5a762fa1920277f015c7e700320a970c",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -524,20 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:90795f937e28ff89870ff6de55753dce8fd026a106e64bb061f1201ca2ed25a1",
+      "hash": "sha256:8381b2e7385d7558a1195508418d592d3f3ee3fd39c0d62c928c01b2135cfcfd",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -564,20 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:31a1e949a2cb367dfd759c5818c33c453a5c1142f411200d85c17cc9d463636e",
+      "hash": "sha256:a3c98717e879447c86821c321c42f0401f9dc8ea6b3fe3914ffa14c100128f74",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 9336,
+        "triangles": 9354,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-colonnade.png",
-      "hash": "sha256:6b58c0b7c6867e488a418c2dc176cc521f106edc1684743bfcc2584ac56ad3d9",
+      "hash": "sha256:49fff4d3c23060dabd7f5a09f8310f82612ccf5bf8648743472fd9318fac31a3",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/corinthian-capitals.png",
-      "hash": "sha256:cf21c9386a332b31a6c6405214c9f543e3f1c7528825fb1c92aa903be0dc9c8d",
+      "hash": "sha256:a17b15ade1b85ef7a8a2c0a0e6b10236897137c00e173c8645319495e193d944",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-cella-and-brick-podium.png",
-      "hash": "sha256:f13acb03ed98920fb3f848c843b9cceed40f6e975e1568235c91c9df011a01c5",
+      "hash": "sha256:46a816f281b1b26107b5ad9186c21b410f288ca34a8154252ec6aa25b0a0f164",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-ruin-plan.png",
-      "hash": "sha256:a6a4c3dd36f9295db20f39eff72ac6938d4aef57a8028c0fc4db4b43e54ce225",
+      "hash": "sha256:fd6ed34b2b864750ef12f15b3806ccf5e08d7e8275ad5aafbc0938d2a47524fc",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-ruin-skyline.png",
-      "hash": "sha256:f2ddd1b1f79dadbc1549fef2858cd7bbbee7b1f13fc06852be54b6735b6929b1",
+      "hash": "sha256:8d887bbb828fb819ae129c0dcf5bb3ace33458b442dbbd7bb3fec9e8c66321f5",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-ruin-district.png",
-      "hash": "sha256:a4da8e0bbaf027031cafa6d885c3c423333753b0ca9e517d309e1755386d0c54",
+      "hash": "sha256:c28d6aa1dd16a76a729900f6384918e6d97bfc3b65ab5bc42d44515b578b9da7",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -844,20 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-ruin-street.png",
-      "hash": "sha256:28a668308a3b1210c6da7c6b932e4b08b5ef5d25364fef6188b3f6315e4c8e06",
+      "hash": "sha256:42d60876529dc482b45dc9496e542996f429de8ebd6df9817a2b33ac14353be7",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:2a983ff70697ae4f6364304d6c21540d9a70b403513d14ce853899e6009eeb61",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17896,
+        "triangles": 17911,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-ruin-closeup.png",
-      "hash": "sha256:bc505ac6b3f20e32112479909ce1cdf542cb2233432f98c7d699c9e85774dbc4",
+      "hash": "sha256:9fb486ba84383bac44929f62935b96870e9a94a5f491674110934a18ac56e460",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c6957c09691f901beb1ea9014323eed462f02de792cc3174d37b1a837fee6cd0",
+      "hash": "sha256:210063b59fda2648cfd3a2d9df09d11641be22edd19b61fb1f1db2fcc2c9f526",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:b5405257fd90b196a6f5cd5ca869cbd5a7336c6e3c6382a325f98da47350be7f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 15032,
+        "triangles": 15050,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2bc5112353b6a0767bf44a57e467e784b4b5d459ea6a8a3d6e8e955bad447d5f",
+      "hash": "sha256:88f8f047dde0e32fbba105a9025147eae5b0c0422c0fc1e509d2c81c005bccc2",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:80559377ad77d85e8ed4006d25b1e398b3f2159223164d979db05b6f3a4e9706",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16232,
+        "triangles": 16245,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -1004,20 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0569c61960398e9165b9553f5e5e2a221c4dba5bbb5b813da6cff9864a5a5df2",
+      "hash": "sha256:7cf2881ab03e744d19436c299cd993ac03bae8b38ca5fda6e9d63922589184e1",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:2a983ff70697ae4f6364304d6c21540d9a70b403513d14ce853899e6009eeb61",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17896,
+        "triangles": 17911,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:db4c03a322f25445a7a1a364b4f765020fa7168350f72e04e525288e0c0ed4eb",
+      "hash": "sha256:7118642385759df8f8dc8ad000981542c4af9ff42d4278db1eb7b2fc7dbe60c1",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_vesta_rome",
+        "runtimeHash": "sha256:4197a426562f2c961c728047315d1aeac651f3fd63b406732adaca3a52767c33",
+        "lodHash": "sha256:468457af8139fd726d3825b9827abf95180b6b34ff48c1b23dcd299e2320809e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19888,
+        "triangles": 19914,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/temple_of_vesta_rome/terrain-review.terrain.json",
@@ -1084,8 +1365,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.8,
+        "reviewCenter": [
+          0.0892,
+          4.964,
+          0.0917
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

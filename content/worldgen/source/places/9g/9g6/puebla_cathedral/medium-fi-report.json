@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.puebla_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.puebla_cathedral",
-    "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d"
+    "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732"
   },
-  "sourceHash": "sha256:1750c5c38cd1f4eca671621449527cd3805c6f13a9eb550a6f5b681f30710179",
-  "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:b18e84b74fd546d2a87c558bfbb91f67f2100308e44de71dafbf404efcd26b43",
+  "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
-      "bytes": 80864,
-      "gzipBytes": 19822,
-      "triangles": 992,
-      "cpuBytes": 73528,
-      "gpuBytes": 73528,
+      "hash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
+      "bytes": 82172,
+      "gzipBytes": 20285,
+      "triangles": 1000,
+      "cpuBytes": 74836,
+      "gpuBytes": 74836,
       "errorMeters": 0.86,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
-      "bytes": 292168,
-      "gzipBytes": 65811,
-      "triangles": 3928,
-      "cpuBytes": 284788,
-      "gpuBytes": 284788,
+      "hash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
+      "bytes": 297964,
+      "gzipBytes": 68317,
+      "triangles": 4000,
+      "cpuBytes": 290584,
+      "gpuBytes": 290584,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:eafd9de6379f172634a9c574f4745a0c5a19a96160cd12e4ec85c70c5397d6f2",
-      "bytes": 700092,
-      "gzipBytes": 156415,
-      "triangles": 9730,
-      "cpuBytes": 692704,
-      "gpuBytes": 692704,
+      "hash": "sha256:227d1e4cfd49e005f1132debaf683b53fb19444ff560398b4adc516fb5ca1bb6",
+      "bytes": 971608,
+      "gzipBytes": 220510,
+      "triangles": 13577,
+      "cpuBytes": 964220,
+      "gpuBytes": 964220,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
-      "bytes": 1084580,
-      "gzipBytes": 233291,
-      "triangles": 15058,
-      "cpuBytes": 1077184,
-      "gpuBytes": 1077184,
+      "hash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
+      "bytes": 1410752,
+      "gzipBytes": 311490,
+      "triangles": 19787,
+      "cpuBytes": 1403348,
+      "gpuBytes": 1403348,
       "errorMeters": 0.034,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:12f1717ce43e0f7a03b0ba78374c56fa0f028ae657b10945a9130f3642c84fb5",
+      "hash": "sha256:5544bc7654819e33a1789002cc550aa4c5a1cb762279fd03ddb81c3b70f46f16",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -116,12 +123,12 @@
         "position": [
           59.38499999999999,
           63.1135,
-          106.32
+          106.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -137,28 +144,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dc92a04fe36de3fa6bb3f2993d8ecdc2c488c1a745cfd42575509a44b736b229",
+      "hash": "sha256:c1adefd6651b84d442b9a3f7430f38b28a9138641d38eebcf6d059363546a085",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -167,12 +174,12 @@
         "position": [
           59.38499999999999,
           63.1135,
-          106.32
+          106.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -188,28 +195,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c742fef71e3d0d466ce7bf45f35535c739a9d99836583ea85fa2b726a11bf105",
+      "hash": "sha256:466b2c06212acb145d64fa5e1a269b9cd6189b9405dfa4804cf39578b37cea0b",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -218,12 +225,12 @@
         "position": [
           59.38499999999999,
           63.1135,
-          106.32
+          106.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -239,28 +246,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:11db47c17a1a1b04cd4fd6bff87fdb91ad57c8c563387eb292e474f3edb1a06a",
+      "hash": "sha256:22ca24a6885de35206ce37b0340d28f48ccde93c5bdac2ce1924d501338c6d58",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -269,12 +276,12 @@
         "position": [
           59.38499999999999,
           63.1135,
-          106.32
+          106.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -290,28 +297,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cf0b5767489c21af8591a1dbf0f2b9a56192ef3c82db9513084cf445ba092baf",
+      "hash": "sha256:1bc025fb52cc2830800b4c6f361a0db2daddf2d12d739d096dbb8fe6b6cae036",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -320,12 +327,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -341,28 +348,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:60fa062bb50d93d6cb14710437bcdd22c0e5cb4b758afb267257d7ea0d5ee81e",
+      "hash": "sha256:d4c9be2dc4b850776afdd2b508ba513eabc6916b0adb5487ac251e7ac9d35ad6",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -371,12 +378,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -392,28 +399,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:733505ef1e0d16b7ff247ad7c3c866408dc01b67b61b72b677c7bb8b2f76d9eb",
+      "hash": "sha256:2bb143b503a013ae1d590d532a0f7c6c3dfc789ebdbac456104aa316ad4765fb",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -422,12 +429,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -443,28 +450,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4c655b7d1de9f18de6d0dcd72d23b40c85f44649004b96853c8e3eae4746e183",
+      "hash": "sha256:09b22ed29e46b4f237b377c682a71a1bfa743ea7708f637488f2332e5a0c4c3d",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -473,12 +480,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -494,28 +501,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3fa82d6b24557ee9bbfa5cd1b70262254e0f99a5fc886779548fd65a8cf1a12f",
+      "hash": "sha256:6d6f6c88df0b1290c214ef728039c0378a65469587bf9b4aa5e7a370881d504c",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -524,12 +531,12 @@
         "position": [
           234.58499999999998,
           151.9135,
-          409.92
+          409.935
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -545,28 +552,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bf860cc7340752f7d85dc2012fad9a44e93180a46e3c67f1e7e2c967ff311fa1",
+      "hash": "sha256:15bc924365eaa8ab25563558c9a9760f89ae7d275e11b4d8d17a91bdf47c342a",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -575,12 +582,12 @@
         "position": [
           234.58499999999998,
           151.9135,
-          409.92
+          409.935
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -596,28 +603,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:65d5d8652eb42280bc3c72978d24fa9127dfd2fa0ea1a337e12a0c3fbd9e43a8",
+      "hash": "sha256:1040aa1683f4786da7773a9ff611096895339400307b37590325b0f973430b64",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -626,12 +633,12 @@
         "position": [
           234.58499999999998,
           151.9135,
-          409.92
+          409.935
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -647,28 +654,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4227b346100ecd537ea8bb53c7e3d517f39aa5221bc8189eb9e9919c8f6872ae",
+      "hash": "sha256:643997c93458dd08e21d54f2a087f12f894006c70c32644b0b0f6008a302840b",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -677,12 +684,12 @@
         "position": [
           234.58499999999998,
           151.9135,
-          409.92
+          409.935
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -698,28 +705,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:43aa43c917a2a0d0833e111b2e9b4b24365486f7f42f1e3d3e58869225302b90",
+      "hash": "sha256:5ee0b03f82ce2446cb44cc864a08f3adf8b6727959e232ff21a7ca443f302cb6",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 27906,
+        "triangles": 27914,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -728,12 +735,12 @@
         "position": [
           234.58499999999998,
           151.9135,
-          409.92
+          409.935
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -749,28 +756,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/atrium-and-towers.png",
-      "hash": "sha256:9923287e8849efac5cdddc3a0d8542d44caf6c21c2c320cbe0046acff498b77d",
+      "hash": "sha256:b4606e28dff26695856e782e05a70a76963e8107c0b4b1101eaae408db4c3499",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -800,28 +807,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-west-portals.png",
-      "hash": "sha256:ccd8e325512ff5a853ca151bfb8f00492caa604d6e0efe36ce52459362877c2a",
+      "hash": "sha256:16f203b6b1400b9b73089dd8a7ce19a186dbe85e50f101e33b94bd0b6873abff",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -851,28 +858,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/glazed-crossing-and-nave.png",
-      "hash": "sha256:b7e205bff95a86c27d9346458c2e9d2aa85de7e99965467ab29e4c2a2376e69b",
+      "hash": "sha256:cea888b3ceda0e232f853b678976a6c8da6fb64d3f9f3f399d523eb3198f2077",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -902,28 +909,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/puebla-cathedral-skyline.png",
-      "hash": "sha256:0ea933510559d0afd86bdb0399955efec04422603144760257bbdc167826f83e",
+      "hash": "sha256:fe1b196112abec5ae184acec5ffce99f5bf296f290586001053e8ecf94b2b2f0",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -953,28 +960,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/puebla-cathedral-district.png",
-      "hash": "sha256:c3d19557786a368387c8fcaaeda85a2415ed726ee664cb42cbff162c981dbd74",
+      "hash": "sha256:d0027cdf3bda6a86253bc170a4299872f6ff38455b6d3fd94e6069a5ee73b936",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1004,28 +1011,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/puebla-cathedral-street.png",
-      "hash": "sha256:8fb2f8224162e2305d0e5f21dd09fd34174428accb8c73d6e3d770c570a3310f",
+      "hash": "sha256:4f1c84ae2eea667152c8fa899c915c5f8431fb05643759af4c62aaecefa6f2a3",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:eafd9de6379f172634a9c574f4745a0c5a19a96160cd12e4ec85c70c5397d6f2",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:227d1e4cfd49e005f1132debaf683b53fb19444ff560398b4adc516fb5ca1bb6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42884,
+        "triangles": 46731,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1055,28 +1062,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/puebla-cathedral-closeup.png",
-      "hash": "sha256:9923287e8849efac5cdddc3a0d8542d44caf6c21c2c320cbe0046acff498b77d",
+      "hash": "sha256:b4606e28dff26695856e782e05a70a76963e8107c0b4b1101eaae408db4c3499",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1106,28 +1113,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3ac9dcf94701ff7940c120acf1c95999396daa289d0dac7e000fbea0bf6335e4",
+      "hash": "sha256:c7949f833647f0d54de28a7f2da25deda11fe351b17d1ba6cf775067eb3f1a40",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:b2bb3b4029de3741a492c07aae5882e7fe35581af60d66dad46c3d4ab55a3491",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:35fb096188bde152b85395fb899cf9ba7d7c0975c0e08f9eb38018d24f2b1daf",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 34146,
+        "triangles": 34154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1136,12 +1143,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1157,28 +1164,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:60fa062bb50d93d6cb14710437bcdd22c0e5cb4b758afb267257d7ea0d5ee81e",
+      "hash": "sha256:d4c9be2dc4b850776afdd2b508ba513eabc6916b0adb5487ac251e7ac9d35ad6",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:9f118d458c00f3e01f8af7fb77a23007f20c54f11f8b9e3c6f3de08bc819cd6b",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:1117401a5567f9164e8d68e6ea23a53408e216f8cb5bb71b1d40335bdc906910",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37082,
+        "triangles": 37154,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1187,12 +1194,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1208,28 +1215,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6e61e387c9e99fb09f6b1f7ef27f69dfd412ec30812d3722f42a86e8127bcb29",
+      "hash": "sha256:54d7e567e6f989f2e0c7dee63460b4d1e48856d6c6da6d6e1d0a461a328dd721",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:eafd9de6379f172634a9c574f4745a0c5a19a96160cd12e4ec85c70c5397d6f2",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:227d1e4cfd49e005f1132debaf683b53fb19444ff560398b4adc516fb5ca1bb6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42884,
+        "triangles": 46731,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1238,12 +1245,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1259,28 +1266,28 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9698bebc616fa2e158b97c67c999fee87278f72544bcc846a8c752b02c5c89c9",
+      "hash": "sha256:682b49b933fb96be76d1e910da102c3a21555e34594fc9d0450b65bd4e830012",
       "state": {
         "assetId": "molen.worldgen.structure.puebla_cathedral",
-        "runtimeHash": "sha256:685eddc01c74f02ae2a75f3d46446d04340dc493ae5502b0d0d20126984c6f2d",
-        "lodHash": "sha256:6f36bbad3955b2cfd16db815fa2bb782e0fbfc65e20833c54697f389f5b8fa27",
+        "runtimeHash": "sha256:5af57e9835eea2580ba6cafef22daaa09298ffce009e18be5cfca5e36f352732",
+        "lodHash": "sha256:075f1123cf84f6048704b28a1b2b8f0254bbba7c90961e539368a249e1f84be5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48212,
+        "triangles": 52941,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/puebla_cathedral/terrain-review.terrain.json",
@@ -1289,12 +1296,12 @@
         "position": [
           118.18499999999999,
           106.31349999999999,
-          208.32
+          208.335
         ],
         "lookAt": [
           1.785,
           45.1135,
-          6.72
+          6.735
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1310,13 +1317,13 @@
         "reviewCenter": [
           1.785,
           31.9135,
-          6.72
+          6.735
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -12,4 +12,4 @@ The independently mapped central crescent, its roof and its supporting granite p
 
 The original walkway level and exact column and plinth profiles are estimates. Sculpture and inscriptions are outside scope.
 
-Build: `node content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/models/generate-hall-of-fame-for-great-americans.mjs`. Add `--check` to verify exact regeneration. 5514 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dr/dr7/hall_of_fame_for_great_americans/models/generate-hall-of-fame-for-great-americans.mjs`. Add `--check` to verify exact regeneration. 7602 triangles; 7 materials; no embedded photographs.

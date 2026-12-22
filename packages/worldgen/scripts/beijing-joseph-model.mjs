@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -886,10 +887,13 @@ function build(out, d) {
     }
   }
 }
-export const buildBeijingJosephSkyline = (o) => build(o, 0),
-  buildBeijingJosephDistrict = (o) => build(o, 1),
-  buildBeijingJosephStreet = (o) => build(o, 2),
-  buildBeijingJosephCloseup = (o) => build(o, 3);
+export const buildBeijingJosephSkyline = outward((o) => build(o, 0), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+  buildBeijingJosephDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildBeijingJosephStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildBeijingJosephCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const beijingJosephStudy = {
   id: 'st_josephs_church_beijing',
@@ -900,7 +904,7 @@ export const beijingJosephStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

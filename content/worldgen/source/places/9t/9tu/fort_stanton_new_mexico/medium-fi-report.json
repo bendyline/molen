@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-    "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1"
+    "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae"
   },
-  "sourceHash": "sha256:113e4ba05d78315a56364869ae328fb692f83db07ccce6e07c25a10107b940c0",
-  "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:b3a290927ad950a0185337750a3a2bc46333e68cde202fbb5e6576d6c6c108c4",
+  "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
-      "bytes": 61364,
-      "gzipBytes": 12786,
-      "triangles": 708,
-      "cpuBytes": 54076,
-      "gpuBytes": 54076,
+      "hash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
+      "bytes": 75104,
+      "gzipBytes": 15490,
+      "triangles": 903,
+      "cpuBytes": 67808,
+      "gpuBytes": 67808,
       "errorMeters": 0.56,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
-      "bytes": 167700,
-      "gzipBytes": 33233,
-      "triangles": 2141,
-      "cpuBytes": 160376,
-      "gpuBytes": 160376,
+      "hash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
+      "bytes": 215580,
+      "gzipBytes": 41617,
+      "triangles": 2806,
+      "cpuBytes": 208248,
+      "gpuBytes": 208248,
       "errorMeters": 0.26,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bca10f335462d9526cfc88bbbf0d1ef783de52fde7767c7ec1ff142817a9de98",
-      "bytes": 327460,
-      "gzipBytes": 64533,
-      "triangles": 4215,
-      "cpuBytes": 320132,
-      "gpuBytes": 320132,
+      "hash": "sha256:31575c4adb30902e70ee82c396f1a3fcfa4e5ee44618dfe890ab6b15c5e8b6e2",
+      "bytes": 401568,
+      "gzipBytes": 78243,
+      "triangles": 5242,
+      "cpuBytes": 394224,
+      "gpuBytes": 394224,
       "errorMeters": 0.105,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
-      "bytes": 358488,
-      "gzipBytes": 70637,
-      "triangles": 4645,
-      "cpuBytes": 351152,
-      "gpuBytes": 351152,
+      "hash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
+      "bytes": 440212,
+      "gzipBytes": 85149,
+      "triangles": 5802,
+      "cpuBytes": 432864,
+      "gpuBytes": 432864,
       "errorMeters": 0.04,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3fc05c8064a6feb6b333d13b4c2cd7aa959a68ae7442626a4457f363399408ba",
+      "hash": "sha256:06800636a9f74d1fb80b1ec2da9efa32c638c55ea2694bb0060964da87880168",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -141,22 +148,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f185767114d0d0c66e5208e85a021486e42aa8c5a8e79036be4e492eada7e126",
+      "hash": "sha256:fe0efc735991b0883a122f429f781614908c6c255efa0358dca4e42138bad87a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -190,22 +197,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bd9a6a4c4fc937eff7a169ff2406321b2560499b5d877d3935fb02d67617c6b6",
+      "hash": "sha256:a1a4507b88df04ed93ee2119c415c0d26956d3b2572b93c13f2d2c8d63be9293",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -239,22 +246,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:798981ed45e669c475c428d3cadc95acd82b41dac8f2bd92d1af80436874c1f7",
+      "hash": "sha256:e28265b6b9cb8709b0529a71593097e6a08e25ccfeaf02865d3275a990c1f95c",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -288,22 +295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c46369229cc0608375107f2d23a7d24a09804737c336f277f54e77d29c01766d",
+      "hash": "sha256:c479660238144dcb2f2b6a373e568c2c263cb152d3ce82c8b682cc03f39d8026",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -337,22 +344,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:412f255bc2b1d79b2a36af1d66e7a1011f6d681657cd86e129089c1f4ceea4fa",
+      "hash": "sha256:20907be5d7c205fa7dd6fcd53efbd3d234e73258bbc5aee36fcdba263ae40103",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -386,22 +393,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bb494f76975ff50b37afa3b6d1178f9f558f4fb40738922138880be3d5e0b90b",
+      "hash": "sha256:0a0c2a729549e8bc02094b2a4b763fe0057116151e51c72a0b0758de56f25e66",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -435,22 +442,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:03cbda401982ab7afb97b2194c17a1d9c6758b16804195dcbcc9a3959723fdb9",
+      "hash": "sha256:5edca2c3a733e8a7c5e4cef5dbdfbcdcc58e5cb76a6cc45475ed3730a0d6ca80",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -484,22 +491,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c368e2a3c318c6ce0586cc5fff281ce4e0c9460605b15aecd66ef2fbea14dd1b",
+      "hash": "sha256:9afc28d0a335a20e672bb96b7253d766b39d436febd79367ccce11977384be8f",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -533,22 +540,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a6b2dd1c0e4ae704952b8f974d4e9501418a332f385a4deadd8d260c82f6476e",
+      "hash": "sha256:f8660a7a4f8757e1813734e081eb727f8099b136c8e2b4e454557e499ad79ea1",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -582,22 +589,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e4eadb90f338de9ef160534c78d31dfee840b8fdb53e848277d4a659c751063a",
+      "hash": "sha256:f838c2e158566c3bc0e5571eb03fbe8ad3313c39f06e9d9f2b1717aa3c2958c0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -631,22 +638,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1adfe37a9ca02bd7c55b656d324a15f58aff663734b0c2a5533b8da316c1dec8",
+      "hash": "sha256:0bb6f838c09abdb54eff98b9c78a1f136f950001a6df8ea450259b318a781613",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -680,22 +687,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4df3f1089bc0af764088d256a431d31a66aabeeebed01b0822934c95e142dce5",
+      "hash": "sha256:553c7cbd3876c4db08f2a60cbc28cb1105989aeeac65a73e05ae3bdab40032a0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33478,
+        "triangles": 33673,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -729,22 +736,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/adjutant-arcade-and-fanlight.png",
-      "hash": "sha256:994293ae6ec4141221dc64bbf435cfc676c9c81a65f3d54a62dac30e5051f9b3",
+      "hash": "sha256:e4c2ab93301b58cd60798fdd74cd7e8807521fc87ddf669cd123ea2e21f22dfb",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -778,22 +785,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/second-guard-house-and-entry-pediment.png",
-      "hash": "sha256:b33248aba870e4a34bea54d76ba13a657eff4d96bd8ee325a17339c267b31dad",
+      "hash": "sha256:1fe3ea38eba5205e181395b1b9431329e408d54dbc1eb487729fbebff0b13b66",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/both-guardhouses-from-parade-ground.png",
-      "hash": "sha256:2109c5554c6ca95458250d5e7c94b18e926e95165d353ac1c0d7be704f9b6d2e",
+      "hash": "sha256:84358a104860fc6da092540ae9aa1276f50d8b3d215669d76784ae78aeb875ab",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -876,22 +883,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-stanton-new-mexico-skyline.png",
-      "hash": "sha256:885f99e3e5c2865bba07539f46a29d01de1551b8c944be751cb0c94042e309c5",
+      "hash": "sha256:55528d5b1628a47fab8ecebad0ce923096b906c5464a17e93f310d4774f03d66",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -925,22 +932,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-stanton-new-mexico-district.png",
-      "hash": "sha256:0aae8ccacb048216f234fde71975a29527dca01247ffd5f372cbe96a5b33a1b7",
+      "hash": "sha256:72f1296244f2d7a1c0976cd8ce5821f4284f6b46db74371583ca3ea172a438f1",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -974,22 +981,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-stanton-new-mexico-street.png",
-      "hash": "sha256:8449fdbaadacefc8f2e3a3d1d7a9ff8ab75ffbe48fba178bb87339a605cdbd9a",
+      "hash": "sha256:fd23d254d1b18f78f05d8b42daaa8aa160cdb24d50364beabc5dc18702a7c5cd",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:bca10f335462d9526cfc88bbbf0d1ef783de52fde7767c7ec1ff142817a9de98",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:31575c4adb30902e70ee82c396f1a3fcfa4e5ee44618dfe890ab6b15c5e8b6e2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43225,
+        "triangles": 44252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1023,22 +1030,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fort-stanton-new-mexico-closeup.png",
-      "hash": "sha256:029ff894442ecd2b405ca3089f47a8d928cdbe085d1711d873d04b9acfc0e5e7",
+      "hash": "sha256:a0fcd918ca0a8025e32fb4f117d77b0701497a6e902132873115ba85017865ab",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1072,22 +1079,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e7c1b1bc67062cc66e3e2385732ecaecae8edfbe403195e4785403f9b8999399",
+      "hash": "sha256:46e3c4614d4928b614e9a0f44260150484abd57df34d974a1a1ae301f4cfbc8a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:46f0739d1cacdd333bac4b307156647be7dd9906d568d7a6b40e48312d669b36",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:35a916c1c51fc9a8e11f81b7a1fdd95f0cbba7b3b3ab96cdf5225acb084c593d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39718,
+        "triangles": 39913,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1121,22 +1128,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:412f255bc2b1d79b2a36af1d66e7a1011f6d681657cd86e129089c1f4ceea4fa",
+      "hash": "sha256:20907be5d7c205fa7dd6fcd53efbd3d234e73258bbc5aee36fcdba263ae40103",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:b2559ed56b2dab309937fbb9ae59964d87eade26c550c916ec4eecbdf933c95c",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:7aad320cb9798b68d7e93c61c4be49024cbb57f354ca75ddecb823a22d48b084",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41151,
+        "triangles": 41816,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:09374f7c7241a7fa16f82e0e96470e1889852c49accf62f42dccd297c5de5159",
+      "hash": "sha256:f3e25ba5b2f81add39d2db697b99e67af87dd62cfb0953e4c5801fc65cbf1103",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:bca10f335462d9526cfc88bbbf0d1ef783de52fde7767c7ec1ff142817a9de98",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:31575c4adb30902e70ee82c396f1a3fcfa4e5ee44618dfe890ab6b15c5e8b6e2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43225,
+        "triangles": 44252,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1219,22 +1226,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7bdf02318ea973e69cfd6911f6f0dfc4ec8d4a4848b238088cbfadb49a5216c1",
+      "hash": "sha256:44ca71aa27f272e0209f80fd2559bc4aec612dcd1cd8b78e641999599c9b2cc0",
       "state": {
         "assetId": "molen.worldgen.structure.fort_stanton_new_mexico",
-        "runtimeHash": "sha256:62b51a4944da115fea6797370df6e9542e31ff907c6c3d15a3fba7020296e9f1",
-        "lodHash": "sha256:74549cef7605c18270f6785d9e2e2f719ffdd4d5f59018c524ef19044677b5a1",
+        "runtimeHash": "sha256:7b3094f549fd78763137b979ea45522a93863469b389b3f88a19d019918c03ae",
+        "lodHash": "sha256:ad2d1dc7264c4bebce218e9e8868685d509faa9597a0d0d79649b0b5e174fd2e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43655,
+        "triangles": 44812,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9t/9tu/fort_stanton_new_mexico/terrain-review.terrain.json",
@@ -1268,7 +1275,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

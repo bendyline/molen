@@ -9,6 +9,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.84 },
@@ -394,7 +395,7 @@ function build(out, detail) {
   bowl(out, detail);
   shell(out, detail);
 }
-export const buildSkyline = (out) =>
+export const buildSkyline = outward((out) =>
   build(out, {
     segments: 16,
     lowRows: 2,
@@ -403,8 +404,8 @@ export const buildSkyline = (out) =>
     fieldLines: false,
     frames: false,
     slats: 0,
-  });
-export const buildDistrict = (out) =>
+  }), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
   build(out, {
     segments: 28,
     lowRows: 5,
@@ -414,8 +415,8 @@ export const buildDistrict = (out) =>
     shownRibs: true,
     frames: false,
     slats: 0,
-  });
-export const buildStreet = (out) =>
+  }), { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward((out) =>
   build(out, {
     segments: 42,
     lowRows: 10,
@@ -425,8 +426,8 @@ export const buildStreet = (out) =>
     trackLanes: 3,
     frames: true,
     slats: 2,
-  });
-export const buildCloseup = (out) =>
+  }), { grade: -4, maxTriangles: 16000 });
+export const buildCloseup = outward((out) =>
   build(out, {
     segments: 64,
     lowRows: 16,
@@ -436,4 +437,4 @@ export const buildCloseup = (out) =>
     trackLanes: 1,
     frames: true,
     slats: 5,
-  });
+  }), { grade: -4 });

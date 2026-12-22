@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import fs from 'node:fs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
@@ -225,10 +226,10 @@ function build(out, level) {
   staircase(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3), { maxTriangles: 64000 });
 
 const recipe = 'motegi-control-tower-model.mjs';
 const camera = [-46, 26, 48];

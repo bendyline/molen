@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.house_of_european_history",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.house_of_european_history",
-    "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139"
+    "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c"
   },
-  "sourceHash": "sha256:7e1545bc964c3e07ce6252a92976a71eb5943c91c7b2aba12d3cc715f3874552",
-  "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d14d894a63fed8f153201395b56085c39a6b5af8e4163555c55b99c638ae2e86",
+  "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
-      "bytes": 85836,
-      "gzipBytes": 14408,
-      "triangles": 982,
-      "cpuBytes": 76164,
-      "gpuBytes": 76164,
+      "hash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
+      "bytes": 87252,
+      "gzipBytes": 14903,
+      "triangles": 1000,
+      "cpuBytes": 77568,
+      "gpuBytes": 77568,
       "errorMeters": 0.74,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
-      "bytes": 254188,
-      "gzipBytes": 39526,
-      "triangles": 3140,
-      "cpuBytes": 244488,
-      "gpuBytes": 244488,
+      "hash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
+      "bytes": 266064,
+      "gzipBytes": 40972,
+      "triangles": 3292,
+      "cpuBytes": 256344,
+      "gpuBytes": 256344,
       "errorMeters": 0.32,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:df3176b4c88ab1e410a2fdee71f75d324e564c6c60bb3650555da92ead3ee36e",
-      "bytes": 558864,
-      "gzipBytes": 80856,
-      "triangles": 7046,
-      "cpuBytes": 549156,
-      "gpuBytes": 549156,
+      "hash": "sha256:d54688d6af533af9d86125f92862b969c6a4a1ff00ae3e5bb39f8fb69c772055",
+      "bytes": 596948,
+      "gzipBytes": 85508,
+      "triangles": 7534,
+      "cpuBytes": 587220,
+      "gpuBytes": 587220,
       "errorMeters": 0.14,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
-      "bytes": 583204,
-      "gzipBytes": 83288,
-      "triangles": 7358,
-      "cpuBytes": 573492,
-      "gpuBytes": 573492,
+      "hash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
+      "bytes": 621284,
+      "gzipBytes": 87690,
+      "triangles": 7846,
+      "cpuBytes": 611556,
+      "gpuBytes": 611556,
       "errorMeters": 0.052,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:44610f13a33c584dd304fef614e68ab1905ec5c3c505f7109b1180a42bd24c53",
+      "hash": "sha256:14e819ecc18677c3f6260fa1f509832b8be943963daebcecd4873392416f87fb",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:aacae120fd2af9662db1d1cd5aa45d257d17f6a79c0b4b1003579899bc3934e1",
+      "hash": "sha256:b882864abdafd44b766a2bb1ff3647038a8e1985f98b524dedf6cf531c1ed21f",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:23b8076903432087613f67bfdd219dcb38bf6879a72cf398bf0e4fbec506ed44",
+      "hash": "sha256:9d1f89b44215c51fc691598c95a1ae8fbe078410e5b0c465b06005caf29910c2",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:720343ef2bdd3d34466ad5a2919aebca52153600b125f3b943d4e8f13e5d829e",
+      "hash": "sha256:c8da4faa69611d2e2dae6d405cce290a2c423231d89166c17d9cd3c597a30d04",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e0fae04a6ae95678b0e86be0da21982bbf6a8e71175f8bf64ce6d80ae0dabfca",
+      "hash": "sha256:88f4cc21cb136c52abe2799a0107f6a8405fe479bf33a86eaa068590a8557777",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a6d287daafdb2b646d20c85ca3e65ea018b3c6ec3d4875ea020366030d3b3946",
+      "hash": "sha256:e3cd1faa986f3abeb5be32b098e5fec3eefbf9a4b88e04763d4028899626bbe7",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:043642bce7ac726b17a10ddfdac1ba2da78f590968069df31b159af618440198",
+      "hash": "sha256:bae6120f8ee405a240bfccafe6447a2cc5008647ee96f2af5daacc789017a794",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1b9ffa56d5dd92dff6224118aa132e9f5df906690a47677fa181b47bf925fe1f",
+      "hash": "sha256:cde5cd2ae0f821c095043640c503511ed10f2d5b09cad23d8fcc1b75088e8244",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3f2c66126c4f04a8b13a843d9ae2b156a6a07fcd6079219fb1f9bc6872664e8d",
+      "hash": "sha256:0aa23250bb31992dbb8b70b704347840d5dc16c8cb928c7e46cbb633de2127c6",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2b7fa5fe48c6b4a910f78f8bb524448cb5109dba5aa2dafe1db4c5781700231f",
+      "hash": "sha256:98ce39cd77b9fdae8c5314ccc16aaa14dbdd433f319c1eeac443ee62749e0e81",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4c3e0fbc4ec19abb6f78c0b1b741ade3df5e9a003d12a90f9942a70cda0367e5",
+      "hash": "sha256:c7592a0133c7be47303038d91cd40c8205a348cdcaf84bf08ebbf33ccc70d158",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7f0f014d0b715823b77407bb6a29ad5bcf7b6e0396f8ab282ced9d33af960e03",
+      "hash": "sha256:462354f08992fd9d71d7952523f50f29e98baed276e84f858d47733453628684",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d5ceaf6462e693ca41c41f9777db74f8276cde9ae61e7136bf8c6fa6e9b8b021",
+      "hash": "sha256:df33e5a12ed02ad7f218f38b9784323584b2cba331dacd1abdc688c0fb4b1abe",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 33752,
+        "triangles": 33770,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/leopold-park-front-and-glass-museum.png",
-      "hash": "sha256:92e965cf55b1787ca5008cc645e324feecf8f74792747ed22964461acb3bbfc4",
+      "hash": "sha256:df59ae810ccce7c64583118beb7e2d3d1eca6c979b069097dc5bb7405f05f017",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stone-steps-and-park-entrance.png",
-      "hash": "sha256:e3e66eda1a7f13c5edd599653a612a095729c4d59887b12b898ed6cfc6c4582c",
+      "hash": "sha256:1e74a6a599ad0c4a4ce30b7d5e36ee92f6c73f5235d05091f6e5f53b5134f27e",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-level-glass-box-and-roof-detail.png",
-      "hash": "sha256:47ec3dcb0811d7c00a27f5d23eafcf7daa850f26df65d204d6d1e204b8041b6d",
+      "hash": "sha256:32d98837e94894c6d83f20553f7c98f2b059b1c8116468480f41e6514cf60228",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/house-of-european-history-skyline.png",
-      "hash": "sha256:7b3840b8690b9ab381bae661839bc13a63979cb504b1511b7c557cb6c5acfce3",
+      "hash": "sha256:699cf807c7be61730f59ba1ecdf5b1febd3ec5b24b5bfe886b1c5a8f10d410e2",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/house-of-european-history-district.png",
-      "hash": "sha256:501dbdb737d54c2bee9f4b20f6da5637fc2884ac9b29f973792e64b92967a21e",
+      "hash": "sha256:678a17f7b3b0f47f366a1f64b1c08008b0919e75a673720a0b75572970f7f658",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/house-of-european-history-street.png",
-      "hash": "sha256:38f608ea0f35d3bed69da10d633fbe9ec5021956711c1e024c054e6f6625f996",
+      "hash": "sha256:a6b99c08b5d51fb0af46a538a6be4bd86a541267ebc9ca1c47c3bd56e8b3053c",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:df3176b4c88ab1e410a2fdee71f75d324e564c6c60bb3650555da92ead3ee36e",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:d54688d6af533af9d86125f92862b969c6a4a1ff00ae3e5bb39f8fb69c772055",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46184,
+        "triangles": 46672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/house-of-european-history-closeup.png",
-      "hash": "sha256:99fc44928ad3bde10b91a913ba5e8ea779a7948bc3cccd04168b0b9081829632",
+      "hash": "sha256:6e5d2547e577556461fb6a60d52a9d35ecc6c5c33bdce4798fccf015c20b80f6",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3400df39754295f97df2511f97bd3d6487f1de2543b4b8e509e40e6cfc5820b5",
+      "hash": "sha256:24e5394dd22fded064635db1a89eef447ff783769465fd466332684df5a07961",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:fa86aebd5031b3cc89d324d19c0c9e93e01ad9f1117b77851b48a267079d3732",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:32fe7431f34e5954be692ff18d4c79574bb4a428149ab380df6ac7f02d5d2017",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 40044,
+        "triangles": 40062,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a6d287daafdb2b646d20c85ca3e65ea018b3c6ec3d4875ea020366030d3b3946",
+      "hash": "sha256:e3cd1faa986f3abeb5be32b098e5fec3eefbf9a4b88e04763d4028899626bbe7",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:57adfab1f59db1969f7ac990aded62c62609e203204f5a79ebbb8c5653d414a6",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:69ae9c7e71b30324713753ed60e29aa2a775533d2e81d34e1f692b0b7704e40d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 42242,
+        "triangles": 42394,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:791f7932ed83d9ee00397b3896673795e1fd99fe5ef0b7b4075e1521c8eae561",
+      "hash": "sha256:edf6b624d8dd921d15b82c35c76cd64dd19b16f29b26e74b36beb70df651a387",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:df3176b4c88ab1e410a2fdee71f75d324e564c6c60bb3650555da92ead3ee36e",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:d54688d6af533af9d86125f92862b969c6a4a1ff00ae3e5bb39f8fb69c772055",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46184,
+        "triangles": 46672,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:352e4ba90d4f5a8a4f7383b987c4c415d012b3a4069a27ea9503fca936f7e002",
+      "hash": "sha256:48d3bdc7b81191e03acf3402d5a5852dd0a8899c4483a8ce8ab95e5f7e285651",
       "state": {
         "assetId": "molen.worldgen.structure.house_of_european_history",
-        "runtimeHash": "sha256:d7dbb338d954f1dbf8cbef537fe21802e741843e8bbb77518699c49f5d0cc139",
-        "lodHash": "sha256:2141d14167e407f9a63d3496fc4af292f6997d8902c568208183609654d6a5aa",
+        "runtimeHash": "sha256:5f14467b0f7e8a468dcbd3481b5ec7fe76ace3c24ffacb4bb2534ce620f1913c",
+        "lodHash": "sha256:9b6d788cb9d363fd9fe35c3308c625734dfb5231f589748eb8517abaaeae82f9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 46548,
+        "triangles": 47036,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u15/house_of_european_history/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

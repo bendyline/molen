@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-    "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97"
+    "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d"
   },
-  "sourceHash": "sha256:4c2dc1247f2e954754c55e9498942e5f4e4c0c13af00c50aaf7246b07410159f",
-  "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:8f9397049d70943940242b146b075a6c17739ad96a71fd1b369e4920b371c4da",
+  "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
-      "bytes": 77292,
-      "gzipBytes": 20180,
-      "triangles": 972,
-      "cpuBytes": 71136,
-      "gpuBytes": 71136,
+      "hash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
+      "bytes": 80872,
+      "gzipBytes": 21504,
+      "triangles": 999,
+      "cpuBytes": 74720,
+      "gpuBytes": 74720,
       "errorMeters": 0.24,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
-      "bytes": 131372,
-      "gzipBytes": 35206,
-      "triangles": 1748,
-      "cpuBytes": 125184,
-      "gpuBytes": 125184,
+      "hash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
+      "bytes": 150952,
+      "gzipBytes": 40237,
+      "triangles": 1986,
+      "cpuBytes": 144760,
+      "gpuBytes": 144760,
       "errorMeters": 0.15,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8ef17d5b21e648e96138d1c11305c75abd6e0deee6324a34fe6c562572f8efed",
-      "bytes": 194812,
-      "gzipBytes": 52069,
-      "triangles": 2720,
-      "cpuBytes": 188616,
-      "gpuBytes": 188616,
+      "hash": "sha256:94b9c489c6a41f64bce6f390696b622f340a4aaad3f475350efcf39d8d20c3cc",
+      "bytes": 219596,
+      "gzipBytes": 58964,
+      "triangles": 3022,
+      "cpuBytes": 213400,
+      "gpuBytes": 213400,
       "errorMeters": 0.061,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
-      "bytes": 207628,
-      "gzipBytes": 55519,
-      "triangles": 2912,
-      "cpuBytes": 201432,
-      "gpuBytes": 201432,
+      "hash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
+      "bytes": 234968,
+      "gzipBytes": 63253,
+      "triangles": 3244,
+      "cpuBytes": 228772,
+      "gpuBytes": 228772,
       "errorMeters": 0.023,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:432f9f3828a7bf9dbf7f3f0de0031fe3f1dd97cb8c963adb9d5bb8dcb0047086",
+      "hash": "sha256:02df0265c374cb0597f1f3d1a83ce0840cfd398967ac1245fb92c6b17aca5775",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e4d7f1476e62aec5c303d38acb0aae2dfe1d8682b6f470e47c2c5a7ed3823100",
+      "hash": "sha256:b5ac9b03623be265b5198242b26ff9817525873b1a42c6d385514c8b5694d90a",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:08ff72a566c6a13ea2a794e6c5bb5035ebe4447c29d66613fca2cbf7e5eedeef",
+      "hash": "sha256:da92f729a3750ab8ce8d19ae09bee959549a5556561b164c42c43cab373a713e",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5b354f8a6d43b5620d93fa3167607ee06dc0f7e21855293f9492be52877742a5",
+      "hash": "sha256:dc90d285f987821f4ece7f66ea82e3f2131ffbb2f2b44c3ff48a3eff7834444f",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:14409125e00b200039a5354b75b79820967a016c06e253e810ba87af13b6e9ba",
+      "hash": "sha256:1dc6e3e7d6c09d20727eddeb5939ed20b0f778c10c0d1e97ab98d75a73f67dd6",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e063263f13f01ec1368150e085a1931d9b71bf920f9ab5f49e023c9473c376bf",
+      "hash": "sha256:91c644d4e9dcd5f9d82a08512d3ddaf3aa84f17886ec7f1d50e3ee3986f95745",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d39df258ab7b5a3ecf99f51fd4dc7fa9cb7225bfede61f18bc49956ed16e2975",
+      "hash": "sha256:302c2cd0c76ac6f5ce87f3b1bd28184f444293cd29394049a2d91b808cf7f47f",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2490a6fb9b53cdc3cdd6f558ee761c00872d389e283052816212e01f3a9d2601",
+      "hash": "sha256:7e1bfe9f40f48b6450fd5f7114333847306ee1ec15dae8838445ebcbb03d5a5e",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a3974f4fac3088b9ee0dabb4fbc35c38e9ecf0d0dfe9bf8b3155140dd7b3893d",
+      "hash": "sha256:1e814f1300a4b1a9a0502a80cfa1d5e5d8f241b19f300710bfde330b6fce2aed",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2b2d51d6def8f81f56b79c6251d2f19fc45e4fbdb9ab0f98a45b9f0cc18a2644",
+      "hash": "sha256:bf4000fcaaaffd4de697194d0a4d92341c3af46d2faedc4ba42f1a71a6f2723a",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6214a51e6852645f31de1a44ed7c22b8ca2ea87e27373e9ecf20848452b7c9eb",
+      "hash": "sha256:e887e4060ba1ab1a3f507b2c3567daa8f2ff5f779c861696cf4a9a723f26dac9",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8f2e88614b743132c102c96ac68b3b834a1c866a41cfba1d12a1fa6623b9172a",
+      "hash": "sha256:ccfdc0d9c34076987425e53949bbacf448b9a18348cf57a107179f49a210f6eb",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bdc5159dcce36cd9c59531adc6ff0c8cf33fbaac3286a263d805824884ca2ae6",
+      "hash": "sha256:b074eddf6d6b8f5b5eb0970ba49def6111ea9b14e47ceafa35e8c9828ab371ab",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33742,
+        "triangles": 33769,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-apses-and-drum.png",
-      "hash": "sha256:d29fc702cd9a6f74925c2a077acd027bba94e08338bc8270e351e393bb5ed614",
+      "hash": "sha256:1f9b2a46822af8d0f034f14577d62e41a1e7c20b51ab1a0dcf8764b3eedafe12",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyard-gallery-and-chapel.png",
-      "hash": "sha256:cc0feb4c46406449dae60daa7ed36c38a1822e0741c46652981fdc4bdb0b805c",
+      "hash": "sha256:608c0cb20693323d58e875a336bcdc094fcbadaba3193eaa1bc0ac20c72c42a0",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cathedral-skyline.png",
-      "hash": "sha256:57924e9b7ff9c0aeb1cebc5f96b01c4f8e41b148a982c6a43e5093532ff006a1",
+      "hash": "sha256:144784adf2bc596575cb728aaf297b8f666eb38248b67b671ea2d75470804a0a",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cathedral-district.png",
-      "hash": "sha256:9a0bdfbc4b54607caf776c82d440d6870dfc7dc61589ab932b260e6cd2018775",
+      "hash": "sha256:a963ee07b1805330a1126c73e1d7dab900b043bd1649781d380dc342d61b57d0",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cathedral-street.png",
-      "hash": "sha256:394bd7492e58b1a80d2c5bc73c2cc3a430c11375370822d358d9531c482385d2",
+      "hash": "sha256:9e51fe10e475c22bc639ba935c2269e9681d5b1eaf5ac7d205f4aaa2f0bccf13",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:8ef17d5b21e648e96138d1c11305c75abd6e0deee6324a34fe6c562572f8efed",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:94b9c489c6a41f64bce6f390696b622f340a4aaad3f475350efcf39d8d20c3cc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41730,
+        "triangles": 42032,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cathedral-closeup.png",
-      "hash": "sha256:425280071f2b3e0cafd298eeb8dfbc80c65861235ba996543e7e6ecb85ad9245",
+      "hash": "sha256:082b2033dd34b9b4106fb74efb619d8d7ee0c5d228e8bfa3fa421f4d58988130",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7a48352e4a6a905938f8515b61a9b15cb461e4876459cb8c77296a956e4413fd",
+      "hash": "sha256:238214e9cfade1b7fcd039eb412686ddd053a8f474b714b2defac4cecabceb2d",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:22da76063ee2fbd8305379c8d6cb0215633cee882a2d7c0c6e5700930454f819",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:31faa3250b9b8fed42a087b52b9e645d72f0f017c59beac54066866f5e89c265",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39982,
+        "triangles": 40009,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e063263f13f01ec1368150e085a1931d9b71bf920f9ab5f49e023c9473c376bf",
+      "hash": "sha256:91c644d4e9dcd5f9d82a08512d3ddaf3aa84f17886ec7f1d50e3ee3986f95745",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:27cda3dfb2c28d360c57284cfa4e74a44599fb7c67803920586d9d2ad8aed033",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:5c59377105fb217d3c4c67f167244a84df1f7a00c428426d66fba421c0f2ad6b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40996,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:087763cfdcec34358bd748d35b6770644e14bdecb7953dd0cf566043d5aa8e9a",
+      "hash": "sha256:9773f32a31b76bfe49561431f61696a5b3bbc766c112d22eb684c597216700a0",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:8ef17d5b21e648e96138d1c11305c75abd6e0deee6324a34fe6c562572f8efed",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:94b9c489c6a41f64bce6f390696b622f340a4aaad3f475350efcf39d8d20c3cc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41730,
+        "triangles": 42032,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:40281647d375cf605e2ee8a6c38c6cd22393ec1fd3450e1433d133cf6a9ae66f",
+      "hash": "sha256:cc0c70095417fb02dc7eb78b295917e059a53ae7475fd780a4ce706eafbff137",
       "state": {
         "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
-        "runtimeHash": "sha256:96ec56d2ba79351e6fbacb7900b4d075d161c79606c4df93efb21ef327204e97",
-        "lodHash": "sha256:6e81ab53fc2012ce6211642a3835f16a40026d09a923b1abe76c4c84aef73448",
+        "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+        "lodHash": "sha256:66038ea814e3d17f116288a208886049d4214937960e845f610cc913749f2d93",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41922,
+        "triangles": 42254,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8c/armenian_cathedral_of_lviv/terrain-review.terrain.json",
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.88,
+          9.875,
+          -0.045
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

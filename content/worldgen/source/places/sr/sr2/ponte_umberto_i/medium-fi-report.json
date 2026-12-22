@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:2edb875f912c67edf4e949c0efa97d4808de3e404da4742538f82aa188655fcc",
   "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
-      "bytes": 80088,
-      "gzipBytes": 15147,
-      "triangles": 956,
-      "cpuBytes": 78708,
-      "gpuBytes": 78708,
+      "hash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
+      "bytes": 81576,
+      "gzipBytes": 16351,
+      "triangles": 1000,
+      "cpuBytes": 80196,
+      "gpuBytes": 80196,
       "errorMeters": 1.2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
-      "bytes": 137572,
-      "gzipBytes": 24614,
-      "triangles": 1596,
-      "cpuBytes": 131364,
-      "gpuBytes": 131364,
+      "hash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
+      "bytes": 166140,
+      "gzipBytes": 30192,
+      "triangles": 1976,
+      "cpuBytes": 159924,
+      "gpuBytes": 159924,
       "errorMeters": 0.8,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107",
-      "bytes": 730300,
-      "gzipBytes": 186003,
-      "triangles": 7532,
-      "cpuBytes": 722892,
-      "gpuBytes": 722892,
+      "hash": "sha256:a39cba732254847c9abd0be3c4c6d3f7a5803b452da3d4c9870e384bc1951bbc",
+      "bytes": 765340,
+      "gzipBytes": 192814,
+      "triangles": 8038,
+      "cpuBytes": 757932,
+      "gpuBytes": 757932,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
-      "bytes": 1422484,
-      "gzipBytes": 385421,
-      "triangles": 14580,
-      "cpuBytes": 1415052,
-      "gpuBytes": 1415052,
+      "hash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
+      "bytes": 1506732,
+      "gzipBytes": 401466,
+      "triangles": 15679,
+      "cpuBytes": 1499300,
+      "gpuBytes": 1499300,
       "errorMeters": 0.08,
       "drawCalls": 6
     }
@@ -88,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7aa92cb995d3c251bcfa95f5b7e213999f90fdb18e8ac7b67a35cfb0316b2622",
+      "hash": "sha256:c5ddafa585dd784c8a95c6e9409dc4b220eee2395040988d4904b8c651e5d131",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -123,23 +130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f96af5fa202aada5c79ed77dfaba89a98f826222ed18f38f5be24672addae333",
+      "hash": "sha256:bcf478576709de41b3ec673060eb1bd19c558478880fed7a22cf59af10849ef6",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -164,23 +179,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3a5578d7f58921998fdef6036ca285c98b834897ef55e19382f5b17a13e99e5d",
+      "hash": "sha256:95241d4bdbcdae6022c95f4c95e09713a662eb77ba91a92ef76f19fd056a1be4",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -205,23 +228,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9e476916d8e9cc7a5ceb3bc7ddaa0b0f6a4e3c398e8708d1b0ac422c6ac35426",
+      "hash": "sha256:ec3f660179b1f43980d7720a2dec504f9e2ad3d21a5c3f20401bf120a03a4b6e",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -246,23 +277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:aa153ce1632f6b64a458f837595ae797e5273f8be357fc9f50a1760e11e987d2",
+      "hash": "sha256:ffe2fa2b28fcc53d829a5cede2f9210708c288221a68ccb3ceda03043a744d66",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -287,23 +326,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1b4b5156ebe10922a0e8372e0fcf42ee1176510b5cd7f8eb9dbd9de2618d3e02",
+      "hash": "sha256:4e69713eeca497daa0cd5946cc4aee15c26b5e664b4a2c04b01e151527b5a63b",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -328,23 +375,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4d5ca946b94f69644b749af3c3c43fea4ef1d566605e4b987a14576139b72097",
+      "hash": "sha256:a13fc486dd3eb13f66e8d4636603a133c61917309a1fc3346cb757247b017e3e",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -369,23 +424,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6fec7653af9e7748d8580e77c48596faaa80049277d056b0a6de49fb53956d2a",
+      "hash": "sha256:a39c9f039ae52a1a892b2f01b8c74099b58b7e17908d06b699213d4208867d36",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -410,23 +473,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3ddc33f4a642f12ce2631f7d954121f886a5085dc1a259b85bb2ad123b263613",
+      "hash": "sha256:f2cdd2612ad21a3fb6921f79e51e1709accfdcd7884a878253bcea4b69b1f487",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -451,23 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:54289557411e032a56c016a9c3d6229a97fc4d664685e895b0768b4ab6425f1e",
+      "hash": "sha256:e79e7aab2a772365922f39e6c412ace6ea78b1db2799ac2edda4d6a64ec82b91",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -492,23 +571,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3d0ba5bf5e7854ad00d07efb4708dab4919e97fc805439bf666db69e5f5a7491",
+      "hash": "sha256:0fbf677906e83d17a98fff216f71f78f556e5dc995662492bdb292a78c005acf",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -533,23 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d60cce47ab5fffe67111a4bbd4e3bb6978773f16e9013c1d97c20789569b3189",
+      "hash": "sha256:31804982880a533412150abfa35fa0698db2e1a0d547e5a7608a711512cc7e7b",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -574,23 +669,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:caeec22154ddeb99bc4fbf21181b44c46020cfc07705835dc1930157f632f9ab",
+      "hash": "sha256:82048b5850cd0daa33dc29cd248741c93e141630bdfbc17ab902ef32270ed57a",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 958,
+        "triangles": 1002,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -615,23 +718,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-upstream-elevation.png",
-      "hash": "sha256:0d6160d11b2b2cd1a332f73f4c6038111f3d6f3929408459e0d3622b7e24fcb6",
+      "hash": "sha256:1811080085e2156607e31b053bf194e13248987720cabaf2fd3b2132de07aeda",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -656,23 +767,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/downstream-arches-and-piers.png",
-      "hash": "sha256:11772aade8c7aad2863fb174154529117d7ed5f7853836c8182800d0ad5f08f2",
+      "hash": "sha256:5bdc832b0ad97e1b40ced788f2748a1972a7bdd1578e0e40df7ef36f14f4e89f",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -697,23 +816,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/road-walk-and-median.png",
-      "hash": "sha256:a98c978589dc61f2761c5e60234e313ec40a65381ec94a3ebb8d1a5fa74c416e",
+      "hash": "sha256:d84b557c84d09ec999c978363e4bc21c11251ef5221d51b556bf134e04ea8e70",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -738,23 +865,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pier-shield-and-cornice.png",
-      "hash": "sha256:efa4af5e5ae6809dae1e7a49cc2e225adb9f487045f7684f08b1b6181dd47037",
+      "hash": "sha256:216bb2db0484be8fd3d06a8513c4364a831fbb56738b54638022b0392e9fc9d2",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -779,23 +914,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/median-lantern.png",
-      "hash": "sha256:c858aa59f6b184afc60d47b6b126c135a67243dc040f4d65f11a6fe7389e22da",
+      "hash": "sha256:c9d9c9dd79e9ab0291908728293526e3c4a5434643d43151b0b81d559d227aea",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -820,23 +963,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-umberto-skyline.png",
-      "hash": "sha256:381abcece4502f64c150ffbec6cb41956b93d40fcd702ff76e9fb051b674f89c",
+      "hash": "sha256:41feb3cd59ac7cfbbe871d3e38a3e57b7c073e91c64e51f3528d606c49a38485",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -861,23 +1012,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-umberto-district.png",
-      "hash": "sha256:ae4042e2216b9df2af2e59c27d14eecf4498a57473b121bfa572f32db1760497",
+      "hash": "sha256:5db3820f7313774f8ccec5231fefc3adf292cb03c732126a5aa3eb55e2e2c07b",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -902,23 +1061,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-umberto-street.png",
-      "hash": "sha256:9a9357bc275541af3d707fc71348319cd2948fa3445babe805ed46901cabe668",
+      "hash": "sha256:5f9d52ed329f61f28eb005dd60656f71f931780a4dcc57c8f966cb08c8f68f55",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107",
+        "lodHash": "sha256:a39cba732254847c9abd0be3c4c6d3f7a5803b452da3d4c9870e384bc1951bbc",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 13350,
+        "triangles": 13856,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -943,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-umberto-closeup.png",
-      "hash": "sha256:9fb40d8431d441cf1500206205cfe65e24f42820c6cbf234babd158fbf909e1e",
+      "hash": "sha256:6e8586f809c3a1b72bcae627ec2bd51e04e7e51e1f849a27f4df4a21a2f8d559",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -984,23 +1159,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:af4f2085f01351f73fdd9ab514662f03b42c12fd9a12d0266cdd74b3620c6c1f",
+      "hash": "sha256:92e3cd67dbc999f6d33e648c193e6f6769f2143274536380c7e70d8bba11e487",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:805c845c95055d33595a71244116b1f1b9be693919628dcb0db0990585b0d54b",
+        "lodHash": "sha256:5d2dee19ddb6abaebdee406ddb6b69a62a3d9fcd0bcceb6f592b2811b43f4882",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 6654,
+        "triangles": 6698,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1025,23 +1208,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1b4b5156ebe10922a0e8372e0fcf42ee1176510b5cd7f8eb9dbd9de2618d3e02",
+      "hash": "sha256:4e69713eeca497daa0cd5946cc4aee15c26b5e664b4a2c04b01e151527b5a63b",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:03a8beb61e7ecc3d3df2dfceecc7950c396ddc9b8cda60ac001f7ecdf5d2e54b",
+        "lodHash": "sha256:67faae9c0548cbc0dcb78042499c7f387f7706e43990d9d99eced949c99c2d45",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7294,
+        "triangles": 7674,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1066,23 +1257,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:da5c9e6b4f22cfbbbb4bbcab0677fee748a6e375455665dbe063b2145d79c6eb",
+      "hash": "sha256:afcc278fb0b60415b4da12ed3c29a48b733729ae83aded0709bf17415db448ba",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:e30f3589e8b9b0649bbec533a266c301e8a103bc05ec62a82c9f08caf7269107",
+        "lodHash": "sha256:a39cba732254847c9abd0be3c4c6d3f7a5803b452da3d4c9870e384bc1951bbc",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 13350,
+        "triangles": 13856,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1107,23 +1306,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8a4b4fc365ed2a483f9eaba041d3f4681bd81363b3cc7944e44974e5e171fc2f",
+      "hash": "sha256:ad063a13a48339946304d1e6742785ec97abcacb12b447ff2c37e66134319453",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_umberto_i",
         "runtimeHash": "sha256:224486d0f54e7b3735e5f41a0482c4146ac0555c2bf751e9f97b66f6c728f80e",
-        "lodHash": "sha256:d68dcb8232d4a40a33fd3074685d282cbee25328f834703d79a7316f43711c5a",
+        "lodHash": "sha256:d71c897a44708f46e30887ab00d2cf789e4850dc8a1fba8469c7dba13c5c2d87",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 20494,
+        "triangles": 21593,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1148,8 +1355,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildConservatori } from './palazzo-dei-conservatori-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const source = new URL('../', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
@@ -101,10 +102,10 @@ function build(out, detail) {
   };
   buildConservatori(emit, detail, { ...r, datumMeters: fit.datumMeters, gallery });
 }
-export const buildConservatoriSkyline = (o) => build(o, 0),
-  buildConservatoriDistrict = (o) => build(o, 1),
-  buildConservatoriStreet = (o) => build(o, 2),
-  buildConservatoriCloseup = (o) => build(o, 3);
+export const buildConservatoriSkyline = outward((o) => build(o, 0), { grade: -11, maxTriangles: 1000 }),
+  buildConservatoriDistrict = outward((o) => build(o, 1), { grade: -11 }),
+  buildConservatoriStreet = outward((o) => build(o, 2), { grade: -11 }),
+  buildConservatoriCloseup = outward((o) => build(o, 3), { grade: -11 });
 export const conservatoriStudy = {
   id: 'palazzo_dei_conservatori',
   key: 'palazzo_dei_conservatori',

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.tampere_cathedral",
-  "sourceHash": "sha256:a34cb8975527fdc605c1d4981f971b725dd1f7a34eb243b4fe0b7807b9abae76",
-  "runtimeHash": "sha256:a47d6b169d686d774b609e0488f71d7a120600207b9cf11c5159847d1bce6599",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.tampere_cathedral",
+    "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c"
+  },
+  "sourceHash": "sha256:b72a91288881e62aa8c83df3abbfb3e7e5650043aa3ebd7e6c04dac55959e215",
+  "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6760,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ecc90ca40f06421fe3c7119ee30dc7f1be68ff8f8d08ba9a683ac3ab7c90135a",
-      "bytes": 78984,
-      "gzipBytes": 17369,
-      "triangles": 791,
-      "cpuBytes": 77612,
-      "gpuBytes": 77612,
+      "hash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
+      "bytes": 86772,
+      "gzipBytes": 18808,
+      "triangles": 859,
+      "cpuBytes": 85400,
+      "gpuBytes": 85400,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2fad89e3fbdc9e360129f8b29e0f5a1953672d9b86b07f51c98da5634860ef67",
-      "bytes": 219820,
-      "gzipBytes": 61927,
-      "triangles": 2403,
-      "cpuBytes": 211416,
-      "gpuBytes": 211416,
+      "hash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
+      "bytes": 252060,
+      "gzipBytes": 69789,
+      "triangles": 2704,
+      "cpuBytes": 243644,
+      "gpuBytes": 243644,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:72d875ad446566c5756db810fc0b56282e4adcb839f7642c7675bc0e105526a1",
-      "bytes": 482636,
-      "gzipBytes": 105362,
-      "triangles": 5433,
-      "cpuBytes": 474180,
-      "gpuBytes": 474180,
+      "hash": "sha256:933ec7f5123893c6fbff540e21ef560e7506819131f24899354729a5c6fa9c47",
+      "bytes": 519696,
+      "gzipBytes": 114071,
+      "triangles": 5782,
+      "cpuBytes": 511232,
+      "gpuBytes": 511232,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:13f8e4b1af0df875a722153baa932716e0aa5d34392d229dbc0c53a8c2d4de15",
-      "bytes": 648868,
-      "gzipBytes": 135650,
-      "triangles": 7269,
-      "cpuBytes": 640392,
-      "gpuBytes": 640392,
+      "hash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
+      "bytes": 684780,
+      "gzipBytes": 144158,
+      "triangles": 7607,
+      "cpuBytes": 676300,
+      "gpuBytes": 676300,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:adac22eb85fb3279e859999e278a2e47977530fd58ffcd50d952f503c54aa6bb",
+      "hash": "sha256:5071fc0c624b770ea207aa6407ba2b1bcc8f9393070e270a7efb377f0e0f57ec",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -125,20 +142,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6010ad6eab80b639d9cadf19350d45332710d689d3aa3ba94004366f31fc4384",
+      "hash": "sha256:1b0719a0d98b095e97eb504994879e5a8835522f6e92fd296f5ba24bd72fda0d",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -166,20 +205,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a5711dcfe8b2503d951768a8ca209736e9104d76240ab7a64f5f21a26166bbea",
+      "hash": "sha256:f9b42fc689ffe801bff242b335a4242f27558449e757c79b502c7f354c08a1cc",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -207,20 +268,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:31f2d9cd4e46e9eb03e11d04b11bb6c534106df80d8ed4063764379df3fefbef",
+      "hash": "sha256:814e3710a4c9500d5c6b55cdce8eec5ddc14bfda75069d192b0e4b011ff9a262",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -248,20 +331,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:75027cadc568a4e85a7aca01a7da716b1ddbae8b489885897894a0ff63313ed4",
+      "hash": "sha256:0f52388132ed81aec832e15d6907c95c4b9b3dca367f4b88a30f50084aa29341",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -289,20 +394,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fcc3e39fda88b54d3c51076100b353988b16b870c4109e326484d9e09c8ad852",
+      "hash": "sha256:a594da72934d340dc4323b59040d0f7ae22fb2f2eab13a6408bba738f5395511",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -330,20 +457,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:310aabe5e8e0207f18ac2db2027dc8a5108e6bcc70c64f3360e57a7e1f4fbaba",
+      "hash": "sha256:f72fe306ccf33b7ae0d513793264b7e0ead498782b3cc27a20108adf02151678",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -371,20 +520,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:98d180c1dd4693029f929e3a6a697ed62803b95eb30ea7ea39fb7e9b3944c214",
+      "hash": "sha256:ba2f2c74c0163e94f9e8552c622c3086735781ff105cf9c6d88f9f567a20e1d2",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -412,20 +583,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:25b6b5d0ef3e3bc6c97830a0098dcb6f8c72e53b967b4f92266dd67104b51c70",
+      "hash": "sha256:9c14b22d688436de3b9c2369e20b3efabc613f17de932e4e2fdcfa6da898b643",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -453,20 +646,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:97a6623b01411e5551a9f6485219a90b7c97019405d4bcb61954eeb3b980e1a1",
+      "hash": "sha256:40492a83b61eac95f8a227f1bfe3ce397ebe90dfefc5dda4524662031d6af1d8",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -494,20 +709,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3996188dd641f13570bede32de8a79dcbf842811bd51619d3a989e9aa75ac7a9",
+      "hash": "sha256:b52957396d85e68a4aebab49c512705f1c12888dffc285a0be6ba961660a70f2",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -535,20 +772,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:95683b4baf7d6473f586cc454d4fd815472d9d8b16a0c77ce78f072492118185",
+      "hash": "sha256:e8b959a52d0e452a3a31055975ab78edf6e18a341b76b49438fd402a9a38f31e",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -576,20 +835,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e3ed0d0a71c1464ef0c6637494c5391340cfe88c8488707209c57d6b95eb0308",
+      "hash": "sha256:c77a9d70ffc5588c59f8e4dcd1fb31844088efac6f27f0b9cf24e15f36bac66a",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 183193,
+        "triangles": 176477,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -617,20 +898,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-rose-portal-and-unequal-towers.png",
-      "hash": "sha256:5a32288afebf490a5e60dee07b64b0cbcde25934ad751b5b5ad9ad8f14812bfa",
+      "hash": "sha256:ac027732e1163f729e11bed1b62597397c877d9120c3fafe5614a8898122b7e8",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -658,20 +961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-rose-gable-and-stone-rhythm.png",
-      "hash": "sha256:032e3cbf99c20a9385f97afaad90b8a2707b565bfa7abbaff213a068e144bd75",
+      "hash": "sha256:3255528432187481bdab17fd29df185e2b3df73e3151dd01d22a3645bdb45a0b",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -699,20 +1024,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/tall-triple-louver-and-red-spire.png",
-      "hash": "sha256:c6f4249c0ee265db0672496dff1071b9cd8f0aa8186e5121883274a9829d5bd1",
+      "hash": "sha256:d84a731ed39170ab19f270146c8525c77762efd20a44edb388aa2a53dc935dec",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -740,20 +1087,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/western-gate-portal-and-round-turret.png",
-      "hash": "sha256:d70b55b5c1c51aaa0d5a0c905fccc2488abb9180438d96b5f63ccc2125a4a796",
+      "hash": "sha256:94d9a3fca36cf708b8f896e045071b1e770abfe7d0b261784a434a31370de1d4",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -781,20 +1150,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eastern-sacristy-and-third-spire.png",
-      "hash": "sha256:fdf424f8a6519d31ff4a2acfc9022e317979d220410460efce2ccb4f65a3fdab",
+      "hash": "sha256:604f54f5e1403a946da8bb99a93ada2e5d2ba7949bf91169b70a980d1cc34de6",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -822,20 +1213,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:45c9ac2e47300a5eda4c11092533d7fa7cf01b2b665c7d46eb7f5ac066f4dc44",
+      "hash": "sha256:c18e0e72e85b2c316204b4f5aa67956669af5d5eb0dad7f85ee202b790622415",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -863,20 +1276,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-tampere-cathedral-skyline.png",
-      "hash": "sha256:2dbdea37872244ae08c34853e33f5dce695aca57821a84677aff036066927d2b",
+      "hash": "sha256:dd5431a809fb0c52a3ace8d0ef4a7d6e87509c1037772c03683e05227f2b7bb3",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -904,20 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-tampere-cathedral-district.png",
-      "hash": "sha256:01df7e35b881fa02368d3867aec38a77c0cee28cf316a3c461d1610e2cad25ff",
+      "hash": "sha256:2e9e8544f262994d7cfd3d01f425e367db34bf8e5d048254d68acd1e1d832b69",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -945,20 +1402,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-tampere-cathedral-street.png",
-      "hash": "sha256:009570dbf236f11a09d128da623b768b54883332d837dc1bc3fb0bc51f0aad97",
+      "hash": "sha256:c6f0a4e4169501f03c129691d7c59365abe75b86bc8e39acd32eb8cf79bc3528",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:933ec7f5123893c6fbff540e21ef560e7506819131f24899354729a5c6fa9c47",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194595,
+        "triangles": 188160,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -986,20 +1465,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-tampere-cathedral-closeup.png",
-      "hash": "sha256:6f90a687b16dae65ffc20385961a15fbd277f562a8e1877cc9398313111392ad",
+      "hash": "sha256:16109950fe3e325d0763d1b13a30e3fdf0cf064b1b0209a87ec1b8bc6d971507",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -1027,20 +1528,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:20e640b01b9b8475c27a48d212979ca7a44e265f8ae78e17aeef3a257ed85e53",
+      "hash": "sha256:fe4b3c488d6c75c70e637ce25af81f7b46b650ba5c5cad4d007d3b6e17fc5467",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:d634f9a76ee476cc6a01f2d2e17d39db0b47e7818f7fbcbcac2c02bfd38f64fa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 189953,
+        "triangles": 183237,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -1068,20 +1591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fcc3e39fda88b54d3c51076100b353988b16b870c4109e326484d9e09c8ad852",
+      "hash": "sha256:a594da72934d340dc4323b59040d0f7ae22fb2f2eab13a6408bba738f5395511",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:6cff0336108290d4ce9ac2dc24b8d1bfa6b42c0bb16cf379b469d9bb293ddebb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 191565,
+        "triangles": 185082,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -1109,20 +1654,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:26ee01b00528997f2d7b39bd8d002030889cc9efe94e4a3824cad043573a62d7",
+      "hash": "sha256:2d74ef554ae322849cf149bc8730505e91360bc9aca7e6585231880be69fb549",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:933ec7f5123893c6fbff540e21ef560e7506819131f24899354729a5c6fa9c47",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194595,
+        "triangles": 188160,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -1150,20 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0582b3de42330a10688aa8b5bd794b80ea5f3d2c2f34dc9c99446ccf381f373c",
+      "hash": "sha256:dad533b138e4f8ea20a46e63f46926c42053c09c0fc97d0e2263f09ed8ecf556",
       "state": {
+        "assetId": "molen.worldgen.structure.tampere_cathedral",
+        "runtimeHash": "sha256:7eaedd1bcf14a68ab8bff6d4425252f1386dea472c667f733187bbd79b81ac4c",
+        "lodHash": "sha256:05fdb6e06bcdba3f71d987366d83b56ac2246bb61a322aef51a9f4352a0f4f31",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 196431,
+        "triangles": 189985,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/udb/tampere_cathedral/terrain-cutout.terrain.json",
@@ -1191,8 +1780,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.finnish_log_cabin",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -4.5,
+          33.05,
+          4.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

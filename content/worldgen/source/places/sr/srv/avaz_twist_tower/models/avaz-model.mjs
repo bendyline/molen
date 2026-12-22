@@ -21,6 +21,7 @@ function centerBox(o, slot, center, size, color) {
 }
 
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -630,7 +631,7 @@ export function buildAvazLevel(o, level = 'master') {
   entrance(o, c);
   roofDeck(o, c);
 }
-export const buildAvazSkyline = (o) => buildAvazLevel(o, 'skyline');
-export const buildAvazDistrict = (o) => buildAvazLevel(o, 'district');
-export const buildAvazStreet = (o) => buildAvazLevel(o, 'street');
-export const buildAvazCloseup = (o) => buildAvazLevel(o, 'closeup');
+export const buildAvazSkyline = outward((o) => buildAvazLevel(o, 'skyline'), { grade: -4 });
+export const buildAvazDistrict = outward((o) => buildAvazLevel(o, 'district'), { grade: -4, maxTriangles: 4000 });
+export const buildAvazStreet = outward((o) => buildAvazLevel(o, 'street'), { grade: -4 });
+export const buildAvazCloseup = outward((o) => buildAvazLevel(o, 'closeup'), { grade: -4 });

@@ -1,6 +1,7 @@
 /** Original mesh of the restored outer gate and its short masonry shoulders. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { graph: 'brick', slot: 'wall', metallic: 0, roughness: 0.94 },
@@ -18,6 +19,8 @@ const W = 2.33,
   spring = 2.73,
   apex = 2.51,
   halfDepth = 1.41;
+/** Where the gate's own wall ends, over the splayed pier. */
+const END = 5.29;
 function surface(out, key, pts, dir, color) {
   const n = normalFor(...pts.slice(0, 3));
   const p = n.reduce((sum, v, i) => sum + v * dir[i], 0) >= 0 ? pts : [...pts].reverse();
@@ -39,6 +42,9 @@ function arch(out, tier) {
         qa = outer(a, z),
         qb = outer(b, z);
       surface(out, 'arch', [pa, pb, qb, qa], normal, tint(clay, 0.88 + 0.047 * (i % 5)));
+      // The ring stands 4 cm proud of the wall: its outer edge, back to the brick.
+      const [ra, rb] = [outer(a, s * halfDepth), outer(b, s * halfDepth)];
+      surface(out, 'arch', [qa, qb, rb, ra], [qa[0] + qb[0], qa[1] + qb[1] - 2 * spring, 0], clay);
       const x = (c) => c[0];
       const lip = (p) => [p[0], crown(p[0]), z - 0.04 * s];
       const lower = (p) => [x(p), p[1], z - 0.04 * s];
@@ -51,10 +57,10 @@ function arch(out, tier) {
       );
     }
     const [p, q, r, s] = [
-      inner(a, -halfDepth),
-      inner(b, -halfDepth),
-      inner(b, halfDepth),
-      inner(a, halfDepth),
+      inner(a, -halfDepth - 0.04),
+      inner(b, -halfDepth - 0.04),
+      inner(b, halfDepth + 0.04),
+      inner(a, halfDepth + 0.04),
     ];
     surface(out, 'brick', [p, q, r, s], [0, -1, 0], tint(cut, 0.92 + 0.032 * (i % 4)));
     const p0 = outer(a, 0),
@@ -69,11 +75,11 @@ function arch(out, tier) {
     );
   }
   for (const sign of [-1, 1]) {
-    const loX = sign > 0 ? W : -6.9,
-      hiX = sign > 0 ? 6.9 : -W;
+    const loX = sign > 0 ? W : -END,
+      hiX = sign > 0 ? END : -W;
     box(out, 'brick', [loX, 0, -halfDepth], [hiX, spring, halfDepth], brick);
-    const sideX = sign > 0 ? W + 0.49 : -5.29,
-      edgeX = sign > 0 ? 5.29 : -(W + 0.49);
+    const sideX = sign > 0 ? W + 0.49 : -END,
+      edgeX = sign > 0 ? END : -(W + 0.49);
     const lo = (x, z) => [x, spring, z],
       hi = (x, z) => [x, crown(x) - 0.09, z];
     for (const side of [-1, 1]) {
@@ -92,6 +98,15 @@ function arch(out, tier) {
       [hi(sideX, -halfDepth), hi(edgeX, -halfDepth), hi(edgeX, halfDepth), hi(sideX, halfDepth)],
       [0, 1, 0],
       clay,
+    );
+    // The end of the wall over the splayed pier, up to the crest.
+    const endX = sign * END;
+    surface(
+      out,
+      'brick',
+      [lo(endX, -halfDepth), lo(endX, halfDepth), hi(endX, halfDepth), hi(endX, -halfDepth)],
+      [sign, 0, 0],
+      brick,
     );
     const begin = sign > 0 ? W : -W - 0.49,
       end = begin + 0.49;
@@ -127,8 +142,9 @@ function buttress(out, s, tier) {
     surface(out, 'brick', [a[i], a[j], b[j], b[i]], dirs[i], tint(brick, 0.89 + 0.025 * i));
   }
   surface(out, 'brick', b, [0, 1, 0], clay);
-  const x0 = s === 1 ? 7.21 : -11.9,
-    x1 = s === 1 ? 11.9 : -7.21;
+  // The wall returns run into the splayed pier, whose end leans away from them.
+  const x0 = s === 1 ? END : -11.9,
+    x1 = s === 1 ? 11.9 : -END;
   box(out, 'brick', [x0, 0, -0.85], [x1, 2.46, 0.85], brick);
   box(out, 'arch', [x0, 2.46, -0.91], [x1, 2.64, 0.91], clay);
   if (tier > 0) {
@@ -148,6 +164,6 @@ function build(out, tier) {
     box(out, 'arch', [x, y - 0.18, -1.56], [u, y + 0.04, 1.56], clay);
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

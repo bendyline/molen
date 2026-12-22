@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-    "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015"
+    "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d"
   },
-  "sourceHash": "sha256:0bba5fbf5b74c4b8028dcd1f820ba88669e17c106887a7291aa8551d989991c3",
-  "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:34b2b9547d7170aa28ecdd24db70e6af630e7f93a5b009bdbf0d10f24d1d22af",
+  "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
-      "bytes": 68760,
-      "gzipBytes": 17272,
-      "triangles": 842,
-      "cpuBytes": 62508,
-      "gpuBytes": 62508,
+      "hash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
+      "bytes": 72892,
+      "gzipBytes": 18145,
+      "triangles": 894,
+      "cpuBytes": 66636,
+      "gpuBytes": 66636,
       "errorMeters": 1.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
-      "bytes": 196236,
-      "gzipBytes": 42268,
-      "triangles": 2510,
-      "cpuBytes": 189948,
-      "gpuBytes": 189948,
+      "hash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
+      "bytes": 200368,
+      "gzipBytes": 43314,
+      "triangles": 2562,
+      "cpuBytes": 194076,
+      "gpuBytes": 194076,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:917cb46a23d82ca829661277788abf5909f519cd1174d6c79346d88a89815f2b",
-      "bytes": 307268,
-      "gzipBytes": 64264,
-      "triangles": 4010,
-      "cpuBytes": 300972,
-      "gpuBytes": 300972,
+      "hash": "sha256:72e07fe387fb56dc4ca49cee50c09fb1fa8aa43ce46da501166f7fa3c3baea32",
+      "bytes": 311816,
+      "gzipBytes": 65292,
+      "triangles": 4072,
+      "cpuBytes": 305520,
+      "gpuBytes": 305520,
       "errorMeters": 0.12,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
-      "bytes": 416308,
-      "gzipBytes": 85260,
-      "triangles": 5538,
-      "cpuBytes": 410004,
-      "gpuBytes": 410004,
+      "hash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
+      "bytes": 421360,
+      "gzipBytes": 86322,
+      "triangles": 5612,
+      "cpuBytes": 415056,
+      "gpuBytes": 415056,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d21256c7beab913d205826e6dfb2ceb3a18c77278ca758ee716a3be4e2d65e04",
+      "hash": "sha256:a735f17dc881826413d96862ce19945eda3bd952e11b670697736b2c95847017",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           60.3121,
-          23.45,
+          23.42,
           116.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:797109b184668073774f090c8954752991eb7fddd92990e6094750cfd5aefe71",
+      "hash": "sha256:aa4d66fc5f1363bd6bfebd9ddb7a537e2e94cf6a9a086f7ff6b47bec4622c76b",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -157,12 +172,12 @@
         },
         "position": [
           60.3121,
-          23.45,
+          23.42,
           116.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1dcc457dd45037cb54032ee967e10366538f5afbaea5057ce98371eadfb812bc",
+      "hash": "sha256:003bf42b62cde625cf545840f4e14569df857a5181569557398c1794e284979a",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -199,12 +222,12 @@
         },
         "position": [
           60.3121,
-          23.45,
+          23.42,
           116.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:470a5e42845c7b78dd40a767c709b29bbe524810d3be3319c9b407096eb73b05",
+      "hash": "sha256:4feb15f5269026b632a72fd38f075f261e0f0559b8a93759e148fe891d4e52a3",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -241,12 +272,12 @@
         },
         "position": [
           60.3121,
-          23.45,
+          23.42,
           116.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7e09a983120a3dd1c15edfcf9395b1d9d92be6d419e4309e9d396609cfd327dd",
+      "hash": "sha256:2978a2eed1170cc9552ae2882b497d521b41a048acebb9ba1d3d08f54d50ece7",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -283,12 +322,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fdddb143965cc33b34b355970320be4bfe3ba96e2d8f782ec72d9698df0d94d1",
+      "hash": "sha256:c3556c5cec4a23017d81e5277a2f8ca445a7dbdb28f25fd2aba5b23618230827",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -325,12 +372,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1db4ba1b5df10a108d5bce46f65c2c75c1cac0cb95821bd4a84480f27ef67962",
+      "hash": "sha256:fe89c41c5822adbbb24904b4de2167ff8b4796dfe05bfb1a42c5340d06e4632b",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -367,12 +422,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:efaadc2c4ab02fe49e2733509dc3d96e849b0fa9eef74556bccc3a6d6173dfdb",
+      "hash": "sha256:5897503d453398ea5b6fb49442f59f461b4a44c2a5f1e8aa70749c73114c925f",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -409,12 +472,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d6491fc3751da6e5195e547319fdf654e3882ffaf7cc643196ba2cb4c9a1dc9b",
+      "hash": "sha256:34dc49eddf121f5050fdee14b7e7e9c95f40bdcef626de7a873b8ec73f018531",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -451,12 +522,12 @@
         },
         "position": [
           206.3121,
-          97.45,
+          97.42,
           369.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:51d87661d882bf8284cde774e2bed147f1494a64a9678178453ee1c339c7b8b3",
+      "hash": "sha256:3483e3de170d76ff896d2de76d5b058fd283e8e42fb5233baa3b653642919ac3",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -493,12 +572,12 @@
         },
         "position": [
           206.3121,
-          97.45,
+          97.42,
           369.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d079a9f3d5a856a4da4c6a6cf9789f68f5c7bba42add284b894c2363ef3bcbc6",
+      "hash": "sha256:3d97f1ec95b5cb24cd9247362e3c761500d4fa7fdcd12812d2452049708b8718",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -535,12 +622,12 @@
         },
         "position": [
           206.3121,
-          97.45,
+          97.42,
           369.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:02f69c0d67ae511197a3d88c54c39e8c0d67d818d239f284e0786f8cf1755de5",
+      "hash": "sha256:ca16a498a7774bb027cc293b2d7d3d68508b8140ac30d9549538df2a64736908",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -577,12 +672,12 @@
         },
         "position": [
           206.3121,
-          97.45,
+          97.42,
           369.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cd564e590761b588e79653e57f40eaa923f4f082188f68c319e9078cb8fc8a00",
+      "hash": "sha256:9559e02df0ffb1043cd140425e4548c68a4671c51175d961f8cfaf00ffa53a54",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33612,
+        "triangles": 33664,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -619,12 +722,12 @@
         },
         "position": [
           206.3121,
-          97.45,
+          97.42,
           369.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-composite-dam-and-full-native-crest.png",
-      "hash": "sha256:3cc7cf945a863e1f60cd9b28c014898847bcc3ff759de780ab80031e2f1f70a8",
+      "hash": "sha256:ae83e12bfbc864b42b2f6b568c00cb3c6bdd6dc5c27daa1f5647974b6867715e",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-open-air-five-unit-powerhouse-intake-and-crane.png",
-      "hash": "sha256:c7a28d7cfe6ccc79ad6ef39d01cca2962ed397ccdbc4964da11afa86e5e11359",
+      "hash": "sha256:7647dca669d661ed2be9658e8a04527e17f32f21b6795577a8683fd7d49527d2",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-main-three-gate-spillway-and-chutes.png",
-      "hash": "sha256:b44bd816a5b1d116dd3d93d1a1e81efe46a6b2e8fedff906b9be1dd4074f2ef1",
+      "hash": "sha256:54c14b191e07a258ca05dc8769fb5351bf1e67240ce6f31e34f97e9f06a1dda4",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/emergency-siphon-and-eastern-rockfill-sections.png",
-      "hash": "sha256:998fec7a8f66d1356c7ae46cecd9658495b7a79c84a687df40a3ea0c8280e99d",
+      "hash": "sha256:bd6afe066c863546996f4af4fbd548779281549d2bdda5625ff948de7acd24cd",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bujagali-skyline.png",
-      "hash": "sha256:23a8da36ad543b31e35c3928023b90d3dc87d928c3dfd8481d463f178dc48841",
+      "hash": "sha256:08623b10ac45e8fc5b3569eb14792861d6948842b7eba3d694dcd1b57d1a38d4",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bujagali-district.png",
-      "hash": "sha256:6dd849f8f4df6b09ddeb5688247d18cc364d1dc1b098488c38a24802df9f9e5a",
+      "hash": "sha256:8dbf72418847b2f11e8eb91e33f0929f143064799a5c6cd224b6c59f73f71b59",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bujagali-street.png",
-      "hash": "sha256:7e7d9823fe004a85a27e4a21dea774b9a707405b584c349a3197e280f6ecb714",
+      "hash": "sha256:f6ce69403c91bcf2ceee38c3cb48e6272d89db4bf3dfad3d063f67d10f74707d",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:917cb46a23d82ca829661277788abf5909f519cd1174d6c79346d88a89815f2b",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:72e07fe387fb56dc4ca49cee50c09fb1fa8aa43ce46da501166f7fa3c3baea32",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43020,
+        "triangles": 43082,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bujagali-closeup.png",
-      "hash": "sha256:3cc7cf945a863e1f60cd9b28c014898847bcc3ff759de780ab80031e2f1f70a8",
+      "hash": "sha256:ae83e12bfbc864b42b2f6b568c00cb3c6bdd6dc5c27daa1f5647974b6867715e",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:70bc75293b578305e42aa238e67b0c57657a96171fa0db10202f97e02c3e53c5",
+      "hash": "sha256:dd9d1f62167f170b06e236a9113b96e0e65627720e7d0d45b667a723c80f93f2",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:ed709c145d5d101118301a19d9027e085a3ed924752592162708e9ebdb724d27",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:408209bafe9462861ea96ed616b00a47b6b1312d466e2fdd68c17cded622a4ac",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39852,
+        "triangles": 39904,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -997,12 +1172,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fdddb143965cc33b34b355970320be4bfe3ba96e2d8f782ec72d9698df0d94d1",
+      "hash": "sha256:c3556c5cec4a23017d81e5277a2f8ca445a7dbdb28f25fd2aba5b23618230827",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:fbf5bc54d30b4099bc710996ddde12154ee6c03d00caa586d6b2c338bf6c326f",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8383aad274ebd2f7fb63c6d5af82193fc5124f1ee1809f40204effa723707a32",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41520,
+        "triangles": 41572,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1039,12 +1222,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c16cd936d1c263fac78008f452cac04191e9edc26c4d086a25daeb6dabb2be9f",
+      "hash": "sha256:bdd9ace22e92845bc73cd996a35e790df3aa8a81ed4b17d4efbf90cfc07361e9",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:917cb46a23d82ca829661277788abf5909f519cd1174d6c79346d88a89815f2b",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:72e07fe387fb56dc4ca49cee50c09fb1fa8aa43ce46da501166f7fa3c3baea32",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43020,
+        "triangles": 43082,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1081,12 +1272,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -1099,23 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1b964560269af2e445e55b3dc8d5dbd5023656048c22d50d2d15d95bc96510f7",
+      "hash": "sha256:acd638dd8429253edd0bd7d344a6a180f937b703ea7215cf81d9df6e3c3b3e2f",
       "state": {
         "assetId": "molen.worldgen.structure.bujagali_hydroelectric_power_station",
-        "runtimeHash": "sha256:ae5e84f33e8f7a6e400543c96a77bcee968e7bb673336eadd72a9b49211c8015",
-        "lodHash": "sha256:16a72eecd7ec460949508fa4ed6dce7a822647f4703e42468800a0e41f7245a1",
+        "runtimeHash": "sha256:63d78d80ae983bacf4fd308cadbd1f068fc6842b30fa9ac70283c29efad5f59d",
+        "lodHash": "sha256:8b21ed6ed4ace9c74845800676fa89a3a23404d5f581cf14cdcf3f39a17aa894",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 44548,
+        "triangles": 44622,
         "groundY": -613,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station/terrain-review.terrain.json",
@@ -1123,12 +1322,12 @@
         },
         "position": [
           109.3121,
-          59.45,
+          59.42,
           201.6174
         ],
         "lookAt": [
           12.3121,
-          8.45,
+          8.42,
           33.6174
         ],
         "graphReads": {
@@ -1141,8 +1340,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          12.3121,
+          -2.58,
+          33.6174
+        ],
+        "cameraFar": 10000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

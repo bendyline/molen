@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.arequipa_la_merced_church",
-  "inputHash": "sha256:7ffb7f4884676de8f9f0fa961f1a1f425450ee06bc444b66699677a782fffd95",
-  "sourceHash": "sha256:9d49f0fcb57328c80bb6feb5fd58e8e470196d0cc5733b05723bf3ae4f802683",
-  "runtimeHash": "sha256:8f05591092ada15a5f08ad988c5efc05a43ea2bb660e9286d63a0ae55de1ade5",
+  "inputHash": "sha256:e3c8a85451a114f99235b3e856e12b5de88f900bec33fe332ae2dc8ebed21a79",
+  "sourceHash": "sha256:8c09da9185213f514a39d72cb25666ceaf03acc34eb98d1317c2ea4a8aa443b4",
+  "runtimeHash": "sha256:a32f16b3556159097b4aaa6ae116296431ae9a3ef1502b1403f729ffc85b3d6a",
   "reviewGroundY": 2334.179991009552,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:413ab2dbd77cc69c237434bef95b4290b9c9d1669216db388d973f6aae8bbe22",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:72d6f904f8725bfd367437dda6d3b8fc8507f0a0536e3bf0ba47398fed6ac3f2",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:236008b4ba87ab78ba35862477e92d8e10951fe38bf8c8a591060c08bdc8b810",
+      "hash": "sha256:3e1771e66933e1dc9a8c723fdd74ef2b3609f9d52cdec802098e32fa782645cf",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -84,12 +84,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -108,20 +108,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8060c9bb198ef6151e93e8b3e8ea741a3f499ce1286078fa60e1430515f6aad8",
+      "hash": "sha256:f53a04f363bd674881b30fb486bc383e8b51827a8086e0c568f62e654f36085b",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -137,7 +149,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -164,12 +176,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -188,20 +200,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:5b9e5073950e5a86e1499eddb30ecec83956f897cafa18f1d7a3f74b2edbedf2",
+      "hash": "sha256:dbc761ffb3e17f382afc1d9b0283e976bdc82aede476b6f28988d39a2eb06b85",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -217,7 +241,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -244,12 +268,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -268,20 +292,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b3a72d7cc838f93df5f2ddf9927120e7f73df650be6ec77ac0d4a05c16d59da6",
+      "hash": "sha256:00e3a98298a70a58d1fc1ba3a2d659684bd0bec79e4599d034009251e2244619",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -297,7 +333,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -324,12 +360,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -348,20 +384,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/street-portal-and-square-belfry.png",
-      "hash": "sha256:d0aea4d92e11f5d8f1fd01442a0d8dcf157de954585bfe4dd6cf1867ffe14852",
+      "hash": "sha256:fa7415cab284e1b7e89d9ed4af2b5a45bdfd39352a7a127fd6b1afa15d0afdfa",
       "camera": {
         "name": "street-portal-and-square-belfry",
         "position": [
@@ -387,7 +435,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -414,12 +462,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -438,20 +486,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/salomonic-portal-wide.png",
-      "hash": "sha256:2eaa1771cc0e692223907979a809444d92a01da5bfcaf076419c513aaf6dd5c4",
+      "hash": "sha256:a7c34a7b48ecc276127ee81e90ad27fd8fc7ef42f6b94850fa0757eaea688b7f",
       "camera": {
         "name": "salomonic-portal-wide",
         "position": [
@@ -477,7 +537,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -504,12 +564,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -528,20 +588,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/sillar-molding-and-scallop-niche.png",
-      "hash": "sha256:ef7f6d123dbc986d1c983d215238103a137bacbcc1e5895168231814c3e176b2",
+      "hash": "sha256:38df88da3f6902da9d0a680c9d01401a46a860e89b6e124359f1e4a5fb694ff1",
       "camera": {
         "name": "sillar-molding-and-scallop-niche",
         "position": [
@@ -567,7 +639,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -594,12 +666,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -618,20 +690,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/open-bell-stage-and-shallow-dome.png",
-      "hash": "sha256:48b53b0ad4700d979efeb4030a701a37709221eb7a39b6a7a2e200862ed99fbd",
+      "hash": "sha256:de8429f2044a420aa46a253fad7a52a8df769f5ed343f83c57e868584e294913",
       "camera": {
         "name": "open-bell-stage-and-shallow-dome",
         "position": [
@@ -657,7 +741,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -684,12 +768,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -708,20 +792,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 7,
-        "renderedTriangles": 32670
+        "renderedTriangles": 34842
       }
     },
     {
       "path": "shots/shared/roof-cupolas-and-bounded-hip.png",
-      "hash": "sha256:c9e3930470ba6f1d2cd51050e10a4c4ab1cf31809c9efbd1b394ec8a13a628e9",
+      "hash": "sha256:c0967650664ea352913dfaa4d5a44883a5f57459e2cbdfccc4b48751758d1b76",
       "camera": {
         "name": "roof-cupolas-and-bounded-hip",
         "position": [
@@ -747,7 +843,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -774,12 +870,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -798,20 +894,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/native-church-and-independent-convent.png",
-      "hash": "sha256:45580814daefab9125e9d622daa4615e9bb31698c8bf59738819fd52ec60328d",
+      "hash": "sha256:bfa91862920cf6536fae3080602485134590d49ea46b13d31aa4e9ae3e79f876",
       "camera": {
         "name": "native-church-and-independent-convent",
         "position": [
@@ -837,7 +945,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -864,12 +972,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -888,20 +996,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 8,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:5d69351276ce7ce01bbc82142013e01c578b4623dee5b6d813e467d301d89355",
+      "hash": "sha256:de75d5c4c31982252d197493cdf86c2ec2dac530bc143aee550b00ea834f9ea9",
       "camera": {
         "name": "placement",
         "placement": true
@@ -917,7 +1037,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 32711,
+        "triangles": 34891,
         "bounds": {
           "min": [
             -32.91674423124641,
@@ -944,12 +1064,12 @@
         },
         "reviewGroundY": 2334.179991009552,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "2a0855e5-68cb-47ef-aa06-b7941b704d79",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ea30d1dd-e003-43ae-a27b-cb3ed31ff3a1",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "323b7e71-cfbe-45a4-8abd-3dd9d9d7d09a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "eedb3605-0c7c-4307-9595-1c01c87373f3",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "ed70b96e-8cd4-45ee-b5b7-cae4355470bd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ea29f03c-51a3-4e4f-a9d8-4a1d65ab40a7"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "11314d4b-6273-47f5-ad7f-09f1ca84d23d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "539ca53f-a55d-47ee-aa03-086524d7b961",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "533fcd9c-4eaa-4300-9a5c-7ab9e702f120",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "bd9c2da7-5ef4-43ea-9646-c89da3c91f83",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9758536f-20be-4fc8-aaf9-667d3f3402a6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "9fa5065b-0442-4283-8d50-e058f96367d3"
         },
         "loads": [
           "molen.worldgen.structure.arequipa_la_merced_church"
@@ -968,15 +1088,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_weatherboard": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
         },
         "draws": 9,
-        "renderedTriangles": 32713
+        "renderedTriangles": 34893
       }
     }
   ],

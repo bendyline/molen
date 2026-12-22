@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -610,10 +611,10 @@ function buildLevel(out, lod) {
   shrine(out, lod);
   entrance(out, lod);
 }
-export const srikurmamSkyline = (out) => buildLevel(out, 0);
-export const srikurmamDistrict = (out) => buildLevel(out, 1);
-export const srikurmamStreet = (out) => buildLevel(out, 2);
-export const srikurmamCloseup = (out) => buildLevel(out, 3);
+export const srikurmamSkyline = outward((out) => buildLevel(out, 0), { ground: ['paving'], maxTriangles: 1000 });
+export const srikurmamDistrict = outward((out) => buildLevel(out, 1), { ground: ['paving'] });
+export const srikurmamStreet = outward((out) => buildLevel(out, 2), { ground: ['paving'] });
+export const srikurmamCloseup = outward((out) => buildLevel(out, 3), { ground: ['paving'] });
 
 const recipe = 'srikurmam-temple-model.mjs',
   camera = [-49, 32, 53],

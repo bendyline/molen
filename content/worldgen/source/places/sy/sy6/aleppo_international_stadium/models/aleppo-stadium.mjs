@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   loft,
   normalFor,
@@ -183,9 +184,9 @@ function stadium(out, detail) {
 export function buildMaster(out) {
   stadium(out, 2);
 }
-export function buildDistrict(out) {
+export const buildDistrict = outward(function buildDistrict(out) {
   stadium(out, 1);
-}
-export function buildSkyline(out) {
+}, { maxTriangles: 4000 });
+export const buildSkyline = outward(function buildSkyline(out) {
   stadium(out, 0);
-}
+}, { maxTriangles: 1000 });

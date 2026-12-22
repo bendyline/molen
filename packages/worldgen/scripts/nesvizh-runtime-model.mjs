@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1161,9 +1162,23 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildNesvizhReviewedMaster = (o) => buildNesvizhRuntime(translated(o), 'closeup');
-export const buildNesvizhReviewedCloseup = (o) => buildNesvizhRuntime(translated(o), 'closeup');
-export const buildNesvizhReviewedStreet = (o) => buildNesvizhRuntime(translated(o), 'street');
-export const buildNesvizhReviewedDistrict = (o) => buildNesvizhRuntime(translated(o), 'district');
-export const buildNesvizhReviewedSkyline = (o) =>
-  buildNesvizhRuntime(translated(o, true), 'skyline');
+export const buildNesvizhReviewedMaster = outward(
+  (o) => buildNesvizhRuntime(translated(o), 'closeup'),
+  { grade: -8 },
+);
+export const buildNesvizhReviewedCloseup = outward(
+  (o) => buildNesvizhRuntime(translated(o), 'closeup'),
+  { grade: -8 },
+);
+export const buildNesvizhReviewedStreet = outward(
+  (o) => buildNesvizhRuntime(translated(o), 'street'),
+  { grade: -8 },
+);
+export const buildNesvizhReviewedDistrict = outward(
+  (o) => buildNesvizhRuntime(translated(o), 'district'),
+  { grade: -8, maxTriangles: 4000 },
+);
+export const buildNesvizhReviewedSkyline = outward(
+  (o) => buildNesvizhRuntime(translated(o, true), 'skyline'),
+  { grade: -8, maxTriangles: 1000 },
+);

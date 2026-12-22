@@ -6,6 +6,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.88, metallic: 0 },
@@ -173,6 +174,6 @@ function oasis(out, tier) {
   canopy(out, n, tier);
 }
 
-export const buildMaster = (out) => oasis(out, 'master');
-export const buildDistrict = (out) => oasis(out, 'district');
-export const buildSkyline = (out) => oasis(out, 'skyline');
+export const buildMaster = outward((out) => oasis(out, 'master'), { open: ['glass', 'water'] });
+export const buildDistrict = outward((out) => oasis(out, 'district'), { open: ['glass', 'water'] });
+export const buildSkyline = outward((out) => oasis(out, 'skyline'), { open: ['glass', 'water'], maxTriangles: 1000 });

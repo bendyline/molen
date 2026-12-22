@@ -7,6 +7,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -499,10 +500,10 @@ function build(out, lod) {
   theatre(out, lod);
 }
 
-export const fortSkyline = (out) => build(out, 0);
-export const fortDistrict = (out) => build(out, 1);
-export const fortStreet = (out) => build(out, 2);
-export const fortCloseup = (out) => build(out, 3);
+export const fortSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const fortDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const fortStreet = outward((out) => build(out, 2));
+export const fortCloseup = outward((out) => build(out, 3));
 
 const recipe = 'zanzibar-old-fort-model.mjs';
 const camera = [103, 59, 143],

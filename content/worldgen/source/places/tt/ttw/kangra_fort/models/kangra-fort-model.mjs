@@ -10,6 +10,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -545,10 +546,10 @@ function draw(out, detail) {
   templeCourts(out, detail);
 }
 
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { grade: -28, maxTriangles: 1000 });
+export const district = outward((out) => draw(out, 1), { grade: -28 });
+export const street = outward((out) => draw(out, 2), { grade: -28 });
+export const closeup = outward((out) => draw(out, 3), { grade: -28 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

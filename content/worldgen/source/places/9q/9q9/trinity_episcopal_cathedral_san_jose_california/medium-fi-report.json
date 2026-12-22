@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-    "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66"
+    "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d"
   },
-  "sourceHash": "sha256:eddb24d0632796963c04c7a6d478ea7866e0d2443fd3a4d76575d5b1ac3e81c6",
-  "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:d64f21bd29589e58329f37893c701a681a52e596a8cfe44e55a48b6d713b4656",
+  "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
-      "bytes": 74432,
-      "gzipBytes": 18399,
-      "triangles": 977,
-      "cpuBytes": 67100,
-      "gpuBytes": 67100,
+      "hash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
+      "bytes": 76700,
+      "gzipBytes": 19001,
+      "triangles": 1000,
+      "cpuBytes": 69364,
+      "gpuBytes": 69364,
       "errorMeters": 1.02,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
-      "bytes": 109468,
-      "gzipBytes": 25885,
-      "triangles": 1456,
-      "cpuBytes": 102124,
-      "gpuBytes": 102124,
+      "hash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
+      "bytes": 134652,
+      "gzipBytes": 30785,
+      "triangles": 1781,
+      "cpuBytes": 127296,
+      "gpuBytes": 127296,
       "errorMeters": 0.45,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:829bca015ede52c20641a031dc4fcf315bdec81cb433c5bfcc0bd6cd3aa89c52",
-      "bytes": 368000,
-      "gzipBytes": 82724,
-      "triangles": 4954,
-      "cpuBytes": 360640,
-      "gpuBytes": 360640,
+      "hash": "sha256:fc63d6c2e47e27aeaf86e243b47f2d0039924bee8aa3229ff3eba640cb55c870",
+      "bytes": 513664,
+      "gzipBytes": 115472,
+      "triangles": 6825,
+      "cpuBytes": 506292,
+      "gpuBytes": 506292,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
-      "bytes": 491556,
-      "gzipBytes": 106690,
-      "triangles": 6538,
-      "cpuBytes": 484192,
-      "gpuBytes": 484192,
+      "hash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
+      "bytes": 643972,
+      "gzipBytes": 139852,
+      "triangles": 8497,
+      "cpuBytes": 636600,
+      "gpuBytes": 636600,
       "errorMeters": 0.055,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1822db75bbbb22a9de0602a665c4e79e920b55c170e7182288b2b8ab3c2a559e",
+      "hash": "sha256:8415a02a9dc2017fd7f71c8b89c50543d099335efd6b3f033cf4fe7fafea1f18",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0653d1252d332bb244ed7deed3f08d0a0e27baf8f42e1201fb14a6dc55fb0689",
+      "hash": "sha256:b53e66c27e5e9ebf27a7d06658a426a2230563f69da95b6812a383bf1c41d539",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:42dc5da37c6a11e8feaad8add3e1fbe7bc594ff9289472f96918fc36231eb751",
+      "hash": "sha256:4884b6bd01bf03f3f1394bbc133d4e917e831e0d5ac555c2bc5358839cfcfe78",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0ecf49f48f1ec9ce21e08f8fc915e7a8827ed2f043a8d8a572176a3f86de4ee2",
+      "hash": "sha256:080f1f246ab8a90a3979f223f69170244915620c2fcc598c735d93fa13fd83da",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:eb7b48b045c6a4af37dd9c0fa1334ded821074ca89bc66878bd06c920cf9072d",
+      "hash": "sha256:b8369ad7cd05173e0a37ede537f0b31214d8baa801a9ee7d331c97688ac53649",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f24dd21e9b8816a5b784b04e26739505d3c70edc673d69ecc0484f18bfa70191",
+      "hash": "sha256:8753254cd9dfd4660cc00fc10768f1693e9d9321254ff8d7408fefe452ae4b60",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:33b42d6fbba35b8eb9f109fb9759682f9c01538df9812d8421bcb1d3a4cbc417",
+      "hash": "sha256:3c44b0c12acf6c3c9bd601b09664659864e1539d65eeab4a7a475b9e9b1a5311",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:15c2ed3dee83b4fc2e2d7e98bedb7035b047acc456970494baa05c0f14a143d9",
+      "hash": "sha256:11e753c4ca937805ff5cbddee4a5cab03a6e40a3b4bd4584a95d868fa7c861a8",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:58754a2096b15e34444334ae92e028ba8ca81f03ab3e8d71e50a228353e67e98",
+      "hash": "sha256:ae4a5bf9fe38d0094e750e66dacde8ae9cefc547f13bdd5a26b16164e3b88010",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:211d1e35b6f9242ee91add9fb8be7e2da9d3dfea963edf5c2fe000830ee96369",
+      "hash": "sha256:75a2044e17e0b8a23c05d936736e7abe95d8111d4a56780b210c07bf2e8168d3",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fc166063d985df378c2d3fe02d508a878dbf822729bada5cb24314d5d8561cf9",
+      "hash": "sha256:701a6dee7a6612c79a6b34cb52469b19bcfddf697118c31df07606304f1a6345",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:210f6562e0fe1068fa5feabbaf79e5b64521af67cc7af7196153fd0948069e1b",
+      "hash": "sha256:609bbc04c705e518bcca0bcb4120662a057daa73fc3ec1a0ed7ef681e19e5705",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7f97b5c2656010e7997a394ebc7b8a2bfeb08f1f964f540da01c169cbd2a0393",
+      "hash": "sha256:ea6e35bcc30e55b848ed2ff73f6264c5cf39629e96b8c40a00bb6921168f0257",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33747,
+        "triangles": 33770,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-and-corner-spire.png",
-      "hash": "sha256:ee9bdf0a139926291af4d253ef99417e1aebe926775403b15bd1d31c6d31efa1",
+      "hash": "sha256:c43a36464465b133050137995bc4188cec715b73a93e9a7d50efc00582ba3dc8",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-second-street-carved-porch.png",
-      "hash": "sha256:1d7f51a1fdb99401433f026bb985f3f811e36f6a4d3b856f4c00e237a5b9c32c",
+      "hash": "sha256:df6b4da8a94b698087315e9e819605d96da23b5c06e8a5030ac0fca166ed190f",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/saint-john-street-stained-glass.png",
-      "hash": "sha256:545a20669363c92e4cd285189a1960327438204de73331b52ddb10277bb930bc",
+      "hash": "sha256:d76ddcf31601a1075aa29f7afd9d7e8474d18b93210bdd7c09d6e7ed010cc654",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/trinity-cathedral-skyline.png",
-      "hash": "sha256:97abba39a9d1e342d0f9b4506739199d69e599301516759af737569a77f5755b",
+      "hash": "sha256:42b38dbad8c68d5efd1b6f54b860f28ce877d59de06defb8d617bab3c211c8e0",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/trinity-cathedral-district.png",
-      "hash": "sha256:a3fcaf7004697220fe877f7c2fe8c7966d0be34bd0ba027ef0fea296010ae26f",
+      "hash": "sha256:35c56e0415aba800f82aa486ef1e7c1c8264c2c83ca6f6d74f16ff7fca191802",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/trinity-cathedral-street.png",
-      "hash": "sha256:79762798062cf052283b41a1524a33cd937c19cefafcbb4f4b7d9f6cfd85692e",
+      "hash": "sha256:60930d11f1160b6851c530092b8b195b8d783c8ec763929c9e2b3fe3738a5b18",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:829bca015ede52c20641a031dc4fcf315bdec81cb433c5bfcc0bd6cd3aa89c52",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:fc63d6c2e47e27aeaf86e243b47f2d0039924bee8aa3229ff3eba640cb55c870",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43964,
+        "triangles": 45835,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/trinity-cathedral-closeup.png",
-      "hash": "sha256:ee9bdf0a139926291af4d253ef99417e1aebe926775403b15bd1d31c6d31efa1",
+      "hash": "sha256:c43a36464465b133050137995bc4188cec715b73a93e9a7d50efc00582ba3dc8",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5c1e70db6c9ece69fa0537fa09333827c2d252b976c075e05d627bd4489820f9",
+      "hash": "sha256:945c61ff238a394c75c348807422580599af0b5ef3778c9670a7e28a00dcf0be",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:5d3c06a806d8c453d383a38e67261e13eb2d469e1f821db4b55845eb03db341a",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:697f1aa9b59dea275e747e7fdb84bec89bbcec135609cadccb94cd2a24567719",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39987,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f24dd21e9b8816a5b784b04e26739505d3c70edc673d69ecc0484f18bfa70191",
+      "hash": "sha256:8753254cd9dfd4660cc00fc10768f1693e9d9321254ff8d7408fefe452ae4b60",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:86d28cb7b546478d39e4eeccc9e4d6a748ca9b331c2b8f2933be630fa42bd958",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:6636110cf489f0a06da4b3b4e5b47aeef17690bd9e370b5303f70a4dc6010ac6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40466,
+        "triangles": 40791,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:27cfff97f7faa1c15b4742dc7fd7915e304d518f8d879555af93f4c81ee97129",
+      "hash": "sha256:35bbb7897a978bb06bdeb4e305ac61054d3f79c4afcd92a4583c44e56894750b",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:829bca015ede52c20641a031dc4fcf315bdec81cb433c5bfcc0bd6cd3aa89c52",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:fc63d6c2e47e27aeaf86e243b47f2d0039924bee8aa3229ff3eba640cb55c870",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43964,
+        "triangles": 45835,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:889f3414a9b3101b3ef7d517d8e6cc48d6a3ca142eaee05f183b9f63064a4221",
+      "hash": "sha256:dd6c7a554657c96b6f2c0768533cbb58ffc1efa2de7bc8639c2fc6dfc194279c",
       "state": {
         "assetId": "molen.worldgen.structure.trinity_episcopal_cathedral_san_jose_california",
-        "runtimeHash": "sha256:518b120235526c1437af572785c9124152eb32b52a8118742166ea8c8c147d66",
-        "lodHash": "sha256:fff9dea1b408ebc78ad22555b2d51a0050dd00a5e58820ea256fd78c17898889",
+        "runtimeHash": "sha256:8d758c07f30fdac8e92fb4bd8c23f6956efc6fff50eaa4c012b311f5fe45172d",
+        "lodHash": "sha256:2b7dcc054b4e310088a93f97ad97aaab75e106caea1f04cb12adc06ec91e9e07",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45548,
+        "triangles": 47507,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q9/trinity_episcopal_cathedral_san_jose_california/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -3,6 +3,7 @@
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 // `**` rounds differently on Windows and Linux builds of Node, which changed this tower's bytes.
 import { pow } from './deterministic-math.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   face,
@@ -568,8 +569,21 @@ function build(out, name) {
         beam(target, 'metal', a, [a[0], 310, a[2]], 0.2, 0.2, silver);
       }
 }
-export const buildTelekomReviewedMaster = (out) => build(out, 'closeup');
-export const buildTelekomSkyline = (out) => build(out, 'skyline');
-export const buildTelekomDistrict = (out) => build(out, 'district');
-export const buildTelekomStreet = (out) => build(out, 'street');
-export const buildTelekomCloseup = (out) => build(out, 'closeup');
+export const buildTelekomReviewedMaster = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+});
+export const buildTelekomSkyline = outward((out) => build(out, 'skyline'), {
+  open: ['clear_glass'],
+});
+export const buildTelekomDistrict = outward((out) => build(out, 'district'), {
+  open: ['clear_glass'],
+  maxTriangles: 4000,
+});
+export const buildTelekomStreet = outward((out) => build(out, 'street'), {
+  open: ['clear_glass'],
+  maxTriangles: 16000,
+});
+export const buildTelekomCloseup = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+  maxTriangles: 64000,
+});

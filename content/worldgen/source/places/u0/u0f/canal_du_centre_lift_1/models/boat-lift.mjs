@@ -7,6 +7,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.72 },
@@ -662,18 +663,18 @@ export function buildBoatLift(out, level) {
   if (level >= 3) braces(out, level);
 }
 
-export const buildSkyline = (out) => {
+export const buildSkyline = layered((out) => {
   buildBoatLift(out, 0);
-};
-export const buildDistrict = (out) => {
+});
+export const buildDistrict = layered((out) => {
   buildBoatLift(out, 1);
-};
-export const buildStreet = (out) => {
+});
+export const buildStreet = layered((out) => {
   buildBoatLift(out, 2);
-};
-export const buildCloseup = (out) => {
+});
+export const buildCloseup = layered((out) => {
   buildBoatLift(out, 3);
-};
-export const buildMaster = (out) => {
+});
+export const buildMaster = layered((out) => {
   buildBoatLift(out, 4);
-};
+});

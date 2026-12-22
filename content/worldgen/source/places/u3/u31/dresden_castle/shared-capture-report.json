@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.dresden_castle",
-  "inputHash": "sha256:2744b3d5e65eea8034685a19426f1063febf77cee749c9b0033b81bce952b9d6",
-  "sourceHash": "sha256:c6341b53aae32af7bc15cdc6159b7bfd5d0ab114bb7364808834fa4088c315d4",
-  "runtimeHash": "sha256:d032e7dfe8ca17b5882c4bba50df9fcf7caead04af2bc6cc6eaff6cc86601f98",
+  "inputHash": "sha256:51a4d35b12c022a0bc77d759e2443c030add17e5745f238a51b21ae2a046abfe",
+  "sourceHash": "sha256:46529ce55d0a0ff60e9c5a7ca6bf81ae46bfaa68bd208585b3f4af292a92d92c",
+  "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
   "reviewGroundY": -2,
-  "fixtureHash": "sha256:3d4e062a0d69434f9993eeb088d730adfac8f59898924a503c68798bd8cf5ea1",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:08fdd0b769944b4c9337504f2429a7ca168f3423029523aa3d75ff87394f8e85",
   "footprintLabel": "Primary connected castle/Georgenbau footprints; native Langer Gang component retained separately.",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:14c3b35025a96259da9f7f8099162a953acfe78e701a2ced18515616b66cb4fb",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
@@ -32,7 +34,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:b67ca567a38c857a50636176d5187694d73d409db7a41631b6265e9be5ae023c",
+      "hash": "sha256:778b568d9e58ce416542897e77bc07b3201e52728b9e94c1ec87c13642d8c99b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -48,28 +50,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -79,14 +80,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -103,22 +96,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:6ec2d6ce047b104d9e9a295fdf6038136e51311e393b80f4f1849d24018e343a",
+      "hash": "sha256:a31732838a379b780451d494c31b51be1827330af6b31142e3260d06c193ca71",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -134,28 +133,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -165,14 +163,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -189,22 +179,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:fc048491bc50f7b284f69872b010444d9d2bf84f29b0888ac54e1ead0f0dc2d6",
+      "hash": "sha256:09568d6df5f2fb08f2d224c5594650c02dfad9828d4f4410bdd5739fbabc31f7",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -220,28 +216,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -251,14 +246,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -275,22 +262,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d16f3b54e1acb5d67edab49f0d959ce61930ddb5a66c6fa45e4655a8375b8534",
+      "hash": "sha256:490c6d11b023a293ce4a37920c2fb86c6b2f11f8072144d2531ae9824c8ebf68",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -306,28 +299,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -337,14 +329,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -361,22 +345,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/west-front.png",
-      "hash": "sha256:7c673229dba97e42e102c625d0e7e1dd111f7a83f56fd5fc8fd6ebf3ce802c0c",
+      "hash": "sha256:e40e5c87017679dd0216c159d2c13e2d0a21f2086e0632f6a202b815f471e145",
       "camera": {
         "name": "west-front",
         "position": [
@@ -401,28 +391,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -432,14 +421,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -456,22 +437,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/great-court.png",
-      "hash": "sha256:2bd07c7eac529867608631a67b8123c3ff1faf26359712937c759c7425bdaf3b",
+      "hash": "sha256:a0b9d450aa630fb5fa12d5d257d75d89879a9254778877b81cba088440b65e72",
       "camera": {
         "name": "great-court",
         "position": [
@@ -496,28 +483,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -527,14 +513,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -551,22 +529,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/small-court.png",
-      "hash": "sha256:8717c6e14da4c6696a3745313ae3584b7f0c56c1ee410488a4e42522f9ed865f",
+      "hash": "sha256:227bb3e7bd0d253c4a55b65374b4b0b4bef5169222229373221d1acb1b3a7e91",
       "camera": {
         "name": "small-court",
         "position": [
@@ -591,28 +575,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -622,14 +605,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -646,22 +621,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/hausmann-lantern.png",
-      "hash": "sha256:52f2b61c303890a41dfeb2d364ade8974df80677ef919db8eccfb4ddc2b45ff6",
+      "hash": "sha256:2140dd8f67642a3660dc16c129efc16e19b85be57d69fe056238df11186b5d24",
       "camera": {
         "name": "hausmann-lantern",
         "position": [
@@ -686,28 +667,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -717,14 +697,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -741,22 +713,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/hausmann-profile.png",
-      "hash": "sha256:49ab44d679ae884d3b130ead4a9095928ca3f5f8cfd2042e472e787d877f3c28",
+      "hash": "sha256:2c850e6c6520177448726c36e768c9ec4455355cc02391ac4e2187ab43c25f5f",
       "camera": {
         "name": "hausmann-profile",
         "position": [
@@ -781,28 +759,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -812,14 +789,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -836,22 +805,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/hausmann-clock.png",
-      "hash": "sha256:cc264358dc46359930213c249e69737c326b41245f26312c6c0d52e5820208cc",
+      "hash": "sha256:5e5ecf7ab8b4221a32b415f96371bf1dc6952615ad0a5b6f95193bdfd93b6063",
       "camera": {
         "name": "hausmann-clock",
         "position": [
@@ -876,28 +851,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -907,14 +881,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -931,22 +897,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/etfe-roof.png",
-      "hash": "sha256:89cc1d16629088eeaa3d956d60e6e872f31f8198c6912dcd46e74c88303d56d6",
+      "hash": "sha256:16354a13098590514e636537532802df345251e08975b82c907ff09318c70f65",
       "camera": {
         "name": "etfe-roof",
         "position": [
@@ -971,28 +943,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -1002,14 +973,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -1026,22 +989,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/georgentor.png",
-      "hash": "sha256:68ca237623eaa7b1f0ede8b184eb409ca9ceb06a1204b4352c0844b6497e0262",
+      "hash": "sha256:3f1e9bd8e5bb2c2a0590adcf85bcbd243205bd7650d82360387dee26d8191d8e",
       "camera": {
         "name": "georgentor",
         "position": [
@@ -1066,28 +1035,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -1097,14 +1065,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -1121,22 +1081,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/long-arcade.png",
-      "hash": "sha256:d1749b2eb804b81a616c18a333476b94c556b2d12f1e10d23f686434409b5fdb",
+      "hash": "sha256:fbe36c0a04a606e18f73637793f50e02e2f5c761afb0b47dda836dc8b47bf22f",
       "camera": {
         "name": "long-arcade",
         "position": [
@@ -1161,28 +1127,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -1192,14 +1157,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -1216,22 +1173,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/furstenzug-frieze.png",
-      "hash": "sha256:cce9b7ed03d438a4cba9cff7e603adb528c7c0e35e42f9595e56aee1ecfaa28b",
+      "hash": "sha256:1c83118550dc9cd199194ec5029967d729da95afc00a9ba3b93de5a51a39c807",
       "camera": {
         "name": "furstenzug-frieze",
         "position": [
@@ -1256,28 +1219,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -1287,14 +1249,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -1311,22 +1265,28 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 10,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:53c1f677724ecfa3c21bc74cdc5a33be53b2d5fa9a1a35079d7d6c34a2c1de40",
+      "hash": "sha256:e9aafbd81cedbc61ffd6e332627ba3930cf46e429e63b1caf84d51770c2bb328",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1342,28 +1302,27 @@
         ],
         "heading": -1.6995682123321845,
         "meshes": 8,
-        "triangles": 61144,
+        "triangles": 63992,
         "bounds": {
           "min": [
-            -74.49837651629991,
+            -68.08143375981128,
             -2,
-            -34.40851541849661
+            -19.34029250189349
           ],
           "max": [
-            186.04196144389198,
+            178.11833091405276,
             100.2699966430664,
-            136.67061402067614
+            117.96828455153928
           ]
         },
         "reviewGroundY": -2,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "9ea3f377-0fba-42c7-9f9c-86808366d9b0",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "30e5e42d-03c8-4f9b-8102-71c63441d32c",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a36258f-db6c-413f-9a6d-f79d837c49ec",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8699efd1-d72d-43f0-9d92-52632776b74d"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "3f80829f-7363-43ca-b0d5-9b4ac6f9532e",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6593a713-62ed-478e-93c9-d0a92ea8d2e9",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "8da88ccc-49e1-4c98-9f6f-4d9523b670a5",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "e041d3a6-502d-4b9e-b62d-c0086a90cab2"
         },
         "loads": [
-          "molen.worldgen.structure.dresden_cathedral",
           "molen.worldgen.structure.dresden_castle"
         ],
         "selectionBounds": [
@@ -1373,14 +1332,6 @@
           51.05417361143377
         ],
         "terrainSamples": [
-          {
-            "placementId": "dresden.cathedral",
-            "coordinate": [
-              13.737352375,
-              51.053501535
-            ],
-            "height": 0
-          },
           {
             "placementId": "dresden-castle",
             "coordinate": [
@@ -1397,17 +1348,23 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 11,
-        "renderedTriangles": 62664
+        "renderedTriangles": 65512
       }
     }
   ],

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const base = new URL(
@@ -517,15 +518,15 @@ export function hotel(o, frame, d = 3) {
     panel(north, 0, 12.6, 0.04, 64, 0.65, d, true);
   }
 }
-export function biltmoreSkyline(o) {
+export const biltmoreSkyline = layered(function biltmoreSkyline(o) {
   hotel(o, undefined, 0);
-}
-export function biltmoreDistrict(o) {
+});
+export const biltmoreDistrict = layered(function biltmoreDistrict(o) {
   hotel(o, undefined, 1);
-}
-export function biltmoreStreet(o) {
+});
+export const biltmoreStreet = layered(function biltmoreStreet(o) {
   hotel(o, undefined, 2);
-}
+});
 const surfaces = {
   wall: { ...landmarkSurfaces.concrete, graph: 'concrete_plain' },
   metal: { ...landmarkSurfaces.metal },
@@ -549,7 +550,7 @@ export const biltmoreModel = {
     { name: 'textile-relief', position: [-7.8, 10, 24], lookAt: [-7.8, 10, 20.1] },
     { name: 'textile-profile', position: [-6.2, 10.8, 24], lookAt: [-7.8, 10.2, 20.1] },
   ],
-  build: hotel,
+  build: layered(hotel),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

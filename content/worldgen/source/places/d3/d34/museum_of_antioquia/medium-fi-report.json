@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.museum_of_antioquia",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.museum_of_antioquia",
-    "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524"
+    "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1"
   },
-  "sourceHash": "sha256:2aeaf2024ab78162abe043594c010b3ef9cea4330c47cc44b429b57133e24144",
-  "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:b6876bb4c64b0769f002d39465c86826ad310f27ca7fe09b058816923505da53",
+  "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
-      "bytes": 65044,
-      "gzipBytes": 13918,
-      "triangles": 788,
-      "cpuBytes": 59088,
-      "gpuBytes": 59088,
+      "hash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
+      "bytes": 80436,
+      "gzipBytes": 17176,
+      "triangles": 988,
+      "cpuBytes": 74472,
+      "gpuBytes": 74472,
       "errorMeters": 2.1,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
-      "bytes": 294552,
-      "gzipBytes": 56736,
-      "triangles": 3754,
-      "cpuBytes": 288564,
-      "gpuBytes": 288564,
+      "hash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
+      "bytes": 313524,
+      "gzipBytes": 60978,
+      "triangles": 4000,
+      "cpuBytes": 307536,
+      "gpuBytes": 307536,
       "errorMeters": 0.95,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d86f0a1180db8f6b908f4fad722e1566541f940ff6612475269deb1dc5ae9f5a",
-      "bytes": 870208,
-      "gzipBytes": 170508,
-      "triangles": 11134,
-      "cpuBytes": 864204,
-      "gpuBytes": 864204,
+      "hash": "sha256:b79fd27eb4e1af6745413ee8abcd3266f84172a8441abab25e757cde93fe7518",
+      "bytes": 1114312,
+      "gzipBytes": 220917,
+      "triangles": 14292,
+      "cpuBytes": 1108296,
+      "gpuBytes": 1108296,
       "errorMeters": 0.33,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
-      "bytes": 1035264,
-      "gzipBytes": 208394,
-      "triangles": 13250,
-      "cpuBytes": 1029252,
-      "gpuBytes": 1029252,
+      "hash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
+      "bytes": 1282484,
+      "gzipBytes": 259544,
+      "triangles": 16448,
+      "cpuBytes": 1276464,
+      "gpuBytes": 1276464,
       "errorMeters": 0.11,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:429b4c3f35f67d52847b3c9d5d02e13440ac37385fcffe13704c689927002b7f",
+      "hash": "sha256:e8166c3599bb748dcb75e9eada60c90693910e0743569db022b192fe9768e118",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9bfad2e627f6cb1b5863b0b74e2afc0e51c0cff49221c74c80f161261a94a03e",
+      "hash": "sha256:74dd144bdebdfa7649277da9bac413705e63c25c6ec7cf29fb7da9e2063f5954",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f4f964ace28ceb0639e5add52edd7c67abdc8578209c4ef02f73c321cd5b1526",
+      "hash": "sha256:b314b77be4c279ef2fcb05976620e2adcb4d65925187d7a4a3334e314ce4d14d",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c6927f17f8d8d7905ac426a19ac46cdb8bd9887a4768323defa00420e3917c0d",
+      "hash": "sha256:6a463787d277dba20c46c943fcf274f34b9d339a843acc757d89bbf3fb31414b",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:83e8750146ac41b8797adccf6f17ae5e06031d0d5a30635ef547ee2090c442c5",
+      "hash": "sha256:191fb836cf1f2378b2c86b727749f6491def47c734e222dd4aa2a31e34e46c3c",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4f7894c913c671b54b6c6e64396212e8921c5912fb4f82ca7e715bfcb5c9cff8",
+      "hash": "sha256:28de48f9f706e118d17259f3cf7d43453256e52618a50c7e1eb01106382087ee",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:24a193d42e02281c78ed14cee9777fa6b3b1a9296d27ede56dffd30f9cf9f41a",
+      "hash": "sha256:485cd09ed6747d84584d043ba29d105edf85629bf2f25e7c3744cbae23740834",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d15f2c7a554220c2d93b5726f14a186c5f97f87d7e7ac8cd144bbbb819ae4e4b",
+      "hash": "sha256:97d79a5ab352b39516802883cc8a8ddb4024e5833b441bd07aef5e77940e06a8",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dad4c26c08b9761a03edc189bc60d015ee4d9a701d3ac31ab7ae566bfdb02c99",
+      "hash": "sha256:61b5f68868812fbb92aa3eb21ef54fd8eb8f6daee771704f7ea54c4a0aa23259",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a454b3b662354761ab9eadbd9eb680a1d8a4916e722c81668c16bcf86c878759",
+      "hash": "sha256:2c7eb3afbd5d19e909df36f51039682e4b3528020e87b7d8189f774ccba36415",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dcc48468112b79ad79178b3dfab9ca6e30c5c39c97acac60fdfb1a301b82f8bb",
+      "hash": "sha256:09b90f6a1e3fe159abcad327e9cf93b460da4c05ae3b5e7239762d47de2f4c97",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:42c8aec38830d1b0cd3e3ff18393d07b70050b09f9dc9e015dd2a125aa5a633e",
+      "hash": "sha256:acdeaf7e5b829962a4364692f974dcc266cbba3452e9e0c1bf2abe5bd60b08fc",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:343ed6a3d4971d550d0a7a26f52a486470fc0044e1d9a2a005c2dd8dbaa1c78d",
+      "hash": "sha256:9d3341a1ea55a243caea4f56a6e9c27a58573610345f62b16e246544416be095",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 131862,
+        "triangles": 132062,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-and-open-courts.png",
-      "hash": "sha256:ed78d9404ef9cd705a5cb4bf56ae40d27f7333dadfac4a41ee8616e394fd6547",
+      "hash": "sha256:160983ee312bf2e353992adf3433814c8405995275f4fa8369b4f9d884b013e8",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carabobo-elevation.png",
-      "hash": "sha256:7dbb16deecd621de4df763acdc19bc62fccf303541fb51136cd8c5ea4264386b",
+      "hash": "sha256:e3d8e9f0c16f744d2d76161ceec73aeb683b25bd5f65a3f14d88a7e54dac1705",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-court-gallery.png",
-      "hash": "sha256:6cbc87616d976e0c31185774c973e46fc0ed4c53d636ee1f859ff804d2d913e9",
+      "hash": "sha256:13afc5ddc317191486ad5463776041ed777c080b8f40f317eeb95924189df6a4",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-of-antioquia-skyline.png",
-      "hash": "sha256:d2e84a9eff3d91b278e0769eb82d91ba539295613fd07dcd62c560f58c5f6bdb",
+      "hash": "sha256:1ad9b342636ec0cc0960d3071e436836ee15d7dda77d3e2e5b338f90faf079ae",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-of-antioquia-district.png",
-      "hash": "sha256:1c72087c36bbfc9439f4a9120c45c6f866843e6e7b7dfcdf4835fb8ccb5ad8bc",
+      "hash": "sha256:068f65fcd5a36fb68ef701a16d55f73e716c0c2bca5804a0746c116efaf6dcbb",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-of-antioquia-street.png",
-      "hash": "sha256:b5e12ff05cbad0bd1707bd00faf8e8c3c3ee18f708efcfcb4a1f5899204e3aae",
+      "hash": "sha256:a255e654bf3f176c9d1defd35b92157c4a33151ac0966bc32d8ba312ef79948d",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:d86f0a1180db8f6b908f4fad722e1566541f940ff6612475269deb1dc5ae9f5a",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:b79fd27eb4e1af6745413ee8abcd3266f84172a8441abab25e757cde93fe7518",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 148448,
+        "triangles": 151606,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-of-antioquia-closeup.png",
-      "hash": "sha256:63f90bd5d7fef88c5924c8cd89adb45e0f9db46d604aaacd29e6d42d5f0f2b3e",
+      "hash": "sha256:792f16d6dfaf24c0c81746fb6458ef69227020742b5c58ab0ce74dadaefb5025",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1c1e7aaf62de17e6972838ade7668707c29bb80119d1df7e325077445df12a27",
+      "hash": "sha256:8a8ce93c074bd27b49a2879eec54a85efc8057878c2cd0715b08757ade89724d",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:680b17edbc7f4d9bbf761d5db70b1a96bf6f927e838f0faaa7d710864d865063",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c76166292f264cea7545855a6bc4807052ff053f7484f71e8ffdc482d3f66b5d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138102,
+        "triangles": 138302,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4f7894c913c671b54b6c6e64396212e8921c5912fb4f82ca7e715bfcb5c9cff8",
+      "hash": "sha256:28de48f9f706e118d17259f3cf7d43453256e52618a50c7e1eb01106382087ee",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:868d2759b338701c4ba4b85003954d6a0cae7dbf37a035b5ae7de36929b9eebc",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:3bc590d4f1461057dbd3a5224500d6f25c307536c1ad68de88e66b06a2509cf9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 141068,
+        "triangles": 141314,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8936f6c5b0ffddc810a553c637a452b12f940336545a300520525ac74194e8e2",
+      "hash": "sha256:f8911b1e28474266bca54486abcfc09d47491f835840530faea27b60b894ac41",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:d86f0a1180db8f6b908f4fad722e1566541f940ff6612475269deb1dc5ae9f5a",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:b79fd27eb4e1af6745413ee8abcd3266f84172a8441abab25e757cde93fe7518",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 148448,
+        "triangles": 151606,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:973dc2cfad3530329f69587fa8f8288ea7867c41d0c121a11718f6d95f17d627",
+      "hash": "sha256:7cec49020001d2ae2522c84643c36b460ad01f9b1c84910721cba7005f1d73f0",
       "state": {
         "assetId": "molen.worldgen.structure.museum_of_antioquia",
-        "runtimeHash": "sha256:0f958055746ac05c996e48a695e77c458fbd565a7c7b48fd32a451ca70063524",
-        "lodHash": "sha256:f3c7cb2e6fe74693d931c020d1534392495738eb223afa172c86bf5c39ee97b3",
+        "runtimeHash": "sha256:d0237f03d7d8b4315ae68ff6fe1cc657deaaaf0014d32d63cae7399d429b77b1",
+        "lodHash": "sha256:c2a92672eb31df1dc167bd4e5398284b2c9162e61ac4edfbb7cde162ebe6004e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 150564,
+        "triangles": 153762,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d34/museum_of_antioquia/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.96,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { courtOutline, terminalOutline } from './terminal-plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.81 },
@@ -430,7 +431,7 @@ function terminal(out, detail) {
   roofGlass(out, detail);
 }
 
-export const buildSkyline = (out) => terminal(out, 0);
-export const buildDistrict = (out) => terminal(out, 1);
-export const buildStreet = (out) => terminal(out, 2);
-export const buildCloseup = (out) => terminal(out, 3);
+export const buildSkyline = outward((out) => terminal(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => terminal(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => terminal(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => terminal(out, 3), { grade: -3 });

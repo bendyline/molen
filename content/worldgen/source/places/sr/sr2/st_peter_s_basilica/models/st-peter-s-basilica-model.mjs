@@ -26,6 +26,11 @@ import {
   up,
   xz,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['carving'];
 
 const surfaces = {
   stone: surface('wall', 'stone_ashlar', 0.86),
@@ -1075,7 +1080,7 @@ const basilica = pavilion(
       },
     ],
   },
-  draw,
+  layered(outward(draw, { grade: -2, maxTriangles: [1000, 4000, 16000, 64000] }), { over: LAYERS }),
 );
 
 export const { skyline, district, street, closeup } = basilica;

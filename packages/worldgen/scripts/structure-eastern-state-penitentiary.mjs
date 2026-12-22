@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, c, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['concrete'];
 
 const framePath = new URL(
   '../../../content/worldgen/source/places/dr/dr4/eastern_state_penitentiary/map-frame.json',
@@ -495,27 +499,36 @@ function build(o, frame, detail) {
 export function easternState(o, frame) {
   build(o, frame, 3);
 }
-export function easternStateSkyline(o) {
-  // Match the darker shared masonry/slate appearance after those graphs disappear at skyline distance.
-  const flat = Object.fromEntries(
-    ['addTriangle', 'addQuad', 'addConvexPolygon'].map((name) => [
-      name,
-      (slot, ref, ...args) => {
-        const color = args.at(-1);
-        if (Array.isArray(color))
-          args[args.length - 1] = color.map((v) => v * (slot === 'roof' ? 0.3 : 0.65));
-        o[name](slot, ref, ...args);
-      },
-    ]),
-  );
-  build(flat, JSON.parse(fs.readFileSync(framePath)), 0);
-}
-export function easternStateDistrict(o) {
-  build(o, JSON.parse(fs.readFileSync(framePath)), 1);
-}
-export function easternStateStreet(o) {
-  build(o, JSON.parse(fs.readFileSync(framePath)), 2);
-}
+export const easternStateSkyline = layered(
+  function easternStateSkyline(o) {
+    // Match the darker shared masonry/slate appearance after those graphs disappear at skyline distance.
+    const flat = Object.fromEntries(
+      ['addTriangle', 'addQuad', 'addConvexPolygon'].map((name) => [
+        name,
+        (slot, ref, ...args) => {
+          const color = args.at(-1);
+          if (Array.isArray(color))
+            args[args.length - 1] = color.map((v) => v * (slot === 'roof' ? 0.3 : 0.65));
+          o[name](slot, ref, ...args);
+        },
+      ]),
+    );
+    build(flat, JSON.parse(fs.readFileSync(framePath)), 0);
+  },
+  { over: LAYERS },
+);
+export const easternStateDistrict = layered(
+  function easternStateDistrict(o) {
+    build(o, JSON.parse(fs.readFileSync(framePath)), 1);
+  },
+  { over: LAYERS },
+);
+export const easternStateStreet = layered(
+  function easternStateStreet(o) {
+    build(o, JSON.parse(fs.readFileSync(framePath)), 2);
+  },
+  { over: LAYERS },
+);
 const surfaces = {
   ...landmarkSurfaces,
   glass: { ...landmarkSurfaces.glass, localRef: 'palette:#ffffff' },
@@ -530,7 +543,7 @@ export const easternStateModel = {
     'Surviving radial prison with seven original cellblock roofs, later infill blocks, central hub, castellated Fairmount Avenue gatehouse, deep chamfered barbican entrance with barred gate and recessed faux portcullis, high stone perimeter and watch boxes.',
   camera: [265, 180, 320],
   mediumFiContext: { scale: 2.5 },
-  build: easternState,
+  build: layered(easternState, { over: LAYERS }),
   qaCameras: [
     { name: 'front', position: [3.45, 17.355, 418], lookAt: [3.45, 7.245, -3.2] },
     { name: 'back', position: [3.45, 21.36, -424.4], lookAt: [3.45, 7.245, -3.2] },

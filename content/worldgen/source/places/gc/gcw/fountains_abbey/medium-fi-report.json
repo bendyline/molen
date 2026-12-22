@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fountains_abbey",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fountains_abbey",
-    "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d"
+    "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84"
   },
-  "sourceHash": "sha256:f674c7c1411f40d7169b510188cfc074ec0f00859e5dc3166e26954c30864234",
-  "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:57185835b1b7c7b21c22dcc275b0a1b0ce4a618af21b514a16542eb97666492d",
+  "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
-      "bytes": 64704,
-      "gzipBytes": 15522,
-      "triangles": 836,
-      "cpuBytes": 59592,
-      "gpuBytes": 59592,
+      "hash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
+      "bytes": 66384,
+      "gzipBytes": 16425,
+      "triangles": 864,
+      "cpuBytes": 61272,
+      "gpuBytes": 61272,
       "errorMeters": 1.18,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
-      "bytes": 275500,
-      "gzipBytes": 67161,
-      "triangles": 3854,
-      "cpuBytes": 269148,
-      "gpuBytes": 269148,
+      "hash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
+      "bytes": 285124,
+      "gzipBytes": 69897,
+      "triangles": 3999,
+      "cpuBytes": 278768,
+      "gpuBytes": 278768,
       "errorMeters": 0.42,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5931e86117fb7dc5d7bcf97242aef435e813dedb0e77441273877e27fdf85b9f",
-      "bytes": 1041648,
-      "gzipBytes": 270613,
-      "triangles": 14792,
-      "cpuBytes": 1035264,
-      "gpuBytes": 1035264,
+      "hash": "sha256:b059373e9741ba830575cfe40f79e3081441c09f3ec3a8d01e47a865e7ba82f3",
+      "bytes": 1106440,
+      "gzipBytes": 291934,
+      "triangles": 15827,
+      "cpuBytes": 1100048,
+      "gpuBytes": 1100048,
       "errorMeters": 0.135,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
-      "bytes": 2350976,
-      "gzipBytes": 623024,
-      "triangles": 33568,
-      "cpuBytes": 2344560,
-      "gpuBytes": 2344560,
+      "hash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
+      "bytes": 2537776,
+      "gzipBytes": 674228,
+      "triangles": 36399,
+      "cpuBytes": 2531360,
+      "gpuBytes": 2531360,
       "errorMeters": 0.045,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:622e1227105d9c8022734681361e6a72411d8b659b49fec9004ce6381b2db76e",
+      "hash": "sha256:5b02336d02b2c6685563632a8707c1773441d04776ea596a7e5e7e1d45785d25",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -163,7 +170,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -171,17 +178,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fc17c62c46adeb1ba39b6d56531e468c5869ca55232e57aee96fbd9398668f4c",
+      "hash": "sha256:1ea7ca94c109629b95d2440d2186e91fc8fb6db4573eada15c1f5d34b7bd8e23",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -234,17 +241,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f1f846427ffe3b636235822de1893f7ef435bed55e4f201e10f7504237bde44b",
+      "hash": "sha256:883f90c3973db6f319bbc9cedbbddfd1d9af7d83e5065e129524660fe2b2a1c8",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -289,7 +296,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -297,17 +304,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:94f40c4dc70297d58837d94256e2adf85fb1753bab6dfead0f6a2b3deccbf858",
+      "hash": "sha256:7e8a67dd6ee2a62260667c53c0dffe7c2e502e5037cf3b211fb1b90ffe64d2a5",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -352,7 +359,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -360,17 +367,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cbe7e7d178b56e507182a7138f649fccc638f492ee0204c00f885be6eb319a4d",
+      "hash": "sha256:7d18c8b4230049995a293eb1fab0ed58cd5e50e8b290b80bf3c178fc274e21c3",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 18923,
+        "triangles": 19468,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -415,7 +422,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -423,17 +430,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c4717620e16c455510261b7e33da5b0277daa8b3f1b70e51b05bd6ae660a2b90",
+      "hash": "sha256:36e71adfddb155813d2fa5d529bb76ef4f8cc430a593789c50cecdb2fc3ceefe",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18923,
+        "triangles": 19468,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -478,7 +485,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -486,17 +493,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:86ffa3b4f67b494aecb413f307676dd3f41603b43bf8ea1b9e8a5e864b9e57e9",
+      "hash": "sha256:73bb4ed381f4e8a5c208c75f15aa68dd073b3cabe55628d793d0a3aa9c96043b",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 18923,
+        "triangles": 19468,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -541,7 +548,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -549,17 +556,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:45ad950002a8c0288b01fa43bb6c9ad1fcc8f45aa07aea6b3970e248291c7b2b",
+      "hash": "sha256:6c0d1ebb494d45771dd3b603d4a90b469840907e35fe49ade0633b71efa48345",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18923,
+        "triangles": 19468,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -604,7 +611,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b1b118770c650430a5915bdf3ddaca0cf73a2059af46b563c1b3bf5db33b2b03",
+      "hash": "sha256:1d2dfa3d4aaf5ffa7f7ff8b405eaba6be6264d5af51d978ab33946399d035238",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 15905,
+        "triangles": 16333,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -667,7 +674,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -675,17 +682,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:86a275bd1f1d34b297f0d1db44871ecdab82af1b666567767273188f20207cf8",
+      "hash": "sha256:96d04ee1e4f6d7719503ab3a954e44ba2e29538549adacd81df9bb84a8633216",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15905,
+        "triangles": 16333,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -730,7 +737,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -738,17 +745,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6b345ea9154effd91686e25f202030b5254b93cad7127eb0658c727e02d9e46d",
+      "hash": "sha256:0caf786f8c24114e36d58a79bd98d63689baf91a27ff3a7c3594be5e27c8f038",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 15905,
+        "triangles": 16333,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -793,7 +800,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -801,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c024f5b83251041b78de07a78056ffd0e249164fcb00c4849f3e8850ee9368b7",
+      "hash": "sha256:24cbca8f1ac36ff1523678c23d3d999d7c29111ff0e2370c6654956102899bb3",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15905,
+        "triangles": 16333,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -856,7 +863,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -864,17 +871,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:810f43b22cedbb6ea63bc0a242aae339d94f65264c61e18af1930a482b2730e4",
+      "hash": "sha256:b1eaccad4f9e0aacb8409275faddcb621380f1cf097610915b71310a7ac75388",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 9665,
+        "triangles": 10093,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -919,7 +926,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -927,17 +934,17 @@
     },
     {
       "path": "medium-fi/west-lancet-and-south-arcade.png",
-      "hash": "sha256:6ac53967afac7adb16b4e9951d0d7adb10434c1562647e6d91bb0ceb90ff84ce",
+      "hash": "sha256:b147b7346f4bfdf4b438deddcb3a3c30a8ae5286e98e7f0fac4a1fc0c50c401b",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -982,7 +989,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -990,17 +997,17 @@
     },
     {
       "path": "medium-fi/cloister-and-huby-tower.png",
-      "hash": "sha256:4b409de147b2baf82068ddde970055b8772643bb7b7e0c2ece0160d34eb345bb",
+      "hash": "sha256:0a7f553f75613a1793c8102413e194a20c8de975cc2e53a9d373a02ae484a6bb",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1045,7 +1052,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1053,17 +1060,17 @@
     },
     {
       "path": "medium-fi/through-the-cellarium.png",
-      "hash": "sha256:8bde895c56bb75fc487025ac727ec22096fa5310af6534aa966fa098484666c4",
+      "hash": "sha256:b1591073c7f441ebbe86ddab05586bb5e8b35bcacebdbc20bbf8a0f5cd766ebb",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1108,7 +1115,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/skell-vaults-and-refectory.png",
-      "hash": "sha256:c0343a6d5c57666e506359965f0cf4753bec26fe73fecdb14b626ccb92d19fd3",
+      "hash": "sha256:c9485e21a1a7093689e38384a324416684fb56c78b28feee7c1ac6d4c1117d43",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1171,7 +1178,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1179,17 +1186,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2d05aa5d51ca9d35d2a269adc99345d0fa52296f441b57e576130e0aaf6d8470",
+      "hash": "sha256:9d83bcb0a19a02c4834a194f234099a293f9b8262c4b8b3f5c4168acea5cfd88",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:8537d428cd3cca72759b67ba3bebb7152446670709b3d348001755ce97db71ca",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:48085d17793f598578aaa282ac009e7f672494d9f970e55b0876983ad05b6273",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 15905,
+        "triangles": 16333,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1234,7 +1241,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1242,17 +1249,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c4717620e16c455510261b7e33da5b0277daa8b3f1b70e51b05bd6ae660a2b90",
+      "hash": "sha256:36e71adfddb155813d2fa5d529bb76ef4f8cc430a593789c50cecdb2fc3ceefe",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:713d8a0c926963d0ca8815456d8e4944dc5b81b8b7c9ea3feb56f9bb32d719b9",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:d181d7956fa85d4e91d1fff1eddf28dee8e973dc07e9c73b8cfba949f5af5737",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 18923,
+        "triangles": 19468,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1297,7 +1304,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1305,17 +1312,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c6fe04f028c6f7c75c5b409cebfc9e9ff557b80d8407d7a8b896be5466ba15fa",
+      "hash": "sha256:784dcb051343d3df2394516f66bbafbc971f516190d8676ca55590b827afd2db",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:5931e86117fb7dc5d7bcf97242aef435e813dedb0e77441273877e27fdf85b9f",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:b059373e9741ba830575cfe40f79e3081441c09f3ec3a8d01e47a865e7ba82f3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 29861,
+        "triangles": 31296,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1360,7 +1367,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1368,17 +1375,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:aea2dbdf31148a29f452cb4f7b397e2b5ebbf2cbc27fb5bb51d36b19dd4731f6",
+      "hash": "sha256:6ecb048f962dd89f493095e8ea8169a9481e30e7daba4c809bd3701ffef3bc2f",
       "state": {
         "assetId": "molen.worldgen.structure.fountains_abbey",
-        "runtimeHash": "sha256:6ad2b207a0ab8d047e4accff03b9262431f1be201e398cf445aa294646d5f49d",
-        "lodHash": "sha256:4ad5a41f4eb4aa4fabb86d2ff62d8147c533e72fe1c6314f6022f6d6d73f0820",
+        "runtimeHash": "sha256:8655644fd5689bbb48b4391f0aed9d7548d39316feb0e5a14019100d927a7f84",
+        "lodHash": "sha256:2a75b9af1057f74a3160fdad30c259f894c3c02ddb155bb43feb2b288cc51299",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 48637,
+        "triangles": 51868,
         "groundY": -28,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcw/fountains_abbey/terrain-review.terrain.json",
@@ -1423,7 +1430,7 @@
           "holes": 0,
           "triangles": 28,
           "shorelineCutouts": true,
-          "bankTriangles": 282
+          "bankTriangles": 714
         },
         "cameraYaw": 0,
         "reflections": "none"

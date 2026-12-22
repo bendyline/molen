@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-    "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195"
+    "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717"
   },
-  "sourceHash": "sha256:c21aec6d3305194ff477c5d42ea430708596678f81423a8207a1b0ac9e872768",
-  "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:aec383acf650983a2dc034d5d829f46cd61900c7496a6a392d784807600ca623",
+  "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
-      "bytes": 83228,
-      "gzipBytes": 20240,
-      "triangles": 966,
-      "cpuBytes": 73444,
-      "gpuBytes": 73444,
+      "hash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
+      "bytes": 85340,
+      "gzipBytes": 21464,
+      "triangles": 999,
+      "cpuBytes": 75552,
+      "gpuBytes": 75552,
       "errorMeters": 2.2,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
-      "bytes": 195920,
-      "gzipBytes": 47188,
-      "triangles": 2444,
-      "cpuBytes": 186100,
-      "gpuBytes": 186100,
+      "hash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
+      "bytes": 235376,
+      "gzipBytes": 56503,
+      "triangles": 2959,
+      "cpuBytes": 225548,
+      "gpuBytes": 225548,
       "errorMeters": 0.9,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a484ed1b03b793d06b0c707bffdbd9d5d6560b0f0c94d124b004267ba0c792ae",
-      "bytes": 1055508,
-      "gzipBytes": 268250,
-      "triangles": 13508,
-      "cpuBytes": 1045600,
-      "gpuBytes": 1045600,
+      "hash": "sha256:7c9a83db24638557dcf16d86e8dd488c261f0ff1cbbd978333508b91dd3b9852",
+      "bytes": 1122756,
+      "gzipBytes": 284382,
+      "triangles": 14382,
+      "cpuBytes": 1112836,
+      "gpuBytes": 1112836,
       "errorMeters": 0.36,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
-      "bytes": 1405008,
-      "gzipBytes": 357138,
-      "triangles": 17754,
-      "cpuBytes": 1395076,
-      "gpuBytes": 1395076,
+      "hash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
+      "bytes": 1473076,
+      "gzipBytes": 373078,
+      "triangles": 18646,
+      "cpuBytes": 1463140,
+      "gpuBytes": 1463140,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:561aad3c6c538da529e413818c2be791c29be350c32b867c18e04f54de1ef974",
+      "hash": "sha256:d49b369b5c0f7b18d08a1454937f892b1b1fa4546c22b6e6094e1ec3ad8f223c",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c821c74b6853e6bfd289439a8de7d0f0ba1efd1fb1a62a9f346e0c9d7cd9db8e",
+      "hash": "sha256:3a38b0edecaa1438e788ce4c7899f3771efa91206061c8d97e470b285c87d406",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6a65f8424c2d8f4055570a7d7a7211caf6bb4e2413c3331458f235f60afacf59",
+      "hash": "sha256:c219f51d3177095ee0976e46dde3ccb940c4e7b6017df59600c559d05b68de9f",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3bfcf68c9a7f439cd71eaf2bb042f5be8de3e7092341fb68080d820ecd9f2720",
+      "hash": "sha256:206490aef9ddc2ef8889d000e4522d0f591120740e476d1a51709180d67559e6",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2f586d69c2c6ed4230460dcdef51a82cc7576082e61c61dc50ae0c2b941cf2db",
+      "hash": "sha256:533471ca26c30f40ff3af4e85adb617574d6925af2c94b847342faac873d06ce",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:21375bcb8d0a56b1c394da73bc18d0c8c95b50d896a777835eaca74c2ef248fb",
+      "hash": "sha256:9dc9a8dfa2f047306b7f0f2da994da04c416c4e548baaf33e18e401c74289290",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9a8e1dc20e42c84bf96ba06abff9e02d3261b21341b7be782a920121097d635d",
+      "hash": "sha256:ae3660e4f73e2969f37b5edc9c318a75d15649d2cb26a6b25057c463d5ef6674",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2e367cf074245797193530f4ca0350b8a362f116219f6cc8edf195716065a422",
+      "hash": "sha256:7f32f532c8ed22bf5064eca7ce0be59840c0ab69569a14369eae3815eb737db4",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:730c35dc42bd10107066ad0e488e4d56a4f2493a2cf1be3c552ac9acbc150aa1",
+      "hash": "sha256:3c7f3a9a1dd39cd575e77a6e99cf336e7df43afcc4b353020af599e6d0196df2",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:54de086a071c3058aac98ba3a4ee6ea77da3d4f4fe96f563758a349224f49e1f",
+      "hash": "sha256:03d1684cca505919bcd839b971ab2329475512cb4979f2797a615223f6745e41",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bb9e1147dc988094c91224bb3d4b334fa684205dbca6e3b9c8ae2e9cc1c7fe30",
+      "hash": "sha256:097118414f336a8de0320833e7a929033258d16b7029710d70618930b292c130",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f77706300998e194fe905c24961736ba2e52fab25c1b20f56a5b04ab4cd16fcb",
+      "hash": "sha256:fb63e328cffc7f4b70afc56310ff0f1e7e29648745780af66cebdc8eb607d478",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2f683ab3182b7e2241a9bbb6aa109f4ffee1b9a07bca6a5677e67ba746160bb6",
+      "hash": "sha256:239ec405f4d5d308ef21e86a554b7002d3098109712c1bfe0bfbbd569988f955",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 32218,
+        "triangles": 32251,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/park-facade-and-curved-fronton.png",
-      "hash": "sha256:9d2c46fe93924f5261d52d130132d960a6d449af80b4320849860a9a0cddf464",
+      "hash": "sha256:48c90869b809cba030102039ada097554186e146c1c45d8f0fc86ec2f5fcc1ae",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-double-arcades.png",
-      "hash": "sha256:09b661c88cb0307c71f74b3e06f902a7d291f5b0c0b4ada5e398ca99330d626c",
+      "hash": "sha256:83c4d899cb5961964dfcc1a4593a65ec5c0915a4f9b8fc33f447e30a2a8cd33f",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-eastern-addition.png",
-      "hash": "sha256:c8562612d9e52577b159ae179f46d371b89dcf9d712f90c4a8499412024f5b7c",
+      "hash": "sha256:bb57279b0d901b032c0778a407617c2996b35c269ca221d1d854eb08c5de1b2d",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sapieha-palace-vilnius-skyline.png",
-      "hash": "sha256:51f460a549f07b75ecdb4c5d3d385e47dba95dd52508dcbce693485298108eef",
+      "hash": "sha256:7c9d53d38076961c476d9e7152ebe18bb6b3530235d5d9ed1782bc16d2e48745",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sapieha-palace-vilnius-district.png",
-      "hash": "sha256:6a27682f125c9396fc643042765be15d5204c7e8428ad42072e3760bc1e47334",
+      "hash": "sha256:c6871b38412846c80becd8dae4500ab43925e5da11f9f178991523162e738e2e",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sapieha-palace-vilnius-street.png",
-      "hash": "sha256:b19be0290060f6bd48a393738e8fe42f27c4075a5b1745e166106a11fd715a01",
+      "hash": "sha256:54c0fe7a75b455cfec8443595b6df2ce817d34cb6c79340b2ffd171ccf36d6e9",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:a484ed1b03b793d06b0c707bffdbd9d5d6560b0f0c94d124b004267ba0c792ae",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:7c9a83db24638557dcf16d86e8dd488c261f0ff1cbbd978333508b91dd3b9852",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 51000,
+        "triangles": 51874,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sapieha-palace-vilnius-closeup.png",
-      "hash": "sha256:ad6967925655ba8ace1f4bc85e5895d03d62b08738ea5cbcc882171804944f8f",
+      "hash": "sha256:962e2eb60b9f6a26a8b9156bb603695b1084632b0d42cd09b3e6e3758b513a7f",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:89427145735fb65258eacf748fbcab4b040d7614c24b4d7f7e2cac917d924af3",
+      "hash": "sha256:442ebbc67856cf44dfaedd0e69c81e388896bb13991973e9bb259577ef367877",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:12c68f270b75dda6429c06e4cd3a20015c01628eb9e67be359527fab97f961c7",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:9cbb2f92e1f6f467bc1d5e41dc0356a5e4667bb3aea155cec1b1936cab99d167",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 38458,
+        "triangles": 38491,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:21375bcb8d0a56b1c394da73bc18d0c8c95b50d896a777835eaca74c2ef248fb",
+      "hash": "sha256:9dc9a8dfa2f047306b7f0f2da994da04c416c4e548baaf33e18e401c74289290",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:c4f4470f912db171cb55c530ca481214a86ab1fc0c6ac6c19f1f4df7ed47cdd1",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:34de051293bcb0ce9e8eb1f1b2a0bb700dd02878ac35538424a3d0815f637373",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39936,
+        "triangles": 40451,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3f7e1493a7d12d2d804e045748fbb9853526d94c04250ee7368d8a2041da993a",
+      "hash": "sha256:b791a73baa8bb2552dcb90d62bdacab64942309cc2e837400964cee8accc83c6",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:a484ed1b03b793d06b0c707bffdbd9d5d6560b0f0c94d124b004267ba0c792ae",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:7c9a83db24638557dcf16d86e8dd488c261f0ff1cbbd978333508b91dd3b9852",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 51000,
+        "triangles": 51874,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bf43dca2ab6f2847eb049079239f0b15ba5583dc93c4956b1506d6c273e9b8cc",
+      "hash": "sha256:a03eebbaf540e1a4759461cd8ffc69ceca338739a66a8d4e61534986f19daf3b",
       "state": {
         "assetId": "molen.worldgen.structure.sapieha_palace_vilnius",
-        "runtimeHash": "sha256:b41399f54a55d12a5f3b14533c6fed386d06493507b4559bf0cdd21de6e44195",
-        "lodHash": "sha256:eefccff04ad14d3d21872341ab55b5c5ee90101ebd505d134882caf503844183",
+        "runtimeHash": "sha256:67dcea8d26bad5789bc58718060cf2417fbdd52dd30c5399e9a131830ffd1717",
+        "lodHash": "sha256:86f21f2c8e64384836f8fb97f053f402e19f5b98d8863217f588d390b7fec261",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55246,
+        "triangles": 56138,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u9/u9d/sapieha_palace_vilnius/terrain-review.terrain.json",
@@ -1371,7 +1378,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

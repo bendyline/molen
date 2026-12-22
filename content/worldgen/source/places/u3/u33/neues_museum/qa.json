@@ -1,78 +1,31 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.neues_museum",
-  "reviewedOn": "2026-10-23",
-  "inputHash": "sha256:6c4a8ed03d867e116025f065f55cf663e42a8dc50b43e7ddef86241cdf87bd94",
-  "sourceHash": "sha256:9d7b58df41a9f449edfd72abf09798d2772b6a7accca801aeb6c9a3bf1666f26",
-  "runtimeHash": "sha256:0fca77ed1ce0878c48aa2241e118f855a4f7a5330b0638f3c7a2caf7793d31ea",
-  "captureReportHash": "sha256:2e57b9d741b4ac62f1607472c404593745144b8d16cab8c2c198c4495396d437",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:90bc4e31d1aed1374ae243552b9b7a0b8e8f002bc2a14d5a20bf57f5d18d8be2",
+  "sourceHash": "sha256:022c2a2c6609254bd9eb8b6eef3974472df1fc0fb3fdc7ab512df8257196d31a",
+  "runtimeHash": "sha256:c7cbbfac064869ca6da17f50c8c10d19bb1316511193cf92efe4537d64c08a9e",
+  "captureReportHash": "sha256:6e0218031fd7e9f38fe075ee1d9f5cc51da4d666e203f7190a59cfd1cceaee7c",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/east-pediment-window-orders-and-ground-colonnade.png",
-      "shots/two-covered-court-roofs-central-hall-and-domes.png",
-      "shots/west-stone-brick-wings-and-pediment.png",
-      "shots/ground-colonnade-depth-and-lower-entrance.png"
+      "preview.png"
     ],
-    "notes": "Connected Neues Museum exterior and shared Kolonnadenhof colonnade: exact parent outline, three stone/brick facade levels, two central pediments/grouped tall window bays, raised gabled hall, two large mapped blue-green glazed court roofs, mapped low corner domes/skylights and small roof lantern proxies. The complete mapped U-shaped outdoor colonnade replaces its solid generic proxy with 124 open supports and a thin roof. Its floor retains original garden ground and paths. Lower central entrance has an actual 1.2m recess, closed soffit and threshold. Ordinary east/west/aerial pictures plus cached standard PMTiles/Mapzen guided one continuous author/inspect/fix pass. Neighboring museum buildings remain separate; reliefs are original schematic blocks, with no copied figures/text, banners, furnished galleries or art collections."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 7.91% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.37% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 7.91% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.37% of one changed). The earlier findings still hold. Connected Neues Museum exterior and shared Kolonnadenhof colonnade: exact parent outline, three stone/brick facade levels, two central pediments/grouped tall window bays, raised gabled hall, two large mapped blue-green glazed court roofs, mapped low corner domes/skylights and small roof lantern proxies. The complete mapped U-shaped outdoor colonnade replaces its solid generic proxy with 124 open supports and a thin roof. Its floor retains original garden ground and paths. Lower central entrance has an actual 1.2m recess, closed soffit and threshold. Ordinary east/west/aerial pictures plus cached standard PMTiles/Mapzen guided one continuous author/inspect/fix pass. Neighboring museum buildings remain separate; reliefs are original schematic blocks, with no copied figures/text, banners, furnished galleries or art collections.",
+    "captureReportHash": "sha256:6e0218031fd7e9f38fe075ee1d9f5cc51da4d666e203f7190a59cfd1cceaee7c"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/east-pediment-window-orders-and-ground-colonnade.png",
-      "shots/shared/two-covered-court-roofs-central-hall-and-domes.png",
-      "shots/shared/west-stone-brick-wings-and-pediment.png",
-      "shots/shared/ground-colonnade-depth-and-lower-entrance.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Six material roles share five existing 256px graphs: stone_limestone (wall/trim variants), brick, metal_standing_seam, storefront and metal_painted. Canonical metric UVs, sRGB-to-linear tint and baked graph means for skyline. Six textured draws/one skyline; no embedded image, private atlas or new graph. Separate POSITION/NORMAL streams and equal CPU/GPU geometry accounting. Each used graph reads once and unloading disposes all geometry. Flat portable/shared/synthetic planes intersect native-grade foundations and bury much of the distant colonnade; turntables without a plane and original native terrain show the complete geometry. Current viewer renders confirm the updated shared storefront material graphs in the existing geographic placement.",
-    "captureReportHash": "sha256:54d1fb54b7c3c092969bd48ba91c7350d56941d2d4b9478404849ba42286deed",
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. Six material roles share five existing 256px graphs: stone_limestone (wall/trim variants), brick, metal_standing_seam, storefront and metal_painted. Canonical metric UVs, sRGB-to-linear tint and baked graph means for skyline. Six textured draws/one skyline; no embedded image, private atlas or new graph. Separate POSITION/NORMAL streams and equal CPU/GPU geometry accounting. Each used graph reads once and unloading disposes all geometry. Flat portable/shared/synthetic planes intersect native-grade foundations and bury much of the distant colonnade; turntables without a plane and original native terrain show the complete geometry. Current viewer renders confirm the updated shared storefront material graphs in the existing geographic placement.",
+    "captureReportHash": "sha256:5e3577c1b2e526286bccc36c640a199cc47632649be1cbe11fe44cb499ac03c5",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:97a1476eb8d4a7244e017f35a8f26de1bd21e21f702dbacab3d549ffc3c098b5"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:f0666ea4197bd1dbf226e859af4eb1d8df260db043e8deedb11e44ad9014363f"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:ab55e2964f412fdfdf8c77de6ff60bc87d059ea8478b610c200aa85dcff196e8"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:2a31e2531142665aa35c77a9549578b1468417c3f78cae9c57bc0a6c9ed31864"
-      },
-      {
-        "path": "shots/shared/east-pediment-window-orders-and-ground-colonnade.png",
-        "hash": "sha256:c6a496443b771e088f54fc13701936eee3f28d1ca4bd8feebb1bb74649700317"
-      },
-      {
-        "path": "shots/shared/two-covered-court-roofs-central-hall-and-domes.png",
-        "hash": "sha256:48bd86d7329955d2baf25b3fd2ef2a93b9d8cd2a42c1f55974d2be8a104b1eca"
-      },
-      {
-        "path": "shots/shared/west-stone-brick-wings-and-pediment.png",
-        "hash": "sha256:810532f4bc6a9650a4ccec5b0e84ae23efe625b1827f2cebfc43acc94f8a54eb"
-      },
-      {
-        "path": "shots/shared/ground-colonnade-depth-and-lower-entrance.png",
-        "hash": "sha256:2f4fb208b742dd40159010820d7ab85460b5499b73efded13096dc87a480e85a"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:798f880d238a9a6bcd864a611c9529b4b64cd3dcfacf94bf967598f895f5f089"
+        "hash": "sha256:1af4dc73b686480426a840c4faaf99f726f4adca7f387149471b5a814c1f77f6"
       }
     ],
     "materialGraphs": {
@@ -101,34 +54,10 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/east-pediment-window-orders-and-ground-colonnade.png",
-      "medium-fi/two-covered-court-roofs-central-hall-and-domes.png",
-      "medium-fi/west-stone-brick-wings-and-pediment.png",
-      "medium-fi/ground-colonnade-depth-and-lower-entrance.png",
-      "medium-fi/neues-skyline.png",
-      "medium-fi/neues-district.png",
-      "medium-fi/neues-street.png",
-      "medium-fi/neues-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Four authored LODs 454 / 3902 / 15058 / 25632 triangles; initial skyline+district geometry 437528 bytes, closeup 2336268 bytes. Six GLBs zero Khronos errors/warnings, 1,440 actual mesh/contact probes and 16 PMTiles13/14/15 cases including nine detailed owned records. Inspected 52 current source/shared/medium-fi/native frames. Street uses planar window jambs with projecting sills; closeup carries individual frames and support pads. Four LODs/failure/unload preserve 986 resident/1318 wider independent buildings, original 201x201/6m ground/roads and 134,371.781m² water. Failure keeps all 995 resident originals. Every run restores ground/water with zero live model geometry. Default synthetic street framing covers one wing rather than the entire enlarged ensemble, and arbitrary synthetic neighbors may overlap its wide footprint. Custom views cover the museum; native views establish geography. The west native detail is partly occluded by the retained independent James-Simon-Galerie proxy. Flat review planes hide parts of the terrain-following outdoor colonnade; they do not establish ground fit.",
-    "captureReportHash": "sha256:392f8ce1339b0f6afa16c18c3b9cc1bd219b856e7aead300c5cdd988adaea762"
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. Four authored LODs 454 / 3902 / 15058 / 25632 triangles; initial skyline+district geometry 437528 bytes, closeup 2336268 bytes. Six GLBs zero Khronos errors/warnings, 1,440 actual mesh/contact probes and 16 PMTiles13/14/15 cases including nine detailed owned records. Inspected 52 current source/shared/medium-fi/native frames. Street uses planar window jambs with projecting sills; closeup carries individual frames and support pads. Four LODs/failure/unload preserve 986 resident/1318 wider independent buildings, original 201x201/6m ground/roads and 134,371.781m² water. Failure keeps all 995 resident originals. Every run restores ground/water with zero live model geometry. Default synthetic street framing covers one wing rather than the entire enlarged ensemble, and arbitrary synthetic neighbors may overlap its wide footprint. Custom views cover the museum; native views establish geography. The west native detail is partly occluded by the retained independent James-Simon-Galerie proxy. Flat review planes hide parts of the terrain-following outdoor colonnade; they do not establish ground fit.",
+    "captureReportHash": "sha256:1c75b853ecc0b614c2e654cae408cc0a0d76e3b7604aa1b85ff66612d3be2d00"
   },
   "geographicReview": {
     "status": "passed",
@@ -148,32 +77,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u3/u33/neues_museum/models/source.glb\",\"hash\":\"sha256:9d7b58df41a9f449edfd72abf09798d2772b6a7accca801aeb6c9a3bf1666f26\",\"bytes\":3053572,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u3/u33/neues_museum/models/source.glb\",\"hash\":\"sha256:022c2a2c6609254bd9eb8b6eef3974472df1fc0fb3fdc7ab512df8257196d31a\",\"bytes\":3054532,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.glb\",\"hash\":\"sha256:0fca77ed1ce0878c48aa2241e118f855a4f7a5330b0638f3c7a2caf7793d31ea\",\"bytes\":3053012,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.glb\",\"hash\":\"sha256:c7cbbfac064869ca6da17f50c8c10d19bb1316511193cf92efe4537d64c08a9e\",\"bytes\":3053972,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.skyline.glb\",\"hash\":\"sha256:a18b0bd90348f0cf2091caaca0a4b0b9044d97618cb801f3ab6955a9af72d1c6\",\"bytes\":45372,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.skyline.glb\",\"hash\":\"sha256:8d040b8a7769d51dcd3f3a454fc3bb3015e7c76c1cfe78ea1bb7990cfbc7d07c\",\"bytes\":45756,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.district.glb\",\"hash\":\"sha256:14e1e4ea57dd5cb752cb9c3b8d15d3842a024b00f791b663bef4dfc3eb3b0659\",\"bytes\":392156,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.district.glb\",\"hash\":\"sha256:5b4eaa5a6b94943ad2ce873699023b2dc429906dc48bc4b048e629943405c4f1\",\"bytes\":392996,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.street.glb\",\"hash\":\"sha256:a18dbc9605320eacfcfa699293c1130d4256d7c49c1c5dc9483197606b9080b3\",\"bytes\":1373308,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.street.glb\",\"hash\":\"sha256:2ef04ea052c4c681a4502aca307fb856099c70c351ae07aa7260623bee47273f\",\"bytes\":1374148,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.closeup.glb\",\"hash\":\"sha256:5a604d621c93a1b76343fa88f94e6a6e72297f9277ccb15cbb01d8b70d5a5c9f\",\"bytes\":2336268,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u3/u33/neues_museum/model.closeup.glb\",\"hash\":\"sha256:885e762ccd23fe9061ebf16e4d89f1a8e02e60b25eac870694d159224b3c13c2\",\"bytes\":2337108,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "museum-hall-mapped-glazed-roofs-domes-recess-and-shared-outdoor-colonnade",

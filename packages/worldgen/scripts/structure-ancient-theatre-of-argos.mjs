@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -450,10 +451,13 @@ function build(o, _f, d = 3) {
   orchestra(o, d);
   stage(o, d);
 }
-export const ancientTheatreOfArgosSkyline = (o, f) => build(o, f, 0),
-  ancientTheatreOfArgosDistrict = (o, f) => build(o, f, 1),
-  ancientTheatreOfArgosStreet = (o, f) => build(o, f, 2),
-  ancientTheatreOfArgosCloseup = (o, f) => build(o, f, 3);
+export const ancientTheatreOfArgosSkyline = outward((o, f) => build(o, f, 0), {
+    ground: ['rock'],
+    maxTriangles: 1000,
+  }),
+  ancientTheatreOfArgosDistrict = outward((o, f) => build(o, f, 1), { ground: ['rock'] }),
+  ancientTheatreOfArgosStreet = outward((o, f) => build(o, f, 2), { ground: ['rock'] }),
+  ancientTheatreOfArgosCloseup = outward((o, f) => build(o, f, 3), { ground: ['rock'] });
 export const ancientTheatreOfArgosModel = {
   id: 'ancient_theatre_of_argos',
   key: 'ancient_theatre_of_argos',
@@ -462,7 +466,7 @@ export const ancientTheatreOfArgosModel = {
   title: 'Ancient Theatre of Argos',
   category: 'performance-sport',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { ground: ['rock'] }),
   surfaces,
   brief: p.authoringDirection,
   camera: [85, 79, -108],

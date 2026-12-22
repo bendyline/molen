@@ -22,4 +22,4 @@ Limeplaster/stone/limeflat-roof/wood/shutter/glassfinishpalettesapproximatebecau
 
 Historical1847-08-03wholeintactfortonly, validuntil1848-01-01. SourceICOMOS2002reportsmorethanhalferodedby1993; currentruinnotreplacedbyintact1847model. Storypinabout1.2kmwrong, exactarticlelocation/content/curationpreserved; modelusesindependentlypublishedcorrectfortpoint/Q1438675/originalnamedPOI. Originalcurrentcoastalfieldnot1847ground; datum6.9372m/providerfield0.5463..14.6384m,currenturban/canopy/DEM/waterartifacts canburyorfloatlowergeometry. No cutout/mask/flatten/refetch/refit or cosmeticfloor/roofmovement. Ground/verticalregistrationunverified.
 
-Build: `node content/worldgen/source/places/s1/s10/fort_prinzenstein/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 6918 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/s1/s10/fort_prinzenstein/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 7035 triangles; 6 materials; no embedded photographs.

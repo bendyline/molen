@@ -5,6 +5,7 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.93 },
@@ -414,7 +415,7 @@ export function buildSarafiyaLevel(o, level) {
   for (const span of spans) truss(o, span, tier);
   details(o, tier);
 }
-export const buildSarafiyaSkyline = (o) => buildSarafiyaLevel(o, 'skyline');
-export const buildSarafiyaDistrict = (o) => buildSarafiyaLevel(o, 'district');
-export const buildSarafiyaStreet = (o) => buildSarafiyaLevel(o, 'street');
-export const buildSarafiyaCloseup = (o) => buildSarafiyaLevel(o, 'closeup');
+export const buildSarafiyaSkyline = outward((o) => buildSarafiyaLevel(o, 'skyline'), { ground: ['paving'], grade: -19 });
+export const buildSarafiyaDistrict = outward((o) => buildSarafiyaLevel(o, 'district'), { ground: ['paving'], grade: -19, maxTriangles: 4000 });
+export const buildSarafiyaStreet = outward((o) => buildSarafiyaLevel(o, 'street'), { ground: ['paving'], grade: -19 });
+export const buildSarafiyaCloseup = outward((o) => buildSarafiyaLevel(o, 'closeup'), { ground: ['paving'], grade: -19 });

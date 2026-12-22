@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pont_del_diable",
-  "sourceHash": "sha256:daae1b1614f4ceb5e8801ac2bdc3ce472d0aeadca0529019a9b48ed5e09c717b",
-  "runtimeHash": "sha256:cbf8697640c3f6572af0c199fdd02da59a33c2c6b60297488f8aa0ff52ba9538",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.pont_del_diable",
+    "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5"
+  },
+  "sourceHash": "sha256:23a30a1770eba9d1c4a65550c9299dec847d10c35e2f8b953d399e4717bf3289",
+  "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3b07abfdce45baf102fd8efde46f1d1afe5a25ca709dd70a9fe0f0f070bf1af3",
-      "bytes": 103816,
-      "gzipBytes": 15059,
-      "triangles": 992,
-      "cpuBytes": 102396,
-      "gpuBytes": 102396,
+      "hash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
+      "bytes": 104728,
+      "gzipBytes": 15683,
+      "triangles": 1000,
+      "cpuBytes": 103308,
+      "gpuBytes": 103308,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:097d686facb87315d84bf2e0775f3779fd17020f82699ed3af8bff9c639b3db4",
-      "bytes": 286776,
-      "gzipBytes": 66434,
-      "triangles": 3108,
-      "cpuBytes": 281664,
-      "gpuBytes": 281664,
+      "hash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
+      "bytes": 297800,
+      "gzipBytes": 69224,
+      "triangles": 3235,
+      "cpuBytes": 292688,
+      "gpuBytes": 292688,
       "errorMeters": 1,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:026f9774f0fbf3f05a92c1a525b48b295c7a32333d055182b8fbfc2e963b19b3",
-      "bytes": 1170332,
-      "gzipBytes": 251741,
-      "triangles": 13012,
-      "cpuBytes": 1165200,
-      "gpuBytes": 1165200,
+      "hash": "sha256:04388b28148df3be5320da9df9ed43d91481c73acd18bea08875a439158fd8f7",
+      "bytes": 1187864,
+      "gzipBytes": 255919,
+      "triangles": 13234,
+      "cpuBytes": 1182732,
+      "gpuBytes": 1182732,
       "errorMeters": 0.4,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d645a1f1fb1d324706c88b82311e7594be649203c3c456cd0495d33dd3d42ae8",
-      "bytes": 4986588,
-      "gzipBytes": 1111875,
-      "triangles": 54116,
-      "cpuBytes": 4981416,
-      "gpuBytes": 4981416,
+      "hash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
+      "bytes": 5027472,
+      "gzipBytes": 1124775,
+      "triangles": 54595,
+      "cpuBytes": 5022300,
+      "gpuBytes": 5022300,
       "errorMeters": 0.2,
       "drawCalls": 4
     }
@@ -122,14 +136,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d11bdfd7dfefe50595cfd94bdf07baac253536a9b38c33c66a0b2e2faaadecc9",
+      "hash": "sha256:70a17400fa94268914855beb21bb6658812f884f910dfbe1684e86b7c10c7e40",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -156,19 +173,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cb9b346952fa554cb0c8819361789c0468860b8754901eeb545d7ee203c0fa43",
+      "hash": "sha256:f5c64ead94cbd4ca83eaad8302936e640f1d800108700c21bf613536e6c8b3e7",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -195,19 +235,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:586ac21311541c736cb77e6b7281c0c3bec4b8edc595f5c029a20752f786374c",
+      "hash": "sha256:fdc0e358657582e9c39a50aec96384f837db89e30c1dc2fb51b994abc60b31ff",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -234,19 +297,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d5c1f9d990ad2da8b3dce4256fe3a8d00e0b3a742b114c323f6d0fe142c72c8c",
+      "hash": "sha256:0e5328158e3571be1d66844278a07f459df7dcc8dedb25c1759171fef7d177f5",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -273,19 +359,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:aaa4d23d72014a3e02aa50c227a77bf305ed560c16758e2357f8e8877ee98451",
+      "hash": "sha256:a8d70afdd2a49e12f60ce1b96c1660973505175769144459150f259e7d5908a1",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -312,19 +421,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6ead68445e9f45b9a0cda1d7815523f65200d432fecb2a6be2d1a693742e4dab",
+      "hash": "sha256:cf3d8e066685018c8dc5ddfe9aa3f998a5811f908a9d51816faa75fd17bee441",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -351,19 +483,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1322f13ee6a2158a27df037db27ce844630cc74c39e8153a693b882acbafeff4",
+      "hash": "sha256:04f715843ccf5b463a096313611d298f85d268d1a8549c5328858fdf1f6db181",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -390,19 +545,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e1337211e1db5fbb95ed2ab190268dfbf4cd2be89db379ea2ac51ed11a2d40f2",
+      "hash": "sha256:9210313b3fc968c3d1c9af931eedbcd56b6cc3f45551fa2b729c23fc300e465c",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -429,19 +607,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b9262fe6811173ef45f0ec9b0ac6d6335810ac12299093583dcf9ed1c03e8ff5",
+      "hash": "sha256:1c6440eadbfdce4b96a604b793941ef6ec4796745b2cd6037a0c6bd746882fa4",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -468,19 +669,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1683245e0c6cd9ab2cf1ed764c7d77a8257122a36b2bf50f5a29df1b10593267",
+      "hash": "sha256:a0d2457295297ff48ae6bab038764554bc010bbe41e640e217ed39d20871e6a0",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -507,19 +731,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dfbc8ea6a396c402b93a58f63a36e85f478a0b9564375c5dc3c3694783790689",
+      "hash": "sha256:e6d66951084ee01172359130fb188beb1ce4ef1fad40db6d8b0020701d575732",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -546,19 +793,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6cfd32786a9527e6d92e13bab066e5a4db04214c830775bfb2082abdc07422e9",
+      "hash": "sha256:0ec8252183bd1e6b0d09de27e77fba2994030fd2bd2843bbfaa76d8c57c14b0e",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -585,19 +855,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:29f160ed7cbea3fee6280ce290156e1d4669a5f79e9f8edb583d4dc9b93a47e6",
+      "hash": "sha256:d820884773538c07e216163352af97d9a5ce1ce69c994c7558edeb5d51f7f7a7",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 21806,
+        "triangles": 21576,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -624,19 +917,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-elevation.png",
-      "hash": "sha256:f12049ce3fc60fb3a4cabe74642e9dd22cd13a05d8c1689b90febe8449e88376",
+      "hash": "sha256:175b40d354cfeccbc506f829a3e9e9ccd4d7730b92dc4457fc2935eb811e6020",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -663,19 +979,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-elevation.png",
-      "hash": "sha256:eeae6aa3426a2261f69b1d61f232b440a5ca253f0d3f155ac1a13443d16097c5",
+      "hash": "sha256:9df6d25de0a3a0a8c50cf96f401536f5a96862fbf0950de0cc792b76a1429399",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -702,19 +1041,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/deck-plan.png",
-      "hash": "sha256:e525ef7a21503cff0235cf36c27b175f0270634cca0c37cd08fc6ffa0945344f",
+      "hash": "sha256:08bb10542c344f37b6d4cd2d30d3078922bc9c58c2b789d0592f69f0955ce01a",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -741,19 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-ashlar.png",
-      "hash": "sha256:a170a7cf1e7d64f81f8b4ee0110fad2ebf841a20cbf37ee9f2e721ce104521a3",
+      "hash": "sha256:eaa29c05467ce1fef319de05f9cd0934fe0313121c83babb62bd6b4447ee3214",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -780,19 +1165,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/main-intrados.png",
-      "hash": "sha256:fba3e7f9c1929581e509a613ef9553cef04d3797b703f1dfe727d920e914945a",
+      "hash": "sha256:48a9737211001db55132376f583bc85407cd923f3fe70167de693bb6cdd0b566",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -819,19 +1227,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/pier-cutwater.png",
-      "hash": "sha256:3fb33f49610afeed8150e4dcb948d5602e284eee3f205b57f903e7320a6bceb0",
+      "hash": "sha256:a1ab2398a89bdaa7d905478b53913bf073e90dd35e075a39a5d67cc1cd35e0b9",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -858,19 +1289,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/summit-passage.png",
-      "hash": "sha256:0bb79911248a02782b8c0108ba2e87bf4976e182f3f0721245b920e3cf88717c",
+      "hash": "sha256:50f25e5adc6360f98be3ff3dcab1c136713c6bf1506384fd0151c130863383ff",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -897,19 +1351,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/shelter-roof.png",
-      "hash": "sha256:f85dd578931a1aaaa98248c74ae6614ba2c35e01e2c4dd41285a7e18110a9428",
+      "hash": "sha256:a6739b510af4e42b28ad04315bd7cf78385bc1332452423122461a9384c76360",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -936,19 +1413,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/east-small-arch.png",
-      "hash": "sha256:0b73e6dd69f174bd4491a38221c3eeba5bda4c12e7fc46bb698fe14312010e07",
+      "hash": "sha256:80ef71667894c19fb05381626cd69e6477f912d7d313017cc7e2a37e7932388c",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -975,19 +1475,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/roman-gateway.png",
-      "hash": "sha256:f7e91b478c7e77b22739ab82e7f531238c70046ebbc4dbdb38937fcd3257c177",
+      "hash": "sha256:d5358abf31343da526303bcde9423af34ca799896f3037244fa425ce152f8eb6",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1014,19 +1537,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/gateway-crown.png",
-      "hash": "sha256:1e104dfca124d21ddfc6a0ced8653f2655c113e47dd96bae2deef988cf1d148b",
+      "hash": "sha256:ed1bfe8fa16fabd8bca7331af1ca68f67c02b98922e286cf9559d054a50ccfbf",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1053,19 +1599,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/east-small-arch-above-bank.png",
-      "hash": "sha256:3a1073f1f71e55c68d64355047be5cdde0ab6a86da9de5485f60cd6f923e3aa0",
+      "hash": "sha256:3a61aa2c9b9f770885447fb379170dc91d6c7eb2245efb0ccf0aafd0a3b6e3d1",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 79006,
+        "triangles": 79247,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1092,19 +1661,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pont-skyline.png",
-      "hash": "sha256:da8d6bdf66d7a4fdc85f2dd80f1f51a26abc7747c8bcdab4bdd807a60d9daabc",
+      "hash": "sha256:30528a8d9d9f918c164e0ca33eeba8d1fb68826828ff96022ec47d6a002721c0",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1131,19 +1723,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pont-district.png",
-      "hash": "sha256:27508d8f92d670b997c5f0aa7b2221544a7bcd8b879f1b5624f790aa0c234ffe",
+      "hash": "sha256:84a48316013d8fa0f8dc7fea863d908a4148a43093e41c1cf79d557838b0bfe8",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1170,19 +1785,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pont-street.png",
-      "hash": "sha256:85436ad435e91296b837bf9d6bca31177a82a8fd85250765df4170db277db9e7",
+      "hash": "sha256:81c708afb36140287d1885693e5e86e0425699261cff95a28b31e127a338a331",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:04388b28148df3be5320da9df9ed43d91481c73acd18bea08875a439158fd8f7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 38382,
+        "triangles": 38366,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1209,19 +1847,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-pont-closeup.png",
-      "hash": "sha256:f8113bf8e059b40f298138cec6a53fc5c7b92321b613e71e68700f767ded5045",
+      "hash": "sha256:a77681456ad2e3c1fec606382e8b8d8b91f6bc2020a9f44cda9849ee0573e25a",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1248,19 +1909,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bdaf208d728870849aeb51565e24c813e9b344ba7d689b100debc9028800322c",
+      "hash": "sha256:f5a4eeffaab04b8accc7964da2ea1c056364c745ff9943dd5d576efe8b18f198",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:2dcb59828fbdd4d79009432f4f31a220ab3a242600a0b1798e090f914fe51e9c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26362,
+        "triangles": 26132,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1287,19 +1971,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6ead68445e9f45b9a0cda1d7815523f65200d432fecb2a6be2d1a693742e4dab",
+      "hash": "sha256:cf3d8e066685018c8dc5ddfe9aa3f998a5811f908a9d51816faa75fd17bee441",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:b38e26b73b7efe2d4443df35a478bf5985bb097d434a1022ca4c0c1dcdb16f59",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 28478,
+        "triangles": 28367,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1326,19 +2033,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:acc6d46925da35efb3dfd6b27bb7616079cfba464c06aa20b8191381130f6ba5",
+      "hash": "sha256:759fe8ab3bb30edca54542943ebe57d2e4827f15ffe2ac4b84d64eae042e4485",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:04388b28148df3be5320da9df9ed43d91481c73acd18bea08875a439158fd8f7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 38382,
+        "triangles": 38366,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1365,19 +2095,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:820404369d878a6181a11f4aa219bdf439ce62b68dafe1daf0530c6c119a10a0",
+      "hash": "sha256:146744214a34c8b5ea19c54e3cb58d9e74cc52ed28fa43f045e0209cd1282ad6",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_del_diable",
+        "runtimeHash": "sha256:5aafc2479fedca0c7ba0fd4a468450c218d41cfe26ada4fac40373177ef5b4e5",
+        "lodHash": "sha256:01faf8a77eb2784d7e04505734568aa215f5a263027cf163efc00d4dbd623fd0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 79486,
+        "triangles": 79727,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/pont_del_diable/terrain-fit.terrain.json",
@@ -1404,7 +2157,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          3.1725,
+          14.095,
+          -1.16
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 4,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

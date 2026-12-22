@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fujiya_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fujiya_hotel",
-    "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d"
+    "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff"
   },
-  "sourceHash": "sha256:7f44603a0ecfa0674f57d20720b66c4a7c28f40c8ebd696ef598a4252d2b3ab5",
-  "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:c1516388a8b3e1273a38a89ad6259436baf4933803b6b1b74728502569c558e2",
+  "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
-      "bytes": 81056,
-      "gzipBytes": 23891,
-      "triangles": 986,
-      "cpuBytes": 74032,
-      "gpuBytes": 74032,
+      "hash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
+      "bytes": 83372,
+      "gzipBytes": 24563,
+      "triangles": 1000,
+      "cpuBytes": 76348,
+      "gpuBytes": 76348,
       "errorMeters": 0.99,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
-      "bytes": 319312,
-      "gzipBytes": 87358,
-      "triangles": 3850,
-      "cpuBytes": 311032,
-      "gpuBytes": 311032,
+      "hash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
+      "bytes": 335516,
+      "gzipBytes": 92860,
+      "triangles": 4000,
+      "cpuBytes": 327232,
+      "gpuBytes": 327232,
       "errorMeters": 0.49,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:25ae5a010a40afe10e346054ca16e118cd353dd6205338d9861dbac7fbfe017b",
-      "bytes": 1006140,
-      "gzipBytes": 277449,
-      "triangles": 12478,
-      "cpuBytes": 997840,
-      "gpuBytes": 997840,
+      "hash": "sha256:d7e5e8dcb368beb44be647246537e79420ef9d45f39113d50cfac5c084f2eb72",
+      "bytes": 1122676,
+      "gzipBytes": 316455,
+      "triangles": 13754,
+      "cpuBytes": 1114360,
+      "gpuBytes": 1114360,
       "errorMeters": 0.17,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
-      "bytes": 1308020,
-      "gzipBytes": 362259,
-      "triangles": 16348,
-      "cpuBytes": 1299700,
-      "gpuBytes": 1299700,
+      "hash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
+      "bytes": 1426152,
+      "gzipBytes": 400208,
+      "triangles": 17645,
+      "cpuBytes": 1417820,
+      "gpuBytes": 1417820,
       "errorMeters": 0.07,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5cf66f03ad1fa421ce3a20775fa759587e2d79b7af519d6b43ea6dea0ee53ea9",
+      "hash": "sha256:a7dfa3050050ffe8f34d4f443893341453cf25f2fdc1835512ab28e9e7179981",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6a734081071abadfd41ee5faec0f4a00da47045bb05d3904716130f3be06c10d",
+      "hash": "sha256:41553e27cf4d23fb5540147491a31498351bb8c6d9a7a1a2512aeb39d5206c31",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c06ab91fef50ced48be45c681f957f1183e5d8ccb9cae9d352dff26647957c8f",
+      "hash": "sha256:1455b3023d42c3dc9df41a30eef08654aab206d99a155975daf68de644ec6907",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:59474c7539ca600d7b18d6b4f0747e44b6a8e25beffe0a66bc8037ddeb941bf6",
+      "hash": "sha256:48f8b2ecef2ede7e5cdb7c356630611a02ba750919f15eeef336ae1424eb2360",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:48a4326e2f02625f7b7a68924f6f47ef9e9b6c4f3dbfd50767cf315d11c24123",
+      "hash": "sha256:2b96a85257baf8d968ea1ba32e9de281296290e9856c3a80cb3a0cd86b0edf1c",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:36cde0a6b82a5e9927a55996b0cfe097e921e13e7ac36917deee461ffb57ceae",
+      "hash": "sha256:4aaa419bd44cbb496f81894488031c310e3a7402dcc4142e458b9501e09de11e",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:267be2d987ddad49d8fb8756b82ba68405ccda12c1c8a8e656dc39eb80670c3a",
+      "hash": "sha256:ddcd3e2248a8920a1f1c1b875bd0d9e4638eaba66f948ea9d8e92b0cf5b78151",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e7a8aebb1ffcf970f76c7411b683f33bdb53ab7800bc8f656f211ee572868077",
+      "hash": "sha256:3c0c3304c286894204cc87d1b869e81382f9323660cf2b260fada5362e860717",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5b7361d5813aa000be659729d6ad55adbe9c7c82044fdfd722c0f0e833a49eb4",
+      "hash": "sha256:e4546595ca2b63241355542d67f008bfd69ff1ebbfe920d68154713b51c9d3f1",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2333ebdf3c90ea53cf66d619a125885a90ab9bce879677480295aa3d977386e6",
+      "hash": "sha256:c883e1aa6ed4c971cf9e8a0427e1177ab2b5e1cab4d0d26f29a03a9712d1535e",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0ae5476df851e42c1343da5b0408ebde592df1ed4f8f69a9b44d9796689141f8",
+      "hash": "sha256:1b4ed065978d88f166ac2a21c582d8a1dcd2096e75c4147a9baea1cdb9826100",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4a3401e4f30bf16e5930429a1fbf2ddb470502a88b08759de533c944ccaf62c4",
+      "hash": "sha256:2caf21d6cc90521e3b20abdc019f1bcc737704686a822635cc2c9c989dd3431a",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:50e928c6467a3b18bf3cc31fe9338bc04e8a759b1e28c5a761923b701894c555",
+      "hash": "sha256:5b3a63d2d2596856df90e0d0c276dbadcfdfaa10b4ec50e96801c9b42a0c8e7a",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33756,
+        "triangles": 33770,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-twin-bays-and-karahafu-porch.png",
-      "hash": "sha256:6cfc0188d24383774a0e014210d8aaf54eb4fef261163263a3f7ed36a272df83",
+      "hash": "sha256:16b8f9254f4515cb8f3d476ce36fc3f54a9e60eb59ec3eb9f795481713328da7",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55346,
+        "triangles": 56643,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dining-room-and-pagoda-tower.png",
-      "hash": "sha256:686e802497bd75df34c22de96a374824e3b90dca87eff68ce317c1dedf140e8e",
+      "hash": "sha256:86f3e7d7b1363ed6367f41687c647f6fc3dd0672ea6c2b622daf58b1966b28d3",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/flower-palace-gables-and-vermilion-balcony.png",
-      "hash": "sha256:ef984f919ce8d6fc786ff2fc466f5aaca69a8f9e1a4da9d188b997c37b24f95e",
+      "hash": "sha256:bfd9efd60de27654ee34698e2bd48641a9a796dd46e529d0e8d5fbaf9fb74020",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55346,
+        "triangles": 56643,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hillside-cottages-and-newer-wings.png",
-      "hash": "sha256:f92caaa12985153274a55ec91469613559637afd79fe52f3ca812cd75960a5c2",
+      "hash": "sha256:8806cfbfeb14763d5c55aeef2b5dc2ab35b8c4847de728cedb1891237d4d3a0f",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fujiya-hotel-skyline.png",
-      "hash": "sha256:7134c13f5f00a5c9704953b78e2d136993d9011d2e61fcd6c0b9782caa5a53f3",
+      "hash": "sha256:4ae031fc6b34332ab29a2cd1b714a5cfbcdde9bd632184ccd436ab4051de0ae0",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fujiya-hotel-district.png",
-      "hash": "sha256:02e1267f9a6b63b5a2fd035afc71b8e893bfbc7f7aaeb20c16c2974a726f8147",
+      "hash": "sha256:ac79e472d3cf2eb05d127f244b6546e7585b46ebc79851415beb872165dc122e",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fujiya-hotel-street.png",
-      "hash": "sha256:e94438bed68acf3d577c0fe3c4fb0b2491c51ced069f2cb23808998a526b655c",
+      "hash": "sha256:6cc285cee7603488d36f7e788b1dee988b7e9d9e7d473dc24b06a83eed46c37c",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:25ae5a010a40afe10e346054ca16e118cd353dd6205338d9861dbac7fbfe017b",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:d7e5e8dcb368beb44be647246537e79420ef9d45f39113d50cfac5c084f2eb72",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51488,
+        "triangles": 52764,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fujiya-hotel-closeup.png",
-      "hash": "sha256:52e216a62c8cfd70cfe8cdd3e9b0789f41a31aed74548d46099e9bb0ae01a996",
+      "hash": "sha256:fb4c3a19b2c7d73ab337a7a6643881d252bc61bbd970bde781611b920514de10",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1be199fb5a86a890c6bbdd8dd1730c640fb181cbf4499df8815d3e558e98662a",
+      "hash": "sha256:8a0aabf48af6eefe897581fed8d47d8255ec980dbbd280c2100d6377306bf282",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:0bf09b68a000d1637d2afd1caa18711d37ee353da646a0bff70da78096309832",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:e5d8f70fc756d7ea65f19f7e4881293ad4cc61b3256aa11cd0c8b4f4b85394ac",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39996,
+        "triangles": 40010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:36cde0a6b82a5e9927a55996b0cfe097e921e13e7ac36917deee461ffb57ceae",
+      "hash": "sha256:4aaa419bd44cbb496f81894488031c310e3a7402dcc4142e458b9501e09de11e",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:c73b6090693aada8d4f319cf7bc000d0f06f3ab24f606a693018e2cb00e9c564",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:c89f24887d7d944db1d033c703632c84217bfa00d784351c55e3af6b8f05b4d4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42860,
+        "triangles": 43010,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0a0b9aa66df74962eb7974e7fb5a4a8b8d29642118a16d7c1e227aaacddd90b5",
+      "hash": "sha256:d2d0d5a939947bf00c78d22c34436041f924829c200817a566a186f6a330b3b8",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:25ae5a010a40afe10e346054ca16e118cd353dd6205338d9861dbac7fbfe017b",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:d7e5e8dcb368beb44be647246537e79420ef9d45f39113d50cfac5c084f2eb72",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 51488,
+        "triangles": 52764,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1292,22 +1299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f797593d9d83b3912e442b3dbe619befeeb7543092908c57b362539eb57b2765",
+      "hash": "sha256:516f0912de8d06a621453641afe821d3a567fe570bd2f3a6aa2bd7f33d73958c",
       "state": {
         "assetId": "molen.worldgen.structure.fujiya_hotel",
-        "runtimeHash": "sha256:1ca4abdb4c9b62c2d00008c7f7eee188d6ec86f5149b2866445b7c5fa8b6347d",
-        "lodHash": "sha256:213f00228b858ab73413281cac78db7b9b404d1dc029c5af77cb02e697067ca2",
+        "runtimeHash": "sha256:3b304807e7500a5d4160568aca0ffac32e412c07c5e29276044e1062280ee2ff",
+        "lodHash": "sha256:4273e9d5a5e029e1f2899106db9b56ace0008f31efd2e1a74e086cc7a91e399e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55358,
+        "triangles": 56655,
         "groundY": -102,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn6/fujiya_hotel/terrain-review.terrain.json",
@@ -1342,7 +1349,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
@@ -128,6 +129,6 @@ function build(out, detail) {
   terraces(out, detail);
   willow(out, detail);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'), { ground: ['turf'] });
+export const buildDistrict = outward((out) => build(out, 'district'), { ground: ['turf'] });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { ground: ['turf'] });

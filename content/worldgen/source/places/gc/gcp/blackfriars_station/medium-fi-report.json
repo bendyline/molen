@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:161b1c729d734d77839af3f7895684bce4cc19887c998cf60c055a5d91137710",
   "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
-      "bytes": 83848,
-      "gzipBytes": 19776,
-      "triangles": 982,
-      "cpuBytes": 82428,
-      "gpuBytes": 82428,
+      "hash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
+      "bytes": 86044,
+      "gzipBytes": 20301,
+      "triangles": 1000,
+      "cpuBytes": 84624,
+      "gpuBytes": 84624,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
-      "bytes": 304272,
-      "gzipBytes": 62958,
-      "triangles": 3642,
-      "cpuBytes": 295740,
-      "gpuBytes": 295740,
+      "hash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
+      "bytes": 315404,
+      "gzipBytes": 65295,
+      "triangles": 3775,
+      "cpuBytes": 306872,
+      "gpuBytes": 306872,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8c4d0e3c5c883f5ab03923651564f17e4e35dbb772a6349ef0b66e64d3b4505c",
-      "bytes": 1163176,
-      "gzipBytes": 239264,
-      "triangles": 13872,
-      "cpuBytes": 1154628,
-      "gpuBytes": 1154628,
+      "hash": "sha256:859ebb44057b5f3f5c6fc18c7e1f1bf46b2256d2fbe284c85c75038d3cf8d797",
+      "bytes": 1174308,
+      "gzipBytes": 241966,
+      "triangles": 14005,
+      "cpuBytes": 1165760,
+      "gpuBytes": 1165760,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
-      "bytes": 3756328,
-      "gzipBytes": 671768,
-      "triangles": 45328,
-      "cpuBytes": 3747732,
-      "gpuBytes": 3747732,
+      "hash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
+      "bytes": 3767460,
+      "gzipBytes": 673932,
+      "triangles": 45461,
+      "cpuBytes": 3758864,
+      "gpuBytes": 3758864,
       "errorMeters": 0.15,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5f440972322637d193ebfaf784c4f22aa214b1860afcf455df5be5ac28c465da",
+      "hash": "sha256:a6e06e03796a9b1bffa3e233850da6decb6cab652ccb55b61f7e78e5af05f777",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e0816eb9d30dfdc95fb37c02ac12a91d4fc342a16f653022f1e02af5ab012e71",
+      "hash": "sha256:da32c40d2c74db31c7316f9afe785871252452555808593016efc42588b7b0b3",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d53e24ef0285cf28fa8765f15ed1bcaf24279378b5c3f88a383e775b06380fca",
+      "hash": "sha256:0336b7f04216e0a6e0b2c1afc4ccc1b9a871f74fafcb66f602aaa0a577d31f10",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:14fe69044d5510bf7cc965b609891cdd423deac1289e77467bd0e42ea1875a0e",
+      "hash": "sha256:e24531b7e1d7e5896387fd852f4c262cec34476f3a51b66ae6689eb2f437a83e",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:31dd906250762581b8579ef8d504585a7f2659fc32aa5ce9183f67e957bc47ba",
+      "hash": "sha256:2e09c24d77bb7fbef94498d4f7bc2b56e9b95846d90e56dfe197e1db72c25a7f",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:686c271213ca8d57a30eff0be39f711df4bd272d638a8715fd8d2d6abe7f8059",
+      "hash": "sha256:66498f6bc068d7b9bd2c0de8bc4c1697098d590135a20eeea3da11bb4b1e80d7",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ade1361c7ed177b2b22dc76da31fe393b6b04b10188abcecc4d1c76540ac4d17",
+      "hash": "sha256:ccd294dbb0dcb67de3e807d7c1e9857152ea491901bf585ebb9b71baeccd6dda",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9bf15d7b3c29112c56028154d51f7224e0fa9c0dd59b6da0c3b26cb7c7566e9b",
+      "hash": "sha256:484a7ee2ba4ea5901350027eefcc5a3b302dbc848b96979e0e30a4f8bd805eeb",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6c3cd8a8c30a01a424d9e15d4ac33bbadb8baeb635ab9d5590739da14dc742f2",
+      "hash": "sha256:748c05b248a97c750542ca40c1bb848ab2b4148002de6ad46beed293895d274b",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2be9be9e51c3f4381b88c848ad7f054bdf9cf45937a225bca12d97d2feb5bf82",
+      "hash": "sha256:fe72321fcc11ac25badd4614cc2e1e3bfe61a16d1fac1febcb8eef3e3ce04374",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d896713894c1f71913e4256b1428020faf73206b9640d3f87f754daa43a54011",
+      "hash": "sha256:c0c6f70b8e328e0d90c36ac3c5788be80d7c2b28f8c5675c6577dd6459ab375b",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:db11d1a2ed7a825c0feac3106245d643161b6bfd71d7a7683bee3bf803f95163",
+      "hash": "sha256:098a317c39d4c14e8720dcc1cd892e8e67148c8aa14c127b1ffd1c2e2c90f9a3",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f0bc217496882c26102479ac1c82665b730eef78028ca0dfaf72acb0eb330eaa",
+      "hash": "sha256:eee91ae399c6571a6f7944d067dfe6e855aa58f5abc120eb57288e1eba04c365",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 132186,
+        "triangles": 132154,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/whole-west-return-and-preserved-old-pier-side.png",
-      "hash": "sha256:ddeafdbb1e7170624164b8e86ea13d1188f43fb2ae5e1db17bb7552ffd4c69c2",
+      "hash": "sha256:62f1a732e9880c466c9c0fa13f74af43c750880bf1d29caa45c2a33b6d6fa36a",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/south-bank-rounded-fascia-closed-doors-and-circulation.png",
-      "hash": "sha256:82edc992ed7dfc13fb7c062a7237c62f54afbb0e22abc4b8371751bc9300102d",
+      "hash": "sha256:f04584d0986f06aacb693eafa1881c2abb5a8e1b224164199d07cd6da3fb565a",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/solar-sawtooth-glazing-and-open-bridge-spandrels.png",
-      "hash": "sha256:4047afbc20673d0e8df6a712e855dc3b44aca5a50f18b7121af9bb1226ddef5b",
+      "hash": "sha256:f05715f7424c638b41d13ade8b4a827c526905861667aaf70f948fc44ea3feb8",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/north-curved-entrance-and-elevated-transition.png",
-      "hash": "sha256:b260789c26cb73ded72be548b26df683a7d575f444fa1a334631e82a04ece82c",
+      "hash": "sha256:960766a2e75bf54306aa75f5fcc1a1feed0b213d11133b3be6173f1bb87cafc8",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/whole-blackfriars-station-skyline.png",
-      "hash": "sha256:c304cbfb26a4eecbe66be69bdb3f96b931af36536ce0017b86de3528b614e946",
+      "hash": "sha256:a9538c7aea0f5de9b4b69da2157437d74d0b3f20b0a8f5067f8d7939f756e6a5",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/whole-blackfriars-station-district.png",
-      "hash": "sha256:627f1858984b3c103c7904b16389fe68398f73046fad9f439593e2df69545a8f",
+      "hash": "sha256:1f7c5c091d47d0a4f4a9946042da978c87188eac5ca13120fafcc91e4cdb0240",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/whole-blackfriars-station-street.png",
-      "hash": "sha256:fb886fe12844fb639588e200e4459fb20ca0152cbad4352084f26f9c1086d623",
+      "hash": "sha256:f97f2fb04ff74387baa22c4802549c13e4a4a110306aebb9a9ee1db67c822776",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:8c4d0e3c5c883f5ab03923651564f17e4e35dbb772a6349ef0b66e64d3b4505c",
+        "lodHash": "sha256:859ebb44057b5f3f5c6fc18c7e1f1bf46b2256d2fbe284c85c75038d3cf8d797",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150772,
+        "triangles": 150855,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/whole-blackfriars-station-closeup.png",
-      "hash": "sha256:4d7151713831edce01968a7ad6fa7705b51494339c0f257142bcbafbffff11a8",
+      "hash": "sha256:bb761a91e635448d8a51fcc655d27e39d64d699697fb8d4164ed15cb1c5b6c03",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8105297ff3cb9cdc62727b481c7d35cf5e0408897a2aa3fc62aaf0027a5ecfd6",
+      "hash": "sha256:268eebc8eb153e133d252696894160ed35e9cd8c8115b680f59e87a00e827f05",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:9e913ed6cdd41b3c7f48eabcc1e5a78b143527d6024e5c545279001ebfde35ae",
+        "lodHash": "sha256:f9ab45072469ed74fae96872519e983be8978a1472afd6d8a0ef1c36ae8a2fb9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 137882,
+        "triangles": 137850,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:686c271213ca8d57a30eff0be39f711df4bd272d638a8715fd8d2d6abe7f8059",
+      "hash": "sha256:66498f6bc068d7b9bd2c0de8bc4c1697098d590135a20eeea3da11bb4b1e80d7",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:d93936e9e0c4dcd90db1ee0f1e07d5c7f8ab14f96ec61a31763d8c5d98dc9e0f",
+        "lodHash": "sha256:1c8df7b4ab82829b703a0b3629e9d0aebee3f1d9c1f581beb22f9479bb2a2f8e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140542,
+        "triangles": 140625,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ca8f3e4330f3bc6792b89669e1b18f21ed376ecf93fde8dd825dfbb9e8f26a45",
+      "hash": "sha256:01dcb11cc4e2a871fea4da49022410865eee0ab547024834c068a711d47c8c36",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:8c4d0e3c5c883f5ab03923651564f17e4e35dbb772a6349ef0b66e64d3b4505c",
+        "lodHash": "sha256:859ebb44057b5f3f5c6fc18c7e1f1bf46b2256d2fbe284c85c75038d3cf8d797",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 150772,
+        "triangles": 150855,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f143b21113a68ba7ca5935f73d305344259068ef8f3a184160b2db1f3b17e9e7",
+      "hash": "sha256:3fc490247c6f157de1cd5a72961a7a6ab3658ddcde18d1d4f9cc5cf9457b30f8",
       "state": {
         "assetId": "molen.worldgen.structure.blackfriars_station",
         "runtimeHash": "sha256:0fa910ad0543362c52af4ebee6748b02d4fa239dbd5df680b205252dacf5417e",
-        "lodHash": "sha256:f472b5906fbf5b0ccb1e17abfac5062d45ecbb9e2ad7ccd467839c1a9a053b10",
+        "lodHash": "sha256:4b9918a56b118086ffc1957bdb954e2554002b36b595d3bdc05781657e8abf33",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 182228,
+        "triangles": 182311,
         "groundY": -1.8083023333333332,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/blackfriars_station/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 2.2,
+        "reviewCenter": [
+          13.083,
+          8.1,
+          -4.0416
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 56,
           "outlines": 3,

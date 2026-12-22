@@ -18,6 +18,7 @@
  */
 
 import { polygonBounds } from './polygon';
+import { clipPolygonToBox } from './polygon-box-clip';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import { deriveOverzoomTerrainSemanticTilePacket } from './semantic-packet';
 import type {
@@ -202,39 +203,36 @@ function rescaleRing(
 }
 
 /**
- * A ring rescaled and clipped to the box, as `clipTerrainSemanticRing` of the rescaled ring gives
- * it: empty when it lies outside (every point fails one edge's test), the rescaled ring itself
- * when it lies inside (every point passes every edge's), and clipped only across an edge.
+ * A polygon rescaled and clipped to the box, appended to `out`. One the box's edge cuts is joined
+ * along that edge (see polygon-box-clip.ts), and may come out as several.
  */
-function clipRescaledRing(
-  ring: TerrainSemanticRing,
-  scale: number,
-  ox: number,
-  oy: number,
-  box: Box,
-): TerrainSemanticRing {
-  const where = ringAgainstBox(ring, scale, ox, oy, box);
-  if (where === 'outside') return [];
-  const rescaled = rescaleRing(ring, scale, ox, oy);
-  return where === 'inside' ? rescaled : clipTerrainSemanticRing(rescaled, box);
-}
-
 function clipRescaledPolygon(
   polygon: TerrainSemanticPolygon,
   scale: number,
   ox: number,
   oy: number,
   box: Box,
-): TerrainSemanticPolygon | undefined {
-  const outer = clipRescaledRing(polygon.outer, scale, ox, oy, box);
-  if (outer.length < 3 || ringArea(outer) < MIN_AREA) return undefined;
-  if (polygon.holes === undefined || polygon.holes.length === 0) return { outer };
-  const holes: TerrainSemanticRing[] = [];
-  for (const source of polygon.holes) {
-    const hole = clipRescaledRing(source, scale, ox, oy, box);
-    if (hole.length >= 3 && ringArea(hole) >= MIN_AREA) holes.push(hole);
+  out: TerrainSemanticPolygon[],
+): void {
+  const where = ringAgainstBox(polygon.outer, scale, ox, oy, box);
+  if (where === 'outside') return;
+  const holes = polygon.holes?.filter(
+    (hole) => ringAgainstBox(hole, scale, ox, oy, box) !== 'outside',
+  );
+  const near = transformPolygon(
+    holes !== undefined && holes.length > 0
+      ? { outer: polygon.outer, holes }
+      : { outer: polygon.outer },
+    scale,
+    ox,
+    oy,
+  );
+  if (where === 'across') {
+    for (const piece of clipPolygonToBox(near, box)) out.push(piece);
+  } else if (ringArea(near.outer) >= MIN_AREA) {
+    const kept = near.holes?.filter((hole) => ringArea(hole) >= MIN_AREA) ?? [];
+    out.push(kept.length > 0 ? { outer: near.outer, holes: kept } : { outer: near.outer });
   }
-  return holes.length > 0 ? { outer, holes } : { outer };
 }
 
 function transformPolygon(
@@ -276,10 +274,7 @@ export function overzoomTerrainSemanticTile(
   const box: Box = [-buffer, -buffer, 1 + buffer, 1 + buffer];
   const areas = (polygons: readonly TerrainSemanticPolygon[]): TerrainSemanticPolygon[] => {
     const kept: TerrainSemanticPolygon[] = [];
-    for (const polygon of polygons) {
-      const clipped = clipRescaledPolygon(polygon, scale, ox, oy, box);
-      if (clipped !== undefined) kept.push(clipped);
-    }
+    for (const polygon of polygons) clipRescaledPolygon(polygon, scale, ox, oy, box, kept);
     return kept;
   };
   const lines = (list: readonly TerrainSemanticLine[]): TerrainSemanticLine[] => {

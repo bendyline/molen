@@ -6,6 +6,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -502,6 +503,8 @@ function palace(out, stage) {
     ];
     timberWall(out, f, len, 0.22, lowerEave, lower, stage);
     timberWall(out, f, len, deck, wallTop, upper, stage);
+    // The edge of the upper floor, where no gallery runs in front of it.
+    plane(out, 'wood', f, rect(0, len, lowerEave, deck), [], 0, silver);
   }
   const porch = [
     [0.18, 0.125],
@@ -546,8 +549,8 @@ function palace(out, stage) {
   roof(out, stage);
 }
 
-export const buildSkyline = (out) => palace(out, 0);
-export const buildDistrict = (out) => palace(out, 1);
-export const buildStreet = (out) => palace(out, 2);
-export const buildCloseup = (out) => palace(out, 3);
+export const buildSkyline = outward((out) => palace(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => palace(out, 1));
+export const buildStreet = outward((out) => palace(out, 2));
+export const buildCloseup = outward((out) => palace(out, 3));
 export const buildMaster = buildCloseup;

@@ -958,6 +958,8 @@ async function main(): Promise<void> {
     ...(Number(params.get('memory')) > 0
       ? { memoryBudget: Number(params.get('memory')) * 1024 * 1024 }
       : {}),
+    // `?release=0` keeps the page's copy of geometry the GPU has, to compare with.
+    ...(params.get('release') === '0' ? { releaseUploadedGeometry: false } : {}),
   });
   const { lowMemory, memoryBudget, initialLevel: guessedLevel } = profile;
   let performanceLevel = automaticQuality ? guessedLevel : earthQualityLevel(quality);
@@ -1694,6 +1696,9 @@ async function main(): Promise<void> {
             }
           : {}),
         createTileGroup: () => viewer.renderer.createRenderGroup(),
+        ...(profile.pageCopies !== undefined && viewer.renderer.uploadRelease.active
+          ? { pageCopies: profile.pageCopies }
+          : {}),
         morphMilliseconds: params.has('freeze') ? 0 : 180,
         ...earthTerrainFades(lowMemory, params.has('freeze')),
         ...(groundMaterial ? { material: groundMaterial } : {}),
@@ -1882,6 +1887,7 @@ async function main(): Promise<void> {
             automaticQuality ? tier.cacheBytes : 192 * 1024 * 1024,
             memoryBudget,
             lowMemory,
+            viewer.renderer.uploadRelease.active,
           ),
         );
       },
@@ -3061,7 +3067,7 @@ async function main(): Promise<void> {
     lastGpuMs = undefined;
   });
   if (profile.releaseUploads && pyramidEarth && viewer.renderer.backend === 'webgl') {
-    // Rebuild the released shading attributes after context loss.
+    // Rebuild the tiles whose vertex data was released after upload: it cannot be uploaded again.
     canvas.addEventListener('webglcontextrestored', () => {
       void pyramidEarth.stream
         .refreshLayers({ bounds: [-1e12, -1e12, 1e12, 1e12] })

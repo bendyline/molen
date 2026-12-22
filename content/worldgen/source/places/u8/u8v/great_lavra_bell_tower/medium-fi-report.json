@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-    "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1"
+    "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6"
   },
-  "sourceHash": "sha256:6249b323d67524e1e0535a75871e0eb5d610ce60c2787f06595a7a9bfd48e6b8",
-  "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:36f7c07f3a97173072bac0f9eb888375a0c267e0e3168145c1ba9e2880273686",
+  "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+      "hash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
       "bytes": 81736,
-      "gzipBytes": 14022,
+      "gzipBytes": 14034,
       "triangles": 978,
       "cpuBytes": 74376,
       "gpuBytes": 74376,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+      "hash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
       "bytes": 251068,
-      "gzipBytes": 44098,
+      "gzipBytes": 44104,
       "triangles": 3166,
       "cpuBytes": 243744,
       "gpuBytes": 243744,
@@ -59,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:efab7d34191e71bfaaf029a9387593348bb0c3d1ca32e82fcfd1e105ed10801e",
-      "bytes": 1099384,
-      "gzipBytes": 162670,
-      "triangles": 14616,
-      "cpuBytes": 1091952,
-      "gpuBytes": 1091952,
+      "hash": "sha256:de1f886337ae8a6b53c394f2998ec939155185057ed7a091533c71f22e8725b2",
+      "bytes": 1136824,
+      "gzipBytes": 168337,
+      "triangles": 15096,
+      "cpuBytes": 1129392,
+      "gpuBytes": 1129392,
       "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
-      "bytes": 1477776,
-      "gzipBytes": 245537,
-      "triangles": 19648,
-      "cpuBytes": 1470336,
-      "gpuBytes": 1470336,
+      "hash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
+      "bytes": 1533168,
+      "gzipBytes": 255719,
+      "triangles": 20432,
+      "cpuBytes": 1525728,
+      "gpuBytes": 1525728,
       "errorMeters": 0.045,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b27a4f7fb22b71dd8eb366010e674bbf4af1e185120d97e202034c1ff2533298",
+      "hash": "sha256:5ee7bcc3a5b40a5b5152548eaa07d938d398bd4c4131417906c4a8b05b26532b",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f240361e956c198a15bafe52795eae108c11c0d8aadc59d54ee18653b03c1bf5",
+      "hash": "sha256:595abe7a95070d4152a63aaabae34c149d346fc04fe483c97b7438b1092acf04",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:561379aabe447a62b01e674416ae6462b3d7b4e206491d4d8c425b977173ed63",
+      "hash": "sha256:6884983baceaee66daaf70aa154262145a14240ac45edd344c234899b1b40774",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:81efd5c2c1c1c2d84b4bc5735c562e55578712e5a8d831c76a5729dec7c43a5e",
+      "hash": "sha256:252e3955e3b2487783e530e30cf3c85e957ec8e02598d69479cb167e7f17d590",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -267,17 +298,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f78ca9bd8fc26923c77cacccf0a560522575ab2cf922a54a95ba0aa3e9f33e22",
+      "hash": "sha256:8fa286243bcc430bed362e0613dcf854621537e712330a2f51d95ae878447412",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -311,17 +350,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cf2437e9eaf3802b9c596f6b52144074aac21c5d1ec27ef98d69b99285165f52",
+      "hash": "sha256:6eb7e6aaef76eb85e2903214567270f26a1c303daf2d25cd2c4eeed933787a85",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -355,17 +402,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:714dc7180abe9b19eb1dc6dc779190dee61c460e80b01e533bffeec799a5c66d",
+      "hash": "sha256:96cfb226ec3683cf174475f6dc431bfc0113aaa990c4dfcbd4e3ce9a0b2f8bb4",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -399,17 +454,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:18489bd0169bd3bfe5b87d7c390c2b4cf71bc49df4c052c4688377e38c5967af",
+      "hash": "sha256:e4d35eb734dca115e845a84dac7752441d9fa5c41b2c28f7a7b0f6b95260d05b",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -443,17 +506,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0a95591d95ee638efdfc1e8f4a476137ad97db036cb2c1a1b541206aa3dda6fa",
+      "hash": "sha256:aeff63483b19ad9f1acfbe7cdc2f81ef1ea0f762902d7d2111fc3e81aa05eca7",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -487,17 +558,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:51a4757fb0f58e1d61f3a75d50d72de20465ce82540139d15d3aaf12378840b4",
+      "hash": "sha256:14aa70f26d734347f397ecee3e7485dbcee2cdcf4cab89b5726568da2b53d13c",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -531,17 +610,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8e506408f33b4ea80f94ac3b94c4daf1d5aff3d615d661e8dd7cc7c20c6a2113",
+      "hash": "sha256:0255d7932b178f5a1b1bafe40a22a85c8fba236df9f7b8362beea78680107f28",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -575,17 +662,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f651f7ac0ad4b506ba1ccd9d24bd6225ee04eb7b12018caafce6724a32e51026",
+      "hash": "sha256:af89f79307a9411d00e9a890fb69b266ab5c54643d8f9eed6ee19ea0e5cceb93",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -619,17 +714,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d71ab1a7e1d5ba0a09b98262acd126275a6dd8c630bce0e53a2fcb56c0c6a6c6",
+      "hash": "sha256:b32c2b46e54e415976b0074f65d43ac6ec1cc66f949dd3f4c997fb29bf06cf36",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-colonnade-and-masonry-base.png",
-      "hash": "sha256:55278365a8a0b9d811eb89d9c48498fff196c5fcf5e46ce5eaebe8b9135f27a6",
+      "hash": "sha256:55fa0ed9f213ecadbabcd41122235521cb3db94e791f5e241c633e12ffe749d7",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-bell-stages-and-terraces.png",
-      "hash": "sha256:18b910e01c4bfb2337101f28a3ea42ffbb35adae3d33ae713d60c7f4cdd154a3",
+      "hash": "sha256:e1efeed64dbbfdbbe8d3725cd3d2065f2357541cedd8eeefbae4bab3b9b217d9",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58636,
+        "triangles": 59420,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gilded-dome-lantern-and-cross.png",
-      "hash": "sha256:a2f97feadf9fbc3024cbc44e3483bf1d8b9426d33a205f843deef3a4bc149364",
+      "hash": "sha256:ab2c9f2464bd4886358a92fa14a4f9925366428395c5f0eb8f21f3e3959762b9",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 58252,
+        "triangles": 59036,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -795,17 +922,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-great-lavra-belltower-skyline.png",
-      "hash": "sha256:b26a8c8c982df1f19e794dfbf7c6f8f03c848c16446e7ca74452605d38462097",
+      "hash": "sha256:c2de54bc615fbe567321c1d6de28bccf1b9c8a9a4d30842a967eb7640e532193",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -839,17 +974,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-great-lavra-belltower-district.png",
-      "hash": "sha256:d7975e9a5e9dba8c78a2c4356724f19a299ca8cdffae9c621f85ab95950ccd35",
+      "hash": "sha256:b0f859afb51bf7698a0210a7dd16a15229a4d64825168c8398d05d1ea12c8c9a",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-great-lavra-belltower-street.png",
-      "hash": "sha256:ce76228782ddffd888744646fd5e512c8645b54438623edf0886fc98fd0a8c77",
+      "hash": "sha256:b694fdd85a9cadc262ca5bafe4e2e61b85674077d3ab9dd5fe054551c60726e6",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:efab7d34191e71bfaaf029a9387593348bb0c3d1ca32e82fcfd1e105ed10801e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:de1f886337ae8a6b53c394f2998ec939155185057ed7a091533c71f22e8725b2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53626,
+        "triangles": 54106,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-great-lavra-belltower-closeup.png",
-      "hash": "sha256:86204b4d4c26ab71b87b9482e713da891758d1ee713c7f558f754eefc4e773a4",
+      "hash": "sha256:1c04c502006710dd5bfa25673a780589f6fb379d1a2eba6bbb59e2a14fbbfdc2",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -971,17 +1130,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:63f91bb7efae18efff556c3e807c6ef841830836ef09bbb2c08889906c5c945d",
+      "hash": "sha256:2326503c5d4fab3de5f3c050c1526b44171a47bf970080f6c9d81d6f302dab43",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:93b862ee162fb429b4bd798369ac34237afa6fe99ee5fd51fe2ebad69dac50de",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:cdbd8b685616af11b08bd89238dec12a1c81ae2bfee7c007d67a78ed504892d2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1015,17 +1182,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cf2437e9eaf3802b9c596f6b52144074aac21c5d1ec27ef98d69b99285165f52",
+      "hash": "sha256:6eb7e6aaef76eb85e2903214567270f26a1c303daf2d25cd2c4eeed933787a85",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:e20adcacca573c8c5cf11ebf6a0191c736f7bc2d141bb85cbfae0d78c67a8d0e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:ba1d493b63a6ccd792597149be5fc53a12f86cb360c5d4eb3ad3b834b0829d0d",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b6d8eb27dd5bb5c66ce10e1d00e4fcd595a85239e0072356fadd1f249831d32c",
+      "hash": "sha256:e4af79685adc2b4ebb45e25b7c6fbc30204ff2d0b18bcaf2f4f0c54a4966ed37",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:efab7d34191e71bfaaf029a9387593348bb0c3d1ca32e82fcfd1e105ed10801e",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:de1f886337ae8a6b53c394f2998ec939155185057ed7a091533c71f22e8725b2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53626,
+        "triangles": 54106,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4b18e8d7fa79eddcdadad3bbcdd8c8bd53de45d23b50749359faf082297961aa",
+      "hash": "sha256:22535b26afe5a06d8118b9817a8391af8b1c5793565a06c8a7683df664a9f4c6",
       "state": {
         "assetId": "molen.worldgen.structure.great_lavra_bell_tower",
-        "runtimeHash": "sha256:5a181f1ab1bd95fcb18830d9e20952e256618937383fb624e1b932e8473e56f1",
-        "lodHash": "sha256:4abb204c094f2027feba0a2bb26c52c752c48eae5f25c1190bda985fe6f849e8",
+        "runtimeHash": "sha256:56cb8a9522c84e51c101f26f0b334a85c331b2af044597862f89f26d6c9ffdf6",
+        "lodHash": "sha256:e6ee42eeb446ab012ad9248ffe94417f49ad84dadbdfee1d610f52c2bfa592c5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 58658,
+        "triangles": 59442,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u8/u8v/great_lavra_bell_tower/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.78,
+        "reviewCenter": [
+          0,
+          46.56,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

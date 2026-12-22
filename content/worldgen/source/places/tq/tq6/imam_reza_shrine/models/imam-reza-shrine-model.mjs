@@ -20,6 +20,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   brick: 'ad916a',
@@ -666,7 +667,7 @@ const asset = pavilion(
       { name: 'naqqara-khana-and-tiled-arcades', position: [43, 13, 65], lookAt: [-30, 12, 65] },
     ],
   },
-  build,
+  outward(build, { grade: -4, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 export const { skyline, district, street, closeup } = asset;

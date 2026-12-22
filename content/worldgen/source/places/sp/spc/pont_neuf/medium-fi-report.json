@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:5207101bbd7fcd1f9419b8a0c99b2b057c8b05946503714064a71bc065796ea7",
   "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,65 +18,72 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
   },
-  "neighborTriangles": 2720,
+  "neighborTriangles": 2460,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
-      "bytes": 69232,
-      "gzipBytes": 18106,
-      "triangles": 780,
-      "cpuBytes": 61848,
-      "gpuBytes": 61848,
+      "hash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
+      "bytes": 73448,
+      "gzipBytes": 18949,
+      "triangles": 834,
+      "cpuBytes": 66060,
+      "gpuBytes": 66060,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
-      "bytes": 296948,
-      "gzipBytes": 79133,
-      "triangles": 3736,
-      "cpuBytes": 288312,
-      "gpuBytes": 288312,
+      "hash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
+      "bytes": 317548,
+      "gzipBytes": 86353,
+      "triangles": 4000,
+      "cpuBytes": 308904,
+      "gpuBytes": 308904,
       "errorMeters": 0.35,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5f9b57808e3bbb1a71c3d904b4f8332d0cf2a7ed004ddf5a30390ccbacc6c57d",
-      "bytes": 921364,
-      "gzipBytes": 245190,
-      "triangles": 12088,
-      "cpuBytes": 912696,
-      "gpuBytes": 912696,
+      "hash": "sha256:5e7d4cefc3c19ad3c6255b209791583f39239f51b1d9542b981df79e821cb041",
+      "bytes": 959272,
+      "gzipBytes": 260309,
+      "triangles": 12574,
+      "cpuBytes": 950604,
+      "gpuBytes": 950604,
       "errorMeters": 0.12,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
-      "bytes": 1267380,
-      "gzipBytes": 340424,
-      "triangles": 16856,
-      "cpuBytes": 1258680,
-      "gpuBytes": 1258680,
+      "hash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
+      "bytes": 1322916,
+      "gzipBytes": 362147,
+      "triangles": 17568,
+      "cpuBytes": 1314216,
+      "gpuBytes": 1314216,
       "errorMeters": 0.04,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fecc3d3e4f4fb25f8610f8929637ced1170af4bbfe310e7b5af2269dd029e4f0",
+      "hash": "sha256:e085ab2ee7f7cbed05776e71aaaba50e8bf04e8c4ab4815fee0687eab8751d28",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -163,10 +170,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -182,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f538e6088f9b4621c791702032ca6836eef356d0d2582d724000cb4d96d132c0",
+      "hash": "sha256:7923783b69c1f2edd57b7b65daa35d6f410c12ad3c786b3774e579a5a391108c",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -237,10 +244,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -256,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:56ce262718c03997b7dd5ae20cebf8e403956501c5af16052eda4a35d7ea382d",
+      "hash": "sha256:cc3eccbfdc20b68dbb3d537442c8fe4751efcaebf024a06a902fc7986b14bea8",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -311,10 +318,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -330,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b8873fdfedd688a72e57f8fd086b1986db4a70257429b246962957ee73a29aea",
+      "hash": "sha256:1e96a66776a337a2d282141c6958c69e122c96a565c6a96391146e706bb1f7ae",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -385,10 +392,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c9bef4b2cc4a798d0e37825e9f1000e8af5f6cd0f547ead29d219ad635056252",
+      "hash": "sha256:36686e3af20dfbe908fcde2afdeb635572cff63002f94538ba384e339108b021",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -459,10 +466,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -478,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e19c9cf09193873fb2af98fa490fef6c0b3d0f791062e951a5c482f7d4984d6c",
+      "hash": "sha256:64b39a7a295fa0833cca1b0c853b64790fdc3448a8cdc992b45d4130ef7cd951",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -533,10 +540,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -552,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ddfa75d9cc1cd986bad6f845912d24e508597509c7015b363c0d87bfb3fd21bb",
+      "hash": "sha256:5fd9cb79890ef1c7af9a3c09341ae89e7816e2f1ccd19b62168d838abee988dc",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -607,10 +614,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -626,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f0a9a027ddcd94e26f6d3964a1a480641d84be663e6e64dcff874c20f873227c",
+      "hash": "sha256:4fc3ebfeda9cb4ed2eaf6af5df76e2c83f242ad7bb59d75456ec87ee6f6fe883",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -681,10 +688,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -700,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ba49d57a3d45120529ff376258616ad10f555c59617b588f090ebc63b75bdc98",
+      "hash": "sha256:3fce813d143c5517f8950b423128ad3f58f8bf5ae443a4031b75a2d58064813b",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -755,10 +762,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -774,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0f46d42a47adfbd65ec254718507d624d81d6fb91f74d5674d270b2c6b3b46c0",
+      "hash": "sha256:bf7c1984aa6dae7f0fcd093f22b32acc7c6201dd07628a3a8254b76e577b064f",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -829,10 +836,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -848,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bf07b33ce3430f5d7caa614024fd6d9eab68fdf611c549c3f1f49823046784e2",
+      "hash": "sha256:6da8f04e02adf5d454f510711c442c64eee3f8df85c40d01e09ccd0017324ddd",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -903,10 +910,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -922,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0f6e5b6ef9114b7483d79a30dcfa5006d75acb5b088a87b6bcd3553f5142667d",
+      "hash": "sha256:a8e0e54ac74c572766d281ff66afd69a8366676c3e59863cd27065fa3c5b4bf0",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -977,10 +984,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -996,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:09253d072385b88cff49e6e135e6b0e726091c5a03841001175bc7de775146cd",
+      "hash": "sha256:ee2f2bc9bb6c22f778f01678f34229096f59f5f6349b68d3931b444426ff0012",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 24639,
+        "triangles": 25869,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1051,10 +1058,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1070,17 +1077,17 @@
     },
     {
       "path": "medium-fi/downstream-elevation.png",
-      "hash": "sha256:d60591dadf8ee7d9c2e248ec66a8edc6ce8b947b4bba2551bfbd8f926fd1aa76",
+      "hash": "sha256:20da89bbd4a6ac1651305fd36b1b576941506c9a101eac648b6ac9e02391fb0f",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1125,10 +1132,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1144,17 +1151,17 @@
     },
     {
       "path": "medium-fi/central-flood-opening.png",
-      "hash": "sha256:4187f751dce51cecf674d3b25e87ca9832d4c9c31437934cf8ea2e0dee3c1d2a",
+      "hash": "sha256:d371dd1eb2bb0bd18aa25c351dce29f3a603d7848f247b9a57f4a2b0a56f84e8",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1199,10 +1206,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1218,17 +1225,17 @@
     },
     {
       "path": "medium-fi/large-open-vault.png",
-      "hash": "sha256:2b035783a701521863fd087220a20edc6ad8a15696780a00193e41ab4408ab39",
+      "hash": "sha256:6d5613c63c58e741d203397359d3b4013b766297a7050d3aca299d887a835a4a",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1273,10 +1280,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1292,17 +1299,17 @@
     },
     {
       "path": "medium-fi/lamp-and-parapet.png",
-      "hash": "sha256:cd60610cf8878e2ef71f8442d08c51d8ac6137c0c283b7a4aa9dd7e16ea917a5",
+      "hash": "sha256:e3b1732a3fd850cb9e8387d7b00e6b732f21f8191c27e71ca7c437f7aedd807f",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1347,10 +1354,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1366,17 +1373,17 @@
     },
     {
       "path": "medium-fi/western-approach.png",
-      "hash": "sha256:79352452a56bea4f0d8f8ede711df22a41317581d1a5f1c121e02389e9def896",
+      "hash": "sha256:fc63bd92a44db56f25f60102e4c8196086ebee7600b4718646bc404308feed89",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1421,10 +1428,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1440,17 +1447,17 @@
     },
     {
       "path": "medium-fi/pont-neuf-skyline.png",
-      "hash": "sha256:8c23aca458f4eea82fe14514699c472fcbd71ff36590ad7d2d31e74aa0e195f8",
+      "hash": "sha256:1f82e9683fd91f032bc0d47d708010cbfa5c696ab3ed424d50fc3c0cd90398f9",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1495,10 +1502,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1514,17 +1521,17 @@
     },
     {
       "path": "medium-fi/pont-neuf-district.png",
-      "hash": "sha256:a0b66ad930ac85acc30f592544e0f98ef84d20c5f17ec394dfa79bbf9b48d030",
+      "hash": "sha256:02ed411f051d6e3274619f66a6ab13232852542ac52958197cce9c60935b452b",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1569,10 +1576,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1588,17 +1595,17 @@
     },
     {
       "path": "medium-fi/pont-neuf-street.png",
-      "hash": "sha256:7ee063f2abb81583c009c5bf604680c9afe23de664d4e25f573c516dced3d32a",
+      "hash": "sha256:36c6698ccd92df1b6513b742c04b2d828e821a736cef8e4eaf06941dd572d49f",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:5f9b57808e3bbb1a71c3d904b4f8332d0cf2a7ed004ddf5a30390ccbacc6c57d",
+        "lodHash": "sha256:5e7d4cefc3c19ad3c6255b209791583f39239f51b1d9542b981df79e821cb041",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 38667,
+        "triangles": 40069,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1643,10 +1650,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1662,17 +1669,17 @@
     },
     {
       "path": "medium-fi/pont-neuf-closeup.png",
-      "hash": "sha256:0c5f9da6f0e521b44aa9f90bba34fe80a2047404c5e409dd31672055ebadf60b",
+      "hash": "sha256:3540c8d31b369d00c0ca3a56b23711173e93da7d62b8c473601f63e8b1a6b55b",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1717,10 +1724,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1736,17 +1743,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:513a9b2f6a7a5419a951b6abb91ac1ac0fd63309cd161d7167178059fc5e765d",
+      "hash": "sha256:471d508e4d29ce1d79600472ba1541a35abdcd2f649e6c65c5e3b3093c68e646",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:62aec36541bb6f45c50d5e719dc0da21a13e5d44dc41d3b6db55d871580781c5",
+        "lodHash": "sha256:bd58e3df23409006703785bc14e52448334dfa18b7691b6fbbf1e1e3cf32a81f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27359,
+        "triangles": 28329,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1791,10 +1798,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1810,17 +1817,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e19c9cf09193873fb2af98fa490fef6c0b3d0f791062e951a5c482f7d4984d6c",
+      "hash": "sha256:64b39a7a295fa0833cca1b0c853b64790fdc3448a8cdc992b45d4130ef7cd951",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:c05e32635e56051cc73cd31251fe8a425ed005e972a80d9665d3c28eae599add",
+        "lodHash": "sha256:739cac3910e1c1b0d61eed39cce04f3c0f1fdca2d8c7abdc2061fa7f7a1c20cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 30315,
+        "triangles": 31495,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1865,10 +1872,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1884,17 +1891,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6d731eddac1dcf148627bf63211e38932d134acdde401b91d607a1844309a278",
+      "hash": "sha256:c62ea54d8e1f81861cb20ad5a10d2a830f8ad3162c507e99c46f87de1747b7d4",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:5f9b57808e3bbb1a71c3d904b4f8332d0cf2a7ed004ddf5a30390ccbacc6c57d",
+        "lodHash": "sha256:5e7d4cefc3c19ad3c6255b209791583f39239f51b1d9542b981df79e821cb041",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 38667,
+        "triangles": 40069,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -1939,10 +1946,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,
@@ -1958,17 +1965,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:33b81af7e6c52380ad57bf999c349f30c6473de752c02c61ef38d2148a7a3fd7",
+      "hash": "sha256:fe438b47ef9001b4393fda456815a8d89081fbab793367ae0dffac85dc05e247",
       "state": {
         "assetId": "molen.worldgen.structure.pont_neuf",
         "runtimeHash": "sha256:02c07220b2e81f4d3c6b2bf125eb748a3b63d3bda6685008536a5eeb28022bff",
-        "lodHash": "sha256:4130d02351181b12aab817beee86358a1e47a638d1c7f01576f350dcada80ded",
+        "lodHash": "sha256:68d8d3290e056cd31b0d3c5f64880df0849de45994601a962920835659c436c7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43435,
+        "triangles": 45063,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spc/pont_neuf/terrain-review.terrain.json",
@@ -2013,10 +2020,10 @@
           "holes": 0,
           "triangles": 54,
           "shorelineCutouts": true,
-          "bankTriangles": 648
+          "bankTriangles": 2154
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 76,
           "outlines": 1,

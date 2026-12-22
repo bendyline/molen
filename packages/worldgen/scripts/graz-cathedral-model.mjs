@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -990,10 +991,13 @@ function build(out, d) {
     }
   }
 }
-export const buildGrazCathedralSkyline = (o) => build(o, 0),
-  buildGrazCathedralDistrict = (o) => build(o, 1),
-  buildGrazCathedralStreet = (o) => build(o, 2),
-  buildGrazCathedralCloseup = (o) => build(o, 3);
+export const buildGrazCathedralSkyline = outward((o) => build(o, 0), {
+    grade: -3,
+    maxTriangles: 1000,
+  }),
+  buildGrazCathedralDistrict = outward((o) => build(o, 1), { grade: -3 }),
+  buildGrazCathedralStreet = outward((o) => build(o, 2), { grade: -3 }),
+  buildGrazCathedralCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const grazCathedralStudy = {
   id: 'graz_cathedral',
@@ -1004,7 +1008,7 @@ export const grazCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-    "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784"
+    "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4"
   },
-  "sourceHash": "sha256:3dc04c9eb66d939690bd6bf6fd93de04f016e51a880ad4507a066b19f94258ba",
-  "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:be20ec6803174cc83a7ea6aab4242f36e3888b339139146c24f338790cfab86e",
+  "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
-      "bytes": 65636,
-      "gzipBytes": 18816,
-      "triangles": 800,
-      "cpuBytes": 60676,
-      "gpuBytes": 60676,
+      "hash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
+      "bytes": 78624,
+      "gzipBytes": 22135,
+      "triangles": 960,
+      "cpuBytes": 73660,
+      "gpuBytes": 73660,
       "errorMeters": 1.3,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
-      "bytes": 300608,
-      "gzipBytes": 80335,
-      "triangles": 3862,
-      "cpuBytes": 294436,
-      "gpuBytes": 294436,
+      "hash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
+      "bytes": 312780,
+      "gzipBytes": 87990,
+      "triangles": 4000,
+      "cpuBytes": 306604,
+      "gpuBytes": 306604,
       "errorMeters": 0.59,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:501f90c3913df7117716519ef2f03441c189fc95471dab4a9f0f64d0fb5a641c",
-      "bytes": 1242332,
-      "gzipBytes": 317802,
-      "triangles": 15616,
-      "cpuBytes": 1236124,
-      "gpuBytes": 1236124,
+      "hash": "sha256:6af2b5338f7640a244fe678abfacc0a0aed9e4e7fa131e5ae5282ad871937072",
+      "bytes": 1272928,
+      "gzipBytes": 326449,
+      "triangles": 16000,
+      "cpuBytes": 1266720,
+      "gpuBytes": 1266720,
       "errorMeters": 0.21,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
-      "bytes": 3922020,
-      "gzipBytes": 1029938,
-      "triangles": 45576,
-      "cpuBytes": 3915796,
-      "gpuBytes": 3915796,
+      "hash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
+      "bytes": 4270244,
+      "gzipBytes": 1139364,
+      "triangles": 49698,
+      "cpuBytes": 4264020,
+      "gpuBytes": 4264020,
       "errorMeters": 0.05,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e0c7cfc8484004cac01adb276d0e92224b525c0d1d5417369bed2a31c1d4c1df",
+      "hash": "sha256:8f66c63168325e4b20df9738fff7db562ac033b969598a58f3234ebaba8a3964",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:00d0fa0f56dd5b50d7aeb57f31b4f39d55bfd5f568c872fcb889c15b303ff5d1",
+      "hash": "sha256:fd829b5f177090613fecd0a6d40c71902801486d3d8e322deb31a93864c265fb",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4e010b4934a826efd1d816a80194c960eb4fbf36fd88a2bfe473a67224c05b80",
+      "hash": "sha256:fa2a6c8922cd12d7edce00626d81cbb9f31783e5033ba327baacda693b5a6cfc",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7b44b11c1239189409a4f44edea0c42638aedc3174777bbd1eeed2a5a836670e",
+      "hash": "sha256:8f29d2dc0a562afc798786416263f7e0977ead9a1d247dabac5a5e7a3bc94d5d",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0aa27d494dc74d46b5af6656df7fcf2fe1405973ad54bc84adeeb9992ea76918",
+      "hash": "sha256:93dcca6759baef808c303606e4eaa7948ab2adf29c1b127c922364c2ae642703",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8b63192e0cc62e7019ed83fca355578488f861a51f3446d8e5b5bc9c99a91f53",
+      "hash": "sha256:885b21c4d4b549ec353dd04c79989de14f2169617db8384e7b8f41c2107a6498",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6903e26d3a21c498e8a31ce57d0cdbacc19ad59985b0b7f76dffb9d6cce10c12",
+      "hash": "sha256:42d5b56205ee49c91f36c8f1413241c8401ceb1571bf4bb8346c8a292ea384fd",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0a84310543a64ae3a479628f4d1fd8310c7b22d9444a95ef5bcaf8dd68c0d60d",
+      "hash": "sha256:4630258b3c57b61ce808fbf24516acd8c4a6c641526de6086fd462565f438514",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:07048a45c25418b01689f7541503c2f097407e785e72801145077c3cf7c04037",
+      "hash": "sha256:c170a33f55bca28c00c6d040bfeb80121fa885035664054b3a15211f87ee5a01",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:eb5d969d02a3b5cd0406b7f97136172780ba4be5723a5cc89d53442ac3a7c190",
+      "hash": "sha256:cfa82554f44493aa64437d0089e906f413ae5f19e1bcbf4162db8d24b63e4334",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1aa66552bf988abd3d8993690f17670c7e7f3424950060002a06ed4301d81718",
+      "hash": "sha256:8053569da98a335286feef684dc73129d371569c3b0669aa890da0c72a42a889",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8f9d1fe617e1d295bce860becce7ea80c1d76034d6b737aec14a4c64dca4a773",
+      "hash": "sha256:80dbdb65afd41b066a4c58c5f42db4a1c272f6be975b79e1f9309df3b677aa7a",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c0b8d9e25cd481c7c042d7cd9b62c820d33c0db8ffb50efc1ffa915b0c3ae59f",
+      "hash": "sha256:675063d3c81e0ebcab6c4a309819a7d2af6e3e0d39bf407ee31ae3e703a9fcd5",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33570,
+        "triangles": 33730,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/five-tier-gopuram-and-round-grilles.png",
-      "hash": "sha256:ebc3683e3ef2967b45cb9a0a56959878e5de4901bd7de66d5282d60789e1d304",
+      "hash": "sha256:47745c70d005181372fec93626361415ae11bb2e931bfead3eec114ca524ca2a",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gopuram-piers-and-carved-timber-doors.png",
-      "hash": "sha256:9047c7f22db7443739dc0ef3e8a92eac54cbc043627cecf86b72f6181b1b916f",
+      "hash": "sha256:5cab4c02808b3486e5dfe335a89f4ee0fe373a01ed3601df345cbf07d819fa90",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/compound-roofs-and-western-shrines.png",
-      "hash": "sha256:267ea255d6bcaebcd9a2c625a8c45eb3e048232e82d47291f3eb5c0987afbd70",
+      "hash": "sha256:c385a22730ff7fc9a8604fd2f868175d7758d03b48d23cc02c531aa42c6cfba5",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-court-and-shrine-silhouettes.png",
-      "hash": "sha256:32cc8c37762f7a9172f020ae6f3ecc24f17f94e7bbae4bd589ed92d3f673b559",
+      "hash": "sha256:bd60fa6c661b5cdf560bf2bc4df334aa05be600eec5bfd8deba9839630ac96d4",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gateway-skyline.png",
-      "hash": "sha256:c6522c0b019ffb6ddb479920617e131c07dc1804425dad80656655054a626d78",
+      "hash": "sha256:b8fcd3fdc108e5ef77bc3401c09da106efcf633159f6df5ca0ff8a4acf064365",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gateway-district.png",
-      "hash": "sha256:9bfdfe8b75210c0420dc903076c1a3cd636a97493f5e5eb0bdd4b68a7caf7082",
+      "hash": "sha256:1d37f6613c3750eb9a6061af9cf5230e8d4749007510358a5a7d85dacb0fded0",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gateway-street.png",
-      "hash": "sha256:8cc7329c835dbe4e8c3bf9c97d159ed09d2e9e5efce0db6c54ce63b816ce395a",
+      "hash": "sha256:a114fbaa2ee64be35474baf5d5bda6af462343866ac7e27c261b4427244ad59b",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:501f90c3913df7117716519ef2f03441c189fc95471dab4a9f0f64d0fb5a641c",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:6af2b5338f7640a244fe678abfacc0a0aed9e4e7fa131e5ae5282ad871937072",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54626,
+        "triangles": 55010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gateway-closeup.png",
-      "hash": "sha256:ebc3683e3ef2967b45cb9a0a56959878e5de4901bd7de66d5282d60789e1d304",
+      "hash": "sha256:47745c70d005181372fec93626361415ae11bb2e931bfead3eec114ca524ca2a",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:81fc677fbea740997e8d756b21804c7d900174a34d91f09fd7e3a724afd5a6eb",
+      "hash": "sha256:aede1bda12f82aea54a78a7608561887e5012021fed48611bf47d35c99afda08",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:f0cd90f65aee92cf6ab412b4ad4e6893191f2ec55c0c78941cfe48c94ae630ad",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:fdc0f83675bbf00bb6db51735b18a6411229bb3d3ea9e924dbaa6a86198d2345",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39810,
+        "triangles": 39970,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8b63192e0cc62e7019ed83fca355578488f861a51f3446d8e5b5bc9c99a91f53",
+      "hash": "sha256:885b21c4d4b549ec353dd04c79989de14f2169617db8384e7b8f41c2107a6498",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:19fcf5b79b7bd9776986ec5e68e57c9c519db25dff1c7d266b38b89c26dd3bf1",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:741799f3961d653fb6b730e1708bdfec9709b0a2e9758ae5004c76016fb9c843",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42872,
+        "triangles": 43010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:98b81e09cd3e060bd396e9059d4375345ffbe4107496ded5f8e9d4371bc77d76",
+      "hash": "sha256:9d13145e332235a73bc20744c1de65069afb4a16015d16e3c1c9b0d9ca6194c6",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:501f90c3913df7117716519ef2f03441c189fc95471dab4a9f0f64d0fb5a641c",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:6af2b5338f7640a244fe678abfacc0a0aed9e4e7fa131e5ae5282ad871937072",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54626,
+        "triangles": 55010,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4ed71498af18f21fbd4012bb9f1f5b79619db384cf86ca98b1457294e76940bf",
+      "hash": "sha256:c4b49520a765cc90324d46a40e3143e95e888430898b633627fa004d09e5aa47",
       "state": {
         "assetId": "molen.worldgen.structure.sri_mariamman_temple_singapore",
-        "runtimeHash": "sha256:860b426472d3b6d784e0ff8d959b7539ca78681acf47d13987c57367e9687784",
-        "lodHash": "sha256:fa78c424037286d3fe405cf5a6e82b1483ccadf4684971d1f2e57b221a6a2eec",
+        "runtimeHash": "sha256:ea0a1244267ca8c46bae28ca647315b637972f93207fc7dfbafd3452eb6de4d4",
+        "lodHash": "sha256:bab5c08ccf795c71e0928eeb903a48532c3188d8e4b34170b14c4f3dea18a1bb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 84586,
+        "triangles": 88708,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.06,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

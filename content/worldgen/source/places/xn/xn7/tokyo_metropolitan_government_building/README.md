@@ -14,4 +14,4 @@ Native footprint, setbacks and documented 243.4 m rise determine scale. Window b
 
 The site grade and foundation use Japan’s official DEM5A. The frozen global DEM independently shows rooftop and urban artifacts. Runtime snaps to its ordinary terrain provider. Plaza and entrance grades remain approximate.
 
-Build: `node content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/models/generate-tokyo-metropolitan-government.mjs`. Add `--check` to verify exact regeneration. 22444 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/tokyo_metropolitan_government_building/models/generate-tokyo-metropolitan-government.mjs`. Add `--check` to verify exact regeneration. 23375 triangles; 5 materials; no embedded photographs.

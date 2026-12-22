@@ -19,6 +19,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -388,7 +389,9 @@ function dome(out, lod) {
     ringAt(p.base, r, center, faceCount),
     ringAt(p.spring, r * 1.06, center, faceCount),
   ];
-  loft(out, 'stone', rings, c.ashlar, { cap: false });
+  // The last ring is the ledge between the drum's rim and the foot of the dome.
+  const foot = ringAt(p.spring, r, center, faceCount);
+  loft(out, 'stone', [...rings, foot], c.ashlar, { cap: false });
   const n = [4, 5, 8, 12][lod];
   const profile = Array.from({ length: n + 1 }, (_, i) => {
     const a = ((Math.PI / 2) * i) / n;
@@ -413,13 +416,16 @@ function dome(out, lod) {
   );
   crossTop(out, p.x, p.z, p.lanternTip - 0.85, 0.85, 0.095);
   if (lod > 0) {
-    for (const [ax, az] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ]) {
-      const F = facade([p.x + ax * r, p.z + az * r], [az, -ax]);
+    // On the faces of the drum next to the four main directions, where it has corners, and as far out
+    // as the leaning wall is behind the window's head.
+    const turn = faceCount === 16 ? Math.PI / 16 : 0,
+      lean = 1 + (0.06 * (0.85 + 3.7)) / (p.spring - p.base),
+      out0 = r * lean * Math.cos(Math.PI / faceCount);
+    for (const quarter of [0, 1, 2, 3]) {
+      const angle = turn + (quarter * Math.PI) / 2,
+        ax = Math.cos(angle),
+        az = Math.sin(angle);
+      const F = facade([p.x + ax * out0, p.z + az * out0], [az, -ax]);
       arch(out, F, 0, p.base + 0.85, 2.3, 3.7, lod, 'round', 1);
     }
   }
@@ -437,10 +443,10 @@ function build(out, lod) {
   westFace(out, lod);
   dome(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2 });
+export const district = outward((out) => build(out, 1), { grade: -2 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 
 const camera = [-106, 54, 77],
   lookAt = [-8, 22, -4],

@@ -1,6 +1,7 @@
 import {box,quad} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import {beam,normalFor} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const surfaces={wall:{slot:'wall',graph:'plaster_lime',roughness:.94},stone:{slot:'wall',graph:'stone',roughness:.95},trim:{slot:'wall',graph:'plaster_lime',roughness:.94},roof:{slot:'roof',graph:'tile_flat',roughness:.92},cap:{slot:'roof',graph:'stone_limestone_weathered',roughness:.95},wood:{slot:'door',graph:'wood_plain',roughness:.87},metal:{slot:'trim',graph:'metal_painted',roughness:.74},glass:{slot:'window',localRef:'palette:#ffffff',roughness:.5,metallic:.02},pink:{slot:'wall',graph:'plaster_lime',roughness:.94},bell:{slot:'trim',graph:'metal_bronze_cast',roughness:.72}};
 const C={wall:rgb('f8f5ed'),stone:rgb('e8e8df'),trim:rgb('d4d5cf'),roof:rgb('b1a096'),cap:rgb('92958a'),wood:rgb('594b3c'),metal:rgb('393d39'),glass:rgb('4b504c'),pink:rgb('d7b4aa'),bell:rgb('595445')};
 const tri=(o,k,p,n,c=C[k])=>{if(n&&normalFor(...p).reduce((v,a,i)=>v+a*n[i],0)<0)p.reverse();o.addTriangle(k,'palette:#ffffff',p,normalFor(...p),[[0,0],[1,0],[1,1]],c)};
@@ -52,6 +53,6 @@ export function build(o,tier=4){
  prism(o,'wall',rect(4.45,7.35,-7.9,-4.4),0,7.2);prism(o,'roof',rect(4.4,7.4,-8,-4.3),7.2,7.35);
  cupola(o,tier);bells(o,tier);
 }
-export const buildSkyline=o=>build(o,0),buildDistrict=o=>build(o,1),buildStreet=o=>build(o,2),buildCloseup=o=>build(o,3),buildMaster=o=>build(o,4);
+export const buildSkyline=layered(o=>build(o,0)),buildDistrict=layered(o=>build(o,1)),buildStreet=layered(o=>build(o,2)),buildCloseup=layered(o=>build(o,3)),buildMaster=layered(o=>build(o,4));
 
 

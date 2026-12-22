@@ -10,6 +10,7 @@ import {
   radialRing,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -530,8 +531,8 @@ export function buildMemorialLevel(out, level) {
   flame(out, lod);
   rim(out, lod);
 }
-export const buildSkyline = (out) => buildMemorialLevel(out, 'skyline');
-export const buildDistrict = (out) => buildMemorialLevel(out, 'district');
-export const buildStreet = (out) => buildMemorialLevel(out, 'street');
-export const buildCloseup = (out) => buildMemorialLevel(out, 'closeup');
-export const buildMaster = (out) => buildMemorialLevel(out, 'master');
+export const buildSkyline = outward((out) => buildMemorialLevel(out, 'skyline'), { grade: -8 });
+export const buildDistrict = outward((out) => buildMemorialLevel(out, 'district'), { grade: -8 });
+export const buildStreet = outward((out) => buildMemorialLevel(out, 'street'), { grade: -8 });
+export const buildCloseup = outward((out) => buildMemorialLevel(out, 'closeup'), { grade: -8 });
+export const buildMaster = outward((out) => buildMemorialLevel(out, 'master'), { grade: -8 });

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.larabanga_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.larabanga_mosque",
-    "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf"
+    "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d"
   },
-  "sourceHash": "sha256:ecfbc073e4cfdcf1301f25dc66f115b928f05d6b4c5185ff8d7f135054a0c3bd",
-  "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:b33f3e3124a965452c42a3b0881201b21aec32f837f3c06709f0e7df232ff71a",
+  "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
-      "bytes": 80024,
-      "gzipBytes": 18014,
-      "triangles": 954,
-      "cpuBytes": 75060,
-      "gpuBytes": 75060,
+      "hash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
+      "bytes": 81116,
+      "gzipBytes": 18258,
+      "triangles": 968,
+      "cpuBytes": 76152,
+      "gpuBytes": 76152,
       "errorMeters": 0.25,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
-      "bytes": 150716,
-      "gzipBytes": 32487,
-      "triangles": 1860,
-      "cpuBytes": 145728,
-      "gpuBytes": 145728,
+      "hash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
+      "bytes": 152124,
+      "gzipBytes": 32746,
+      "triangles": 1878,
+      "cpuBytes": 147132,
+      "gpuBytes": 147132,
       "errorMeters": 0.105,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:169887a00567a32910de25380b10e99b885f2b6a39963da602041f220d431384",
-      "bytes": 244248,
-      "gzipBytes": 53210,
-      "triangles": 3088,
-      "cpuBytes": 239244,
-      "gpuBytes": 239244,
+      "hash": "sha256:583354b7faed688603707130ffb8548c4459256fcb18d9e4cb34d7afaf83cab5",
+      "bytes": 245964,
+      "gzipBytes": 53544,
+      "triangles": 3110,
+      "cpuBytes": 240960,
+      "gpuBytes": 240960,
       "errorMeters": 0.046,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
-      "bytes": 262032,
-      "gzipBytes": 57178,
-      "triangles": 3316,
-      "cpuBytes": 257028,
-      "gpuBytes": 257028,
+      "hash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
+      "bytes": 263748,
+      "gzipBytes": 57499,
+      "triangles": 3338,
+      "cpuBytes": 258744,
+      "gpuBytes": 258744,
       "errorMeters": 0.018,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:de54510c6c4a422d1696da66c47558f08cc620848ab6a58bfd05476dfbe34e05",
+      "hash": "sha256:fc3ebe3e48215625ef33707d04c332405a16148379cdc812d021594d1375da2c",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:03aaeb129fa1198d78c50fe5b5aeafbca5a2b6d4adf85bb20c3e37d59695ce9c",
+      "hash": "sha256:9bf93be05f242c61484174ec4fb5dacff0074f2902e0617eca0331c3df56cd45",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b714d972989a3a1846aea41dbdd556371215d643044a0be3c5083bb7b0bc9932",
+      "hash": "sha256:be4f63114caaccf51ce419d232d248c4c80d469210da286a9e657ebe029467de",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:efe51938974bcb68d3ac433c6e0be2cd30dfdca90b91b91c5fad34c3e26c4826",
+      "hash": "sha256:eebddb6bccb70fdcaedb1839b99a8258f894b394c475bd69242ca556392e2399",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7fc3d9e135ce955df94d58b139c427699e5fb9dba0c837bd6fc38f4db5d76ad6",
+      "hash": "sha256:1a6aaf06d9cb1a7353676f9b046bbc7d429bd42988b10a82bfb739787586eddd",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:16742b1521d38e728c12db051617d28305777a55233767cf0da62410599a2827",
+      "hash": "sha256:a8c24c31190ecb10a136251f7531a6fd619f9f3258ac7599a8d01c10596eb549",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:90e3c067d5253af9c60ed0992e2fea69a22aafc14ca89f68316807924fe56a49",
+      "hash": "sha256:9398481e31b680815e0fbb8f92525e2bb756692ecc0a987b2c31185593d5f1fa",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:32ce41c30dbbe3963b16db93f25e9e6a35569b6a49cd6715cedc533c453d296f",
+      "hash": "sha256:1a355ee61246163bfcbb8e3d5504e45073baa8bc171b261850dd5ace7a2880af",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5c45400641451620a15bc4830375a5f3cd9ac7182d23dbaae73354717a38abcf",
+      "hash": "sha256:78ab58534106af4419258d658313547cc7124100ff23c2c4a267ffd6d35b9f86",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9bcc223eb8c9de3f56239bd2b2dcd332bb561bf0486d8387015ea7d73e260515",
+      "hash": "sha256:725c6419d512a730df78af402955c7158e1ba72236c9afba24af96e505f6820c",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bca8fe221f3f4168efa07537ee0031d5dc50664aa052673a7bf1f95af6d2099e",
+      "hash": "sha256:6bc5fe120a1aaf6d078119fdde233844637742c3ba1c939483e2880c66f4131e",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f4ef1dbda8bc2d20016aa355c7516a64978a0d7d33125071f93e90bb278fcabf",
+      "hash": "sha256:3b4cd121a26b65cde089643b61e32fd60d05e424b63f248989661307819ef363",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:98a5b1bca1f619f73a5a8a4e23b2a0785e1a225cbee42791fa1a5a9b2f9e28a6",
+      "hash": "sha256:7ce513a63848d15a25faa05960fa9cdb2d71ad39ae2aa4b5d79aae4d18aa54bf",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33724,
+        "triangles": 33738,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-entry-torons-and-buttresses.png",
-      "hash": "sha256:83bb9e2c4618811f2450dc23efd2a73a507c8e8c18d4610bd390d6c27bedaa15",
+      "hash": "sha256:efc0c63741d19f8c766fcae83f9591aee300d7cb4988374fdc1403daebd62107",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tapered-minaret-and-earthen-roof.png",
-      "hash": "sha256:e35f187de088e26fb7f185158fbf2305b481c74d43620e0c99ccd0acff879a48",
+      "hash": "sha256:358835e5d497f11a503997bd7c8e0b79199dae3f0fbc12c12caf6f47a8095ead",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mihrab-tower-and-west-elevation.png",
-      "hash": "sha256:3b5d13d8481305553ded1a4ed04da2613e814b6b5924e1a6fbb744cb0e81228f",
+      "hash": "sha256:064ecb89748050e70e56a245162ef5c6608354a1ecb2487003f9f3b531641e00",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-larabanga-mosque-skyline.png",
-      "hash": "sha256:8f179b719b9645484c4a641b20c6c509eef56de44e840f4e3d6fc6f6b84c1645",
+      "hash": "sha256:6637b8030ca90c9deb4ba4bd075f55964cf639072bba058f31e7f7777bf61eb3",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-larabanga-mosque-district.png",
-      "hash": "sha256:bd254cff301a7df9f7b95df07659a30d24a43018bdcb03c1f76f5632b7e31405",
+      "hash": "sha256:1890b62e60f84f93650fc7cab0fd64eddf8764e8c7b9b6fc04a8c9955de426ea",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-larabanga-mosque-street.png",
-      "hash": "sha256:bff998efb61e756fc465d5654fef77ab3e587833b3a129bc726dbaa8efea5517",
+      "hash": "sha256:cec3dbae38c91eca515cf616b5c85fe42d82e389433e183714a6c52275fe052e",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:169887a00567a32910de25380b10e99b885f2b6a39963da602041f220d431384",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:583354b7faed688603707130ffb8548c4459256fcb18d9e4cb34d7afaf83cab5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42098,
+        "triangles": 42120,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-larabanga-mosque-closeup.png",
-      "hash": "sha256:a5d6a83760cedc4f2ed9081279b1c0be66d4d3312a70c137113ee095c4c3b5de",
+      "hash": "sha256:370f8f752e93b809c67a081836b5d91087e2fe480cd13aa9126b774e7d046a17",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e1a47e5b9bdf1ff79d170c0a27274094210f8708d562ea12c596f30dd3c906c2",
+      "hash": "sha256:8c5b9cc9d8f37daf557e0b46cb85b71212d6390cb811b452f7caa8668edde75c",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:c35f61ff43a8e92915f677a0a72e36a28c326d072f9dab566bfe8a0360a7b6b7",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:cac604090ba53a582178d54a0fa43d8dd4448985a879bdcfc3067330a49b48a4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39964,
+        "triangles": 39978,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:16742b1521d38e728c12db051617d28305777a55233767cf0da62410599a2827",
+      "hash": "sha256:a8c24c31190ecb10a136251f7531a6fd619f9f3258ac7599a8d01c10596eb549",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:b0040ed12b4c09152f81eb1ce1d1ad58b6597f8e080d0fd2a04431229b8b2729",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:478c7fb8480a8eaec5379524c47345690fdd5b8b1398f45604971e1344458e0b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40870,
+        "triangles": 40888,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1d984f62bb026060a1ea0bd04e316afe8c8294c9901cce27816903033f666fac",
+      "hash": "sha256:6961d449eb2dadb2fd1e9f0d3e34669b4122443e69fb0a58c5e820786f57ab94",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:169887a00567a32910de25380b10e99b885f2b6a39963da602041f220d431384",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:583354b7faed688603707130ffb8548c4459256fcb18d9e4cb34d7afaf83cab5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42098,
+        "triangles": 42120,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0549b8ba1520eb72ac6c61b6f29a14c05423160545ec262ca7efbd0047538dc1",
+      "hash": "sha256:f12dfb18b1a4701a9a13e62905194fff0c4e2b4c06c133cc1f80c79a456b7299",
       "state": {
         "assetId": "molen.worldgen.structure.larabanga_mosque",
-        "runtimeHash": "sha256:3b37a4d3a46613397b8b2747ffe636a0fde5039c463134e33f7a81962f1b05cf",
-        "lodHash": "sha256:515ad802626312c502825e3a9a0e5d50b1746192470d03cc121c07977c80a09b",
+        "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+        "lodHash": "sha256:85203e530c7ee98d6bc45663ff80620e7e957cfd13434374e7f6e4e1390385b5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42326,
+        "triangles": 42348,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ecw/larabanga_mosque/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          0,
+          2.28,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

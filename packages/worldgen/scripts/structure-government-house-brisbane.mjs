@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/r7/r7h/government_house_brisbane/',
@@ -138,6 +139,8 @@ function arch(o, f, l, r, lo, hi, H, d, { open = false, s = 'wall' } = {}) {
         ids.slice(i, i + 3).map((k) => f.P(...P[k], -0.2)),
         f.n,
       );
+    if (d > 1)
+      Q(o, 'trim', [f.P(l, lo), f.P(r, lo), f.P(r, lo, -0.22), f.P(l, lo, -0.22)], [0, 1, 0]);
   }
   if (d > 0) {
     for (let i = 0; i < N; i++) {
@@ -331,7 +334,7 @@ function walls(o, d) {
       [5.35, 7.85],
     ]);
   }
-  flat(o, 'base', court, F - 0.12);
+  flat(o, 'base', court, F);
 }
 function hip(o, x0, x1, z0, z1, eave, rise, d) {
   const dx = x1 - x0,
@@ -365,7 +368,7 @@ function hip(o, x0, x1, z0, z1, eave, rise, d) {
             [v[0], v[1], r[0]],
             [v[1], v[2], r[1], r[0]],
             [v[2], v[3], r[1]],
-            [v[3], v[0], r[0]],
+            [v[3], v[0], r[0], r[1]],
           ];
   for (const q of P) {
     if (q.length === 3) T(o, 'roof', q, [0, 1, 0]);
@@ -416,6 +419,20 @@ function roofs(o, d) {
   hip(o, 12, 15.8, 14.4, 33, F + A.originalWingEave, 1.1, d);
   hip(o, 5.3, 12, 14.4, 18, F + A.originalWingEave, 1.2, d);
   hip(o, 5.3, 12, 27, 33, F + A.originalWingEave, 1.4, d);
+  // The faceted bays stand out beyond the roofs.
+  for (const first of [1, 8, 12]) flat(o, 'roof', O.slice(first, first + 4), F + A.mainEave);
+  // The block behind the west veranda, its slates running on to the guest wing's slope.
+  hip(o, -2.85, 2.27, 14.35, 20.95, F + A.mainEave, 1.15, d);
+  T(
+    o,
+    'wall',
+    [
+      [1.2, F + A.originalWingEave, 20.9],
+      [2.27, F + A.mainEave, 20.9],
+      [1.2, F + A.mainEave, 20.9],
+    ],
+    [0, 0, 1],
+  );
   // The raised slate roof/paired arched clerestory of the old guest wing.
   if (d === 0) box(o, 'wall', 7.4, F + 9.45, 29.9, 3.5, 2.2, 2.7);
   hip(o, 5.5, 9.3, 28.4, 31.4, F + 11.65, 0.75, d);
@@ -513,9 +530,9 @@ function tower(o, d) {
       for (const u of [1.2, f.L - 1.2]) patch(o, 'glass', f, u - 0.38, u + 0.38, 9.8, 11.7, 0.02);
     } else {
       patch(o, 'wall', f, 0, f.L, 9.2, 9.55);
-      patch(o, 'wall', f, 0, 0.45, 9.55, 12.25);
-      patch(o, 'wall', f, f.L - 0.45, f.L, 9.55, 12.25);
-      patch(o, 'wall', f, mid - 0.25, mid + 0.25, 9.55, 12.25);
+      patch(o, 'wall', f, 0, 0.55, 9.55, 12.25);
+      patch(o, 'wall', f, f.L - 0.55, f.L, 9.55, 12.25);
+      patch(o, 'wall', f, mid - 0.35, mid + 0.35, 9.55, 12.25);
       for (const [l, r] of [
         [0.55, mid - 0.35],
         [mid + 0.35, f.L - 0.55],
@@ -642,10 +659,16 @@ export function brisbaneGovernmentHouseCounts(d) {
   }
   return counts;
 }
-export const brisbaneGovernmentHouseSkyline = (o, f) => build(o, f, 0),
-  brisbaneGovernmentHouseDistrict = (o, f) => build(o, f, 1),
-  brisbaneGovernmentHouseStreet = (o, f) => build(o, f, 2),
-  brisbaneGovernmentHouseCloseup = (o, f) => build(o, f, 3);
+export const brisbaneGovernmentHouseSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -3,
+    maxTriangles: 1000,
+  }),
+  brisbaneGovernmentHouseDistrict = outward((o, f) => build(o, f, 1), { grade: -3 }),
+  brisbaneGovernmentHouseStreet = outward((o, f) => build(o, f, 2), {
+    grade: -3,
+    maxTriangles: 16000,
+  }),
+  brisbaneGovernmentHouseCloseup = outward((o, f) => build(o, f, 3), { grade: -3 });
 export const brisbaneGovernmentHouseModel = {
   id: 'government_house_brisbane',
   key: 'government_house_brisbane',
@@ -654,7 +677,7 @@ export const brisbaneGovernmentHouseModel = {
   title: 'Government House, Brisbane',
   category: 'residence',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [-44, 27, -43],

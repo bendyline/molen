@@ -3,6 +3,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'foundation', graph: 'stone_limestone_weathered', roughness: 0.96 },
@@ -269,20 +270,20 @@ function build(out, level) {
   column(out, level);
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
+}, { grade: -2 });
 
-export function buildDistrict(out) {
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
+}, { grade: -2 });
 
-export function buildStreet(out) {
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
+}, { grade: -2 });
 
-export function buildCloseup(out) {
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
+}, { grade: -2 });
 
 export const buildMaster = buildCloseup;

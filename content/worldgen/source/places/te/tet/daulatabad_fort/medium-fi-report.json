@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.daulatabad_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.daulatabad_fort",
-    "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220"
+    "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38"
   },
-  "sourceHash": "sha256:655a71f7e7756d60caec985852899497a454386c2241ae838aa649ba8b88e822",
-  "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:62f196fe304d4e520b6a630e5534d0a29b1974e53e0768c7ef19800b41349c2e",
+  "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
-      "bytes": 91060,
-      "gzipBytes": 25822,
-      "triangles": 994,
-      "cpuBytes": 85992,
-      "gpuBytes": 85992,
+      "hash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
+      "bytes": 92108,
+      "gzipBytes": 26188,
+      "triangles": 1000,
+      "cpuBytes": 87040,
+      "gpuBytes": 87040,
       "errorMeters": 110,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
-      "bytes": 298304,
-      "gzipBytes": 78626,
-      "triangles": 3518,
-      "cpuBytes": 292008,
-      "gpuBytes": 292008,
+      "hash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
+      "bytes": 345140,
+      "gzipBytes": 91486,
+      "triangles": 3997,
+      "cpuBytes": 338840,
+      "gpuBytes": 338840,
       "errorMeters": 22,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5a75b17fd3bea025c07ba91effc37cc6466e5b91970313e4e8bdf4d6fafcf603",
-      "bytes": 1193420,
-      "gzipBytes": 331800,
-      "triangles": 13686,
-      "cpuBytes": 1187100,
-      "gpuBytes": 1187100,
+      "hash": "sha256:99cff330ebbbbbd52727a46e1409935c96d72b409bbe43103c707cb9ad21528f",
+      "bytes": 1405884,
+      "gzipBytes": 414055,
+      "triangles": 16000,
+      "cpuBytes": 1399560,
+      "gpuBytes": 1399560,
       "errorMeters": 4,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
-      "bytes": 5900552,
-      "gzipBytes": 1587264,
-      "triangles": 62416,
-      "cpuBytes": 5894196,
-      "gpuBytes": 5894196,
+      "hash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
+      "bytes": 6054436,
+      "gzipBytes": 1647404,
+      "triangles": 63997,
+      "cpuBytes": 6048080,
+      "gpuBytes": 6048080,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:219239649e3ff7abbba77c4b7fa0f0170fe13f4c70c63432d4b8cdda9aecdfae",
+      "hash": "sha256:0c748f3b59123ce20c1787d64b1ab6480ed99ab0bcceff27fd00b26b1a71aac5",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -133,6 +142,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -150,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7edc4538809ae06bba7a17d3a2c82a25474c781b6e131ef8f5ad5c01258d3177",
+      "hash": "sha256:3c03e19e1fb03ecedddf5b427e94e166b33c3168cba136e1ded8c79d660aa10e",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -188,6 +205,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -205,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:038a49ad16196933327b7d61271d5ab18d97db3563513e54c7d8656cc903f6a1",
+      "hash": "sha256:2240e02dc6473c79e705256a50d6c2d4dfb2f12e0aec220115ee9bf80ded149d",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -243,6 +268,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -260,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:de011883e4add006c71647a2ed12b4ccc546e8386b90fc5946d313e178467b15",
+      "hash": "sha256:ed602016ae7a3081a03373ad3f33b05f1083f809bf01fa26adf75d9952147d41",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -298,6 +331,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -315,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f1755c986010154a319f10c5d161375cc838864f220846b1467c7b11171829c6",
+      "hash": "sha256:22d8b888c7356bd6cfd04b90708a4fb4c65f35e1822c7f659cb9fa66dda28167",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42932,
+        "triangles": 43327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -353,6 +394,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -370,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:13ecfd4826c0e56f78bc886cd77715d396ab3c1ea991b7db4e7adbd682e6b988",
+      "hash": "sha256:e2fbeca5ce2a97bd37800a696c586487d98cba19000f246c604d833141d05293",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42932,
+        "triangles": 43327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -408,6 +457,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -425,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:03bfd99cac9b0114c18a7b178b549f94aaaa1be34ab83d3fc635f9e2706f71ff",
+      "hash": "sha256:0ed94d13ddca64de9855e4463eac509386e6c4a5df6c5b467ae82e7376392b8d",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42932,
+        "triangles": 43327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -463,6 +520,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -480,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1bdd53b5a2aeabef75eed8eef43d412f7f860f505183792566390daf984f5fc9",
+      "hash": "sha256:8ddadf2910a79a9eab86b3409dfd471a652a18d20fb455a03b227d440b9811b5",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42932,
+        "triangles": 43327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -518,6 +583,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -535,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:be297ae41d03535ca32ce03c023c18393acd361fa303d388455df938cfd47bac",
+      "hash": "sha256:e10c2ef6a2436264d8de56aa92a989941842161afeab3c53645fedb055040247",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40408,
+        "triangles": 40330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -573,6 +646,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -590,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7afe93c55ca53f48b197cb76c54e44191a93d727f47bd4a57459e43cffc1c461",
+      "hash": "sha256:20dd99c839900daeb8377cc2ba720f934666fdd0ee7ba78a09ae20a8e3c06dbb",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40408,
+        "triangles": 40330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -628,6 +709,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -645,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8ba8283758269d60e18db06002b3456f4cd7cefdbf07f0400791f02fc598cb72",
+      "hash": "sha256:e0e6e9795b327ab410fc3bd5d764bb9e6f4e62c7b08f3195d8b4b3f680d20c35",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40408,
+        "triangles": 40330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -683,6 +772,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -700,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c50411017c85a043355d33b7acd7eb265d47db42f5a4deb9230a79b48a15db3d",
+      "hash": "sha256:6a7f655566d5032b8f6d77309cb6f5e8dc5736635bfa1920797a711307214882",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40408,
+        "triangles": 40330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -738,6 +835,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -755,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f394b040002913c77a977bdcc675816f4338a084360e0c24721541ac487bebb4",
+      "hash": "sha256:6d0f02a654253632f26d4e87acc7569fbc0ae8a76466388b85997cce2654b745",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 34168,
+        "triangles": 34090,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -793,6 +898,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -810,17 +923,17 @@
     },
     {
       "path": "medium-fi/whole-surviving-fort-defenses-and-real-monolith.png",
-      "hash": "sha256:6547a3c80f64b7dcb526725d89181edf24ffc2ae23d95eb8a1d5a2d5389374a3",
+      "hash": "sha256:b473e9aca878efe14ea8c9b7b58d1a507ca1304261f7911af0b1500dffd24338",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -848,6 +961,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -865,17 +986,17 @@
     },
     {
       "path": "medium-fi/chand-minar-three-flared-balconies-and-domed-crown.png",
-      "hash": "sha256:fa5c8bc3045659299393a313303655c67b8f8fe99a947d0c84cf2a6748622799",
+      "hash": "sha256:692b88b51b58b172dc6fc9787ebb0478cb61aa01d8d4ec5a298dd3e5cc8f308d",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -903,6 +1024,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -920,17 +1049,17 @@
     },
     {
       "path": "medium-fi/summit-baradari-open-white-pointed-arch-gallery.png",
-      "hash": "sha256:d45c0e2a58840da5496cadfe3d22ecf5635cb515659fa0ad8d2f45406b4a6983",
+      "hash": "sha256:4489cdad13d4a34997dcafd56b9fc71ee146fa7df2a4e1db1067703e949e3127",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 97262,
+        "triangles": 98759,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -958,6 +1087,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -975,17 +1112,17 @@
     },
     {
       "path": "medium-fi/chini-mahal-palace-prison-open-passage-and-asymmetric-crown.png",
-      "hash": "sha256:82eea8b5b3279f99f5878db2a3e302db25123354a8a57b0f3b62637a8a912d2e",
+      "hash": "sha256:c0e239dc60548ee889e05e86e1527c948356970b6d37d7c8bdc8ba73bda98c9f",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 97286,
+        "triangles": 98783,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1013,6 +1150,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1030,17 +1175,17 @@
     },
     {
       "path": "medium-fi/native-mapped-lower-bastioned-gates-and-ramparts.png",
-      "hash": "sha256:a873a573debc2e1f2bc999a83d753110df2e97aa771934aa9c5e7c8f113c9ab1",
+      "hash": "sha256:a4bd48e2f67d542daf9e8cf2b13b3b40634ad4cdfc4fe47961c2b8890b886bff",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1068,6 +1213,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1085,17 +1238,17 @@
     },
     {
       "path": "medium-fi/native-artificial-moat-cut-rock-edges-and-short-crossing.png",
-      "hash": "sha256:382f30ff4309014647d31895cbb5f3385d41292f5efb53e977bbcb2ce59c12b1",
+      "hash": "sha256:fb7e6b05dd4c5726b182bd1e1d6db1990b07a02ad7db1699ce18b038b444de04",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 97286,
+        "triangles": 98783,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1123,6 +1276,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1140,17 +1301,17 @@
     },
     {
       "path": "medium-fi/open-bharat-mata-courtyard-colonnades.png",
-      "hash": "sha256:5e35cea36abe11cf947d245d59a9afd89883b3342d6b3ac5054901036ad77fc3",
+      "hash": "sha256:ae7f4a0023fc48caf14f8bae7f24587f61d6fc09c1d4314df1089320e172bb36",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1178,6 +1339,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1195,17 +1364,17 @@
     },
     {
       "path": "medium-fi/hathi-houz-intrinsic-masonry-tank.png",
-      "hash": "sha256:1e78c4c2cd3d3a1430353aa506c43503ac8138323cb1599c2525508e15e081e8",
+      "hash": "sha256:1997d16231178dcb4bae8fe5b464399fd485a5f3117d3e54568f85eae81b0be6",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 101806,
+        "triangles": 103303,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1233,6 +1402,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1250,17 +1427,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5727f3bbab60053125a9bde2d2dea1229401131fb52897d0720a2a5db3146b7b",
+      "hash": "sha256:cca884b414a66087a93ddd34701876fad5570236eabcfbfa4ed5bf1671d2e07d",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5ad261b095f7195194066d2649a7b60c1c47ed85b718ee0dd37de197b822d5e3",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:ce8e119def35c19e1dab231c2027f8217b21afde4f43ece00d2b1c15917ddf62",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40408,
+        "triangles": 40330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1288,6 +1465,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1305,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:13ecfd4826c0e56f78bc886cd77715d396ab3c1ea991b7db4e7adbd682e6b988",
+      "hash": "sha256:e2fbeca5ce2a97bd37800a696c586487d98cba19000f246c604d833141d05293",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:156036bb32f7905d28ab7319b4fef274c57e15caff1083b1e7459e3e6fd4f755",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:83a868b440078a45fe99fa27768f5899fcfbf64716edc0da7ce8362d3e9ffcf5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42932,
+        "triangles": 43327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1343,6 +1528,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1360,17 +1553,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d594a6ca5d72910cfda406e213aa10247370e02531378779a3dee490e2c32f2d",
+      "hash": "sha256:b92093faf13f1d7997f6a9f81e0c8e0f58151c4d33701ab98ba41cfa635c16e9",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:5a75b17fd3bea025c07ba91effc37cc6466e5b91970313e4e8bdf4d6fafcf603",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:99cff330ebbbbbd52727a46e1409935c96d72b409bbe43103c707cb9ad21528f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 53100,
+        "triangles": 55330,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1398,6 +1591,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1415,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0bd1cf716d6d0977b5388845e82616f4a852f723f4487787caedef47efd96d69",
+      "hash": "sha256:b8b23200f534c04414d1d2db4c3ebd3b196e9bd892c2873fc0405ece75555bb1",
       "state": {
         "assetId": "molen.worldgen.structure.daulatabad_fort",
-        "runtimeHash": "sha256:a3f3a4369c63e83ab3c937c4146181f62f4f861577766ca9309e7e3bac038220",
-        "lodHash": "sha256:ff83c3368442e8d6fc8ece64af7c18f49a5475dada2343c373088a336de8ae03",
+        "runtimeHash": "sha256:4bff69cd26309305886e985f09706b93768d46a0729f5c1ceb69e53e52bd6b38",
+        "lodHash": "sha256:9aaaaee72922b69ae4b6487db762490c947643f4793ff0ad852bdcf8784cccab",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 101830,
+        "triangles": 103327,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/te/tet/daulatabad_fort/terrain-review.terrain.json",
@@ -1453,6 +1654,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          -7.8189,
+          66.8848,
+          95.1699
+        ],
+        "cameraFar": 4800,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {

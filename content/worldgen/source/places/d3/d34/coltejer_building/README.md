@@ -20,4 +20,4 @@ ForegroundQuallaphotochurch/trees obscurelowerbase, so retailglazing/passage/roo
 
 Independent400m129x129field/16641originalvalues/rawsource tilebytes frozenbeforegeometry/unchanged withoutfit/flatten/reacquire. Compositeurbanheightsmayinterpolatestructures/vegetation; notsurveyedstreet/threshold/passagegrade. Portable/shared/contextflatgroundseparate. Ordinarynativepreview/replaceFootprint=false; actualhostattachmentunverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=coltejer_building`. Add `--check` to verify exact regeneration. 31305 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=coltejer_building`. Add `--check` to verify exact regeneration. 31401 triangles; 5 materials; no embedded photographs.

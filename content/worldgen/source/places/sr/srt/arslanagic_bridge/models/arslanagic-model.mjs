@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const linear = (hex) =>
   hex.match(/\w\w/g).map((v) => {
@@ -314,10 +315,10 @@ export function buildArslanagicLevel(builder, level = 'master') {
   voussoirs(out, cfg);
   pierStubs(out, level === 'skyline');
 }
-export const buildArslanagicSkyline = (out) => buildArslanagicLevel(out, 'skyline');
-export const buildArslanagicDistrict = (out) => buildArslanagicLevel(out, 'district');
-export const buildArslanagicStreet = (out) => buildArslanagicLevel(out, 'street');
-export const buildArslanagicCloseup = (out) => buildArslanagicLevel(out, 'closeup');
+export const buildArslanagicSkyline = outward((out) => buildArslanagicLevel(out, 'skyline'));
+export const buildArslanagicDistrict = outward((out) => buildArslanagicLevel(out, 'district'));
+export const buildArslanagicStreet = outward((out) => buildArslanagicLevel(out, 'street'));
+export const buildArslanagicCloseup = outward((out) => buildArslanagicLevel(out, 'closeup'));
 
 export const arslanagicStudy = {
   id: 'arslanagic_bridge',
@@ -375,5 +376,5 @@ export const arslanagicStudy = {
     elevationMeters: 269.88,
     replaceFootprint: false,
   }),
-  build: (out) => buildArslanagicLevel(out, 'master'),
+  build: outward((out) => buildArslanagicLevel(out, 'master')),
 };

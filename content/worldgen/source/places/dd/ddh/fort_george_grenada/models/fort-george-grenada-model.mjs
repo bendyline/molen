@@ -10,6 +10,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (filename) =>
   JSON.parse(readFileSync(new URL(`../${filename}.json`, import.meta.url)));
@@ -73,10 +74,23 @@ function outerTerrace(p) {
   return Math.max(-4.4, Math.min(-0.65, grade(p) + 0.62));
 }
 
+const d = (h, fraction) => 0.18 + Math.max(0, h) * fraction;
+
+/** The edge of a bastion: the leaning walls on its two sides part towards the foot, this joins them. */
+function corner(out, f, next, bottom, top) {
+  const foot = d(top - bottom, 0.083),
+    left = f.P(f.length, bottom, foot),
+    right = next.P(0, bottom, foot);
+  if ((right[0] - left[0]) * f.along[0] + (right[2] - left[2]) * f.along[1] < 0.02) return;
+  quad4(out, 'rubble', left, right, next.P(0, top, 0.02), f.P(f.length, top, 0.02), rock);
+  const near = (y) => f.P(f.length, y, 0.19),
+    far = (y) => next.P(0, y, 0.19);
+  quad4(out, 'limestone', near(top - 0.13), far(top - 0.13), far(top + 0.16), near(top + 0.16), capstone);
+}
+
 function wall(out, edge, bottomA, bottomB, topA, topB, level) {
   const f = edge,
     length = f.length;
-  const d = (h, fraction) => 0.18 + Math.max(0, h) * fraction;
   quad4(
     out,
     'rubble',
@@ -289,6 +303,13 @@ function build(out, level) {
       outerTerrace(q),
       level,
     );
+    corner(
+      out,
+      wallFace(p, q),
+      wallFace(q, outer[(i + 2) % outer.length]),
+      Math.min(grade(q) - 1.3, outerTerrace(q) - 1.5),
+      outerTerrace(q),
+    );
   }
   extrude(out, 'rubble', inner, -4.46, paradeHeight, rock, { top: false });
   cover(out, 'gravel', inner, () => paradeHeight, gravel);
@@ -323,10 +344,10 @@ function build(out, level) {
   ranges(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['turf'], grade: -16, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { ground: ['turf'], grade: -16 });
+export const street = outward((out) => build(out, 2), { ground: ['turf'], grade: -16 });
+export const closeup = outward((out) => build(out, 3), { ground: ['turf'], grade: -16 });
 
 const recipe = 'fort-george-grenada-model.mjs';
 const camera = [72, 69, 110],

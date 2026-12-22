@@ -5,6 +5,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   upright: { slot: 'trim', graph: 'wood_vertical', roughness: 0.95 },
@@ -47,7 +48,7 @@ function face(out, slot, points, color, normal) {
 }
 function plinth(out, level) {
   const { slab, stair } = shape;
-  box(out, 'base', -slab.half, slab.half, slab.bottom, slab.top, slab.back, slab.front, masonry[0]);
+  box(out, 'base', -slab.half, slab.half, slab.bottom, slab.top - 0.04, slab.back, slab.front, masonry[0]);
   box(
     out,
     'tread',
@@ -140,6 +141,7 @@ function canopy(out, level) {
   const point = (u, t, side, dy = 0) => P(X(t) * u, Y(u, t) + dy, side * depth * (1 - t));
   const wing = (side, u, t, dy = 0) =>
     P(side * X(t), Y(1, t) + dy - (1 - Math.abs(u)) * 0.046 * (1 - t), u * depth * (1 - t));
+  frieze();
   for (const s of [-1, 1]) {
     for (const [i, u] of values.slice(0, -1).entries()) {
       const w = values[i + 1];
@@ -200,7 +202,7 @@ function canopy(out, level) {
       face(
         out,
         'timber',
-        [A(u, t, -0.079), A(w, t, -0.079), A(w, q, -0.079), A(u, q, -0.079)],
+        [A(u, t, -0.085), A(w, t, -0.085), A(w, q, -0.085), A(u, q, -0.085)],
         jade,
         down,
       );
@@ -208,8 +210,8 @@ function canopy(out, level) {
     function edge(p, u, w, wing) {
       const A = (b, h) => coords(p, b, 0, wing, h),
         normal = wing ? V(s, 0) : V(0, s);
-      face(out, 'tile', [A(u, 0), A(w, 0), A(w, -0.091), A(u, -0.091)], tiles[2], normal);
-      face(out, 'timber', [A(u, -0.093), A(w, -0.093), A(w, -0.191), A(u, -0.191)], red, normal);
+      face(out, 'tile', [A(u, 0), A(w, 0), A(w, -0.085), A(u, -0.085)], tiles[2], normal);
+      face(out, 'timber', [A(u, -0.085), A(w, -0.085), A(w, -0.191), A(u, -0.191)], red, normal);
     }
     function ridgeTile(p, u, width, wing) {
       const A = (t, h, dy) => coords(p, t, h, wing, dy),
@@ -254,20 +256,84 @@ function canopy(out, level) {
       }
     }
   }
+  // The boards between the bracket blocks: from the top beams up into the lining of the roof.
+  function frieze() {
+    const { posts } = shape,
+      foot = 2.95,
+      [w, near, far] = [posts.half + 0.1, posts.front + 0.1, posts.back - 0.1];
+    const under = (x, v) => {
+      const t = 1 - Math.abs(v) / depth;
+      let y;
+      if (Math.abs(x) <= X(t)) {
+        const u = x / X(t),
+          i = Math.max(
+            1,
+            values.findIndex((a) => a >= u),
+          ),
+          [a, b] = [values[i - 1], values[i]];
+        y = Y(a, t) + ((Y(b, t) - Y(a, t)) * (u - a)) / (b - a);
+      } else {
+        const q = (hipStop * (half - Math.abs(x))) / (half - ridgeHalf),
+          u = v / (depth * (1 - q));
+        y = Y(1, q) - (1 - Math.abs(u)) * 0.046 * (1 - q);
+      }
+      return y - 0.05;
+    };
+    const boards = (stops, at, normal) => {
+      for (const [i, a] of stops.slice(0, -1).entries()) {
+        const [x, v] = at(a),
+          [z, q] = at(stops[i + 1]);
+        face(
+          out,
+          'timber',
+          [P(x, foot, v), P(z, foot, q), P(z, under(z, q), q), P(x, under(x, v), v)],
+          jade,
+          normal,
+        );
+      }
+    };
+    for (const v of [near, far]) {
+      const reach = X(1 - Math.abs(v) / depth);
+      const stops = [-w, ...values.map((u) => u * reach).filter((x) => Math.abs(x) < w), w];
+      boards(stops, (x) => [x, v], V(0, Math.sign(v)));
+    }
+    const hip = depth * (1 - (hipStop * (half - w)) / (half - ridgeHalf));
+    for (const x of [-w, w])
+      boards(
+        [far, ...[-hip, 0, hip].filter((v) => v > far && v < near), near],
+        (v) => [x, v],
+        V(Math.sign(x), 0),
+      );
+  }
   function iSeed(u) {
     return Math.abs(Math.round(u * 51));
   }
   const ridgeY = (u) => Y(u, 1) + 0.092;
+  // The ridge tiles run a little past the gables and are closed at both ends.
+  const ridgeX = (u) => ridgeHalf * u + (Math.abs(u) === 1 ? 0.04 * u : 0);
+  for (const u of [-1, 1])
+    face(
+      out,
+      'tile',
+      [
+        P(ridgeX(u), ridgeY(u) - 0.2, -0.1),
+        P(ridgeX(u), ridgeY(u) - 0.2, 0.1),
+        P(ridgeX(u), ridgeY(u) + 0.114, 0.102),
+        P(ridgeX(u), ridgeY(u) + 0.114, -0.102),
+      ],
+      tiles[1],
+      V(u, 0),
+    );
   for (const [i, u] of values.slice(0, -1).entries()) {
     const b = values[i + 1];
     face(
       out,
       'tile',
       [
-        P(ridgeHalf * u, ridgeY(u) + 0.114, -0.102),
-        P(ridgeHalf * b, ridgeY(b) + 0.114, -0.102),
-        P(ridgeHalf * b, ridgeY(b) + 0.114, 0.102),
-        P(ridgeHalf * u, ridgeY(u) + 0.114, 0.102),
+        P(ridgeX(u), ridgeY(u) + 0.114, -0.102),
+        P(ridgeX(b), ridgeY(b) + 0.114, -0.102),
+        P(ridgeX(b), ridgeY(b) + 0.114, 0.102),
+        P(ridgeX(u), ridgeY(u) + 0.114, 0.102),
       ],
       tiles[1],
       up,
@@ -277,10 +343,10 @@ function canopy(out, level) {
         out,
         'tile',
         [
-          P(ridgeHalf * u, ridgeY(u) - 0.143, d * 0.1),
-          P(ridgeHalf * b, ridgeY(b) - 0.143, d * 0.1),
-          P(ridgeHalf * b, ridgeY(b) + 0.114, d * 0.102),
-          P(ridgeHalf * u, ridgeY(u) + 0.114, d * 0.102),
+          P(ridgeX(u), ridgeY(u) - 0.2, d * 0.1),
+          P(ridgeX(b), ridgeY(b) - 0.2, d * 0.1),
+          P(ridgeX(b), ridgeY(b) + 0.114, d * 0.102),
+          P(ridgeX(u), ridgeY(u) + 0.114, d * 0.102),
         ],
         tiles[0],
         V(0, d),
@@ -293,21 +359,32 @@ function canopy(out, level) {
     const q = stages[i + 1];
     for (const s of [-1, 1])
       for (const e of [-1, 1]) {
-        const a = point(e, t, s, 0.068),
-          b = point(e, q, s, 0.067),
-          r = 0.025;
+        // A row of tiles along the hip: its width lies across the hip, and it stands on the roof.
+        const across = (t, k, dy) =>
+          P(e * (X(t) + 0.04 * k), Y(1, t) + dy, s * (depth * (1 - t) - 0.04 * k));
         face(
           out,
           'tile',
-          [
-            P(e * (X(t) - r), a[1], s * depth * (1 - t) - r * s),
-            P(e * (X(t) + r), a[1], s * depth * (1 - t) + r * s),
-            P(e * (X(q) + r), b[1], s * depth * (1 - q) + r * s),
-            P(e * (X(q) - r), b[1], s * depth * (1 - q) - r * s),
-          ],
+          [across(t, -1, 0.068), across(t, 1, 0.068), across(q, 1, 0.067), across(q, -1, 0.067)],
           tiles[(i + 1) % tiles.length],
           up,
         );
+        for (const k of [-1, 1])
+          face(
+            out,
+            'tile',
+            [across(t, k, -0.03), across(q, k, -0.03), across(q, k, 0.067), across(t, k, 0.068)],
+            tiles[i % tiles.length],
+            V(e * k, -s * k),
+          );
+        if (i === 0)
+          face(
+            out,
+            'tile',
+            [across(t, -1, -0.03), across(t, 1, -0.03), across(t, 1, 0.068), across(t, -1, 0.068)],
+            tiles[2],
+            V(e, s),
+          );
       }
   }
 }
@@ -765,8 +842,8 @@ function build(out, level) {
   canopy(out, level);
   marker(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

@@ -26,7 +26,7 @@ Six existing256-square shared graphs with linear tints and central metric UV rep
 
 ## Model and axes
 
-8,168 triangles; 24,504 vertices; 7 material groups; 984,248 bytes. Native bounds: -144.420, -14.147, -84.781 to 212.824, 45.952, 77.690. Source hash: `sha256:984ff94c7f3a2738254c5f4fbd58cd7f392a1548ab362b33c9c233580e4ec6fe`.
+8,214 triangles; 24,642 vertices; 7 material groups; 989,768 bytes. Native bounds: -144.420, -14.147, -84.781 to 212.824, 45.952, 77.690. Source hash: `sha256:4a021eb39f58f631250b04f240899904b0313441c74b782d5b3567f9625745b7`.
 
 {"up":"+Y","front":"South-facing city prospect with Palas/double chapel and Sinwell in native East/South coordinates","longitudinal":"+X east along castle complex","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

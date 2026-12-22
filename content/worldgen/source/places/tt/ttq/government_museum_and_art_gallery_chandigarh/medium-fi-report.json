@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-    "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035"
+    "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306"
   },
-  "sourceHash": "sha256:57548b666f5946c89b9f1a6d7cfe3e202b94e90a7deb1e26a03ce84a8ad11fda",
-  "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:6f2b8a9d9789f2bd35fc20debd64df5e7f02089eff36de091714265b9f5290eb",
+  "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
-      "bytes": 79640,
-      "gzipBytes": 16069,
-      "triangles": 969,
-      "cpuBytes": 73460,
-      "gpuBytes": 73460,
+      "hash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
+      "bytes": 80908,
+      "gzipBytes": 16524,
+      "triangles": 999,
+      "cpuBytes": 74720,
+      "gpuBytes": 74720,
       "errorMeters": 1.05,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
-      "bytes": 164408,
-      "gzipBytes": 34586,
-      "triangles": 2055,
-      "cpuBytes": 157016,
-      "gpuBytes": 157016,
+      "hash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
+      "bytes": 204940,
+      "gzipBytes": 43529,
+      "triangles": 2581,
+      "cpuBytes": 197540,
+      "gpuBytes": 197540,
       "errorMeters": 0.48,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:73cd331ac47b1c090f78a63c7b285a514252ff4261d2eecc50d289c3fb4fea26",
-      "bytes": 248032,
-      "gzipBytes": 54062,
-      "triangles": 3127,
-      "cpuBytes": 240632,
-      "gpuBytes": 240632,
+      "hash": "sha256:40eba3d66b1de61dff00b78a48ed0e96552d239b8f325e657afbbfaa813bbb45",
+      "bytes": 343052,
+      "gzipBytes": 75490,
+      "triangles": 4352,
+      "cpuBytes": 335644,
+      "gpuBytes": 335644,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
-      "bytes": 302944,
-      "gzipBytes": 64050,
-      "triangles": 3831,
-      "cpuBytes": 295544,
-      "gpuBytes": 295544,
+      "hash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
+      "bytes": 432600,
+      "gzipBytes": 93781,
+      "triangles": 5500,
+      "cpuBytes": 425188,
+      "gpuBytes": 425188,
       "errorMeters": 0.09,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:811ff98fc7786ad3631ef9d3aa822e265d3107d8994f6b2cb42b1b0c0b7cc1e3",
+      "hash": "sha256:c82b6024c2ed9eab74adc91fb03a89f8bfdda5d3081be02a37fdaf38e8bcec94",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -150,22 +157,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1e426b526d4388c8a6b2c18bbb40940693e3e7820879aeb60dc5d0144012ca58",
+      "hash": "sha256:03ef4dcffba9aa2b03b793f282bd37632f16836c1b7e4c42fe6b0c325ddab567",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -201,22 +208,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2dba1a44df2fdc2c478089861bc696d9e1249691b73e6e513e3fbcd77d3aabf2",
+      "hash": "sha256:c263181834e63440662fc2dfb830ada95f77680db629551f382b89580acc2d4b",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -252,22 +259,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e695365def9d458c904523df6417afe0f0d92c6ade87e21968c924aa71dcb11b",
+      "hash": "sha256:ada56970e3bb49b3d9edc21c2e607162ad86e49f3102c66d0fbba12fdb1fe6ba",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -303,22 +310,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e39bcc306dac85d34a9b8e66f69d48ab04e260ca6a6b279132090f2820e2f699",
+      "hash": "sha256:ce905ea0bf7774959173655f394b6e7308af4b7e7f248e805265f5cd68a90fa9",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -354,22 +361,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a41471869f435db5343d56279fcf28d36e25d1fe39d71cecc3b96555a83146a1",
+      "hash": "sha256:921da56ea2c5309b090f6a263f1b8ffdc6f78cb74f45e5a8cb3f4263c6df4ed6",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -405,22 +412,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:895456570efc5c3641ee26b83a2e333aafc1c1b234f205d9ef11b953543aa95f",
+      "hash": "sha256:7a2873554af7ae645e88d4dd0d6379e9f43d8f7e191d32a6fed833ef2ed365c3",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ff3773640a8da1e494046c95ee10f03be58150830178b662556be63f32f36f3b",
+      "hash": "sha256:5399dee56171495bf40fec0482caee2b55632d917dd2ec0bffbacd63d71b80ee",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -507,22 +514,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7dd2ec75f8539dc6e2d92e29818ecc4905bde4c7bbd6d559b2c835d4913a6aca",
+      "hash": "sha256:7ed3995184c7aa3042157819cda2824f279f09929249615fa02465fa5ccd3bf0",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -558,22 +565,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:deb24f6ce86c3cba427f1ba5cc0f6802f29f05552739e184f4bec2fe721065aa",
+      "hash": "sha256:e81be67498574101c78579d188436fdefa433f0aba84acca7c789e2d839955fc",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -609,22 +616,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:105077dbfb57d4b832f91739744bf08a17a38575a52b6b0f2bfb6c0fc78eeafe",
+      "hash": "sha256:44a02521eb74927857dee16cfcfb640175d0fbaa879eac6015000235c04e9fda",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -660,22 +667,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:299897d2f4df13a2bd0750082e69602009d45da6d25867fe98dfafc119cce989",
+      "hash": "sha256:6890f8a3b5c009384a612c7bfb56516175849d6b901a262406eb8d2837116ac8",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -711,22 +718,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0f69da46b6db4cfc25ceedda7dc40c1df05e8d2bb3c642093f4fa63a4af68803",
+      "hash": "sha256:cfa3d1876b7e5779cc4ae6e0d7a8717d3f658dc248aa74e5ec6d495549ab54e8",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33739,
+        "triangles": 33769,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -762,22 +769,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southwest-portico-and-roof.png",
-      "hash": "sha256:df5c0e385385194999f51a0fc2a80be686c661a67f64198fe1d669e5a0601034",
+      "hash": "sha256:71da6b81ddc6a18402ff82af78bf8e0775106d636dd0ff9703d14febc24ab0ff",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -813,22 +820,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gallery-pilotis-and-apron.png",
-      "hash": "sha256:021e45a24aa0bd804f5f093b2eed630a977eefcbe248a1f4fb3b322de4a86cbb",
+      "hash": "sha256:dcbe89cc45da02247af4b72f35f4288a8bb0385c0ebac676e9aa8bcaee0acbce",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -864,22 +871,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-lanterns-and-northeast-projection.png",
-      "hash": "sha256:af57161f79ad9b3d543a7a4df582d23c026897494467b36c4fd55d3b15587ffd",
+      "hash": "sha256:32afbd1a8ceb7bfa3212102d5584cfc33cc42294112c733863b533326b3935af",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -915,22 +922,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-glazing-and-attached-wing.png",
-      "hash": "sha256:72a48128b8bc574507fb23113f74942af0509dad34621ca5af1623a520741b28",
+      "hash": "sha256:e5d2c41588d74334893a5178ae08e4b8541aae1c49aa7516abf3102c610ada2f",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -966,22 +973,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chandigarh-skyline.png",
-      "hash": "sha256:2b2fcfe8515d68f3873a39217929abec1b0fb6949fef5efd746eb2ef39001db0",
+      "hash": "sha256:5cf66566f8432b9a1f8c2810def025ced6940d9ba1d81d158e11fabbae4eea7b",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chandigarh-district.png",
-      "hash": "sha256:483a4526a855e842087cf92548f544c9fd1305b72c3cd10b06f89abac989ae50",
+      "hash": "sha256:dfc8f064123ca17e199268cbfc00e1048ff22bdd52f4cad97ca360ad40b15eb6",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1068,22 +1075,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chandigarh-street.png",
-      "hash": "sha256:fc5a3c56bca16726d6bc49a924c72cf7f212caf167751a5c2df9cc031dc1b8a7",
+      "hash": "sha256:133d49e7e2e3bf10eb87aea8102dc96631fc63e6cabc9a7ba3e59c224b5a4172",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:73cd331ac47b1c090f78a63c7b285a514252ff4261d2eecc50d289c3fb4fea26",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:40eba3d66b1de61dff00b78a48ed0e96552d239b8f325e657afbbfaa813bbb45",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42137,
+        "triangles": 43362,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1119,22 +1126,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chandigarh-closeup.png",
-      "hash": "sha256:27b027d1b47b42960985ab8144263edc70c7145bb7e133d66e1061660ed0e9a2",
+      "hash": "sha256:2f4d08397bf372d72fb258b37bf8bb95c872e8c189a7c56811c47f334e7751eb",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:055527700c544021e1060fcae899702f81250f5bf1bb7b42af7d0d4355884d29",
+      "hash": "sha256:cca517153a32ff8deb923ebdf867d5af35ac5d2f7affec6744ad9b88aaba456b",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:4d60659fc78524d6d70996013d17005f22266a467d6396f8a7789548eb16c708",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:972cb24a0f1a8827d6b9a8638dd6e6bc465562ce31958530b7fa07b4ccd2c8af",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1221,22 +1228,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a41471869f435db5343d56279fcf28d36e25d1fe39d71cecc3b96555a83146a1",
+      "hash": "sha256:921da56ea2c5309b090f6a263f1b8ffdc6f78cb74f45e5a8cb3f4263c6df4ed6",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:0bc1f73100044ed82449391040d213f626ae234224375def9c633a53e2f259fb",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:cad004d87feab1e93ac5ad9d698a5aa012d1cdff0c0ec20a537daf5a4da37fb5",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41065,
+        "triangles": 41591,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1272,22 +1279,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a502f4d086f7d2f78043a493a727c79d2fbe1cbe32523b860457b2f005929d83",
+      "hash": "sha256:e86d4c7c3f092eca3aa9177ba089efd1332eae8ed0acd08be401d3b3f286e31a",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:73cd331ac47b1c090f78a63c7b285a514252ff4261d2eecc50d289c3fb4fea26",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:40eba3d66b1de61dff00b78a48ed0e96552d239b8f325e657afbbfaa813bbb45",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42137,
+        "triangles": 43362,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1323,22 +1330,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ca10521e0c3b2c96014398fa1668ac331993f95245114d995fc50ebb2803a05b",
+      "hash": "sha256:e9ac9d4eee003d81a83a58c7e4c92da0c565fb9b67afbd30e6d6314c1c12c78d",
       "state": {
         "assetId": "molen.worldgen.structure.government_museum_and_art_gallery_chandigarh",
-        "runtimeHash": "sha256:aaadd1e14213e0002e645e6f2876c414324552544e609e7757cf95a235520035",
-        "lodHash": "sha256:05d06d091f2f95fea36be20fe99677c37fa9b406c574fd11a04f8010bd1268f8",
+        "runtimeHash": "sha256:a177cf3d7b0c1c3af2518a835cff85ac4592dfe9023c03ead25edccb6da08306",
+        "lodHash": "sha256:2067acdfc6db7c57392be98ccd3ebfd716242713c17100e6eb58180c47702618",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42841,
+        "triangles": 44510,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/terrain-review.terrain.json",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.66,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.castle_of_pierrefonds",
-  "inputHash": "sha256:380bd7c0cbf86b30d72fe5ab35f21f0a1ddd6c7a70547dac41a4d2803fbfc03a",
-  "sourceHash": "sha256:0009abaaef8a92e3bef32e65e4b4eccba0627c7fd361aeb4e741055f576b8ab9",
-  "runtimeHash": "sha256:efe36eedc08f491fee7fbad248829cbbc0e2ae12910eafea3f8453ec9887b3a2",
+  "inputHash": "sha256:1d9f8b6e6d2c1facb738ebad1a2812745874cf0ff5f19d3c51720c63c8626d5f",
+  "sourceHash": "sha256:79e40eed2716ca743cd831a052b5f019d22060195dd9f265f3410ab8963f1546",
+  "runtimeHash": "sha256:5ad474244dd16aedcde3c854f796cd621aafc7cdc3b40caba3e28029569c0795",
   "reviewGroundY": 108.97799099999999,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:7cb888ef9fa33df8eb770e52ef9c9eaa0c055be642d785683bfeba3ad2a34c8f",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:daa552033e4c9669980133e1cf803fc79a50af4ae6a8f41e0e3d83799a41cab7",
@@ -29,10 +29,6 @@
       "path": "materials/stone_travertine.matgraph.json",
       "hash": "sha256:9dbdc06581500e8a384c4ae72c6bee0a6653dcc7860b85b52fd96a830b420b58"
     },
-    "matgraph:molen.worldgen.material.stone_ashlar": {
-      "path": "materials/stone_ashlar.matgraph.json",
-      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
-    },
     "matgraph:molen.worldgen.material.window_punched": {
       "path": "materials/window_punched.matgraph.json",
       "hash": "sha256:cc34da0c3f201320973e6000d3871295f88255e6ac6c8282bad935061b714fdc"
@@ -41,7 +37,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:49a163afbacbc09a8e2e548bf9590f954013975ba77b756f96242c9b12e1b62d",
+      "hash": "sha256:42074da04eb751a661550e4745469d3faaec4810326bd613a4b819156d6edd98",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -56,8 +52,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -84,12 +80,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -112,16 +107,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8534093a2a3d0355f930f4322605ed5eaed84866751afb779951cd6ccf1cac18",
+      "hash": "sha256:8d2a9bbf43d1e9882a302a539b5e4f453750635af9a9c60ad63ee32e6b8f26c3",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -136,8 +130,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -164,12 +158,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -192,16 +185,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:b550984a655fc6f2257985c6f3e549d3ec4a13b35236dcaaaa9a417dd2ea7873",
+      "hash": "sha256:6072537c7706059b219f36e3102576e90382e194b091da7f68767f26ecc01fa7",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -216,8 +208,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -244,12 +236,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -272,16 +263,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f4f71583f99fc68587e11e2becedac3b99455cfc9ee831c36c11dfe1f55b6489",
+      "hash": "sha256:25070b996794108259a77a8d621812bb218b9155fae9b40c7ab7f0924af71874",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -296,8 +286,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -324,12 +314,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -352,16 +341,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/hilltop-eight-crowned-towers.png",
-      "hash": "sha256:2fba769b26027ac0986d5d77492413c1c67b059f15532c495d82f15a3becd079",
+      "hash": "sha256:257cc7b183729d6c2e3cb48e346c683a13346746050caddb88c0eab192a1df50",
       "camera": {
         "name": "hilltop-eight-crowned-towers",
         "position": [
@@ -386,8 +374,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -414,12 +402,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -442,16 +429,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/courtyard-chapel-and-restored-wings.png",
-      "hash": "sha256:65c6a3a3313acec3e65cf8c42fcf095fe6d631b10bb93105fbdec0eb20cf8da6",
+      "hash": "sha256:cbc2bf79fadc1969c1c98ffb01f5ddd3b03dc62e6006772ac75b22e1eeac6c19",
       "camera": {
         "name": "courtyard-chapel-and-restored-wings",
         "position": [
@@ -476,8 +462,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -504,12 +490,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -532,16 +517,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/outer-ramparts-and-slate-cones.png",
-      "hash": "sha256:e2294d8d35080d85f36d0181242a028c14807d0f8b8b48404d11e3953c00ffa4",
+      "hash": "sha256:d2e1460e7c54580a8a82eba9c62d5dfa83fa68037780ebaad47736ec6c3a7028",
       "camera": {
         "name": "outer-ramparts-and-slate-cones",
         "position": [
@@ -566,8 +550,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -594,12 +578,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -622,16 +605,15 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 7,
-        "renderedTriangles": 11217
+        "draws": 6,
+        "renderedTriangles": 11155
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:27177b5caed762136af1b3bd9a3b4606c4a8ec2da595eb9c331bedfef889356a",
+      "hash": "sha256:fcdc62e4f60b01922618736586c0f901abfd1ee6decf4f75a21283ef2c877160",
       "camera": {
         "name": "placement",
         "placement": true
@@ -646,8 +628,8 @@
           -98.75278460793197
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 11215,
+        "meshes": 5,
+        "triangles": 11153,
         "bounds": {
           "min": [
             -84.34592508789501,
@@ -674,12 +656,11 @@
         },
         "reviewGroundY": 108.97799099999999,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "ef29862e-1549-4106-a98b-f7de5ac2ae63",
-          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "6342dcdf-a69a-4e8b-b008-dc6134667443",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "b80bff7b-df80-48db-8542-4b3bfa529dcf",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "7a86b478-3a24-411e-95be-d16341ff4863",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f2da7087-715d-4c9d-82c1-f0a0cfb00b4b",
-          "worldgen:matgraph:molen.worldgen.material.window_punched": "20b0351e-cdcf-44d2-a3f3-1e862a4387dc"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "57959786-057d-4184-93e6-654a1b6b9eb2",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "27de01d0-a6db-40a8-bb5a-0ae4f319a68f",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "db681fc6-a973-4a0f-bf51-78bb0f2ca5c0",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1581c4dd-ef96-40f3-9f1f-f5a79cd57e2c",
+          "worldgen:matgraph:molen.worldgen.material.window_punched": "362bf89e-5d67-4d17-a752-00dc4aaffeb5"
         },
         "loads": [
           "molen.worldgen.structure.castle_of_pierrefonds"
@@ -702,11 +683,10 @@
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.window_punched": 1
         },
-        "draws": 8,
-        "renderedTriangles": 11217
+        "draws": 7,
+        "renderedTriangles": 11155
       }
     }
   ],

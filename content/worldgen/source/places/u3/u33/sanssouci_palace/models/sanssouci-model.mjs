@@ -1,4 +1,5 @@
 /** Original complete principal Sanssouci ensemble. Meters,+Y up,+X east,+Z south. */
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -982,7 +983,7 @@ export function buildSanssouciLevel(o, level = 'master') {
   for (const p of H.gazebos) gazebo(o, c, p);
   for (const i of H.trellises) trellisWalk(o, c, i);
 }
-export const buildSanssouciSkyline = (o) => buildSanssouciLevel(o, 'skyline');
-export const buildSanssouciDistrict = (o) => buildSanssouciLevel(o, 'district');
-export const buildSanssouciStreet = (o) => buildSanssouciLevel(o, 'street');
-export const buildSanssouciCloseup = (o) => buildSanssouciLevel(o, 'closeup');
+export const buildSanssouciSkyline = outwardFaces((o) => buildSanssouciLevel(o, 'skyline'), { grade: -3, maxTriangles: 1000 });
+export const buildSanssouciDistrict = outwardFaces((o) => buildSanssouciLevel(o, 'district'), { grade: -3, maxTriangles: 4000 });
+export const buildSanssouciStreet = outwardFaces((o) => buildSanssouciLevel(o, 'street'), { grade: -3, maxTriangles: 16000 });
+export const buildSanssouciCloseup = outwardFaces((o) => buildSanssouciLevel(o, 'closeup'), { grade: -3, maxTriangles: 64000 });

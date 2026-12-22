@@ -14,4 +14,4 @@ The model represents the historic hotel block and entrance before the 2026–27 
 
 Warm stucco, light railings and cool glazing are based on the 2007 color view. Landscaping and finials are simplified.
 
-Build: `node content/worldgen/source/places/ss/ssx/winter_palace_hotel/models/generate-winter-palace-hotel.mjs`. Add `--check` to verify exact regeneration. 34198 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ss/ssx/winter_palace_hotel/models/generate-winter-palace-hotel.mjs`. Add `--check` to verify exact regeneration. 39345 triangles; 6 materials; no embedded photographs.

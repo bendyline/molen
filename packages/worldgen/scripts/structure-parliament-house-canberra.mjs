@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -701,15 +702,15 @@ export function parliamentHouse(o, _frame, d = 3) {
   forecourtGarage(o, d);
   mast(o, d);
 }
-export function parliamentSkyline(o) {
+export const parliamentSkyline = layered(function parliamentSkyline(o) {
   parliamentHouse(o, undefined, 0);
-}
-export function parliamentDistrict(o) {
+});
+export const parliamentDistrict = layered(function parliamentDistrict(o) {
   parliamentHouse(o, undefined, 1);
-}
-export function parliamentStreet(o) {
+});
+export const parliamentStreet = layered(function parliamentStreet(o) {
   parliamentHouse(o, undefined, 2);
-}
+});
 const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   marble: { slot: 'wall', graph: 'stone_marble', roughness: 0.8, metallic: 0 },
@@ -743,7 +744,7 @@ export const parliamentModel = {
     { name: 'deck-edge-detail', position: [-115, 8, 230], lookAt: [-10, -1.5, 175] },
   ],
   mediumFiContext: { scale: 1.3 },
-  build: parliamentHouse,
+  build: layered(parliamentHouse),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

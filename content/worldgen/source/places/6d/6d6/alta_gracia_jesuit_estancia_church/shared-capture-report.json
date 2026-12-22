@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-  "inputHash": "sha256:b957293d9e5b0e63cc645b9aee760d080fa3e1b204d9048c6e3f3ab6072df6a9",
-  "sourceHash": "sha256:ccd9449597138e40091675f882c2fcd228c1c8c904de3a6b2077e8daa06da878",
-  "runtimeHash": "sha256:bed733927c2f29795a5dde4b914a92de03df4cc46596c9cde5f7b7ddfb24600e",
+  "inputHash": "sha256:fabd4e61877cb087206f89f1b996472f5a99a9d1e41225313db29a2a37daf87e",
+  "sourceHash": "sha256:18ac4588ffce7f121532aaf823b8cbddec52086f9528128ea9a1fe5aedee90ec",
+  "runtimeHash": "sha256:0d71577a0afaec93ec55a17246c0a0a92ecb813debf8bd253402438827fe6803",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:a84bf969a3cf70bf2d0142777a4f38021c0d9a3b4d9e61a3b08a8091fa055d76",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:576211f8770ab91ae61ed38b74ab499a20e7cb31ee566b35fe501e3077d1d613",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
@@ -43,50 +45,79 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:9bbe2840927a35318c991c2955e8be71fa7c6cf5e889a6bf4fcaa0afecd4703f",
+      "hash": "sha256:a23b74d2a35c8a47c5fea89de179051d7534ae4d2111575c77eedaea6080c8df",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -100,55 +131,84 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ce6a57142b9a1b3964898b44d02180cdf47daf6cde7f5d746696bf448fbe4287",
+      "hash": "sha256:f85ddcbdd5284c79b4a1f43d365fa930e4b9b1408aeed5b8b692765b94829329",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -162,55 +222,84 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:bfd5f9fbb87d642b2aad90e9ffb3cfb198582726bd64b409cbe47c2d2a2333c2",
+      "hash": "sha256:082857a53534a9c6656c09217d10f17754f1ceb50a01c60db0b9ac5a464a85dd",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -224,55 +313,84 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:213a677522a100cd7c9b3bc4fdf5209d32e699d97bdbb090b407a0a5f9260354",
+      "hash": "sha256:9ff7032cb84659681e87c7520d008a1903f0b0ede3025e3fd755f0577684e826",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -286,12 +404,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
       }
     },
     {
       "path": "shots/shared/east-entry.png",
-      "hash": "sha256:0ef05413ee95167ea5795ba94736772df53d60b59ccba5c0db8e0c27b0a91d36",
+      "hash": "sha256:5e37b470b3edba750b8b141ca4f01fa45644d659f98afcdf8fdd252cbc637b45",
       "camera": {
         "name": "east-entry",
         "position": [
@@ -308,43 +426,72 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -358,12 +505,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
       }
     },
     {
       "path": "shots/shared/crossing-cupola.png",
-      "hash": "sha256:98963ff64ea3e49bde03f5efb6c75c45a8e368f374a7f8aee36cf98a2d5c4c94",
+      "hash": "sha256:73392988b48bbbf197a41cbf87efe03364465bf45c75edc763e6da77d4bf0e44",
       "camera": {
         "name": "crossing-cupola",
         "position": [
@@ -380,43 +527,72 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -429,13 +605,13 @@
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 9,
-        "renderedTriangles": 8777
+        "draws": 8,
+        "renderedTriangles": 8755
       }
     },
     {
       "path": "shots/shared/south-chapel-bells.png",
-      "hash": "sha256:995ecdd906a5d98d930bfaf538c8102216c6a82f0f4456b6528505b7add0ca4f",
+      "hash": "sha256:4be7eeb92e8041785b7bd32260af71797b946933026d5e5f3ebc4474e0d4bd3d",
       "camera": {
         "name": "south-chapel-bells",
         "position": [
@@ -452,43 +628,72 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
         "position": [
+          -64.35355237312615,
           0,
-          0,
-          0
+          -61.525133398361504
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 8775,
+        "triangles": 8801,
         "bounds": {
           "min": [
-            -12.180000305175781,
-            0,
-            -19.65999984741211
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
           ],
           "max": [
-            7.400000095367432,
-            26.100000381469727,
-            19.770000457763672
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "c78d9754-525d-4ceb-9443-ee6bd650d32e",
-          "worldgen:matgraph:molen.worldgen.material.stone": "cd55630a-a2df-4bdd-b8c9-3eaa1dac299f",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "121d2093-2dbe-42b0-9ca8-cfb2d2880c0a",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "86759ff3-67db-4a73-8d5d-87c4dabab824",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "b4dc5ba6-f308-46a4-a4be-106bdb0e8f44",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e13276d7-ae35-41da-b4b5-18566bdefa43",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "339f1cc6-2a1d-4e6d-b92c-d829c2281343"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
         },
         "loads": [
           "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -502,7 +707,98 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 8777
+        "renderedTriangles": 8803
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:7e37e36bbb3343692744b1225c5c9e67f7d7b02937a63497228da68e09995984",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.alta_gracia_jesuit_estancia_church",
+        "mode": "geographic-flat-terrain",
+        "placementId": "alta-gracia-jesuit-estancia-church",
+        "position": [
+          -64.35355237312615,
+          0,
+          -61.525133398361504
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 8801,
+        "bounds": {
+          "min": [
+            -20.75358441658318,
+            0.18000000715255737,
+            -8.456999090500176
+          ],
+          "max": [
+            20.20204302482307,
+            26.280000686645508,
+            11.506040307693183
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -20.753583219018186,
+            0.18,
+            -8.456997197803023
+          ],
+          "max": [
+            20.202040725115904,
+            26.280000381469726,
+            11.50604183176177
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0f153415-ddb8-4ad3-a2d5-655436e22530",
+          "worldgen:matgraph:molen.worldgen.material.stone": "eba3f38b-4811-4db8-9396-35429c1879ea",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "f743a87b-9bd5-4a74-bef0-bef90d7ec892",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1e586bfb-49a8-4cf8-bbb3-1ecc08a0b788",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "c52006eb-6ad7-4165-afab-b5514736d699",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "62a00ebb-7676-4b87-ab96-99f661240c23",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "0eb9f4b5-9659-48c8-8ec1-719b08f7e606"
+        },
+        "loads": [
+          "molen.worldgen.structure.alta_gracia_jesuit_estancia_church"
+        ],
+        "selectionBounds": [
+          -64.43557180032086,
+          -31.658506705743644,
+          -64.43422094535009,
+          -31.657356862455092
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "alta-gracia-jesuit-estancia-church",
+            "coordinate": [
+              -64.43468964753538,
+              -31.65793423776089
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "alta-gracia-jesuit-estancia-church"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 10,
+        "renderedTriangles": 8803
       }
     }
   ],

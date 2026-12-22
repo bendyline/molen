@@ -12,6 +12,7 @@ import {
   torus,
 } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 
 const plan = JSON.parse(
   fs.readFileSync(
@@ -526,9 +527,9 @@ function build(o, _frame, d = 3) {
   dome(o, d);
   benchmark(o, d);
 }
-export const berlinObservatorySkyline = (o, f) => build(o, f, 0),
-  berlinObservatoryDistrict = (o, f) => build(o, f, 1),
-  berlinObservatoryStreet = (o, f) => build(o, f, 2);
+export const berlinObservatorySkyline = layered((o, f) => build(o, f, 0)),
+  berlinObservatoryDistrict = layered((o, f) => build(o, f, 1)),
+  berlinObservatoryStreet = layered((o, f) => build(o, f, 2));
 export const berlinObservatoryModel = {
   id: 'berlin_observatory',
   key: 'berlin_observatory',
@@ -537,7 +538,7 @@ export const berlinObservatoryModel = {
   title: 'Berlin Observatory (1880)',
   category: 'observatory',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build),
   surfaces,
   appearance: plan.appearance,
   brief:

@@ -9,6 +9,10 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -1054,10 +1058,10 @@ function build(target, d) {
   dome(out, face, d);
   bell(out, face, d);
 }
-export const buildCataniaSkyline = (o) => build(o, 0),
-  buildCataniaDistrict = (o) => build(o, 1),
-  buildCataniaStreet = (o) => build(o, 2),
-  buildCataniaCloseup = (o) => build(o, 3);
+export const buildCataniaSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildCataniaDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildCataniaStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildCataniaCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const cataniaCathedralStudy = {
   id: 'catania_cathedral',
@@ -1068,7 +1072,7 @@ export const cataniaCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

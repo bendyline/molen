@@ -9,6 +9,10 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
   '../../../content/worldgen/source/places/ud/ud9/uspenski_cathedral/',
@@ -932,10 +936,10 @@ function build(target, d) {
     cap(cut, rec.main.polygons[0].outline, 0.2, 'trim');
   }
 }
-export const buildUspenskiSkyline = (o) => build(o, 0),
-  buildUspenskiDistrict = (o) => build(o, 1),
-  buildUspenskiStreet = (o) => build(o, 2),
-  buildUspenskiCloseup = (o) => build(o, 3);
+export const buildUspenskiSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildUspenskiDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildUspenskiStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildUspenskiCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const uspenskiStudy = {
   id: 'uspenski_cathedral',
@@ -946,7 +950,7 @@ export const uspenskiStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

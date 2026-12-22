@@ -18,4 +18,4 @@ Original simplifiedGothictracery/animal-likegargoyle/foliatepanel and embeddedfr
 
 Independentground acquiredbeforegeometry unchanged; publicurbanDEM/nativeground/datumandthresholdengineering remain approximate andhostdependent. Footprintreplacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tribune_tower`. Add `--check` to verify exact regeneration. 59462 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tribune_tower`. Add `--check` to verify exact regeneration. 64476 triangles; 5 materials; no embedded photographs.

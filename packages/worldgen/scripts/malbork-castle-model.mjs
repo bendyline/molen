@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1097,7 +1098,7 @@ export const malborkStudy = {
   category: 'castle',
   wikidataId: 'Q71279',
   mapFrame: 'map-frame.json',
-  build: (out) => buildMalborkRuntime(out),
+  build: outward((out) => buildMalborkRuntime(out), { grade: -14 }),
   brief:
     'Three-part brick Gothic Malbork: High Castle with an open cloister court, crenellated keep and church; elevated Dansker passage; U-shaped Middle Castle with an open gate, Grand Masters Palace; Lower Castle armoury, St Lawrence chapel, service ranges and named defensive towers.',
   sourceFacts: {

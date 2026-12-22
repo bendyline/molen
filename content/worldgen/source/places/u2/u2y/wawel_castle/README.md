@@ -27,7 +27,7 @@ Six existing shared 256-square graphs, linear tints and central metric UV repeat
 
 ## Model and axes
 
-23,061 triangles; 69,183 vertices; 7 material groups; 2,771,520 bytes. Native bounds: -69.008, -9.277, -67.400 to 63.862, 37.550, 64.550. Source hash: `sha256:d64a83cf5b14811c835793ad8808a37da26f2bf1eb7bab825c69d038262c075f`.
+27,453 triangles; 82,359 vertices; 7 material groups; 3,298,560 bytes. Native bounds: -69.008, -9.277, -67.400 to 63.862, 37.550, 64.550. Source hash: `sha256:eb6479775abc2ac3574015e5fe6dd4ab41c1aea7f3962d17d3eb9ec18370d124`.
 
 {"up":"+Y","front":"West Berrecci entry; native +X east and +Z south","longitudinal":"+Z along eastern palace wing; coordinates bake all footprint angles","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

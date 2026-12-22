@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMokabaStadium } from './mokaba-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/ke/kes/peter_mokaba_stadium/',
@@ -66,10 +67,10 @@ function build(out, detail) {
   };
   buildMokabaStadium(emit, detail, r);
 }
-export const buildMokabaSkyline = (o) => build(o, 0),
-  buildMokabaDistrict = (o) => build(o, 1),
-  buildMokabaStreet = (o) => build(o, 2),
-  buildMokabaCloseup = (o) => build(o, 3);
+export const buildMokabaSkyline = outward((o) => build(o, 0), { grade: -4 }),
+  buildMokabaDistrict = outward((o) => build(o, 1), { grade: -4, maxTriangles: 4000 }),
+  buildMokabaStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildMokabaCloseup = outward((o) => build(o, 3), { grade: -4 });
 export const mokabaStudy = {
   id: 'peter_mokaba_stadium',
   key: 'peter_mokaba_stadium',

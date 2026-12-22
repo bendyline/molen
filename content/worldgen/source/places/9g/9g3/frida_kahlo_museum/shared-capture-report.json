@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.frida_kahlo_museum",
-  "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
-  "sourceHash": "sha256:aed669c984be1be7df22431c6e0dd6c52396ebc483d689e6f53d48290fde05a4",
-  "runtimeHash": "sha256:2eb2c05bf77228566078486e6eeb0c4b2078771264ac0acf3b8b1a0ae4ccfdce",
+  "inputHash": "sha256:7a114bad731d31b90215ea02e39023cbb4a86036fb1a0c4abab438bc0410a99a",
+  "sourceHash": "sha256:9a8ba919069a2761925fa515adeb22531cab2da206231ee321cef7b266c067a9",
+  "runtimeHash": "sha256:8d92b3b9245ffeee4891ae3b1190f0df0af498022e23a100ee3865c5a0381d39",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:5a858d963e0f6b4f4c1bbd7a49c0209f9d26bb0aad5cce9990531e3947d2112f",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:08965277060c033dddb7877445754cfa56589f3e200675fb2a7aa29ef8537e7d",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:848e75219d23c95185fe5a78868d25c11a7f8bf5185bf55155b24586d3e3daf4",
+      "hash": "sha256:6842b1d14ec0e6bae2d46cce7446aa5ee210b7168adeea105fc3c97dde955432",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,39 +57,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -108,20 +108,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:2b86cc6654a030071c389989514957191ce46cc1f8f97c9b58b959392afe1dde",
+      "hash": "sha256:3caf82c45f5c6ad78bad10feb0f92c8a6ac66b8a782785dd751561ae189f1fa3",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -137,39 +142,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -188,20 +193,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:b0664ea33438dcf74a6c1e0fce1bb345d25f29420fa8456033b163f044c24ac9",
+      "hash": "sha256:ede408b536ffac5edb09292d9adc8da7b00d3fdc0eef1cce89678f5f17dccaea",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -217,39 +227,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -268,20 +278,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b1ec3f0994b706c2163c74b30ac636f8ec1e5a362f8954713aac5e199f56c208",
+      "hash": "sha256:08ab18a5e2c110b2b261370a0d9481d54973354ed67c4b2a6676bada6eae0126",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -297,39 +312,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -348,20 +363,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/londres-facade-and-green-door.png",
-      "hash": "sha256:34dc2c532a21b8fcf10935af8afc9484d9093951008c73d647b5eadd6182ef00",
+      "hash": "sha256:596f02b45b536e94f4a49803065a5b6be290b6ebed8b3626cd8e4e318f3542f0",
       "camera": {
         "name": "londres-facade-and-green-door",
         "position": [
@@ -387,39 +407,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -438,20 +458,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/open-courtyard-and-blue-galleries.png",
-      "hash": "sha256:347df23fa3f25fc41e3f8d8df525c8d13dcae3c3037981acf35a89878f323f2a",
+      "hash": "sha256:c5e906ea808404243b1c47409e640a9c31fa72d4708ee8902c8df7c0dec648f6",
       "camera": {
         "name": "open-courtyard-and-blue-galleries",
         "position": [
@@ -477,39 +502,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -528,20 +553,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/corner-and-volcanic-stone-wing.png",
-      "hash": "sha256:d4229ed9f20e003e27732c18a4bf8853981e83ebbf276930d20522ab4687d4eb",
+      "hash": "sha256:56ff578a71947853e33a79f2c5f8638433af3b2bcc199eb34954f0f41968d017",
       "camera": {
         "name": "corner-and-volcanic-stone-wing",
         "position": [
@@ -567,39 +597,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -618,20 +648,25 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 9,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:e31d6775e72d11030f275f7b1e5ac601805f9f6f212daa1dd4ac5107060980f5",
+      "hash": "sha256:32b863df4a8d4d0889d3728c7916c6f5376698a9f06da9402aae78772e8ce1dd",
       "camera": {
         "name": "placement",
         "placement": true
@@ -647,39 +682,39 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 3410,
+        "triangles": 3554,
         "bounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -18.46525764465332,
+            -18.476749420166016,
             2252.075735212082,
-            -19.288436889648438
+            -19.29456329345703
           ],
           "max": [
-            18.38951873779297,
+            18.408052444458008,
             2263.2910856015624,
-            19.24938201904297
+            19.261642456054688
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "e657f152-0d98-4858-aff0-bf019db0b89e",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "cea7b85e-b59d-47c4-bed9-56fef4aaa676",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "1a309c39-2fda-48d4-9cb6-2eadb3dfcdb0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7bb9de1b-d3b7-4505-bade-21a0c89def6f",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "9297f17a-fdab-4111-a1cd-e1cba633afbb",
-          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "7f56b6f4-ebd4-4629-b03f-3e823014c5de"
+          "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw": "6ff934e9-108a-481f-914a-44fe542b3bd7",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "fa692f78-5b7d-4b9f-a5b4-e42452a494b7",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "f279a245-68b6-4623-8f26-0ee6e6538c86",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "6446c3db-5c0e-433e-87d1-7b9321f70d08",
+          "worldgen:matgraph:molen.worldgen.material.wood_painted_lap": "3e922a62-74ae-4a72-b64b-f1ef978b5543"
         },
         "loads": [
           "molen.worldgen.structure.frida_kahlo_museum"
@@ -698,15 +733,20 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.clay_fired": 1,
           "molen.worldgen.material.wood_painted_lap": 1
         },
         "draws": 10,
-        "renderedTriangles": 3422
+        "renderedTriangles": 3566
       }
     }
   ],

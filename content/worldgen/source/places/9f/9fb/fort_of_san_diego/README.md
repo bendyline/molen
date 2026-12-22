@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/9f/9fb/fort_of_san_diego/models/generate-fort-of-san-diego.mjs`. Add `--check` to verify exact regeneration. 4862 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9f/9fb/fort_of_san_diego/models/generate-fort-of-san-diego.mjs`. Add `--check` to verify exact regeneration. 6271 triangles; 8 materials; no embedded photographs.

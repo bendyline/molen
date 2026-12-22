@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-59,039 triangles; 167,001 vertices; 4 material groups; 6,723,204 bytes. Native bounds: -29.821, 0.000, -28.665 to 29.822, 392.400, 28.665. Source hash: `sha256:c8636650140cd56ba016d9a6e200de0a7a7e3d28cf1cba74c89566cde6e69a08`.
+59,337 triangles; 167,789 vertices; 4 material groups; 6,755,148 bytes. Native bounds: -29.821, 0.000, -28.665 to 29.822, 392.400, 28.665. Source hash: `sha256:ff8f88c72fd692149a4b64d8e14f2f25e141318bbd7eafde259e043b2b5a345f`.
 
 {"up":"+Y","longitudinal":"+X southeast","front":"-Z northeast reconstructed podium entry","origin":"Mapped asymmetric podium street frame"}
 

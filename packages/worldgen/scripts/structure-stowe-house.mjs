@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -728,56 +729,65 @@ export function stowe(o, _frame, d = 3) {
   curvedColonnade(o, 1, d);
   dome(o, d);
 }
-export function stoweSkyline(o) {
-  for (const [x, z, w, l, h] of [
-    [4, -8, 43.6, 29.2, 19.2],
-    [-26.4, -7.2, 17.2, 23.2, 13.6],
-    [37.15, -7.6, 22.7, 21.7, 13.6],
-    [-48.45, -6.25, 27.3, 25.1, 18.5],
-    [63.4, -8.7, 29.8, 23, 18.5],
-    [-68.55, -10.4, 12.9, 26.4, 13.6],
-  ])
-    B(o, 'stone', x, -1.8, z, w, h + 1.8, l, stone);
-  for (let i = 0; i < 6; i++) column(o, -6.7 + i * 4.4, 4.5, 11.05, 12, 0.7, 0);
-  for (const x of [-1.9, 2.24, 6.36, 10.5]) column(o, x, 3.45, -26.6, 11.5, 0.58, 0);
-  for (const [x, z, w, y, r] of [
-    [4.3, 11.05, 25.3, 18, 3.6],
-    [4.3, -26.7, 17, 16.3, 2.8],
-  ]) {
-    const f = facing(o, z < 0 ? Math.PI : 0, x, z);
-    B(f, 'stone', 0, y - 1.5, 0, w, 1.5, 1.5, stone);
-    pediment(f, w, y, r, 1.5, 0);
-  }
-  for (let i = 0; i < 3; i++) B(o, 'stone', 4.3, 0, 19 - i * 4.8, 24, (i + 1) * 1.5, 4.9, stone);
-  for (const sign of [-1, 1]) {
-    const inner =
-        sign < 0
-          ? [
-              [-20, -25],
-              [-28, -35],
-              [-29, -51],
-            ]
-          : [
-              [32, -22],
-              [40, -35],
-              [41, -54],
-            ],
-      outer = inner.map((p) => [p[0] + sign * 9, p[1] + 3]);
-    for (let i = 0; i < 2; i++) {
-      const ring = [inner[i], inner[i + 1], outer[i + 1], outer[i]];
-      prism(o, ring, -1.8, 1.5);
-      prism(o, ring, 10, 11.3);
+export const stoweSkyline = outward(
+  function stoweSkyline(o) {
+    for (const [x, z, w, l, h] of [
+      [4, -8, 43.6, 29.2, 19.2],
+      [-26.4, -7.2, 17.2, 23.2, 13.6],
+      [37.15, -7.6, 22.7, 21.7, 13.6],
+      [-48.45, -6.25, 27.3, 25.1, 18.5],
+      [63.4, -8.7, 29.8, 23, 18.5],
+      [-68.55, -10.4, 12.9, 26.4, 13.6],
+    ])
+      B(o, 'stone', x, -1.8, z, w, h + 1.8, l, stone);
+    for (let i = 0; i < 6; i++) column(o, -6.7 + i * 4.4, 4.5, 11.05, 12, 0.7, 0);
+    for (const x of [-1.9, 2.24, 6.36, 10.5]) column(o, x, 3.45, -26.6, 11.5, 0.58, 0);
+    for (const [x, z, w, y, r] of [
+      [4.3, 11.05, 25.3, 18, 3.6],
+      [4.3, -26.7, 17, 16.3, 2.8],
+    ]) {
+      const f = facing(o, z < 0 ? Math.PI : 0, x, z);
+      B(f, 'stone', 0, y - 1.5, 0, w, 1.5, 1.5, stone);
+      pediment(f, w, y, r, 1.5, 0);
     }
-    for (const p of inner) column(o, p[0], 1.5, p[1], 8.5, 0.4, 0);
-  }
-  dome(o, 0);
-}
-export function stoweDistrict(o) {
-  stowe(o, undefined, 1);
-}
-export function stoweStreet(o) {
-  stowe(o, undefined, 2);
-}
+    for (let i = 0; i < 3; i++) B(o, 'stone', 4.3, 0, 19 - i * 4.8, 24, (i + 1) * 1.5, 4.9, stone);
+    for (const sign of [-1, 1]) {
+      const inner =
+          sign < 0
+            ? [
+                [-20, -25],
+                [-28, -35],
+                [-29, -51],
+              ]
+            : [
+                [32, -22],
+                [40, -35],
+                [41, -54],
+              ],
+        outer = inner.map((p) => [p[0] + sign * 9, p[1] + 3]);
+      for (let i = 0; i < 2; i++) {
+        const ring = [inner[i], inner[i + 1], outer[i + 1], outer[i]];
+        prism(o, ring, -1.8, 1.5);
+        prism(o, ring, 10, 11.3);
+      }
+      for (const p of inner) column(o, p[0], 1.5, p[1], 8.5, 0.4, 0);
+    }
+    dome(o, 0);
+  },
+  { grade: -2 },
+);
+export const stoweDistrict = outward(
+  function stoweDistrict(o) {
+    stowe(o, undefined, 1);
+  },
+  { grade: -2 },
+);
+export const stoweStreet = outward(
+  function stoweStreet(o) {
+    stowe(o, undefined, 2);
+  },
+  { grade: -2, maxTriangles: 16000 },
+);
 const surfaces = {
   capitalStone: { slot: 'trim', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.88, metallic: 0 },
@@ -802,7 +812,7 @@ export const stoweModel = {
     { name: 'south-capital-crown', position: [1, 16.8, 15.5], lookAt: [2.1, 16.1, 11.05] },
     { name: 'south-portico-capitals', position: [18, 17.8, 24], lookAt: [4.3, 15.8, 11] },
   ],
-  build: stowe,
+  build: outward(stowe, { grade: -2, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

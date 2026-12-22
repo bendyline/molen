@@ -12,4 +12,4 @@ The outer boundary, court and basin follow native mapping. Portal and minaret he
 
 The model covers the visible mosque. The neighboring bazaar, remote approach stairs, canopies and full interiors are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/tn/tnk/shah_mosque_tehran/models/generate-shah-mosque-tehran.mjs`. Add `--check` to verify exact regeneration. 9574 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnk/shah_mosque_tehran/models/generate-shah-mosque-tehran.mjs`. Add `--check` to verify exact regeneration. 11880 triangles; 7 materials; no embedded photographs.

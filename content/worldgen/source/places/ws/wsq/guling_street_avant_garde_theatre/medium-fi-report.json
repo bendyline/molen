@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-    "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f"
+    "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8"
   },
-  "sourceHash": "sha256:9fa53aa41001115df23dab6bfd84b196f52ff979715969f11aeea43523d9a843",
-  "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:8d58409acc872ca4b6cbccc6a30893d435d0ae142f953db744991965e42df602",
+  "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
-      "bytes": 27808,
-      "gzipBytes": 6229,
-      "triangles": 266,
-      "cpuBytes": 20392,
-      "gpuBytes": 20392,
+      "hash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
+      "bytes": 39016,
+      "gzipBytes": 7946,
+      "triangles": 415,
+      "cpuBytes": 31580,
+      "gpuBytes": 31580,
       "errorMeters": 2.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
-      "bytes": 70100,
-      "gzipBytes": 15891,
-      "triangles": 808,
-      "cpuBytes": 62668,
-      "gpuBytes": 62668,
+      "hash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
+      "bytes": 82868,
+      "gzipBytes": 18135,
+      "triangles": 977,
+      "cpuBytes": 75416,
+      "gpuBytes": 75416,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d7b89382705819ea6e39a0bbf18eb79658b80adef9bd99ec468a0310adc4c72c",
-      "bytes": 125468,
-      "gzipBytes": 28455,
-      "triangles": 1488,
-      "cpuBytes": 116824,
-      "gpuBytes": 116824,
+      "hash": "sha256:bdb2b783d26c62a537198f9fa0a5807b83dd0778b12ee1459e0905a14d24ceab",
+      "bytes": 162452,
+      "gzipBytes": 34764,
+      "triangles": 1967,
+      "cpuBytes": 153788,
+      "gpuBytes": 153788,
       "errorMeters": 0.36,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
-      "bytes": 138000,
-      "gzipBytes": 30527,
-      "triangles": 1632,
-      "cpuBytes": 129352,
-      "gpuBytes": 129352,
+      "hash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
+      "bytes": 174980,
+      "gzipBytes": 36806,
+      "triangles": 2111,
+      "cpuBytes": 166316,
+      "gpuBytes": 166316,
       "errorMeters": 0.12,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8a6b17450ebc39f24522482381d4068d413803e6dec7e38a79adec05bb652f05",
+      "hash": "sha256:f9dc573971110eb8cab7a2f933aa884cf736e3aef309c2f6e8d7f29a44bb96a0",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:37795fc233befd784bbba9ddee0242fe80082e1d56b73f1f9c5e9245168ba2d4",
+      "hash": "sha256:f36418067bca5670097df6d04f7f8d96119da47460dfc0c5b5e33427c87acc20",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4c45e13ba1fe3ff850025c9e55d9612b4935aef0f735019eccb9843f7e881bb3",
+      "hash": "sha256:931469eef4cb277cf1531578ddd5b961fb3c387d4cedb07b42699aa8e72e02bc",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d22e0215561c45e0301b084a23c3ca24b0ea33f79c3f143c2c3e7a8c17a913ec",
+      "hash": "sha256:f421b21844997d1c46b374d78b6ae27a2384e6b6976ddcaf0606d52d35cf9582",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e15f6f92cef64bcf3f99925662e176575e0898df5f59f46cfe6e84a49a15ea9f",
+      "hash": "sha256:fb55b56a1caab47ef19f88133fad3ae0ed1eaed03a690eb85942ee4c3f62f725",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e6273fd2827f4fb724bdca064d5f99ba023083e3b46514fbb3475bf2c42f4053",
+      "hash": "sha256:672ff74136b3f4bc69ecc7e407ec71c437e07ddd8abfb8a639668d9902f21257",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2e6b3c41c1d8c45212de198d41996e112203a50a087e100964ea05142e1e313a",
+      "hash": "sha256:dec17bb6550eeff74ee1a4f5dd8593097be99b8bf18188e8d9df9e6ea1b19fb1",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:36b843ef4b5b863457f15572556e032be64b3eddafd793fdb410e6760df7e962",
+      "hash": "sha256:d9124df0458940ac4d3007d46bdb1a667acb423dfee22cd4cb1e71e64efef8ec",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:91229ef2071311c48db76097c1f55e5dd0333c2f9a42c534f587ecb02ad42592",
+      "hash": "sha256:3712ade6af7f18a16d8c47800b5bbfc9b71ea019ac8cb7fbbec59ee80d79dc84",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a5bffd2a57ed40718354a98cd7b1b65972d5f67ff1fc02b49dec521308eeb012",
+      "hash": "sha256:31fa2d3bc225b31b7f109a88fe38fbd29a6e72157b8699a8bbc73d5babc469af",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:10c47f1aa491eb97daa71837f9e1d7b2752225abfdbf42572c308d27a886fa11",
+      "hash": "sha256:e605cc42e7f54457021b8bb3bdc0707c93911f1d0984bc9a62516aa82ba54ee2",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:27a1378132f6e648494346f5386dc171fac1bc6d568e0ed69a19a6170aca9cb9",
+      "hash": "sha256:05024d587ea4068f911f5c3c51380c3775cfde186166c5d6005a3cc67b9903b1",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1fadf6c98b2201c5bfe1c92b274ccc9174951fc283da4cfa5ad93de3833bb67d",
+      "hash": "sha256:614f4f4ef314b2348c4fcbe8cd2d750c516078648809b5bad2815d42ba66bc3f",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 13068,
+        "triangles": 13217,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/art-deco-corner-entry-and-balcony.png",
-      "hash": "sha256:50fbb9439f59504c151bbfe96e4741d8f96735e39847db0b3659a50f307a8d45",
+      "hash": "sha256:88f51c69f050804d5f252bbc0db52d47c2a5199e2097a4646fa55dfc9ab1e2e1",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-storey-street-and-rear-workshops.png",
-      "hash": "sha256:c7ae4f12f2be30b2704c8b30bd3629446f43ab9ec08edc2d9059488cabcca8a1",
+      "hash": "sha256:d9949b02492da3692b25c2d914a2562a288a69c2e840e148ca77d20ebca578a8",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lane-five-rear-and-footprint.png",
-      "hash": "sha256:dbceb89aa0cb27d8921af9b7114416c77ae153faa735f561364c7ad709b26376",
+      "hash": "sha256:167d4ba7f4064f3a6eb705dcfe3de5ae86d4d59a37ff45839f85ad23398b320f",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guling-street-avant-garde-theatre-skyline.png",
-      "hash": "sha256:e2759d11252c008eabd342b3bfa4f911a7e482494d5a4722437cff23bebdfa35",
+      "hash": "sha256:8d9acd403032a388724c9f4116c68ce9470763b19b5457a312155a15e996ed40",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guling-street-avant-garde-theatre-district.png",
-      "hash": "sha256:d123b034b719f7dbd2413779363461d6cba2d904a87e49befb51436ae01c9308",
+      "hash": "sha256:97b5b65a42f28432e2b6e45e01d1fe2c60d53633caa2729bfc5916a4b1ff5a67",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guling-street-avant-garde-theatre-street.png",
-      "hash": "sha256:862291e3afcba2e17c5425bd6de39b0fce87f9ac139e9e136a7f8af1d65845f6",
+      "hash": "sha256:900bdc85a790b72e621ce8f706da385d24ae2734af9aa51a4e5a2ce6956764d9",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:d7b89382705819ea6e39a0bbf18eb79658b80adef9bd99ec468a0310adc4c72c",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:bdb2b783d26c62a537198f9fa0a5807b83dd0778b12ee1459e0905a14d24ceab",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20530,
+        "triangles": 21009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guling-street-avant-garde-theatre-closeup.png",
-      "hash": "sha256:f12e46f8d3df7dfc0598e675836512f71d3b0ad7c4c6fb59078274e8df586c68",
+      "hash": "sha256:25868ac511b6287fb4891e5653a9e6cfcc4dcf3b91e7614f859ec097ce0651f8",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:658446834a4d8b0c85b8cb1054114e998897534ea44d1d15a64ebd61058c3c46",
+      "hash": "sha256:6ab9f26bddacb525aa78b48a54d5967ea4f4c2757fbe939ea318e6a002a83faf",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:99c6ccd8a39fc10622933b82d9fd59a43667f6ca29f57644fcadc64d3f8748d9",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:9a5365e11d83ba9be198266ca05a7af3e1b17a976b2989e2f2334a4d17ac1584",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19308,
+        "triangles": 19457,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e6273fd2827f4fb724bdca064d5f99ba023083e3b46514fbb3475bf2c42f4053",
+      "hash": "sha256:672ff74136b3f4bc69ecc7e407ec71c437e07ddd8abfb8a639668d9902f21257",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:9dd5b72dc3ef834dac3dae678b320fd0f51e9190f814547b16b64acda7f3f31e",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:6138a4caede6f66b50c0f33946f3df0a97574c6291407c89c87435eb4c434e31",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 19850,
+        "triangles": 20019,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:95c2f6daf8001028f5e88d96f9285cfc4abaa8abdd66047eb1c7eddffd528081",
+      "hash": "sha256:d8336f458f9af6aba30fcc2186f484d6df7dc31e2af2a012a4ed84c4d0e206b7",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:d7b89382705819ea6e39a0bbf18eb79658b80adef9bd99ec468a0310adc4c72c",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:bdb2b783d26c62a537198f9fa0a5807b83dd0778b12ee1459e0905a14d24ceab",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20530,
+        "triangles": 21009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ad2130f931095cd069b695a3d597cbffda102d46dc4f721facc05ea43aa24181",
+      "hash": "sha256:57ca1d1a337f84cff37bef472b824d4761340eeb45e1862788ea6ea9ff00ee51",
       "state": {
         "assetId": "molen.worldgen.structure.guling_street_avant_garde_theatre",
-        "runtimeHash": "sha256:fc57c660372f0430bf5cec89a61d4569945ec3cdb8aec1c6a76f44d885b4f02f",
-        "lodHash": "sha256:6f1b9c659a5b5c4e37c927d8155b955041924e29213cceb97ed8638fc68a37ec",
+        "runtimeHash": "sha256:5b3fb0facc1316d302f5e301fbd2b532cabe9ea9ede1b25ced55a8b631280db8",
+        "lodHash": "sha256:85cdfdd00a18bfe34555707ec7d6152022665cd8ce35375517061d16c3764007",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20674,
+        "triangles": 21153,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/terrain-review.terrain.json",
@@ -1371,7 +1378,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

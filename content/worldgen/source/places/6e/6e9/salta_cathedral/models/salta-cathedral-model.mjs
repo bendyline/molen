@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -737,10 +738,10 @@ function buildLevel(out, lod) {
   frontTowers(out, lod);
   pediment(out, lod);
 }
-export const saltaSkyline = (out) => buildLevel(out, 0);
-export const saltaDistrict = (out) => buildLevel(out, 1);
-export const saltaStreet = (out) => buildLevel(out, 2);
-export const saltaCloseup = (out) => buildLevel(out, 3);
+export const saltaSkyline = outward((out) => buildLevel(out, 0), { maxTriangles: 1000 });
+export const saltaDistrict = outward((out) => buildLevel(out, 1), { maxTriangles: 4000 });
+export const saltaStreet = outward((out) => buildLevel(out, 2));
+export const saltaCloseup = outward((out) => buildLevel(out, 3));
 
 const recipe = 'salta-cathedral-model.mjs',
   camera = [48, 29, 118],

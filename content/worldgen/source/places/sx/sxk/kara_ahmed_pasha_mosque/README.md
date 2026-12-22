@@ -14,4 +14,4 @@ The fountain is a simplified interpretation of the covered courtyard structure. 
 
 Ornamental stone, lead flashing, porch tiles and interior details are simplified.
 
-Build: `node content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/models/generate-kara-ahmed-pasha-mosque.mjs`. Add `--check` to verify exact regeneration. 12860 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/kara_ahmed_pasha_mosque/models/generate-kara-ahmed-pasha-mosque.mjs`. Add `--check` to verify exact regeneration. 12882 triangles; 6 materials; no embedded photographs.

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/w2/w28/sultan_abdul_samad_jamek_mosque/',
@@ -558,10 +559,10 @@ function build(out, d) {
   for (const p of plans.minarets) minaret(face, p, d);
   for (const p of jamekChhatris(d)) chhatri(face, p, d);
 }
-export const buildJamekSkyline = (o) => build(o, 0),
-  buildJamekDistrict = (o) => build(o, 1),
-  buildJamekStreet = (o) => build(o, 2),
-  buildJamekCloseup = (o) => build(o, 3);
+export const buildJamekSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  buildJamekDistrict = outward((o) => build(o, 1), { grade: -4, maxTriangles: 4000 }),
+  buildJamekStreet = outward((o) => build(o, 2), { grade: -4, maxTriangles: 16000 }),
+  buildJamekCloseup = outward((o) => build(o, 3), { grade: -4 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const jamekStudy = {
   id: 'sultan_abdul_samad_jamek_mosque',
@@ -572,7 +573,7 @@ export const jamekStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -4 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

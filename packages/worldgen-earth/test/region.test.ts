@@ -259,6 +259,91 @@ describe('region atlas', () => {
     expect(r.intersecting([50, -1, 51, 1]).map((entry) => entry.id)).toContain('west');
   });
 
+  it('fills a gap from the nearest outline exactly as measuring every edge does', () => {
+    // The resolver passes over runs of edges that cannot be nearest; this measures them all.
+    const scale = webMercatorScaleAtLatitude(47.6);
+    const shipped = createRegionResolver(atlas, { metersPerUnit: scale });
+    const reach = atlas.fallbackDistanceMeters ?? 0;
+    expect(reach).toBeGreaterThan(0);
+    const projected = atlas.regions.map((region) => ({
+      region,
+      rings: (region.polygons ?? []).map((ring) =>
+        ring.map(([lon, lat]): [number, number] => {
+          const [x, z] = projectWgs84(lon, lat);
+          return [x * scale, z * scale];
+        }),
+      ),
+    }));
+    const everyEdge = (x: number, z: number): string | undefined => {
+      let best: (typeof projected)[number] | undefined;
+      for (const entry of projected) {
+        if (!entry.rings.some((ring) => pointInRing([x, z], ring))) continue;
+        if (best === undefined || entry.region.priority > best.region.priority) best = entry;
+      }
+      if (best !== undefined) return best.region.id;
+      let nearest = reach * reach;
+      for (const entry of projected)
+        for (const ring of entry.rings)
+          for (let i = 0; i < ring.length; i++) {
+            const a = ring[i] as [number, number];
+            const b = ring[(i + 1) % ring.length] as [number, number];
+            const dx = b[0] - a[0];
+            const dz = b[1] - a[1];
+            const length = dx * dx + dz * dz;
+            const t =
+              length === 0
+                ? 0
+                : Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / length));
+            const distance = (x - a[0] - t * dx) ** 2 + (z - a[1] - t * dz) ** 2;
+            if (
+              distance < nearest - 1e-6 ||
+              (distance <= nearest + 1e-6 &&
+                (best === undefined || entry.region.priority > best.region.priority))
+            ) {
+              nearest = distance;
+              best = entry;
+            }
+          }
+      return best?.region.id;
+    };
+    // A fixed scatter of points over coasts, straits and open water, where gaps are.
+    let seed = 0x2f6e2b1;
+    const random = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 0x100000000;
+    };
+    const areas: [west: number, south: number, east: number, north: number][] = [
+      [-123.4, 47.0, -122.0, 48.6],
+      [-6.5, 35.5, -4.5, 36.6],
+      [139.4, 34.8, 140.3, 35.8],
+      [-74.5, 40.2, -73.2, 41.1],
+      [151.0, -34.2, 151.6, -33.6],
+      [-30, 20, -20, 30],
+    ];
+    let outside = 0;
+    let filled = 0;
+    for (const [west, south, east, north] of areas)
+      for (let n = 0; n < 500; n++) {
+        const lon = west + random() * (east - west);
+        const lat = south + random() * (north - south);
+        const [mx, mz] = projectWgs84(lon, lat);
+        const x = mx * scale;
+        const z = mz * scale;
+        const expected = everyEdge(x, z);
+        const inside = projected.some((entry) =>
+          entry.rings.some((ring) => pointInRing([x, z], ring)),
+        );
+        if (!inside) {
+          outside++;
+          if (expected !== undefined) filled++;
+        }
+        expect(shipped.resolve(x, z)?.id, `${lon}, ${lat}`).toBe(expected);
+      }
+    // The comparison is of the gap filling: some points fall in gaps, filled and not.
+    expect(filled).toBeGreaterThan(20);
+    expect(outside).toBeGreaterThan(filled);
+  });
+
   it('builds the rule chain and scatter binding for a region', () => {
     const pnw = resolver.resolve(...world(-122.3, 47.6));
     const rules = regionStyleRules(atlas, pnw);

@@ -227,10 +227,11 @@ export function trimBlock(out, slot, w, a, b, low, high, inner, outer, color) {
     up,
     color,
   );
-  const span = [w.normal[2], 0, -w.normal[0]];
+  // Along the wall itself: its normal says nothing of which way the wall runs (`edge`, `plane`).
+  const run = q(b, low, outer).map((v, i) => v - q(a, low, outer)[i]);
   for (const [u, n] of [
-    [a, span],
-    [b, span.map((v) => -v)],
+    [a, run.map((v) => -v)],
+    [b, run],
   ])
     face(
       out,

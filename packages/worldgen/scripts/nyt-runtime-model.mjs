@@ -1,6 +1,7 @@
 /** Complete Times parcel, with distance-specific ceramic screens and an open woodland court. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   clockwise,
   face,
@@ -198,17 +199,17 @@ function screens(out, m, level, rodsOnly = false) {
   }
 }
 
-export function buildNytReviewedMaster(out, m) {
+export const buildNytReviewedMaster = layered(function buildNytReviewedMaster(out, m) {
   originalWithoutLowSideRods(out, m);
   westernGlass(out, m, 'street');
   garden(out, m, 'closeup');
-}
-export function buildNytCloseup(out) {
+});
+export const buildNytCloseup = layered(function buildNytCloseup(out) {
   originalWithoutLowSideRods(out, frame, true);
   westernGlass(out, frame, 'street');
   garden(out, frame, 'closeup');
   screens(out, frame, 'closeup', true);
-}
+});
 
 function structure(out, level) {
   const m = frame,
@@ -312,13 +313,13 @@ function structure(out, level) {
     [0.7, 0.72, 0.71],
   );
 }
-export function buildNytStreet(out) {
+export const buildNytStreet = layered(function buildNytStreet(out) {
   structure(out, 'street');
-}
-export function buildNytDistrict(out) {
+});
+export const buildNytDistrict = layered(function buildNytDistrict(out) {
   structure(out, 'district');
-}
-export function buildNytSkyline(out) {
+});
+export const buildNytSkyline = layered(function buildNytSkyline(out) {
   const avg = { glass, foliage: green, bark: [0.83, 0.83, 0.75] };
   const wrapped = {};
   for (const method of ['addQuad', 'addTriangle', 'addConvexPolygon'])
@@ -341,4 +342,4 @@ export function buildNytSkyline(out) {
       );
     };
   structure(wrapped, 'skyline');
-}
+});

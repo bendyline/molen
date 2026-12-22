@@ -14,4 +14,4 @@ The façade finishes and woven motifs are simplified from published descriptions
 
 The image in the story depicts the original council members in 1959, before construction of the present building. This reconstruction uses written architectural records and mapped shape.
 
-Build: `node content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/models/generate-legislative-council-building-brunei.mjs`. Add `--check` to verify exact regeneration. 21907 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/models/generate-legislative-council-building-brunei.mjs`. Add `--check` to verify exact regeneration. 22005 triangles; 6 materials; no embedded photographs.

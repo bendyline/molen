@@ -1,4 +1,5 @@
 /** Nine silver roof shells, the raised station plate and lower public transfer. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   normalFor,
@@ -412,6 +413,6 @@ function build(out, detail) {
   for (const sign of [-1, 1])
     for (let index = 0; index < 4; index++) wing(out, sign, index, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -4, maxTriangles: 4000 });
 export const buildMaster = (out) => build(out, 2);

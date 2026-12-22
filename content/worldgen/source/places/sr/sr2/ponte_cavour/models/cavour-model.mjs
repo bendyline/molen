@@ -4,6 +4,8 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const cavourControls = {
   width: 20.5,
   originMeters: 9.5,
@@ -713,7 +715,7 @@ export function buildCavourSiteLevel(target, level = 'master') {
     }
   }
 }
-export const buildCavourSkyline = (o) => buildCavourSiteLevel(o, 'skyline');
-export const buildCavourDistrict = (o) => buildCavourSiteLevel(o, 'district');
-export const buildCavourStreet = (o) => buildCavourSiteLevel(o, 'street');
-export const buildCavourCloseup = (o) => buildCavourSiteLevel(o, 'closeup');
+export const buildCavourSkyline = layered(outward((o) => buildCavourSiteLevel(o, 'skyline'), { open: ['glass'] }));
+export const buildCavourDistrict = layered(outward((o) => buildCavourSiteLevel(o, 'district'), { open: ['glass'], maxTriangles: 4000 }));
+export const buildCavourStreet = layered(outward((o) => buildCavourSiteLevel(o, 'street'), { open: ['glass'], maxTriangles: 16000 }));
+export const buildCavourCloseup = layered(outward((o) => buildCavourSiteLevel(o, 'closeup'), { open: ['glass'] }));

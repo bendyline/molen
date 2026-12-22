@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:7c41065aa921da936a76c5a6e7e72e59ca4cc3b72cf39d2fb4177254b5b4cb52",
   "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
-      "bytes": 73704,
-      "gzipBytes": 26991,
-      "triangles": 928,
-      "cpuBytes": 68640,
-      "gpuBytes": 68640,
+      "hash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
+      "bytes": 77988,
+      "gzipBytes": 28477,
+      "triangles": 1000,
+      "cpuBytes": 72924,
+      "gpuBytes": 72924,
       "errorMeters": 4,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
-      "bytes": 92136,
-      "gzipBytes": 32182,
-      "triangles": 1192,
-      "cpuBytes": 87072,
-      "gpuBytes": 87072,
+      "hash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
+      "bytes": 129176,
+      "gzipBytes": 43264,
+      "triangles": 1716,
+      "cpuBytes": 124092,
+      "gpuBytes": 124092,
       "errorMeters": 1.6,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0ba227a118c439750ad210fe10a42e3b290cc8bdfaabbeadbf3cd8df658f2081",
-      "bytes": 143440,
-      "gzipBytes": 45042,
-      "triangles": 1902,
-      "cpuBytes": 138348,
-      "gpuBytes": 138348,
+      "hash": "sha256:3b58bc6631b5d1a65de3d904b28bbc6a0f1747bcd687bdb6e940e0b0a391658e",
+      "bytes": 170888,
+      "gzipBytes": 53122,
+      "triangles": 2282,
+      "cpuBytes": 165792,
+      "gpuBytes": 165792,
       "errorMeters": 0.6,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
-      "bytes": 165284,
-      "gzipBytes": 51881,
-      "triangles": 2216,
-      "cpuBytes": 160176,
-      "gpuBytes": 160176,
+      "hash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
+      "bytes": 185364,
+      "gzipBytes": 57897,
+      "triangles": 2502,
+      "cpuBytes": 180252,
+      "gpuBytes": 180252,
       "errorMeters": 0.2,
       "drawCalls": 4
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:30deca07d281b5c24874106f7f9b17d7bb763c877691e583e2d853b4a74e1e95",
+      "hash": "sha256:979f3082597ca12a6b8dbc626608727a8d56a74334102f088be12925ffd74d19",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -161,10 +168,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -180,17 +187,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1849556c729c38d03c9f048cc58ca2d5c0c6dac03792605a76ef2f4dc8b9b066",
+      "hash": "sha256:c2ffa8a465cc6abe8cc0ed57de324647d0dfb299ed570ae805fb6486cea4b4bb",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -233,10 +240,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -252,17 +259,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fa085eb71670ae583d88bc5fec29fb1e49caf6a8a4772b8f6ac570f1af6078e3",
+      "hash": "sha256:58560305e63a8896f486b004d9451e8947fca200c6e10a97b1c783da2a9e0a78",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -305,10 +312,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -324,17 +331,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0c8fd84e6c34c915e154b7d44ad0dcfafe0d133ffc671dbc9211f2eb41f1f4d1",
+      "hash": "sha256:01950ff507f745ed1cbf810c0684d3ec38ccc63d15f87d9fd89c3b76d0d99b1b",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -377,10 +384,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -396,17 +403,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4f7f9b09c49080e06be31ca720342271683da4171920e613bab87f0090e5294b",
+      "hash": "sha256:f8caf768b1cfdf029b1322b5aec902e373718314f01dea896d085bebf2438596",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -449,10 +456,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e2d7e318ff9f3306a0f7c2d890aabc5925d18982f96d456604e2d2475f873366",
+      "hash": "sha256:04c54d62187f1e45079ead66dd63e073ae2714aa963c4fa05406566c5f6857d5",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -521,10 +528,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -540,17 +547,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0e5cfc0038b0870061ef20c60fd87fd510ab60163cdf11bc438bc507f0987725",
+      "hash": "sha256:3cbe58b6bbeab895e713b1981b8b9a9b54fadd9591d7e7418bcba9ecfb6e2d66",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -593,10 +600,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2cd4da3befbb091b10a3c3ba2e4c73963ded9e87abc62163050e42ccb4b5d433",
+      "hash": "sha256:08d4006779dc5b3423aeea545acd90174561a4b045a62a16ee5533acfe3325fb",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -665,10 +672,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -684,17 +691,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dd2c9c6ebdc1a9f3190dd093f5032693a36071a6ac0704ee10fd7002c8766216",
+      "hash": "sha256:d1189d10f09204047bbffb4cc527d71b5dffa181f589ed310f9f973c219d3d5f",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -737,10 +744,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -756,17 +763,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fdbedbecf2cb5772e06bc1cd688750de12a17e737bbf0a17c8ee83ca0c84b797",
+      "hash": "sha256:19a263488dded26c2444764f7bc9d7f3bb19ac440b39d56f4ff3f8d78ba618e6",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -809,10 +816,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -828,17 +835,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d28d0ab7871b487603b823c27cc9912ca1159255ff862e7b0bde861876783871",
+      "hash": "sha256:ffb217e6beead18159b12f7601cbc6e6cf1fb47180faf7296e7fd3fd41d4e1d5",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -881,10 +888,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -900,17 +907,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4be523bf4e7ff50da1d521e2d8c747908760ff198d7d29bc3742977c6417670b",
+      "hash": "sha256:bf878d209c23ff0e2358c37183d74cf0d504973dfdf6d6c5a3778de775f242da",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -953,10 +960,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -972,17 +979,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:76d06be766efdbd58f051a77033159cb512f2d2cc2eae5079a4e2c4d84f111df",
+      "hash": "sha256:1385a4ef466180a62f877f3320eaba30d6c1221631b0bb64e6eb835bce5834b5",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 122390,
+        "triangles": 124181,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1025,10 +1032,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1044,17 +1051,17 @@
     },
     {
       "path": "medium-fi/central-spillway.png",
-      "hash": "sha256:01e33a7e5d97520c0891da588f03c4196f2455f331cbb720014eca9bc58aac7d",
+      "hash": "sha256:81846e303411f7881b39711180d8a15cc13ec68cbf55e2e351620341022c7392",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1097,10 +1104,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/radial-gates.png",
-      "hash": "sha256:9b5196482b7638bfe0fbd4693a59c530bf765e3614dc83ddcce09ee0a36938ff",
+      "hash": "sha256:6a5d860e399260b665ad93d864b1bce6316a950b0ce288211d2283f7787e38eb",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1169,10 +1176,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1188,17 +1195,17 @@
     },
     {
       "path": "medium-fi/low-outlets.png",
-      "hash": "sha256:9d2be9344e0e98becad9a510e1ddb01f8749f23d67846611897e5397beab73a4",
+      "hash": "sha256:7be73130ce562924da358647c82c6e656ad634bfca768a7786712f16e9ba6f62",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1241,10 +1248,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1260,17 +1267,17 @@
     },
     {
       "path": "medium-fi/upstream-crest.png",
-      "hash": "sha256:dfbd91979ff3ef645d29292227616c77437c3e7a1eb55bb784e0434c89e004ba",
+      "hash": "sha256:5a6a5ef7ab29e03000e090b6cb354cee054a58dfe3948c99727c58a9ce5c6f7f",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1313,10 +1320,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1332,17 +1339,17 @@
     },
     {
       "path": "medium-fi/vanderkloof-skyline.png",
-      "hash": "sha256:fe3fa42fcb06c4587ea3ed9805f3b8c119dd3f311c9fc21e5fce2405e5f952d3",
+      "hash": "sha256:810d3427fbca946c5c9d74b6dbb7a8acf23b683268fc27a661c20460a23d858d",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1385,10 +1392,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1404,17 +1411,17 @@
     },
     {
       "path": "medium-fi/vanderkloof-district.png",
-      "hash": "sha256:c6c16f22ff75a7423a8a16e5aa35af2d5195cd5dc184f590620970153eab8af9",
+      "hash": "sha256:607d23063d7136ef6cf4db054be93ba39aae559a02dedea736a99c67bd773ab2",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1457,10 +1464,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/vanderkloof-street.png",
-      "hash": "sha256:ea29c3455aaa17d5e86c621ec7e811cc479cbbaa373c08b7778f98eb369d6c7d",
+      "hash": "sha256:b87e6abae8923b2a37aea223f0fc8a4f9a0a7c004e42e6385f9f92f9527ddfc4",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:0ba227a118c439750ad210fe10a42e3b290cc8bdfaabbeadbf3cd8df658f2081",
+        "lodHash": "sha256:3b58bc6631b5d1a65de3d904b28bbc6a0f1747bcd687bdb6e940e0b0a391658e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129060,
+        "triangles": 131159,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1529,10 +1536,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1548,17 +1555,17 @@
     },
     {
       "path": "medium-fi/vanderkloof-closeup.png",
-      "hash": "sha256:2487896cad63b980e4be0c272d66b32a2149eb28f1b0d6012d14c1ae75f51067",
+      "hash": "sha256:4430aea82e26c80e67880388c8342dfdee204c6f0f7288825b979b5c53f421d6",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1601,10 +1608,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1620,17 +1627,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a59e2ed72ea3272f387daae088ae912a292a6788102e55e2a788ce45b508d01a",
+      "hash": "sha256:3f2e070a92e9c18fd7e70f86ee10cfd8d6a4e2724d9107d22bbd56a00d0e575d",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:dc87ad6a9f54b60535475e6f58dbe8ffabe909c09be7e34dc4a32bb70bed6d99",
+        "lodHash": "sha256:f726de338b7d15b7b48aa2f8606ee5ff83efe8df5a4b4813a4c9b556e3020177",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128086,
+        "triangles": 129877,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1673,10 +1680,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1692,17 +1699,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e2d7e318ff9f3306a0f7c2d890aabc5925d18982f96d456604e2d2475f873366",
+      "hash": "sha256:04c54d62187f1e45079ead66dd63e073ae2714aa963c4fa05406566c5f6857d5",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:f702601c8b4fffb2650fc90d51b027c953e805c6369805396f843a65864b0e0b",
+        "lodHash": "sha256:2c896f67819903973eee6f39b7fe99a1a75dd4f9d655844fe2fadcf3be4b5b33",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 128350,
+        "triangles": 130593,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1745,10 +1752,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1764,17 +1771,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a97c3d9b531068af3e1c41578d4e156e6ef82250cd3bed2cc4382cd557aa9c0e",
+      "hash": "sha256:d09dd709a153e906c9627544d33fd014876a5f70e82ab96df5237cd6b185bcd3",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:0ba227a118c439750ad210fe10a42e3b290cc8bdfaabbeadbf3cd8df658f2081",
+        "lodHash": "sha256:3b58bc6631b5d1a65de3d904b28bbc6a0f1747bcd687bdb6e940e0b0a391658e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129060,
+        "triangles": 131159,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1817,10 +1824,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1836,17 +1843,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:26ff7fb2b0bda002e76837ecb00ba75520e6bfd383b5642c22a78e18752f4d2d",
+      "hash": "sha256:6663e6ac23ea60dccea12d544ae0a73a06fcad4c18124ff3357b608c8b8e24b0",
       "state": {
         "assetId": "molen.worldgen.structure.vanderkloof_dam",
         "runtimeHash": "sha256:191d2042e53fc2771634c5da11be32fcb7fdbebdafb15f0bcf4517afdd770578",
-        "lodHash": "sha256:c22aeac8e9c2fac7359c13d85dd81a99220bc5d90695dd4c3265c668b2ba4a94",
+        "lodHash": "sha256:b0aa66a6ca4a548765d17a93a3d9a299dc5fdd33b402db1ed52751a7bd85ec2f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 129374,
+        "triangles": 131379,
         "groundY": -1082.3184254999999,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kd9/vanderkloof_dam/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 1,
           "triangles": 292,
           "shorelineCutouts": true,
-          "bankTriangles": 1734
+          "bankTriangles": 4256
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,

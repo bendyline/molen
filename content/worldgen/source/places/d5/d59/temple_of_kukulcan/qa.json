@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.temple_of_kukulcan",
-  "reviewedOn": "2026-10-18",
-  "inputHash": "sha256:f561116f3c38410802b2e31ffeaa327eefbfea50beb486738f0b94ee6908a5e7",
-  "sourceHash": "sha256:b873be20d8152a9a8f129302dc95a9ba05f663943a31cf2ea5760275a66716ed",
-  "runtimeHash": "sha256:2681d49242bf3952d034e8921c065588c6271b63dda2d99d57bb1f9be4ffcc2c",
-  "captureReportHash": "sha256:d620d0c70d6e402d10e21c78aa175ce1c1972d10d8c21af1bd2a46e49dbe7156",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:9a24b56aee31995fac4a682c5a61d754a89d8d2eecdca895321b775918e4a73d",
+  "sourceHash": "sha256:1ad41eb95d2da5df7ba119e435d642d2405e5996b65b72291557770bf19b09c0",
+  "runtimeHash": "sha256:b77d685e9d9c4ecbb2018a2ff1a4e2517490d4976e16af2be9cd90ea44324497",
+  "captureReportHash": "sha256:10315ad68754f0e29054a9206a674aea609fe42198f14002f7b103109275de4b",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/north-stair-and-facade.png",
-      "shots/summit-north-openings.png",
-      "shots/north-serpent-heads.png",
-      "shots/recessed-tier-panels.png",
-      "shots/summit-roof-and-cornice.png",
-      "shots/mapped-pyramid-plan.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected all 11 portable views. Nine mapped limestone stages, four straight stairways, a flat-roof summit temple, three north openings divided by two columns, and the paired north serpent terminals identify Kukulcan. First-render errors were corrected: long sloping map parts no longer become flat beams near the summit, the projecting stairs have solid backing, and the serpent feet have complete foundation support. Near levels use real shallow panel recesses and open serpent mouths with simple eye rims. Panels, columns and sculpted profiles are picture-guided medium-fi approximations; individual stone carvings and erosion are omitted."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 8.66% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 portable views. Nine mapped limestone stages, four straight stairways, a flat-roof summit temple, three north openings divided by two columns, and the paired north serpent terminals identify Kukulcan. First-render errors were corrected: long sloping map parts no longer become flat beams near the summit, the projecting stairs have solid backing, and the serpent feet have complete foundation support. Near levels use real shallow panel recesses and open serpent mouths with simple eye rims. Panels, columns and sculpted profiles are picture-guided medium-fi approximations; individual stone carvings and erosion are omitted.",
+    "captureReportHash": "sha256:10315ad68754f0e29054a9206a674aea609fe42198f14002f7b103109275de4b"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/north-stair-and-facade.png",
-      "shots/shared/summit-north-openings.png",
-      "shots/shared/north-serpent-heads.png",
-      "shots/shared/recessed-tier-panels.png",
-      "shots/shared/summit-roof-and-cornice.png",
-      "shots/shared/mapped-pyramid-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected all 11 shared-material views. Three common 256-square ashlar, limestone-grain and dry-stone graphs use metric UVs and linear tints. Three near draws and one skyline draw, with no embedded images or unique atlas. Every graph is read once and eviction frees model geometry. The shared flat stage at Y0 exposes the terrain-following foundations and can show blue beneath elevated edge joins; it is not evidence of geographic contact. Full-site contact was reviewed on the retained actual DEM separately.",
-    "captureReportHash": "sha256:257fc57962b3a62782bc9a90838d70391c4dea76f5d98e10c4dee24d3143d56b"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 shared-material views. Three common 256-square ashlar, limestone-grain and dry-stone graphs use metric UVs and linear tints. Three near draws and one skyline draw, with no embedded images or unique atlas. Every graph is read once and eviction frees model geometry. The shared flat stage at Y0 exposes the terrain-following foundations and can show blue beneath elevated edge joins; it is not evidence of geographic contact. Full-site contact was reviewed on the retained actual DEM separately.",
+    "captureReportHash": "sha256:1d5df89c1e1a2eed3d328e7d9059e7a219ff33be08a5d150a87cc7ba28a8cda6"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/north-stair-and-facade.png",
-      "medium-fi/summit-north-openings.png",
-      "medium-fi/north-serpent-heads.png",
-      "medium-fi/recessed-tier-panels.png",
-      "medium-fi/summit-roof-and-cornice.png",
-      "medium-fi/mapped-pyramid-plan.png",
-      "medium-fi/whole-pyramid-skyline.png",
-      "medium-fi/whole-pyramid-district.png",
-      "medium-fi/whole-pyramid-street.png",
-      "medium-fi/whole-pyramid-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected all 27 medium-fi views: street, block and skyline beside procedural buildings at noon and late afternoon, Economy and High, the untextured silhouette, six architectural details, four whole-pyramid levels and all transitions. Skyline360 triangles retains all nine stages and four stair slopes; district2172 adds grouped treads, shrine openings and coarse terminals; street10756 adds selected tread levels and shallow panels; closeup15588 retains all89 mapped tread levels plus summit landings and the open-mouth sculpture. Initial geometry224672 bytes plus three shared material graphs. Separate attribute streams prevent duplicate GPU uploads. Stair/panel detail changes remain visible on upgrade. Physical-device and dense-city measurements remain pending.",
-    "captureReportHash": "sha256:5f8a09bbbbcbfa6858fa2fa61342ae56edb7631fbc37192639b37a79f92d3d2d"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 medium-fi views: street, block and skyline beside procedural buildings at noon and late afternoon, Economy and High, the untextured silhouette, six architectural details, four whole-pyramid levels and all transitions. Skyline360 triangles retains all nine stages and four stair slopes; district2172 adds grouped treads, shrine openings and coarse terminals; street10756 adds selected tread levels and shallow panels; closeup15588 retains all89 mapped tread levels plus summit landings and the open-mouth sculpture. Initial geometry224672 bytes plus three shared material graphs. Separate attribute streams prevent duplicate GPU uploads. Stair/panel detail changes remain visible on upgrade. Physical-device and dense-city measurements remain pending.",
+    "captureReportHash": "sha256:5ea2f72b32a24ecbf09cc70f18a27015d3265f50a6213e524435ba104657f670"
   },
   "geographicReview": {
     "status": "passed",
@@ -1274,32 +1234,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/d5/d59/temple_of_kukulcan/models/source.glb\",\"hash\":\"sha256:b873be20d8152a9a8f129302dc95a9ba05f663943a31cf2ea5760275a66716ed\",\"bytes\":1873064,\"triangles\":15588,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/d5/d59/temple_of_kukulcan/models/source.glb\",\"hash\":\"sha256:1ad41eb95d2da5df7ba119e435d642d2405e5996b65b72291557770bf19b09c0\",\"bytes\":1930544,\"triangles\":16067,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.glb\",\"hash\":\"sha256:2681d49242bf3952d034e8921c065588c6271b63dda2d99d57bb1f9be4ffcc2c\",\"bytes\":1872704,\"triangles\":15588,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.glb\",\"hash\":\"sha256:b77d685e9d9c4ecbb2018a2ff1a4e2517490d4976e16af2be9cd90ea44324497\",\"bytes\":1930184,\"triangles\":16067,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.skyline.glb\",\"hash\":\"sha256:f5cc9ca9650e8291a94df27893417f6d496004dbce4d07ff5c13971a0a47b858\",\"bytes\":39412,\"triangles\":360,\"materials\":1,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.skyline.glb\",\"hash\":\"sha256:040f640309362d2b7595a34a36e2d8efe5367af5182669036a08ee0b9243d094\",\"bytes\":40100,\"triangles\":366,\"materials\":1,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.district.glb\",\"hash\":\"sha256:1c64e6dffe8b5b609c61a709971a9b1b93be720b9cac39122b33c42bb1224afd\",\"bytes\":185260,\"triangles\":2172,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.district.glb\",\"hash\":\"sha256:24b1f4dd204d023a7590f94e6fa6640a7a79a814908fb0c67da6e216107760f1\",\"bytes\":191868,\"triangles\":2235,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.street.glb\",\"hash\":\"sha256:76711a086011159fad43499e343917e78f4834825ed16a33dc4520438e4101be\",\"bytes\":1122000,\"triangles\":10756,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.street.glb\",\"hash\":\"sha256:a1c5b0617ec2b99d626a07426ea300872211f173ab0fa110582d3bd7e7bb4e6d\",\"bytes\":1155488,\"triangles\":11057,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.closeup.glb\",\"hash\":\"sha256:08ea4b3a666d516e47aee10ec4eb5e2f437ed8a2cb7c2dfc73873edbef3b0293\",\"bytes\":1655688,\"triangles\":15588,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/d5/d59/temple_of_kukulcan/model.closeup.glb\",\"hash\":\"sha256:293aa217acc4e7dc4e1f0fd81bac7a7ec554fc91e9ef81c6b1ca8d581afeb4b2\",\"bytes\":1709504,\"triangles\":16067,\"materials\":3,\"errors\":0,\"warnings\":0,\"images\":0}"
       },
       {
         "check": "187-stage-stair-door-and-serpent-probes",

@@ -102,7 +102,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   stirlingStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(8327);
+  expect(m.triangleCount).toBe(8828);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),

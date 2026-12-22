@@ -12,6 +12,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -451,10 +452,10 @@ function build(out, lod) {
   gates(out, lod);
   approach(out, lod);
 }
-export const maracaySkyline = (out) => build(out, 0);
-export const maracayDistrict = (out) => build(out, 1);
-export const maracayStreet = (out) => build(out, 2);
-export const maracayCloseup = (out) => build(out, 3);
+export const maracaySkyline = outward((out) => build(out, 0));
+export const maracayDistrict = outward((out) => build(out, 1));
+export const maracayStreet = outward((out) => build(out, 2));
+export const maracayCloseup = outward((out) => build(out, 3));
 const recipe = 'aeronautics-museum-of-maracay-model.mjs';
 const camera = [173, 90, 215],
   lookAt = [20, 7, 11];

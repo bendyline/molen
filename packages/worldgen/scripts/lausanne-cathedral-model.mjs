@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -953,10 +954,10 @@ function build(target, d) {
   crossing(out, face, d);
   bell(out, face, d);
 }
-export const buildLausanneSkyline = (o) => build(o, 0),
-  buildLausanneDistrict = (o) => build(o, 1),
-  buildLausanneStreet = (o) => build(o, 2),
-  buildLausanneCloseup = (o) => build(o, 3);
+export const buildLausanneSkyline = layered((o) => build(o, 0)),
+  buildLausanneDistrict = layered((o) => build(o, 1)),
+  buildLausanneStreet = layered((o) => build(o, 2)),
+  buildLausanneCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const lausanneCathedralStudy = {
   id: 'lausanne_cathedral',
@@ -967,7 +968,7 @@ export const lausanneCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

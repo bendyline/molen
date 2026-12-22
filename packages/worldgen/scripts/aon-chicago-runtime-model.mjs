@@ -1,6 +1,7 @@
 /** Chicago Aon Center: continuous V piers, stone notches and an eastern roof mast. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   lerp,
@@ -252,8 +253,8 @@ function skylineOutput(out) {
     };
   return result;
 }
-export const buildAonChicagoSkyline = (out) => build(skylineOutput(out), 'skyline');
-export const buildAonChicagoDistrict = (out) => build(out, 'district');
-export const buildAonChicagoStreet = (out) => build(out, 'street');
-export const buildAonChicagoCloseup = (out) => build(out, 'closeup');
-export const buildAonChicagoReviewedMaster = (out) => build(out, 'closeup');
+export const buildAonChicagoSkyline = outward((out) => build(skylineOutput(out), 'skyline'));
+export const buildAonChicagoDistrict = outward((out) => build(out, 'district'));
+export const buildAonChicagoStreet = outward((out) => build(out, 'street'));
+export const buildAonChicagoCloseup = outward((out) => build(out, 'closeup'));
+export const buildAonChicagoReviewedMaster = outward((out) => build(out, 'closeup'));

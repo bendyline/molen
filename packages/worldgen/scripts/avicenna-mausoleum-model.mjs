@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
 import { face, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -414,7 +415,7 @@ export const avicennaMausoleum = {
   title: 'Avicenna Mausoleum',
   wikidata: 'Q5952145',
   authoringFile: 'avicenna-mausoleum-model.mjs',
-  build,
+  build: outward(build),
   size: [67, 28.5, 40],
   front: 'Native +Z east toward the ten-column entrance; +X approximately north',
   origin: 'Exact mapped raised central platform center; Y=0 exterior ground',

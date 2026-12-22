@@ -175,6 +175,30 @@ export class InstanceBatch<
 
 Object.defineProperty(InstanceBatch.prototype, 'isInstanceBatch', { value: true });
 
+const hasListener = THREE.EventDispatcher.prototype.hasEventListener as (
+  this: unknown,
+  type: string,
+  listener: unknown,
+) => boolean;
+
+// A batch answers that it has whichever `dispose` listener it is asked about, so three's WebGL
+// renderer sets none of its own on it. That renderer asks before each draw of an instanced mesh
+// (it is the one caller of `hasEventListener`, in three and here), and where the answer is no it
+// listens for the mesh's `dispose`, to delete the mesh's vertex array objects and instance
+// buffers. It finds the vertex arrays by going through the binding states of every geometry it
+// has drawn, 17,000 of them over a city: 15 ms of each second of a Seattle flight went to it, a
+// 2 ms slice at a time (`disposeInstancedLater`), with the evicted batches kept until their turn.
+// A batch needs none of it. Its vertex arrays are all filed under its own geometries and its
+// instance buffers are those geometries' attributes, so releasing the geometries (`dispose`)
+// deletes both, each by a lookup. Listeners set with `addEventListener` are called as ever.
+Object.defineProperty(InstanceBatch.prototype, 'hasEventListener', {
+  value(this: InstanceBatch, type: string, listener: unknown): boolean {
+    return type === 'dispose' || hasListener.call(this, type, listener);
+  },
+  writable: true,
+  configurable: true,
+});
+
 /** Instanced meshes waiting for their `dispose` (`disposeInstancedLater`), oldest first. */
 const later: THREE.InstancedMesh[] = [];
 let laterScheduled = false;

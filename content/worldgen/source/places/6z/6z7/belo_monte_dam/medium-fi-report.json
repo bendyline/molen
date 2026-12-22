@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.belo_monte_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.belo_monte_dam",
-    "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912"
+    "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0"
   },
-  "sourceHash": "sha256:14e0dc724013feeafe0c9be9466c81569c8d893467bac46653452acb9359e351",
-  "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-  "fixtureHash": "sha256:b465891eeed27894ea3fd19c7932a97b9d6a9b129e677e57e55b0ceae31579e0",
+  "sourceHash": "sha256:9a1b8abebfcb32779503cefa05ed192637f0c9e41f7f68b4d364c025e3862e75",
+  "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
-      "bytes": 67536,
-      "gzipBytes": 24762,
-      "triangles": 692,
-      "cpuBytes": 66144,
-      "gpuBytes": 66144,
+      "hash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
+      "bytes": 86696,
+      "gzipBytes": 30431,
+      "triangles": 879,
+      "cpuBytes": 85304,
+      "gpuBytes": 85304,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
-      "bytes": 251804,
-      "gzipBytes": 78229,
-      "triangles": 2722,
-      "cpuBytes": 243352,
-      "gpuBytes": 243352,
+      "hash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
+      "bytes": 335652,
+      "gzipBytes": 100955,
+      "triangles": 3609,
+      "cpuBytes": 327192,
+      "gpuBytes": 327192,
       "errorMeters": 3,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:609ba7bdb603fd2cbc6129c14f31908103466b942df7372acf2f671ce97ed203",
-      "bytes": 643260,
-      "gzipBytes": 198640,
-      "triangles": 7132,
-      "cpuBytes": 634780,
-      "gpuBytes": 634780,
+      "hash": "sha256:19b87f94f6d23ead84fffb448af4920665c4edbeebada5836392d34e6e22a540",
+      "bytes": 835308,
+      "gzipBytes": 267306,
+      "triangles": 9019,
+      "cpuBytes": 826824,
+      "gpuBytes": 826824,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
-      "bytes": 1456944,
-      "gzipBytes": 457272,
-      "triangles": 16480,
-      "cpuBytes": 1448452,
-      "gpuBytes": 1448452,
+      "hash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
+      "bytes": 1935396,
+      "gzipBytes": 632822,
+      "triangles": 21227,
+      "cpuBytes": 1926900,
+      "gpuBytes": 1926900,
       "errorMeters": 0.35,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5f56e781efa7dcf91f5dda5010c86eb57306ba5d77e3fba103ad20b1d9854447",
+      "hash": "sha256:ef959571b48673fd5d33dc6007a937e19d6546bf15cdf521022a278c3373318d",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -153,6 +160,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -165,7 +173,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -181,17 +189,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:54ffe9e6aa0373922ba5cc7e9228d87ff0ec134d4b6ad3c428211af0de1a3b3f",
+      "hash": "sha256:23bb5f92e2631687aa33d696bd9a14919cd7a750f79b7d71f0a5b5fb15a5f009",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -226,6 +234,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -238,7 +247,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -254,17 +263,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9c527582d40066551aa56573d8bcfac3fe6ff9d1b1ce043195c15ad64a93cb73",
+      "hash": "sha256:2b6e1fcbf58fd42aa12a82e7d7b30bd518e90f90ebfd454604a3478963eb4408",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -299,6 +308,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -311,7 +321,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -327,17 +337,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a25e41f1384a15f7d89048e2c3f35b7afc3c1195217f0881f451a691f2128395",
+      "hash": "sha256:c4f783a9310283e007149b7612b0bb55d06908b51fbd2e1bc5729ad2dc5e02cf",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -372,6 +382,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -384,7 +395,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -400,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bea206e70cadb0fdd9d60c7592df7af6bc255af3a5f5e0715173bc989d8295e2",
+      "hash": "sha256:7fb7c9cd6adce535c4f6fcd0313386aab8b0fbc44398caf5754e539581ef772e",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -445,6 +456,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -457,7 +469,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -473,17 +485,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8e3daf11b93d88be7503f3af9451f191018c78a89cdb13586b94d92e41073837",
+      "hash": "sha256:6659f29516578c72861c75a31ea2e260354f33b171810f452d1bb7e2d9135680",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -518,6 +530,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -530,7 +543,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -546,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b631183fed062d8d8078b097372d1e32ea7ad1be557c6e3431daf51677de0ed6",
+      "hash": "sha256:021a5b3003fa43e1b22d5f73fe1245b4c13f97acc8e3741b9ee7be0b75354a17",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -591,6 +604,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -603,7 +617,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -619,17 +633,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b500242edf9a487529b60a5315127dc17336bf9a234fcc56465ae99c3ef8e5fe",
+      "hash": "sha256:fbd973dcefee53f6ebde6f812ad35d38aa43b2768a95bba2d6e9eedde63b0a92",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -664,6 +678,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -676,7 +691,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -692,17 +707,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:114210a21a04457d5f415da74d305eba3730afcb792af2e84bf7c8d8f3b87330",
+      "hash": "sha256:923a940c8b9946845d107c3e7580195349ee8edaaa8c5498dc3d703c9781a02c",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -737,6 +752,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -749,7 +765,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -765,17 +781,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:825f4de6625106f4fe5007bde31c538ec56f81292a13461a12b151666e2820f1",
+      "hash": "sha256:adff1fd71c5f772f99c6509ca1ab1b37a19c55fa2f2498a8ea9fd299cc2e3eca",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -810,6 +826,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -822,7 +839,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -838,17 +855,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e4997ccd9391e22310ef3e250ca59f35e49ece69dbb2e60a11952c060b66b33e",
+      "hash": "sha256:dac4008347f10aaf6a3257c69e51a4434d60597846c897ed2cdac50abfe07b0a",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -883,6 +900,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -895,7 +913,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -911,17 +929,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:639ecd930ac71424ab041b4604e276022f5c37bd7d217d7e840dd86d64a9d2fa",
+      "hash": "sha256:02477489e779d1b4fa8c3d5f7415c7549b4595a341a18ffc6a5aa5685d74f7dd",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -956,6 +974,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -968,7 +987,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -984,17 +1003,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a11226967d051bb318eea0840438feafc3304538345e6319d5d4bebb77e15b9b",
+      "hash": "sha256:8b20ea2d51c7154f75d5b9be56ea9306462f0cf0fa0fc77b2b90cf54d9cde909",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 123948,
+        "triangles": 124130,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1029,6 +1048,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1041,7 +1061,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1057,17 +1077,17 @@
     },
     {
       "path": "medium-fi/green-hall-and-transformer-apron.png",
-      "hash": "sha256:394b7da7e67bcd91cc7e1e5668f362c2b51a608eda8a55984ec5660dbb621e17",
+      "hash": "sha256:0f2fda7846dcd0afb3b82c86f4cb9b97c655819f0f33d456cc7ea4137312be0f",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1102,6 +1122,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1114,7 +1135,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1130,17 +1151,17 @@
     },
     {
       "path": "medium-fi/eighteen-penstocks.png",
-      "hash": "sha256:a2c36e29240230a6676aea120bfe99541e99417682640f7fcc39a88a4da7404d",
+      "hash": "sha256:cfb5c80f3976f85716ebfe1cff8ef086e783ea5f92713148b7662d11cab182eb",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1175,6 +1196,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1187,7 +1209,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1203,17 +1225,17 @@
     },
     {
       "path": "medium-fi/crest-and-intake-hoods.png",
-      "hash": "sha256:f42c1743b3c06e02bbb5e2d2e096f241e02c2329bcfc61cb6dbca596723d27d2",
+      "hash": "sha256:ce231496627d6df4973b4b495a8062512e54b35b97a7e79e4e41c17eebdfbf53",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1248,6 +1270,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1260,7 +1283,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1276,17 +1299,17 @@
     },
     {
       "path": "medium-fi/tailrace-divider-and-outfalls.png",
-      "hash": "sha256:76b99be1bae67149623cab46a56aa0709f52ae8f083187a9c0d17c0fd634a900",
+      "hash": "sha256:a9c8f41365f01f4baab1664bcd02a12a94ae14d6e3dfb57f72b4c9aeed9e9a38",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1321,6 +1344,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1333,7 +1357,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1349,17 +1373,17 @@
     },
     {
       "path": "medium-fi/reservoir-and-rock-fill-arms.png",
-      "hash": "sha256:7c142c71fb0ce44b6fe183e02ab15963df164173f345448592c91d29ad74e8b1",
+      "hash": "sha256:45967fc8e0d6842d8ca69797101b57c1c234f1887dd8c3e543150cb63f4befe1",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1394,6 +1418,7 @@
           -460
         ],
         "cameraFar": 3561.392903735182,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1406,7 +1431,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1422,17 +1447,17 @@
     },
     {
       "path": "medium-fi/whole-belo-monte-skyline.png",
-      "hash": "sha256:17b59d23cc0eaafabe1bd8964d359fbc247c762d4c8a6cf8e494f1393bc24bb3",
+      "hash": "sha256:58e53003d3eb4a6cbaf601526a8a81d324c975b0e452a612a050b81bdd99853e",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1467,6 +1492,7 @@
           -460
         ],
         "cameraFar": 4546.583666401841,
+        "cameraNear": 0.118830383320092,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1479,7 +1505,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1495,17 +1521,17 @@
     },
     {
       "path": "medium-fi/whole-belo-monte-district.png",
-      "hash": "sha256:845e6e22aca123a61ec9eac2453061e86eb0a01d2f75e752d121e698d1805a96",
+      "hash": "sha256:26dd430ecfbd62308668712c80547cacd1ae3ebf3a1c4989e5b65373c28fc699",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1540,6 +1566,7 @@
           -460
         ],
         "cameraFar": 4546.583666401841,
+        "cameraNear": 0.118830383320092,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1552,7 +1579,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1568,17 +1595,17 @@
     },
     {
       "path": "medium-fi/whole-belo-monte-street.png",
-      "hash": "sha256:c8c5dd3528f637c6711140578a788305a25e6a84ae60294798ab812f2c5e8daf",
+      "hash": "sha256:acf49b65598295f7634cc24df0c58c252feb8bdf35e5386a1eb87aa213a27bf0",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:609ba7bdb603fd2cbc6129c14f31908103466b942df7372acf2f671ce97ed203",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:19b87f94f6d23ead84fffb448af4920665c4edbeebada5836392d34e6e22a540",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 136084,
+        "triangles": 137966,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1613,6 +1640,7 @@
           -460
         ],
         "cameraFar": 4546.583666401841,
+        "cameraNear": 0.118830383320092,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1625,7 +1653,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1641,17 +1669,17 @@
     },
     {
       "path": "medium-fi/whole-belo-monte-closeup.png",
-      "hash": "sha256:d9ac73635a1d2a17f7edb02f1a53eb44e8ddf71dabd70f2f92d38419c979dd5c",
+      "hash": "sha256:366affa639c662cfa490a87fecb42a35347031795e07614f9796a3983c7b3f4c",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1686,6 +1714,7 @@
           -460
         ],
         "cameraFar": 4546.583666401841,
+        "cameraNear": 0.118830383320092,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1698,7 +1727,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1714,17 +1743,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a4965fc1df427c20fce6f37125f3a3840b8663fde3e106e929876c6d4ba75303",
+      "hash": "sha256:c698b9421eadc0ccbc8364d6195c3278796948391ff248426f1392b85860d64b",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:dff2d46f86830d32d87e54fa026eda772082943128f988768dd23ea7321a4f13",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:856908b80a6ebb63e90218cea6430fda428dc52b44d2554e1f334740ad6b3b25",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 129644,
+        "triangles": 129826,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1759,6 +1788,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1771,7 +1801,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1787,17 +1817,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8e3daf11b93d88be7503f3af9451f191018c78a89cdb13586b94d92e41073837",
+      "hash": "sha256:6659f29516578c72861c75a31ea2e260354f33b171810f452d1bb7e2d9135680",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:2a0d14e67cba01639839fac684b9e61c0f4f94b926686fdf57e89c056160b89d",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:7f3b3e65957699fd9087612c558ac6a3bc910cbe6750cfc5cf0b2a8a658b87a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 131674,
+        "triangles": 132556,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1832,6 +1862,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1844,7 +1875,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1860,17 +1891,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:01babc892606a1214889e8996740c66c2a5f42170c32361a3fe1ff177667c8d7",
+      "hash": "sha256:60ad6954aa176975e6616f90e82a3e700c3098aafd6bc48290d5e7be42f6120b",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:609ba7bdb603fd2cbc6129c14f31908103466b942df7372acf2f671ce97ed203",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:19b87f94f6d23ead84fffb448af4920665c4edbeebada5836392d34e6e22a540",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 136084,
+        "triangles": 137966,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1905,6 +1936,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1917,7 +1949,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,
@@ -1933,17 +1965,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2cf290bc7c8e20304a15b9dd3e3c6cb6124d22f5a3737e42eebb70f2afe7d3d5",
+      "hash": "sha256:07e8125af711c7a90df488a5fbeff3f800dbc23abc36ab62a02bd28aab474f16",
       "state": {
         "assetId": "molen.worldgen.structure.belo_monte_dam",
-        "runtimeHash": "sha256:d01fac047d564bc885b1fed6909642f3dfae3fab77158f4ea44c083c3dc3d912",
-        "lodHash": "sha256:0e4525f7d4b81715c331208fadb1d317e3331101296df67139160347b9a3677f",
+        "runtimeHash": "sha256:4d735a00dcfcf8aa19c7398340075d5a49395270fab567ff7a3a20d26c4aa2f0",
+        "lodHash": "sha256:581c519a12d0d32d792f2cb40022bedb78a8d3264de923a24478c55094b4912e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 145432,
+        "triangles": 150174,
         "groundY": -65.695191,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6z/6z7/belo_monte_dam/terrain-review.terrain.json",
@@ -1978,6 +2010,7 @@
           -460
         ],
         "cameraFar": 3000,
+        "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/6z/6z7/belo_monte_dam/native-water.json",
           "layers": 2,
@@ -1990,7 +2023,7 @@
           "triangles": 279
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 86,
           "outlines": 5,

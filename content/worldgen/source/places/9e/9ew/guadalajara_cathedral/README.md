@@ -14,4 +14,4 @@ The mapped 76 metre long cathedral envelope controls the local model. Published 
 
 Landings are tied to the preserved source terrain. Older plaza grading and the demolished atrium are outside the represented era.
 
-Build: `node content/worldgen/source/places/9e/9ew/guadalajara_cathedral/models/generate-guadalajara-cathedral.mjs`. Add `--check` to verify exact regeneration. 11755 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9e/9ew/guadalajara_cathedral/models/generate-guadalajara-cathedral.mjs`. Add `--check` to verify exact regeneration. 14806 triangles; 4 materials; no embedded photographs.

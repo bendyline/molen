@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-    "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027"
+    "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38"
   },
-  "sourceHash": "sha256:4a33e4a0ac3361a4786bd9e4153e738146c13dbe319e2dea3fbc1aec873544e0",
-  "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1dba8550555da54afa0e8ab09d8c0936941ce07b67264d5b4e3d3920e4574661",
+  "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
-      "bytes": 71856,
-      "gzipBytes": 16145,
-      "triangles": 832,
-      "cpuBytes": 64680,
-      "gpuBytes": 64680,
+      "hash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
+      "bytes": 85104,
+      "gzipBytes": 19354,
+      "triangles": 999,
+      "cpuBytes": 77924,
+      "gpuBytes": 77924,
       "errorMeters": 0.72,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
-      "bytes": 188652,
-      "gzipBytes": 43385,
-      "triangles": 2348,
-      "cpuBytes": 181420,
-      "gpuBytes": 181420,
+      "hash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
+      "bytes": 198760,
+      "gzipBytes": 46099,
+      "triangles": 2478,
+      "cpuBytes": 191524,
+      "gpuBytes": 191524,
       "errorMeters": 0.31,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f3ba370a3adf2df16d545f79f24553a043ca0b56df3b496e145f3aa7184d56fe",
-      "bytes": 248208,
-      "gzipBytes": 60002,
-      "triangles": 3142,
-      "cpuBytes": 240972,
-      "gpuBytes": 240972,
+      "hash": "sha256:305dc7b28548961709f6d7490fb2247b974eb7f9c8cc0aa91fa355b42049f8df",
+      "bytes": 262220,
+      "gzipBytes": 63867,
+      "triangles": 3328,
+      "cpuBytes": 254980,
+      "gpuBytes": 254980,
       "errorMeters": 0.1,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
-      "bytes": 287984,
-      "gzipBytes": 73593,
-      "triangles": 3669,
-      "cpuBytes": 280748,
-      "gpuBytes": 280748,
+      "hash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
+      "bytes": 304768,
+      "gzipBytes": 77901,
+      "triangles": 3897,
+      "cpuBytes": 297524,
+      "gpuBytes": 297524,
       "errorMeters": 0.041,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9fae0e22a821c6147eee3e584a75562f20954b190c1ebb4ee44e317f74ef866b",
+      "hash": "sha256:ad9fc2fac6c72b6df1d804a299ec357bbdc319c91302fa318826c46df5ad4270",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4ce7e90fef8ae5a90b1b4701a825a485e2f426103a3c0d814ebc63abc1852867",
+      "hash": "sha256:749686a290c54dee4dc4c5ddee3191567de67b94d96c48b8bccc7752952fcdaf",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3a9c2c272e90e4bd6800e7539aa8ecbfd9a9d50098e6c1a51470b8ec84d430d6",
+      "hash": "sha256:09d213517c61063a8a00cfa321156c163bb7f9011e3ed18b9d70582575b1dad6",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:137c44af9fe112667b2465bcc889c739ee9eea014cc8b65341123662bac5fe4a",
+      "hash": "sha256:93d1d07b4a5b2e07a64c7f10a73f02866cf90477ae954fb3aa9dddc7040d7b55",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a8128b3d4011be6e1eefb977c3cd39a18f4e339d2b46f8943aeb314f6c1cf86d",
+      "hash": "sha256:93b13c95a4e535c31a4aabd16f62f003c552013a8d71242542812f670c172774",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:14389337905c812896facd0723eaaf736e8e8b20cca269c0a156c743d2da3d1d",
+      "hash": "sha256:eb50a22f83876a317e7b6ad5d864cfe21af64b67d783e2482a7bc18ca7d2fa35",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:866ba55de6987865eeef279125c94f60b0aabb6658fd34b3b637e04c123da4af",
+      "hash": "sha256:42ca0ecdc019c25ca9be40f8c8ccba12c4e713cd7d1fe5ef0f7ae0a9d6da1ac1",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ba262537560d85eedeb430a88af9fbf67ad70afed480818d0cba7ac35db47e94",
+      "hash": "sha256:652be4cac042cc7e1fe7da03814163f5df237bf80fbb86681f0ae0b0df64dede",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:67635e001036668c4868d04c6c9147d160608952c33b1811704faaaf007c3ff0",
+      "hash": "sha256:3d89e90f462ef6df9e356d779d631c16ddf4edf3dbc0a0782bf737b4d15b3e7e",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b86e7988857b154772353ec761207c36de7ef420c9de02d38021720c6313e79a",
+      "hash": "sha256:129740ae81f36eb912477310aab1ee9cc9009a81cf4d07c8c2c1fbbe3f584339",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8f623a836e2d4d7786ba7138d6e18d1084c6ad3b9b0169e47c609c165a33b26c",
+      "hash": "sha256:1c312f8bec49aca00d5a376b3e2559fdcf99058bd86409b012da71f869057651",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0b598ad407e55eb486dcc424c4e405b7f8e8b5aa3c9dfcf77bdb1be4fac78ac5",
+      "hash": "sha256:c031b9ba375774e3d53a39d133348a9e47883551f4e0d3fa36e26a7d8436c6de",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a186309d2a81bc7c6eb3e04633e99b156242bc355702845b4045971d28a8d789",
+      "hash": "sha256:821000eebd8f56ac61e71e77b58c9ec029b4fe54da0b1417d1d4bd2061b02410",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33602,
+        "triangles": 33769,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-portals-and-carved-frieze.png",
-      "hash": "sha256:64ed4863b79030dfb7a4c98ffc88bbb29d630aa003649031aa4000581cf1529a",
+      "hash": "sha256:dca86cf330234c7ef05cb20b33fcb11ede5fd56c5d21b4644bc900b9438fd498",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northwest-minaret-tile-and-merlons.png",
-      "hash": "sha256:ab37a0d0f27408b9ef1debd9f00167aedb7f2a6fb8b51b4bac50c3111981a82f",
+      "hash": "sha256:a415801c234249665a9718316584e4bf2a97bd277bdb5f2aecf3a293b4bef1c3",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hall-roof-and-minaret-return.png",
-      "hash": "sha256:6e513cf4da81eb830bca19e7804831c6d906f694f75ed9257777d7175730f7ab",
+      "hash": "sha256:55b370128a7579c7b7432e2a1976128afc469922e95c952400dcd7248d54b233",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mosque-skyline.png",
-      "hash": "sha256:d34cd42c238c3bb20d216f8ab2a305882428b9a85764f6596a22970a6b989147",
+      "hash": "sha256:d8e75d5fc6c13689e3e97bd8832fcb6e84970ecd8e5bfa3426f01c93c103ff23",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mosque-district.png",
-      "hash": "sha256:7b564917998d0116e4d81d3d737fa2a81f42ac6d012e4dab004a9c9e5914bb6c",
+      "hash": "sha256:deb1271711e998fa9a82d06b17d25f33e6edb71d6f9a834797d901d413e9daa5",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mosque-street.png",
-      "hash": "sha256:f23288cb52240fa60cf423bfe4fdefe2043e283e40c451023d0ecdf3dd76e015",
+      "hash": "sha256:385b858ad75ab5dd7deaa678508bc4e64e208555938478d64e68014beb385d00",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:f3ba370a3adf2df16d545f79f24553a043ca0b56df3b496e145f3aa7184d56fe",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:305dc7b28548961709f6d7490fb2247b974eb7f9c8cc0aa91fa355b42049f8df",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42152,
+        "triangles": 42338,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mosque-closeup.png",
-      "hash": "sha256:ecd4c37630891dea3cde010e52bb92e930abe55fe338a64a40da21e2d55801dd",
+      "hash": "sha256:353662b95c8cc75796465569577484b66e90a272d2b672eebbe3283e525bcc69",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a4972eb615881e197ec12a24f78a22fb6bd5fe103c50eaf57495ff20df0d3ff1",
+      "hash": "sha256:da5231b770ecada19cfcda0251aaeb55495b0407486669c3768e471fec7e3db5",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0ef52a7ff4f7b81e6b87fd9491836998a46f891a239b39c3e3f5bcb0e6dc5581",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:194833ae280473652db86c2790f08905764893c8fde9e0b893b4e5e7b39a70a9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:14389337905c812896facd0723eaaf736e8e8b20cca269c0a156c743d2da3d1d",
+      "hash": "sha256:eb50a22f83876a317e7b6ad5d864cfe21af64b67d783e2482a7bc18ca7d2fa35",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:0d0daea5c5117fa96665c13a473c920819bcb04e4802722d1cb0b8234cd6fd14",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:59267e8d22c3a660aa850efe53ad165c02afd3b884036097b174c9180ac3ca78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41358,
+        "triangles": 41488,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0332048590652a312cce0fd133806bd6120bb62ee571cf1fb0ad931740e82dd0",
+      "hash": "sha256:e8e91f83bbaee3f7293d05d4a52e44abb9162d0d31b27e3a9bc870782c61a6fe",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:f3ba370a3adf2df16d545f79f24553a043ca0b56df3b496e145f3aa7184d56fe",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:305dc7b28548961709f6d7490fb2247b974eb7f9c8cc0aa91fa355b42049f8df",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42152,
+        "triangles": 42338,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c4b9fd0c9600fc6b4ca32a9c71b4c687002a5805021f267df9beb86ffe35426f",
+      "hash": "sha256:51fcb870c7539df81611df7859f3f06034df1a233fdf7a05807d9b5285a438d6",
       "state": {
         "assetId": "molen.worldgen.structure.mosque_of_the_three_doors",
-        "runtimeHash": "sha256:a0c74f8495177220875be28c5a0ab2b086e127f1da2f074f90cf2d9ddf2fd027",
-        "lodHash": "sha256:a086f5ecaff12998fce083913957afbd2d967edd8a5c032b85270e011810be90",
+        "runtimeHash": "sha256:024b88f384f06c653456c53e562f0880d91b42d2a9052ad87231035ee360eb38",
+        "lodHash": "sha256:9cef416eb8f21428a5a5295795ae53b4e9adb4fac516a15d6223559241d8c8d3",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42679,
+        "triangles": 42907,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.04,
+        "reviewCenter": [
+          -0.6225,
+          6.334,
+          0.25
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

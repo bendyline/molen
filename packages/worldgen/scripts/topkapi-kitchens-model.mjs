@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildTopkapiKitchens } from './topkapi-kitchens-geometry.mjs';
 
 const source = new URL(
@@ -94,10 +95,13 @@ function build(out, detail) {
   };
   buildTopkapiKitchens(emit, detail, r);
 }
-export const buildTopkapiKitchensSkyline = (o) => build(o, 0),
-  buildTopkapiKitchensDistrict = (o) => build(o, 1),
-  buildTopkapiKitchensStreet = (o) => build(o, 2),
-  buildTopkapiKitchensCloseup = (o) => build(o, 3);
+export const buildTopkapiKitchensSkyline = outward((o) => build(o, 0), {
+    grade: -11,
+    maxTriangles: 1000,
+  }),
+  buildTopkapiKitchensDistrict = outward((o) => build(o, 1), { grade: -11 }),
+  buildTopkapiKitchensStreet = outward((o) => build(o, 2), { grade: -11, maxTriangles: 16000 }),
+  buildTopkapiKitchensCloseup = outward((o) => build(o, 3), { grade: -11 });
 export const topkapiKitchensStudy = {
   id: 'palace_kitchens_topkapi_palace',
   key: 'kitchens',

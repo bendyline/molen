@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/u9/u99/monastery_of_the_holy_trinity_vilnius/models/generate-monastery-of-the-holy-trinity-vilnius.mjs`. Add `--check` to verify exact regeneration. 18182 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u99/monastery_of_the_holy_trinity_vilnius/models/generate-monastery-of-the-holy-trinity-vilnius.mjs`. Add `--check` to verify exact regeneration. 24958 triangles; 5 materials; no embedded photographs.

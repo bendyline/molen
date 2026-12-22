@@ -1,4 +1,5 @@
 /** Brasília browser tiers: open triple colonnade, compression ring and recessed red bowl. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
@@ -420,7 +421,21 @@ function build(destination, d) {
       );
   }
 }
-export const buildBrasiliaSkyline = (o) => build(o, 0);
-export const buildBrasiliaDistrict = (o) => build(o, 1);
-export const buildBrasiliaStreet = (o) => build(o, 2);
-export const buildBrasiliaCloseup = (o) => build(o, 3);
+export const buildBrasiliaSkyline = outward((o) => build(o, 0), { grade: -12, maxTriangles: 1000 });
+export const buildBrasiliaDistrict = outward((o) => build(o, 1), {
+  grade: -12,
+  open: ['acrylic'],
+  maxTriangles: 4000,
+});
+export const buildBrasiliaStreet = outward((o) => build(o, 2), {
+  grade: -12,
+  open: ['acrylic'],
+  maxTriangles: 16000,
+  dropUnseen: true,
+});
+export const buildBrasiliaCloseup = outward((o) => build(o, 3), {
+  grade: -12,
+  open: ['acrylic'],
+  maxTriangles: 64000,
+  dropUnseen: true,
+});

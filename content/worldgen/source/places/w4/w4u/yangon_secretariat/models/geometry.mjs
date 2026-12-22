@@ -7,6 +7,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import plan from '../reference-rights/osm-outline.json' with { type: 'json' };
 import siteGrade from '../site-grade.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'brick_flemish', roughness: 0.89 },
@@ -327,7 +328,7 @@ function complex(out, detail) {
   );
   porticos(out, detail);
 }
-export const buildSkyline = (out) => complex(out, 0);
-export const buildDistrict = (out) => complex(out, 1);
-export const buildStreet = (out) => complex(out, 2);
-export const buildCloseup = (out) => complex(out, 3);
+export const buildSkyline = outward((out) => complex(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => complex(out, 1), { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward((out) => complex(out, 2), { grade: -4 });
+export const buildCloseup = outward((out) => complex(out, 3), { grade: -4 });

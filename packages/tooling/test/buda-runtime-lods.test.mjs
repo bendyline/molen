@@ -130,10 +130,10 @@ it('keeps Lions Court roofless and South Range passage open at every browser tie
     grade = await read(`${source}/site-grade.json`);
   for (const l of asset.runtimeLods.levels) {
     const { triangles } = decode(await readFile(`${runtime}/${l.file}`));
-    expect(nearest(triangles, [50, 90, -10], [0, -1, 0]), `${l.name} open Lions Court`).toBeCloseTo(
-      90 - grade.workingCourtFloor,
-      2,
-    );
+    // The court's paving lies 3 cm over the terrace it is laid on.
+    const court = 90 - nearest(triangles, [50, 90, -10], [0, -1, 0]);
+    expect(court, `${l.name} open Lions Court`).toBeGreaterThan(grade.workingCourtFloor - 0.005);
+    expect(court, `${l.name} open Lions Court`).toBeLessThan(grade.workingCourtFloor + 0.05);
     for (const z of [7.2, 8, 8.8])
       expect(
         nearest(triangles, [112, grade.workingCourtFloor + 1.8, z], [-1, 0, 0]),

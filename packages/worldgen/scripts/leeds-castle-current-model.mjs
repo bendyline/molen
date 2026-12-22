@@ -1,6 +1,7 @@
 /** Graded current derivative; retain the original water-plane reconstruction recipe. */
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildLeedsRuntime, leedsSurfaces } from './leeds-castle-model.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -65,7 +66,9 @@ export function buildLeedsCurrentRuntime(out, level = 'closeup') {
     }
   }
 }
-export const buildLeedsCurrent = (out) => buildLeedsCurrentRuntime(out);
-export const buildLeedsCurrentSkyline = (out) => buildLeedsCurrentRuntime(out, 'skyline');
-export const buildLeedsCurrentDistrict = (out) => buildLeedsCurrentRuntime(out, 'district');
-export const buildLeedsCurrentStreet = (out) => buildLeedsCurrentRuntime(out, 'street');
+export const buildLeedsCurrent = layered((out) => buildLeedsCurrentRuntime(out));
+export const buildLeedsCurrentSkyline = layered((out) => buildLeedsCurrentRuntime(out, 'skyline'));
+export const buildLeedsCurrentDistrict = layered((out) =>
+  buildLeedsCurrentRuntime(out, 'district'),
+);
+export const buildLeedsCurrentStreet = layered((out) => buildLeedsCurrentRuntime(out, 'street'));

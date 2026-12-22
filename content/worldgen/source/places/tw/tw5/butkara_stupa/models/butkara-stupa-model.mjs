@@ -10,6 +10,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   schist: surface('wall', 'stone_drywall', 0.96),
@@ -340,7 +341,7 @@ const ruins = pavilion(
       { name: 'circular-masonry-and-site-remains', position: [-14, 64, 27], lookAt: [1, 1.2, -2] },
     ],
   },
-  draw,
+  outward(draw, { ground: ['pavement'], grade: -2, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = ruins;
 export const model = {

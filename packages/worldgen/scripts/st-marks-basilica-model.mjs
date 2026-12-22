@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u2/u20/st_marks_basilica/',
@@ -840,10 +841,19 @@ function build(out, d) {
   for (const group of rec.domes) domeGroup(face, d, group);
   facade(out, d, holes);
 }
-export const buildStMarksSkyline = (out) => build(out, 0);
-export const buildStMarksDistrict = (out) => build(out, 1);
-export const buildStMarksStreet = (out) => build(out, 2);
-export const buildStMarksCloseup = (out) => build(out, 3);
+export const buildStMarksSkyline = outward((out) => build(out, 0), {
+  grade: -3,
+  maxTriangles: 1000,
+});
+export const buildStMarksDistrict = outward((out) => build(out, 1), {
+  grade: -3,
+  maxTriangles: 4000,
+});
+export const buildStMarksStreet = outward((out) => build(out, 2), {
+  grade: -3,
+  maxTriangles: 16000,
+});
+export const buildStMarksCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const stMarksStudy = {
   id: 'st_marks_basilica',
   key: 'st_mark_s_basilica',
@@ -853,7 +863,7 @@ export const stMarksStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual five-dome Byzantine basilica exterior: mapped domes/drums/crowns/roof ranges, lead-colored roofs, red brick drums, layered marble west facade with five actual narthex arches and closed rear doors, upper glazing/gold mosaic approximations, balcony/pinnacles and four simplified bronze horses.',

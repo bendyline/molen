@@ -22,4 +22,4 @@ Independent512m129square4m16641-sample modern ground/two original Terrarium tile
 
 Row bands and aisle treads represent seats without literal52700 individual chairs. Concrete raker sections and gallery widths bounded from one clear exterior; specific fasteners/glass hardware/speaker/electrical elements/signage omitted. No players, logos/advertisements/cars/trees, later Turner Field/newGSU ballpark or post-demolition parking substituted.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=atlanta_fulton_county_stadium`. Add `--check` to verify exact regeneration. 62200 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=atlanta_fulton_county_stadium`. Add `--check` to verify exact regeneration. 64000 triangles; 6 materials; no embedded photographs.

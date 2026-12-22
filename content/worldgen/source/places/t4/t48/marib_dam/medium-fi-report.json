@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.marib_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.marib_dam",
-    "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1"
+    "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f"
   },
-  "sourceHash": "sha256:a3947b36cc5da526a22c5e2dc8647490a4a277d44184c3678a6c366fa6b984a6",
-  "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:78654102cfbec500126d2a7020bdb61188d283d4a2ff4e1a8da69752a3a0dcf3",
+  "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
-      "bytes": 74272,
-      "gzipBytes": 25079,
-      "triangles": 718,
-      "cpuBytes": 71556,
-      "gpuBytes": 71556,
+      "hash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
+      "bytes": 104524,
+      "gzipBytes": 32808,
+      "triangles": 1000,
+      "cpuBytes": 101796,
+      "gpuBytes": 101796,
       "errorMeters": 7,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
-      "bytes": 169668,
-      "gzipBytes": 52247,
-      "triangles": 1721,
-      "cpuBytes": 166928,
-      "gpuBytes": 166928,
+      "hash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
+      "bytes": 218956,
+      "gzipBytes": 62630,
+      "triangles": 2184,
+      "cpuBytes": 216216,
+      "gpuBytes": 216216,
       "errorMeters": 3,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9bb1d0f9577a0cac49ab6d0d4767e7b7af8aabcc08ea2b7e6102cbac8147dfb0",
-      "bytes": 1075396,
-      "gzipBytes": 260072,
-      "triangles": 10305,
-      "cpuBytes": 1072640,
-      "gpuBytes": 1072640,
+      "hash": "sha256:87582fe610ab5f2d78547f292719356a8e5cad184990616dbba744b379d628c2",
+      "bytes": 1198448,
+      "gzipBytes": 296123,
+      "triangles": 11440,
+      "cpuBytes": 1195692,
+      "gpuBytes": 1195692,
       "errorMeters": 0.8,
       "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
-      "bytes": 2050788,
-      "gzipBytes": 478830,
-      "triangles": 19347,
-      "cpuBytes": 2048024,
-      "gpuBytes": 2048024,
+      "hash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
+      "bytes": 2323076,
+      "gzipBytes": 570019,
+      "triangles": 21821,
+      "cpuBytes": 2320304,
+      "gpuBytes": 2320304,
       "errorMeters": 0,
       "drawCalls": 2
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b482c419b39fb9a330e6282ca5dd229e148cd4a1119691cdc7200c3065a1a230",
+      "hash": "sha256:9ffc0171698c36c121741021ec2dc4f0d3e4de6518049ed0ac9dd2914d9017c5",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -132,8 +139,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -149,17 +164,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5c68b1ad19b803aec17f364a27f91057a1ed6f66b343300679ec2e00bdebf0e0",
+      "hash": "sha256:1f0aca8fd00b5f440d79007c9c59638204708648a82b6573190fa18450d30cd1",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -184,8 +199,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -201,17 +224,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:08bcc09a8d4e3d873ddd83afff8dbfd0742964d8b70bd2faec70af79c69db0a8",
+      "hash": "sha256:d0f5b1bd708ee006c4bdc44fa66656cd15aca94cb2c7371af621149b103ee5b0",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -236,8 +259,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -253,17 +284,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:88068daf44d2d3b139ddcaf776c653f7f9140bd9a2134c6b09aae07428d97ac6",
+      "hash": "sha256:11b8a1c3fa1968381472f710299db7b9d91418d68149b45450ea30b0c346292f",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -288,8 +319,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -305,17 +344,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ebf34be9d1a7b15ca473dcb5ec307300176beaced2afd33ac6cd1bce626bd394",
+      "hash": "sha256:1586d7ee7db9e5aa0d65a2313866a509c844cc5b537acb774647a69a8b2c844d",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -340,8 +379,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -357,17 +404,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d40ec85ee619fdb7961dddd2eab1d9cbc5ef7b1db914909222e802b83bafd92f",
+      "hash": "sha256:42af2180ff625f903793edb186cdafc3b66705e6c50a5f0a05d80a1de5892e5e",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -392,8 +439,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -409,17 +464,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:efc03897566c754b91787ca066afaa454f085dce83a47e629c20c9fca6937a1b",
+      "hash": "sha256:37a788a8dba47aa71be28245d2fd6cfb348ba6560473e0c92c04b3d427d7e200",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -444,8 +499,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -461,17 +524,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2be0cb6c69813a175ffb1da7b249822d0f27ee45fc3ae1b3f5f62b57f27bdb10",
+      "hash": "sha256:e2f6009d04493e1a3bdaaef25ccc0433910a47fa7a97a535138fdbff6118ed8f",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -496,8 +559,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -513,17 +584,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4c1b63b534ddb85931920d527bc957c6326fdc115d1723294c4628292ed9bfce",
+      "hash": "sha256:03801b6af9e9365ab0254228ef236613ea8651049798bff77b7aaedfe41bccc8",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -548,8 +619,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -565,17 +644,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:21f31a8a84bed39d11e84dc86f77757fe22823e522b62b95124acc8e73d74300",
+      "hash": "sha256:dfe88c341a22c8df5ec6b5603161c6ddf266948dac420e84ef943ffe878bff91",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -600,8 +679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -617,17 +704,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e4f622e533ef0dff8683cce33c676800918ba5e4d944753455f4970ddf45dfc1",
+      "hash": "sha256:f7e690e23830eed1c346a20c776700bb7d0b8ae93bf82e4ec604aaa0dd3d6fff",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -652,8 +739,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -669,17 +764,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d6580615864ba1bff7b1f468f891f57436de6bb0c7b86da458f18700828006f3",
+      "hash": "sha256:01c441bfc48bba1c78597edb412923328b3fac775c47fac86fafd3c16070be0d",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -704,8 +799,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -721,17 +824,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7df516cd79c18bcb24a8d8d893176df1462f3c4ae2b1402b0d65642083f10150",
+      "hash": "sha256:bba1ef75b36f37df0cc6baa3f2975120ab48a30410473998c75e8fc120175834",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 33768,
+        "triangles": 33983,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -756,8 +859,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -773,17 +884,17 @@
     },
     {
       "path": "medium-fi/whole-ancient-dam-and-open-central-breach.png",
-      "hash": "sha256:80e3038f9db0feb790c5fbff20d825f5a6d9dcbb0602aaad347e198f964364a3",
+      "hash": "sha256:4d3bee3f81a869975ab9988bfbc1470cefdc6ece0ad13cf400b22a517b1f9831",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -808,8 +919,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -825,17 +944,17 @@
     },
     {
       "path": "medium-fi/northern-three-massifs-open-sluices-and-long-mole.png",
-      "hash": "sha256:fa02bf3e90cc2ce6cd50ad14ce073ee6ac57f16542ba39b8ddb1d477f97710ee",
+      "hash": "sha256:a06f4e2441cbef8bad2e4dadeb5c7aaf155429ab514300226c93b7f5c0bc4725",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -860,8 +979,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -877,17 +1004,17 @@
     },
     {
       "path": "medium-fi/southern-two-massifs-open-channel-and-retaining-mole.png",
-      "hash": "sha256:600682a5d4d890160c0360b04facd4a83d33bb15f71b6e1b6071e1d8b3b8d613",
+      "hash": "sha256:157801348edae93c4e721e3884932a3547736c09de0caca010ab49ebbe4bb424",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -912,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -929,17 +1064,17 @@
     },
     {
       "path": "medium-fi/northern-distribution-basin-and-curved-revetment.png",
-      "hash": "sha256:bc21dbd8ce7d41a5e4411e404152a2133e598c17a4ebf8c08cd6b07bee09afa5",
+      "hash": "sha256:a3fb08e844c888c6f4770e0a98ad461bf6bdaa71ac87ce3d70ff3153b53547dc",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 56096,
+        "triangles": 56129,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -964,8 +1099,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -981,17 +1124,17 @@
     },
     {
       "path": "medium-fi/northern-sluice-skyline.png",
-      "hash": "sha256:1d68aaef168c4230a91251a7fc1d8aa3c0bc75527e8fd10caf1c987e7d2edf39",
+      "hash": "sha256:6adae8c651b040df563cbf306002903eca24a6500ea6cd9cddfa4460b04c7a57",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1016,8 +1159,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1033,17 +1184,17 @@
     },
     {
       "path": "medium-fi/northern-sluice-district.png",
-      "hash": "sha256:8ad604feddcffee89c236c4c5a4ff7e51de00306070c1355f20c51f2ec8ce938",
+      "hash": "sha256:9e1a98dbf00b432f23040ac1df8bb5313a3270a025ebf2205ad6220e951e5733",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1068,8 +1219,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1085,17 +1244,17 @@
     },
     {
       "path": "medium-fi/northern-sluice-street.png",
-      "hash": "sha256:807db1f6a676006029eb5d9f59a7dba1195bddd6ad01487141626b9c20d74d0b",
+      "hash": "sha256:6a182aad92cfa9834fdc04f77432352d6bd6414c26a0da1452e4570a7318ddeb",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9bb1d0f9577a0cac49ab6d0d4767e7b7af8aabcc08ea2b7e6102cbac8147dfb0",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:87582fe610ab5f2d78547f292719356a8e5cad184990616dbba744b379d628c2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 49595,
+        "triangles": 50663,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1120,8 +1279,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1137,17 +1304,17 @@
     },
     {
       "path": "medium-fi/northern-sluice-closeup.png",
-      "hash": "sha256:fa02bf3e90cc2ce6cd50ad14ce073ee6ac57f16542ba39b8ddb1d477f97710ee",
+      "hash": "sha256:a06f4e2441cbef8bad2e4dadeb5c7aaf155429ab514300226c93b7f5c0bc4725",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1172,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1189,17 +1364,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3bca891e88417390f91a03e98f3504e5dcb9a5ba1082ccdce558cd525f28459c",
+      "hash": "sha256:7f26faa2edd0f69762454afd78b8f5e653e903098c2868c5e6a5ccd04f702d09",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:4f8eb1e1574e5050a704b4849ec386bffd6bc3142c8bf94f5347992e4bca4847",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:e3a254675e02b8d409c85ac14a0f596d22367718bcd95096973f0c85f84cc26b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 40008,
+        "triangles": 40223,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1224,8 +1399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1241,17 +1424,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d40ec85ee619fdb7961dddd2eab1d9cbc5ef7b1db914909222e802b83bafd92f",
+      "hash": "sha256:42af2180ff625f903793edb186cdafc3b66705e6c50a5f0a05d80a1de5892e5e",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9f528b8622eb35e082fbe104575709ef99855be694b229b916f6de02c1f07ef7",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:93a4b041301e3e3c1791ed553ee1dc8230c02300fad27ded123675f645004c46",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 41011,
+        "triangles": 41407,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1276,8 +1459,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1293,17 +1484,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a8a0c06d6d1c46ef51f06dae897373d987daafc01a7caa96057652bf276227f1",
+      "hash": "sha256:3e3b2d412e17a63e1e803678cd9d1c7752c90ce3d2c5891d2c194e1c3fcace2d",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:9bb1d0f9577a0cac49ab6d0d4767e7b7af8aabcc08ea2b7e6102cbac8147dfb0",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:87582fe610ab5f2d78547f292719356a8e5cad184990616dbba744b379d628c2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 49595,
+        "triangles": 50663,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1328,8 +1519,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,
@@ -1345,17 +1544,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:67c6ecc62966c86bf67fb20318be4cea9a762e142bdd12ab695ddf228854a88e",
+      "hash": "sha256:3a1e106c2fe0ca92f3381b5bcb52ad446779ae28a2108f5eb61d49eee2acb35e",
       "state": {
         "assetId": "molen.worldgen.structure.marib_dam",
-        "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
-        "lodHash": "sha256:b4a3dd60c33ed4bdac232cb33bf62e2094bdf3b5a2d41ac1c02fa82bed97ddce",
+        "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
+        "lodHash": "sha256:2bc2350a98cf8976c8d0622de7ca98311f527956b91b4d599afc88288021bbb5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 58637,
+        "triangles": 61044,
         "groundY": -26,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/t4/t48/marib_dam/terrain-review.terrain.json",
@@ -1380,8 +1579,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 8,
+        "reviewCenter": [
+          3.8817,
+          -0.3678,
+          -121.113
+        ],
+        "cameraFar": 12000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 208,
           "outlines": 27,

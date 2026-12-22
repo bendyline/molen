@@ -18,4 +18,4 @@ Gangways fixed representative poses without boats, detached pontoons/dock equipm
 
 Independent USGS1m bare-earth terrain retained unchanged; hydroflattened water is not seabed/tide survey. Marine pile embedment and other host terrain compatibility unverified. Footprint replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hoboken_terminal`. Add `--check` to verify exact regeneration. 63889 triangles; 8 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hoboken_terminal`. Add `--check` to verify exact regeneration. 63999 triangles; 8 materials; no embedded photographs.

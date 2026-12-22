@@ -9,6 +9,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -803,7 +804,7 @@ export function buildWikipediaMonumentLevel(out, level) {
   puzzleGlobe(out, tier);
   plaque(out, tier);
 }
-export const buildWikipediaMonumentSkyline = (out) => buildWikipediaMonumentLevel(out, 'skyline');
-export const buildWikipediaMonumentDistrict = (out) => buildWikipediaMonumentLevel(out, 'district');
-export const buildWikipediaMonumentStreet = (out) => buildWikipediaMonumentLevel(out, 'street');
-export const buildWikipediaMonumentCloseup = (out) => buildWikipediaMonumentLevel(out, 'closeup');
+export const buildWikipediaMonumentSkyline = outward((out) => buildWikipediaMonumentLevel(out, 'skyline'));
+export const buildWikipediaMonumentDistrict = outward((out) => buildWikipediaMonumentLevel(out, 'district'), { maxTriangles: 4000 });
+export const buildWikipediaMonumentStreet = outward((out) => buildWikipediaMonumentLevel(out, 'street'));
+export const buildWikipediaMonumentCloseup = outward((out) => buildWikipediaMonumentLevel(out, 'closeup'));

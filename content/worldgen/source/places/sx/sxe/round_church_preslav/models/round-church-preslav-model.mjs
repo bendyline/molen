@@ -16,6 +16,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -511,10 +512,10 @@ function build(out, lod) {
   rotunda(out, lod);
 }
 
-export const churchSkyline = (out) => build(out, 0);
-export const churchDistrict = (out) => build(out, 1);
-export const churchStreet = (out) => build(out, 2);
-export const churchCloseup = (out) => build(out, 3);
+export const churchSkyline = outwardFaces((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const churchDistrict = outwardFaces((out) => build(out, 1), { grade: -5 });
+export const churchStreet = outwardFaces((out) => build(out, 2), { grade: -5 });
+export const churchCloseup = outwardFaces((out) => build(out, 3), { grade: -5 });
 const recipe = 'round-church-preslav-model.mjs',
   camera = [25, 27, 45],
   lookAt = [0, -0.9, -6.9];

@@ -6,6 +6,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.93 },
@@ -734,8 +738,8 @@ function build(out, lod) {
     beam(out, 'metal', [-10.6, 8.75, -26.9], [10.6, 8.75, -26.9], 0.05, 0.05, p.metal);
   }
 }
-export const buildSkyline = (out) => build(out, 0),
-  buildDistrict = (out) => build(out, 1),
-  buildStreet = (out) => build(out, 2),
-  buildCloseup = (out) => build(out, 3),
+export const buildSkyline = layered((out) => build(out, 0), { over: LAYERS }),
+  buildDistrict = layered((out) => build(out, 1), { over: LAYERS }),
+  buildStreet = layered((out) => build(out, 2), { over: LAYERS }),
+  buildCloseup = layered((out) => build(out, 3), { over: LAYERS }),
   buildMaster = buildCloseup;

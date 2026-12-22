@@ -3,6 +3,11 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildFonteStadium } from './fonte-stadium-model.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass', 'panel', 'seat', 'seat2', 'seat3', 'wall'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/7j/7js/arena_fonte_nova/',
@@ -74,10 +79,22 @@ function build(out, detail) {
   };
   buildFonteStadium(emit, detail, r);
 }
-export const buildFonteSkyline = (o) => build(o, 0),
-  buildFonteDistrict = (o) => build(o, 1),
-  buildFonteStreet = (o) => build(o, 2),
-  buildFonteCloseup = (o) => build(o, 3);
+export const buildFonteSkyline = layered(
+    outward((o) => build(o, 0), { grade: -7 }),
+    { over: LAYERS },
+  ),
+  buildFonteDistrict = layered(
+    outward((o) => build(o, 1), { grade: -7 }),
+    { over: LAYERS },
+  ),
+  buildFonteStreet = layered(
+    outward((o) => build(o, 2), { grade: -7 }),
+    { over: LAYERS },
+  ),
+  buildFonteCloseup = layered(
+    outward((o) => build(o, 3), { grade: -7 }),
+    { over: LAYERS },
+  );
 export const fonteStudy = {
   id: 'arena_fonte_nova',
   key: 'arena_fonte_nova',

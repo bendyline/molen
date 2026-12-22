@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 import { treviHumanAnatomy } from './trevi-sculpture-anatomy.mjs';
 
@@ -1049,9 +1050,9 @@ function build(o, _frame, d = 3) {
   westFacade(o, d);
   ruinedNave(o, d);
 }
-export const antiguaSkyline = (o, f) => build(o, f, 0);
-export const antiguaDistrict = (o, f) => build(o, f, 1);
-export const antiguaStreet = (o, f) => build(o, f, 2);
+export const antiguaSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const antiguaDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const antiguaStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const antiguaCathedralModel = {
   id: 'antigua_guatemala_cathedral',
   key: 'antigua_guatemala_cathedral',
@@ -1060,7 +1061,7 @@ export const antiguaCathedralModel = {
   title: 'Antigua Guatemala Cathedral',
   category: 'cathedral',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete native surviving cathedral: cream west Baroque facade/parish with3recessed timber doors/blue radial fanlights, paired engaged columns, lower and upper saint niches, scroll shoulders/raised ornament, urns and central crown; separate lower southern parish wing/roofs. Full eastern roofless ruin extent with battered brick/plaster walls, articulated compound piers/capitals, real open transverse/lateral arches and thin broken vault-edge fragments around the20mapped roof voids. Bounded intrinsic nave floor/entrance steps/iron fence only. Lost bell towers and complete old dome/roof absent. Native perimeters/voids exact, structural sections/elevations/hidden details photo-estimated.',

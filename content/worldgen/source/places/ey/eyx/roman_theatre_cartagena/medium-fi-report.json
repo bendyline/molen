@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-    "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9"
+    "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f"
   },
-  "sourceHash": "sha256:48e9312ec9792d1bedaafb5485f791739370b8dd54c219e727fcd3b493326906",
-  "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:9121ac03ea572e6ab0164bfe0d1d738d9d2ec33691b5a57ccded45ec40295758",
+  "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
-      "bytes": 79180,
-      "gzipBytes": 19863,
-      "triangles": 954,
-      "cpuBytes": 72904,
-      "gpuBytes": 72904,
+      "hash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
+      "bytes": 82708,
+      "gzipBytes": 20898,
+      "triangles": 1000,
+      "cpuBytes": 76416,
+      "gpuBytes": 76416,
       "errorMeters": 1.1,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
-      "bytes": 252920,
-      "gzipBytes": 63900,
-      "triangles": 3204,
-      "cpuBytes": 246600,
-      "gpuBytes": 246600,
+      "hash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
+      "bytes": 302016,
+      "gzipBytes": 72869,
+      "triangles": 3842,
+      "cpuBytes": 295680,
+      "gpuBytes": 295680,
       "errorMeters": 0.55,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0897a2de49e0f3a6bd218f5d708a015b0cb37a1367f111b6d0daac5ce30b90cb",
-      "bytes": 527508,
-      "gzipBytes": 143725,
-      "triangles": 6787,
-      "cpuBytes": 521180,
-      "gpuBytes": 521180,
+      "hash": "sha256:5c81ac9f20f6ea22bc35950612e49b2288a3190ac903794cb2de54f8f8df15aa",
+      "bytes": 618672,
+      "gzipBytes": 165792,
+      "triangles": 7967,
+      "cpuBytes": 612320,
+      "gpuBytes": 612320,
       "errorMeters": 0.29,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
-      "bytes": 1398384,
-      "gzipBytes": 358932,
-      "triangles": 18036,
-      "cpuBytes": 1392012,
-      "gpuBytes": 1392012,
+      "hash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
+      "bytes": 1573672,
+      "gzipBytes": 427556,
+      "triangles": 20308,
+      "cpuBytes": 1567284,
+      "gpuBytes": 1567284,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8a00d30ae2dc39df3855505320dcdb3ced2ba076071d9df28b3727f5bf418cc7",
+      "hash": "sha256:2db35892c8483df5bd1be0ab842e4f18fefdd2a73189135807cacd34deb029da",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:33c8cf669ae300ce2653e08c56660d721192c6160729c0cef7fdc7e1a6026906",
+      "hash": "sha256:0e379a8f29fc105a8f225f73cbcb5731c520b75806a88b57edf466bd5393e763",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:674ca93ab9dd52616bb10ae15a1551671a00985180598283ec5a005c8b66c79e",
+      "hash": "sha256:d8090f132d3ccc26e9424d0d3eaaabccaa016999ff713370ce7a16e0564542a7",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:88fe57c652493fbadce43f615ab2610f71c2021d7be67d26fcf7607236bc1d4f",
+      "hash": "sha256:9513e1cf2dac42bb68264ccda6996f45318ae998abd46913e3b0620c6d24d14b",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:dcf27c64aa558236be391a10c5e72ecb91091d1be1458017d2535eff84d4f93a",
+      "hash": "sha256:476345806a702a49236ed4b7bac496a09d11f36c61f82efbec6df283457038a8",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f812235040dc7db339df847a3b98c7883bed0e1b1363ce752441edf67561218c",
+      "hash": "sha256:27eac7ff19263704f2890a5d208f45f13eece64303013703c8c9b1ffd4688f38",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:537e0dc2f174099a7a44755910cf42a39925601794bcfbcb9dfb2276e9b5f8de",
+      "hash": "sha256:cb17e53b8678e774d190dbb7a399b26aab69a09b1f8fdb4ad7c93b05a1f46a4e",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8f414ab9cc36ee301f01fb0a94f70462bd9a638b6fe3aada87c584385ad85351",
+      "hash": "sha256:0bc028bac4244ab64ea704e365e44895fe885ad6e21b98e7fa6362814314aba6",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:67aa99939d2f486847762910f3033210578d40183e080fff380e8ab23bf23d76",
+      "hash": "sha256:6b5a26875651f2fe36f0a37c16ae8e477d6fd4150ad9aad411507030dd522434",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e3ff2437a398d958ab603017a06c4ae55f7e6c4199addfa6962bc8e4f8ae81db",
+      "hash": "sha256:8467d5f7c401c808c1c5412a9dc96b40e5c6e4ff3bbc6e16272b025c524e797d",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f84a7cf06ada17f2ff22dccd01ec418c8b5af67c9874513ccfa2b5146216d49f",
+      "hash": "sha256:902352707b0c3a5cbc96528156eba871f2567a9f090a98f7f8f2f801226664ab",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2ffc94968bc2ffe8d428701599dfab08d9478ef1ecff3c6c28e9d895ab7ff0aa",
+      "hash": "sha256:57046f49a76fb31223ae137dfaec6301c01d67ba7e6214da53726a2bb4290f7d",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0759edee0e3a13e8d8c7acdd75bda48aab48ed8f7d4843ca133c8e92eaeadcd0",
+      "hash": "sha256:b347475a27a2045930c906edc62f4cef87a2d40934ab18a96e208643e6516914",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33724,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cavea-from-stage.png",
-      "hash": "sha256:220ed41933597a4dc8e0754243408955a89214b58a4d6c1a493a32ed5805cf1f",
+      "hash": "sha256:4445b207edcc7ac9632a099b6c5eff4515542a3587f2f172e64d7833fe5f4147",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stage-columns-and-orchestra.png",
-      "hash": "sha256:6020e357e9d28b268f1416b7ec08cd279220de56ac4d76ee04ee2401c11b3890",
+      "hash": "sha256:d13178fb152b7f03f52d3498081e9ee756ff5c9a7ff6cc34a5e2b009b26410bb",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seat-rows-and-radial-stairs.png",
-      "hash": "sha256:74b4723f81813f9b60354591a3631aca7900a7a699eb12183b2d6d41fe6d1e84",
+      "hash": "sha256:eb9d6ffa542f51c4152854bf4604701c0a8cbddb62b2236123ba2f0c7a98475e",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cartagena-theatre-skyline.png",
-      "hash": "sha256:02ac209f0dd97d869a1e78357834d0013a940161c2063ad401f99d48411204ad",
+      "hash": "sha256:d09a4f844745114850a78d71dbb04bd6ca6f5a58337db16ebbf05ca3b47dadb0",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cartagena-theatre-district.png",
-      "hash": "sha256:5364a9041c6024c169d70563a75b708f23fe47183574995656046e303832aa88",
+      "hash": "sha256:293adeedc3d9a1128c0360ca768895fff189ffdb333a1f85c05adaa39e6b033e",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cartagena-theatre-street.png",
-      "hash": "sha256:b1d1d77a901cc99f058dd0efb81e94aa279aa33d9b9be71fb7f1dc618f08923f",
+      "hash": "sha256:91f883146281f1e835219f1bb7752c6225234e273ee23f53dd9fe585ccf3467b",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:0897a2de49e0f3a6bd218f5d708a015b0cb37a1367f111b6d0daac5ce30b90cb",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:5c81ac9f20f6ea22bc35950612e49b2288a3190ac903794cb2de54f8f8df15aa",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45797,
+        "triangles": 46977,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cartagena-theatre-closeup.png",
-      "hash": "sha256:a993d39f9760ea6c42014ebaa6d2b7b84dad41b36f98937a0d45e1bf7ed74bb0",
+      "hash": "sha256:f83d28508809ceae6e3d82e045942492aa0cc42ee2ba3a0bdae48e468cdc4727",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d9cab987e6d5816496dda5baa7e37ea0123765e1173629280287632abec6c0c0",
+      "hash": "sha256:2f96c4de888544b24dcdbc25346d248301dcd811fbb20c998c926de116cb54d1",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:dc4a68ebc736978efe632747f3d80c691a741412b55b105a1aea72cb841e0e4a",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:71f2836343011e3ac9a645626406b2b082e8cb74287c8f0ba40e858961a4dffe",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39964,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f812235040dc7db339df847a3b98c7883bed0e1b1363ce752441edf67561218c",
+      "hash": "sha256:27eac7ff19263704f2890a5d208f45f13eece64303013703c8c9b1ffd4688f38",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:4c770b417c5dbd7c3ec361b8a0404c49c36dfdada012924c426b8230870497ef",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:62d1d5d999890e4923e11e9dc05e5cdee5c5d60eab7104f02bacc515d2bd55e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42214,
+        "triangles": 42852,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1b7317a24c0d8518c35692fdedc90f27350e7565f6cd767759eb9fdda68f4f29",
+      "hash": "sha256:43a87a7d4c462aa9ffb2d799b52d059f7a6ae22bf01af6684a7f6aa633d6911f",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:0897a2de49e0f3a6bd218f5d708a015b0cb37a1367f111b6d0daac5ce30b90cb",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:5c81ac9f20f6ea22bc35950612e49b2288a3190ac903794cb2de54f8f8df15aa",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 45797,
+        "triangles": 46977,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c714c75c677f7e5cc3dd3880ab2baa1548ead89dc345b048f5c08c3559b129bc",
+      "hash": "sha256:4b4048cd1fb38cfd1127676abe10685cb92007f882ed7b493339ab7ad9acc5de",
       "state": {
         "assetId": "molen.worldgen.structure.roman_theatre_cartagena",
-        "runtimeHash": "sha256:51faf54f68472ca38d10b2e00cd9fc355c431d978906f6b0b83c3d66bb0dc1b9",
-        "lodHash": "sha256:50000ae753738f3c5c9285852fc03ba1d2fb41d60f45bd40a3c7a7f9919ab821",
+        "runtimeHash": "sha256:25e843bc096ec45f2c865a20d1ca4ff3e86c6f981d62d4a2f36e5afc90c3c65f",
+        "lodHash": "sha256:0ac84c6c1b34daee05148874af7ee677d90a7658904bb699bdb38307ff3f72d0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 57046,
+        "triangles": 59318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
+        "reviewCenter": [
+          -0.024,
+          6.2,
+          16.2725
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

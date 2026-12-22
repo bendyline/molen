@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, beamPath, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = new URL(
     '../../../content/worldgen/source/places/ey/eyc/sintra_national_palace/',
@@ -1617,9 +1618,9 @@ function build(o, d) {
   details(o, d);
 }
 export const sintraClose = (o) => build(o, 3),
-  sintraStreet = (o) => build(o, 2),
-  sintraDistrict = (o) => build(o, 1),
-  sintraSkyline = (o) => build(o, 0);
+  sintraStreet = outward((o) => build(o, 2), { grade: -9, maxTriangles: 16000 }),
+  sintraDistrict = outward((o) => build(o, 1), { grade: -9, maxTriangles: 4000 }),
+  sintraSkyline = outward((o) => build(o, 0), { grade: -9 });
 const surfaces = {
   stone: { slot: 'wall', graph: 'plaster_lime', roughness: 0.96, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
@@ -1650,7 +1651,7 @@ export const sintraNationalPalaceModel = {
     { name: 'loggia-openings', position: [63, 15, 38], lookAt: [50, 12, 21] },
   ],
   mediumFiContext: { scale: 2.1, cameraYaw: 0, groundY: -8 },
-  build: sintraClose,
+  build: outward(sintraClose, { grade: -9 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

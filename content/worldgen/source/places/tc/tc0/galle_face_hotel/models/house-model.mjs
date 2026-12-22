@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const F = P.baseFloorY,
@@ -286,40 +287,46 @@ const distanceTo = (p, a, b) => {
     t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz)));
   return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz);
 };
-export const roofHeight = (part, p) =>
-  part.eave +
-  Math.min(
-    part.roofRise,
-    ...part.outline.map(
-      (a, i) => distanceTo(p, a, part.outline[(i + 1) % part.outline.length]) * part.roofSlope,
-    ),
-  );
 const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+/** The outline drawn in by `depth` from every side, corner for corner. */
+function drawnIn(ring, depth) {
+  const E = edges(ring);
+  return E.map((e, i) => {
+    const before = E[(i + E.length - 1) % E.length],
+      // Along the bisector of the two walls' inward normals, for the same distance from both.
+      n = [-e.n[0] - before.n[0], -e.n[2] - before.n[2]],
+      reach = depth / (1 + e.n[0] * before.n[0] + e.n[2] * before.n[2]);
+    return [e.a[0] + n[0] * reach, e.a[1] + n[1] * reach];
+  });
+}
+/** Whether every corner of the top is still that far from all the walls, its own and the others. */
+const fits = (ring, top, depth) =>
+  top.every((q) => ring.every((a, i) => distanceTo(q, a, ring[(i + 1) % ring.length]) > depth - 0.01));
 function roof(o, part, lod) {
-  const depth = [1, 1, 2, 3][lod],
-    emit = (t, n) => {
-      if (n) {
-        const [a, b, c] = t,
-          ab = midpoint(a, b),
-          bc = midpoint(b, c),
-          ca = midpoint(c, a);
-        for (const s of [
-          [a, ab, ca],
-          [ab, b, bc],
-          [ca, bc, c],
-          [ab, bc, ca],
-        ])
-          emit(s, n - 1);
-        return;
-      }
-      let p = t.map((q) => [q[0], roofHeight(part, q), q[1]]);
-      if (normalFor(...p)[1] < 0) p = p.reverse();
-      triangle(o, 'roof', p);
-      if (lod > 0) triangle(o, 'roof', p.map((q) => [q[0], q[1] - 0.14, q[2]]).reverse());
-      if (roofEvidence.length < 1000 && lod === 3)
-        roofEvidence.push({ part: part.id, triangle: p });
-    };
-  for (const t of capTriangles(part.outline)) emit(t, depth);
+  const emit = (t) => {
+    let p = t;
+    if (normalFor(...p)[1] < 0) p = p.toReversed();
+    triangle(o, 'roof', p);
+    if (lod > 0) triangle(o, 'roof', p.map((q) => [q[0], q[1] - 0.14, q[2]]).reverse());
+    if (roofEvidence.length < 1000 && lod === 3) roofEvidence.push({ part: part.id, triangle: p });
+  };
+  // One slope up from each wall, meeting its neighbours in straight hips and valleys, to a flat
+  // top. Where a wing is too narrow to reach the full height, the whole roof stops at its ridge.
+  const walls = part.outline.filter((q, i, ring) => {
+    const a = ring[(i + ring.length - 1) % ring.length];
+    return distanceTo(q, a, ring[(i + 1) % ring.length]) > 0.06;
+  });
+  let depth = part.roofRise / part.roofSlope;
+  while (!fits(walls, drawnIn(walls, depth), depth)) depth -= 0.05;
+  const top = drawnIn(walls, depth),
+    low = walls.map(([x, z]) => [x, part.eave, z]),
+    high = top.map(([x, z]) => [x, part.eave + depth * part.roofSlope, z]);
+  for (let i = 0; i < low.length; i++) {
+    const j = (i + 1) % low.length;
+    emit([low[i], low[j], high[j]]);
+    emit([low[i], high[j], high[i]]);
+  }
+  for (const t of capTriangles(top)) emit(t.map(([x, z]) => [x, high[0][1], z]));
   for (const E of edges(part.outline))
     wall(o, E, 0, E.L, part.eave - 0.14, part.eave, 0, false, 'roof');
 }
@@ -512,10 +519,10 @@ export function buildHouse(out, _frame, lod = 3) {
     propertyParcelExcluded: true,
   });
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0), { grade: -2, maxTriangles: 1000 }),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1), { grade: -2 }),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2), { grade: -2 }),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3), { grade: -2 });
 const root = 'content/worldgen/source/places/tc/tc0/galle_face_hotel',
   camera = toWorld([-168, 112, -195]),
   look = toWorld([0, 7, -4]);
@@ -528,7 +535,7 @@ export const houseModel = {
   category: 'hotel',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

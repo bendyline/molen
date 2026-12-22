@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.state_library_of_queensland",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.state_library_of_queensland",
-    "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592"
+    "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660"
   },
-  "sourceHash": "sha256:7bf0227fdaec23b4dd3f666f16c6d1d92b2edba6466791ce38ff454ab184c58e",
-  "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:92906f0adefd7097d88b429260401fffcadfeb80f1e6e67420e48bf1e5e96478",
+  "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+      "hash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
       "bytes": 168100,
-      "gzipBytes": 40788,
+      "gzipBytes": 40775,
       "triangles": 2076,
       "cpuBytes": 161788,
       "gpuBytes": 161788,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3ad16bcaee30098d49584e106763f916db9824964b8308506016d12376af44d0",
+      "hash": "sha256:b47f14ca1a367cd188a5112bb5ee960e6cd1e204a4c40f12bbe8a991769bc250",
       "bytes": 205544,
-      "gzipBytes": 50099,
+      "gzipBytes": 50091,
       "triangles": 2556,
       "cpuBytes": 199228,
       "gpuBytes": 199228,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+      "hash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
       "bytes": 236240,
-      "gzipBytes": 57473,
+      "gzipBytes": 57463,
       "triangles": 2950,
       "cpuBytes": 229924,
       "gpuBytes": 229924,
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:eea36a969fad95c673df7cdb1e5e9196026e63c64c84c44b41b276da8e221f59",
+      "hash": "sha256:fadb289a18e82d90d16a56a70dd0dae50214325fc295ddad5804417175d77fad",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -150,16 +157,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5b65c8d91fc289a6906fff3e22ed1c2eb193aef1471bdaac24f9fa59141b1f86",
+      "hash": "sha256:9b4468811095464701404172f64da4d7dfba63f0b1fa0fd7afee4ea922b772a8",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -201,16 +208,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:15a446d0002617644de7fae7397509ece586c6c24820f7c1ec7086c391a0e599",
+      "hash": "sha256:21ebaca891877eb69c8e6b267d4e08562cb5725cfdcaeae2b9b7541ad785723a",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -252,16 +259,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:94185e1007c1b65918c19a21fa629e298232ee6b268ff00295eb5223804d5e37",
+      "hash": "sha256:044d344a997fc813d1c6b7188885edd44eeba11593b0555ca6e8124f724adf93",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -303,16 +310,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5f887b7367eb8c1a158e463c59c53f3fa20b2cff6e472f53654009f99f9b5ca2",
+      "hash": "sha256:6072c75cb259d62cde636e6bbfe3fcd1ec4d99daa377db682abc033f3c1587eb",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -354,16 +361,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fe838584704c3f450686c41b62c750851da476198d7e4c8e2f56d9daf5dc61ff",
+      "hash": "sha256:5bd71909c2e8e82b1bf79dff752dde4c45e7d3829b8dd6f632a3693bbbb5ff14",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -405,16 +412,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0cec5f77e8dde6584a6cae57328a1857b1ef528ae6b39a6d429ba707c153817f",
+      "hash": "sha256:aa74cba7d2c6272199317bb1fa3199b47129417dfb173de793461150cc6697b8",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -456,16 +463,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cf192146cf47c13ba952c3b3799e557e09de0c5a0dbf3bf69aada4bd8dd4b53f",
+      "hash": "sha256:805daaebc4c88b8aa3db7a9e923c328d0a70a5c4a5257901e05b11f1c1e94303",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -507,15 +514,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dde3ad2aa955d4931925203be30d19b44e2f408e13d6f15e641abf8e5d1fd1f1",
+      "hash": "sha256:f32d2d03c532b3462a9d0b66497b493683c9148fa6b9fcb62ffffe6ff7782d7f",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "skyline",
@@ -558,15 +565,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:18825f6d2984b8b92efb07a73b3fc229d2e964e23159f3c6121bddbc3d38e3d4",
+      "hash": "sha256:c86dbd85600bd2b8751c825796952c0aebe1f9d5e2ca72235f556568bbf77da4",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "skyline",
@@ -609,15 +616,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6f3c91eaf5db3685ae60e8f21c49ad0ab6c70fb037c79b83eb772e0e7f33d656",
+      "hash": "sha256:0fee2a1262833d0c2219d17721c9fb33e5f5f2cd148603dbe5f107bc09f7cc22",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "skyline",
@@ -660,15 +667,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:904a161e0d8203c2eadedac59cef176e870ad3e9056b44ad7875e7ec28654585",
+      "hash": "sha256:3f5f556dea6cac312a6bbec03cfc0ff6b2430a0fda58438f81a78f12cd90ebf0",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "skyline",
@@ -711,15 +718,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:14b26233556860e7a46df810106dda03faa101419008a06a1e58ca97b215fc4f",
+      "hash": "sha256:be0baf687ceb97a0ae0943f811e4d58265cb28ccd5053ad97120bee644dc64a6",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "skyline",
@@ -762,16 +769,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/brisbane-river-reading-room-and-decks.png",
-      "hash": "sha256:3fb7a5e4bc7f7c262ba0e78509abd1c03f30c55f09a8dbeb55c96b18e350a0c3",
+      "hash": "sha256:f9214302e0004ba0c9a14710a58e745d6111b79f8ace95c727788dcda0f3ed55",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -813,16 +820,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/stanley-place-exterior-blades.png",
-      "hash": "sha256:2f32d00bc29d5aebe3e58acac5b5c0601fb6147fda919eeff4273ac19a79cd9c",
+      "hash": "sha256:f0bbdec1ce4fff4a8dabf74131c0620ab9ce7734d30dd6f5450324a31c4a9ca9",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -864,16 +871,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/knowledge-walk-entrance-and-bridges.png",
-      "hash": "sha256:c6f480d5d65a5baebfec96f4a66defb1e1108ddbd1f76f5967a396204af7662f",
+      "hash": "sha256:da4375dfdad0756616feb673ccab6de0561b542ac257aa2ca7450940d65fd1ea",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -915,16 +922,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/the-edge-riverside-annex.png",
-      "hash": "sha256:dfbcf7594107997363cac7efc5b7be1130baf1d8a43a92499dbd118139dd4a36",
+      "hash": "sha256:588ca9887ebc60a8fb94212b5bbffcfe2b9e670dde3e485edd760d75c7afa6c2",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -966,16 +973,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/library-terraces-and-roof.png",
-      "hash": "sha256:0f5d574793304545875c2881351aeedeafe794d121c33434235ac3fe0bb9e718",
+      "hash": "sha256:f0ed29f402f36c6a2e27a78d8131b677e6bb48866f7c4d0070b9070cd43787e8",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1017,15 +1024,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-library-of-queensland-skyline.png",
-      "hash": "sha256:38c47c634a64be7bfa7feefdcfabd5d20684a2108195080a1b66c2eaffb5e6d8",
+      "hash": "sha256:9363ded9ded76f2e9185b55362a788f8f119317b1d064464cf12094b692e7eae",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "street",
@@ -1068,16 +1075,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-library-of-queensland-district.png",
-      "hash": "sha256:cfeda419e63f63c545d506a34517766cfd52c106c530e03f5827ee3f79e99eb3",
+      "hash": "sha256:98e3289855083aa22fc2d966bbd01ec9d3e9a6a7df195b85fae223818f042238",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1119,16 +1126,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-library-of-queensland-street.png",
-      "hash": "sha256:37550a4d6495cbdde3c5256b68d34d08ea2d6fa3d6d21e71611d257ccfab7a95",
+      "hash": "sha256:288da97fb6429a27e52449bfb1cf09c8c1992465406517a294c6267619de38b3",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:3ad16bcaee30098d49584e106763f916db9824964b8308506016d12376af44d0",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:b47f14ca1a367cd188a5112bb5ee960e6cd1e204a4c40f12bbe8a991769bc250",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1170,16 +1177,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/state-library-of-queensland-closeup.png",
-      "hash": "sha256:93cc092c2aa37ca4de6ee2d1e822cda2ec7ba60b70a7d594f5435da7d9b1e7f2",
+      "hash": "sha256:8184e3cac989475f449da0546811b9567c956374abff605ebb049b46d47c9a7f",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1221,15 +1228,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9ceac3337a5df897828724c61c9d76adb76422bca18403753865f5d50fa549d1",
+      "hash": "sha256:629a64f7da9b3abf11c2060eb1aaae5e4cb90920e745cde95915b58f095561b0",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
         "lodHash": "sha256:ded372a1e073c95036beb54ba2d80262c376bd553414b8c7855c03ee9d91057e",
         "level": "skyline",
         "distance": "block",
@@ -1272,16 +1279,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fe838584704c3f450686c41b62c750851da476198d7e4c8e2f56d9daf5dc61ff",
+      "hash": "sha256:5bd71909c2e8e82b1bf79dff752dde4c45e7d3829b8dd6f632a3693bbbb5ff14",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:c563d2dd533a4751ac6704dc1730d4a775c642bcf49ec6b226e350afe3c02539",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:2506c7d7771232d92d33579d5d5fb7373cd8337c5e17269fd5067398d304cd24",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1323,16 +1330,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7d7e6432a006a985211fc54f12a9674fbd2c068ad329ddbc06918bd5751124f5",
+      "hash": "sha256:680e2a4451441f5741ac738eb8a695da6525ba911729cd8efcacf0d0b5513503",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:3ad16bcaee30098d49584e106763f916db9824964b8308506016d12376af44d0",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:b47f14ca1a367cd188a5112bb5ee960e6cd1e204a4c40f12bbe8a991769bc250",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1374,16 +1381,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:067245bcb9e2b5df84094ba593a4570c6c1e2a912796e4af1cbb99db05e2b4a4",
+      "hash": "sha256:12e825a83df7ccbc76e7a2bfb0af9b7d7df01dd2053c574981773d51c8f569a2",
       "state": {
         "assetId": "molen.worldgen.structure.state_library_of_queensland",
-        "runtimeHash": "sha256:b011cc3c1f91a46ac335014516cc1ed58ab07408ebc733e8ec1094aacbf92592",
-        "lodHash": "sha256:26a4be379cc22832efcb9f702c04016d7373b24b3b90ae78e3b924e9e10fb82d",
+        "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+        "lodHash": "sha256:ed37336c60663553b25c68e73585c3167a13fda35b7564e3dd70029ea207d8be",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1425,7 +1432,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 1.1,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

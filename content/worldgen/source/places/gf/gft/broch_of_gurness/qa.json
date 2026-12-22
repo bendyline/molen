@@ -1,69 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.broch_of_gurness",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:0e8437f47973091e20e26821a922d581e12825ff0db719599eac80f27f66ccf1",
-  "sourceHash": "sha256:e83c040e8fd62e1fdc6bf80c90ffb6d9f3b4714bce0143aec6a9566540db6d74",
-  "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
-  "captureReportHash": "sha256:4d27164e1f19d2606cae9cac31d706d9426a40260f47eb3b01733278e30b4e05",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:1f8e3991583f98b98b9d97d832d5d0af86a290b4918ef6a0bfbfd814f6a6dd20",
+  "sourceHash": "sha256:d99c7dcfa2557443f3a19684139d39e91e8795a5f5558ebd715da07c8227f636",
+  "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
+  "captureReportHash": "sha256:99721125ede3008d83413d6c53577350348b4fab0bfb2199db3edeaaa6361ce0",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/irregular-hollow-broch-east-entrance-and-ground-contact.png",
-      "shots/roofless-courtyard-upright-slabs-and-exposed-gallery.png",
-      "shots/low-settlement-enclosure-and-supported-stone-walls.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "Inspected 47 current views during one continuous construction and correction pass. The specific thick irregular annulus, roofless courtyard, open east passage and supported lintel, exposed intramural pocket, upright interior flagstones/shelves/low hearth/covered opening and low settlement/enclosure fragments remain distinct. Ordinary2017/2023 views and a Commons plan image guided the result; no tall intact ancient tower or complete house roofs are reconstructed. During construction replaced rounded fieldstone with existing coursed sandstone, seated cap stones inward, lowered a broken wall section and added a narrow supported gravel passage approach. No missing front faces, sealed courtyard roof or floating visible village wall was observed in the current accepted views."
+    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 2.23% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected 47 current views during one continuous construction and correction pass. The specific thick irregular annulus, roofless courtyard, open east passage and supported lintel, exposed intramural pocket, upright interior flagstones/shelves/low hearth/covered opening and low settlement/enclosure fragments remain distinct. Ordinary2017/2023 views and a Commons plan image guided the result; no tall intact ancient tower or complete house roofs are reconstructed. During construction replaced rounded fieldstone with existing coursed sandstone, seated cap stones inward, lowered a broken wall section and added a narrow supported gravel passage approach. No missing front faces, sealed courtyard roof or floating visible village wall was observed in the current accepted views.",
+    "captureReportHash": "sha256:99721125ede3008d83413d6c53577350348b4fab0bfb2199db3edeaaa6361ce0"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/irregular-hollow-broch-east-entrance-and-ground-contact.png",
-      "shots/shared/roofless-courtyard-upright-slabs-and-exposed-gallery.png",
-      "shots/shared/low-settlement-enclosure-and-supported-stone-walls.png"
+      "shots/shared/placement.png"
     ],
-    "notes": "Four existing shared256-square graphs: stone_sandstone, stone_sandstone_raw, gravel and metal_painted; at most four material draws. Coursed sandstone approximates the real thin layered dry-stone masonry; its regular joints are an explicit shared-library compromise. Continuous raw stone covers modeled slabs without a second block-joint pattern, gravel covers only the bounded courtyard/approach, and painted metal supplies the small covered opening. Shared renders exercise metric surfaces, tinting and graph reuse; each graph is read once and model eviction disposes geometry. Zero embedded images or copied picture pixels. All canonical material refs, six GLB hashes, separate LOD position/normal streams and matching counted CPU/GPU bytes pass.",
-    "captureReportHash": "sha256:dfee663c4d41dcb53d783717fe813e6bf013073b33122ab911ba76d7ba35ae0d"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Four existing shared256-square graphs: stone_sandstone, stone_sandstone_raw, gravel and metal_painted; at most four material draws. Coursed sandstone approximates the real thin layered dry-stone masonry; its regular joints are an explicit shared-library compromise. Continuous raw stone covers modeled slabs without a second block-joint pattern, gravel covers only the bounded courtyard/approach, and painted metal supplies the small covered opening. Shared renders exercise metric surfaces, tinting and graph reuse; each graph is read once and model eviction disposes geometry. Zero embedded images or copied picture pixels. All canonical material refs, six GLB hashes, separate LOD position/normal streams and matching counted CPU/GPU bytes pass.",
+    "captureReportHash": "sha256:0b5d03a088044e86f25f6df7927877bdfa1ead2cce16ea1a2a51449f2b8fcaa5"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/irregular-hollow-broch-east-entrance-and-ground-contact.png",
-      "medium-fi/roofless-courtyard-upright-slabs-and-exposed-gallery.png",
-      "medium-fi/low-settlement-enclosure-and-supported-stone-walls.png",
-      "medium-fi/gurness-skyline.png",
-      "medium-fi/gurness-district.png",
-      "medium-fi/gurness-street.png",
-      "medium-fi/gurness-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "Inspected 24 medium-fi views covering three distances, noon/late afternoon, economy/high, neutral silhouette, four matched levels and transitions. Skyline keeps the hollow low broch, entrance and main surrounding ruin rhythm; nearer levels add exposed gallery, more village walls and upright/slab details. Terrain checks found a coarse skyline wall crossing a rise; lower levels now subdivide long walls to retain supported ground contact. Levels992/2700/4548/6396 triangles, skyline plus district363152 bytes, below phone3MB/laptop6MB initial targets. Physical laptop and phone timings remain pending.",
-    "captureReportHash": "sha256:aa180788baf48e4fef2bb124049e23ec34cc9b1634a1d4d21a190abf650fad31"
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected 24 medium-fi views covering three distances, noon/late afternoon, economy/high, neutral silhouette, four matched levels and transitions. Skyline keeps the hollow low broch, entrance and main surrounding ruin rhythm; nearer levels add exposed gallery, more village walls and upright/slab details. Terrain checks found a coarse skyline wall crossing a rise; lower levels now subdivide long walls to retain supported ground contact. Levels992/2700/4548/6396 triangles, skyline plus district363152 bytes, below phone3MB/laptop6MB initial targets. Physical laptop and phone timings remain pending.",
+    "captureReportHash": "sha256:c824dc4c1971c955b9e3b7690bc62cf098e2330248fb23466ef2189316f9ebba"
   },
   "geographicReview": {
     "status": "passed",
@@ -83,12 +53,12 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/gf/gft/broch_of_gurness/models/source.glb\",\"hash\":\"sha256:e83c040e8fd62e1fdc6bf80c90ffb6d9f3b4714bce0143aec6a9566540db6d74\",\"bytes\":770468,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/gf/gft/broch_of_gurness/models/source.glb\",\"hash\":\"sha256:d99c7dcfa2557443f3a19684139d39e91e8795a5f5558ebd715da07c8227f636\",\"bytes\":770468,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.glb\",\"hash\":\"sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923\",\"bytes\":770044,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.glb\",\"hash\":\"sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11\",\"bytes\":770044,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
@@ -98,17 +68,17 @@
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.district.glb\",\"hash\":\"sha256:0794bd49fb87ffb6d652637378a1b5f6e8c4d5deab9de9f5c49088997ec5951c\",\"bytes\":259684,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.district.glb\",\"hash\":\"sha256:1c49fa26c439bb7ca14ce42001bf9cae42228dfd2868ecf6f876c4f551eb8271\",\"bytes\":259684,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.street.glb\",\"hash\":\"sha256:691616d5c52e2a6ce165ca102740ecb4db0f366376544bc6454c14eaae84e73a\",\"bytes\":423780,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.street.glb\",\"hash\":\"sha256:68194260d65d6f43f64269ec79e5390665068dc0e5e8dbf5bb3f8259b4064ff5\",\"bytes\":423780,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.closeup.glb\",\"hash\":\"sha256:57bec1d8cdb233b78bbc2a69a27e5b3222651d1b1c7b9abc17236ca0d6f5b707\",\"bytes\":592476,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/gf/gft/broch_of_gurness/model.closeup.glb\",\"hash\":\"sha256:6e52a233bb526e0bd58f1b5a3bf2279e0d90ddea964ad052be8678ecf05e8bf5\",\"bytes\":592476,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "roofless-broch-east-passage-inward-walls-gallery-and-supported-ruins",

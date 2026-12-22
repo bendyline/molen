@@ -3,6 +3,7 @@ import { normalize, normalFor } from '../../../../../../../../packages/worldgen/
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import controls from '../model-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   aluminum: { graph: 'metal_stainless', slot: 'wall', metallic: .76, roughness: .6 },
@@ -312,7 +313,7 @@ function build(out, step, tolerance, detail) {
   if (step<=13) passageSoffit(out,ring,heightAt);
 }
 
-export const buildSkyline = out => build(out,18,1.45,false);
-export const buildDistrict = out => build(out,13,.72,false);
-export const buildStreet = out => build(out,6,.12,true);
-export const buildMaster = out => build(out,4.2,0,true);
+export const buildSkyline = outward(out => build(out,18,1.45,false), { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward(out => build(out,13,.72,false), { grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward(out => build(out,6,.12,true), { grade: -5 });
+export const buildMaster = outward(out => build(out,4.2,0,true), { grade: -5, maxTriangles: 16000 });

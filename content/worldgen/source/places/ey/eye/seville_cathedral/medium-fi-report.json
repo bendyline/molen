@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.seville_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.seville_cathedral",
-    "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa"
+    "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818"
   },
-  "sourceHash": "sha256:72e718d90bf5bf5b9bd024fb4c8b3b091c171f18a45d4f643475a588c3e2b1bf",
-  "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:29e93bc3252d2ca3db1de82761745ef2afa418a9332dd832eeabcb8bae01baf3",
+  "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+      "hash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
       "bytes": 254572,
-      "gzipBytes": 77337,
+      "gzipBytes": 77367,
       "triangles": 3416,
       "cpuBytes": 244852,
       "gpuBytes": 244852,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0152ded1ed117d57943e9fc6feaaff206bc222039b5780cbfd376416b2cb0874",
+      "hash": "sha256:dfef8f6116498f088809a39ba3e14db959a999c20923fedf50952cd74939c8e4",
       "bytes": 1059280,
-      "gzipBytes": 258558,
+      "gzipBytes": 258579,
       "triangles": 14037,
       "cpuBytes": 1049496,
       "gpuBytes": 1049496,
@@ -71,12 +78,12 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
-      "bytes": 2402324,
-      "gzipBytes": 605699,
-      "triangles": 31882,
-      "cpuBytes": 2392516,
-      "gpuBytes": 2392516,
+      "hash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
+      "bytes": 2490620,
+      "gzipBytes": 633340,
+      "triangles": 33014,
+      "cpuBytes": 2480812,
+      "gpuBytes": 2480812,
       "errorMeters": 0.14,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4dfeb80f6e1b0fd8601c429e1121c263a011464a92499f1f541b34f33e23c943",
+      "hash": "sha256:b43d0428341dea964175b4c352546aa2273228f8d5e92b836bea53de85441dd6",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -158,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ba552a7fa36022daf078d8a42d0409aab97633e04567a6bafdfeab340abdfc2e",
+      "hash": "sha256:9810e6c34a0ba2026c650beb6db3707300f1c1e7e7dd58a154b93f5e60fa56ef",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -212,17 +219,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1a52eb37d81626264a86a2ef3b3054234af342db0e73e4beae8d54afa241ce23",
+      "hash": "sha256:6cd4d722dcec7cb8f9d83b0d2b86c54cb23b52d308fa56438be139a599a85855",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -266,17 +273,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c34bdaddf46b1bdd6ae0da74657b4c893928d3e10d59ed2d3116df43820ce098",
+      "hash": "sha256:44f6f927c3f586e0d7f52474f6aea9f6c98fa1e5930c2fdc1b5966527b78ba3c",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -320,11 +327,11 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fdc8e76aa30062d31eddf525c99169ff7500c1a1b7d0de2332ac65785d746a94",
+      "hash": "sha256:e4c0770e2991bafcb283a257d728a658f7530879d5af9cb23596b8b00386cc0e",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -374,11 +381,11 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:16b270514207ea0ee6f3345c54e42e9763eed491f5a9143e2a474b42202afb9c",
+      "hash": "sha256:9a79442e8a6a304ad2d6ce2b7309c52d67f2dce3d510ea0daca1681e70a64fe8",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -428,11 +435,11 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5f2086a6188f76430e1be216d2cc53eeced8d642c6ce7c007c73de7b2a1c0749",
+      "hash": "sha256:358e4714ff4a59ee9db444aab28c80f41028be6120afd1673f0e14de961729bd",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -482,11 +489,11 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b62bfaf60fce40dfdc7c08fe8bfda5d5e3f2d83105dba02aa485aa11f78cbb4f",
+      "hash": "sha256:e87ccdf6301007be0393b3b802217f6a53586d28d343af6dc180b0c4429a192a",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -536,10 +543,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ee502f167bae4e0bd4028f516fd3dbef58136243d11dce81953d7810a58aa36b",
+      "hash": "sha256:0b3e86597d26215cfcb16d88f78ae4dbc2be2cb7774deb0325d1814fda2d3d2d",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "skyline",
@@ -590,10 +597,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bcf955beeb2498970a141e0cb122aa7d2d7165e677c5c332d1ca5ab82973532c",
+      "hash": "sha256:b105228dee733991a3e2d0231e87b318ab7c03867864e04175d43fb78453c0ee",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "skyline",
@@ -644,10 +651,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:033e6584b08bca1b653dd79dc34ea8eea80ca93931c1ca3e23eeee5a31bb38c2",
+      "hash": "sha256:cc0c6b6add9c60541d0199dc9ce31aa6cf678cdf8f34224cf37d81c0d4f3aedd",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "skyline",
@@ -698,10 +705,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:70ef9a666e385372bed272f80edbedf5c000a3c1929b8dd1b16ec40da8a11ba4",
+      "hash": "sha256:5831212e8001b1f0f6921595c11094921ebbbb3a69e541c20b79f9430de7ccc4",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "skyline",
@@ -752,10 +759,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ec3e38f481878a1ea2e8435f019c617ffb8d5309bcb568cbe7509cb8eb26a3a2",
+      "hash": "sha256:6977be867936b49a457cad8b99fc0a3cf3def957fa34559e04c8d608d7a7bf11",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "skyline",
@@ -806,17 +813,17 @@
     },
     {
       "path": "medium-fi/giralda-from-orange-court.png",
-      "hash": "sha256:44902b858b95b86e3ffc104d883ac31dc9a6adc4aa3aaee6bed63ba91c280b33",
+      "hash": "sha256:d64e6fc2b6a9b0762c41d42fa362ce8c30ba35696011698cd45cacb2f853768e",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -860,17 +867,17 @@
     },
     {
       "path": "medium-fi/giralda-bells-and-weather-vane.png",
-      "hash": "sha256:ef7cd03ba99076753bd4db0f704e957d6739343b9d25b0c41249c5a8e43b39e6",
+      "hash": "sha256:670eec3446e92b9876028eee35df592208905ee98864e081da8eedf7b22fd7a4",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -914,17 +921,17 @@
     },
     {
       "path": "medium-fi/west-portals-and-pinnacles.png",
-      "hash": "sha256:2ecde709d6f21c24e412cfb1ebf365ce993b3ae34bcd42f86e3788a951d3d399",
+      "hash": "sha256:f3f7c917733e2c43659be2952709098ca81d1b51f4700bd1b2e609c7d328e213",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -968,17 +975,17 @@
     },
     {
       "path": "medium-fi/roof-terraces-and-chapels.png",
-      "hash": "sha256:9ffdf649cef42507ec0fcaff183bafc4386329049551a435bcafc7d22efddd60",
+      "hash": "sha256:a70aaaae703f3beae6179e8b855f0aafac558dffe65b2aabaf452ffe6d751e62",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",
@@ -1022,10 +1029,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:074b3fe5d702dc18e2804f881eaa458c49910eefa059ea82c66d36c3c7ef753b",
+      "hash": "sha256:ea4e71c0ebd941762988996bede7f1691c1607c49dfae07d4713cca3d550e3d9",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
         "lodHash": "sha256:a7418e1db12049e8fd98bcd8183b8ad6fcc41a8c29195fecb7376f9c53dad3a5",
         "level": "skyline",
         "distance": "block",
@@ -1076,11 +1083,11 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:16b270514207ea0ee6f3345c54e42e9763eed491f5a9143e2a474b42202afb9c",
+      "hash": "sha256:9a79442e8a6a304ad2d6ce2b7309c52d67f2dce3d510ea0daca1681e70a64fe8",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:ef97a3837554e8903aa0a4a24794870239f56d3cee6f11d2ba07eda7f3da67b7",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:6dfc2007fd1dd42797a375d4694134108f4f1fc10d0a7f790acc091f02dd75df",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1130,11 +1137,11 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9a80f0d0913321534827feed6dd695b178213e3818f2f11a0ebe07a5dfb16ccc",
+      "hash": "sha256:b5b2aeacd2dd74583d8e5fd0b262628b07c49c7f17619d779eb85dedec006eb6",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:0152ded1ed117d57943e9fc6feaaff206bc222039b5780cbfd376416b2cb0874",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:dfef8f6116498f088809a39ba3e14db959a999c20923fedf50952cd74939c8e4",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1184,17 +1191,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ddc1cc687cea99f8ca70ed974d837800f3627c82637126de6d080b4b5dca9009",
+      "hash": "sha256:8fae2f7fc50464d77ad0b23a0d278c7c2edf37e0ae9b8eabf0c40d876b3e28ff",
       "state": {
         "assetId": "molen.worldgen.structure.seville_cathedral",
-        "runtimeHash": "sha256:ae2afdee0b925020dc2467487ab099c7d511762af01b5007165b6e1d0d97dafa",
-        "lodHash": "sha256:46c14253e7694d69486aea58eb3e622582b14e88ac663ebc179191e0efea6521",
+        "runtimeHash": "sha256:25f25041d63f9b3202654ca2e7c814ad94f7c59f6cd3c33154c12301f30c9818",
+        "lodHash": "sha256:3291f22fec632dbae63dac6da363755ac0e148bccba6bdf60387f22e936f1d05",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 46316,
+        "triangles": 47448,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ey/eye/seville_cathedral/terrain-review.terrain.json",

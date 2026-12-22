@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildVesta, vestaCandidateId } from './vesta-ruin-model.mjs';
 
 const source = new URL(
@@ -62,10 +63,10 @@ function build(out, d) {
     r,
   );
 }
-export const buildVestaSkyline = (o) => build(o, 0),
-  buildVestaDistrict = (o) => build(o, 1),
-  buildVestaStreet = (o) => build(o, 2),
-  buildVestaCloseup = (o) => build(o, 3);
+export const buildVestaSkyline = outward((o) => build(o, 0)),
+  buildVestaDistrict = outward((o) => build(o, 1)),
+  buildVestaStreet = outward((o) => build(o, 2)),
+  buildVestaCloseup = outward((o) => build(o, 3));
 export const vestaStudy = {
   id: 'temple_of_vesta_rome',
   key: 'temple_of_vesta',
@@ -75,7 +76,7 @@ export const vestaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

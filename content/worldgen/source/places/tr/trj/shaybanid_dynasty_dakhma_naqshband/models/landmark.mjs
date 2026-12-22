@@ -10,6 +10,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   core: surface('foundation', 'stone_ashlar', 0.99),
@@ -442,16 +443,16 @@ function build(out, lod) {
       tint(C.warm, C.grout, 0.38),
     );
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { ground: ['floor'], maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+}, { ground: ['floor'], maxTriangles: 4000 });
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+}, { ground: ['floor'] });
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
+}, { ground: ['floor'] });
 export const buildMaster = buildCloseup;

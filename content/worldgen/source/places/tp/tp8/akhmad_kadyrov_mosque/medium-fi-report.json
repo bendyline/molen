@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
-  "sourceHash": "sha256:a685e941e6fadc475b875a7814c96c1772002d652d412a0fe7c4f604c6df8db5",
-  "runtimeHash": "sha256:f17f1e44bc2243b486834be45c0dc18f86736b2cf75115adafc0616157e3af57",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+    "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd"
+  },
+  "sourceHash": "sha256:de64c50ff9593657f9037937bdc1b63eef821a6ead88f9ac5890b0f03374d94e",
+  "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 10478,
+  "neighborTriangles": 12354,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f9e0f47bbe9bf2d658314efa66a90865ccece01a5117271e3d11371a6a574b98",
-      "bytes": 105328,
-      "gzipBytes": 18267,
-      "triangles": 989,
-      "cpuBytes": 103892,
-      "gpuBytes": 103892,
+      "hash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
+      "bytes": 105824,
+      "gzipBytes": 18914,
+      "triangles": 1000,
+      "cpuBytes": 104388,
+      "gpuBytes": 104388,
       "errorMeters": 1.1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:994937cdbd456851b870e2f4003e90cb5ee54f504c90760256e514f1a46a1b77",
-      "bytes": 358768,
-      "gzipBytes": 101712,
-      "triangles": 3996,
-      "cpuBytes": 351360,
-      "gpuBytes": 351360,
+      "hash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
+      "bytes": 371144,
+      "gzipBytes": 106609,
+      "triangles": 4000,
+      "cpuBytes": 363736,
+      "gpuBytes": 363736,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8fcffa44ee26502bd32967e0fc7564539ec789d0201361e321345c50350f9941",
-      "bytes": 1502056,
-      "gzipBytes": 397115,
-      "triangles": 15731,
-      "cpuBytes": 1493384,
-      "gpuBytes": 1493384,
+      "hash": "sha256:36149a74298ee5ded2b775ac0fd5aa5240d1ed1c27e7acf70773e3f196c7e7f3",
+      "bytes": 1525380,
+      "gzipBytes": 406051,
+      "triangles": 16000,
+      "cpuBytes": 1516708,
+      "gpuBytes": 1516708,
       "errorMeters": 0.14,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e0b018bcbf33940c4a1c69dcf8bdeb12b17f105634232a29403c6844fb9aa0bf",
-      "bytes": 2274220,
-      "gzipBytes": 645041,
-      "triangles": 23881,
-      "cpuBytes": 2265524,
-      "gpuBytes": 2265524,
+      "hash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
+      "bytes": 2546884,
+      "gzipBytes": 716317,
+      "triangles": 26934,
+      "cpuBytes": 2538188,
+      "gpuBytes": 2538188,
       "errorMeters": 0.07,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:00567ebc4f115d6d94518be2a40c5a494a77d50f75366bbfaceab6351286d4fa",
+      "hash": "sha256:84461f80ec6aa3187891be2b9f0b6e201595c828d9b2a283151fc14526caed6b",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -115,8 +132,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -126,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:aa8e4b2100ffe68517439ba189780f6ff931190e53091a5836bd75edfe0a1805",
+      "hash": "sha256:29811029aec5a7a59ae64a720651d2a734817b0b5e5b992a79521be63784b5c2",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -157,8 +196,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -168,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a29dd26d4cf63beedba9328adba06cf9554e3f1a05e8c11e63d2cc6209a10913",
+      "hash": "sha256:fb48c9a3f606d1739922933af32c42380d35229e2ef7fb0c253c0e381c6e5a0b",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -199,8 +260,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -210,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e2e29fcf6c08b031797c1d065c7435c0c4d313316ab2483f41d7c807b679f7af",
+      "hash": "sha256:5d2a8bceb86b649cbd896d2c88e8a0f60ea787680cca3dde677d5d9712b76b4f",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -241,8 +324,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -252,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:abbb9ab1dd9a196de072a01facff897c1aaf6aba90cc64dbd68a328afa627809",
+      "hash": "sha256:903c10f223646119d6e83bf8cacd53f9f8e472fdb2fb9a4232a4579426e60596",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -283,8 +388,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -294,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:75ef909d4fdcdf226c14aa922d81dc5bdfcb49163272410c9ff48c1504f150b0",
+      "hash": "sha256:9ec3972fd72da29b58404bb931fb29e0439646058c8a1d927dc55816b637033d",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -325,8 +452,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -336,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:daf9703b086c09de60149e6eb5b923a54bb2314ac4c483829140b94201b4ca8c",
+      "hash": "sha256:9b3881dbd22e0fa2487892c42b77ba3e328df9bbdc300ad7961c474bbe39c250",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -367,8 +516,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -378,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d9b15c0d9d6d261fd096434be81ba60c9291d1eac1cd9f56fd5ed2697794aaee",
+      "hash": "sha256:b9be9e1e1e3320989c58a4e15ecd02fc8fa5bc218df2f0cc3931f9267d51c3bb",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -409,8 +580,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -420,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6e6c34d02032881f9227bbccf6446ee9bd73b4be56444e2d6c739e916cf8bee1",
+      "hash": "sha256:e2c433fe547f6b3517e7e5a1b8ac2b99f064c6a54c0aef83ba602a30cc511594",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -451,8 +644,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -462,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5d2c1a00d73e32e6a9c526a343e81ee1339c0ff9fe3858b9360dbb77d7812070",
+      "hash": "sha256:d39edc3c30ad6375d4b453e1fb0f90282200f633a964b500e97763b57fe4615b",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -493,8 +708,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -504,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:875ec8f4a349c372d9e1352c0170cf11b99e575c5d8ae24cb0a4754e39918f89",
+      "hash": "sha256:dc94c16d9a16cc57eab1575f2bac35372ee7d1b19a853b6a6246d0f062a7ef72",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -535,8 +772,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -546,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cac6581697c796da2d860b8e3f010d37bdcdb9733432d7c059304e5d823e24fe",
+      "hash": "sha256:39265640e6744ab5185dfaeb525297c9888e785f0f524584f2b209f55bb94311",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -577,8 +836,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -588,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:00869f6d5437b8e842bbc34e46e62bc2104072601bf88e1a0dfbb68c9e4cb6cf",
+      "hash": "sha256:0b69d502d983b5c5c8764240de65facf8a0ab48bf1cf51fd7796456725c49c25",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21791,
+        "triangles": 21188,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -619,8 +900,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -630,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/stepped-central-domes.png",
-      "hash": "sha256:a216b25116863b39e07fa6076b1422e30b58d2a1062eb837316205270917397f",
+      "hash": "sha256:1ba69fecd6e002acb0179299b355f1a443a2970ad5823dcbb88e9f8150f9a311",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -661,8 +964,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -672,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/four-triple-balcony-minarets.png",
-      "hash": "sha256:ff1dc88051d7a9756ab3903feb834b80ff639631835442afcf8a7b2e9cd19ecc",
+      "hash": "sha256:1503954a425fcb2addb6e52685843016bea941b5e24bafa3a348b2d8d5372a81",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -703,8 +1028,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -714,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/courtyard-arcades-and-roof-caps.png",
-      "hash": "sha256:43a1666f8dee19673745a889ca7d7c02c3803a77d9c05cd9f5c764b2623ca286",
+      "hash": "sha256:977442ad4f674b5552bba0a0719fd35ad3a75cbb2f9768733752d896074efa13",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54767,
+        "triangles": 59082,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -745,8 +1092,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -756,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/through-gate-and-turrets.png",
-      "hash": "sha256:0bb742c02d2330afb629da5fe5f46bdf95cf8939938bf608ab5932e07f85682c",
+      "hash": "sha256:28f7161549285988e482d84a22d8c8872509ccff4c2c902d4b970a22240226de",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -787,8 +1156,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -798,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/side-porch-and-pink-arches.png",
-      "hash": "sha256:c355b10ff6b63ae5cd76b334e3a89a7808da86aaa7c5f832460fbef5a3ea60b9",
+      "hash": "sha256:283015bb758f09e2f1d11c7fb2e0fd7e15603ed9eda6d8352cb68e752728cfaa",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -829,8 +1220,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -840,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-up-compound-and-court.png",
-      "hash": "sha256:9ee857e11bc0d4ceb812d551ddf3438519d2f36ad77c6fc771737dcc2df64137",
+      "hash": "sha256:171fee840e08886bfd25424ae1e39186facc8caac560ac90e11d69551bf4f2a3",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -871,8 +1284,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -882,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kadyrov-skyline.png",
-      "hash": "sha256:e98817a8fdaeb40ba2e2af235092bd56b4b701d2ae9f99d335e462b66445ecbc",
+      "hash": "sha256:b3f33c6426cb9a27f5c752fc2923d1d611b1ff2ad682ad4bacdb3cda46076c60",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -913,8 +1348,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -924,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kadyrov-district.png",
-      "hash": "sha256:687466b94b2a236a45a880c404e42d1f9aa5adde00f2967481de3ecd9a86e185",
+      "hash": "sha256:82704a0fb41132f14413c723de58640318128a7d756a5a1557766ea2b0f62704",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -955,8 +1412,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -966,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kadyrov-street.png",
-      "hash": "sha256:cd83b2a973b52d4036bd7280cd56a8e4697193485ff9caf4c8f7633b451fd39e",
+      "hash": "sha256:a264cc2fcca9fe5386df943834d98412ef87e6e7a0103e1757a4ce9a503d89af",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:36149a74298ee5ded2b775ac0fd5aa5240d1ed1c27e7acf70773e3f196c7e7f3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47011,
+        "triangles": 48542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -997,8 +1476,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1008,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kadyrov-closeup.png",
-      "hash": "sha256:5636307351d58fe2a5f22f96060f6ae0aeeead089a50c308e413d1e34120e0e2",
+      "hash": "sha256:c43a70ad19d56c85a03b5f5a7f17a00895d6d5950a79c74969cdad7da1a9c1e1",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -1039,8 +1540,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1050,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:656b8d8020a349d6977431224141a3d106aa077adf8901ef858d91f93b7fa4b6",
+      "hash": "sha256:7da51695dc64ee3cbaa87510149f625584eb3c5cc8d1749e148a42c5fa35a067",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:80633cfc1fe3cc4095809c09dfaba9a1c296369654dfb6f3b78ef98f47a360da",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 32269,
+        "triangles": 33542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -1081,8 +1604,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1092,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:75ef909d4fdcdf226c14aa922d81dc5bdfcb49163272410c9ff48c1504f150b0",
+      "hash": "sha256:9ec3972fd72da29b58404bb931fb29e0439646058c8a1d927dc55816b637033d",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:11a26c79a2364bb1a9154a4bfcd2eb19278eb1c28ddaf2e4f43b94a97013da82",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35276,
+        "triangles": 36542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -1123,8 +1668,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1134,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4285f2b840c00a03d2e23136160ad6b33f4c313145a1cacf9ede1cdac350a3b5",
+      "hash": "sha256:bf28778060d3d5223f2ea1829d3a384c90ea8d2d676486caaf481366dd6471c1",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:36149a74298ee5ded2b775ac0fd5aa5240d1ed1c27e7acf70773e3f196c7e7f3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 47011,
+        "triangles": 48542,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -1165,8 +1732,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1176,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f195a6c8ec0be10084ea06887f5264f7f9725288f5981bcffd70485de16c4c41",
+      "hash": "sha256:499dec86a1f66e304ca71040d98f22d79c10d750133fbc093a3d29448812a40f",
       "state": {
+        "assetId": "molen.worldgen.structure.akhmad_kadyrov_mosque",
+        "runtimeHash": "sha256:5962388ecd896712c476ba23439780dcf11af89e0764138cf54216a4e96485dd",
+        "lodHash": "sha256:bc21898deb4d4831f894aabd0b1f52a86c5f62684dcb7ff81f8ba8d8744d75e8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 55161,
+        "triangles": 59476,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tp/tp8/akhmad_kadyrov_mosque/terrain-review.terrain.json",
@@ -1207,8 +1796,8 @@
         ],
         "graphReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_barrel": 1,
+          "molen.worldgen.material.window_casement": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
@@ -1218,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.regional.mediterranean.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          0.1051,
+          28.9587,
+          -0.0203
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 45,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 9,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

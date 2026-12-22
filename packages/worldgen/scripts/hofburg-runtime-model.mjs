@@ -1,7 +1,9 @@
 /** Hofburg Palace: individually mapped wings, open courts and authored imperial facades. */
+
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -187,6 +189,15 @@ function clean(r, tolerance = 0.15) {
   const p = kept.map((i) => original[i]);
   return area(p) < 0 ? p.reverse() : p;
 }
+/** The Neue Burg wing, the terrace before its middle, and the line of the front between the two. */
+const ALTAN = {
+  wing: 293340869,
+  id: 682997388,
+  front: [
+    [-109.169, -79.373],
+    [-95.01, -64.943],
+  ],
+};
 const feature = (id) => map.features.find((f) => f.id === `way/${id}`);
 function rings(id, o) {
   const tol =
@@ -195,6 +206,11 @@ function rings(id, o) {
   if (plan) {
     if (plan.parts.length !== 1) throw Error(`Split Hofburg wing ${id}`);
     return plan.parts[0].rings.map((r) => (area(r) < 0 ? r.toReversed() : r));
+  }
+  if (id === ALTAN.wing) {
+    // From afar too the Altan stays a terrace of its own, as in the other levels' plans.
+    const [outer, ...courts] = roofPlans.levels.district[id].parts[0].rings;
+    return [clean(outer, 5), ...courts.filter((r) => Math.abs(area(r)) > 300).map((r) => clean(r))];
   }
   const outer = clean(feature(id).points, tol);
   const relation = map.buildingRelations.find((r) => r.outer.includes(`way/${id}`));
@@ -375,6 +391,13 @@ function roof(o, _rs, y, rise, slot = 'tile', color = redRoof, id) {
         }
       }
 }
+/** Small light wells keep upright sides up to the roof's flat middle, which the roof plans cut open. */
+function lightWells(o, rs, y, rise, color, slot) {
+  for (const r of rs.slice(1)) {
+    if (Math.abs(area(r)) >= 60) continue;
+    edges(o, r.toReversed(), (f, len) => rect(f, len / 2, y, len, rise, color, slot, 0));
+  }
+}
 function archWindow(o, x, y, w, h, slot = 'glass', color = glass) {
   if (o.detail === 'district') {
     rect(o, x, y, w, h, color, slot);
@@ -438,8 +461,18 @@ function cornice(o, rs, y) {
 function balustrade(o, rs, y) {
   if (!near(o)) return;
   allEdges(o, rs, (f, len) => {
-    if (len < 2) return;
-    line(f, [0, y + 1.2, 0.1], [len, y + 1.2, 0.1], 0.24);
+    if (len < (master(o) ? 2 : 0.2)) return;
+    if (master(o)) line(f, [0, y + 1.2, 0.1], [len, y + 1.2, 0.1], 0.24);
+    else {
+      // Without its balusters the balustrade is drawn as the closed parapet it makes from afar.
+      const p = (x, h, z) => [x, y + h, z];
+      for (const q of [
+        [p(0, 0, 0.1), p(len, 0, 0.1), p(len, 1.3, 0.1), p(0, 1.3, 0.1)],
+        [p(len, 0, -0.16), p(0, 0, -0.16), p(0, 1.3, -0.16), p(len, 1.3, -0.16)],
+        [p(0, 1.3, 0.1), p(len, 1.3, 0.1), p(len, 1.3, -0.16), p(0, 1.3, -0.16)],
+      ])
+        face(f, 'carved', q, trim);
+    }
     if (master(o))
       for (let x = 0.5; x < len; x += 1.4) {
         column(f, x, 0, y, y + 1.1, 0.13, 'carved', trim, 6);
@@ -509,7 +542,9 @@ function facade(o, rs, eaves, style) {
         }
     }
   });
-  for (const y of o.detail === 'street' ? [eaves] : [eaves, imperial ? 11 : 7.1]) cornice(o, rs, y);
+  // The string course runs between two rows of windows, and clear of the passage's 9 m arch.
+  const course = { neue: 11, michaeler: 15.55 }[style] ?? (imperial ? 14.2 : 7.1);
+  for (const y of o.detail === 'street' ? [eaves] : [eaves, course]) cornice(o, rs, y);
   if (imperial) balustrade(o, rs, eaves + 0.15);
 }
 const wings = [
@@ -549,7 +584,10 @@ function palaceWings(out) {
     );
     if (o.detail === 'skyline')
       prism(o, rs, eaves, eaves + rise * 0.45, roofSlot, roofSlot === 'tile' ? redRoof : copper);
-    else roof(o, rs, eaves, rise, roofSlot, roofSlot === 'tile' ? redRoof : copper, id);
+    else {
+      roof(o, rs, eaves, rise, roofSlot, roofSlot === 'tile' ? redRoof : copper, id);
+      lightWells(o, rs, eaves, rise, roofSlot === 'tile' ? cream : stone, wall);
+    }
     facade(o, rs, eaves, style);
   }
 }
@@ -783,14 +821,23 @@ function palmHouse(o) {
       }
     }
 }
+/** The Altan: the open terrace before the middle of the curved front, level with the loggia's columns. */
+function altan(o) {
+  const [wall, along] = ALTAN.front,
+    length = Math.hypot(along[0] - wall[0], along[1] - wall[1]),
+    n = [(along[1] - wall[1]) / length, (wall[0] - along[0]) / length],
+    // Its inner edge runs on into the palace, so nothing of it shows on the front's own plane.
+    ring = rings(ALTAN.id, o)[0].map((p) => {
+      const out = (p[0] - wall[0]) * n[0] + (p[1] - wall[1]) * n[1];
+      return out < 1 ? [p[0] - n[0] * 1.5, p[1] - n[1] * 1.5] : p;
+    });
+  prism(o, [ring], -10, 12, 'limestone', stone);
+  facade(o, [ring], 12, 'neue');
+}
 function neuePavilions(o) {
-  for (const [id, eaves, rise] of [
-    [1041903648, 38.5, 3.5],
-    [1105055547, 31.5, 4],
-    [1105055548, 31.5, 3.5],
-    [1105055549, 32, 3],
-  ]) {
-    if (o.detail === 'skyline' && id !== 1041903648) continue;
+  // The map also has the wings' own roofs as parts (1105055547 to 1105055549). Laid over the wings'
+  // roofs they ran through them, so the wings carry the roofs alone and only the middle stands higher.
+  for (const [id, eaves, rise] of [[1041903648, 38.5, 3.5]]) {
     const rs = rings(id, o);
     prism(o, rs, 30, eaves, 'limestone', stone);
     if (o.detail === 'skyline') prism(o, rs, eaves, eaves + rise * 0.5, 'copper', copper);
@@ -814,9 +861,7 @@ function neuePavilions(o) {
         }
       }
     });
-  const rs = rings(682997388, o);
-  prism(o, rs, 3.7, 4.45, 'carved', trim);
-  if (near(o)) balustrade(o, rs, 4.45);
+  altan(frame(o, 0, 0.8, 0));
 }
 function michaelerColumns(o) {
   if (!fine(o)) return;
@@ -893,23 +938,35 @@ const means = {
   gold: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
 };
 export const buildHofburgReviewedMaster = (o) => buildHofburgRuntime(o, 'closeup');
-export const buildHofburgReviewedCloseup = (o) => buildHofburgRuntime(o, 'closeup');
-export const buildHofburgReviewedStreet = (o) => buildHofburgRuntime(o, 'street');
-export const buildHofburgReviewedDistrict = (o) => buildHofburgRuntime(o, 'district');
-export function buildHofburgReviewedSkyline(out) {
-  const o = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-      k,
-      (s, r, p, n, u, c) =>
-        out[k](
-          s,
-          r,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  buildHofburgRuntime(o, 'skyline');
-}
+export const buildHofburgReviewedCloseup = outward((o) => buildHofburgRuntime(o, 'closeup'), {
+  grade: -10,
+  maxTriangles: 64000,
+});
+export const buildHofburgReviewedStreet = outward((o) => buildHofburgRuntime(o, 'street'), {
+  grade: -10,
+  maxTriangles: 16000,
+});
+export const buildHofburgReviewedDistrict = outward((o) => buildHofburgRuntime(o, 'district'), {
+  grade: -10,
+  maxTriangles: 4000,
+});
+export const buildHofburgReviewedSkyline = outward(
+  function buildHofburgReviewedSkyline(out) {
+    const o = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+        k,
+        (s, r, p, n, u, c) =>
+          out[k](
+            s,
+            r,
+            p,
+            n,
+            u,
+            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    buildHofburgRuntime(o, 'skyline');
+  },
+  { grade: -10, maxTriangles: 1000 },
+);

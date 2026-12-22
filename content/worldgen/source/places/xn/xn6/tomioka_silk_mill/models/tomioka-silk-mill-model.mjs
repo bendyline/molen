@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const A = p.parameters.architecturalSections;
@@ -526,10 +527,10 @@ export function buildTomiokaHall(o, _frame, detail = 3) {
     }
   }
 }
-export const tomiokaSkyline = (o) => buildTomiokaHall(o, null, 0);
-export const tomiokaDistrict = (o) => buildTomiokaHall(o, null, 1);
-export const tomiokaStreet = (o) => buildTomiokaHall(o, null, 2);
-export const tomiokaCloseup = (o) => buildTomiokaHall(o, null, 3);
+export const tomiokaSkyline = layered((o) => buildTomiokaHall(o, null, 0));
+export const tomiokaDistrict = layered((o) => buildTomiokaHall(o, null, 1));
+export const tomiokaStreet = layered((o) => buildTomiokaHall(o, null, 2));
+export const tomiokaCloseup = layered((o) => buildTomiokaHall(o, null, 3));
 export const tomiokaModel = {
   id: 'tomioka_silk_mill',
   key: 'tomioka_silk_mill',
@@ -553,7 +554,7 @@ export const tomiokaModel = {
       closeup: { export: 'tomiokaCloseup', errorMeters: 0, surfaces },
     },
   },
-  build: buildTomiokaHall,
+  build: layered(buildTomiokaHall),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

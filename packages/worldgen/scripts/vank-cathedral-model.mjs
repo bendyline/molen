@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/tj/tju/vank_cathedral/',
@@ -1055,10 +1056,10 @@ function build(out, d) {
   pavilion(stable, face, d);
   ranges(stable, face, d);
 }
-export const buildVankSkyline = (o) => build(o, 0),
-  buildVankDistrict = (o) => build(o, 1),
-  buildVankStreet = (o) => build(o, 2),
-  buildVankCloseup = (o) => build(o, 3);
+export const buildVankSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+  buildVankDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+  buildVankStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+  buildVankCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, p, look, fov = 48) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -1074,7 +1075,7 @@ export const vankStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

@@ -1,14 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.broch_of_gurness",
-  "inputHash": "sha256:0e8437f47973091e20e26821a922d581e12825ff0db719599eac80f27f66ccf1",
-  "sourceHash": "sha256:e83c040e8fd62e1fdc6bf80c90ffb6d9f3b4714bce0143aec6a9566540db6d74",
-  "runtimeHash": "sha256:db4ef9ddb3edda465ef97e46aeb7111b7218e24ec6d0324646063020a139a923",
+  "inputHash": "sha256:1f8e3991583f98b98b9d97d832d5d0af86a290b4918ef6a0bfbfd814f6a6dd20",
+  "sourceHash": "sha256:d99c7dcfa2557443f3a19684139d39e91e8795a5f5558ebd715da07c8227f636",
+  "runtimeHash": "sha256:9c32c0e82f2543b3f1c5cab0d571b2b7dbe1c358c32803f08423cba5453b7f11",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:234ddaaa0a95caf1760d1ded9b9ad5a37ec10c1a98812dbf048fcd89bc2d3eb1",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:fde7d5cec81a98f929a40bef98d4e2c2d1af3d16917137dc71f103a4d6cd0d4b",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_sandstone": {
@@ -31,34 +33,36 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:61a29d97132b544decd8cebd5cef86b43f81e1053ebea6ee1ded9005e658f169",
+      "hash": "sha256:03883b80f303a3e0253bbf442d1329234b7ceca4e2d941aefcceab9a9facd785",
       "camera": {
         "name": "angle-0",
-        "angle": 0.6,
-        "position": [
-          74.94935329870295,
-          36.6064488248825,
-          88.33074530358974
-        ],
-        "lookAt": [
-          7.533629417419434,
-          0.7878235578536987,
-          -10.210545063018799
-        ]
+        "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -72,16 +76,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -97,34 +118,36 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:f79dedfb3d226c35c1d210bce155d0d34aefb978a63821cce71c0303f1cfdf73",
+      "hash": "sha256:9e83cc53555d228318daefef5c406be2485d81c77688f3a66a5ea7fb15226137",
       "camera": {
         "name": "angle-1",
-        "angle": 2.1707963267948966,
-        "position": [
-          106.07491978402797,
-          36.6064488248825,
-          -77.62626894430231
-        ],
-        "lookAt": [
-          7.533629417419434,
-          0.7878235578536987,
-          -10.210545063018799
-        ]
+        "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -138,16 +161,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -163,34 +203,36 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:27445936dfdda2cd96dc472a419dc6562545d0fa349e01efa21193accb0bbf3a",
+      "hash": "sha256:8ea4317491fedf7ae4b514575e9897f25e07e7fce501967e300a511f9f4452ca",
       "camera": {
         "name": "angle-2",
-        "angle": 3.741592653589793,
-        "position": [
-          -59.88209446386408,
-          36.6064488248825,
-          -108.75183542962733
-        ],
-        "lookAt": [
-          7.533629417419434,
-          0.7878235578536987,
-          -10.210545063018799
-        ]
+        "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -204,16 +246,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -229,34 +288,36 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:92e0ed21d9ee48b57cdbc55f2ae8dcbe543b4fb99626d642d128090e2a034658",
+      "hash": "sha256:002edae86214915b6cfae3e082bd9a8c80e04234ded4e1120f5d6dca799ed2fd",
       "camera": {
         "name": "angle-3",
-        "angle": 5.312388980384689,
-        "position": [
-          -91.00766094918913,
-          36.6064488248825,
-          57.205178818264656
-        ],
-        "lookAt": [
-          7.533629417419434,
-          0.7878235578536987,
-          -10.210545063018799
-        ]
+        "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -270,16 +331,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -295,7 +373,7 @@
     },
     {
       "path": "shots/shared/irregular-hollow-broch-east-entrance-and-ground-contact.png",
-      "hash": "sha256:d5518e35eb1167b3a205d7a26d5b8ea326cd9b346edf1f32ec5d41c3c01035ab",
+      "hash": "sha256:7b37b929277aa947a3c6175f82a8699b62d1c73fcd64870bf13d110516b71f08",
       "camera": {
         "name": "irregular-hollow-broch-east-entrance-and-ground-contact",
         "position": [
@@ -312,17 +390,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -336,16 +426,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -361,7 +468,7 @@
     },
     {
       "path": "shots/shared/roofless-courtyard-upright-slabs-and-exposed-gallery.png",
-      "hash": "sha256:0e6d0dee581be55187601354d4c1fc23d8d47ea23773cab9179104bd098f1da3",
+      "hash": "sha256:5d07950039e2d3d94ae7761763f8a777577fb07f4f42f4b5aae5845941afe7c1",
       "camera": {
         "name": "roofless-courtyard-upright-slabs-and-exposed-gallery",
         "position": [
@@ -378,17 +485,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -402,16 +521,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -427,7 +563,7 @@
     },
     {
       "path": "shots/shared/low-settlement-enclosure-and-supported-stone-walls.png",
-      "hash": "sha256:ec9aa58aca99a4bf6696ed957f35160c2e95954d2b41ba46eb5d4b9b83c17a19",
+      "hash": "sha256:96d98aff6dcf67a319c0752dc1a2216ad205fcb6cccac707d9e88a09126906bd",
       "camera": {
         "name": "low-settlement-enclosure-and-supported-stone-walls",
         "position": [
@@ -444,17 +580,29 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.broch_of_gurness",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
         "position": [
+          -61.500000000029104,
           0,
-          0,
-          0
+          -69.00016388576478
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 6396,
         "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
           "min": [
             -18.64957618713379,
             -2.3705239295959473,
@@ -468,16 +616,33 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bdeaf11e-4feb-4728-a2b5-9da89173e727",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9b344165-7a27-402a-817c-b616841283ad",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "c32f89f7-e31d-43c6-be33-33ede2f95418",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "ccb664f4-610a-48b6-af91-152e36cc4ea6"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
         },
         "loads": [
           "molen.worldgen.structure.broch_of_gurness"
         ],
-        "terrainSamples": [],
-        "visibleStructures": [],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -488,6 +653,91 @@
           "molen.worldgen.material.gravel": 1
         },
         "draws": 5,
+        "renderedTriangles": 6398
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:a78cfe2caf9cb16c1bf8bc79aba5d74188433e386f4ee7a0f18af497642f707d",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.broch_of_gurness",
+        "mode": "geographic-flat-terrain",
+        "placementId": "broch.of.gurness",
+        "position": [
+          -61.500000000029104,
+          0,
+          -69.00016388576478
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 6396,
+        "bounds": {
+          "min": [
+            -18.64957427981426,
+            -2.3705239295959473,
+            -29.138515326194465
+          ],
+          "max": [
+            33.71683502194355,
+            3.9461710453033447,
+            8.717426446266472
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -18.64957618713379,
+            -2.3705239295959473,
+            -29.138513565063477
+          ],
+          "max": [
+            33.716835021972656,
+            3.9461710453033447,
+            8.717423439025879
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "cd2ef377-0f49-467d-9d7b-899cc0940397",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0c88e4db-1c31-4b03-8ada-2c0aa909ca94",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b94831f9-fbc5-4989-aad2-ba2d99c2aaa2",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "d827b231-eec1-4709-9696-1edbb7a16fd8"
+        },
+        "loads": [
+          "molen.worldgen.structure.broch_of_gurness"
+        ],
+        "selectionBounds": [
+          -3.0825635169126815,
+          59.123269738354786,
+          -3.0803229135171826,
+          59.1244195804109
+        ],
+        "terrainSamples": [
+          {
+            "placementId": "broch.of.gurness",
+            "coordinate": [
+              -3.081486977,
+              59.123799747
+            ],
+            "height": 0
+          }
+        ],
+        "visibleStructures": [
+          "broch.of.gurness"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "draws": 6,
         "renderedTriangles": 6398
       }
     }

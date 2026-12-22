@@ -21,7 +21,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-63,031 triangles; 140,203 vertices; 6 material groups; 5,807,420 bytes. Native bounds: -291.365, -11.673, -99.170 to 291.004, 65.253, 99.660. Source hash: `sha256:144217f616ca908575cec6b9e5c8b103400e1abc8970f24da0a8d3f12ec51d4d`.
+63,131 triangles; 140,429 vertices; 6 material groups; 5,816,756 bytes. Native bounds: -291.365, -11.673, -99.170 to 291.004, 65.253, 99.660. Source hash: `sha256:c0c9ed4d334ba9ad9acf9002728515169c52cb4b7562dc073641a25aa90896f7`.
 
 {"up":"+Y","longitudinal":"+X from Lower Ward toward Upper Ward and East Terrace Garden","front":"+Z toward the Long Walk","origin":"Signed precinct frame;Y0 is the retained HenryVIII gateway ground datum. Absolute Newlyn height is only evidence, not forced at runtime."}
 

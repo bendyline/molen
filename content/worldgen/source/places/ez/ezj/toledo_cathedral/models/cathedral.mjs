@@ -8,6 +8,8 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../toledo-layout.json', import.meta.url)));
 const { outline, cloister, east, south, parts } = plan;
@@ -731,8 +733,8 @@ function build(target, tier) {
   dome(out, tier);
   entrance(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered(outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 }));
+export const buildStreet = layered(outward((out) => build(out, 2), { grade: -7 }));
+export const buildCloseup = layered(outward((out) => build(out, 3), { grade: -7 }));
 export const buildMaster = buildCloseup;

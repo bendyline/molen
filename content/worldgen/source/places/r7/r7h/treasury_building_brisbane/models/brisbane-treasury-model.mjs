@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -535,10 +536,10 @@ function buildLevel(out, lod) {
   pavilions(out, lod);
   portals(out, lod);
 }
-export const treasurySkyline = (out) => buildLevel(out, 0);
-export const treasuryDistrict = (out) => buildLevel(out, 1);
-export const treasuryStreet = (out) => buildLevel(out, 2);
-export const treasuryCloseup = (out) => buildLevel(out, 3);
+export const treasurySkyline = outward((out) => buildLevel(out, 0), { grade: -4, maxTriangles: 1000 });
+export const treasuryDistrict = outward((out) => buildLevel(out, 1), { grade: -4, maxTriangles: 4000 });
+export const treasuryStreet = outward((out) => buildLevel(out, 2), { grade: -4 });
+export const treasuryCloseup = outward((out) => buildLevel(out, 3), { grade: -4 });
 
 const recipe = 'brisbane-treasury-model.mjs',
   camera = [79, 43, 100],

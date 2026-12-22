@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-    "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4"
+    "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e"
   },
-  "sourceHash": "sha256:aa6012ecd90f064d37f278d6476c83f8e6a5393775967457663dec8ae02e8cfb",
-  "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:2f7228834793a6a00f8e97871d8e173dfeae71ccee9997d011b7dbebcfa5a68b",
+  "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
-      "bytes": 39856,
-      "gzipBytes": 13439,
-      "triangles": 486,
-      "cpuBytes": 34812,
-      "gpuBytes": 34812,
+      "hash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
+      "bytes": 41444,
+      "gzipBytes": 13677,
+      "triangles": 506,
+      "cpuBytes": 36372,
+      "gpuBytes": 36372,
       "errorMeters": 2.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
-      "bytes": 51300,
-      "gzipBytes": 15580,
-      "triangles": 626,
-      "cpuBytes": 45084,
-      "gpuBytes": 45084,
+      "hash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
+      "bytes": 52892,
+      "gzipBytes": 15765,
+      "triangles": 646,
+      "cpuBytes": 46644,
+      "gpuBytes": 46644,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:060c41204f03e594de415e927ce4b1a7260de7861a77637211bd7abd0619eb3f",
-      "bytes": 66628,
-      "gzipBytes": 20372,
-      "triangles": 852,
-      "cpuBytes": 60408,
-      "gpuBytes": 60408,
+      "hash": "sha256:ace480a83b4719fc6e4e0ffac2d99b2cf712a2229d13373c1944be658cb5d7ae",
+      "bytes": 68216,
+      "gzipBytes": 20594,
+      "triangles": 872,
+      "cpuBytes": 61968,
+      "gpuBytes": 61968,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
-      "bytes": 97528,
-      "gzipBytes": 30788,
-      "triangles": 1320,
-      "cpuBytes": 91296,
-      "gpuBytes": 91296,
+      "hash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
+      "bytes": 99116,
+      "gzipBytes": 31003,
+      "triangles": 1340,
+      "cpuBytes": 92856,
+      "gpuBytes": 92856,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7e32cccd3550ac8d6c768e5b98a281ffc6158e0f332493213f4052cdded72827",
+      "hash": "sha256:091f00c653bae6adcff9417e01eb31675eb3fa5eb3baf74fec386694154e4827",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:195daa0c53b11f09808cab0978551c7e02483b7a96162b37244f0da7a7cd4768",
+      "hash": "sha256:6f8fc61da250c242543e1401a4359980345ef5746a361ed178146c2a74ca5eee",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2421817deb760339c04558b50d8278bdbea73b48db25c764f14f9bf0aad0ed4c",
+      "hash": "sha256:36ac74046825de961ca31a8b0916edfef4a4ba6ccc45798f708b728c5e2f6b10",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:38e319441518183c86c2e134dbbcdd3d6b336623959c5622086bacbd9412fc79",
+      "hash": "sha256:40f2500b6d2f2b385c63459eb64721a4325c93a5f07b6323cbcd511fd1769d83",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b887d7cc52dad7dd79c3c81e6837a0588224c15f03108bac12b281547bb433c3",
+      "hash": "sha256:1a7f347468094d385d0fd247bf282958bd0e37a19c36ce653e430b0a5ae046da",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e341e03dd6e8da5d7cdcde36e5cbd26e3dd5debf8fe377bf68ea275a20459170",
+      "hash": "sha256:979a654075c1bbb873647794fa6a2da46b42f36333f9daa3708acdeaf4d8bdac",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:45b580bc2b9f26a7225174207fad3a7432833f321270a4726d0c815e713fa4fd",
+      "hash": "sha256:3f68b4aa48a8d67eaf8c841905e7b79671df706e8efcf7d43ef53acb4867e217",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8914bb31982d4918a3bb61fca24b5703de3355704b157d068bfe32941bdde9e4",
+      "hash": "sha256:24eed42ab99660c71ff8399181036c73313302294d243aeef1e8a3fc240dabe1",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:053e289fad09a3defbf0a08aed8c0058373bb03349c3c03845579a814f684e04",
+      "hash": "sha256:00630c86d2d991ce1470c84c946dcae8c61d4bea992ecf30c7abd5e6a642218d",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5cfe5443274da732aa833fca7a8837eaf4df37849694c06fd36525f183233337",
+      "hash": "sha256:651c1757faf9e37d739881a8e75c1c5778c44fe5076191e7332fe98e1376c0b3",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:07c6097746b026655ced5b34a787a5ea4d056b8c11da0e1537792f395f14d327",
+      "hash": "sha256:0a41b9700e3a02cb5a71efbb61ffa644932246b34d55ff89395b55d281ebcf55",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:eed374c2652156c2a56f1a4de70c8f788da5607fc598f46202e68cd0f9510e4b",
+      "hash": "sha256:4fbeb96e5a12bbf1b0d881d4b72309fa60390c79f43ac958f2b847215a887fcb",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:351c74e27d0b98741d5b4eb2fa70dadc1f0c610e29c8c2cfc208160e70701dd1",
+      "hash": "sha256:cab5bdd6fe95c922eda2ea082aa3c11d833de826a89a55152d76df40d61e3193",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33256,
+        "triangles": 33276,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-spillway-and-crest.png",
-      "hash": "sha256:c90134f637e6ef1845098662917c4f11941e1c8ff0b9eaf75a80079f5c3b1c88",
+      "hash": "sha256:81382ef4f06a53bb5f70cfdfcedae2fbdb17d8f6511c3ae171b1948705abd84a",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/downstream-pond-and-rails.png",
-      "hash": "sha256:50e253208060d0b3e06d5d345c00902a0edcd6d2e19c84ee55732cbb97a80ead",
+      "hash": "sha256:a895cb5e25690af5a9acfb85863818b824e3cad16943de7d7371b4606f23d9ea",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/reservoir-shoulders-and-shoreline.png",
-      "hash": "sha256:57f4ac872e31aac88e6cf1a48ffdbab40aefdfdc00a1f43ba0f61d5ce30dc5a3",
+      "hash": "sha256:03285eb39c54ffd6b751930decca639539887d674b95456cae47706966efc360",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-intermediate-reservoir-dam-skyline.png",
-      "hash": "sha256:96dbbffc30881b490865010c9d775972ac3b8eba54613d28df832ee985da68e9",
+      "hash": "sha256:890cd81da834674ebcb4814d8dd45a5890ba184534e2deccd0fba50b80fc9189",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-intermediate-reservoir-dam-district.png",
-      "hash": "sha256:753a76fde89db4449c60cceeae7cb2c781f1dba1870271ad10e0495ad57a8388",
+      "hash": "sha256:212374f04d179215f2deb28d34656e1022fa973fa1cece73558c06355597a66e",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-intermediate-reservoir-dam-street.png",
-      "hash": "sha256:e6669dd5d14a0e12693580ab79e4f29c4d376e8ff24827056d774bc41cdb6522",
+      "hash": "sha256:0942d996a3f51127d3f3951ed1cd749124864a2e01e29f9e06bdbe7457c28f66",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:060c41204f03e594de415e927ce4b1a7260de7861a77637211bd7abd0619eb3f",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ace480a83b4719fc6e4e0ffac2d99b2cf712a2229d13373c1944be658cb5d7ae",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39862,
+        "triangles": 39882,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-intermediate-reservoir-dam-closeup.png",
-      "hash": "sha256:6e5d7936923ac3d2ebf763e9d1c60350690707781c1ec1011e32b1ea21cbe50c",
+      "hash": "sha256:0e00661375116ce126e42a0175941a06a0d80c75fadb734a608b50ebe025e7fd",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:42b4d93f2abb4eb23dc9618fe3cf0fd983cff21f5b8dbee29f618ce52024ec95",
+      "hash": "sha256:e05d9688a8b2e2dd9ba5513e1174f3583dd57bf27516eeb0b1160a44d6e6e642",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:05b61df700706685b2b4200f5d2bb792ea49b77b86ff97e034cafde797f7c1db",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ff67bbd5d05fa5acb6b7f802388eab83b21e015d7d8c68b5f0a407f239f16545",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39496,
+        "triangles": 39516,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e341e03dd6e8da5d7cdcde36e5cbd26e3dd5debf8fe377bf68ea275a20459170",
+      "hash": "sha256:979a654075c1bbb873647794fa6a2da46b42f36333f9daa3708acdeaf4d8bdac",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:ea7e7d2159db80c4674bc1dd524fb8d3f6f09bb2ed88ee86208e24c0f4d368e1",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:92d7f708bc0422ebdb806a10168962fd2264061838e3438a6b257575e6448f99",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39636,
+        "triangles": 39656,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f08e33041c84a2fe62be50e6f13ae74ff4a0a6c19fc4674e3f4ae6c3f6e391e2",
+      "hash": "sha256:54d57b0372292e0ba47619dae0d86cd59acc820dbcf61e8725daab58e0d1b454",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:060c41204f03e594de415e927ce4b1a7260de7861a77637211bd7abd0619eb3f",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:ace480a83b4719fc6e4e0ffac2d99b2cf712a2229d13373c1944be658cb5d7ae",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39862,
+        "triangles": 39882,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c8467b3a4bb7c375c7adc5a4164df677b9d3f425f26665deee0974944156635c",
+      "hash": "sha256:29198540365ef569e80370f175b714590bcb13c1b3cb3b8c5ae43e4bb8b66b59",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_intermediate_reservoir_dam",
-        "runtimeHash": "sha256:69ce4013b52251edb34a6c98072c41ffa0698d9fc1ba418ba5f4ccd89138d9a4",
-        "lodHash": "sha256:d6a1f5b7671ee45331888ebe5a94dc425fff0cf2e3efd9f3aaebc39c26ae2e82",
+        "runtimeHash": "sha256:238ab9a28397fdb74af016b3f4a91fdcafe30457f094bd01742b33817a419f1e",
+        "lodHash": "sha256:f13168359b3a94ca95a568ad242885b51568f6a4cb7adc399faaf243098eeca5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40330,
+        "triangles": 40350,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_intermediate_reservoir_dam/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

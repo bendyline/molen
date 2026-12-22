@@ -8,6 +8,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const tombSurfaces = {
@@ -661,7 +662,7 @@ export function buildTombLevel(out, level) {
   inscription(out, tier);
 }
 
-export const buildTombSkyline = (out) => buildTombLevel(out, 'skyline');
-export const buildTombDistrict = (out) => buildTombLevel(out, 'district');
-export const buildTombStreet = (out) => buildTombLevel(out, 'street');
-export const buildTombCloseup = (out) => buildTombLevel(out, 'closeup');
+export const buildTombSkyline = outward((out) => buildTombLevel(out, 'skyline'));
+export const buildTombDistrict = outward((out) => buildTombLevel(out, 'district'));
+export const buildTombStreet = outward((out) => buildTombLevel(out, 'street'));
+export const buildTombCloseup = outward((out) => buildTombLevel(out, 'closeup'));

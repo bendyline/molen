@@ -25,4 +25,4 @@ Native exact architectural perimeters/columns control plan, but current restorat
 
 Raw source relief frozen separately before geometry at fixed west contact:118.0403m provider datum,800m grid, no flattening/fitting. Discontinuous rocky plateau is not constructed as an asset mesh. Distributed intrinsic masonry/temple platform levels remain approximate; exact host-terrain contact is unverified. Flat review stageY-23 shows the architecture without certifying its fit to any host DEM.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_athens`. Add `--check` to verify exact regeneration. 63951 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_athens`. Add `--check` to verify exact regeneration. 64000 triangles; 4 materials; no embedded photographs.

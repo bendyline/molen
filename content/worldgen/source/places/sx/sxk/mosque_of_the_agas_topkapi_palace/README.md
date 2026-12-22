@@ -15,7 +15,7 @@ Specific Mosque of the Agas/Ağalar Camii main hall on way32396236: striped pale
 
 ## Model and axes
 
-20,355 triangles; 50,007 vertices; 8 material groups; 2,049,360 bytes. Native bounds: -15.147, -4.495, -14.209 to 15.058, 14.020, 14.101. Source hash: `sha256:8236de3f0f301528fc61003fd827059a37bb5bd7467cf61f4e23c51db35d323c`.
+20,875 triangles; 51,543 vertices; 8 material groups; 2,110,896 bytes. Native bounds: -15.147, -4.495, -14.209 to 15.058, 14.020, 14.101. Source hash: `sha256:4e377513f4b15e1bb7c75185dc0f2764fcd8eb91d7dcf1c50da881b2294cc24a`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -5,7 +5,7 @@ Minoru Yamasaki's 1962 United States Science Pavilion: six brilliant-white preca
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/a10_pacific_science_center_seattle/models/generate-pacific-science-center.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 22558 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 22848 triangles,
 5 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a10_pacific_science_center_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kangra_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kangra_fort",
-    "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248"
+    "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef"
   },
-  "sourceHash": "sha256:e769069f280ca0b241681bf6c0282540170e65ee1ffee63b979815a6020dc805",
-  "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:69bd6d387e4db9963efc1b72e3f191a32b41375d70539d5c8e0af99a871f0af7",
+  "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
-      "bytes": 77032,
-      "gzipBytes": 28085,
-      "triangles": 982,
-      "cpuBytes": 73104,
-      "gpuBytes": 73104,
+      "hash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
+      "bytes": 78508,
+      "gzipBytes": 28366,
+      "triangles": 1000,
+      "cpuBytes": 74580,
+      "gpuBytes": 74580,
       "errorMeters": 1.8,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
-      "bytes": 165624,
-      "gzipBytes": 53869,
-      "triangles": 2158,
-      "cpuBytes": 160584,
-      "gpuBytes": 160584,
+      "hash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
+      "bytes": 248584,
+      "gzipBytes": 73763,
+      "triangles": 3240,
+      "cpuBytes": 243540,
+      "gpuBytes": 243540,
       "errorMeters": 0.9,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9cabb517028d1763e28d59aa98bbf8f1d1000bebf012a6692ad0ed500502104a",
-      "bytes": 352636,
-      "gzipBytes": 100074,
-      "triangles": 4598,
-      "cpuBytes": 347592,
-      "gpuBytes": 347592,
+      "hash": "sha256:dc135cb6d78acc2fbfdf8177b08fac6ed6497061a652f41abc9415f1d920ac6a",
+      "bytes": 453680,
+      "gzipBytes": 130128,
+      "triangles": 5934,
+      "cpuBytes": 448632,
+      "gpuBytes": 448632,
       "errorMeters": 0.34,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
-      "bytes": 517376,
-      "gzipBytes": 143412,
-      "triangles": 6806,
-      "cpuBytes": 512328,
-      "gpuBytes": 512328,
+      "hash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
+      "bytes": 649200,
+      "gzipBytes": 182954,
+      "triangles": 8568,
+      "cpuBytes": 644148,
+      "gpuBytes": 644148,
       "errorMeters": 0.14,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ea36fd94c93fa49528df5205d0aa100aa0569cb201a040002afcb774fe671839",
+      "hash": "sha256:1462f3e989bfdc4088e1f39934b00d5224a6fa9abb50fa23435bf3d729ebbe8f",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 144108,
+        "triangles": 145870,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fa61145553907d19b99b6b6b368f4e51f6d438c31177747b4c54e55052957120",
+      "hash": "sha256:e7619763977f62cdbb9c89fc30e18350e5dfc06a624b0e2699ad35c7d1d1a2ad",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 144108,
+        "triangles": 145870,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4075a0d69d4504a33498538adc4e86171d67f2b627fe2cde07afc31ef8a1e372",
+      "hash": "sha256:b82ae3c8780a7b6580e67b8f5728d263ed319c1a9f6f2b8267e3c97e6e67411d",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 144108,
+        "triangles": 145870,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8fdb54a424bbf9175bd67a335f77fa612135435d7a6a985431c1471f1e0fce30",
+      "hash": "sha256:75eb52bca5fe2efb30a3563f7e36b9c3d008a199ae7dd9f1d5caf4985d476ca8",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 144108,
+        "triangles": 145870,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:97708b91e7c44e0d80d20a6d3c98e0f6b8495532c8329e25c29a31b6caffbe36",
+      "hash": "sha256:50555f912a712af66ee8e0bba7877e532c0a0590b574e750c5bb85bc68e33f7d",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:127308bb257fc5f54b282242f45564f174b79894666366ffa6eebd66724947f2",
+      "hash": "sha256:b64959511a5cffa8e43c05ec8fbbbeb3ae0c8815f426252b602c4e3d65b322ec",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0c32282397c4b45a1fea068e69695a17a9e5ae316f0eb79cb50310b8b8da2113",
+      "hash": "sha256:75173346393c2e93dad81b5ce745369867c2d8ab431f551d3458338bdc1091ad",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:061b6e7f157a94d07506497ed092c27bccf784bfa354456381a864ff814f14c2",
+      "hash": "sha256:da152bb1de0160b5fa469456112e22feeafbcb05632a3e4a99053cc2f05c3003",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1b1c5625447fb1d02aaec39104561d4665622464e8ba19d3c2de8cb0bbad2416",
+      "hash": "sha256:9b5a51e40cab9a7dba5973a097cc0de6289c4bb094a5defd812f3dcd5cc110f1",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a825e37a719e82372fdbeb90bc084b630db8dc55eefabb5f16d0b254c84a418f",
+      "hash": "sha256:169839918fc7b65094b602c75145f231b57c9013b2c97623e7482cab63398658",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:810329afc0b880c80e6573da86395766cb5069559bf9ff15e8883966e50cc99c",
+      "hash": "sha256:a6aa48692a4f2787f0aeacab1a79a02731941a275ce3c90777275c55350f9ab8",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6c08482700f68d10917a34874fa6da727dddad52bea32fff0cde125389b88be6",
+      "hash": "sha256:929de1e249fa5b2f6b33cfa14ea96cad295ac6f2da9d0cf9fc2aa4fab10c325d",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:516a6f761b7ee8010646cb741a22dec7f022522808637c4fc9c4de6a0c5fb296",
+      "hash": "sha256:8dc4a78ff6310437b647fe519b25cca2d8520b436d34c8077bff92ff82fd56a2",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 132056,
+        "triangles": 132074,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ramparts-on-the-ridge.png",
-      "hash": "sha256:be2c63f04125c440eb50e9fe65103d72a2a5209089838c3f10d3635c071044ed",
+      "hash": "sha256:4d42ea1cb61f4d55b3b33cd1f4f51caebe1433c018556b527ea2c324c242d874",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144120,
+        "triangles": 145882,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carved-pointed-gate.png",
-      "hash": "sha256:a9cfe76467c45b96f4121e5c98ef04684ecad609323d10e0551118a62af7cb6d",
+      "hash": "sha256:4133915878eb2d390811dc2590caafac15a5b4a4251dad36bb47b761e4a1f87b",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144120,
+        "triangles": 145882,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-court-and-ramparts.png",
-      "hash": "sha256:4290c57f89e3a3a41e95bed3db656fac53f1ccb82d6b47b7278a7b9ed22402b7",
+      "hash": "sha256:a760eb387b31aa8dab494e9ab66be3350692cd11fe5f6f449b458f636df67da4",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144120,
+        "triangles": 145882,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kangra-fort-skyline.png",
-      "hash": "sha256:73ab6cba43aa1264829b5d76180ded07980109cf8911286ad3c2f840e8acf78e",
+      "hash": "sha256:c5f6d99dbf87462f1fb0b93aae6d2beb49f73b0854aaa1a122e4600081701931",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kangra-fort-district.png",
-      "hash": "sha256:626e763ae8ad4107f888bd1eb935d5f8d2e1ea75fd5acc2c203f94f204dcdbca",
+      "hash": "sha256:df6051bb83b941bb9979a61f71a01527c850fcf82cc5bb52c8da6885f899563b",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kangra-fort-street.png",
-      "hash": "sha256:1f4a5581d15bb492e2e86bdea4558008272f6659c333bc2ef1e6f5f807062821",
+      "hash": "sha256:e55b766e63bdf0fcc6a90a955dd80fed8bda76590416e768f0ffdad38ce97ed6",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9cabb517028d1763e28d59aa98bbf8f1d1000bebf012a6692ad0ed500502104a",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:dc135cb6d78acc2fbfdf8177b08fac6ed6497061a652f41abc9415f1d920ac6a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 141912,
+        "triangles": 143248,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kangra-fort-closeup.png",
-      "hash": "sha256:6a052fe40038b3d898ba55f7cd82ddd2d391a238a63157ded783a0876860c0fa",
+      "hash": "sha256:10469692856e17232d93bee167b03d210977f5bde698d42435eb56c6362cacfe",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144120,
+        "triangles": 145882,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:77917f6f8a8c8528316209cb5a0b35c0ebecd1907c69e9a6485729460d5fcf3a",
+      "hash": "sha256:a99a3e4b3351d47dde319b1876bd66f93f257741e7a5270e9301a699df01cb0a",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9fafa654bd80a1c42466351296677cba1c771eb5fbadb04d24f40aa139a0e82e",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:90be0c4a1dbcf5fd5255f7b758d6e3c38769fa1d9d232695c69d59c6e2084afa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138296,
+        "triangles": 138314,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:127308bb257fc5f54b282242f45564f174b79894666366ffa6eebd66724947f2",
+      "hash": "sha256:b64959511a5cffa8e43c05ec8fbbbeb3ae0c8815f426252b602c4e3d65b322ec",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:43a98d34ad370ce342b2dcc3b2e9c102f64f448c28e14bec9aa9123d34aeaf4d",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:1fb7b35a96c4943fb67d1624385a1f6aeec7d1f328cd7dda866fd603cdceb349",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 139472,
+        "triangles": 140554,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:307b84d3ab74f4a0e1acd3b67f43e85ede7beacd33d1a5d7ca09aed645558dcc",
+      "hash": "sha256:bd78913fbf8cfcc6b2d434c6a69203e78f3f829ce3e8f356a536ac27b9babefc",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:9cabb517028d1763e28d59aa98bbf8f1d1000bebf012a6692ad0ed500502104a",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:dc135cb6d78acc2fbfdf8177b08fac6ed6497061a652f41abc9415f1d920ac6a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 141912,
+        "triangles": 143248,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5ac65828d2af840e40f0fc1c26ac45954a62ba5dd2010199b65d43802fcbf031",
+      "hash": "sha256:791289490605ce51824a39eb0c606166988c7b24138434fda61433d2457c7b7e",
       "state": {
         "assetId": "molen.worldgen.structure.kangra_fort",
-        "runtimeHash": "sha256:b1d7b5bb0f343ee90455dfdce11b6c6b9a0141013e9d08563fd4ae2a1a8b2248",
-        "lodHash": "sha256:04023ecb7181637ea029d7669b4c21b6ba5ce9b487c77e47320148b60bcc16d1",
+        "runtimeHash": "sha256:7e8bde7d3f21a4264ec26783a96e50ad94433fa2fa72fd6774ade13566e9d5ef",
+        "lodHash": "sha256:6070a381e7e68aeb6143ba5aa689dff0384868f038d8d0164d34577935833bde",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 144120,
+        "triangles": 145882,
         "groundY": -109,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tt/ttw/kangra_fort/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.55,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

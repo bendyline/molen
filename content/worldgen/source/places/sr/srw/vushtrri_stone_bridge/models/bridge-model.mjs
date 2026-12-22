@@ -1,6 +1,7 @@
 /** The dry Vushtrri bridge has uneven pointed vaults, a rounded belt and upright coping stones. */
 import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const bridgeSurfaces = {
@@ -344,7 +345,7 @@ export function buildBridgeLevel(out, level) {
   masonry(out, tier);
   deck(out, tier);
 }
-export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+export const buildBridgeSkyline = outward((out) => buildBridgeLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildBridgeDistrict = outward((out) => buildBridgeLevel(out, 'district'));
+export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'));
+export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'));

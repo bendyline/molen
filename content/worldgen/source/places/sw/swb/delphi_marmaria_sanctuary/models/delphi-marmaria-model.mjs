@@ -19,6 +19,7 @@ import {
 export { surfaces } from '../../../../../structure-catalog/delphi-ruin-geometry.mjs';
 
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { tholos, bath, gym } = site;
 const { center, grade } = tholos;
@@ -197,8 +198,8 @@ function build(out, level) {
   gymnasium(out, mesh, level);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['soil'], grade: -17, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['soil'], grade: -17 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['soil'], grade: -17 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['soil'], grade: -17 });
 export const buildMaster = buildCloseup;

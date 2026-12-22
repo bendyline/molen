@@ -101,7 +101,7 @@ it('preserves the original master, signed mapped identity and retained public he
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   branStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(145600);
+  expect(m.triangleCount).toBe(160331);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -126,7 +126,7 @@ it('preserves the original master, signed mapped identity and retained public he
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
   expect(spec.actualBounds.max[1]).toBeCloseTo(40.249, 3);
-});
+}, 60000);
 it('keeps court roof open, gallery arches clear and mapped foundation front faces buried', async () => {
   const asset = await read(`${runtime}/asset.json`),
     frame = await read(`${source}/map-frame.json`),

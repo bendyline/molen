@@ -17,6 +17,7 @@ import {
 } from './heritage-tower-detail-mesh.mjs';
 import { shell as sourceShell } from './lighthouse-expansion-models.mjs';
 import { lathe as sourceLathe } from './lighthouse-models.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, tube as sourceTube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -779,15 +780,21 @@ function detail(out, mode) {
 
   buildMontelbaanstoren(out);
 }
-export function buildMontelbaanReviewed(out) {
+export const buildMontelbaanReviewed = outward(function buildMontelbaanReviewed(out) {
   detail(out, 'master');
-}
-export function buildMontelbaanCloseup(out) {
+});
+export const buildMontelbaanCloseup = outward(function buildMontelbaanCloseup(out) {
   detail(out, 'closeup');
-}
-export function buildMontelbaanStreet(out) {
-  detail(out, 'street');
-}
-export function buildMontelbaanDistrict(out) {
-  detail(out, 'district');
-}
+});
+export const buildMontelbaanStreet = outward(
+  function buildMontelbaanStreet(out) {
+    detail(out, 'street');
+  },
+  { maxTriangles: 16000 },
+);
+export const buildMontelbaanDistrict = outward(
+  function buildMontelbaanDistrict(out) {
+    detail(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);

@@ -16,4 +16,4 @@ USGS source field retained unchanged. One-metre source/export is not surveyed si
 
 Photo pixels are reference-only; ordinary shared catalog graphs provide materials. No generic footprint replacement or full-site terrain pad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bradbury_building`. Add `--check` to verify exact regeneration. 24358 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bradbury_building`. Add `--check` to verify exact regeneration. 27026 triangles; 7 materials; no embedded photographs.

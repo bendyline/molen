@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
-  "sourceHash": "sha256:14797f099adb17fc895f5c4539b45b69ad316b6737ab0ef1da50ff3f23c1d9f0",
-  "runtimeHash": "sha256:e8dce551906a1ec5e8ef23405c2e0e052fa02fb604a35bc4f7e826d496170abd",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+    "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d"
+  },
+  "sourceHash": "sha256:41ff0e8c3804bdb7613e20e3edd13e86f73a76b175f951563e27de39fb9928f7",
+  "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9328dae4e065c3df565d4a5c298067b50e8756946b58bd180205dd15832dc9e4",
-      "bytes": 94360,
-      "gzipBytes": 19222,
-      "triangles": 997,
-      "cpuBytes": 92924,
-      "gpuBytes": 92924,
+      "hash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
+      "bytes": 95528,
+      "gzipBytes": 18910,
+      "triangles": 1000,
+      "cpuBytes": 94092,
+      "gpuBytes": 94092,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a9a19d77a528be4f682e1b0d1b86f0b89bfe14c222323398719d4f3a5ac581e8",
-      "bytes": 349852,
-      "gzipBytes": 99914,
-      "triangles": 3735,
-      "cpuBytes": 342384,
-      "gpuBytes": 342384,
+      "hash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
+      "bytes": 376608,
+      "gzipBytes": 105301,
+      "triangles": 4000,
+      "cpuBytes": 369136,
+      "gpuBytes": 369136,
       "errorMeters": 1.1,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4694bb360681fcd428a9084a0115e731ff11c439a91508c6ccbe9335a09ba37a",
-      "bytes": 1409736,
-      "gzipBytes": 394464,
-      "triangles": 14378,
-      "cpuBytes": 1401028,
-      "gpuBytes": 1401028,
+      "hash": "sha256:4da00a74f58e76ccfcff19a36ec42d7c7eda5f4ff6a13638b87e8f06cc178228",
+      "bytes": 1532552,
+      "gzipBytes": 426546,
+      "triangles": 15617,
+      "cpuBytes": 1523844,
+      "gpuBytes": 1523844,
       "errorMeters": 0.45,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f0c067f9d2cd7d8cd4268f1e8311d0f206d58afe6bca4b1d0c2f039b8d6e6a73",
-      "bytes": 1842480,
-      "gzipBytes": 543569,
-      "triangles": 18362,
-      "cpuBytes": 1833748,
-      "gpuBytes": 1833748,
+      "hash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
+      "bytes": 2001944,
+      "gzipBytes": 593241,
+      "triangles": 19907,
+      "cpuBytes": 1993212,
+      "gpuBytes": 1993212,
       "errorMeters": 0.22,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ba95e7ca2f671bc3538e0374124ca648d40fe73d4d1c50b32b98d4f5ac40b2e9",
+      "hash": "sha256:c774b6356aad3120e10f27514e5ecffc388f83c45afc329836fb045292d75a4e",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -126,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:043d55285edcefc7024b3ec35db0eeb4da1789164614f009d1c724cb7db2c79a",
+      "hash": "sha256:5355f3fa26a3784e08892180d44c5f68e65c756c98e39bda72bebb0a3a1efeaf",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -168,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:34ad14828a0d92f790cb604636df539ca7fa20a3086244834403139e6a23cd0e",
+      "hash": "sha256:d354fe575c1fd46e7a83000df4a91427037d8a5f94a262f8614c52f98193712d",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -210,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:385cfe8266ca460d97990a6da71966722e8427e3a0cf43d87801dffb4297d6f3",
+      "hash": "sha256:d9872e6e3be7b0b6f1e7be547c6b58fc27621a93a6386f8f4405a2e0d92d877f",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -252,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c9c5ff1ea3cbde9ee64cbcf63344109c9152f1d82b12c6277ff5ee8fb530f1e6",
+      "hash": "sha256:7863359fbb6f5e22fcfdf731bcd892b84c78954917334ad149e98e436e9a6186",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -294,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b4a4b648613229240701713ff8b98a0bc7f7a900fa1e2da055c8e3a7f8ba60cf",
+      "hash": "sha256:e00e1270e9d9f7af2d7cd8da6b01bd81091b5ed7d79d29a486ed3bc2175671e1",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -336,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4683bd1c6186ad37446952bbaae1c9d91b5f6d3cadaf66dcdf07fc4cd65dca6a",
+      "hash": "sha256:9f822aa3a4e245cc15bc72804dcc5b6a0a4a9416ae9420a2efcd20d3b00fe359",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -378,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:00389fc2c7b990841a7d7a0aaac8f58e92f6abd34a80835a557bfc8decd70c1f",
+      "hash": "sha256:ab1f68140d2e482caeef3af1043a5cb6163b1bbd889303c802b85a50bda8b78e",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -420,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a324ae6efef5bc196642804053141f508ed1fefa84d754beb0bb4e76b3860403",
+      "hash": "sha256:1eecc068472580d631601f1ec36d5975503a73e1233d9294aaeca99d5eb3f7e1",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -462,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b1d689457e5701ef3aabd6119baf8bb7fd92e99bd4e4634c69538bfd764b0ccd",
+      "hash": "sha256:f167d9d7fd12f0b6d1bb11611c897cdb3d0503a3980525fa5ee5a9ff05bdfc27",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -504,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d0bf26a3e07fba8d6c24b8befc58b657c6cdc37ea6c142e9715a7d0b3cab8858",
+      "hash": "sha256:de75260cbfd12f68783cd0158be91656ab92f6f4769b94837eb01e1edb9533a0",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -546,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c705fee73b8973db3f12b1a3d6696fdfa73940c54bf2322caae352740c83f360",
+      "hash": "sha256:18fc48e4790b5d50a9f1b61392dc9a75426a6bc9a49aad57eba1031200392c87",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -588,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:27be9b250692f4c55fad1ab8b43b3f1b1dab4c495ccab4e172a2aa8485921808",
+      "hash": "sha256:5b21f86d9446819c7b009a61982dfc7863280594351f04cf41ffd458d6d123fa",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21799,
+        "triangles": 21631,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -630,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/court-arcades-and-fountain.png",
-      "hash": "sha256:ca0906d5df463a0a6845f5a891a409f607fdc337ac3b78448e0d493dac9a594a",
+      "hash": "sha256:7f87962465e139a2f054467d0e1b23f3f484e331d9802461b4678e5fb31e43d3",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -672,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eastern-stone-window-fields.png",
-      "hash": "sha256:6d1c72e11ebcb98465c2bb0bf35474e3e6e0143e5476a119f56649b8e73b1a53",
+      "hash": "sha256:428992f8516335df80f0aac1b767e759c8dccd53cceace0219fa1ccc351dff3a",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -714,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/main-lead-dome-and-semi-domes.png",
-      "hash": "sha256:1497a50254f283b069d233883159f21789cc1119b00a03ac919e28d5ff17c5e4",
+      "hash": "sha256:22677538965ed8031ac58eeae8b2a89b2bb59464843a6210db146c0a0a70aab2",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -756,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/western-minaret-balcony.png",
-      "hash": "sha256:fc4b97f0b4641dda77ced37ac461dab4dac59c5c7de12d86cf595e8636fd8ead",
+      "hash": "sha256:687e1a64c7d6146bcffb3bd16f9470d1e20e72353bb52cd5712cb25f648bc5ef",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -798,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northwestern-open-gate.png",
-      "hash": "sha256:98399322ad5d3853a73cf750fce41ebad28b53dc88249423a3c156052da12b6d",
+      "hash": "sha256:5b8d5f988e7fe0db636ae7ab3c2a9d5c0a6923383810c86c1b5497f47f954f50",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -840,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/retained-court-and-wing-plan.png",
-      "hash": "sha256:427e2d45bc2b38ca4ee11b205b749fd8e204a730349d0e389df58e7611b0996b",
+      "hash": "sha256:0c7575137585cf6b9750d9bbcdcc0b77d05cbdfea8a0b3402823cb6e37821a7a",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -882,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-bayezid-skyline.png",
-      "hash": "sha256:804c9553bf0c1938d41c2d8b9fe3ae7f811ffa6365fcea3ccdaef5c5ac097e4e",
+      "hash": "sha256:ecda89f6b1e3d1519682ce04475b317d5da57480ae4cf29eb9bd8facdae4f021",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -924,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-bayezid-district.png",
-      "hash": "sha256:4a72fafaa8b0e1a6d6bd4b1e020519f600f1e50fcf01cb67947b86140a84fc2b",
+      "hash": "sha256:a9b5a9eb7b4a25b3c02a771bb79a1e375c2ddea0a439410be3fe9a5ed5e789f5",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -966,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-bayezid-street.png",
-      "hash": "sha256:b755981d6c9f12887f1e073a9bf0dff0f305fd7130a08a9b6bec537e32962cd2",
+      "hash": "sha256:cf30ee6ef966fb1d7a2b117201c1e23ee46c12269bdf4a384f8f458f097dadeb",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:4da00a74f58e76ccfcff19a36ec42d7c7eda5f4ff6a13638b87e8f06cc178228",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40876,
+        "triangles": 41944,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1008,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-bayezid-closeup.png",
-      "hash": "sha256:94aa42c1619cf145d082bb79dcaec8acea74cb5fb0a73c780f6ea80cf04834e1",
+      "hash": "sha256:7640b29b1ce362cc3b1a2555ddaa6082d297c45c00d6101b32658438ecc91c96",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1050,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1f4adb5d1ededa17093728957b370250b96a43713004797de3483e8701013ebd",
+      "hash": "sha256:db43775ac931473f22e2223a307fdda1ce5f4bd91ceb7aff8bdf392f3abacb74",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:00e08e220a78348de88509d0c8c83e6e7a2afe28339659dddbbf091c501089ec",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27495,
+        "triangles": 27327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1092,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b4a4b648613229240701713ff8b98a0bc7f7a900fa1e2da055c8e3a7f8ba60cf",
+      "hash": "sha256:e00e1270e9d9f7af2d7cd8da6b01bd81091b5ed7d79d29a486ed3bc2175671e1",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:533c86c7c74810adc0c1df9b0604c6b03482c1edf7010420d03c5e666cf8db09",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30233,
+        "triangles": 30327,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1134,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a2527c11f71ac77763fca2d1571b84d46c99b29d87cb3059ca4409b7978094b4",
+      "hash": "sha256:78cef12d0a66acb4cb8df33617ea6259758223e198aacd11febfcb99fe9d7530",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:4da00a74f58e76ccfcff19a36ec42d7c7eda5f4ff6a13638b87e8f06cc178228",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 40876,
+        "triangles": 41944,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1176,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0812a53dc1317a89d5e5a89ab04003ca5fddd934cb4913518c6ba39e44746440",
+      "hash": "sha256:78ea0c9a710ed7ea53e0c38c9b7ef17f6672ea69308217c838865ebc39902fd3",
       "state": {
+        "assetId": "molen.worldgen.structure.bayezid_ii_mosque",
+        "runtimeHash": "sha256:c988257014ae4ca02f2f80d12e5ae2ad8591b01f9619448e17cd30f4c7a7889d",
+        "lodHash": "sha256:f45d6e40ca480562e5e162446dd68b888c04f089f2b928b8c65ad3312f7f70a2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 46234,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bayezid_ii_mosque/terrain-review.terrain.json",
@@ -1218,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0006,
+          26.4432,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 63,
+          "outlines": 5,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 36,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

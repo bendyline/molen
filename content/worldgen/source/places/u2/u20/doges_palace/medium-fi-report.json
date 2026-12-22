@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:f786fd979b6c9daf9e3ec83815a63298b080db996fe32fa849ecf4b884b42629",
   "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
-      "bytes": 59528,
-      "gzipBytes": 18386,
-      "triangles": 740,
-      "cpuBytes": 58116,
-      "gpuBytes": 58116,
+      "hash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
+      "bytes": 60224,
+      "gzipBytes": 18598,
+      "triangles": 748,
+      "cpuBytes": 58812,
+      "gpuBytes": 58812,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
-      "bytes": 283248,
-      "gzipBytes": 69212,
-      "triangles": 3613,
-      "cpuBytes": 274688,
-      "gpuBytes": 274688,
+      "hash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
+      "bytes": 299764,
+      "gzipBytes": 74944,
+      "triangles": 3827,
+      "cpuBytes": 291204,
+      "gpuBytes": 291204,
       "errorMeters": 1.5,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6a793a9db78cfa4f2a54050e5113d5fa501c491ce7a164783929ded93cd5efce",
-      "bytes": 1209436,
-      "gzipBytes": 310213,
-      "triangles": 15825,
-      "cpuBytes": 1200836,
-      "gpuBytes": 1200836,
+      "hash": "sha256:68d1b5756262ac97d036d85a62cf2aeba535003c9f8f7fad2b0a3520fe6d5892",
+      "bytes": 1223880,
+      "gzipBytes": 315227,
+      "triangles": 16000,
+      "cpuBytes": 1215280,
+      "gpuBytes": 1215280,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
-      "bytes": 3179788,
-      "gzipBytes": 834608,
-      "triangles": 37715,
-      "cpuBytes": 3171176,
-      "gpuBytes": 3171176,
+      "hash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
+      "bytes": 3781300,
+      "gzipBytes": 1020951,
+      "triangles": 44565,
+      "cpuBytes": 3772688,
+      "gpuBytes": 3772688,
       "errorMeters": 0.25,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7accee6669706f62ca550a4337022882d768636ddf47e7a521bbabc0224981c7",
+      "hash": "sha256:3e12bfce41860b929778b1094460bec1b855536fbd9dd820ab3f0bb80cc90bd5",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -153,17 +168,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5334a13d13d571959fad2ab9269481e29468e573657ec7686ab2427e3a38f102",
+      "hash": "sha256:a1e8820d0fa3e8f135a5c37c93cbc5c724ec9148ce9a2cd7f239f1186ab1130a",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -209,17 +232,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:51070bddb97b7f05322376a0a1d0ff12aca4dc55a488fba2426ccdf208ac550d",
+      "hash": "sha256:8dd5aa8ca404a686291f457cf256a063e20e5d09df7ef1f9c2aa5488bfa2722c",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -265,17 +296,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fbe576aaf5cde05ac4555f96a85ac009fca3dc673c5d2ec00e5e216db7f288fe",
+      "hash": "sha256:8346c851c3009aa4758cf45cf1228a45bfa2d73503fa32f1b91e697d4d66666e",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -321,17 +360,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8d3f2c7651726a4463e9ef980a7ce0542e7d9a87becaa2baf90e72ab6937ce3b",
+      "hash": "sha256:2306b59ba63be5b4c2b3211e37a58ee93041728580920117ef15749e946d80e3",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -377,17 +424,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ebcfc6167b6af8a4381ddda5fd753e1b9c961554bdb16efa0da39da1fb2eae4b",
+      "hash": "sha256:460b93d89706132b5cc1d1023842421d8a41d955374c6b99f807acd88a4fa6e7",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -433,17 +488,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4566eee9c81e2e6459d84499f728f8208ba99bb770cc55e7423b36654305bd8d",
+      "hash": "sha256:053f6afbf99eb19043705d363be02d7d6100fd4eb060f59aa81c8422d5eec651",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -489,17 +552,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d981f401ffbb5938df14a1c8c81ed49d4a9c76bbdd11be35900032585e866a1c",
+      "hash": "sha256:e40fbde57a2b7e85bbfa1c0890fa41caa262f01378fd687b5768a474f253bd19",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:bde27869db9e8d6f2ed8bb64a9b79c060cd79585f066fa52915d756bd942bf21",
+      "hash": "sha256:359c672db7fc714cef2428c4fa97e5ec760b84c178f122d61ac088a40d1f7244",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:36360018ee51df938cf806ae35243887352cb7df6ae63b4d31c35eed65d31a84",
+      "hash": "sha256:a795323a5764cd083450f78eef8afeee11e11af76d1abe271e6a47aafae2d969",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2aa1f1ad7e585da85488ba33c7a9d18a1ce9fa9f3017dfdc8a483a464cec807f",
+      "hash": "sha256:ae82a5254c9a5cdbd9d7442f93bd9fe00e3ba51f7514476244ba29dcff819073",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cd7cd474b75fbd5bedbca1340b193e6880c93445651d95df1655545f09710397",
+      "hash": "sha256:ad463d8ebb13e3d7dc17e89ba16553fc81d51b867fbd1170e7187420ba84e15d",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:acbcbada783f6d20be7aa37213f68b524b668d46f241530ac10ec1beffa6d1c5",
+      "hash": "sha256:c97ad0f0bd7ec25a7dc58eea4a8a9514ec03b93071a66b916f066eb677031f1f",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 71871,
+        "triangles": 71857,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -825,17 +936,17 @@
     },
     {
       "path": "medium-fi/whole-palace-lagoon-and-west-colonnades.png",
-      "hash": "sha256:37b92ea691311b7a1130c8501fcb5d128acdc8d401f650e29c6d24359eb0e3c8",
+      "hash": "sha256:fc52121459cc81a8c6a7fe6ca5446c3e111014fae1d44154db968eb7d9d74c45",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -881,17 +1000,17 @@
     },
     {
       "path": "medium-fi/whole-northern-attached-range-and-canal-side.png",
-      "hash": "sha256:bf3d8f1f8834f7b194db292af5c90531b88a920a0ad2f73bbf4a6d08af71f97e",
+      "hash": "sha256:f0d9d2da455f1b94e50a88e01a07f961a86dd3aaf6151d035b5e4b3bdcfedee8",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -937,17 +1064,17 @@
     },
     {
       "path": "medium-fi/whole-native-footprint-and-open-court.png",
-      "hash": "sha256:a566fd2be287d0081deed096c1349e04ef1186fda6e5cd5b0dafdeda227a0e16",
+      "hash": "sha256:82dc73c2c2bcddbfbe4925742508ae40202165c4b63e8829e8237d7a3ec4f82e",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -993,17 +1128,17 @@
     },
     {
       "path": "medium-fi/south-double-open-arcades-and-upper-windows.png",
-      "hash": "sha256:8a5ec661078ed496aab000ceef768f3b470eef43d5fa5e341517e4faf44c0c7a",
+      "hash": "sha256:65e20c36ed75ae6f70d84ec1d4a9eef9527b9197eb699cfeeb6d108503ca8dee",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/west-marble-inlay-balcony-and-pinnacles.png",
-      "hash": "sha256:b8d4db44b7499290635d6d105a5c9c4f9c6372de44f2f1be56941cbfc5893bad",
+      "hash": "sha256:47faf2e3a7ca7d4074e1d0fc7523ce2cde6b8389cf27ba052adca950e91a0c7e",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1105,17 +1256,17 @@
     },
     {
       "path": "medium-fi/inside-ground-colonnade-and-closed-rear-door.png",
-      "hash": "sha256:8327086b989b5ddafc88a0c42845a66197d66c4860095f503c049d2a6f14cfb3",
+      "hash": "sha256:47cea8a417e5a1d0134a922c40081bd2fd3bb63967eef0e3d6bc31f2e7eba7f9",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 114430,
+        "triangles": 121258,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1161,17 +1320,17 @@
     },
     {
       "path": "medium-fi/courtyard-giants-stair-and-upper-gallery.png",
-      "hash": "sha256:09bc191b6333f3c8ca8047c91625a6472c126076b896e82b2b34dbdc9838f224",
+      "hash": "sha256:cd2af1ddca956b26a78924e70d220bf8efac3de59fd52fac9a8f2237024ad786",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1217,17 +1384,17 @@
     },
     {
       "path": "medium-fi/upper-quatrefoil-frieze-and-real-soffits.png",
-      "hash": "sha256:fcf482aed8727dc60c900982af2010a68d5e4bdf99d60b3564df1c8ba923d2b0",
+      "hash": "sha256:1a61fd46f7cdbd8f4c0960ff646f298fdbbcc61294d97ff98d2a225bb719fd3d",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/native-north-east-extension-hip-roof-joints.png",
-      "hash": "sha256:c08270f81eb88880fa6f36fdfe7f18f1f61a7bb0bef059572d32582a52e520b5",
+      "hash": "sha256:ecd0feccf217460011e477138caea4feda5703a48d99e5c3ccdec1a579abc652",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1329,17 +1512,17 @@
     },
     {
       "path": "medium-fi/whole-palace-skyline.png",
-      "hash": "sha256:35e82c5394c4dde5de8971c6b32d6ca4509e605fa8cea301c14dd559093b9dfc",
+      "hash": "sha256:8bc4c566cd335b535e5a0e4d8ecfdfc5fe02fed12b104a6f42795d35cde287cf",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1385,17 +1576,17 @@
     },
     {
       "path": "medium-fi/whole-palace-district.png",
-      "hash": "sha256:81765bb2d85fd7d1ccf5955dba3b79fa8cfa97b58ea345cc2ff602b3a47004df",
+      "hash": "sha256:040d7b9250be0c0c49f4a7acbe299327cdd08ce462ca7765ac56c6c8f9f3e53b",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1441,17 +1640,17 @@
     },
     {
       "path": "medium-fi/whole-palace-street.png",
-      "hash": "sha256:28d8114b8c4d05550f1ee889e7c5b28be9aa47bd2c9e5c85f12789f23ec1474b",
+      "hash": "sha256:65f21de4af056b743ee3ee8fca0f59bcaef6f7e0cac6d0763c2a88ecc7bba02b",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:6a793a9db78cfa4f2a54050e5113d5fa501c491ce7a164783929ded93cd5efce",
+        "lodHash": "sha256:68d1b5756262ac97d036d85a62cf2aeba535003c9f8f7fad2b0a3520fe6d5892",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 92652,
+        "triangles": 92805,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1497,17 +1704,17 @@
     },
     {
       "path": "medium-fi/whole-palace-closeup.png",
-      "hash": "sha256:37b92ea691311b7a1130c8501fcb5d128acdc8d401f650e29c6d24359eb0e3c8",
+      "hash": "sha256:fc52121459cc81a8c6a7fe6ca5446c3e111014fae1d44154db968eb7d9d74c45",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1536,8 +1743,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1553,17 +1768,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:763f7a7c150895c7abfe3a18284ddf62073d59b188db37e9e6ff929bee8153d6",
+      "hash": "sha256:473faa3a4231e4adbe329b270ca3b6e8deb6a26c19e6b0cbb92d5b50bc802bd7",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:b6d456b3bd1519da80146ef60922e8a0ef282dd50c2a87126fde41cb509660cd",
+        "lodHash": "sha256:7fd2a692402cdbe1fb9cfdab4d07263d9f58f1ee40c4f05924ebc08d695839e2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77567,
+        "triangles": 77553,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1592,8 +1807,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1609,17 +1832,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ebcfc6167b6af8a4381ddda5fd753e1b9c961554bdb16efa0da39da1fb2eae4b",
+      "hash": "sha256:460b93d89706132b5cc1d1023842421d8a41d955374c6b99f807acd88a4fa6e7",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:29313ae211a1a374b054b8bae8cdfb243e7c56f3fabd09f55a7afe862c9bf26e",
+        "lodHash": "sha256:c426b9a0ce4a8dd27845a5822522b86e031872bcebaf20ca2a026f23bc26a873",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80440,
+        "triangles": 80632,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1648,8 +1871,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1665,17 +1896,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0bf874d601290c78436176e5d6e73c18894034d94c3f7a6ba62e315fb811da24",
+      "hash": "sha256:8ca51974436111e139c6fe61782e8d8b0cb7734be9a0cd9db9f0cd29015e5c7b",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:6a793a9db78cfa4f2a54050e5113d5fa501c491ce7a164783929ded93cd5efce",
+        "lodHash": "sha256:68d1b5756262ac97d036d85a62cf2aeba535003c9f8f7fad2b0a3520fe6d5892",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 92652,
+        "triangles": 92805,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1704,8 +1935,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,
@@ -1721,17 +1960,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bb917a8bffbdca7c70ecf5ae284c169ed304036a9f30ce3891267bdb9dee1b31",
+      "hash": "sha256:018000e66c21077ca350f9f0c19c5a4423b67c766c4d547290c7dd792212f6a9",
       "state": {
         "assetId": "molen.worldgen.structure.doges_palace",
         "runtimeHash": "sha256:2c8a57341d878e78f62a3720bbf5b3802930d104682378f81b61e6791be3f7ca",
-        "lodHash": "sha256:c5443669407f4350e4ad5c9e0f74b162b56ab3ab5be18edbaf743b87d814aa23",
+        "lodHash": "sha256:ab0cf4b90c567ef1a12d023a1e848c22c250fe7587185c53371d73ee1f17378e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 114542,
+        "triangles": 121370,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u20/doges_palace/terrain-review.terrain.json",
@@ -1760,8 +1999,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0.2752,
+          14.0162,
+          0.2974
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 53,
           "outlines": 1,

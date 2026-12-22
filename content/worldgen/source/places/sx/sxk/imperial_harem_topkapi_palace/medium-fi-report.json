@@ -4,38 +4,47 @@
   "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-    "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96"
+    "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386"
   },
-  "sourceHash": "sha256:7e22c6fd6761ff86e4e35320732d357294434a10ba565c39012ce12babe2d622",
-  "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:397e66d857ab3e5721989bb8f928a76cca8397e2eef5bcac2eabc2979d76eb14",
+  "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+      "hash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
       "bytes": 78904,
-      "gzipBytes": 20165,
+      "gzipBytes": 20223,
       "triangles": 936,
       "cpuBytes": 77472,
       "gpuBytes": 77472,
@@ -45,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
-      "bytes": 252800,
-      "gzipBytes": 68773,
-      "triangles": 2975,
-      "cpuBytes": 244148,
-      "gpuBytes": 244148,
+      "hash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
+      "bytes": 254776,
+      "gzipBytes": 70352,
+      "triangles": 2998,
+      "cpuBytes": 246124,
+      "gpuBytes": 246124,
       "errorMeters": 0.8,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6ac17516212e296e6e6853a1d11b60963d67dbf7fbbb47da04fce3181c6477b9",
-      "bytes": 1271296,
-      "gzipBytes": 368298,
-      "triangles": 14323,
-      "cpuBytes": 1261376,
-      "gpuBytes": 1261376,
+      "hash": "sha256:ba93694a3b73578412818746dc6c2430bc3ffa8c4500609430217ca00b789d1c",
+      "bytes": 1295772,
+      "gzipBytes": 374508,
+      "triangles": 14598,
+      "cpuBytes": 1285852,
+      "gpuBytes": 1285852,
       "errorMeters": 0.35,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
-      "bytes": 2429188,
-      "gzipBytes": 710849,
-      "triangles": 27055,
-      "cpuBytes": 2419244,
-      "gpuBytes": 2419244,
+      "hash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
+      "bytes": 2464620,
+      "gzipBytes": 721305,
+      "triangles": 27458,
+      "cpuBytes": 2454676,
+      "gpuBytes": 2454676,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -86,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c7e7cdef6874c82d45c64490ae4e890b84df480ec8ac6ae19292bfd83e004fdb",
+      "hash": "sha256:0620843308205d30e53283250cbd544a039be3b02d88638001283d71dd5d9669",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -124,8 +133,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -141,17 +158,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:456e85519871c819015340be18374b469dab6477e0438124c01f78e25bfa6252",
+      "hash": "sha256:ba001a368a21122ec758d1da3b0710d34664a9aa81be23c2a6b0dfb34ca929ce",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -179,8 +196,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -196,17 +221,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:145984ff23a034e86024543cf5daffe340dc2f4fcc233dd406a65ed251b7676e",
+      "hash": "sha256:2226e2e953ca342ea4b1d1a2cf1c8e42a45df590a0d771679a673411d54a723a",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -234,8 +259,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -251,17 +284,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f43b702334bdf83741979eb222afd40589e29d10fcfb5de310dee7e204b9c3d8",
+      "hash": "sha256:9aa1d76b844d487a8375668ced990b02afc057bb8c832e470331931985c2d4ff",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -289,8 +322,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -306,17 +347,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:43035334da3c11ade4b7025715cf87cc7ca8f12be0e0f98afc1b79cb7ba2da8e",
+      "hash": "sha256:af7581ea5a9c33e0c5f9c7f7470a7c0b03acc23c9e56aff7a5ef61185bef6c58",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -344,8 +385,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -361,17 +410,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5b3f6ae1ed442af23b3b880d71577bd6864a213550ebc0c06a7b1f8846b767e7",
+      "hash": "sha256:bbc0ffcfb1a450bb25182d376aa865bd1ee254a08d6b26c517ff6c1fe33f17a0",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -399,8 +448,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -416,17 +473,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cdc8b14b2dce5ad99beec720cefaea1e24ef6fa51859e07e326c10e08c4cb7cc",
+      "hash": "sha256:ded0443aa12f2be33dcda3e3107147337904d746382b402f415c638cb9ba5bab",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -454,8 +511,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -471,17 +536,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6467daca5e8ccb3f4b4c2e4d278eb706b64c52e7b8c42a3b78cee7e43a318565",
+      "hash": "sha256:2f9025c17b0e005a8c2a4ead02b2496e4155c9993ec816d19e63cfd856450e45",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -509,8 +574,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -526,17 +599,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0eb1bcad976aa3d1c56a21bab9c5cf32d3f3cfaaed6fa4ad2d355d49209df074",
+      "hash": "sha256:fb6fe446bc19dba16b943e271bdc7a18a92ab2961e2b379e5c1024f9bd9be044",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -564,8 +637,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -581,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:52399fa918156670a6afc4a9dc5501b3b06be0455ea1f89a1f0400f6b32ada26",
+      "hash": "sha256:faa235f96a76630cfc4a5295c62fb5eb725a6ee77797fb0e13d9b8db7cf9af43",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -619,8 +700,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -636,17 +725,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fe20a20ea63a2dd552b2fa4ce9aabf6e58c38ab7cb061eeaa6af24a69d1a9e51",
+      "hash": "sha256:542a439c45bae13caacf59893449b004524d8dcaa4f41b5b6ffd73a3168b9845",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -674,8 +763,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -691,17 +788,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f15269195b9843668b78639c2acb4b895c99bffbaf68acd2f0b0d4564ed799c9",
+      "hash": "sha256:7ecaef7cf0225f4c0fe43bb38c9ca23ed1aee0bb209756ac49ce5dd683c8b771",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -729,8 +826,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -746,17 +851,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:54335929067c0128878f59f0b0ff2b80dafce8a2da7dbe8afa6ca245840d432d",
+      "hash": "sha256:9a723cd6a1723bebe02946273664f96ce8377381f50a90a5eba2b63b5cc20b89",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1444,
+        "triangles": 1363,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -784,8 +889,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -801,17 +914,17 @@
     },
     {
       "path": "medium-fi/twin-kiosk-open-undercroft-and-tiled-bay.png",
-      "hash": "sha256:e2486ff9cd5822b51b39175641327a5f898a1ba040ea992683f4a4ecb5e30754",
+      "hash": "sha256:2c215ba018e66269f315644796c17589d13364d840bdbcd651b3e5575f8ffffe",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -839,8 +952,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -856,17 +977,17 @@
     },
     {
       "path": "medium-fi/queen-mother-open-court-and-arcades.png",
-      "hash": "sha256:3593c8a51d8b33e74b3b7a1866c33258f867911afe8cfa946da54d753b7afbe8",
+      "hash": "sha256:1e6c6aef885c4e14cc94f812df26315045a341a69992ec83281c4764ae61e28a",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -894,8 +1015,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -911,17 +1040,17 @@
     },
     {
       "path": "medium-fi/three-courts-and-domed-roof-ranges.png",
-      "hash": "sha256:0d2ae705ddca26273324d55ee8c58d658838e1b11e7e9ed8bee8570c0834b2db",
+      "hash": "sha256:f62c369634c3bf7562be30867b7d9a28d46d57ccb09f323d22840bf58dae6ec0",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -949,8 +1078,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -966,17 +1103,17 @@
     },
     {
       "path": "medium-fi/harem-skyline.png",
-      "hash": "sha256:8b042150d50b8e5413e0ccfc8b7d95fe07ed122d7595dccf8e0875e1cb5058a1",
+      "hash": "sha256:5b3e092ac311c981cbdb20fd3916ee802ec3754832c5a3143d4d02f6c5c9de31",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1004,8 +1141,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1021,17 +1166,17 @@
     },
     {
       "path": "medium-fi/harem-district.png",
-      "hash": "sha256:4529618270d28910bf4dbd6a998815c1eefe5fb826c02db39fdfe3665b914c1f",
+      "hash": "sha256:a87beb3eeb1195b429d2ed76aeff3e45005fca02a8b42542f13dce7a5b064c59",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1059,8 +1204,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1076,17 +1229,17 @@
     },
     {
       "path": "medium-fi/harem-street.png",
-      "hash": "sha256:e7c1ffac69505c50693095363082e5be6b106e2cacfbefe2ad34554ad7c3e70a",
+      "hash": "sha256:2c00c2af2e7f98e16cf6a01024bd731d1223185cc787cba129050372195da5f4",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:6ac17516212e296e6e6853a1d11b60963d67dbf7fbbb47da04fce3181c6477b9",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:ba93694a3b73578412818746dc6c2430bc3ffa8c4500609430217ca00b789d1c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20527,
+        "triangles": 20721,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1114,8 +1267,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1131,17 +1292,17 @@
     },
     {
       "path": "medium-fi/harem-closeup.png",
-      "hash": "sha256:e1ecf1c82e49f4d0f9def582f9a227824ff3d215d79c920dc339c96b2b302ecb",
+      "hash": "sha256:5add58cb20f870b7453230ed0ee444d6e186d6b0eecab34e99c5c50de0cf4694",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1169,8 +1330,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1186,17 +1355,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0f99c1cc99cfe7dcf638f85993440489406c046167c744229873b458d062334c",
+      "hash": "sha256:0859f23d8b116eb3cecc693e2f278b0731920d3e1e63e3a546e253f9e2e69d94",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:ecf4957b3663c5f786a11b47eef37549f80320759c08242e90c893531ffd921c",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:35d2cda4cce2b4c3e340dbce3c5974f58043347ec9a0fa1e296e67d6c0227c1b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 7140,
+        "triangles": 7059,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1224,8 +1393,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1241,17 +1418,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5b3f6ae1ed442af23b3b880d71577bd6864a213550ebc0c06a7b1f8846b767e7",
+      "hash": "sha256:bbc0ffcfb1a450bb25182d376aa865bd1ee254a08d6b26c517ff6c1fe33f17a0",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:e02c2b465281c34e5ed9275024064c460d3bde3324310eafb3535d9e5edc5516",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:67be18e571c15f7ee7781b247640191a8847d42c98d1f647ea4e4734245edc69",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 9179,
+        "triangles": 9121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1279,8 +1456,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1296,17 +1481,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8371422d8ca34c3db2c435dea0df9ff5b8fde7277b941a90883f999d036a86c9",
+      "hash": "sha256:62547ea24603407cf6fc5e7fbebe18a5d5f1f0999ee2d3e5fbdac9b2d57040a6",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:6ac17516212e296e6e6853a1d11b60963d67dbf7fbbb47da04fce3181c6477b9",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:ba93694a3b73578412818746dc6c2430bc3ffa8c4500609430217ca00b789d1c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 20527,
+        "triangles": 20721,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1334,8 +1519,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,
@@ -1351,17 +1544,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d092ff3907b846204b058c2a0301d3749f352846280ae414fcf9f56d6f44f724",
+      "hash": "sha256:6b345de62a4dc5b6835962ae5b3ddfecc7a7b07fa13cb6bec0a085bc8a255362",
       "state": {
         "assetId": "molen.worldgen.structure.imperial_harem_topkapi_palace",
-        "runtimeHash": "sha256:72359c535333df60842bd02efbdb60a4de86d29ed51ab00ab5434da47f359d96",
-        "lodHash": "sha256:a1df5f891eeea978195fc7a88f8f075af17d83a610efee7367b7c829f3d51450",
+        "runtimeHash": "sha256:a26264758120bc09999a93d28889b4eb661be28cc7d4f7e26f567083c6d5b386",
+        "lodHash": "sha256:dbe0e128dd91f9b550cf67b5a765e2628ee3b2d5559860b6d9c44276ad3cbb2f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33259,
+        "triangles": 33581,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1389,8 +1582,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 3.5,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 119,
           "outlines": 6,

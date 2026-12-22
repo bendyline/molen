@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -270,7 +271,8 @@ function station(o, d) {
     // The shared internal partition is hidden; roof levels remain different, with a real exposed high endwall.
     if (hi) {
       const f = F(r, 2);
-      rect(o, 'wall', f, 0, 4.75, f.len, 7.72);
+      // From just under the low roof (4.57 m), so no slit is left at its edge.
+      rect(o, 'wall', f, 0, 4.5, f.len, 7.72);
     }
   }
 }
@@ -416,10 +418,10 @@ function build(o, _f, d = 3) {
   station(o, d);
   tower(o, d);
 }
-export const kaohsiungLighthouseSkyline = (o, f) => build(o, f, 0),
-  kaohsiungLighthouseDistrict = (o, f) => build(o, f, 1),
-  kaohsiungLighthouseStreet = (o, f) => build(o, f, 2),
-  kaohsiungLighthouseCloseup = (o, f) => build(o, f, 3);
+export const kaohsiungLighthouseSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  kaohsiungLighthouseDistrict = outward((o, f) => build(o, f, 1)),
+  kaohsiungLighthouseStreet = outward((o, f) => build(o, f, 2)),
+  kaohsiungLighthouseCloseup = outward((o, f) => build(o, f, 3));
 export const kaohsiungLighthouseModel = {
   id: 'kaohsiung_lighthouse',
   key: 'kaohsiung_lighthouse',
@@ -428,7 +430,7 @@ export const kaohsiungLighthouseModel = {
   title: 'Kaohsiung Lighthouse',
   category: 'lighthouse',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [30, 22, -35],

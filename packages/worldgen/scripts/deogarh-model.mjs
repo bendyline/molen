@@ -3,6 +3,10 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildDeogarhTemple } from './deogarh-temple-model.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/',
@@ -77,10 +81,10 @@ function build(out, detail) {
   };
   buildDeogarhTemple(emit, detail, r, sampleDeogarhTerrain);
 }
-export const buildDeogarhSkyline = (o) => build(o, 0),
-  buildDeogarhDistrict = (o) => build(o, 1),
-  buildDeogarhStreet = (o) => build(o, 2),
-  buildDeogarhCloseup = (o) => build(o, 3);
+export const buildDeogarhSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildDeogarhDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildDeogarhStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildDeogarhCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const deogarhStudy = {
   id: 'dashavatara_temple_deogarh',
   key: 'dashavatara_temple_deogarh',
@@ -90,7 +94,7 @@ export const deogarhStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: layered((o) => build(o, 3), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

@@ -771,10 +771,292 @@
       ]
     }
   ],
+  "fidelityTarget": "maximum",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u09/stade_de_france/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "seam": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.5,
+        "metallic": 0.5
+      },
+      "plastic": {
+        "slot": "trim",
+        "name": "molded-seat-and-paint",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "name": "pitch-grass",
+        "localRef": "palette:#fefefe",
+        "roughness": 1,
+        "metallic": 0
+      },
+      "brick": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.14
+      },
+      "glassClear": {
+        "slot": "window",
+        "localRef": "palette:#efffff",
+        "name": "clear-lantern-glass",
+        "roughness": 0.16,
+        "metallic": 0.04,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.22
+        ],
+        "alphaMode": "BLEND",
+        "doubleSided": true
+      }
+    },
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "seam": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0.5
+          },
+          "plastic": {
+            "slot": "trim",
+            "name": "molded-seat-and-paint",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "name": "pitch-grass",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "glassClear": {
+            "slot": "window",
+            "localRef": "palette:#efffff",
+            "name": "clear-lantern-glass",
+            "roughness": 0.16,
+            "metallic": 0.04,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.22
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 1.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "seam": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0.5
+          },
+          "plastic": {
+            "slot": "trim",
+            "name": "molded-seat-and-paint",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "name": "pitch-grass",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "glassClear": {
+            "slot": "window",
+            "localRef": "palette:#efffff",
+            "name": "clear-lantern-glass",
+            "roughness": 0.16,
+            "metallic": 0.04,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.22
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "seam": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0.5
+          },
+          "plastic": {
+            "slot": "trim",
+            "name": "molded-seat-and-paint",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "name": "pitch-grass",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "glassClear": {
+            "slot": "window",
+            "localRef": "palette:#efffff",
+            "name": "clear-lantern-glass",
+            "roughness": 0.16,
+            "metallic": 0.04,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.22
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.3
+      }
+    }
+  },
   "assetId": "molen.worldgen.structure.stade_de_france",
   "category": "stadium",
   "quality": "detailed",
   "actualBounds": {
+    "min": [
+      -147.92041015625,
+      -11.020000457763672,
+      -171.5669708251953
+    ],
+    "max": [
+      148.86541748046875,
+      61,
+      168.8354034423828
+    ]
+  },
+  "mesh": {
+    "triangles": 833058,
+    "vertices": 1762108,
+    "materials": 8,
+    "bytes": 73436960,
+    "sha256": "sha256:7b7495fda41bb4850f22a2201ffb9e22c08a1d19b227fda79c290cc0594883eb",
     "min": [
       -147.92041015625,
       -11.020000457763672,

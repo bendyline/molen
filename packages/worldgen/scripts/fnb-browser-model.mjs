@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { fnbPlan } from './fnb-stadium-plan.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const TAU = 2 * Math.PI,
@@ -379,7 +380,11 @@ function build(destination, d) {
     }
   }
 }
-export const buildFnbSkyline = (o) => build(o, 0);
-export const buildFnbDistrict = (o) => build(o, 1);
-export const buildFnbStreet = (o) => build(o, 2);
-export const buildFnbCloseup = (o) => build(o, 3);
+export const buildFnbSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 });
+export const buildFnbDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 });
+export const buildFnbStreet = outward((o) => build(o, 2), { maxTriangles: 16000 });
+export const buildFnbCloseup = outward((o) => build(o, 3), {
+  maxTriangles: 64000,
+  dropUnseen: true,
+  bowl: true,
+});

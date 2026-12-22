@@ -16,4 +16,4 @@ The original 5 m terrain is preserved. Fine platform and paving geometry may dif
 
 The estimated threshold is 8.407 m HKPD, based on the nearly level seaward survey terrace. The model origin remains at the pinned survey datum inside the building.
 
-Build: `node content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station/models/generate-tai-tam-tuk-raw-water-pumping-station.mjs`. Add `--check` to verify exact regeneration. 2175 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station/models/generate-tai-tam-tuk-raw-water-pumping-station.mjs`. Add `--check` to verify exact regeneration. 2632 triangles; 8 materials; no embedded photographs.

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = new URL(
   '../../../content/worldgen/source/places/ud/udt/saint_michaels_castle/',
@@ -904,7 +905,7 @@ export const saintMichaelStudy = {
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
   previewImage: 'shots/shared/angle-0.png',
-  build: (o) => buildSaintMichaelRuntime(o),
+  build: outward((o) => buildSaintMichaelRuntime(o), { grade: -24 }),
   surfaceOverrides: saintMichaelSurfaces,
   brief:
     'Current Saint Michael’s Castle: rounded near-square salmon exterior around an open octagonal court and two triangular service courts, low green roofs, gold church spire and separate river dome/lantern, monumental south pediment/obelisks, north colonnade/balcony/stair and physically open mapped south entrance.',

@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/gc/gcx/york_minster/',
@@ -851,10 +852,10 @@ function build(raw, d) {
   eastWindow(face, d);
   buttresses(face, d);
 }
-export const buildYorkSkyline = (o) => build(o, 0);
-export const buildYorkDistrict = (o) => build(o, 1);
-export const buildYorkStreet = (o) => build(o, 2);
-export const buildYorkCloseup = (o) => build(o, 3);
+export const buildYorkSkyline = layered((o) => build(o, 0));
+export const buildYorkDistrict = layered((o) => build(o, 1));
+export const buildYorkStreet = layered((o) => build(o, 2));
+export const buildYorkCloseup = layered((o) => build(o, 3));
 export const yorkStudy = {
   id: 'york_minster',
   key: 'york_minster',
@@ -864,7 +865,7 @@ export const yorkStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual York Minster exterior: pinnacled twin western towers, great west window/three closed portals, broad flat crossing tower, long lead-gray nave/choir, stepped aisles/flying buttresses, gabled transepts/rose and northeast octagonal chapter house with its steep pyramid roof.',

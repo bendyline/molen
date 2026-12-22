@@ -5,6 +5,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -935,7 +936,7 @@ export function buildMonument(out, level = 'master') {
   museum(out, detail);
   surroundings(out, detail);
 }
-export const buildMonumentSkyline = (out) => buildMonument(out, 'skyline');
-export const buildMonumentDistrict = (out) => buildMonument(out, 'district');
-export const buildMonumentStreet = (out) => buildMonument(out, 'street');
-export const buildMonumentCloseup = (out) => buildMonument(out, 'closeup');
+export const buildMonumentSkyline = outward((out) => buildMonument(out, 'skyline'), { ground: ['turf'], grade: -10 });
+export const buildMonumentDistrict = outward((out) => buildMonument(out, 'district'), { ground: ['turf'], grade: -10, maxTriangles: 4000 });
+export const buildMonumentStreet = outward((out) => buildMonument(out, 'street'), { ground: ['turf'], grade: -10 });
+export const buildMonumentCloseup = outward((out) => buildMonument(out, 'closeup'), { ground: ['turf'], grade: -10 });

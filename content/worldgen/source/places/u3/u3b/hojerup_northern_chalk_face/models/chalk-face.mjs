@@ -1,6 +1,7 @@
 import profile from '../face-profile.json' with { type: 'json' };
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   chalk: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 1 },
@@ -191,8 +192,8 @@ function build(out, d) {
     quad(out, 'chalk', a, b, c, e, edgeColor, rev);
   }
 }
-export const buildSkyline = (out) => build(out, 0),
-  buildDistrict = (out) => build(out, 1),
-  buildStreet = (out) => build(out, 2),
-  buildCloseup = (out) => build(out, 3),
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['chalk'], maxTriangles: 1000 }),
+  buildDistrict = outward((out) => build(out, 1), { ground: ['chalk'], maxTriangles: 4000 }),
+  buildStreet = outward((out) => build(out, 2), { ground: ['chalk'] }),
+  buildCloseup = outward((out) => build(out, 3), { ground: ['chalk'] }),
   buildMaster = buildCloseup;

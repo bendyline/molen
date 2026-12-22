@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 function quad(o, slot, p, n, c) {
@@ -1123,9 +1124,21 @@ function build(o, d) {
   terminals(o, d);
 }
 export const spreckelsOrganPavilion = (o) => build(o, 3),
-  spreckelsOrganPavilionStreet = (o) => build(o, 2),
-  spreckelsOrganPavilionDistrict = (o) => build(o, 1),
-  spreckelsOrganPavilionSkyline = (o) => build(o, 0);
+  spreckelsOrganPavilionStreet = outward((o) => build(o, 2), {
+    grade: -4,
+    open: ['metal'],
+    maxTriangles: 16000,
+  }),
+  spreckelsOrganPavilionDistrict = outward((o) => build(o, 1), {
+    grade: -4,
+    open: ['metal'],
+    maxTriangles: 4000,
+  }),
+  spreckelsOrganPavilionSkyline = outward((o) => build(o, 0), {
+    grade: -4,
+    open: ['metal'],
+    maxTriangles: 1000,
+  });
 const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.85, metallic: 0 },
@@ -1156,7 +1169,7 @@ export const spreckelsOrganPavilionModel = {
     { name: 'back', position: [24, 23, -38], lookAt: [0, 9, -8] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -4 },
-  build: spreckelsOrganPavilion,
+  build: outward(spreckelsOrganPavilion, { grade: -4, open: ['metal'] }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

@@ -16,4 +16,4 @@ The 30.05 m cross finial height, lancet positions, unpictured roof equipment and
 
 The original terrain is unchanged. Local street grade, threshold levels and height against the mapped terrain remain approximate.
 
-Build: `node content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/models/generate-santa-capilla.mjs`. Add `--check` to verify exact regeneration. 11968 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d9/d9b/basilica_of_santa_capilla/models/generate-santa-capilla.mjs`. Add `--check` to verify exact regeneration. 14177 triangles; 6 materials; no embedded photographs.

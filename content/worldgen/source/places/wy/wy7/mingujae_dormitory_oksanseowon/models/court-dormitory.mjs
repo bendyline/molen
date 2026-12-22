@@ -283,6 +283,8 @@ export function buildDormitory(out, site, level) {
   const P = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
   const D = deck.top;
   const F = { P };
+  /** The end walls over the ceiling, 3 cm behind the face of the walls below. */
+  const wallEnd = wall.right + 0.055;
   const box = (slot, a, b, y, h, v, w, color, bottom = false) => {
     if (Math.min(b - a, h - y, w - v) > 0.003)
       fbox(out, slot, F, a, b, y, h, v, w, color, { bottom });
@@ -346,7 +348,7 @@ export function buildDormitory(out, site, level) {
       for (const e of [1.823, 1.924])
         box('beam', l + 0.107, r - 0.107, D + e, D + e + 0.031, 1.298, 1.315, tealDark);
     if (openBays.includes(i)) {
-      box('ochre', l + 0.119, r - 0.119, D, D + 1.82, wall.back - 0.035, wall.back + 0.062, ochre);
+      box('ochre', l + 0.119, r - 0.119, D, D + 1.82, wall.back, wall.back + 0.062, ochre);
       if (level > 0) {
         for (const s of [-1, 1]) {
           const u2 = u + s * 0.942;
@@ -507,7 +509,7 @@ export function buildDormitory(out, site, level) {
           'base',
           u - 0.153,
           u + 0.158,
-          step - 0.141,
+          step - 0.6,
           D - 0.141,
           v - 0.134,
           v + 0.134,
@@ -553,8 +555,8 @@ export function buildDormitory(out, site, level) {
       wall.left,
       wall.right,
       D + 0.071,
-      D + 1.934,
-      wall.back - 0.071,
+      D + 2.05,
+      wall.back - 0.04,
       wall.back + 0.012,
       plaster,
     );
@@ -679,6 +681,16 @@ export function buildDormitory(out, site, level) {
       level === 0
         ? [-1, -0.54, 0, 0.54, 1]
         : [-1, -0.874, -0.683, -0.48, -0.262, 0, 0.226, 0.48, 0.67, 0.86, 1];
+    /** Height of the tile sheet over x, on the line of its quads at t. */
+    const roofAt = (x, t) => {
+      const u = x / (length - hip * t),
+        j = Math.max(
+          1,
+          xs.findIndex((w) => w >= u - 1e-9),
+        ),
+        [a, b] = [T(xs[j - 1], t, 1), T(xs[j], t, 1)];
+      return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+    };
     for (const s of [-1, 1]) {
       for (const [i, t] of ts.slice(0, -1).entries()) {
         const k = ts[i + 1];
@@ -695,21 +707,24 @@ export function buildDormitory(out, site, level) {
       for (const [j, u] of xs.slice(0, -1).entries()) {
         const w = xs[j + 1],
           a = T(u, 0, s),
-          b = T(w, 0, s),
-          inset = 0.86;
+          b = T(w, 0, s);
         face('beam', [a, b, [b[0], b[1] - 0.118, b[2]], [a[0], a[1] - 0.118, a[2]]], red, [
           0,
           0,
           s,
         ]);
+      }
+      // The eaves are lined back to the ceiling; past the end walls only a board runs under the tiles.
+      const stops = [...xs.map((u) => u * length), -wallEnd, wallEnd].sort((a, b) => a - b);
+      for (const [j, a] of stops.slice(0, -1).entries()) {
+        const b = stops[j + 1],
+          [y, z] = [a, b].map((x) => roofAt(x, 0)),
+          inside = Math.abs(a + b) < 2 * wallEnd;
+        const back = (x, h) =>
+          inside ? [x, D + 2.075, s * 1.735] : [x, h - 0.17, s * depth * 0.86];
         face(
           'beam',
-          [
-            [a[0], a[1] - 0.11, a[2]],
-            [b[0], b[1] - 0.11, b[2]],
-            [b[0], b[1] - 0.17, b[2] * inset],
-            [a[0], a[1] - 0.17, a[2] * inset],
-          ],
+          [[a, y - 0.11, s * depth], [b, z - 0.11, s * depth], back(b, z), back(a, y)],
           tealDark,
           [0, -1, 0],
         );
@@ -783,6 +798,44 @@ export function buildDormitory(out, site, level) {
         if (next < 1) points.push(T(side, next, -1));
         face('post', points, i % 2 ? darkRed : red, [side, 0, 0]);
       }
+      // The end wall goes on over the ceiling to the underside of the tiles, plastered between the
+      // purlins and boarded under the two eaves.
+      const x = side * wallEnd,
+        eave = 1.735,
+        at = 1 - eave / depth,
+        k = ts.findIndex((t) => t > at);
+      const rise0 = roofAt(x, ts[k - 1]),
+        head = rise0 + ((roofAt(x, ts[k]) - rise0) * (at - ts[k - 1])) / (ts[k] - ts[k - 1]);
+      const foot = D + 2;
+      const fan = (slot, color, points) => {
+        for (const [i, q] of points.slice(1, -1).entries())
+          face(
+            slot,
+            [points[0], q, points[i + 2]].map(([v, y]) => [x, y, v]),
+            color,
+            [side, 0, 0],
+          );
+      };
+      const slope = ts.slice(k).map((t) => [depth * (1 - t), roofAt(x, t)]);
+      fan('ochre', ochre, [
+        [0, foot],
+        [eave, foot],
+        [eave, head],
+        ...slope,
+        ...slope
+          .slice(0, -1)
+          .reverse()
+          .map(([v, y]) => [-v, y]),
+        [-eave, head],
+        [-eave, foot],
+      ]);
+      for (const s of [-1, 1])
+        fan('beam', tealDark, [
+          [s * eave, foot],
+          [s * depth, roofAt(x, 0) - 0.11],
+          ...ts.slice(0, k).map((t) => [s * depth * (1 - t), roofAt(x, t)]),
+          [s * eave, head],
+        ]);
       const [a, h] = T(side, 1, 1);
       box('tile', a - 0.074, a + 0.074, h - 0.053, h + 0.201, -0.161, 0.161, roofGrey[0]);
     }
@@ -793,8 +846,8 @@ export function buildDormitory(out, site, level) {
         face(
           'tile',
           [
-            [a, y - 0.019, s * 0.115],
-            [b, z - 0.019, s * 0.115],
+            [a, y - 0.1, s * 0.115],
+            [b, z - 0.1, s * 0.115],
             [b, z + 0.134, 0],
             [a, y + 0.134, 0],
           ],
@@ -806,12 +859,12 @@ export function buildDormitory(out, site, level) {
   function soffit() {
     const a = wall.left - 0.205,
       b = wall.right + 0.205;
-    // The opaque roof lining is visible from inside the open rooms.
-    box('beam', a, b, D + 2.044, D + 2.105, -1.742, 1.731, wood, true);
+    // The opaque roof lining is visible from inside the open rooms. It ends in the end walls.
+    box('beam', 0.03 - wallEnd, wallEnd - 0.03, D + 2.044, D + 2.105, -1.742, 1.731, wood, true);
     if (level === 0) return;
     const count = level === 1 ? 11 : level === 2 ? 21 : 31;
     for (let i = 0; i < count; i++) {
-      const u = a + ((b - a) * (i + 0.5)) / count;
+      const u = wallEnd * ((2 * i + 1) / count - 1);
       box('beam', u - 0.021, u + 0.021, D + 2.006, D + 2.047, -1.751, 1.745, darkRed, true);
     }
     for (const v of [-1.308, -0.521, 0.326, 1.197])

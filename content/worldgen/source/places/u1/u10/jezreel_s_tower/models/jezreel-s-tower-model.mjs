@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -516,10 +517,10 @@ function build(out, level) {
   else elevations(out, level);
   assemblyHall(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3), { maxTriangles: 64000 });
 const recipe = 'jezreel-s-tower-model.mjs';
 const viewingDate = '1903-08-01';
 const camera = [62, 42, 61],

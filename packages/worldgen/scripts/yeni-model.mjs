@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -930,10 +931,10 @@ function build(target, d) {
   fountain(out, face, d);
   for (const m of plans.minarets) minaret(face, m, d);
 }
-export const buildYeniSkyline = (o) => build(o, 0),
-  buildYeniDistrict = (o) => build(o, 1),
-  buildYeniStreet = (o) => build(o, 2),
-  buildYeniCloseup = (o) => build(o, 3);
+export const buildYeniSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+  buildYeniDistrict = outward((o) => build(o, 1), { grade: -3 }),
+  buildYeniStreet = outward((o) => build(o, 2), { grade: -3 }),
+  buildYeniCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const yeniStudy = {
   id: 'new_mosque',
@@ -944,7 +945,7 @@ export const yeniStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

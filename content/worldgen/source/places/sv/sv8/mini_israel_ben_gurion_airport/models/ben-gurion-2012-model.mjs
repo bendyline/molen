@@ -10,6 +10,7 @@ import { transform } from '../../../../../../../../packages/worldgen/scripts/her
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { surfaces } from './ben-gurion-exhibit-model.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export { surfaces };
 
@@ -339,7 +340,7 @@ export function buildAirportExhibit(out, level) {
   apron(out, detail);
   for (const plane of layout.aircraft) aircraft(out, plane, detail);
 }
-export const buildSkyline = (out) => buildAirportExhibit(out, 'skyline');
-export const buildDistrict = (out) => buildAirportExhibit(out, 'district');
-export const buildStreet = (out) => buildAirportExhibit(out, 'street');
-export const buildCloseup = (out) => buildAirportExhibit(out, 'closeup');
+export const buildSkyline = outward((out) => buildAirportExhibit(out, 'skyline'));
+export const buildDistrict = outward((out) => buildAirportExhibit(out, 'district'));
+export const buildStreet = outward((out) => buildAirportExhibit(out, 'street'));
+export const buildCloseup = outward((out) => buildAirportExhibit(out, 'closeup'));

@@ -8,6 +8,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { alignment } from './alignment.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const concrete = rgb('c5c6bf');
 const pier = rgb('b0b4ad');
@@ -294,6 +295,6 @@ function build(out, detail) {
   piers(out, detail);
   accessiblePaths(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });

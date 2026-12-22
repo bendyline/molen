@@ -1,6 +1,7 @@
 /** Da Nang's five-tube dragon arches, from published engineering sections and primary photographs. */
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, normalize, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const gold = [0.98, 0.57, 0.018],
@@ -679,7 +680,7 @@ export const dragonBridgeStudy = {
   key: 'dragon_river_bridge',
   title: 'Dragon Bridge, Da Nang',
   wikidataId: 'Q5305270',
-  build: buildDragonBridge,
+  build: outward(buildDragonBridge),
   brief:
     'Hybrid five-span bridge with three five-tube yellow arches, real horseshoe connectors, triple-bar splayed hangers, folded dorsal plates, layered dragon head and tail, concrete lower arches, twin sidewalks and three eastern approach spans.',
   refs: [

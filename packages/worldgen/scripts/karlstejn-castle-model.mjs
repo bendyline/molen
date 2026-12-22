@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1036,7 +1037,7 @@ export const karlstejnStudy = {
   category: 'castle',
   wikidataId: 'Q266698',
   mapFrame: 'map-frame.json',
-  build: (out) => buildKarlstejnRuntime(out),
+  build: outward((out) => buildKarlstejnRuntime(out), { grade: -29 }),
   brief:
     'Stepped Gothic castle with separately mapped Great and Marian towers, slate roofs, timber galleries, Imperial Palace and round eastern tower, Burgrave House, well tower, gatehouses, crenellated curtains and two elevated covered passages.',
   sourceFacts: {

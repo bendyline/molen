@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.samtavisi_cathedral",
-  "sourceHash": "sha256:8ef14b8a816db477e8f32109a906573f4709592a5dadac45e8793c249effcb5e",
-  "runtimeHash": "sha256:425f51dbc5726246c3ea659b03168459d99201f284c4db5bb95bd09ea28d6d95",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+    "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad"
+  },
+  "sourceHash": "sha256:33975c1da826ea7aa60af55506232729c4c04378548e89fcc46f2ff45d1d68cd",
+  "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4fdcc1efe869817cbbfcdb6f8f61011feb86618a595fbe937449ca63fe1d0b8d",
-      "bytes": 25604,
-      "gzipBytes": 4802,
-      "triangles": 240,
-      "cpuBytes": 24192,
-      "gpuBytes": 24192,
+      "hash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
+      "bytes": 38184,
+      "gzipBytes": 6787,
+      "triangles": 362,
+      "cpuBytes": 36768,
+      "gpuBytes": 36768,
       "errorMeters": 1.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:db9632624c6d58efe82b4becc3b89313cff42a17cbc258a53e1c2327c1291550",
-      "bytes": 208908,
-      "gzipBytes": 55055,
-      "triangles": 2172,
-      "cpuBytes": 200448,
-      "gpuBytes": 200448,
+      "hash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
+      "bytes": 243724,
+      "gzipBytes": 62288,
+      "triangles": 2562,
+      "cpuBytes": 235264,
+      "gpuBytes": 235264,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:374e4f371d41e478cf93505209ae99318515027988bf63e95a64735e78da6c2b",
-      "bytes": 558008,
-      "gzipBytes": 140567,
-      "triangles": 6072,
-      "cpuBytes": 549540,
-      "gpuBytes": 549540,
+      "hash": "sha256:b1044508cade5ae21d5e758928ec388d50827f58734e5befda7623e762b4a565",
+      "bytes": 596164,
+      "gzipBytes": 150017,
+      "triangles": 6496,
+      "cpuBytes": 587692,
+      "gpuBytes": 587692,
       "errorMeters": 0.22,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:356679b1845fa1499578e9f571a3445c951acedf99892768437b8f7be4e87c40",
-      "bytes": 752116,
-      "gzipBytes": 190658,
-      "triangles": 8326,
-      "cpuBytes": 743640,
-      "gpuBytes": 743640,
+      "hash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
+      "bytes": 799796,
+      "gzipBytes": 203311,
+      "triangles": 8820,
+      "cpuBytes": 791320,
+      "gpuBytes": 791320,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2c0c82e0407603d38f0e7287c187393513537117a582fbcce61ecb827791ef47",
+      "hash": "sha256:96fbb7df81fd80fd10807551cd5f4dd96b72e3de8fd160280b187ede129635d8",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -125,20 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b708262c7c7ecc64aa26cf16e9ec78f7a3f7a2aa028af3d15a861cee5b2f92bb",
+      "hash": "sha256:282cd447f9bf2f111494cd64f55ce3a235b8c59067d79b465edc636e1ac1a1c9",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -166,20 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e6d1e1e4c5508c756aad4e47e08448f5fd0559b07f3ead24ad46bf48f4fe8394",
+      "hash": "sha256:9f90b60b707f5e0145394ca67c201ec9f25223154da620565ea5ffc49237440f",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -207,20 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0e773d2f40939da7c2a19bf7716bc95fd8993f66204f70cd5a0090e4a2777fd5",
+      "hash": "sha256:385409085808c98ffcd6e9b106630cc6cfd14f36add4fe3cccd11166735b756d",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -248,20 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:08b37d5fee5b58ca32999ce7d055c0bb7130e03e82063bae8cd317c4e039880a",
+      "hash": "sha256:773bce2f59e6fa3be058482c0f35163eb1563f0f90d9415adc1e46350ead2dfc",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -289,20 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9471222572a3900b5103170c2cae55b0e61b696d9d82a335f3ef571fb683d6c8",
+      "hash": "sha256:bef79601e5ba26a23bda2c06a9e45e215f21fa213d46a5112787559810068a44",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -330,20 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a741ef7ccb1ef8585d13953bd1cb4c9eded9109ce77b0524a6b489ce0bd51047",
+      "hash": "sha256:604c55de322e144a0357bdd8973e58bc2a3eaf2d6bdaccd86bc5a3d56fa9969c",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -371,20 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cfa84994094b81cf31ef6e0289e3c1721836c4972a6183fcef90cfc0bb28dd65",
+      "hash": "sha256:96df116a12d3560ff5ff74fd685d67927d250abab0b71474069a4cfe0102e0c3",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -412,20 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5952cbf3965c74eabcc11739242f16e2dd3d24bc4902013f89116c947834bc1d",
+      "hash": "sha256:7c735b43b896bb86f8fa93144b1263cacd3d31b9da4a761e568fd61c09105906",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -453,20 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2b7bc59f910a20add62676d3545dbc72ca5b3698b7419a6c211a0a8a027a7b2c",
+      "hash": "sha256:526a86c57641c6c45aa3fa5ee31467c98af97e0409e518e19e797cd9fdf4c9fd",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -494,20 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0b264230a59ce5249b6c5d1e4c9c0e25dfbdd70e0221be043adbd697054e4e9e",
+      "hash": "sha256:b5ab0a5488c78d17a08ab103bc8fc926a9d1113d38d7c90bace08ace37f5f10d",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -535,20 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:172eb600cb9086acd100b2f86a55616dd966455a89417d4e4aca1353f860356e",
+      "hash": "sha256:35877cfb2f5fb52309d1262a98aa9cd257b750c5bcaa8012fc673a7764790c32",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -576,20 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9c01f2bebd3e5bf30e8a93946a3932d04f259321e00362e40b3dcf4091964e0d",
+      "hash": "sha256:680519c4e9f95c48d262b3f23e11d9a1241e79a7260d4fcef5ac4250c722fcec",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21042,
+        "triangles": 21164,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -617,20 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-cross-deep-niches-and-diamonds.png",
-      "hash": "sha256:2362df516d6fef2a3c96e995fd17a82cbd9e3d11c3ccbc8f601dcefc8dff1893",
+      "hash": "sha256:ed2f5757d2c1a1b6c4f0ab34eab8400a5d1f74def3aeefed4d52f481eaae948f",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 33314,
+        "triangles": 33761,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -658,20 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-gable-and-blind-arcades.png",
-      "hash": "sha256:ee3374c0f4b8aa861b5876eb685763c71d785802cb0134a1462af2156febd279",
+      "hash": "sha256:a54dfaf213e3e124e17c4f931c607a022851fdab6363e27b91d8ef3be45634e1",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 33314,
+        "triangles": 33761,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -699,20 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/faceted-slit-drum-and-cone.png",
-      "hash": "sha256:af669dce89f4808fdd0cd5a7fcf2026ae3fbe581cb65eeb053478df9ea0870bc",
+      "hash": "sha256:f9436e1e1ffc362e5ce9b9dc02ef3e3921dbf7e35a833582f4930d050b36ad3d",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -740,20 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-western-door-and-steps.png",
-      "hash": "sha256:8013a4a25c32e1b4c5a0c9b6e9e691d80074dcc06e0ccac4feed423a97fe5f51",
+      "hash": "sha256:21909d54b97805cef5d900f05b56068e399c66164edd08613db484099f463982",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 33314,
+        "triangles": 33761,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -781,20 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/estimated-west-north-and-roof-joins.png",
-      "hash": "sha256:0940f4b1561b0a1fb71e7c2e7020157d932227dba0dc7dd53349868c6d55816d",
+      "hash": "sha256:9bf7f930330dbb367ee82cf72a0d5813ebbf2510bbc89f14dc140abb68ee04bd",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33372,
+        "triangles": 33866,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -822,20 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roof-and-signed-plan.png",
-      "hash": "sha256:557b4bb11f6d39f869ef8c9e2814f0c1771a66c07f4845a326a4c58eb026faea",
+      "hash": "sha256:a52538b469458d190115d5ce8d4f0de5caca521536d04271d69e369e09c99cc8",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -863,20 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-samtavisi-skyline.png",
-      "hash": "sha256:77cf26f350c33ded1d33d1e3d78e9cfdd81b46c0041c9046fa63940abfb0a533",
+      "hash": "sha256:4d2e1df208086e51be7d13ddfa5bf33e652a30bad485040c4788d9d0b5a74630",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -904,20 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-samtavisi-district.png",
-      "hash": "sha256:e16d53bbb7bae0f0efb228d4803768338fa09105e9d0190ba1f8105ccd2a2c53",
+      "hash": "sha256:3597ab0eaa0b4e9f67328f31e7dd6ef1d1101d43fc1cbb82e9babebc66b8020b",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -945,20 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-samtavisi-street.png",
-      "hash": "sha256:e7409c5218a629b3f807c6124fd69d37b06bbf785af1b01b21639ce32e20912f",
+      "hash": "sha256:80901e575654b246f9919cf0bed938e5dfa6528afb2e1cae398ec9640b313fe6",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:b1044508cade5ae21d5e758928ec388d50827f58734e5befda7623e762b4a565",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31142,
+        "triangles": 31566,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -986,20 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-samtavisi-closeup.png",
-      "hash": "sha256:09e4c05dd966a19336f4704954ed70ba7cecc1161713513332d5adfb41c8fef8",
+      "hash": "sha256:58ac7b0a572b5f31b62d98c81fa7f1a35938ab7e6a80c3ca9a5d86a3404925e8",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -1027,20 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c78d08d3b0951db1081fbb0daebd5eade9c81d8fccd00bd8867f6c55a1a95352",
+      "hash": "sha256:cc75fa85bee236a9ea0a76415df17a6705cc2294f338aa7be4cae58adebf8d38",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:de1a98cdb7e8a6e8568302300f745365c960fb6637ffc7aa0ab18e4bdd9879cc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25310,
+        "triangles": 25432,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -1068,20 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9471222572a3900b5103170c2cae55b0e61b696d9d82a335f3ef571fb683d6c8",
+      "hash": "sha256:bef79601e5ba26a23bda2c06a9e45e215f21fa213d46a5112787559810068a44",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:0dd3fa25788bd2b04f716d7ebd0f1d619c354159864434b85c0caf72f2733925",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 27242,
+        "triangles": 27632,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -1109,20 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c71203a66a2b167247a09e6812b27e4affb91b0ca8fe7b2e280d37df885720e5",
+      "hash": "sha256:e33ef91142af410cd1df7c731ff3918104a4d69d9fdbc8dbec347762b077ffb4",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:b1044508cade5ae21d5e758928ec388d50827f58734e5befda7623e762b4a565",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 31142,
+        "triangles": 31566,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -1150,20 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:725b77d1ff2f467f40f01b1a4a3acdecfd0db4ca5ab02a6453eb3573d82735d2",
+      "hash": "sha256:6fc0084281665b41659941f582ad9d1e4342bb05c78c603c1122fd67c91eb413",
       "state": {
+        "assetId": "molen.worldgen.structure.samtavisi_cathedral",
+        "runtimeHash": "sha256:6b5d4e7716b3042950f2ff80cf85fc56ba477e20af87344d9db66158a0e26fad",
+        "lodHash": "sha256:a21a8752f76e09db10849b111a06a79c4e154bd263632ab365fdbeb9dee3e78d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33396,
+        "triangles": 33890,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sz/szr/samtavisi_cathedral/terrain-review.terrain.json",
@@ -1191,8 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.5937,
+          15.4796,
+          0.6157
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

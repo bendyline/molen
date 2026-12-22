@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pont_de_normandie",
-  "sourceHash": "sha256:99d9a782e85a07f6bb1764eadc8cf94e62bf5ef90795c0066f7ecaee1c429fcf",
-  "runtimeHash": "sha256:231b0331f88150425982ed947411ae4aeae78fde9cf35d5752231dd477f33b8e",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.pont_de_normandie",
+    "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc"
+  },
+  "sourceHash": "sha256:cd484cf5bc637be734480fa669062807cc2029abca4779f129a2b31cd5195f92",
+  "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c15a61f2a9c847b8bc7db00ff5eef1992cf37df92fe2f107af575c8506933ba2",
-      "bytes": 81052,
-      "gzipBytes": 15520,
-      "triangles": 944,
-      "cpuBytes": 79680,
-      "gpuBytes": 79680,
+      "hash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
+      "bytes": 83944,
+      "gzipBytes": 16133,
+      "triangles": 1000,
+      "cpuBytes": 82572,
+      "gpuBytes": 82572,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8bdad2db4de5b8626c42362a08d42cc96a8eb5dca1fa31896a6205e88acf8fcb",
-      "bytes": 331804,
-      "gzipBytes": 83057,
-      "triangles": 3392,
-      "cpuBytes": 326784,
-      "gpuBytes": 326784,
+      "hash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
+      "bytes": 341920,
+      "gzipBytes": 85787,
+      "triangles": 3584,
+      "cpuBytes": 336900,
+      "gpuBytes": 336900,
       "errorMeters": 4,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0c81ea8d8ff983ffe5cb2cdbfeb2b1b61904d013ca0b3b87421588b45ee02f18",
-      "bytes": 1436688,
-      "gzipBytes": 297326,
-      "triangles": 14945,
-      "cpuBytes": 1431608,
-      "gpuBytes": 1431608,
+      "hash": "sha256:a419ee794a94abde35e0e0e6798d9b8876999397c0aecc2962873902852ad85b",
+      "bytes": 1419820,
+      "gzipBytes": 295838,
+      "triangles": 14900,
+      "cpuBytes": 1414740,
+      "gpuBytes": 1414740,
       "errorMeters": 3.4097338760074916,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:db7adfa68b27bd4fe8161e5fc0bf27a06ab2ecfd9598f8598f855e4b3b088643",
-      "bytes": 6598808,
-      "gzipBytes": 1405410,
+      "hash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
+      "bytes": 6586652,
+      "gzipBytes": 1403385,
       "triangles": 63049,
-      "cpuBytes": 6593684,
-      "gpuBytes": 6593684,
+      "cpuBytes": 6581532,
+      "gpuBytes": 6581532,
       "errorMeters": 1.1438284871070057,
       "drawCalls": 4
     }
@@ -122,8 +136,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bfc873573ecb1b411d0791f2a0700f76e2f7bbfcf44a646dfe66d59b5bc12023",
+      "hash": "sha256:0e0d6b07e5bc1165a72aba2f3550971ccaab7281343f1556651ff704435a00a6",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -137,12 +154,12 @@
         },
         "position": [
           433,
-          390.55,
+          390.565,
           913
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -155,13 +172,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9fe9727ffbfe7447a88a820d89bd6a3a5a8d6f7de07654f72c0fec031c3e302d",
+      "hash": "sha256:44ce09a9e4e939db525ff58295f76543f5e3719f329543de432598068a8ff43b",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -175,12 +204,12 @@
         },
         "position": [
           433,
-          390.55,
+          390.565,
           913
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -193,13 +222,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5cb9a424c3dc886468d38085031f1b806f5527bdd2f249e9e2f0d2e8930c9433",
+      "hash": "sha256:eef97cce34ba9f52ff32529d5f8038d83832aed8d85e5bb0b8ca74b3043bf8c8",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -213,12 +254,12 @@
         },
         "position": [
           433,
-          390.55,
+          390.565,
           913
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -231,13 +272,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:52ec56315bf0e40957c80cf1d97c0ccf6105fcfffec7436ddf6255c03579c528",
+      "hash": "sha256:d79e15e109fd2ff69dce0b85e23f233722638185f69338ecae8565f5b29ea6ec",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -251,12 +304,12 @@
         },
         "position": [
           433,
-          390.55,
+          390.565,
           913
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -269,19 +322,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4700df43e017ab33003304935c7624c9bb306a5e0f14111b2132c383b1983280",
+      "hash": "sha256:308eeac75d140d76d6b7e6a660758a5ed64a479737d1a053e67992cd153ab1d9",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -289,12 +354,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -307,19 +372,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8338e8220ea4a360d7981415e2b5307f51983072ce82ff8d8265f47abbdf7401",
+      "hash": "sha256:3eb449eb839320d6bba14598fb847657dd49102fa0da25a1f282b3809424fd58",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -327,12 +404,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -345,19 +422,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:fbb6536d0be28e94376ff8a59f1d49be2d98b22add042ec750c6abe6bbbb89a8",
+      "hash": "sha256:4711aa9352ae617e7c44a04f05b61f4a236e12b662fad232f7a041aea52636fd",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -365,12 +454,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -383,19 +472,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b3f8866216c97ee24a7b1800dc9eb6c646e838440443d1bae6bbb0b3204e7d2b",
+      "hash": "sha256:e37f04ea3d78730609c93a40a1174959510626b3d82c5ffd903f7b8f3f6b8501",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -403,12 +504,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -421,19 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ba19f6fbd70bd6c8d88a91df0b3c451a6cca0a9c984793ef0fad615f95b84bf4",
+      "hash": "sha256:41888f49ff514d1daf12e7545d6f3acab801c2b5596af034a9747858681d2c69",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -441,12 +554,12 @@
         },
         "position": [
           2039,
-          1204.55,
+          1204.565,
           3696
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -459,19 +572,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:190b5a28cf771870e2f40d7a0beac561fad6010a15d85a87932d42a947ca92db",
+      "hash": "sha256:db0116232f2f255ee12f4117b166e1efe5980a6a0fad8e420d11d81413cae8a3",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -479,12 +604,12 @@
         },
         "position": [
           2039,
-          1204.55,
+          1204.565,
           3696
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -497,19 +622,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:49373a94523f787905907f6fde8ff23b6606df187909b24b60c9ffffbadc4900",
+      "hash": "sha256:47147568dcbb229a72c90fe968f7ad86912d7347c34b1a47ae451ba0c4f917f9",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -517,12 +654,12 @@
         },
         "position": [
           2039,
-          1204.55,
+          1204.565,
           3696
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -535,19 +672,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c309905feb65851e8e7468f45c42063d1bc813f2d7785d1e6fbfca10e27d0d7c",
+      "hash": "sha256:bcf04715266a6f8d2756457d9483aeb1d3f7ecd135dfae0ccf027230412f627d",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -555,12 +704,12 @@
         },
         "position": [
           2039,
-          1204.55,
+          1204.565,
           3696
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -573,19 +722,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ae5542e6669876b88bea08bd10264d9286cfb979da72b51c740f1621754577d6",
+      "hash": "sha256:9a48ee10bdc50a016b489057c01c4fa85386e7f04c9401f62ebec8b4643b77fd",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 159998,
+        "triangles": 160054,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -593,12 +754,12 @@
         },
         "position": [
           2039,
-          1204.55,
+          1204.565,
           3696
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -611,13 +772,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-pylon.png",
-      "hash": "sha256:4654ee128cc2aaf8050f0c9dd92710d8ad0efb36b14079d0b50829a24b09b99e",
+      "hash": "sha256:f204f54c23607874c44a34ce36edab2fcd5960072d304c11e5ea8be52b01cd22",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -649,13 +822,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/near-deck.png",
-      "hash": "sha256:2bd90d486972f5ad279ec84280f009dc7932140ac076edeed1c34fd70b30a432",
+      "hash": "sha256:465c20b0b33320c45047dfa781f0a8d739149780b1cc2ddd44686b0d3e8629f9",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -687,13 +872,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cable-fan.png",
-      "hash": "sha256:df6fbb37382f6932ff7bf590df6cbc0b44943689d8b36d66ee8c16fd7d7738e6",
+      "hash": "sha256:d0d5f38657fe3d48b256bb5be05e824bd17f7ccf15fe952578acac710db46953",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -725,13 +922,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/approach-piers.png",
-      "hash": "sha256:fd7324f6da92548de31b429b95e4ae335752e6edbd05fcb563fa436a2c8712fb",
+      "hash": "sha256:68a71c3b2eb3c3e978f707975dfe6d1dcb749088b97b3c1d44d7c132036b5ef0",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -763,13 +972,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-end.png",
-      "hash": "sha256:e152fc030874b1674fcb187fc02034c10e7ce60cf8cdc3b3b26b96f744658115",
+      "hash": "sha256:c0134cbe56040ec805cebc3a9892c62a34fd7a042e9d98a20cddbe01c95ac315",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -801,13 +1022,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-end.png",
-      "hash": "sha256:697f460acd7f53ae5c1a1f3ab75ff6a5626e260dfddd42a1f7a5bab0982fc978",
+      "hash": "sha256:a5144ef127f2244f950e60626c8f7e736fd86ffa4b99e6af49a9fe7de8c4989e",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -839,13 +1072,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-crossing.png",
-      "hash": "sha256:45a188f49577a6aa04dfc528bc473a40af15f43ac902bca782fbc97812cc829d",
+      "hash": "sha256:7aebc972bcdec5af7f93fd940e36dd20fbf707ca980777d0a2d2b0cf263cdfb8",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -877,19 +1122,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-normandie-skyline.png",
-      "hash": "sha256:affbab8167cc940e841ffcfbb683480b46a6e971f8ac14b61740d461b369921e",
+      "hash": "sha256:fc61d2d92aa6df8593367632461ee7aaa65b9fad9fb0811c05417c8c53a377c7",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -915,19 +1172,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-normandie-district.png",
-      "hash": "sha256:ad7e05eb49451f9dc4086f36c487ccff356cebcd883aa4fd35d8c816e8463680",
+      "hash": "sha256:4929f7b1e5feb5eace54df4456af322a5fa41d071147ab713f2554f63ec89edc",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -953,19 +1222,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-normandie-street.png",
-      "hash": "sha256:9cfad7b625a16ad65af67f355b88aaed5f1e0e4b5d242a8e4854d381966ceac4",
+      "hash": "sha256:69011f3c88caf7a27a657c4e65b8d914a72ac6f5800e762397de1d8e1beb9bd7",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:a419ee794a94abde35e0e0e6798d9b8876999397c0aecc2962873902852ad85b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 178555,
+        "triangles": 178510,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -991,13 +1272,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-normandie-closeup.png",
-      "hash": "sha256:5cfe97b7fa0b768bdd3449db60b278116f2dcdcaf39e4adcbbdbe1bacd5b69f1",
+      "hash": "sha256:27ee2f43a0d1dccdcbad25a3ac2bad97320d1aed6e3af9d8e079c0bc6d66e95a",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1029,19 +1322,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8433037d09cef99b99d16a582628e2a6a00174a45f9689d717a9247398aecaec",
+      "hash": "sha256:99457d4ab2542ca2ee348bb48907a0ba26e6f661c00a5ea649c4900968edf110",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 164554,
+        "triangles": 164610,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -1049,12 +1354,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -1067,19 +1372,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8338e8220ea4a360d7981415e2b5307f51983072ce82ff8d8265f47abbdf7401",
+      "hash": "sha256:3eb449eb839320d6bba14598fb847657dd49102fa0da25a1f282b3809424fd58",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 167002,
+        "triangles": 167194,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -1087,12 +1404,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -1105,19 +1422,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c04524f8d220e064aea7e03b4dc3cc2e9d1fc6bf7ff8a48d4b8cafa9ef7d3682",
+      "hash": "sha256:8a1c077cf97a52027313518439279fdfb9921e9a19342be76ef4f63658cd4bbc",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:a419ee794a94abde35e0e0e6798d9b8876999397c0aecc2962873902852ad85b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 178555,
+        "triangles": 178510,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0b/pont_de_normandie/terrain-water.terrain.json",
@@ -1125,12 +1454,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -1143,13 +1472,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ad4f3ed2681fb6f02ead90367f66d845616dfc8b95f886f88c63d059197bc92c",
+      "hash": "sha256:e7c869aec732f650f0626c990aadf1417285c6595c68d5f53e4d3c35ad8389cd",
       "state": {
+        "assetId": "molen.worldgen.structure.pont_de_normandie",
+        "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "lodHash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1163,12 +1504,12 @@
         },
         "position": [
           972,
-          786.55,
+          786.565,
           1848
         ],
         "lookAt": [
           -95,
-          225.55,
+          225.565,
           0
         ],
         "graphReads": {
@@ -1181,7 +1522,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 11,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -95,
+          104.565,
+          0
+        ],
+        "cameraFar": 6600,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

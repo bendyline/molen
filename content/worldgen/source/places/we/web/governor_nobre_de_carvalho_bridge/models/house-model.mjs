@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   B = P.bridge,
@@ -721,10 +722,10 @@ export function buildHouse(out, _frame, lod = 3) {
     count: lampEvidence.length,
   });
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0), { ground: ['road'], grade: -4, maxTriangles: 1000 }),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1), { ground: ['road'], grade: -4, maxTriangles: 4000 }),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2), { ground: ['road'], grade: -4, maxTriangles: 16000 }),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3), { ground: ['road'], grade: -4, maxTriangles: 64000 });
 const root = 'content/worldgen/source/places/we/web/governor_nobre_de_carvalho_bridge',
   cam = toWorld,
   camera = cam([1850, 1100, -2800]),
@@ -738,7 +739,7 @@ export const houseModel = {
   category: 'bridge',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse, { ground: ['road'], grade: -4 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

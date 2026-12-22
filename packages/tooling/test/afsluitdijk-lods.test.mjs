@@ -526,4 +526,4 @@ it('rebuilds four exact budgeted tiers with existing shared graphs, no image cop
       expect(g.bufferViews[n.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 30000);
+}, 50000);

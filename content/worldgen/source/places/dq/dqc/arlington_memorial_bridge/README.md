@@ -18,4 +18,4 @@ PrimaryNPS2016EAtext gives2163ftwhole94ftwide/10concrete+centersteel/40lamps/60f
 
 Independent1024m129square8mfield/all16641values/PNG/sixoriginalTerrariumtiles frozenbeforegeometry unchanged. Providerdatum1.1719m/absolute-5.8242..10.8714m/sourcepixel3.7185732624479058m do not implysurveyaccuracy/bathymetry/threshold contact. No terrainfitting/flattening/reacquisition; actualhostcontactunverified, ordinarygeographicpreview/replacementdisabled. Flatreviewfixtures are not actualPotomac/banks/roads.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_memorial_bridge`. Add `--check` to verify exact regeneration. 56284 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_memorial_bridge`. Add `--check` to verify exact regeneration. 57831 triangles; 6 materials; no embedded photographs.

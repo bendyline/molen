@@ -9,6 +9,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   earth: { slot: 'wall', graph: 'stucco', roughness: 0.95, metallic: 0 },
@@ -1320,7 +1321,7 @@ export function buildFirstPalace(out, tier) {
   }
 }
 
-export const buildSkyline = (out) => buildFirstPalace(out, 'skyline');
-export const buildDistrict = (out) => buildFirstPalace(out, 'district');
-export const buildStreet = (out) => buildFirstPalace(out, 'street');
-export const buildCloseup = (out) => buildFirstPalace(out, 'closeup');
+export const buildSkyline = outward((out) => buildFirstPalace(out, 'skyline'), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildFirstPalace(out, 'district'));
+export const buildStreet = outward((out) => buildFirstPalace(out, 'street'), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => buildFirstPalace(out, 'closeup'));

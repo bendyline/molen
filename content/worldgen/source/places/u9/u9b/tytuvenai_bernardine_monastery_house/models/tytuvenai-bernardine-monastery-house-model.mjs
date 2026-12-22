@@ -18,6 +18,7 @@ import {
   plinth,
   wallX,
 } from '../../../../../../../../packages/worldgen/scripts/tytuvenai-ensemble-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const c = palette({
   brick: 'a86c51',
@@ -213,7 +214,7 @@ const asset = churchModel(
       { name: 'glazed-link-and-inner-court', position: [-5, 21, -26], lookAt: [0, 3, -1] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 asset.model.sourceLicense =
   'Independent reconstruction from written Lithuanian heritage records, OpenStreetMap geometry and open terrain tiles.';

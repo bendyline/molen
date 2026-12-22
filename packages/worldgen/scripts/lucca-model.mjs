@@ -9,6 +9,11 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['accent', 'roof', 'trim'];
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -916,10 +921,22 @@ function build(target, d = 4) {
   }
   details(face, d);
 }
-export const buildLuccaSkyline = (o) => build(o, 0),
-  buildLuccaDistrict = (o) => build(o, 1),
-  buildLuccaStreet = (o) => build(o, 2),
-  buildLuccaCloseup = (o) => build(o, 3);
+export const buildLuccaSkyline = layered(
+    outward((o) => build(o, 0)),
+    { over: LAYERS },
+  ),
+  buildLuccaDistrict = layered(
+    outward((o) => build(o, 1)),
+    { over: LAYERS },
+  ),
+  buildLuccaStreet = layered(
+    outward((o) => build(o, 2)),
+    { over: LAYERS },
+  ),
+  buildLuccaCloseup = layered(
+    outward((o) => build(o, 3)),
+    { over: LAYERS },
+  );
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const luccaStudy = {
   id: 'lucca_cathedral',
@@ -930,7 +947,10 @@ export const luccaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered(
+    outward((o) => build(o, 4)),
+    { over: LAYERS },
+  ),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

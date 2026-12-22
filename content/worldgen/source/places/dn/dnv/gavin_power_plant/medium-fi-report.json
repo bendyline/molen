@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.gavin_power_plant",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.gavin_power_plant",
-    "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be"
+    "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62"
   },
-  "sourceHash": "sha256:d291afe02c20b1c5211e68a8f498dbd92d6189ac9bd01d0fac63c5212a25ac96",
-  "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:fe8767dd903d0eeef7c55f18915bb2b6fb1e4c34953b648ff07ab8182fe3695d",
+  "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
-      "bytes": 75868,
-      "gzipBytes": 21389,
-      "triangles": 928,
-      "cpuBytes": 68500,
-      "gpuBytes": 68500,
+      "hash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
+      "bytes": 82052,
+      "gzipBytes": 23081,
+      "triangles": 999,
+      "cpuBytes": 74684,
+      "gpuBytes": 74684,
       "errorMeters": 2.74,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
-      "bytes": 279336,
-      "gzipBytes": 72265,
-      "triangles": 3642,
-      "cpuBytes": 269752,
-      "gpuBytes": 269752,
+      "hash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
+      "bytes": 307832,
+      "gzipBytes": 80943,
+      "triangles": 3999,
+      "cpuBytes": 298244,
+      "gpuBytes": 298244,
       "errorMeters": 1.15,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1894f5d7b2dc746a96c9216b89e174981755db39ba8da76468afd420e3908d5e",
-      "bytes": 827532,
-      "gzipBytes": 200057,
-      "triangles": 10906,
-      "cpuBytes": 817912,
-      "gpuBytes": 817912,
+      "hash": "sha256:532e486337f55672bee87dfe456893e39448c456f9e46e9bde3ec77a682f9f9c",
+      "bytes": 1079204,
+      "gzipBytes": 275699,
+      "triangles": 14378,
+      "cpuBytes": 1069576,
+      "gpuBytes": 1069576,
       "errorMeters": 0.29,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
-      "bytes": 1798724,
-      "gzipBytes": 427636,
-      "triangles": 23750,
-      "cpuBytes": 1789072,
-      "gpuBytes": 1789072,
+      "hash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
+      "bytes": 2434512,
+      "gzipBytes": 596068,
+      "triangles": 32284,
+      "cpuBytes": 2424844,
+      "gpuBytes": 2424844,
       "errorMeters": 0.095,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:85aecf092ae042167deb5febe1850d4dbf98a1cb2c837e9582bd998977ec9b54",
+      "hash": "sha256:dfccf7c5554d9d7e44b36e6258a3c8d9c473a1a65f992f33f1233aa6883fba36",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:608c859e499776eed10d4d1aa2926f460e49d864d2f02f5319ab400260d34f56",
+      "hash": "sha256:5af070d993942c7b969be5c514712c216ad84fb831fa7dd07c19dcc0a977fd0a",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d14acae2e5677a0dd2af50d2d985467b496e9e23015c611b7af8c2d2ad9dcebe",
+      "hash": "sha256:c340fc6956e9725d7d19d30feaf51629b015ada5c4447c6ea2a0452795fe1ea4",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7e134b02d8635ac21dff19abb380bf6d17a9c34518bdf848f30f68a32d47f239",
+      "hash": "sha256:3051453374cdb10b0532bd8c07e1857931d353bb452e6e9be1bf1999a9258b75",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f57719efa4a3c182dd816acea3db09b9ef28f74539375855a54f6b89a579a74a",
+      "hash": "sha256:e2e9ea0f1be2bd909d397063833f9502cb6aec5024811b2a7d8df5dbbad6e1f8",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a79c37255c88cdcf473b7605a2815d3df43c9227bb8965a1b1e5359308d37690",
+      "hash": "sha256:1e4a7c4110559487825777a4b6849e84639005701568502be47cee01d60dfd42",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:abd6ef9a1d30c0708d4c2c2d86acaad4a1d3448cd98ec561042431e120a14d3f",
+      "hash": "sha256:48c7eee86a7fd7934b906d08a86e93608c6d029daffeb099d9f414b4a790f983",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:266e77540255ee0fb47d7c4c0a7a0f865a0a3b8be959033fbddb9802ac6cdf8a",
+      "hash": "sha256:b0d5858f9311129c3dbd604aedf950245e905d61b90d9f0b20110f40967577f0",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:89ca0c72377cdbf45579d3deda2627831b05e121301cc5772c40eb39871aeaa2",
+      "hash": "sha256:0051897a2011b1db92ea9afdedd18ca8df71b3ace92310409e766e403c186d38",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c8d5abef297bbc971169b9ff95e819b0b2ecbe8bab6185cc14a03ca104fdcc34",
+      "hash": "sha256:8c098f6698aa98a17c982962ac2eac540c5a2e5ff7af40d25bcd8d11bd36055b",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:840ba09116b23a1589014aa669e51349aec4774dbdc69696033b88b6630fb7cb",
+      "hash": "sha256:8b24f4c4ec9973b3df49911166be3d01d360219043f1b3746982a9e5bac2b1e3",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e6212224c5cfb54f83541648d31e3ed81974ae63577df2fec3df9fe80404b14e",
+      "hash": "sha256:fcac3d514ed96bd55a39d8a3107a3c4e71364227bb000581565c682b644d2282",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e5cb622b85bbdd45d87cdecafbf028b83199cbdf722734148360f9f47794d2db",
+      "hash": "sha256:7e0b5f2049922ca8e68af41a65baad1305c92b462d4ec50ce5d3fa8713dcceb2",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33698,
+        "triangles": 33769,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-chimneys-two-cooling-towers.png",
-      "hash": "sha256:d1b7f3a3afdba6666b3781745102553682484d26620133fd1cc6203770fcc676",
+      "hash": "sha256:9c4a0de363ca6e54061e18cc464df716f13cb8146ebf30fc1630e2804d1d83cd",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-side-stack-galleries-and-steelwork.png",
-      "hash": "sha256:046f55c582e3d49314139af67f76ffb4ef752d9f7a74efea1fc9c0f2d8fcb93a",
+      "hash": "sha256:84aca0dab9fbfdf121ee99506af9177ceda6fe0c4b7bb2bac4cc15a6ca17f026",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-cooling-tower-rims-and-hall.png",
-      "hash": "sha256:0f53e70139e19f9514c02b85aab3fd9f40adfa4c01cd4b8aed8ea9d281b95398",
+      "hash": "sha256:8f5ab21def23ea04d9a0d2fee03a00cbd6cce7806f6e5e6d136042c7028d495b",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gavin-power-plant-skyline.png",
-      "hash": "sha256:69d9284ba7bdeeba98c06c3fb0a3a60956717d42ec9fa06e4f7da599e9a1f36e",
+      "hash": "sha256:4420d5eaae6f53e567266bc3ecac58376cbc197ac3f9faf1081c026f1e52a8fb",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gavin-power-plant-district.png",
-      "hash": "sha256:10b4ee9f0dbebbe38e31971a88a86b1eb9f5159c001ee8c5f756e5755594db48",
+      "hash": "sha256:0c8a1b8cc8a1408eda059bed2e9682c0ce2df75aa873f61c7b873a15b15da093",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gavin-power-plant-street.png",
-      "hash": "sha256:7a7648d3b0d3ed9b5ddcfc6c2b7e7befd4c398938d90bd0d2a354c963b19ab4f",
+      "hash": "sha256:7bfbd52cf9e9e9c3df16655e503ae1d000edb851b1e66fa49e00351e3ed626ea",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:1894f5d7b2dc746a96c9216b89e174981755db39ba8da76468afd420e3908d5e",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:532e486337f55672bee87dfe456893e39448c456f9e46e9bde3ec77a682f9f9c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49916,
+        "triangles": 53388,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gavin-power-plant-closeup.png",
-      "hash": "sha256:410bfa82a425712808051946385553dc6ec8124d1c81d54a9088bf15d9d8fa09",
+      "hash": "sha256:c762d14ea7459c269cbc602262b40e6fc9ec7a4fda8f09c47b79c7f4857ef4b9",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9dda9d6b204eb3cc49b9ea0f9bc060f2ffa3a734a8fbba0cf4e37d46e7c93efb",
+      "hash": "sha256:9606cec46a62bda190a19bb33670d5c61ec1fad4194b1389ef43bf8c8c845cad",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:86cf99f4076b687f7d6d6741aff07e1bd45b8d384c08575774745d0da2c926e1",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:e540a03c4d1e822b97782754bc45f1542446e0bb1ebbb85c19047c6c3437b224",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39938,
+        "triangles": 40009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a79c37255c88cdcf473b7605a2815d3df43c9227bb8965a1b1e5359308d37690",
+      "hash": "sha256:1e4a7c4110559487825777a4b6849e84639005701568502be47cee01d60dfd42",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:72036b26eda5419a7660183b76fff11bd4988b64207982a3a824876dd823a10b",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:cb1bbb2b6ae926261b9ee411ca550f5bb73c49b73ac01612bc4f153bc44bff73",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 42652,
+        "triangles": 43009,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d39311f88b29503ff2a9f9bef0b9b9716920654ace902171538e84851bda9e8b",
+      "hash": "sha256:03be216dd19ad3d5dc24c2025b419b618b6e4928fc55d3e04c6facab244e9e29",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:1894f5d7b2dc746a96c9216b89e174981755db39ba8da76468afd420e3908d5e",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:532e486337f55672bee87dfe456893e39448c456f9e46e9bde3ec77a682f9f9c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 49916,
+        "triangles": 53388,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7306c1cbbb487c101e46f7ec1ceb4e7e2f8192654f25a9a3d4a0d0c641f9d118",
+      "hash": "sha256:dc20432472906b357f13a1cf953009d949e488af8703b360a8f7839853764607",
       "state": {
         "assetId": "molen.worldgen.structure.gavin_power_plant",
-        "runtimeHash": "sha256:68bbe9f8531c7db1565379b63e216d22a4936de9374621a08e32304337f810be",
-        "lodHash": "sha256:0fce44413ca1f182b7fed05234570064901d14c67ff7bda29f0be3a14769afbb",
+        "runtimeHash": "sha256:b0d49689acdf9f2d882719bf12bee92b4dd8e89aa066550544ee83e85ff48d62",
+        "lodHash": "sha256:ab01aed6c200a85bfe645b7def23774337626878265032ffa8e0d11793efb40c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 62760,
+        "triangles": 71294,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dn/dnv/gavin_power_plant/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

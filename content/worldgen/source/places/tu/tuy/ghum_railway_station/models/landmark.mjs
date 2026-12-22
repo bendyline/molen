@@ -6,6 +6,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../ghum-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.91 },
@@ -773,18 +774,18 @@ function build(out, detail) {
   }
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { grade: -4 });
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+}, { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+}, { grade: -4 });
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
-export function buildMaster(out) {
+}, { grade: -4 });
+export const buildMaster = outward(function buildMaster(out) {
   buildCloseup(out);
-}
+}, { grade: -4 });

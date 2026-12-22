@@ -18,4 +18,4 @@ Original Gothic tracery/crockets/gargoyle/vane silhouette approximate detail; no
 
 Independent terrain acquired before geometry without flattening or fitting. Passage floor uses own sampled ground approach; host dataset compatibility remains uncertain.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=dom_tower_of_utrecht`. Add `--check` to verify exact regeneration. 59614 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=dom_tower_of_utrecht`. Add `--check` to verify exact regeneration. 64000 triangles; 7 materials; no embedded photographs.

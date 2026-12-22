@@ -14,4 +14,4 @@ The surviving map mostly records the reconstructed site. Exact pre-flood footpri
 
 The two photos document a preserved appearance from 2006–2007, several decades after the hospital operated. Current flood repair is outside this historical placement.
 
-Build: `node content/worldgen/source/places/u2/u21/franja_partisan_hospital/models/generate-franja-partisan-hospital.mjs`. Add `--check` to verify exact regeneration. 3526 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u2/u21/franja_partisan_hospital/models/generate-franja-partisan-hospital.mjs`. Add `--check` to verify exact regeneration. 3819 triangles; 6 materials; no embedded photographs.

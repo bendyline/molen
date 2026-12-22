@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sehzade_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sehzade_mosque",
-    "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e"
+    "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e"
   },
-  "sourceHash": "sha256:7c6e65f19fbd88020b6d0968742f02fee855213985675595b6318c5aefcfa8dd",
-  "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0e629b9e85d43b129d30407fef0b442c8f3b59c2aecfe887154be29cd5f47618",
+  "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
-      "bytes": 68160,
-      "gzipBytes": 19266,
-      "triangles": 832,
-      "cpuBytes": 64248,
-      "gpuBytes": 64248,
+      "hash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
+      "bytes": 81444,
+      "gzipBytes": 22291,
+      "triangles": 999,
+      "cpuBytes": 77528,
+      "gpuBytes": 77528,
       "errorMeters": 1.29,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
-      "bytes": 302228,
-      "gzipBytes": 77155,
-      "triangles": 3964,
-      "cpuBytes": 294900,
-      "gpuBytes": 294900,
+      "hash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
+      "bytes": 306236,
+      "gzipBytes": 78094,
+      "triangles": 3996,
+      "cpuBytes": 298908,
+      "gpuBytes": 298908,
       "errorMeters": 0.58,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3ba8f6180d3291ccb54f707d4d1003e75bf244ba3c6b3ef573c9f0d4d973182d",
-      "bytes": 1197464,
-      "gzipBytes": 349052,
-      "triangles": 15921,
-      "cpuBytes": 1190108,
-      "gpuBytes": 1190108,
+      "hash": "sha256:90864487463a55d29608e85e0d90943bf2905532139960c8144a1ca0bc3d28fa",
+      "bytes": 1203764,
+      "gzipBytes": 350530,
+      "triangles": 15999,
+      "cpuBytes": 1196408,
+      "gpuBytes": 1196408,
       "errorMeters": 0.19,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
-      "bytes": 2022120,
-      "gzipBytes": 592751,
-      "triangles": 27121,
-      "cpuBytes": 2014748,
-      "gpuBytes": 2014748,
+      "hash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
+      "bytes": 2442304,
+      "gzipBytes": 742439,
+      "triangles": 32579,
+      "cpuBytes": 2434928,
+      "gpuBytes": 2434928,
       "errorMeters": 0.069,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b11d86d28e3ff0c30e09935a07214bab4cc15876cb0835cbb58adc1478a9dd78",
+      "hash": "sha256:a280f30a0080d5092032c8b42ea86972563b024ab9986e41b686d4bbd5403492",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3e5f076979718763cc32d8339f38885fc6e4085190a862d2668bafa3108bbfd3",
+      "hash": "sha256:525f5c703bfc10d0415f2bf8be10752fcbcfe332e736a792387619063242956a",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e90fed3cb28d164d10e79cebe0cb265dafe4edabbd4f1e0e5de86bb7de7603d5",
+      "hash": "sha256:d374b946c2747ca258da71eeead9132744599c7f48bcabb4e0afdeef62ff1a1f",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:52458dcf2a9e0c162790434baf5a73a79a6131e3b2a2fc8823879196d66c5131",
+      "hash": "sha256:7091d527364273764e351f319cb25e0807c410f37b62c8db5bdd41a0da14fd85",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:22d8229017c746266dc47ae4f3d08d92c18dcc712366aab131bce895e088e819",
+      "hash": "sha256:df2ad81eaee066d1d6a2f3b6714acf2178b0c2831db962c2d273301353b1262f",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:95c6b93ca551f69c6078a53a675bfa26535a5a348efba823e7bc8e77d4eef628",
+      "hash": "sha256:1a0046531e745d9382356093b16632df0155ce966184e49aef34ee57f58dfe7c",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:08a2bad2ce7928e3dad8487d697fe1f006a78f484f8ca0bd247decbe3f065645",
+      "hash": "sha256:62d2a28966d9834b910cc347789ad7ea0b1cc14001e66d3516eb2bdaaacd315b",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a08de7b614216fab2c29524042ac09d5f104cce19ea860032ea79603d8e6c2f5",
+      "hash": "sha256:0846cf4d7a83dd97132ba89d735c3d6e75755cabe34a393d06ab46bef21c96ce",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ebc1f8874ecb14330124cd3a07d504072a13e3ccb6145d6e7d3cb95905982c73",
+      "hash": "sha256:4bbe0ffc1297ef4868b61e9fc4c399744faef88af28e83f26c56df540d88a8f3",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:097a774c45cdb33adccbe2a1214dbb0907d84c43ff7525fc3aca53c3ab507e5f",
+      "hash": "sha256:0545f75b2695915b2f20fd4eb0e6ff406d05ea386140d3fc7a4ed372dcebe08d",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6ed92889a404696e64fceb6fcda2310dc19146dc4117e581b9ccc63ae5c74157",
+      "hash": "sha256:334dcedbf24c193994e6b2333c983dd50e26c83b05ef065eb4e079fb51df017e",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c258b119bab506f1638d5f3f55b68bcb435c657a6f2aca907e9632e718a2eccc",
+      "hash": "sha256:6e3275ab9cea1ee25e591bf546857ab001568da9926a81b202ecdfdf33e84c21",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a2fee2831101a9ccaf29f10efa3fdda65dbb8f28a0b355c91922f45095535da9",
+      "hash": "sha256:90e3f8c8ce78cefb8a7492dc5a2313e001323b5bd327c6b65a48112c53f83eb5",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33602,
+        "triangles": 33769,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dome-cascade-and-tombs-from-street.png",
-      "hash": "sha256:833c453fe39b93da137941e777ec534ea797fa4713a2b49a68af5b70161038ce",
+      "hash": "sha256:14fe4022f73bebbc8a53755e3caff2b5d87f241bb0a95217dd02627d1bd7f92e",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arcaded-court-and-fountain.png",
-      "hash": "sha256:b45562a16cc59ac67974605705b6a00b97a9254f1450eaa0bbc977e5153a03fe",
+      "hash": "sha256:8fbce94625a521f31e27a6443e4daec25f0861f2a9e74dedc8cf4cd34bd7e56f",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-half-domes-and-counterweight-cupolas.png",
-      "hash": "sha256:34d124e27dd5ae7d1865fac9903325aa84f1d644791e4867fd3d35674714a0ba",
+      "hash": "sha256:4e621c36a09fb4d32708edc1b8c4e9bf4111a10d69a0c6ff496271db502083c8",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mehmed-and-neighboring-mausolea.png",
-      "hash": "sha256:521f418340570aff2ac81ed0017cab184f6cc82eba0590584271c239546450ce",
+      "hash": "sha256:74e5a6ae3c755cfd93507e3813d5da4bf34ee8b3757e57c57787cefd0693cd7a",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sehzade-mosque-skyline.png",
-      "hash": "sha256:a6fdf4d8912f6502fb8bd1c950546210243b62b358b8aa103ce174d2ef85f47e",
+      "hash": "sha256:ca206cf2d9bdad7c7f7ec84b8ce2190896c57dd16428eb6063fa261b03ebe758",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sehzade-mosque-district.png",
-      "hash": "sha256:77e690f3bb9784171dd7a6465f1db51c8d708773fda137c47c09bc2c78fd3cdf",
+      "hash": "sha256:864b5480d2091bfdce6a9939371a968dde9a62c8c3727611f2f113d46ee362b2",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sehzade-mosque-street.png",
-      "hash": "sha256:282b9198d56832fe5e9267d79871ccd9ce98b254c220139cd22e6ec18efae86b",
+      "hash": "sha256:e0edba6466dfb64d09aa503ce3dbd5db8c3fb4c1e40d308a7910068ff5013268",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:3ba8f6180d3291ccb54f707d4d1003e75bf244ba3c6b3ef573c9f0d4d973182d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:90864487463a55d29608e85e0d90943bf2905532139960c8144a1ca0bc3d28fa",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54931,
+        "triangles": 55009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sehzade-mosque-closeup.png",
-      "hash": "sha256:ca9765da047acb553f917ce439ae80efeeed374be4d675085ee2c9c9b82c265f",
+      "hash": "sha256:036d2dec37a98126ecfbb04a2a92d8e20020556e9e973cabc30c0851e5c42700",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5ffad7dd20c5af60c6537f1407caa0a947e4378ce9d4c57446b3e3c1a613dc3f",
+      "hash": "sha256:6a83345c8b3cb5ff9311884ffec389cf314df7fa135ab5c8ed06c802d75a56a4",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:eec51a5bc21501db3c5dbec663865c36ac6d55ba406ad6cb95389ece96994f3d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:56fc817ad90e9070e29da9c86e754707107776c6def7507b753a167a35440988",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39842,
+        "triangles": 40009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:95c6b93ca551f69c6078a53a675bfa26535a5a348efba823e7bc8e77d4eef628",
+      "hash": "sha256:1a0046531e745d9382356093b16632df0155ce966184e49aef34ee57f58dfe7c",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:73b13fb26f972d71abb910e478cceb2336dfeb918d1dfddb3c1dd40d1d3ebb95",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:d8151105ba22c82e92a30668834d1ee8d1e44b312e7c26658df3c5b200451326",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42974,
+        "triangles": 43006,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9086c83a537ae0faf52a4ccaee3365f28e876c953522949485b8f3d1a480a9f0",
+      "hash": "sha256:b82447abd7345cb60c13cf64873aa3aebb8dbd6af9d255811a30df10222f3127",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:3ba8f6180d3291ccb54f707d4d1003e75bf244ba3c6b3ef573c9f0d4d973182d",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:90864487463a55d29608e85e0d90943bf2905532139960c8144a1ca0bc3d28fa",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54931,
+        "triangles": 55009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1316,22 +1323,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:545ca20b16503b3de23090832554b744369068de226d58bf731b7bdfd27b8134",
+      "hash": "sha256:b30c918128aa9efb186e278ca2c224a2f2bc2bde22c8c27be79bb1c5a5ea3055",
       "state": {
         "assetId": "molen.worldgen.structure.sehzade_mosque",
-        "runtimeHash": "sha256:be69338414a1ef186537371f86b1d9656bb105d2404d2a06c2151fa562e7791e",
-        "lodHash": "sha256:13d130e720c81dd4ddd90d658727a87220353ab621732c2e183bac53ac37d019",
+        "runtimeHash": "sha256:718cd96ea3ff09d28b3c8b1dc6a84407f5a261d9d6f7ef1aeafbb4601dd7d02e",
+        "lodHash": "sha256:8cf32681d0dc295f94a4f9ac812f266841533b8f237036facb52372cbfbb9ac8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66131,
+        "triangles": 71589,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/sehzade_mosque/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

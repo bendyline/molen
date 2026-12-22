@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.lucca_cathedral",
-  "sourceHash": "sha256:3f40beaf937d4b7caa162339f437af4dfec541f56d8c01cf2f9cea726cdf19a4",
-  "runtimeHash": "sha256:9886a1973a786816afbe832d712a2b1eb0db357f83624d31c8571689b03ac911",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.lucca_cathedral",
+    "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c"
+  },
+  "sourceHash": "sha256:d8127ac7b7fd8216a2d014c850ceb2771ef3f7ada66ab4f08dbb0657627cc368",
+  "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:432ef57864dd10ef207fcbef9f62d3e54dc0684a14f0ae6e6f075eb2cdd4839c",
-      "bytes": 59716,
-      "gzipBytes": 13606,
-      "triangles": 667,
-      "cpuBytes": 58292,
-      "gpuBytes": 58292,
+      "hash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
+      "bytes": 68132,
+      "gzipBytes": 15263,
+      "triangles": 750,
+      "cpuBytes": 66708,
+      "gpuBytes": 66708,
       "errorMeters": 1.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7c3ed7de2640c0428156e1fd64b8a4518bebc31ba2ce1d5e2d03fccd75b71abb",
-      "bytes": 136364,
-      "gzipBytes": 35437,
-      "triangles": 1492,
-      "cpuBytes": 128080,
-      "gpuBytes": 128080,
+      "hash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
+      "bytes": 168408,
+      "gzipBytes": 41249,
+      "triangles": 1876,
+      "cpuBytes": 160084,
+      "gpuBytes": 160084,
       "errorMeters": 0.6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6f76db17de8cf3df91713dda9796fa9ee26de14ed78a566e70db1b49d938f902",
-      "bytes": 1159332,
-      "gzipBytes": 329473,
-      "triangles": 13271,
-      "cpuBytes": 1150920,
-      "gpuBytes": 1150920,
+      "hash": "sha256:92b8abb5433823c8766d05f80ea80312753052c526858eb268022c504617500c",
+      "bytes": 1334888,
+      "gzipBytes": 369618,
+      "triangles": 15434,
+      "cpuBytes": 1326476,
+      "gpuBytes": 1326476,
       "errorMeters": 0.22,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7ba52d7bf92d8c7e28da3c67720d3c899a63ccd80d2ec594ba9fbea1818d2169",
-      "bytes": 2309644,
-      "gzipBytes": 695918,
-      "triangles": 25603,
-      "cpuBytes": 2301236,
-      "gpuBytes": 2301236,
+      "hash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
+      "bytes": 2617752,
+      "gzipBytes": 770141,
+      "triangles": 29955,
+      "cpuBytes": 2609344,
+      "gpuBytes": 2609344,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:78010e62d4e94bf45e758976c29a3a7e8e4fd708e5a95bb821387f90d0954003",
+      "hash": "sha256:d43d39bc0b0e82dde5131d0fc540d40904f7a125b5e21926b33aeabecc16a90e",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -125,20 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d6493c345d742d4f459cfaaa2228dc9e17a8844d41914c9c19aa3030833fcf2b",
+      "hash": "sha256:7cfd194d19275cee3670df957991fbb45cbf231f9b9dfd0af2f766beab6a3a36",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -166,20 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5896e56eb584460780bc6279a27ffa0100863ff92293517e5e08ef5ea39bcb78",
+      "hash": "sha256:e86a4b9f3ed8cc8f5b265c4ce85e3d75345412530a1d827f7a453d5b03fe2d6d",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -207,20 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:631be124c5a56af7e5f5a4375ec0353a0b1a826ecfbe9c750e9ad794b28704e8",
+      "hash": "sha256:fbc24fd4f1e2931a84c8bd96e689623d7fa29312558cbeab9ae0392bc7114350",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -248,20 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a5bd92b21acaa3fe9f834770eed44112a9f9461fb0735d4bd8b3377e804cf07a",
+      "hash": "sha256:7a10fab1c6baf157bfa51a10c6f8de98df086996b46f1161d5d99e0738c033c2",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -289,20 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:35aa1e5de2a1d2bbaf56fe4a5ae5ec93f8aa50bb62a7e714db3edd71d9757640",
+      "hash": "sha256:4f1febe9c24e29d6cbfc0b138dca7c3c7a392f4f0daace29de2c3aadcf69dd89",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -330,20 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:23fedd7d233f14bc2ff173822bb4dfe2188ba00ac51e3f973cde4c08b705a2da",
+      "hash": "sha256:935b10ad14aff740a5775fd5eb20175f7a507b7e5765dff5c9fbafca1fe2fcd8",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -371,20 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c05dce843ecb7c526b9c376079e6ca0c31d13731b2590e4b41b44958e10c6687",
+      "hash": "sha256:9d853ff581da12f4cbfc0970ffc42e2a355e179f8f7456dbdd13fe7d2b870df2",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -412,20 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7420cb9e4c96f68cd25bbf87095b993580986e367d08f76e2082423ff8356761",
+      "hash": "sha256:c9f6028aeae9663b0a73b54da049d73dae053ed30a0b9b2f6e42c9ab67950887",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -453,20 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:04b50c9c699443b524b24e5f1b497092b27ae40b629b5844b71fd14d2a40f2e7",
+      "hash": "sha256:15c5955ec39a561f23202addfb8b9f0a996beef1427b9501084f440c1f0db6a1",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -494,20 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:983b49cd9130af1037fb098222df46a816799074d87364fdc44b14dfdf3f279a",
+      "hash": "sha256:9d0c727a8c3a1681b54dfbc4d0743881cc6aa01b1ec2187611b28ca0e208b619",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -535,20 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f5846617c732a95cc0fbf93b069896bc8167a3e560e5359de1e7075a05da984b",
+      "hash": "sha256:8e35c957de65b24a3b8e3390d83522287a9783e38c10eb8e1fffe0ecca0a1f2f",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -576,20 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4f0d211fa8d1a8c802f3fe7ec5fe5f5e99e339c3331a39692a9b587fadbc9b6c",
+      "hash": "sha256:6f1a13c970992bf9d0186d82cdf9ddd8bade2286240d5e5d79479fea8d2dec5c",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21469,
+        "triangles": 21552,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -617,20 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-unequal-portico.png",
-      "hash": "sha256:3b97e70537bac992f7822320c6b5de5c8c99ff07b52e3ae728fd70d27b25979c",
+      "hash": "sha256:3bd47748a468dde3369c98021c36fcd100942fd79f2200af074904a43f5a94ed",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -658,20 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-three-arcaded-tiers.png",
-      "hash": "sha256:f24a3ee9f78a808c243da4f3a9c3bc012e25d8d6de7fef7832ef0fbd558d1f75",
+      "hash": "sha256:ddbd0bd10cb3a3b2f869c26615fdc87c9fb1631fdb708349cc7ceb2870370b11",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -699,20 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/campanile-belfry-and-merlons.png",
-      "hash": "sha256:7e05db5e28e31df8533a63cebb21bb086b96937bf47aceb5ab431c7b908cedfc",
+      "hash": "sha256:f1b50c905cde3196fa75b43b9a2e6d3fd050b73bd0d196aab945392128d89551",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -740,20 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-aisle-and-tiled-roof.png",
-      "hash": "sha256:decc3dbefe6b92fe96568cbe11f01dfe888b7cd65331d39a763ad1c8efce0ca6",
+      "hash": "sha256:15d0cca6d399be57fabf82b8dfa6f17154ed030a4b1902656236efd58311b77e",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -781,20 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-transept-and-round-apse.png",
-      "hash": "sha256:c7b4d2ddc7f5b03e2407b46777ccaf9970b827b71158b8f98ef7cd68b191933d",
+      "hash": "sha256:2f6b6ff2f20a87b18a2f57170761cf09a500d80392f321a3f2b643bdbd64e204",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -822,20 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:86fefb902df802bb5d1832f9f9cdef41e24f4d631b8837a9af2feec2528b83fb",
+      "hash": "sha256:c33051b1b62f40426cf980941600908a7205f8763393f32f199b97fff8971713",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -863,20 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lucca-skyline.png",
-      "hash": "sha256:76f011d6eec9d2b004df5e6350897ecef5fb741a126bfe4726b1f48c49d54d5d",
+      "hash": "sha256:0c14b272ee57f5e3195308043fa490e6c3b33089538187da8bb7cb00ce31e7f3",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -904,20 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lucca-district.png",
-      "hash": "sha256:1aceb52f886a98d3e87c2e1c9861084e0a1344a4a581ff231aacf1f6a51901c5",
+      "hash": "sha256:fc78af4fc96d4bd1dddf04bd3fa1d2280aa3a0fd731740a794c7bbc66a93cc73",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -945,20 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lucca-street.png",
-      "hash": "sha256:a06879ae86cb8e93f8c416c0354e72b9f7edb57851d46af9a6494755ca95b2ca",
+      "hash": "sha256:4c8935a68c5e372abc605d85db3be82b09eaee83399b704c783b020139401768",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:92b8abb5433823c8766d05f80ea80312753052c526858eb268022c504617500c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38341,
+        "triangles": 40504,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -986,20 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lucca-closeup.png",
-      "hash": "sha256:a76dd282902c6fe38d11ffcdab23cdf844e9ef55c61e1135f9b602b30feab5ee",
+      "hash": "sha256:eb42486ef11817b8690e1e50043cf3d7a8b73d1a5ba4a8bd5ce111951b82f30b",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -1027,20 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4015d9ef93959416a9b5049a9d8cb92b7ec2b6ca7084bca696638cce183d4305",
+      "hash": "sha256:aae3d11e213dc6be04ce7fc8efa6b69864dd43c041d04b72e3bef22a2642b466",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:f19aed28ea83df2e20aa0721093809a0bfe32805be3fbff2f640a280fb35e66c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 25737,
+        "triangles": 25820,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -1068,20 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:35aa1e5de2a1d2bbaf56fe4a5ae5ec93f8aa50bb62a7e714db3edd71d9757640",
+      "hash": "sha256:4f1febe9c24e29d6cbfc0b138dca7c3c7a392f4f0daace29de2c3aadcf69dd89",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:e71be9934c3a9fecbe89f83eb29366cde4a2679fe06ba820a29f7d343d3c0fd2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 26562,
+        "triangles": 26946,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -1109,20 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f21116e5c7226082f7e3cfa5967b10bd33fc2d5d0defe819ece2f80c6a6cc34b",
+      "hash": "sha256:d15c3cb8f7d455fcf94b9430407526bafb9dffdd9ce0016e8b3a91b82a18aeb2",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:92b8abb5433823c8766d05f80ea80312753052c526858eb268022c504617500c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38341,
+        "triangles": 40504,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -1150,20 +1442,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:aadebf24efb73f6e74c62d3d56ab919b5f2062adebf38b45398f2886f7f0ece9",
+      "hash": "sha256:e50681d284714b67feb9faa81cd1ee544c4b3b44235f19b7050db235724d9afc",
       "state": {
+        "assetId": "molen.worldgen.structure.lucca_cathedral",
+        "runtimeHash": "sha256:6cf18c84efe3313c5eceffae2218750457509c4b972101505b43f9bbf4c9d56c",
+        "lodHash": "sha256:d9451587374f8a67a927242cfb5e51b9f371c5b299b3f6218147207278ee650a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 50673,
+        "triangles": 55025,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/lucca_cathedral/terrain-review.terrain.json",
@@ -1191,8 +1494,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -0.1247,
+          35.6024,
+          -0.005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

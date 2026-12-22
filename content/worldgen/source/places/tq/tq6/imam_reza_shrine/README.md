@@ -12,4 +12,4 @@ The model represents the standing golden dome and historic Old Court exterior. A
 
 The dome and court plan are dimensioned. Subdivisions within the selected shrine mass, minaret alignments and court gate heights are estimates. Tile bands are geometric interpretations and no inscriptions or figural artworks are reproduced.
 
-Build: `node content/worldgen/source/places/tq/tq6/imam_reza_shrine/models/generate-imam-reza-shrine.mjs`. Add `--check` to verify exact regeneration. 18886 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tq/tq6/imam_reza_shrine/models/generate-imam-reza-shrine.mjs`. Add `--check` to verify exact regeneration. 25512 triangles; 6 materials; no embedded photographs.

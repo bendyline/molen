@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-    "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406"
+    "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e"
   },
-  "sourceHash": "sha256:8c81175b84c618573f2eb8209fe6f9b9fd5049d417c44584d7b4f8dcfa05a7db",
-  "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9820fca5bb79c8375f8a61e94c55873c492ecc049b805d7c4093e1d0adda9719",
+  "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
-      "bytes": 63708,
-      "gzipBytes": 14951,
-      "triangles": 747,
-      "cpuBytes": 57480,
-      "gpuBytes": 57480,
+      "hash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
+      "bytes": 69168,
+      "gzipBytes": 16516,
+      "triangles": 817,
+      "cpuBytes": 62940,
+      "gpuBytes": 62940,
       "errorMeters": 0.98,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
-      "bytes": 261952,
-      "gzipBytes": 66276,
-      "triangles": 3357,
-      "cpuBytes": 255660,
-      "gpuBytes": 255660,
+      "hash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
+      "bytes": 267412,
+      "gzipBytes": 67307,
+      "triangles": 3427,
+      "cpuBytes": 261120,
+      "gpuBytes": 261120,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b83499b379d05692236f69e1f52987261d0a0d1a5276fa6375cab95e0773936c",
-      "bytes": 1169352,
-      "gzipBytes": 316221,
-      "triangles": 14833,
-      "cpuBytes": 1161840,
-      "gpuBytes": 1161840,
+      "hash": "sha256:0911a49d345b610e12d1a8da836905c5e9bf8f9b514d1f994d45c26df4c5291b",
+      "bytes": 1176840,
+      "gzipBytes": 318524,
+      "triangles": 14929,
+      "cpuBytes": 1169328,
+      "gpuBytes": 1169328,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
-      "bytes": 1690716,
-      "gzipBytes": 474532,
-      "triangles": 21907,
-      "cpuBytes": 1683192,
-      "gpuBytes": 1683192,
+      "hash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
+      "bytes": 1698360,
+      "gzipBytes": 476875,
+      "triangles": 22005,
+      "cpuBytes": 1690836,
+      "gpuBytes": 1690836,
       "errorMeters": 0.071,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:893deb5f1c759e5e85c4269c9d7c493f07d76aefa6176391de736031da0083e3",
+      "hash": "sha256:2479d7f91ee9cb7c7ca3d73c87203d2873560ce0cc50a7372f8846e84bae0a8d",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -145,22 +152,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:83dd3c6257373644c2ec908ebd6452d594a9c3c68181534835db1d7f0517257c",
+      "hash": "sha256:67b26d312ff5f1c72bcb37be6d3d1d6657d9043c9fd7c14761518e9d5a2ec167",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -198,22 +205,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2471d7546860e22ec6c05441e248c0f941c8287249cfbe67bb85fbaedb0f7527",
+      "hash": "sha256:235e018df77d136b07f4887daa6ce400827d941e775b1824b83d1df6f71a5e49",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -251,22 +258,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:70913417de6cc3d493b891ff35db511155560ccb11f10c919e4608a461a3856c",
+      "hash": "sha256:65fc661595f0e983644298e7f20215348af4ad42f472f33efafb9e26e59dbe64",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -304,22 +311,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9b157287ee71f9b39a928b099bdd617e091333dfad4ff7267357ee39b021b9ef",
+      "hash": "sha256:340401063d85d965a94fec018479bcd146a333bed1f8a32aacfe82ad84830a0f",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -357,22 +364,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d1c6dc1789fe3d517b7ae9310702840e4ee6125935aaed6b0be28c4181b5c1d1",
+      "hash": "sha256:a1e9b99681eae0ef91ba0f8cafea642a0bc0b8e22014794bdfa855d9ab6fa7f8",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -410,22 +417,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:74df9f1bc045ba51a861a7a479b786857c3dc083e981c8a00368a7d0f3a0b37e",
+      "hash": "sha256:de39167c94c22824967e77e6ef53d6baabca1207feff409e1367373cef7822ac",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:58849eebe12d33b2023845b74fec7657a9b0037da3a2434b152947d6f2aa21d5",
+      "hash": "sha256:adbbbab2583a15912a841a5b8cc1212c3e1818b4d40bb2b21ac9dc011015ec37",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -516,22 +523,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e363ad20fc1b40bf6dee12cecd51d9ffd94d192cb37cb73c42339e1ba8275801",
+      "hash": "sha256:802fff95f4a5a5c77119a154fd3faa0166e3a96496aa53acbd6b18142a9aa929",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -569,22 +576,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d9acabd6a45efe1de55b592e63bfbac9b75af4290a6fc06fdd8de10b38c92f30",
+      "hash": "sha256:ec1372d23ce33a43237de68799733cca5dd7705503d475d56ed03c856f35634b",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -622,22 +629,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:69ef3d3c6fde0d17d1dd887e96caf95cccdd98a8eef0327dc3ba1a572dad3e16",
+      "hash": "sha256:3ce097b2b6975e2b6fe4c078ef3cd4ca94875d2344ebe2f21bc98a6e2d83bc5f",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -675,22 +682,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9776ce88306bf6f1d46c6c1769ac1251ad61bf9c12e0fd3b43ee01a2d4b7980a",
+      "hash": "sha256:7664caf9bdb1118cb2530de3e2f60aad22097a7407e3265f47a07ab0fde1d5eb",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -728,22 +735,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3870d9b30d1f3734e757af1fc77790a6c59a4c23dcb4cc14c425490311705d74",
+      "hash": "sha256:014e6a5ab4045b750746b3393733057041bc7d6994b6148abb7acbb037d350ef",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33517,
+        "triangles": 33587,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -781,22 +788,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/porte-cochere-and-council-dome.png",
-      "hash": "sha256:2249ba14edaf7a5011ce8ce284cbfae289731f8690007482d41bb34b2aebe458",
+      "hash": "sha256:a10046a4cf0463d5a873d0368fd60f856cb484aabaa798f9a753ea34e118c043",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-wings-and-dome-from-approach.png",
-      "hash": "sha256:ff5644a8f2ce47f843b6e06baeadd987cc98d5660f7834bfcf7e6d4973caa984",
+      "hash": "sha256:2c3c0a2296ddbeb60919a85b7423bd66c89734c23aef7671b32effe6e5c48819",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -887,22 +894,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-wings-and-drum.png",
-      "hash": "sha256:279e178d9d66f0ff4cba124a9607cd445d18917bcd82f0c94562846aa778db73",
+      "hash": "sha256:71eddbb8f7a4f1e6cde1905e4471c1f42b48354afc31752dd08e3b3a7dba02b4",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -940,22 +947,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/council-skyline.png",
-      "hash": "sha256:0a51f95aa3027cdaee1401c2ad4348f90d225e1ee158bb7356ac6ac78adf498e",
+      "hash": "sha256:4403abff07d8e64afc7ee861fe3d8987c54c140fffc20e067320fdc52e0fdafc",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -993,22 +1000,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/council-district.png",
-      "hash": "sha256:f701a617971fb75f4c062e190e5ea4143863b684199c8459c39a1d7e17630749",
+      "hash": "sha256:af5771d193d710ee1829830fc24c54a77df3fb4c9c535e8851ed0fea24db4f2e",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1046,22 +1053,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/council-street.png",
-      "hash": "sha256:41d780ec9e94a31ce20ce1b17e0ca09a90bed8aa866b94d9a637a2119a5e9b9c",
+      "hash": "sha256:42582fdab7ca3ef5146b6368969f74be3c726e24c7d490b70732fffc68dfeb26",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:b83499b379d05692236f69e1f52987261d0a0d1a5276fa6375cab95e0773936c",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:0911a49d345b610e12d1a8da836905c5e9bf8f9b514d1f994d45c26df4c5291b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53843,
+        "triangles": 53939,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1099,22 +1106,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/council-closeup.png",
-      "hash": "sha256:13e781069f77c4afbab1e84f20ec6ceab8f13325a2040f9375aa7f5bf3dde441",
+      "hash": "sha256:b58097e99133ea4d2b1bfba716b78d9a7a37ad41aebd6fa58ccc24d4741d9a6c",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1152,22 +1159,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b28287cb804cae858b5348710f12645b6f5c6220a89cf2df2baab50316016150",
+      "hash": "sha256:43425c315b46feb770e53c5bb5066f206fbc02f602450b91c21039c6cd454226",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:14e495daaac96dbf7a6752cd1f4f92676c0e601fa4d1cac4645a30dcf9a010bc",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:aded0c36c946006fa5c0ab1a9ff22b9caa982539171b063b44f61cef7df59647",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39827,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1205,22 +1212,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d1c6dc1789fe3d517b7ae9310702840e4ee6125935aaed6b0be28c4181b5c1d1",
+      "hash": "sha256:a1e9b99681eae0ef91ba0f8cafea642a0bc0b8e22014794bdfa855d9ab6fa7f8",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:1e52e488988a34473398e1e229c72a24c0cc98015366fc4606ee2f833f4246e0",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:2a6afed7f97fb560ae257003c66c0d1499b16647b9b305a53281f433b0ff82c1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42367,
+        "triangles": 42437,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1258,22 +1265,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:60a47c5cca2e45c1eaef3988a30ba4c60c98583f6c58c53438dfafac9ba4fdba",
+      "hash": "sha256:4d498c777f3989080e99a12bb6c9b43306559e60549f1a3b4dd894e58068e626",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:b83499b379d05692236f69e1f52987261d0a0d1a5276fa6375cab95e0773936c",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:0911a49d345b610e12d1a8da836905c5e9bf8f9b514d1f994d45c26df4c5291b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53843,
+        "triangles": 53939,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1311,22 +1318,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4096ac98b949626f138a29360e8251837c077bcbea02cfeb258622fa74191f2e",
+      "hash": "sha256:c5a68c559e5acea0ee6a45d3b82870268428dfa12c464efcc7db2e0ca5db39b8",
       "state": {
         "assetId": "molen.worldgen.structure.legislative_council_building_brunei",
-        "runtimeHash": "sha256:3868577d93e16633caa38d392535545097fc2e30e9daf591eebf1c1c134f7406",
-        "lodHash": "sha256:092a2e96a6c30cb4d075cb5f846e20d6839b8df04c08d58f439f34bc5b7d087a",
+        "runtimeHash": "sha256:ba79fef0b10b65951b54077a554148055a5b538e070644493b5194ebc2506a9e",
+        "lodHash": "sha256:a8bd518020cc61bc98447193807221d3269dc1f449cb98a4a9ffde386ad51b6c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60917,
+        "triangles": 61015,
         "groundY": -36,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w8/w8c/legislative_council_building_brunei/terrain-review.terrain.json",
@@ -1364,7 +1371,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

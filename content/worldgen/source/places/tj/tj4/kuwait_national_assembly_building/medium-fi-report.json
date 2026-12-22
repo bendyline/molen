@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-    "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f"
+    "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e"
   },
-  "sourceHash": "sha256:559e894e67886ee4969f54d3c4085281a73a113a8b551586cab842fa746d82b7",
-  "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:7de6dc96f4e6264c32298dcecc3ab0ec3c583f84ac0f4100cc9a63171b947d3b",
+  "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
-      "bytes": 66856,
-      "gzipBytes": 17154,
-      "triangles": 918,
-      "cpuBytes": 64188,
-      "gpuBytes": 64188,
+      "hash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
+      "bytes": 72004,
+      "gzipBytes": 18596,
+      "triangles": 984,
+      "cpuBytes": 69336,
+      "gpuBytes": 69336,
       "errorMeters": 2,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
-      "bytes": 175600,
-      "gzipBytes": 52054,
-      "triangles": 2398,
-      "cpuBytes": 170700,
-      "gpuBytes": 170700,
+      "hash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
+      "bytes": 201988,
+      "gzipBytes": 58189,
+      "triangles": 2740,
+      "cpuBytes": 197088,
+      "gpuBytes": 197088,
       "errorMeters": 0.8,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c72524e9972ac90f7a6ba9c5f988787f8a7008c04f1e719069e7c60b4ac70618",
-      "bytes": 810800,
-      "gzipBytes": 183372,
-      "triangles": 10894,
-      "cpuBytes": 805884,
-      "gpuBytes": 805884,
+      "hash": "sha256:907a3d3c12b58e82297d9b9ab98a4763e94b69f104f8561d9803faee8e37cf0d",
+      "bytes": 821924,
+      "gzipBytes": 185213,
+      "triangles": 11056,
+      "cpuBytes": 817008,
+      "gpuBytes": 817008,
       "errorMeters": 0.25,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
-      "bytes": 1571068,
-      "gzipBytes": 385655,
-      "triangles": 20986,
-      "cpuBytes": 1566132,
-      "gpuBytes": 1566132,
+      "hash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
+      "bytes": 1589356,
+      "gzipBytes": 388967,
+      "triangles": 21250,
+      "cpuBytes": 1584420,
+      "gpuBytes": 1584420,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c5b85f093045650f36196317191205f2393d8f85c6569bc5be6522fe05c95b60",
+      "hash": "sha256:b9724fc4094fc2ce42e6fe1cc323827062e7a00b3b9bfffd68736c6c01ad5c28",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c5c243e933ada2dc28b6d28df0174ba42029448618e0abc04a2b7a5fb80cba68",
+      "hash": "sha256:7abf036f5d09a567fdafc2dbfcd046bcbf5ff8b4c22c1e63e8eb1cf575b3c692",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c8e31eae25d3ab5dc99a5c116589400e62611173db9944587dc837a4d9171833",
+      "hash": "sha256:f26d419d73b1975a2f837869f824f75538d89eab2bd8846a75babe626dc753ec",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e8a5c7b3ae1c3f170d27177b834cbeb7d3afbdc7ba87aebcc6a32da0c5458ddc",
+      "hash": "sha256:eef9b14cc5198efaf56b5f27242459e78a9c32c2aa3a4649c38b97a49b6db0bd",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:efde8a784f3c146779c6362f678246f3ba76e97c9c0b63af076eea6a606942b6",
+      "hash": "sha256:426c72b970b7b9ceb3f7db7dffbc9ed24543d1cf5a1485bba2ed7eaa956b5465",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1cc77a45f334c7704b64f54878bfeb2ebfe808845afbe5529a1bbb57c35210ae",
+      "hash": "sha256:eadfee967966a3baa59d68fe5b882df0e95bc3713d2b0d0eb141c1155964c157",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:568cb4e399274d9823cd9276d0fb2b5485883397b5b98d3189efc3c773b3289f",
+      "hash": "sha256:8392b60fa675ce993821a326c216e4ec0b642210ec707cfcf7cf613ae27c39d9",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:220836d300b712fe359820b1c3ede0faf9da61c9bfc24714dc1798908738fb24",
+      "hash": "sha256:0d239cf7ef5152089ca8b011036a72e5a03570b04ceefcb2d7856b3c8b859a31",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7d653b9ef992b66672ce736a0c7d0b099d39b4abf6d9cca6e1a1e5a65d37ec71",
+      "hash": "sha256:9134f754fabfdf0e70ec84f043b4f8aca253f8980c524e4ce4bf2b0af28bbe54",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b7a86f79e33e723edfc4f03c3b0cfc8226ae900d5cbdc3fcc2c5fdacee5ef9dd",
+      "hash": "sha256:dc41bf53b7703f7a1f3404c994cf7cc47178d26a36196c574a5040865efeaf30",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:082a28900bbbff1449ccbd0bb9b3963ecec186565c8777fd3370dc26e009f060",
+      "hash": "sha256:776ab0c72a14c0ce9a0b12c03a7ac4a5a16f8d6878fec1215631de0ec15d41e0",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:183b1a7d293aab28aa4ab73aa46dc9014f8eb56b98e2a02a770fed37ca0e6d75",
+      "hash": "sha256:2672ada9fc98471e069b918c728c9ad51e54e68e25724579db849783955f59ba",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:958ca31ba9c7cd6deae277373026fa784b6433b03387fa2a8ad0a3837e119e73",
+      "hash": "sha256:90cb3a36c46b896aee14ecbfd73d79079764cf09744d221bda02117f38a8ec78",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 33688,
+        "triangles": 33754,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-assembly-canopies-and-patio-compound.png",
-      "hash": "sha256:66a601592d521520584ec2a6ada4424f672566094ebbf7e0c2943e403b8d5411",
+      "hash": "sha256:a4ddafcf37c47fa560f89e227f06e73a5880802c04dc4ab8da63c48a9b48f853",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seaward-open-public-hall-shell-soffits-and-tapered-supports.png",
-      "hash": "sha256:6e23e1b513fe896cc8e0fee7ad0b403d361566487811ceeaeddae6814bd55550",
+      "hash": "sha256:441ff707e63497f68987e8e0c200a1a946afb5b16ddca790ebe7cd4ebc925a0c",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-courtyard-offices-and-chevron-entrance.png",
-      "hash": "sha256:20e0291f9a2d12e6ee99eaf36a2b41066c7955196d835fed04799b3b544f6f2a",
+      "hash": "sha256:f565911d7f21c68a14b825cde74cb8f01bd88771469771e8af8896e2d2c131c2",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-assembly-skyline.png",
-      "hash": "sha256:2318b6f099ef474404df352fc6051fb4d5427b56142c28b4da91e1a79e46acb6",
+      "hash": "sha256:e1d74d1f36a24cc2a92533f29e0bda43e8294f92a598324d082eba7dec8bf2da",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-assembly-district.png",
-      "hash": "sha256:836b2519977a9b80fb22770dcf0371c84da0748a597675f0cdb69791a16d4ac1",
+      "hash": "sha256:860808b98868b491d608e429a5ae3ac3536c9c57a24f86d19139dabe7793cf47",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-assembly-street.png",
-      "hash": "sha256:8c8d66290be711c6d3fbfeb103ac9775c3a02ca8c1713205a3760662e25f1ce7",
+      "hash": "sha256:b66797d7d81e67fdeeef2c22a9ff4698daa75a88319a324ee27b592db5f7f846",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:c72524e9972ac90f7a6ba9c5f988787f8a7008c04f1e719069e7c60b4ac70618",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:907a3d3c12b58e82297d9b9ab98a4763e94b69f104f8561d9803faee8e37cf0d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 49904,
+        "triangles": 50066,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-assembly-closeup.png",
-      "hash": "sha256:66a601592d521520584ec2a6ada4424f672566094ebbf7e0c2943e403b8d5411",
+      "hash": "sha256:a4ddafcf37c47fa560f89e227f06e73a5880802c04dc4ab8da63c48a9b48f853",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:dfec073134b139308f17ff6808e585dcb2c99759ce59226901a0e7e3cde12d24",
+      "hash": "sha256:ef55cd068a1d4d79d5c230b7a7869134a6ea79e69fe0162016b9d91d0309c022",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:00cd22f0abbae7eaa67400ea2fbe288da2e9ea65d308ba05d6416841c5f5a666",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:f35574dcf7fee81687de068d98840008fee8fbaca4f8d29260aef4bd270998fb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39928,
+        "triangles": 39994,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1cc77a45f334c7704b64f54878bfeb2ebfe808845afbe5529a1bbb57c35210ae",
+      "hash": "sha256:eadfee967966a3baa59d68fe5b882df0e95bc3713d2b0d0eb141c1155964c157",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:843b64158a52d532fcb3c4311102b8351556003fac16c4caa8c869c316c1315b",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:58db03e429812744c5bb1a0d21af4a3da77bb6140f6996ada157b40fb1bfa94a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41408,
+        "triangles": 41750,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:215fc7854ee203812475196629a7188bdccb8f91cb8f312b9fff041dd8316c84",
+      "hash": "sha256:d8494ef753147f7375cd640244fb88cdc057b85e5effa7b0786982c86c046b41",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:c72524e9972ac90f7a6ba9c5f988787f8a7008c04f1e719069e7c60b4ac70618",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:907a3d3c12b58e82297d9b9ab98a4763e94b69f104f8561d9803faee8e37cf0d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 49904,
+        "triangles": 50066,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4c391c0c883cd1b83c7fea2e1104dcdb69810301272d903888fdc4fd01b9b507",
+      "hash": "sha256:66b7c02017190ba5ee14c464b5fb3dbe61f6b01be97a6344285004267e9ab7ff",
       "state": {
         "assetId": "molen.worldgen.structure.kuwait_national_assembly_building",
-        "runtimeHash": "sha256:5f79258c35f826b7b3bb18cb251a409853aacb930b330fc17d9362cbe234bc7f",
-        "lodHash": "sha256:a2e8733d73741e3dbfd0e66e7010ab286a0fb5943802d5ef005be70c7cd0bc15",
+        "runtimeHash": "sha256:a20b37f9a83993a47df730c1b4b4e9c4eded21c92354730c4ff8153387f1870e",
+        "lodHash": "sha256:1b0a9e6678002afa092f0374dfad4e24d182370c4f20d1d557968c80a321dda4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 59996,
+        "triangles": 60260,
         "groundY": -58,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tj4/kuwait_national_assembly_building/terrain-review.terrain.json",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          3.79,
+          10.1846,
+          -22.3407
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

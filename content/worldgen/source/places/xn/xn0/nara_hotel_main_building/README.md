@@ -12,4 +12,4 @@ The model covers the 1909 main building. The 1984 west addition and landscape st
 
 The public-domain side sources establish the timber grids and rooflines. Window allocations on less visible faces, elevations and minor ridge ornaments are representative.
 
-Build: `node content/worldgen/source/places/xn/xn0/nara_hotel_main_building/models/generate-nara-hotel-main-building.mjs`. Add `--check` to verify exact regeneration. 18300 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn0/nara_hotel_main_building/models/generate-nara-hotel-main-building.mjs`. Add `--check` to verify exact regeneration. 23647 triangles; 5 materials; no embedded photographs.

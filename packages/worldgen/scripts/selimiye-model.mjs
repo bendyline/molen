@@ -9,6 +9,10 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -946,10 +950,10 @@ function build(target, d) {
   galleries(out, face, d);
   for (const m of plans.minarets) minaret(face, m, d);
 }
-export const buildSelimiyeSkyline = (o) => build(o, 0),
-  buildSelimiyeDistrict = (o) => build(o, 1),
-  buildSelimiyeStreet = (o) => build(o, 2),
-  buildSelimiyeCloseup = (o) => build(o, 3);
+export const buildSelimiyeSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildSelimiyeDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildSelimiyeStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildSelimiyeCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const selimiyeStudy = {
   id: 'selimiye_mosque',
@@ -960,7 +964,7 @@ export const selimiyeStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

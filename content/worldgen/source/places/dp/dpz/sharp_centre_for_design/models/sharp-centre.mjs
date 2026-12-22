@@ -8,6 +8,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   metal: { slot: 'wall', graph: 'metal_painted', roughness: 0.81, metallic: 0.18 },
@@ -153,7 +154,7 @@ function build(out, options) {
   tabletop(out, options);
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = outward((out) => build(out, levels.skyline));
+export const buildDistrict = outward((out) => build(out, levels.district));
+export const buildStreet = outward((out) => build(out, levels.street));
+export const buildCloseup = outward((out) => build(out, levels.closeup));

@@ -17,7 +17,7 @@ Three existing shared256² marble,wood and bronze graphs;six merged groups inclu
 
 ## Model and axes
 
-52,759 triangles; 158,277 vertices; 6 material groups; 6,334,796 bytes. Native bounds: -158.000, -10.819, -103.000 to 148.000, 107.779, 103.000. Source hash: `sha256:b6a5ce708afd5161d6f04ca6356517cae0fd4832bd4119c1e2e9f1f11032ebff`.
+52,869 triangles; 158,607 vertices; 6 material groups; 6,347,996 bytes. Native bounds: -158.000, -10.819, -103.000 to 148.000, 107.779, 103.000. Source hash: `sha256:00c0484e16d43cc9b11b3eb9907dcba2f4b69cf5ae9b5d8ea9c559b88bb8893b`.
 
 {"x":"east main gateway/opposite west prayer hall","y":"up","z":"south side"}
 

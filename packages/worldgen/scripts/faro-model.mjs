@@ -3,6 +3,10 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildFaroTowers } from './faro-twin-towers-model.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/69/69y/el_faro_towers/',
@@ -84,10 +88,10 @@ function build(out, detail) {
   };
   buildFaroTowers(emit, detail, r, sampleFaroTerrain);
 }
-export const buildFaroSkyline = (o) => build(o, 0),
-  buildFaroDistrict = (o) => build(o, 1),
-  buildFaroStreet = (o) => build(o, 2),
-  buildFaroCloseup = (o) => build(o, 3);
+export const buildFaroSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildFaroDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildFaroStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildFaroCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const faroStudy = {
   id: 'el_faro_towers',
   key: 'el_faro_towers',

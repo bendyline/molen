@@ -7,6 +7,11 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -484,10 +489,10 @@ function draw(out, level) {
   streetAwning(out, level);
   trainShed(out, level);
 }
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = layered(outward((out) => draw(out, 0), { maxTriangles: 1000 }), { over: LAYERS });
+export const district = layered(outward((out) => draw(out, 1)), { over: LAYERS });
+export const street = layered(outward((out) => draw(out, 2)), { over: LAYERS });
+export const closeup = layered(outward((out) => draw(out, 3)), { over: LAYERS });
 const id = plan.model;
 const slug = id.replaceAll('_', '-');
 const camera = [173, 77, -144];

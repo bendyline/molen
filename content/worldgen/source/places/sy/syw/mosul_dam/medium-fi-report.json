@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:68e6c4d0e3c3e9c1c647e2a0235d96259825485204f7d31deda32ef84dd9266d",
   "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
-      "bytes": 80144,
-      "gzipBytes": 26150,
-      "triangles": 954,
-      "cpuBytes": 78732,
-      "gpuBytes": 78732,
+      "hash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
+      "bytes": 84380,
+      "gzipBytes": 27531,
+      "triangles": 1000,
+      "cpuBytes": 82968,
+      "gpuBytes": 82968,
       "errorMeters": 12,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
-      "bytes": 294304,
-      "gzipBytes": 86273,
-      "triangles": 3164,
-      "cpuBytes": 285780,
-      "gpuBytes": 285780,
+      "hash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
+      "bytes": 305548,
+      "gzipBytes": 89239,
+      "triangles": 3291,
+      "cpuBytes": 297024,
+      "gpuBytes": 297024,
       "errorMeters": 6,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8a65f66329cf968359ebba0acac03720f5dea70a7b41c8c6b7c84a18ceb72a74",
-      "bytes": 1293708,
-      "gzipBytes": 297024,
-      "triangles": 14910,
-      "cpuBytes": 1285128,
-      "gpuBytes": 1285128,
+      "hash": "sha256:ae8c14fec25afd421a6315979e8cd6c0151025c5d3135a4e0defd2ad41ccf793",
+      "bytes": 1323756,
+      "gzipBytes": 305039,
+      "triangles": 15236,
+      "cpuBytes": 1315168,
+      "gpuBytes": 1315168,
       "errorMeters": 2,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
-      "bytes": 2196624,
-      "gzipBytes": 510276,
-      "triangles": 25570,
-      "cpuBytes": 2188032,
-      "gpuBytes": 2188032,
+      "hash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
+      "bytes": 2231748,
+      "gzipBytes": 517455,
+      "triangles": 25962,
+      "cpuBytes": 2223144,
+      "gpuBytes": 2223144,
       "errorMeters": 0.7,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b5f1648f4522b4dc9158f16633593f382ef47b037b1bd76877122c8628c2e7e2",
+      "hash": "sha256:ff182c2892328079564f96900d93b79484ba481436e65920bae151555b7abd3f",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -168,7 +175,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -184,17 +191,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9a7a3690fbe299fa576e9a5a0e4d0b8be9c1fd4c5445f47ace72c80bf47591ac",
+      "hash": "sha256:f1ba8f180d6dab678575d48ba92acc9bf08581d053ec31ed6568de9fd9092b63",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -244,7 +251,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -260,17 +267,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:650553e919ec69c343224b79d2385c2a2b51ebf644e6272cd1a9b4dc7365a731",
+      "hash": "sha256:8d62de01b724092eb75f88eeaf0bb23df89c7fcb760dbfa8a19a0b1b0cef5296",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -320,7 +327,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -336,17 +343,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9db3999e11be508ac3472daec692fb78b31b6889b5d05c7491608ac52fea6acf",
+      "hash": "sha256:4002415b7fbdbb9b6bff6b886f146dd9aed15caa3f0e92099f0a852cc7796afd",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -396,7 +403,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -412,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6d138c99d33a0283adabd43298d0c36976065a334efca668b28aefb583b8f982",
+      "hash": "sha256:166c38fba3de054197a8ae1e177c67c3e10a1ddf49fa11d091a2835736cfff68",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 140259,
+        "triangles": 139738,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -472,7 +479,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -488,17 +495,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6510515bcf835e9e5356950a4f57727c85a0ccce99c4ad4b0ff049eab7f1c87b",
+      "hash": "sha256:68e0651b6e45cd6fede17fad7e636ea4d3c3ca64a1fb040bef759ced67256f1c",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 140259,
+        "triangles": 139738,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -548,7 +555,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -564,17 +571,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:261824091117309ed81c57713ce9e604f15356bb95d036196ae86e72142b2476",
+      "hash": "sha256:ebd23f384de3c0b3809be0529f6bcde8e1a421ef75adc5f04088102f515bbd9e",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 140259,
+        "triangles": 139738,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -624,7 +631,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -640,17 +647,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1bb1b4bc59e441467ec94d143d5f37b7414a63a1e9f228de36d75c4d808021a0",
+      "hash": "sha256:4a3f5ea203526b8dd60c0c6d496a188c87c8c29cdd41e38232230ede25b46e72",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 140259,
+        "triangles": 139738,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -700,7 +707,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -716,17 +723,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c2018a8b49a57656129ff4b338ced7dac870c8b39a2f67aeed1978fa3b101f2e",
+      "hash": "sha256:93570a736eafd653b53dbd22f9d1ad857eae13afc437b528dcab18295e912916",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 138069,
+        "triangles": 137467,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -776,7 +783,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -792,17 +799,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:970985e74205da8e78b9f8ca6cfcb374c1e7ff30d22fcb81984cd8517f1ff09e",
+      "hash": "sha256:e5450234eca1541709b4872f4a9725c71111c21c12f28f8cd77bd812eccec774",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138069,
+        "triangles": 137467,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -852,7 +859,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -868,17 +875,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:55ee10a8fd8cf4b366866375b7fdd2a9d67382a44b0da0aa9cb947c54a4c3d79",
+      "hash": "sha256:b09c00f174c1f689c98170f509769c839a0b8f6e4405377ef8067f1766bc79f2",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 138069,
+        "triangles": 137467,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -928,7 +935,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -944,17 +951,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3d2e98a5927e24aacb97630e5970ab37f7b1bbe0a8b54044509bf5048119ad88",
+      "hash": "sha256:b6e035bce8009c91fea162239394209390fd2d49e01e4fda44f4fc82c4fca524",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138069,
+        "triangles": 137467,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1020,17 +1027,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:93b06e13b514f01795bf60cf42a6cc951882ebc2c5d81a458b3be52ba617e133",
+      "hash": "sha256:e381053a1b4ce3b0960df3a28912f9784955a5a97cebfee78e733f68700d28c9",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 132373,
+        "triangles": 131771,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1080,7 +1087,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1096,17 +1103,17 @@
     },
     {
       "path": "medium-fi/downstream-rock-fill.png",
-      "hash": "sha256:61426d380740efbdc9c3f6b3c0ea0ef52138eed922921c9745192604f9d9f8e6",
+      "hash": "sha256:6be5c1097fb64d98e2292beddc1f4bffb2531f038f4a9cfc55e8d6b77771622e",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 162690,
+        "triangles": 162434,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1156,7 +1163,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1172,17 +1179,17 @@
     },
     {
       "path": "medium-fi/four-surge-towers.png",
-      "hash": "sha256:451f3d2c4537ee543c24d27304c94f29e8b4651c3275287393c0d77c5b7007e1",
+      "hash": "sha256:6da675f8dacecbe3bd0e45ade80fe4aec595b16d3e1de1d15c8bf6a56f8e3456",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1232,7 +1239,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1248,17 +1255,17 @@
     },
     {
       "path": "medium-fi/powerhouse-and-outlet.png",
-      "hash": "sha256:eac49a72209f798e76649e09d79f13a9e86044ff099d8d2018b09ffaeeef5a5f",
+      "hash": "sha256:949157fc162880492519253cd1bd36ab6d4f1a3d232678d8ba55115f08119060",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1308,7 +1315,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1324,17 +1331,17 @@
     },
     {
       "path": "medium-fi/five-gate-service-spillway.png",
-      "hash": "sha256:7e615fcd28b42dd3c971957672e39aa2a42074a817e7b8bd293bd6b146ae752a",
+      "hash": "sha256:73dddc82a1533d6e8ab8be60e20cb0281e0808c0cd84d388da84cfedad72cc7d",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 162642,
+        "triangles": 162366,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1384,7 +1391,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1400,17 +1407,17 @@
     },
     {
       "path": "medium-fi/whole-spillway-and-basin.png",
-      "hash": "sha256:5d0bc2ad19feacb889e977073e2044faf206e1a1021a42dd6eee9f0f78a946cf",
+      "hash": "sha256:880295a7727dd50ce6ea3fcaeae8a5b85a904023ff5d99ac6cd8430823adaabd",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 162642,
+        "triangles": 162366,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1460,7 +1467,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1476,17 +1483,17 @@
     },
     {
       "path": "medium-fi/east-emergency-spillway.png",
-      "hash": "sha256:34ee93405dda2c9975c48ecab35b6d5a3398892de5f5cce77e3b7b896a18a2bc",
+      "hash": "sha256:9d1976be797770fe69334465de4bfd8d8b5e4473187e0d99e81a132d81f5164e",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 161847,
+        "triangles": 161419,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1536,7 +1543,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1552,17 +1559,17 @@
     },
     {
       "path": "medium-fi/east-saddle-dam.png",
-      "hash": "sha256:09824508a45363d41af18161eee3cd0af1eb786a1bf771f5895b0062923e6588",
+      "hash": "sha256:88d3a45cc752b4c2c752264c627d96fd0b154f9d391e41b11015cdbb2e372e0d",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 162642,
+        "triangles": 162366,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1612,7 +1619,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1628,17 +1635,17 @@
     },
     {
       "path": "medium-fi/whole-mosul-skyline.png",
-      "hash": "sha256:f64b84d4177dff42407d5e543fa7787f77824590530c438bcfade965211c09d2",
+      "hash": "sha256:7016cfab3f1d9fc74729807278b94168ff43a726fa4c0617aad103314badce27",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138074,
+        "triangles": 137472,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1688,7 +1695,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1704,17 +1711,17 @@
     },
     {
       "path": "medium-fi/whole-mosul-district.png",
-      "hash": "sha256:e4d1771912eaa914754e55c3cfe7a27f70fb6090cb8d5bb5a25c69efd255ac78",
+      "hash": "sha256:126bd8dd87b9b88c78207ea593f06a2a2416c85cbc07eb558b48a82a694bd6a9",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 140284,
+        "triangles": 139763,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1764,7 +1771,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1780,17 +1787,17 @@
     },
     {
       "path": "medium-fi/whole-mosul-street.png",
-      "hash": "sha256:e9d3230c30313f77bc6a8c61b63e931ebab405b1e5a4ddc477e45cbf93ca1836",
+      "hash": "sha256:8839a75491c384712e597e276097a0820e83ee26127fe9bc8ba6ccc9d471d04d",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:8a65f66329cf968359ebba0acac03720f5dea70a7b41c8c6b7c84a18ceb72a74",
+        "lodHash": "sha256:ae8c14fec25afd421a6315979e8cd6c0151025c5d3135a4e0defd2ad41ccf793",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 152030,
+        "triangles": 151708,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1840,7 +1847,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1856,17 +1863,17 @@
     },
     {
       "path": "medium-fi/whole-mosul-closeup.png",
-      "hash": "sha256:578e2bc9c950e56e1f9f85518f9f28592fe5fc8f68fbf7bdd9a5c647232ecb25",
+      "hash": "sha256:f26cb5f8432c7c7c5631544a0c8dabc6d6211e11f60677a12bb2fea647437b53",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 17,
-        "triangles": 162690,
+        "triangles": 162434,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1916,7 +1923,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -1932,17 +1939,17 @@
     },
     {
       "path": "medium-fi/east-spillway-district.png",
-      "hash": "sha256:d095fd09ecd270a9165da510f79966596254423ec4112179790bc232eeecce7a",
+      "hash": "sha256:77c3f9593cca8d955000a7034d9f51e72f9f33448ff792a29c953c680a0ca5da",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 139665,
+        "triangles": 139091,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -1992,7 +1999,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2008,17 +2015,17 @@
     },
     {
       "path": "medium-fi/east-spillway-street.png",
-      "hash": "sha256:1c58609be45e215fe033c25b27d5dd703b51f6db90483877d1afe6b719810681",
+      "hash": "sha256:86176ad87f8ff23c0cabfa345b84d62e4d11e291f56033ae56209a71533ca620",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:8a65f66329cf968359ebba0acac03720f5dea70a7b41c8c6b7c84a18ceb72a74",
+        "lodHash": "sha256:ae8c14fec25afd421a6315979e8cd6c0151025c5d3135a4e0defd2ad41ccf793",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 151337,
+        "triangles": 150873,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2068,7 +2075,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2084,17 +2091,17 @@
     },
     {
       "path": "medium-fi/east-spillway-closeup.png",
-      "hash": "sha256:34ee93405dda2c9975c48ecab35b6d5a3398892de5f5cce77e3b7b896a18a2bc",
+      "hash": "sha256:9d1976be797770fe69334465de4bfd8d8b5e4473187e0d99e81a132d81f5164e",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 161847,
+        "triangles": 161419,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2144,7 +2151,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2160,17 +2167,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:394cdd90adb19dda3c7a756a6a60ff18c775c810aa2df0c26f881f6720a9d84d",
+      "hash": "sha256:f3a31fd7f4b489a67b3e60cf03600277003a4ac685d8cd819ad444927969eb23",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:7dd634678b2c1ed92fe659c4d4a6f533fc65053b59ee31910dc910771b1cfb50",
+        "lodHash": "sha256:32df9dba3493914e60fbcecf14e0195e58459c595e34790f8a2107115a8b957b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 138049,
+        "triangles": 137447,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2220,7 +2227,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2236,17 +2243,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6510515bcf835e9e5356950a4f57727c85a0ccce99c4ad4b0ff049eab7f1c87b",
+      "hash": "sha256:68e0651b6e45cd6fede17fad7e636ea4d3c3ca64a1fb040bef759ced67256f1c",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:ce407191956e4e5241239738dddf7f28924c14ca9cdf5f641887e33972118441",
+        "lodHash": "sha256:f69436963cebc616f17ba8e1c551fb11d4cc58499290650debee4d89a47a20fc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 140259,
+        "triangles": 139738,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2296,7 +2303,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2312,17 +2319,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5a87fc785d145a525bdcb70320d6cdd9a6cb2d837747fc27179666338f8681ec",
+      "hash": "sha256:38a80c74f0eadc838b52011aa04c218380217616c32578444b2d831247500bfc",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:8a65f66329cf968359ebba0acac03720f5dea70a7b41c8c6b7c84a18ceb72a74",
+        "lodHash": "sha256:ae8c14fec25afd421a6315979e8cd6c0151025c5d3135a4e0defd2ad41ccf793",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 152005,
+        "triangles": 151683,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2372,7 +2379,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,
@@ -2388,17 +2395,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9f2daa5fd6c2822c3ef4d332136b789cd9239e75e936cee37e568a1870b4ed58",
+      "hash": "sha256:a054d039de33468318ac3037ff191e46e3c1c796ad3042146e31e4f6ab855024",
       "state": {
         "assetId": "molen.worldgen.structure.mosul_dam",
         "runtimeHash": "sha256:0591c3b032b181a64d1ed9d3420b17de855073fc30ab0c43c0bede7829239c0f",
-        "lodHash": "sha256:eb0d980c7bcbecd3539b4c17c479a91f2144bfb6137cd99acb395a1c2545208e",
+        "lodHash": "sha256:43f07fc7de927eafb8356ad0a8640e0c1ab17c469cc20b006e0d97edfd2a419d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 162665,
+        "triangles": 162409,
         "groundY": -1210.003906,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syw/mosul_dam/terrain-review.terrain.json",
@@ -2448,7 +2455,7 @@
           "triangles": 2412
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 143,
           "outlines": 7,

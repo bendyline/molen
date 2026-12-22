@@ -13,6 +13,8 @@ import {
   roundArch,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -619,10 +621,10 @@ function build(out, level) {
   mainFront(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered(outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 }));
+export const district = layered(outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 }));
+export const street = layered(outward((out) => build(out, 2), { grade: -3 }));
+export const closeup = layered(outward((out) => build(out, 3), { grade: -3 }));
 
 const recipe = 'puebla-cathedral-model.mjs';
 const camera = [-90, 87, 171];

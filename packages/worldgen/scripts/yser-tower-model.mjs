@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { face, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -641,7 +642,8 @@ export const yserTower = {
   title: 'Yser Tower',
   wikidata: 'Q1708620',
   authoringFile: 'yser-tower-model.mjs',
-  build,
+  // What lies on what where two surfaces share a plane, from lower to higher, as in yser-lods.mjs.
+  build: layered(build, { over: ['concrete', 'metal', 'glass'] }),
   size: [35.3, 89.8, 37.5],
   front: 'Native +Z northeast toward the current entrance and exterior carillon; +X northwest',
   origin: 'Mapped current tower platform center; Y=0 exterior ground',

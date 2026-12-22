@@ -21,6 +21,7 @@ function centerBox(o, slot, center, size, color) {
 }
 
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -590,7 +591,7 @@ export function buildFourTimesSquareLevel(o, level = 'master') {
   mast(o, c);
   entry(o, c);
 }
-export const buildFourTimesSquareSkyline = (o) => buildFourTimesSquareLevel(o, 'skyline');
-export const buildFourTimesSquareDistrict = (o) => buildFourTimesSquareLevel(o, 'district');
-export const buildFourTimesSquareStreet = (o) => buildFourTimesSquareLevel(o, 'street');
-export const buildFourTimesSquareCloseup = (o) => buildFourTimesSquareLevel(o, 'closeup');
+export const buildFourTimesSquareSkyline = outward((o) => buildFourTimesSquareLevel(o, 'skyline'));
+export const buildFourTimesSquareDistrict = outward((o) => buildFourTimesSquareLevel(o, 'district'), { maxTriangles: 4000 });
+export const buildFourTimesSquareStreet = outward((o) => buildFourTimesSquareLevel(o, 'street'));
+export const buildFourTimesSquareCloseup = outward((o) => buildFourTimesSquareLevel(o, 'closeup'));

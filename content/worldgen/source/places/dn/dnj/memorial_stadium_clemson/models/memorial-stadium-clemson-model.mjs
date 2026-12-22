@@ -13,6 +13,11 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['fascia'];
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -212,7 +217,7 @@ function seating(out, pose, spec, lod) {
       end,
       darkConcrete,
     );
-    if (spec.kind === 'upper' && lod >= 1) {
+    if (spec.kind === 'upper') {
       const front = [point(i, 0), point(i + 1, 0)];
       const lower = ([x, y, z]) => [x, y - 1.42, z];
       oriented(
@@ -298,7 +303,7 @@ function sidelineDecks(out, lod) {
       low: sign > 0 ? 23.7 : 21.0,
       high,
       mid: sign > 0 ? -1.0 : -0.3,
-      rows: [3, 7, 15, 23],
+      rows: [2, 7, 15, 23],
       sections: [11, 9, 21, 31],
       direction: inward,
       rimFloor: high - 1.42,
@@ -572,10 +577,10 @@ function build(out, lod) {
   lights(out, lod);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = layered(outward((out) => build(out, 0), { ground: ['grass'], maxTriangles: 1000 }), { over: LAYERS });
+export const district = layered(outward((out) => build(out, 1), { ground: ['grass'], maxTriangles: 4000 }), { over: LAYERS });
+export const street = layered(outward((out) => build(out, 2), { ground: ['grass'], maxTriangles: 16000 }), { over: LAYERS });
+export const closeup = layered(outward((out) => build(out, 3), { ground: ['grass'] }), { over: LAYERS });
 
 const recipe = 'memorial-stadium-clemson-model.mjs';
 const camera = [235, 140, 222];

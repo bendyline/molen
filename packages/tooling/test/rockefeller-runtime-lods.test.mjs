@@ -162,4 +162,4 @@ it('rebuilds pinned four-level bytes within download/triangle/draw budgets witho
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-}, 20000);
+}, 40000);

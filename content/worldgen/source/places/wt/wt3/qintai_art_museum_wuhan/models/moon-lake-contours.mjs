@@ -7,6 +7,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -870,6 +871,6 @@ function build(out, tier) {
   gardenFootway(out, tier);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['garden', 'gravel'], grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['garden', 'gravel'], grade: -3, maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { ground: ['garden', 'gravel'], grade: -3, maxTriangles: 16000 });

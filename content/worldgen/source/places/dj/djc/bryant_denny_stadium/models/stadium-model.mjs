@@ -9,6 +9,8 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const load = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -94,7 +96,8 @@ function field(out, lod) {
     foundationBottom,
     0,
     66,
-    fieldY - foundationBottom - 0.012,
+    // The grass lies 5 cm over its slab: from across the city, less flickers.
+    fieldY - foundationBottom - 0.05,
     128,
     palette.fascia,
   );
@@ -111,7 +114,7 @@ function field(out, lod) {
         [cx + w / 2, cz + d / 2],
         [cx - w / 2, cz + d / 2],
       ],
-      fieldY + 0.021,
+      fieldY + 0.06,
       palette.chalk,
     );
   for (const sign of [-1, 1]) {
@@ -126,7 +129,7 @@ function field(out, lod) {
         [x, end],
         [-x, end],
       ],
-      fieldY + 0.013,
+      fieldY + 0.03,
       palette.crimson,
     );
     mark(0, end, 2 * x - 0.15, 0.15);
@@ -158,7 +161,7 @@ function field(out, lod) {
           [x, yard + 4.57],
           [-x, yard + 4.57],
         ],
-        fieldY + 0.005,
+        fieldY + 0.03,
         palette.strip,
       );
   }
@@ -507,10 +510,14 @@ function build(out, _frame, lod = 3) {
   northStand(out, lod);
   scoreboards(out, lod);
 }
-export const stadiumSkyline = (out) => build(out, undefined, 0);
-export const stadiumDistrict = (out) => build(out, undefined, 1);
-export const stadiumStreet = (out) => build(out, undefined, 2);
-export const stadiumCloseup = (out) => build(out, undefined, 3);
+export const stadiumSkyline = layered(
+  outward((out) => build(out, undefined, 0), { maxTriangles: 1000 }),
+);
+export const stadiumDistrict = layered(
+  outward((out) => build(out, undefined, 1), { maxTriangles: 4000 }),
+);
+export const stadiumStreet = layered(outward((out) => build(out, undefined, 2)));
+export const stadiumCloseup = layered(outward((out) => build(out, undefined, 3)));
 
 const recipe = 'stadium-model.mjs';
 const camera = [207, 119, 208],
@@ -523,7 +530,7 @@ export const stadiumModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: layered(outward(build)),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

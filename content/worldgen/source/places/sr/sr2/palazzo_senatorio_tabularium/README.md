@@ -17,7 +17,7 @@ Complete connected Palazzo Senatorio / Tabularium exterior on the mapped parent 
 
 ## Model and axes
 
-6,497 triangles; 18,929 vertices; 7 material groups; 763,696 bytes. Native bounds: -20.790, -9.409, -25.961 to 55.566, 46.500, 58.789. Source hash: `sha256:a9c105ef3dd362b62a98a75d110adddf8a7c271099140967ea5de5d1e0f757d6`.
+6,499 triangles; 18,935 vertices; 7 material groups; 763,936 bytes. Native bounds: -20.790, -9.439, -25.961 to 55.591, 46.500, 58.789. Source hash: `sha256:10639b53f49e2415ee1f2599b7aad05a2a2cab1494d0bdf420fddd4198854fa1`.
 
 {"x":"east","y":"up","z":"south"}
 

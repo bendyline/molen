@@ -13,6 +13,7 @@ import {
   rgb,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -421,10 +422,10 @@ function build(out, level) {
   circular(out, '31174159', 5.02, -20.9, -3.08, 'minimes', level);
   chapel(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -21, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -21, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -21 });
+export const closeup = outward((out) => build(out, 3), { grade: -21 });
 
 const recipe = 'chateau-d-amboise-model.mjs';
 const camera = [-112, 68, -162];

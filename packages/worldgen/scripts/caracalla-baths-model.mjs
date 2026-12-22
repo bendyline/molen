@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -453,7 +454,7 @@ export function buildCaracallaLevel(out, level) {
   for (const [i, a] of layout.curves.entries()) apse(out, a, i, tier);
   if (tier > 0) for (const [i, p] of layout.interiors.entries()) paving(out, p, i, tier);
 }
-export const buildCaracallaSkyline = (out) => buildCaracallaLevel(out, 'skyline');
-export const buildCaracallaDistrict = (out) => buildCaracallaLevel(out, 'district');
-export const buildCaracallaStreet = (out) => buildCaracallaLevel(out, 'street');
-export const buildCaracallaCloseup = (out) => buildCaracallaLevel(out, 'closeup');
+export const buildCaracallaSkyline = layered((out) => buildCaracallaLevel(out, 'skyline'));
+export const buildCaracallaDistrict = layered((out) => buildCaracallaLevel(out, 'district'));
+export const buildCaracallaStreet = layered((out) => buildCaracallaLevel(out, 'street'));
+export const buildCaracallaCloseup = layered((out) => buildCaracallaLevel(out, 'closeup'));

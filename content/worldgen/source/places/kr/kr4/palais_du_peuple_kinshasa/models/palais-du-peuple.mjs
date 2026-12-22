@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { courts, outline } from './alignment.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   marble: { slot: 'wall', graph: 'stone_marble', metallic: 0, roughness: 0.68 },
@@ -104,7 +105,7 @@ function approach(out, steps) {
     box(
       out,
       'base',
-      [stepLeft, i === 0 ? -2.5 : low - 0.09, 40.8],
+      [stepLeft, i === 0 ? -2.5 : low, 40.8],
       [stepRight, high, nose],
       i % 2 === 0 ? granite : graphiteStone,
     );
@@ -158,21 +159,25 @@ function build(out, detail) {
   approach(out, detail.steps);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { level: 0, frames: 9, steps: 3, transoms: [12.8, 19.35, 24.22] });
-export const buildDistrict = (out) =>
-  build(out, { level: 1, frames: 33, steps: 7, transoms: [8.5, 12.1, 16.2, 19.7, 24.22] });
-export const buildStreet = (out) =>
+export const buildSkyline = layered((out) =>
+  build(out, { level: 0, frames: 9, steps: 3, transoms: [12.8, 19.35, 24.22] }),
+);
+export const buildDistrict = layered((out) =>
+  build(out, { level: 1, frames: 33, steps: 7, transoms: [8.5, 12.1, 16.2, 19.7, 24.22] }),
+);
+export const buildStreet = layered((out) =>
   build(out, {
     level: 2,
     frames: 65,
     steps: 13,
     transoms: [8.5, 10.9, 13.32, 15.9, 18.2, 20.58, 22.86, 24.22],
-  });
-export const buildCloseup = (out) =>
+  }),
+);
+export const buildCloseup = layered((out) =>
   build(out, {
     level: 3,
     frames: 65,
     steps: 16,
     transoms: [8.5, 10.9, 13.32, 15.9, 18.2, 20.58, 22.86, 24.22],
-  });
+  }),
+);

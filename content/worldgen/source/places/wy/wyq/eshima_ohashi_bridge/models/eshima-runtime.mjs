@@ -15,6 +15,7 @@ import {
   eshimaRoadEdge as roadEdge,
   eshimaSupports as supports,
 } from '../../../../../../../../packages/worldgen/scripts/eshima-ohashi-model.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const L = 1446.2,
   concrete = [0.79, 0.79, 0.735],
@@ -354,7 +355,7 @@ function build(out, level) {
       }
   }
 }
-export const buildEshimaSkyline = (out) => build(out, 'skyline');
-export const buildEshimaDistrict = (out) => build(out, 'district');
-export const buildEshimaStreet = (out) => build(out, 'street');
-export const buildEshimaCloseup = (out) => build(out, 'closeup');
+export const buildEshimaSkyline = layered((out) => build(out, 'skyline'));
+export const buildEshimaDistrict = layered((out) => build(out, 'district'));
+export const buildEshimaStreet = layered((out) => build(out, 'street'));
+export const buildEshimaCloseup = layered((out) => build(out, 'closeup'));

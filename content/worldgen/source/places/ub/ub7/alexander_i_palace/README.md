@@ -18,4 +18,4 @@ Original public independent256m129-square2m field/all16641values/one originalTer
 
 No TsarskoyeSeloAlexanderPalace, independent sanatorium campus/neighbor buildings, trees/yard/street/temporary renovation/cars/visitors/interiors or plaque inscriptions. Ordinary geographic preview, replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alexander_i_palace`. Add `--check` to verify exact regeneration. 10248 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=alexander_i_palace`. Add `--check` to verify exact regeneration. 14199 triangles; 5 materials; no embedded photographs.

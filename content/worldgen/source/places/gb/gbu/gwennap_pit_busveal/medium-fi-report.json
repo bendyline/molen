@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:a636a10d865caa1f16f23d0396cef0c502d4b014c706c0e61aafc96023e681ef",
   "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8e3ca38804c53274252d9a1a23e71617130d0b3603a0b5de7349b50ca7c43961",
+      "hash": "sha256:fce9f289d66a657a4c65152de425156058105b05eb21d3ad69fb3f6f307a25aa",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ec8787c79cb3d65522ae1adb529a58af433bef073c6b9161b5220625c70871d7",
+      "hash": "sha256:7b43d214d64e5dc037958341fd624c3b6203f0c4962b2094b50f9adb0f95b0db",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:74288ddd6db2b3f63ccca377dd673c2cc074409b23832701f25e62a4cf7ccbbf",
+      "hash": "sha256:d6ddcfa0fe23f467348c5bcd85a1ba39221093cb9c6ae85309ac9d2e70099268",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c366770477437a9a0e40bfb879af56b53f8e4cf90b91d6eeeb250751cefa6ecb",
+      "hash": "sha256:9711cf8b0ebd81617dac3ef9ec7696cf87d81df17a2f363a8b96dfcefe94be0a",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3784e733f337b659ba19a592c894102f68d9a34a7734bb02891d20f3146500a7",
+      "hash": "sha256:5f648d1b926ac029cf57a1cdb9a758acc534dd4530931e53e045e548c5d35407",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5c926e609d7d00bc3ec4bec3b3a3057221cc62df99806079b522b995d490634f",
+      "hash": "sha256:c4576f2f08028ebb644d908bb212338352d8fee9de0228b3b736d8cf31a14506",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:36cfa1319f3a93e13ecc07acb38e3320d837978cc5c87dbf396285ebfafe59a3",
+      "hash": "sha256:b12610effd663304a7bca701d02753dcc3e00cc33ab596e83058e80352e01093",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fe0066f26c301cc9e59b55785d26e79a1b5f064a93e1326952a42c1d8333f323",
+      "hash": "sha256:c75fb0fd4fa30f81a7c6cacaf6bc4ebd1f84a37f5a0b3e3845a0e07ee1a11644",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:85e92bbe0c1d5084c5efbea04ecdfaddf442ecf3861fec6c5408c1dd512287ed",
+      "hash": "sha256:cc3dc4e997a2e4473f99451719130764359f15475d5526bff9e1d57b94bb1d48",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14530,
+        "triangles": 14509,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:44ada2f003375c4a4a2ba6df77fb1de8ab2eb729009bc76ee2350d226de6a4c0",
+      "hash": "sha256:0b45dd623524e9e7978751ded5bb15bb84e83d8368d50b67df22bec290207563",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14530,
+        "triangles": 14509,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c03d3ade2885a4497f012a38df489b06bbd718232a8e361ea5f4e22a4e8cd5b1",
+      "hash": "sha256:00f54a1b2b28b6c4cb4250e96785e0c76e03385839be55f86b81ee7fa4a831ac",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14530,
+        "triangles": 14509,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:153a8b5074353c8df69aeda6f605b84f488755495e09081e6a28f11f2566ec5a",
+      "hash": "sha256:8fa636fadcab74f370f74a1fb89944888bff8e74b9781b0af91f6853bbf25758",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14530,
+        "triangles": 14509,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:24d7174203ef8532588ecbf44d480834022a9453bff2a4990a265a6575d8b99d",
+      "hash": "sha256:8ad241b5a9fa635e4e8dffea7d3c203f62261c064122dad6ad1a62719a0488e4",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8290,
+        "triangles": 8269,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/open-air-terraces.png",
-      "hash": "sha256:a633b9a453da4a757d7eacf4d172e9607047076a1475ef368be0d2232b0cf04c",
+      "hash": "sha256:31e86b06cdc40f1290345a334f983875d514070043071af92cfb1febf012eb13",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/stone-risers-and-west-stairs.png",
-      "hash": "sha256:9b04f689a2b73fcba81b953513731db07da0299a0f26f66638327cf3ee1b7a53",
+      "hash": "sha256:a4e0b8550ad49d310a2adcd7dbb90cc0bfb7871986f03dcae413cac70b444d75",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/speaking-stone-and-rim.png",
-      "hash": "sha256:7247eddfe929c10bbc8827a52f799d2c3ed62b9a7e9efe1ca3630095b826100a",
+      "hash": "sha256:66e3fb1f148ab0f20a1071982a319a163be0d4d85b7a76896dafd764b384e39c",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2aab8c7542741d21f6b09e3df5ace3332339ba2c58c5faa37b3f20f42c9406fc",
+      "hash": "sha256:6bc900e607e5fb9e25073c0c1e0810f67585c1aaed3e2eef991fd71df0c91831",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14530,
+        "triangles": 14509,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5c926e609d7d00bc3ec4bec3b3a3057221cc62df99806079b522b995d490634f",
+      "hash": "sha256:c4576f2f08028ebb644d908bb212338352d8fee9de0228b3b736d8cf31a14506",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9fa5b24dc193cb1743e64ea71d4f4aa1d5775729751416a1e078e169884fa84a",
+      "hash": "sha256:f17f9dfbc8b484f242bd0f9a78238e27e37e4a945dd758521d64d546d1c50ab4",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2e89c7c4a24a9c69fd49113844fa62939fe56795b22b4fe559ff47ecd612c990",
+      "hash": "sha256:c4e17f1d3f0e3f52d4bf51c3a4619acbcd3c9402ee723c32d390426fd5aec099",
       "state": {
         "assetId": "molen.worldgen.structure.gwennap_pit_busveal",
         "runtimeHash": "sha256:3b8c8a95a53fa2ed6168663f324fbcd46c9109e76032d9cfab41ecb48bf5b2ef",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 15370,
+        "triangles": 15349,
         "groundY": -60,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/gwennap_pit_busveal/terrain-review.terrain.json",

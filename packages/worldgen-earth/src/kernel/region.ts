@@ -84,6 +84,42 @@ function inBandedRing(ring: readonly Vec2[], bands: RingBands, x: number, z: num
   return inside;
 }
 
+/** Edges to a run of a ring's outline that carries bounds of its own (see `ringRuns`). */
+const RUN_EDGES = 16;
+
+/**
+ * Bounds of each run of `RUN_EDGES` consecutive edges of a ring, four numbers a run: edge `i`
+ * goes from vertex `i` to vertex `i + 1`, the last back to the first. A point outside every
+ * region (open water, a gap a simplified coast leaves) takes the region of the nearest edge
+ * within the atlas's fallback distance, and finding it measured the point against every edge of
+ * every outline in reach, thousands of them along a coast. Ground colouring asks once a cell,
+ * a thousand cells a tile: over Seattle's water at High it was 27 ms of each second on the page's
+ * thread. A run whose bounds lie farther than an edge already known to be near is passed over.
+ */
+function ringRuns(ring: readonly Vec2[]): Float64Array {
+  const count = Math.ceil(ring.length / RUN_EDGES);
+  const runs = new Float64Array(count * 4);
+  for (let run = 0; run < count; run++) {
+    let minX = Infinity,
+      minZ = Infinity,
+      maxX = -Infinity,
+      maxZ = -Infinity;
+    const end = Math.min(ring.length, (run + 1) * RUN_EDGES);
+    for (let i = run * RUN_EDGES; i <= end; i++) {
+      const [x, z] = ring[i % ring.length] as Vec2;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (z < minZ) minZ = z;
+      if (z > maxZ) maxZ = z;
+    }
+    runs[run * 4] = minX;
+    runs[run * 4 + 1] = minZ;
+    runs[run * 4 + 2] = maxX;
+    runs[run * 4 + 3] = maxZ;
+  }
+  return runs;
+}
+
 export interface RegionResolver {
   readonly atlas: RegionAtlasDoc;
   /** Highest-priority region containing a world point (document order breaks ties). */
@@ -171,6 +207,8 @@ export function createRegionResolver(
     entry.polygons.map((ring, i) => ringBands(ring, entry.polygonBounds[i] as WorldBounds)),
   );
   const fallback = atlas.fallbackDistanceMeters ?? 0;
+  /** Each ring's runs of edges, made when a point first falls outside every region. */
+  let runs: Float64Array[][] | undefined;
   return {
     atlas,
     resolve(x, z) {
@@ -195,26 +233,56 @@ export function createRegionResolver(
       }
       // Exact containment always wins. Only fill small unclassified gaps left by coarse coasts.
       if (best === undefined && fallback > 0) {
+        runs ??= projected.map((entry) => entry.polygons.map(ringRuns));
         let nearest = fallback * fallback;
+        // No farther than the nearest edge can be: the nearest of each run's first vertex, each
+        // the end of an edge. Runs wholly beyond it (with room for rounding and for the ties
+        // below) cannot hold the nearest edge, nor one that ties with it.
+        let within = nearest;
         for (const entry of projected) {
           if (!inBounds(entry.bounds, x, z, fallback)) continue;
           for (let index = 0; index < entry.polygons.length; index++) {
             if (!inBounds(entry.polygonBounds[index] as WorldBounds, x, z, fallback)) continue;
             const ring = entry.polygons[index] as Vec2[];
-            for (let i = 0; i < ring.length; i++) {
-              const distance = distanceSquared(
-                x,
-                z,
-                ring[i] as Vec2,
-                ring[(i + 1) % ring.length] as Vec2,
+            for (let i = 0; i < ring.length; i += RUN_EDGES) {
+              const vertex = ring[i] as Vec2;
+              const distance = (x - vertex[0]) ** 2 + (z - vertex[1]) ** 2;
+              if (distance < within) within = distance;
+            }
+          }
+        }
+        within = within * (1 + 1e-9) + 1e-3;
+        for (let r = 0; r < projected.length; r++) {
+          const entry = projected[r] as ProjectedRegion;
+          if (!inBounds(entry.bounds, x, z, fallback)) continue;
+          for (let index = 0; index < entry.polygons.length; index++) {
+            if (!inBounds(entry.polygonBounds[index] as WorldBounds, x, z, fallback)) continue;
+            const ring = entry.polygons[index] as Vec2[];
+            const bounds = (runs[r] as Float64Array[])[index] as Float64Array;
+            for (let from = 0, run = 0; from < ring.length; from += RUN_EDGES, run += 4) {
+              const dx = Math.max((bounds[run] as number) - x, 0, x - (bounds[run + 2] as number));
+              const dz = Math.max(
+                (bounds[run + 1] as number) - z,
+                0,
+                z - (bounds[run + 3] as number),
               );
-              if (
-                distance < nearest - 1e-6 ||
-                (distance <= nearest + 1e-6 &&
-                  (best === undefined || entry.region.priority > best.region.priority))
-              ) {
-                nearest = distance;
-                best = entry;
+              if (dx * dx + dz * dz > within) continue;
+              const to = Math.min(ring.length, from + RUN_EDGES);
+              for (let i = from; i < to; i++) {
+                const distance = distanceSquared(
+                  x,
+                  z,
+                  ring[i] as Vec2,
+                  ring[(i + 1) % ring.length] as Vec2,
+                );
+                if (
+                  distance < nearest - 1e-6 ||
+                  (distance <= nearest + 1e-6 &&
+                    (best === undefined || entry.region.priority > best.region.priority))
+                ) {
+                  nearest = distance;
+                  best = entry;
+                }
               }
             }
           }

@@ -4,6 +4,8 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const ferreresControls = JSON.parse(
   readFileSync(new URL('./ferreres-controls.json', import.meta.url)),
@@ -453,7 +455,7 @@ export function buildFerreresLevel(o, level = 'master') {
   }
   buildRavine(o, level);
 }
-export const buildFerreresSkyline = (o) => buildFerreresLevel(o, 'skyline');
-export const buildFerreresDistrict = (o) => buildFerreresLevel(o, 'district');
-export const buildFerreresStreet = (o) => buildFerreresLevel(o, 'street');
-export const buildFerreresCloseup = (o) => buildFerreresLevel(o, 'closeup');
+export const buildFerreresSkyline = layered(outward((o) => buildFerreresLevel(o, 'skyline'), { ground: ['ravine'], maxTriangles: 1000 }));
+export const buildFerreresDistrict = layered(outward((o) => buildFerreresLevel(o, 'district'), { ground: ['ravine'], maxTriangles: 4000 }));
+export const buildFerreresStreet = layered(outward((o) => buildFerreresLevel(o, 'street'), { ground: ['ravine'] }));
+export const buildFerreresCloseup = layered(outward((o) => buildFerreresLevel(o, 'closeup'), { ground: ['ravine'] }));

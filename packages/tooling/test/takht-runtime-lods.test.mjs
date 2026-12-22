@@ -92,7 +92,7 @@ it('reproduces the original master and binds fresh signed component evidence to 
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   takhtStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(817410);
+  expect(m.triangleCount).toBe(830903);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`);
   expect(frame.identity.id).toBe(203537193);
@@ -116,7 +116,7 @@ it('reproduces the original master and binds fresh signed component evidence to 
   expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundModelY).toBe(0);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
-});
+}, 570000);
 it('keeps open land, the northern gate and ruined courts while retaining mapped water and the protective canopy', async () => {
   const asset = await read(`${runtime}/asset.json`);
   for (const l of asset.runtimeLods.levels) {

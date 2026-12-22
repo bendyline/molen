@@ -1,4 +1,5 @@
 /** Whole Auckland Sky Tower: open raked base, shaft, layered pods and complete antenna. */
+import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { beam, cross, loft, normalFor, normalize } from './authored-structure-mesh.mjs';
@@ -322,9 +323,9 @@ function build(o, _f, d = 3) {
   podDetail(o, d);
   mast(o, d);
 }
-export const skyTowerAucklandSkyline = (o, f) => build(o, f, 0);
-export const skyTowerAucklandDistrict = (o, f) => build(o, f, 1);
-export const skyTowerAucklandStreet = (o, f) => build(o, f, 2);
+export const skyTowerAucklandSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const skyTowerAucklandDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const skyTowerAucklandStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const skyTowerAucklandModel = {
   id: 'sky_tower_auckland',
   key: 'sky_tower_auckland',

@@ -13,6 +13,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -663,10 +664,10 @@ function build(out, lod) {
   entrance(out, lod);
   hunterHouse(out, lod);
 }
-export const lyricSkyline = (out) => build(out, 0);
-export const lyricDistrict = (out) => build(out, 1);
-export const lyricStreet = (out) => build(out, 2);
-export const lyricCloseup = (out) => build(out, 3);
+export const lyricSkyline = outward((out) => build(out, 0));
+export const lyricDistrict = outward((out) => build(out, 1));
+export const lyricStreet = outward((out) => build(out, 2));
+export const lyricCloseup = outward((out) => build(out, 3));
 const recipe = 'lyric-theatre-london-model.mjs';
 const camera = [-44, 25, 70],
   lookAt = [-4, 8.5, 3];

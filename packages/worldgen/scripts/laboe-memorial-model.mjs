@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { beam, loft } from './authored-structure-mesh.mjs';
 import { facade, face, transform } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -471,7 +472,7 @@ export const laboeMemorial = {
   title: 'Laboe Naval Memorial',
   wikidata: 'Q538382',
   authoringFile: 'laboe-memorial-model.mjs',
-  build,
+  build: outward(build),
   size: [36.2, 72, 19.6],
   front: 'Native +X inland southeast; -X seaward northwest; +Z southwest',
   origin: 'Exact mapped tower footprint frame; Y=0 is the tower foot, not mean sea level',

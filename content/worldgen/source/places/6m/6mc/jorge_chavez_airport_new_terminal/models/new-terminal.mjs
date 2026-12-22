@@ -9,6 +9,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.87, metallic: 0 },
@@ -455,6 +456,6 @@ function terminal(out, tier) {
   departures(out, tier);
 }
 
-export const buildMaster = (out) => terminal(out, 'master');
-export const buildDistrict = (out) => terminal(out, 'district');
-export const buildSkyline = (out) => terminal(out, 'skyline');
+export const buildMaster = outward((out) => terminal(out, 'master'), { grade: -5 });
+export const buildDistrict = outward((out) => terminal(out, 'district'), { grade: -5 });
+export const buildSkyline = outward((out) => terminal(out, 'skyline'), { grade: -5, maxTriangles: 1000 });

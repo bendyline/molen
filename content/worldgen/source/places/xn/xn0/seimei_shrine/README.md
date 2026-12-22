@@ -12,4 +12,4 @@ Exterior of the main shrine and attached worship frontage only. The separately m
 
 The combined building footprint and steps establish the model plan and facing. Heights, roof transition and smaller woodwork are visually estimated from the cleared front views.
 
-Build: `node content/worldgen/source/places/xn/xn0/seimei_shrine/models/generate-seimei-shrine.mjs`. Add `--check` to verify exact regeneration. 3382 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn0/seimei_shrine/models/generate-seimei-shrine.mjs`. Add `--check` to verify exact regeneration. 4112 triangles; 6 materials; no embedded photographs.

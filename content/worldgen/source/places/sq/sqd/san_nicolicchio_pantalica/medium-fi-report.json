@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:b753845767a6dfabdef35a3dcb042a2d6044fc778d0b48f55b7d34566b70a297",
   "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9cc3e2c6877b02ab5f63b4db57d099ff256fc419b89a74bf2bd086de1c4c5823",
+      "hash": "sha256:81774e0954d3ab291d13affea831723734753b31fa4c11bdd9de9aff789d4956",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -164,7 +171,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:89e554bd1b9bd59129da79a524e3cc92f60c1e4ce0d08bc4b43dd2e83e159437",
+      "hash": "sha256:dd455c8afd0215cf97ecbd26b12ce9eb5cc29d85f9c6c50cc673733de9b0442c",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -174,7 +181,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:771b8a38732ed4e4c69e1a375de5cc7e03d97dd6a3820ace7d54d53ac865981d",
+      "hash": "sha256:a25e4482c27a018a3296a929ba2b8ce84d0bb4ac6b98efb9716a9a42ec4c4947",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -234,7 +241,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -284,7 +291,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:536338b38f67200c9119185504a8930e7c579da65f477c70fec0df8d0e8cbc32",
+      "hash": "sha256:083940a7e571a16359e4d4e4dd8161376fbebda4636a2d8ce73aec33fae72380",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -294,7 +301,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d1301ce1122ae3d7a0003f4d0b75bd38a6d90f69f6a13b021b04054cace4495f",
+      "hash": "sha256:c73598da3f316cea1a365e4fb6b08f7b1a118b3a81761acef315d44e70d89933",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -354,7 +361,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -404,7 +411,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0c3150729e7899a35a74869938b76076be1134468a7ad885e29720868fa63bb5",
+      "hash": "sha256:7fcb549a83fe69788e6bb0eb565ab7b3b4e8d3076c5abcd879d8ee1702dfd61d",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -414,7 +421,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -464,7 +471,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:578c2f9776f78a73a0e349408eb3fb654c78bd60732bca1d7d38a5a2f6719790",
+      "hash": "sha256:a0ec0a9cc43c8f25b747f5003fa4a8562f63048d22747ec2a1c99b8b33bfb823",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -474,7 +481,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -524,7 +531,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:59fd0428044683f708f4c5adeccd37cb4ce17a5482411a16af39bc79b638bfb3",
+      "hash": "sha256:b67075a1dff617fd6c932165689ebceaee1c5c61e91764596af0d35f03f1c019",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -534,7 +541,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:768622908e7fff3f09c70ac0b0edbda555b29d6055c3c9db6e884595554d7fa9",
+      "hash": "sha256:26b2dd02e5af63b6adfe8b9bd292174449a3d1d8648301c09bf1833a14ac2079",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -594,7 +601,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -644,7 +651,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ed98b52ab142e74eb18fa17fbb76626fe1ccecbbab434f28c5924e788e690d51",
+      "hash": "sha256:75631706e44b4689f1db4d44776009ab325fbc2880dae7f829985640430f6f1a",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -654,7 +661,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -704,7 +711,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a53889a462ede3abf0930a980857032680e48119f9a8d2c53a956697a5c672c3",
+      "hash": "sha256:de5175c6dcb72fe954d6d560033575f12904a7b7a5bbd8dd6c5f90c1d441963f",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -714,7 +721,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -764,7 +771,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fd1568e56217efc39bfa6abd1578046f99ce2e0d2e0469cb9ccfe6e4fd11eeae",
+      "hash": "sha256:89c3e9783cb2983c5cdee7b029bcadc6e386e37283d235a8f10b2f0804b5f27b",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -774,7 +781,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1fa3e00882618d08b49e9af8e86471f31b3adc856c0e0d606eb66eb70f9e6cc8",
+      "hash": "sha256:5d9aa7fff0c9de24753df932ad18dae276774d39869095412541a2dc514cc2fb",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -834,7 +841,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8237,
+        "triangles": 8233,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -884,7 +891,7 @@
     },
     {
       "path": "medium-fi/rock-ledge-in-context.png",
-      "hash": "sha256:4484ad614aa2e223f8aaf62f1175b9bf66d4b7229c339f3f5a5e073517eef9b8",
+      "hash": "sha256:c72358570cbcc386c426067cc1a064c0f13a2234a896624229955f030b0863fe",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -894,7 +901,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -944,7 +951,7 @@
     },
     {
       "path": "medium-fi/accessible-limestone-face.png",
-      "hash": "sha256:fb2c01a9cbfccb335eee2ba780f5515652f32a9aa6d7536e83ee63d1cf44bb24",
+      "hash": "sha256:75d2d78867b97d38ccfaf187c5b7f44f3a212adc390b7cb84d80f6b1c352f243",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -954,7 +961,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -1004,7 +1011,7 @@
     },
     {
       "path": "medium-fi/slope-and-upper-bench.png",
-      "hash": "sha256:30cb66cb2d6c09d131c9889ed78bd67edeb77881277dab4a00e89e83521fa825",
+      "hash": "sha256:d5aec50145470bfe9fb5f757a81f3612ead6a6cb645968448ad3936d149e155a",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -1014,7 +1021,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:587d871931b5668ad0ee5f69c3c0be55c0c901fd01f2290febc263c324f1e8ae",
+      "hash": "sha256:fad1c9b8137ead4ab5791079d5d403b6e180800b962cf8b37fffa4bde728cfbb",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -1074,7 +1081,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0c3150729e7899a35a74869938b76076be1134468a7ad885e29720868fa63bb5",
+      "hash": "sha256:7fcb549a83fe69788e6bb0eb565ab7b3b4e8d3076c5abcd879d8ee1702dfd61d",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -1134,7 +1141,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14477,
+        "triangles": 14473,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -1184,7 +1191,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3eac823bfbec86feda7c3b1644e39ca3010cc2a76588b589daf2474e38f44006",
+      "hash": "sha256:767c42a4a7c424e368377a382f16aa47ca2d05288a13d5464bbc3bc11439a71e",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -1194,7 +1201,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",
@@ -1244,7 +1251,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:36e64e3905f5baf81975c9e3d87ce754d48038253b1aae909b019190c5ab99d4",
+      "hash": "sha256:23b6f85cce7f17d0579e1deb5e2a8b4f88b5afa1c4317d9c7696fb3d860ef236",
       "state": {
         "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
         "runtimeHash": "sha256:e8088dacce56d1dc7fc7e81d9d6d0317cd30397ef0f99e2dcf3a578d4c57a6fc",
@@ -1254,7 +1261,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14575,
+        "triangles": 14571,
         "groundY": -74,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/terrain-review.terrain.json",

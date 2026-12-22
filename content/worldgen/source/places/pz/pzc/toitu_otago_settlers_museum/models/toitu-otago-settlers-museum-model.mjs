@@ -8,6 +8,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const requireGeometry = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -148,6 +150,12 @@ function decoDepot(out, lod) {
     cap(out, 'roofing', panel, y, tint.red);
     const ys = (x) => y(x) - 0.21;
     walls(out, 'roofing', panel, ys, y, tint.red);
+    // The cheeks of the sawtooth: the long walls go up to each slope.
+    for (const [j, a] of panel.entries()) {
+      const b = panel[(j + 1) % panel.length];
+      if (Math.abs(a[0] - b[0]) > 0.001)
+        side(out, 'render', a, b, (x) => depotRoof(x) - 2.1, ys, tint.cast, area(panel) > 0);
+    }
     if (i > 0) {
       const cross = panel.filter(([x]) => Math.abs(x - start) < 0.001).sort((a, b) => a[1] - b[1]);
       if (cross.length > 1) {
@@ -380,7 +388,18 @@ function burnside(out, lod) {
       const c = [x + w * 0.75, y + 2.14, z],
         d = [x - w * 0.75, y + 2.14, z];
       face(out, 'roofing', sign > 0 ? [a, b, c, d] : [b, a, d, c], tint.roof);
+      // The hipped end on this side.
+      const end = [-1, 1].map((k) => [x + sign * w, y, z + k * 9.2]);
+      const tip = [x + sign * w * 0.75, y + 2.14, z];
+      triangle(out, 'roofing', sign > 0 ? [end[1], end[0], tip] : [end[0], end[1], tip], tint.roof);
     }
+    const curb = [
+      [x - w, z - 9.2],
+      [x + w, z - 9.2],
+      [x + w, z + 9.2],
+      [x - w, z + 9.2],
+    ];
+    walls(out, 'roofing', curb, wingHeight - 0.02, y, tint.roof);
   }
 }
 
@@ -465,10 +484,10 @@ function build(out, lod) {
   burnside(out, lod);
   modernFoyer(out, lod);
 }
-export const toituMuseumSkyline = (out) => build(out, 0);
-export const toituMuseumDistrict = (out) => build(out, 1);
-export const toituMuseumStreet = (out) => build(out, 2);
-export const toituMuseumCloseup = (out) => build(out, 3);
+export const toituMuseumSkyline = layered(outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 }));
+export const toituMuseumDistrict = layered(outward((out) => build(out, 1), { grade: -7 }));
+export const toituMuseumStreet = layered(outward((out) => build(out, 2), { grade: -7 }));
+export const toituMuseumCloseup = layered(outward((out) => build(out, 3), { grade: -7 }));
 
 const recipe = 'toitu-otago-settlers-museum-model.mjs';
 const camera = [170, 85, -195],

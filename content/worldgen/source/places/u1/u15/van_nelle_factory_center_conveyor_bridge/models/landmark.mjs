@@ -1,6 +1,7 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { quad4, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.62, metallic: 0.08 },
@@ -94,8 +95,8 @@ function build(out, level) {
   }
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { open: ['glazing'] });
+export const buildDistrict = outward((out) => build(out, 1), { open: ['glazing'] });
+export const buildStreet = outward((out) => build(out, 2), { open: ['glazing'] });
+export const buildCloseup = outward((out) => build(out, 3), { open: ['glazing'] });
 export const buildMaster = buildCloseup;

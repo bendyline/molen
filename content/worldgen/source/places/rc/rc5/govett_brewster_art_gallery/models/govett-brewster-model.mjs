@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -274,7 +275,21 @@ function oldGallery(out, lod) {
       c.stucco,
     );
   }
-  roof(out, ring, s.oldEave - 0.04, c.roof);
+  roof(out, ring, s.oldEave, c.roof);
+  // The old gallery's side wall over the lower roof of the steel-clad wing it adjoins.
+  const [rear, street] = [outline[s.steelEnd], outline[s.steelStart]];
+  face(
+    out,
+    'plaster',
+    [
+      point(rear, s.steelRoof - 0.3),
+      point(street, s.steelRoof - 0.3),
+      point(street, s.oldEave),
+      point(rear, s.oldEave),
+    ],
+    outward(street, rear),
+    c.stucco,
+  );
   const z = s.frontZ,
     [left, right] = [outline[16][0], outline[12][0]];
   const [entryLeft, entryRight] = [10.24, 18.98],
@@ -425,10 +440,10 @@ function build(out, lod) {
   canopy(out, lod);
 }
 
-export const gallerySkyline = (out) => build(out, 0);
-export const galleryDistrict = (out) => build(out, 1);
-export const galleryStreet = (out) => build(out, 2);
-export const galleryCloseup = (out) => build(out, 3);
+export const gallerySkyline = outwardFaces((out) => build(out, 0));
+export const galleryDistrict = outwardFaces((out) => build(out, 1));
+export const galleryStreet = outwardFaces((out) => build(out, 2));
+export const galleryCloseup = outwardFaces((out) => build(out, 3));
 
 const recipe = 'govett-brewster-model.mjs';
 const camera = [30, 25, 72],

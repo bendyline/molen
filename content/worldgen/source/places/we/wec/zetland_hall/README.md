@@ -16,4 +16,4 @@ The independent Hong Kong Lands Department 5 m ground elevations are preserved a
 
 The exact three Qualla reference photographs remain in the image corpus with their hashes in the model records.
 
-Build: `node content/worldgen/source/places/we/wec/zetland_hall/models/generate-zetland-hall.mjs`. Add `--check` to verify exact regeneration. 1904 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/zetland_hall/models/generate-zetland-hall.mjs`. Add `--check` to verify exact regeneration. 1920 triangles; 5 materials; no embedded photographs.

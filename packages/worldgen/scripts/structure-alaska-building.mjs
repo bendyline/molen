@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
   fs.readFileSync(
@@ -360,9 +361,9 @@ function build(o, _frame, d = 3) {
   }
   cap(o, 'roof', upper, 60.8);
 }
-export const alaskaSkyline = (o, f) => build(o, f, 0);
-export const alaskaDistrict = (o, f) => build(o, f, 1);
-export const alaskaStreet = (o, f) => build(o, f, 2);
+export const alaskaSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const alaskaDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const alaskaStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const alaskaBuildingModel = {
   id: 'alaska_building',
   key: 'alaska_building',
@@ -371,7 +372,7 @@ export const alaskaBuildingModel = {
   title: 'Alaska Building',
   category: 'civic-institutional',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Preserved Seattle corner skyscraper with exact native base perimeter, pale two-level terra-cotta base, buff-brick paired-window shaft, ornate pale capital/rectangular sash and round attic windows, bracketed Second Avenue entrance and flat L-shaped roof/open estimated rear court. Clear published1909Qualla book scans and municipal preservation facts control exterior; inner court/hidden hotel brace and minor roof sections approximate.',

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/66/66j/la_moneda_palace/',
@@ -559,10 +560,10 @@ function build(o, _f, d = 3) {
   northPediment(o, d);
   tunnels(o, d);
 }
-export const monedaSkyline = (o, f) => build(o, f, 0),
-  monedaDistrict = (o, f) => build(o, f, 1),
-  monedaStreet = (o, f) => build(o, f, 2),
-  monedaCloseup = (o, f) => build(o, f, 3);
+export const monedaSkyline = outward((o, f) => build(o, f, 0)),
+  monedaDistrict = outward((o, f) => build(o, f, 1)),
+  monedaStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+  monedaCloseup = outward((o, f) => build(o, f, 3));
 const camera = (name, pos, look) => ({ name, position: world(pos), lookAt: world(look) });
 export const laMonedaPalaceModel = {
   id: 'la_moneda_palace',
@@ -572,7 +573,7 @@ export const laMonedaPalaceModel = {
   title: 'La Moneda Palace',
   category: 'landmark',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: world([160, 105, -185]),

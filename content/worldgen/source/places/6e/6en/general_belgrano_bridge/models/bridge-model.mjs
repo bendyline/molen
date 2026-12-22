@@ -5,6 +5,7 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.92 },
@@ -334,7 +335,7 @@ export function buildBelgranoLevel(out, level) {
   pylons(out, tier);
   railsAndLamps(out, tier);
 }
-export const buildBelgranoSkyline = (out) => buildBelgranoLevel(out, 'skyline');
-export const buildBelgranoDistrict = (out) => buildBelgranoLevel(out, 'district');
-export const buildBelgranoStreet = (out) => buildBelgranoLevel(out, 'street');
-export const buildBelgranoCloseup = (out) => buildBelgranoLevel(out, 'closeup');
+export const buildBelgranoSkyline = outward((out) => buildBelgranoLevel(out, 'skyline'), { ground: ['paving'], grade: -9 });
+export const buildBelgranoDistrict = outward((out) => buildBelgranoLevel(out, 'district'), { ground: ['paving'], grade: -9, maxTriangles: 4000 });
+export const buildBelgranoStreet = outward((out) => buildBelgranoLevel(out, 'street'), { ground: ['paving'], grade: -9 });
+export const buildBelgranoCloseup = outward((out) => buildBelgranoLevel(out, 'closeup'), { ground: ['paving'], grade: -9 });

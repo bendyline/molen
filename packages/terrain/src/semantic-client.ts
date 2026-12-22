@@ -1,7 +1,7 @@
 import type { WaterWave } from '@bendyline/molen-schema';
 /** Format-neutral semantic-tile loading and default three.js mesh adapters. */
 
-import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markRecoverable, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureRasterColor, appendAgricultureAttributes } from './agriculture-surface';
@@ -1635,6 +1635,7 @@ export function terrainWaterSurfaceHeight(
     return seaLevel + SEA_MARGIN + offset;
   // A body staged whole (water-stages.ts): one level in every tile that draws it.
   const stage = terrainWaterStageOf(polygon);
+  if (stage?.surface !== undefined) return stage.surface;
   if (stage !== undefined)
     return stage.sea && seaLevel !== undefined
       ? seaLevel + SEA_MARGIN + offset
@@ -1889,6 +1890,7 @@ function* buildingMeshSteps(
   release();
   // A shell is drawn and collided with as built: only a shader reads its shading again.
   markUploadOnly(geometry, ['normal', 'uv', 'color']);
+  markRecoverable(geometry);
   const mesh = new THREE.Mesh(
     geometry,
     options.materials?.building ??

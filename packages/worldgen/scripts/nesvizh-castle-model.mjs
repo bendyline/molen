@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1089,7 +1090,7 @@ export const nesvizhStudy = {
   category: 'castle',
   wikidataId: 'Q719422',
   mapFrame: 'map-frame.json',
-  build: (o) => buildNesvizhRuntime(o),
+  build: outward((o) => buildNesvizhRuntime(o), { grade: -8 }),
   brief:
     'Restored ochre palace around its open irregular six-sided courtyard, distinct gate and palace towers with swept metal crowns, red tiled roofs, curved western galleries, ceremonial gate passage, stone arch bridge and grass bastions.',
   sourceFacts: {

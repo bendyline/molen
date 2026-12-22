@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
-  "sourceHash": "sha256:8f629b6ce7dd12db38e02067ed519fcc1c46cbb21b6d4d02a1f6f1284731486e",
-  "runtimeHash": "sha256:6c2982389ff85a8b931bb60e67f0b2f23ce8e14d3682208ec16a7097b734b539",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+    "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b"
+  },
+  "sourceHash": "sha256:d8bb3947efafdbec3673e7ddd4e82761ee93bffe1780ab6b622047222213a306",
+  "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1043ee05e15b50149a1cea35e0cc97464b83faf16b456ed15cfce39c1be34a21",
-      "bytes": 98132,
-      "gzipBytes": 14275,
-      "triangles": 960,
-      "cpuBytes": 96696,
-      "gpuBytes": 96696,
+      "hash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
+      "bytes": 101156,
+      "gzipBytes": 14903,
+      "triangles": 990,
+      "cpuBytes": 99720,
+      "gpuBytes": 99720,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7e85f36784e888d5478311e7691bd9ff05613bab79b05831726388d0cef7d60b",
-      "bytes": 351248,
-      "gzipBytes": 65067,
-      "triangles": 3896,
-      "cpuBytes": 347304,
-      "gpuBytes": 347304,
+      "hash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
+      "bytes": 353876,
+      "gzipBytes": 65527,
+      "triangles": 3926,
+      "cpuBytes": 349932,
+      "gpuBytes": 349932,
       "errorMeters": 0.5,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b595e06e4aa32f596fcec6ed2b0c1ff0c53464907801994e8eb29d60fce993ce",
-      "bytes": 595728,
-      "gzipBytes": 112147,
-      "triangles": 6560,
-      "cpuBytes": 591780,
-      "gpuBytes": 591780,
+      "hash": "sha256:c6aec163abdb566988756cfa751e5c7295595576455fd7ed9e369a5f1b6037c5",
+      "bytes": 598356,
+      "gzipBytes": 112570,
+      "triangles": 6590,
+      "cpuBytes": 594408,
+      "gpuBytes": 594408,
       "errorMeters": 0.15,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d82b1715b022e6f33f696eea745fcc021428488a4d3c6adb54cb88c3718ace1c",
-      "bytes": 620076,
-      "gzipBytes": 119558,
-      "triangles": 6760,
-      "cpuBytes": 616128,
-      "gpuBytes": 616128,
+      "hash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
+      "bytes": 622704,
+      "gzipBytes": 120108,
+      "triangles": 6790,
+      "cpuBytes": 618756,
+      "gpuBytes": 618756,
       "errorMeters": 0.05,
       "drawCalls": 3
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:75905b8499830e827e259738a208c6127f11fea41d1475c75398954a22fea191",
+      "hash": "sha256:5d6c7a36b81ddb938d7752fd3f1273ba8221f8b5a34f39bb7b07924fb99ece80",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -123,20 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b272a1653b9e3ee98ee0356131aa61c8b8c80a14501ed29dc8c8c2eeabb6edef",
+      "hash": "sha256:07d732e4f9ad72ad0f26913698f47d3cdddcafb823ca870bf6f50fe0eed5ee31",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -162,20 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b95fb66ab6395f71abe1fcfd192c510fc1f41f41a99f37281e065ca64e1b1574",
+      "hash": "sha256:043724cec223be16954413f2b88f61fae1958520f71a4e0c6863eb3b5cd3da63",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -201,20 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:30343b04825a774561c5081095739dca77cb36070b11e257a9b75634176550b8",
+      "hash": "sha256:d4f58c79411ea5d175028957857d450226a7e086dd27e68d0e5771de08b62b22",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -240,20 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:eb0f653818e63905b0bf62eb4c3f787d2f2563b37a258f40a6e3b1f2823ed577",
+      "hash": "sha256:96c142b7875ccbc1832b6d60f7df080c073aeb90977e04bedb0bbcb1e7dd3861",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -279,20 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:df202d2999b160dae8b8d3af4eb6aae748da68dc6fa3414870d5845a6f0cb70a",
+      "hash": "sha256:4e7e9adc407ef7dcbfe908f3ddafb9243aa16c6cf336e186246fe0a5a9e37147",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -318,20 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ded67cba3c784687a5127bd16bd596e21fb4faa49d6eda976406e336585d096a",
+      "hash": "sha256:e7d009e4b24f0737c0ccdc1d5523f3445864be0e8a8de7505e38973a4ad90fbb",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -357,20 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:be3efebebd456916bb7492918b4efcdecf285af7d13bd0c4613ef89f05371a16",
+      "hash": "sha256:6180d960c2e177f96fa035b4f326770fbd292acc08a8587aa1977b685c1163e4",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -396,20 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:30ec7bed35217d4da01341ad5905f35a28e4950a5326cd132c130608fdd58473",
+      "hash": "sha256:b0346d7a386c1bcaa32ee33605fd05413983e61b738c592b3a55cd7838867f74",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -435,20 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6341e66a9b25ec8bb27a3d685723a70c3a8a4ed5abf34fe10ec62a369e1ba6ec",
+      "hash": "sha256:9ea39ee0e644ffde1819ae15a186849492ba1fa19efe33bb1252c70fdf616078",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -474,20 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:30cf490aeb6e38e4794e9c127c646528ed8b0c70373419f3f1123430060d8943",
+      "hash": "sha256:2a5b9679f72c1025a16c5aaf044e30eb9f7138f24295c5d63cf1d079c89b16be",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -513,20 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ef66ed1411c9729b25285cd0e02f77f4be955188fb88156745bbc9405951ea04",
+      "hash": "sha256:c92ade82e53e7e95eba73c90553be16974901957351fb7c20e7386cda1db2971",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -552,20 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c60a0531d28ac90bf7181cbbc1e13002ea31d64f55dd1ce932412ad5fc8530f1",
+      "hash": "sha256:27b0c1af16e980da303f07e01f90aa2c33df321106a9f70379c92bcc340057d1",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 134082,
+        "triangles": 134112,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -591,20 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-nested-carved-door-and-cornice.png",
-      "hash": "sha256:42f2af3b43b8791f543b01da855ff2c37b813b19b0a2647953737762ec285865",
+      "hash": "sha256:f9b61b276e3a69533cd3184c71bbaa4cbf29796bf61c0a59aeb8675fa229c9ae",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -630,20 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-side-reliefs-and-broken-upper-stones.png",
-      "hash": "sha256:1b83b2f81f2a6dcee1d4d5815f3f09e280cec6516dc2f16d1f952f72ede13b8c",
+      "hash": "sha256:7925233dd7403d1b84435f689a7856372ab2467f19380d07d2806246f8c3870b",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -669,20 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/raised-moulded-plinth-four-stairs-and-corner-remnants.png",
-      "hash": "sha256:c9213b5bb0ee28a663572d74a29e6822504a80454a39ed6f99c7f98aa9139580",
+      "hash": "sha256:c5ac0da925d5ca7c19df0645fdcd0be847d263c259bc3f79879434cfb8926d7e",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -708,20 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deogarh-skyline.png",
-      "hash": "sha256:af2a8c9963b02b8034b7a447d56297899433610125501bf4ebd980cbc9bbf3a2",
+      "hash": "sha256:6aa4ac380c95e5c1d0d38566e2a95cacd72459e6f2d87b2087a07e137f8212ba",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -747,20 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deogarh-district.png",
-      "hash": "sha256:a8a6cb1d717fcd27b52d508ff84064b63dfa5d93179d0d1e9b4b8ee96de92d53",
+      "hash": "sha256:d3bb53c6905a25bec79713d9efcfaeb2970579b000ea1c3a85ab9535f425c669",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -786,20 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deogarh-street.png",
-      "hash": "sha256:e0231f202b1dd00698e847b8c9a707141c00114176464b0d4e56bab009f38808",
+      "hash": "sha256:24b0d549987f2685bcafec8333f27a5f94e86e7c27d9305b5915d6698ebbe87f",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:c6aec163abdb566988756cfa751e5c7295595576455fd7ed9e369a5f1b6037c5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145378,
+        "triangles": 145408,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -825,20 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deogarh-closeup.png",
-      "hash": "sha256:10a841fe1d9e52d622843a2019be0807c437397731542cbc13a7c7d3996a6bff",
+      "hash": "sha256:b50e4c8d048081655dc026ea2dcafe8dfccbe91092702fe6f4b88d2a34bc2135",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -864,20 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9a595b22bb74ba95618ce6b850b30785e86e72f3e9b9ebe22a1d96ffce5463c2",
+      "hash": "sha256:dc1756170632cdfc5e322fb89ac0b194329858032cb8b6ec1c0a860632339d9e",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:38dd6d4b88658e6de4871350ee95ada7feff467d3ae077723de08a9b6080bb36",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139778,
+        "triangles": 139808,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -903,20 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:df202d2999b160dae8b8d3af4eb6aae748da68dc6fa3414870d5845a6f0cb70a",
+      "hash": "sha256:4e7e9adc407ef7dcbfe908f3ddafb9243aa16c6cf336e186246fe0a5a9e37147",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:7d013327ce4177c370b96ce3b4da7fba95969e17233563e55a7a1ed582c4e2d6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 142714,
+        "triangles": 142744,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -942,20 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8cd2d1ad3885057f033b92f3ce6f22083923c3d24ef5aec5f8f1a35cfd7981a9",
+      "hash": "sha256:9a04bd96e8d7268fef429030b968b84cf00aa2a3e3c8a3fa295536232c620af2",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:c6aec163abdb566988756cfa751e5c7295595576455fd7ed9e369a5f1b6037c5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145378,
+        "triangles": 145408,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -981,20 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:143c709dfd044e68f099e174e6678530e63472781e6c5afc6e22e3b8ceeecd04",
+      "hash": "sha256:8d6aae72bf9694f5e2439c06075b9957d7db1a36a6ba1ad902c4167033bd45b8",
       "state": {
+        "assetId": "molen.worldgen.structure.dashavatara_temple_deogarh",
+        "runtimeHash": "sha256:80eb209b5b7fc28b28ab7bc3386a75834a265ce3b577ceb1f4373cb059adb11b",
+        "lodHash": "sha256:f0b3a63621113ef569a4829d09a29fd2e94e293e92944e8a17d633c70185cca3",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 145578,
+        "triangles": 145608,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ts/tsr/dashavatara_temple_deogarh/terrain-review.terrain.json",
@@ -1020,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.2,
+        "reviewCenter": [
+          0,
+          4.3058,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

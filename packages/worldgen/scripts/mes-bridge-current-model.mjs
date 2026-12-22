@@ -1,7 +1,9 @@
 /** Browser exterior and reconstructed rock supports; the detailed original remains separate. */
+
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildMesBridge, mesStudy } from './mes-bridge-model.mjs';
+import { outward } from './outward-faces.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 const frame = JSON.parse(readFileSync(structureSourcePath('mes_bridge', 'map-frame.json')));
@@ -368,10 +370,19 @@ function buildBrowser(
       );
   banks(out, flat);
 }
-export const buildMesSkyline = (out) =>
-  buildBrowser(out, { flat: true, segments: 2, mainSegments: 6, bands: false });
-export const buildMesDistrict = (out) => buildBrowser(out, { segments: 6, mainSegments: 16 });
-export const buildMesStreet = (out) =>
-  buildBrowser(out, { segments: 12, mainSegments: 32, steps: true });
-export const buildMesCloseup = (out) =>
-  buildBrowser(out, { segments: 20, mainSegments: 48, steps: true });
+export const buildMesSkyline = outward(
+  (out) => buildBrowser(out, { flat: true, segments: 2, mainSegments: 6, bands: false }),
+  { grade: -3, maxTriangles: 1000 },
+);
+export const buildMesDistrict = outward(
+  (out) => buildBrowser(out, { segments: 6, mainSegments: 16 }),
+  { grade: -3, maxTriangles: 4000 },
+);
+export const buildMesStreet = outward(
+  (out) => buildBrowser(out, { segments: 12, mainSegments: 32, steps: true }),
+  { grade: -3, maxTriangles: 16000 },
+);
+export const buildMesCloseup = outward(
+  (out) => buildBrowser(out, { segments: 20, mainSegments: 48, steps: true }),
+  { grade: -3, maxTriangles: 64000 },
+);

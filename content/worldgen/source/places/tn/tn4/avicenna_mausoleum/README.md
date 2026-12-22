@@ -16,7 +16,7 @@ Source facts and measured references are recorded in spec.json. References: [1](
 
 Geometry is authored in `packages/worldgen/scripts/avicenna-mausoleum-model.mjs`. Shared material graphs with metric repeat UV0 and original vertex tints; GLB PBR fallback remains self-contained. No per-model texture duplication. No third-party mesh or photograph is embedded.
 
-36,740 triangles; 72,062 vertices; 5 material groups; 3,038,268 source bytes. Source hash: `sha256:bcebdae63418b9f4496ccdf7f3db2572029acb83795a5b493a5205dd73b0d37d`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
+49,770 triangles; 98,142 vertices; 5 material groups; 4,133,512 source bytes. Source hash: `sha256:9e079bab606b05b3db444f0a4fa0066943df5ec5f833a861e40a091e64106017`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
 
 Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs avicenna_mausoleum`; add `--check` for reproducibility. The generator refuses to overwrite a master whose hash differs from source.json. Import uses `--no-optimize` to preserve facade recesses.
 

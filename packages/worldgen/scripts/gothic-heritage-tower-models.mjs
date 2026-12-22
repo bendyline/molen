@@ -11,6 +11,7 @@ import {
   transform,
   triangle,
 } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 function rosette(out, x, y, z, r, color, petals = 4) {
@@ -1117,7 +1118,7 @@ export const gothicHeritageTowers = [
     planId: 'powder_tower_prague',
     title: 'Powder Tower',
     wikidata: 'Q1488700',
-    build: buildPowder,
+    build: outward(buildPowder),
     authoringFile: 'gothic-heritage-tower-models.mjs',
     brief:
       'Prague’s current Gothic city gate: open pointed portal and ribbed passage, royal statues and canopies, heraldic gallery, corner spires, high chisel slate roof, paired dormers, golden ridgework and mapped stair turret.',

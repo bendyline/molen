@@ -1,4 +1,5 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.91 },
@@ -416,8 +417,8 @@ function build(out, divisions, towerSides, detail) {
   bankApproach(out, approachEndpoints[1], 1);
 }
 
-export const buildSkyline = (out) => build(out, 6, 6, false);
-export const buildDistrict = (out) => build(out, 10, 10, false);
-export const buildStreet = (out) => build(out, 16, 16, true);
-export const buildCloseup = (out) => build(out, 28, 24, true);
-export const buildMaster = (out) => build(out, 40, 36, true);
+export const buildSkyline = outwardFaces((out) => build(out, 6, 6, false), { ground: ['paving'] });
+export const buildDistrict = outwardFaces((out) => build(out, 10, 10, false), { ground: ['paving'] });
+export const buildStreet = outwardFaces((out) => build(out, 16, 16, true), { ground: ['paving'] });
+export const buildCloseup = outwardFaces((out) => build(out, 28, 24, true), { ground: ['paving'] });
+export const buildMaster = outwardFaces((out) => build(out, 40, 36, true), { ground: ['paving'] });

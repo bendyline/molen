@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildVangogh } from './vangogh-geometry.mjs';
 
 const source = new URL(
@@ -97,10 +98,10 @@ function build(out, detail) {
   };
   buildVangogh(emit, detail, r);
 }
-export const buildVangoghSkyline = (o) => build(o, 0),
-  buildVangoghDistrict = (o) => build(o, 1),
-  buildVangoghStreet = (o) => build(o, 2),
-  buildVangoghCloseup = (o) => build(o, 3);
+export const buildVangoghSkyline = layered((o) => build(o, 0)),
+  buildVangoghDistrict = layered((o) => build(o, 1)),
+  buildVangoghStreet = layered((o) => build(o, 2)),
+  buildVangoghCloseup = layered((o) => build(o, 3));
 export const vangoghStudy = {
   id: 'van_gogh_museum',
   key: 'van_gogh_museum',

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 function quad(o, slot, p, n, c) {
@@ -1121,9 +1122,17 @@ function build(o, d) {
   blade(o, d);
 }
 export const castroTheatre = (o) => build(o, 3),
-  castroTheatreStreet = (o) => build(o, 2),
-  castroTheatreDistrict = (o) => build(o, 1),
-  castroTheatreSkyline = (o) => build(o, 0);
+  castroTheatreStreet = outward((o) => build(o, 2), { grade: -3, open: ['metal'] }),
+  castroTheatreDistrict = outward((o) => build(o, 1), {
+    grade: -3,
+    open: ['metal'],
+    maxTriangles: 4000,
+  }),
+  castroTheatreSkyline = outward((o) => build(o, 0), {
+    grade: -3,
+    open: ['metal'],
+    maxTriangles: 1000,
+  });
 const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.85, metallic: 0 },
@@ -1161,7 +1170,7 @@ export const castroTheatreModel = {
     { name: 'back', position: [33, 24, -63], lookAt: [0, 9, -32] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -5 },
-  build: castroTheatre,
+  build: outward(castroTheatre, { grade: -3, open: ['metal'] }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

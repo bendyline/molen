@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.segovia_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.segovia_cathedral",
-    "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701"
+    "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86"
   },
-  "sourceHash": "sha256:98b4089ab4253ae8c2e35a181af31fe1e6db948f615e102522b3d77a120839c0",
-  "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:81a6041c77964511ced8993409ed26a1daa67fb09571a0ee1e496faa74b4225b",
+  "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+      "hash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
       "bytes": 84064,
-      "gzipBytes": 20912,
+      "gzipBytes": 20939,
       "triangles": 986,
       "cpuBytes": 82632,
       "gpuBytes": 82632,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
-      "bytes": 291868,
-      "gzipBytes": 68479,
-      "triangles": 3703,
-      "cpuBytes": 284520,
-      "gpuBytes": 284520,
+      "hash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
+      "bytes": 301444,
+      "gzipBytes": 71151,
+      "triangles": 3895,
+      "cpuBytes": 294096,
+      "gpuBytes": 294096,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9efd5cea358e6e52502bd3f8ed8a3bdcb2aa59ca0b06715ba79254cae6a94427",
-      "bytes": 916272,
-      "gzipBytes": 239607,
-      "triangles": 13587,
-      "cpuBytes": 908916,
-      "gpuBytes": 908916,
+      "hash": "sha256:089bacb6b21cf72956c523a344768b5cc55601107730cc2af4dc0a9ec77b8399",
+      "bytes": 938548,
+      "gzipBytes": 246313,
+      "triangles": 14047,
+      "cpuBytes": 931188,
+      "gpuBytes": 931188,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
-      "bytes": 3511200,
-      "gzipBytes": 912492,
-      "triangles": 50892,
-      "cpuBytes": 3503800,
-      "gpuBytes": 3503800,
+      "hash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
+      "bytes": 3597760,
+      "gzipBytes": 929995,
+      "triangles": 52633,
+      "cpuBytes": 3590356,
+      "gpuBytes": 3590356,
       "errorMeters": 0.15,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:baee3d8311e5dad267005dc66d3bfc124b38e8db25f773562852cb7cf0b6017f",
+      "hash": "sha256:f8819ecf6be93f3b24a5284f13ce08af33a99102fc794f061663f65bae5493ae",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 86163,
+        "triangles": 87898,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -116,12 +123,12 @@
         "position": [
           52.929500000000004,
           69.6,
-          91.33050000000001
+          91.31470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -135,8 +142,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -152,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3882f8d43dcbf36f82975982b23ef042b4d633ceef1db2eb00263400befaf306",
+      "hash": "sha256:470a6598691ebc5cc15cad526271e408c81f1059197977c64a627bd88337de4c",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86163,
+        "triangles": 87898,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -171,12 +186,12 @@
         "position": [
           52.929500000000004,
           69.6,
-          91.33050000000001
+          91.31470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -190,8 +205,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -207,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6bad5744539eaa66c5773313b25c91a1966360cc8fc9a6361ec83ba0a99cde37",
+      "hash": "sha256:89cac9650aec1b5ea60985e4b864a489a9f9213adf8d89dec2e8548c1d395ca5",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 86163,
+        "triangles": 87898,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -226,12 +249,12 @@
         "position": [
           52.929500000000004,
           69.6,
-          91.33050000000001
+          91.31470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -245,8 +268,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -262,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ffec490337d4ff945db6df5bdf17090b6d1840347226cc8d56044d83514381a3",
+      "hash": "sha256:16014655d9a75afe1414c2dc112babe738348a54716d71f8594a30ca0aa3c1ba",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86163,
+        "triangles": 87898,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -281,12 +312,12 @@
         "position": [
           52.929500000000004,
           69.6,
-          91.33050000000001
+          91.31470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -300,8 +331,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -317,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:32f8177d303853c3c016c9aa02d1a8106c173d0fd5435eb218baa66d15e2c2b2",
+      "hash": "sha256:7e405eb6c4b36863b7e0a82de11f874cec8d2cc8e4dd0e9894f5e91fdf3ef314",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -336,12 +375,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -355,8 +394,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -372,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:65ab415904d12a0062c71dd99c77574ae21cefea74e3b38b36096fb5915ffb07",
+      "hash": "sha256:476577b428fa2a5f0dc38e86c3159fb0c422c7445d5ed26788b48caa27494a41",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -391,12 +438,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -410,8 +457,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -427,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7d937827b5411e18779777ca497f7721d73fe3318a2f3571b622e8340922ce3f",
+      "hash": "sha256:43bfa883121f8a7ed80e9534b70fe799dd9c71e6a3b51f52c8cfc7927fe8eb0a",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -446,12 +501,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -465,8 +520,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -482,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5bcd1ec9c0148c9a4011afe93f203b9614468a053972caaddca592be4e2158c7",
+      "hash": "sha256:4fd74df241e98b751b7580f7c8e793a9b6a8cd67a4a101b6408351b32388f761",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -501,12 +564,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -520,8 +583,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -537,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d295c18f1d5347d8a3251649b3ea5e9e4a9b89bde03d1eb3e90758f6ef643aef",
+      "hash": "sha256:16351da32c125cd73d428e5e3be3175d3aa279203d8479e5543fa3b6ec944ca9",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -556,12 +627,12 @@
         "position": [
           213.5295,
           151,
-          369.63050000000004
+          369.6147
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -575,8 +646,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -592,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2d2884194ab930e8d7ba74be370d1cf44ec026fde3b06cd850a515f75d64a7ec",
+      "hash": "sha256:9ca50e4064b510fcb3c45da3b2956c941b7c4a23dc77eb4684d544473af8b05a",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -611,12 +690,12 @@
         "position": [
           213.5295,
           151,
-          369.63050000000004
+          369.6147
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -630,8 +709,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -647,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cda36ac37a63e3434436634f92a24ab9b2a71c2a7b99feea0ffa177fd20262ca",
+      "hash": "sha256:8931271f78569a1eaacf5fbab99c96c685805eeb7f360ab5872fa400c5309293",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -666,12 +753,12 @@
         "position": [
           213.5295,
           151,
-          369.63050000000004
+          369.6147
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -685,8 +772,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -702,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0d7189a2ad4d657a672a5565296ecf64d947e44c1ceca05b80f1442b3d75db75",
+      "hash": "sha256:ab793320f83b4a0672bea24e29d2555ef934341a26073fc897d4c2be66daae4e",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -721,12 +816,12 @@
         "position": [
           213.5295,
           151,
-          369.63050000000004
+          369.6147
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -740,8 +835,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -757,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:efadc4fccc945ef7fb69d4cc605df826a915c73cb234387bb1677ffa10bcbdef",
+      "hash": "sha256:a93d2d734a4076b43cb2acd316652f84591ea2b5aa29e351443c3c056f1bac9e",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 30624,
+        "triangles": 30618,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -776,12 +879,12 @@
         "position": [
           213.5295,
           151,
-          369.63050000000004
+          369.6147
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -795,8 +898,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -812,17 +923,17 @@
     },
     {
       "path": "medium-fi/whole-layered-apse-dome-aisles-and-portal-turret.png",
-      "hash": "sha256:88293b206e7e728ef6fad3c8b974ae1d2020770afab2ac0e361376ad27d6056d",
+      "hash": "sha256:1707d9f9a2f66600ca6f62dc020cc69be8d06ecfa59ceae97f18395fd689dd56",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86226,
+        "triangles": 87961,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -850,8 +961,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -867,17 +986,17 @@
     },
     {
       "path": "medium-fi/opencloister-four-arcades-and-complete-return-roofs.png",
-      "hash": "sha256:f51552034f5dd94bcffe38b85b8a06c9905b7c63cdf1549a4ac6349045619dd9",
+      "hash": "sha256:a60f8a95677fd0098a1881b914704d44cc06249f23663a5dea9ec045e6b27f06",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86170,
+        "triangles": 87905,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -905,8 +1024,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -922,17 +1049,17 @@
     },
     {
       "path": "medium-fi/great-belfry-blind-panels-ribbed-dome-and-finial.png",
-      "hash": "sha256:14bdd2cd43ab9b50d8cab6817c3cbed0149d870ffc57f8961d942a7642be5ae9",
+      "hash": "sha256:23fd5bf7b53b27c6498a0ea423a583438083805374884070c41d851a2ec83f66",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86163,
+        "triangles": 87898,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -960,8 +1087,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -977,17 +1112,17 @@
     },
     {
       "path": "medium-fi/central-dome-pinnacles-flying-buttresses-and-roofs.png",
-      "hash": "sha256:4b66e3b5d2062ff15570a565d94b0b0985f457dec1661750c85cca4e32c588f8",
+      "hash": "sha256:180e62c7b7e3d85853708044fb50c293266ec9a2a54009942c95a2a1a33e0190",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86226,
+        "triangles": 87961,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1015,8 +1150,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1032,17 +1175,17 @@
     },
     {
       "path": "medium-fi/whole-cathedral-skyline.png",
-      "hash": "sha256:3b484d95f230bb36a1d2bd05a856680d607770dd609ba0170d657bac57e2297a",
+      "hash": "sha256:eaf016ed7d5d40a488d58bbe31598665270506f67445abcc29739247561e2189",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1070,8 +1213,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1087,17 +1238,17 @@
     },
     {
       "path": "medium-fi/whole-cathedral-district.png",
-      "hash": "sha256:e2e0a224d8eba8e808d49a52b73f283bfc470839d1f2ce2d77664d13af77a14d",
+      "hash": "sha256:fed116560e3f0f4d90f996aa8e744b9c0b755e8040cf6ff5a07c591019dcb357",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1125,8 +1276,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1142,17 +1301,17 @@
     },
     {
       "path": "medium-fi/whole-cathedral-street.png",
-      "hash": "sha256:52217d69f8870fcc614acf802523532aea4a5615faef1efebb28ed0d553d4402",
+      "hash": "sha256:bf2220b27c3b4921de34c44dbafb40e4fa9ccf024a05b2c5182973a2ae5ca5bc",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:9efd5cea358e6e52502bd3f8ed8a3bdcb2aa59ca0b06715ba79254cae6a94427",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:089bacb6b21cf72956c523a344768b5cc55601107730cc2af4dc0a9ec77b8399",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48921,
+        "triangles": 49375,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1180,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1197,17 +1364,17 @@
     },
     {
       "path": "medium-fi/whole-cathedral-closeup.png",
-      "hash": "sha256:06c260d38fa706d8cb864336ad15dcd63d07f236e2bd26cc4d0136750dcefdaa",
+      "hash": "sha256:ee018281692bdf589688878765bd9f222f7ee982e76772120359a451b8d92696",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86226,
+        "triangles": 87961,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1235,8 +1402,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1252,17 +1427,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9241bf0d37da91220907bb4787a624a62a8c3c4d750144b893de81689aaf20d7",
+      "hash": "sha256:d3c8e154947b7996b653f3921ec3ccdcdd928c358bf333c437c76334586cad16",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:99bb413d7de31be3888f57fcfdc14358c580e1bde3b55caca6ab6ce3ce1772ee",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:c8a89ce579e51b9be3425e72d9beb6fb96cb265f72b020a82b2531bcaa36f4de",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 36320,
+        "triangles": 36314,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1271,12 +1446,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1290,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1307,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:65ab415904d12a0062c71dd99c77574ae21cefea74e3b38b36096fb5915ffb07",
+      "hash": "sha256:476577b428fa2a5f0dc38e86c3159fb0c422c7445d5ed26788b48caa27494a41",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:34554176bf4d7a7855db221b5243a03631d84c9f1fde50243f8d9317af968862",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:0bd8406a6842328624b6e4ddc2fa69b99f434a05e783196e41a47dc8f5c057de",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39037,
+        "triangles": 39223,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1326,12 +1509,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1345,8 +1528,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1362,17 +1553,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d393a0abbebaaf5d17f3c92dec211a7f89bdb4fe0b1fbb4462519db7dfe8c405",
+      "hash": "sha256:79547dcef806552e7d5d2236754e16ccaf424780862db2d1aff03d52bd6b88fb",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:9efd5cea358e6e52502bd3f8ed8a3bdcb2aa59ca0b06715ba79254cae6a94427",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:089bacb6b21cf72956c523a344768b5cc55601107730cc2af4dc0a9ec77b8399",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48921,
+        "triangles": 49375,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1381,12 +1572,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1400,8 +1591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,
@@ -1417,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a5b4d14351e875ee8a831aa35bef1f7414f328245066a03ec0cc9484de9f77f8",
+      "hash": "sha256:f0d6f5a9a5555bdd07e79bf48eecaecd3432156df61b6fe546d488cf1b3a06ba",
       "state": {
         "assetId": "molen.worldgen.structure.segovia_cathedral",
-        "runtimeHash": "sha256:80b99fac13398085f138b76a53e7cf57aeb2ddedd943fca6096dc6948f4b5701",
-        "lodHash": "sha256:12b052eefaefdad41d150af591f4787ae2c6ccb305eecd3f107f44c31d3c4eb0",
+        "runtimeHash": "sha256:f2fa8d8bd7a991fbe32ee50fc0fb0ae49e285b592d7bf1e930930f9140806b86",
+        "lodHash": "sha256:00b43c71d81348c03500a6573a9498ecda6c3fd4d68f13de74667b3e3e073794",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 86226,
+        "triangles": 87961,
         "groundY": -48.8602535,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ezm/segovia_cathedral/terrain-review.terrain.json",
@@ -1436,12 +1635,12 @@
         "position": [
           106.8295,
           109.2,
-          184.8305
+          184.81470000000002
         ],
         "lookAt": [
           0.1295,
           53.1,
-          0.0305
+          0.0147
         ],
         "graphReads": {
           "molen.worldgen.material.concrete_boardformed": 1,
@@ -1455,8 +1654,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.1295,
+          41,
+          0.0147
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 174,
           "outlines": 48,

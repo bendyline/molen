@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.lausanne_cathedral",
-  "sourceHash": "sha256:6d7e73c8cb680ddf6c24c5795a764f5cb6ea688deeedc176f43c20aa22044812",
-  "runtimeHash": "sha256:59581461b754c3324e9bfa2f1d0b78e361a6544a32df0a91601e544469bbd052",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.lausanne_cathedral",
+    "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b"
+  },
+  "sourceHash": "sha256:ae7ff78d6bb99dee9cf3fa3f46615d7400426467ff43fda6f5c97391919137d2",
+  "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 12348,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6ecfb4b46c8a50e4ba5d8b3a27d996d2b62503795ffe22923608c61374059b38",
+      "hash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
       "bytes": 89184,
-      "gzipBytes": 16364,
+      "gzipBytes": 16388,
       "triangles": 963,
       "cpuBytes": 87752,
       "gpuBytes": 87752,
@@ -40,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6e6b8d041bfadc2096aede9b86850c6887d0e18b6610f83e2eecc386dd72dfd4",
-      "bytes": 342432,
-      "gzipBytes": 84079,
-      "triangles": 3932,
-      "cpuBytes": 333952,
-      "gpuBytes": 333952,
+      "hash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
+      "bytes": 343132,
+      "gzipBytes": 84192,
+      "triangles": 3938,
+      "cpuBytes": 334636,
+      "gpuBytes": 334636,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ac2258dd64254d0f832f48028cd0d5ada18951a7d8813e35faf9a8ba58c1a13a",
-      "bytes": 702048,
-      "gzipBytes": 169305,
-      "triangles": 8385,
-      "cpuBytes": 693564,
-      "gpuBytes": 693564,
+      "hash": "sha256:56cf19e449fc83dd16ae53cca90de516b62ca5b07b483db08da630155910825a",
+      "bytes": 703132,
+      "gzipBytes": 169475,
+      "triangles": 8395,
+      "cpuBytes": 694632,
+      "gpuBytes": 694632,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cba0c59dfdcfbea8a67fe4ef7d0b1c831d261f32b70b4f63028e2eac480c2cc6",
-      "bytes": 829624,
-      "gzipBytes": 215545,
-      "triangles": 10236,
-      "cpuBytes": 821132,
-      "gpuBytes": 821132,
+      "hash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
+      "bytes": 830708,
+      "gzipBytes": 215744,
+      "triangles": 10246,
+      "cpuBytes": 822200,
+      "gpuBytes": 822200,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:62283f7d7bbdf331e91e79932f176973e375404ba5f03cccdacda181802a25b5",
+      "hash": "sha256:b45cca2369bacea081fa9b7f0cc7d406906bfa7d808d7593aca54765f24f4860",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -126,20 +143,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:090f1ed3f35889cd300bfd8b7988cb2903090daac350860d954d2929953d8847",
+      "hash": "sha256:aae2138d7648386f496f6cf6bd12f32a0cc64795614d0f0fb55711c2853dad08",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -168,20 +196,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fde7c1c2096380bf8df50b080ef4fa02ddc6cc01b9f1a158da8166fef922cd81",
+      "hash": "sha256:0470b497524132091ad4f04cc869f1198d98813eca5551388b7b22897205b349",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -210,20 +249,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:747d0aa8db1ba8701679fc44d18e218023b426ad4ae489d9bd27b30d588dcc52",
+      "hash": "sha256:1aa4c049a29da54f051bbf41b28e4f227993d0eb1e6e1e6394a1dd6acbae39de",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -252,20 +302,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:89dbddf54993af6b10af1dfdcd4e06f5e40b555176199f25fe67f27e7be3557a",
+      "hash": "sha256:a8ac31de283c9dcf101e8f57e20b56946caa6b5955f794a480d2e4e1270dc76b",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -294,20 +355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:77b85f2e85b8611698911ec1a2ebb3ae0051baf3954fc0cba84c07b0508edada",
+      "hash": "sha256:8b7ecb34188a152f31416ab974394ff8dd58d30ee4ecfc4bfba96b4cb1bd3371",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -336,20 +408,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:252a0789112787f0623512523a02aaa157e7b97383d3887dabdc2c61c82c14aa",
+      "hash": "sha256:6e2ebfd86fc6289d867956853a7262e6c84f499b8baac28580630543a0ed74e5",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -378,20 +461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:78e6b5c4699252dbd7865e2f65fd283d712ba417f158f76cfe7e54db21e16981",
+      "hash": "sha256:5db93b230d040edbeb40cef4c0fd4d8eeee873e035db798ab734007bfcd68a3f",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -420,14 +514,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d32df0fdb804bed404d4485292cdf86ba72244251fc820b337f25498250d6c2d",
+      "hash": "sha256:86f6d9ba8fe6e17d87e8f28f8333bc522d39bc8434dcf405149dd209027df646",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -462,14 +567,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bbceddf51d4bab620c785028703bad1d947c4beef7061ae13515f88eaafd770b",
+      "hash": "sha256:2c5c37ca22214c965889f27557bf0f438244d1d9f0036598f835bc3e66f66ba4",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -504,14 +620,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9f57cdfc9781f2ea83d1c1c4dc771f4e298ab363a078db345d76dcaa253d3fbe",
+      "hash": "sha256:f841039aebc3d8374adf585b1521b98c172b142ffcb487a1040c7f827e686fa6",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -546,14 +673,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2a6011db23927364b77b4790944ac45d8acc53e6e5d6d05a2286bf7e00aa10cf",
+      "hash": "sha256:4933acb41a8a1302fecba1f81fe60b20e81a24b1c697ff6055e7769f84f78a8b",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -588,14 +726,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5bdf05e367693c107b16ffe8607f4d492fcde670971e44875ae9ba9e2faac19b",
+      "hash": "sha256:69b1b6eb5a4a0dcb44442b947ddafc9f678093cf565916aaf1b7473ec91189a7",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -630,20 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-montfalcon-portal-and-beffroi.png",
-      "hash": "sha256:83f95cd5f09402e5148a3a81d99b8b8d0ad97d02ab3830a32757eccf6ee7bde0",
+      "hash": "sha256:487ac4eb2eef62e9a3fe12c694830b4fbec437f491fbd7030fee8f2970cefc68",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -672,20 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-rose-and-painted-porch.png",
-      "hash": "sha256:e04e57bc263274026743beda85ce2460ab919544bffacbf27ffd4382fc4f392f",
+      "hash": "sha256:17e1162b2ffd6c350de23111e63f593ea9a589dac2546f4bf3b5a621f1c15878",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43358,
+        "triangles": 43368,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -714,20 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crossing-spire-and-gabled-crown.png",
-      "hash": "sha256:d19cf546a518855c0552e6e357559d9f92a64eb1e02f1cf7faeaad50852fb8db",
+      "hash": "sha256:f479a11f776ad6017e560347c401122ff7e0f62d20f51c0c55d09576b5cef3c2",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -756,20 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-two-stage-bell-arcades.png",
-      "hash": "sha256:84a20de583419ac2788b751c4ee336216cde11cad2f18182b127c627fff53c57",
+      "hash": "sha256:db69c08174027407c2071c4508cd9455c8a3dfb4c3a22684ed1337284d420f6b",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -798,20 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-rounded-choir-and-roof-towers.png",
-      "hash": "sha256:218f08cdebecf746edccaa6a60a649f7e79e16199c61833945de80774329b96a",
+      "hash": "sha256:86bfd29610d01a376322fa5e4c41eaddbb2f1e5c7546a0b1cd865e0169405775",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43358,
+        "triangles": 43368,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -840,20 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:88311a9a6429f001d8f5aef887ad13ee0357607ad5a0304875c58724c7418ba0",
+      "hash": "sha256:441216fe2bac29b6a653f73a53b48e5fd710ee8d061e6778c8a5fc00940b286e",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -882,14 +1097,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lausanne-skyline.png",
-      "hash": "sha256:50682aecaa097d7bf0c9ee5bb8f3c82aacdaa785ceb995772eba1ff319e79413",
+      "hash": "sha256:5998a99b2f3aa1db48795674cb1885b039bd44daa5770232f44f9545411a6918",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -924,20 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lausanne-district.png",
-      "hash": "sha256:dd7b3006ac962bc6679181621e992fe1578fc0cc181925784052e4f87b417085",
+      "hash": "sha256:908755562c2fef0abe1a0bacb0e756c16e5995b9c2cc75748395c495eb4b53d1",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -966,20 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lausanne-street.png",
-      "hash": "sha256:6b7f92107a05182e495a17a4804bb509ca8e7bce267d95cef0600727af127437",
+      "hash": "sha256:ea5e56577c221b8cf11cdc15493bfccd3f517bf5ac9cf72b7e2f7dea84345f3d",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:56cf19e449fc83dd16ae53cca90de516b62ca5b07b483db08da630155910825a",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41535,
+        "triangles": 41545,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -1008,20 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-lausanne-closeup.png",
-      "hash": "sha256:2801fe21e7487ae48f609a10c0f6854f2d77240e16f48c68f0b3d24211b7141b",
+      "hash": "sha256:c453fefb1bcf153b427ef66184f452691716f456cf727e5a7a41b927723f899f",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -1050,14 +1309,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bdcc7e103b7a2503653544eee3a7de535d964cac1f86e0890b15561dc0f02a9a",
+      "hash": "sha256:8ccf3394615d6da05773cf33475948a08661133f9a83a4e23097699beca05631",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:04a743939d8729b70346bb18ec01ef4e99beabc8a97d65b273e25d6f27d50ef2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1092,20 +1362,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:77b85f2e85b8611698911ec1a2ebb3ae0051baf3954fc0cba84c07b0508edada",
+      "hash": "sha256:8b7ecb34188a152f31416ab974394ff8dd58d30ee4ecfc4bfba96b4cb1bd3371",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:9d64f4d382d870a2c3b3922750f3d5fb05a6a14e4aa06da381e68d3c2eb152ee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 37082,
+        "triangles": 37088,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -1134,20 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fe1bf310165d864312c6604524235f19cb3e7a55af97ad603c21358e6fe98814",
+      "hash": "sha256:8f3f3a0c9bd1e034c1a5f3251eac133e11f4c8c0098750ba198373c4bd4cb07d",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:56cf19e449fc83dd16ae53cca90de516b62ca5b07b483db08da630155910825a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41535,
+        "triangles": 41545,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -1176,20 +1468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3d259777041006aa5bf9d6992df065b8a5ea6a8895e6df3c7786ddd1def30bd7",
+      "hash": "sha256:f73cef90b6751b92209e64fbd3ea7082fbc7dfa3376f3bd01bcc23ec3f8f6178",
       "state": {
+        "assetId": "molen.worldgen.structure.lausanne_cathedral",
+        "runtimeHash": "sha256:26cf20d21c87324e53d8c9a4e50877e92f01ceec41c6e27146e1b49720bda18b",
+        "lodHash": "sha256:44585d655681165d97be1e53867098076797230d4082de6021c8370bba9abfdc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43386,
+        "triangles": 43396,
         "groundY": -39,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u0/u0k/lausanne_cathedral/terrain-review.terrain.json",
@@ -1218,8 +1521,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swiss_chalet",
         "contextScale": 2,
+        "reviewCenter": [
+          0.0156,
+          37.2255,
+          0.0202
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

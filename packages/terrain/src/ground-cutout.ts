@@ -1,4 +1,12 @@
 /** Model-owned openings in rendered ground. Heights remain available for anchoring. */
+import {
+  deriveRecoverable,
+  discardGeometry,
+  isRecoverableFromGpu,
+  type RecoverableRelease,
+  recoverGeometry,
+  releaseRecoverable,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { isCompactAttribute } from './compact-attributes';
 
@@ -1424,6 +1432,25 @@ function shareCutVertices(source: THREE.BufferGeometry, cut: THREE.BufferGeometr
   }
 }
 
+/**
+ * `releaseRecoverable` for a mesh that may be ground with a cut standing: the cut it draws and the
+ * grid it came from are both on the GPU, and share their arrays here. The two go together, once
+ * the grid is there to be read back, for the next cut is made from it.
+ */
+export function releaseGroundCopies(
+  mesh: THREE.Mesh,
+  options: Parameters<typeof releaseRecoverable>[1] = {},
+): RecoverableRelease {
+  const state = states.get(mesh);
+  if (state === undefined) return releaseRecoverable(mesh.geometry, options);
+  const { source, rendered } = state;
+  if (!isRecoverableFromGpu(source)) return { freed: 0, waiting: 'upload' };
+  const cut = releaseRecoverable(rendered, options);
+  if (cut.waiting !== false) return cut;
+  const grid = releaseRecoverable(source, options);
+  return { freed: cut.freed + grid.freed, waiting: grid.waiting };
+}
+
 /** Copy the source's normals onto the cut's copies of its vertices, which come first. */
 function copyCutNormals(state: CutState): void {
   const from = state.source.getAttribute('normal');
@@ -1866,6 +1893,10 @@ export class TerrainGroundCutoutController {
           }
           if (job === undefined || job.key !== key || job.source !== source) {
             this.abandon(job);
+            this.jobs.delete(mesh);
+            // Ground away from the player may have given up the page's copy of its arrays. With a
+            // graphics context lost they are not to be had: its tile is being built again.
+            if (!recoverGeometry(source)) continue;
             const make = (): Generator<void, THREE.BufferGeometry> =>
               terrainGroundCutSteps(source, outlines, maxHeights, minHeights);
             // Small ground is cut here, as soon as it shows (see `cutVertices`); ground cut ahead
@@ -1910,7 +1941,7 @@ export class TerrainGroundCutoutController {
       const steps = job.steps;
       // Every cut made here works in slices, the first in a pass too; at least one slice per
       // update.
-      if (steps !== undefined)
+      if (steps !== undefined && recoverGeometry(source))
         while (!spent()) {
           stepped = true;
           const step = steps.next();
@@ -1925,37 +1956,10 @@ export class TerrainGroundCutoutController {
         continue;
       }
       this.jobs.delete(mesh);
+      // The cut takes the source's normals as they are now, and lends it its own arrays.
+      if (!recoverGeometry(source)) continue;
       this.active.get(mesh)?.release();
-      const cut = rendered;
-      let released = false;
-      const release = (disposeRendered = true) => {
-        if (released) return;
-        released = true;
-        cut.removeEventListener('dispose', onDispose);
-        mesh.geometry = source;
-        states.delete(mesh);
-        this.active.delete(mesh);
-        if (disposeRendered) cut.dispose();
-      };
-      // If an adapter disposes a derived mesh first, its retained source must also leave memory.
-      const onDispose = () => {
-        release(false);
-        source.dispose();
-      };
-      const state: CutState = {
-        source,
-        rendered: cut,
-        key: job.key,
-        depends: job.depends,
-        release,
-      };
-      // The source's normals may have been refreshed while the cut was in progress.
-      copyCutNormals(state);
-      cut.addEventListener('dispose', onDispose);
-      states.set(mesh, state);
-      this.active.set(mesh, state);
-      mesh.geometry = cut;
-      shareCutVertices(source, cut);
+      this.stand(mesh, source, rendered, job);
       this.changed.add(mesh);
       changed = true;
       settle(true);
@@ -1984,6 +1988,58 @@ export class TerrainGroundCutoutController {
       }
     return changed;
   }
+  /**
+   * Draw `mesh` with `cut` in place of its `source` grid until the state made here is released.
+   *
+   * A method of its own for what its closures keep. A cut stands for as long as its ground stays
+   * in the scene, and its `release` holds every variable of the scope that made it: made inside
+   * `update`, that was the whole pass, the meshes it looked at, their placements by parent and
+   * the objects named `ahead`, so a coarse tile's cut that stood through a flight kept each tile
+   * that had been waiting to take over when it was made, long after the stream evicted them.
+   */
+  private stand(
+    mesh: THREE.Mesh,
+    source: THREE.BufferGeometry,
+    cut: THREE.BufferGeometry,
+    job: CutJob,
+  ): void {
+    let released = false;
+    const release = (disposeRendered = true): void => {
+      if (released) return;
+      released = true;
+      cut.removeEventListener('dispose', onDispose);
+      mesh.geometry = source;
+      states.delete(mesh);
+      this.active.delete(mesh);
+      if (!disposeRendered) return;
+      cut.dispose();
+      // What the source reads from the cut's arrays (see shareCutVertices) stays with it.
+      const lent = new Set<ArrayBufferLike>();
+      for (const attribute of Object.values(source.attributes)) lent.add(attribute.array.buffer);
+      discardGeometry(cut, (buffer) => lent.has(buffer));
+    };
+    // If an adapter disposes a derived mesh first, its retained source must also leave memory.
+    const onDispose = (): void => {
+      release(false);
+      source.dispose();
+    };
+    const state: CutState = {
+      source,
+      rendered: cut,
+      key: job.key,
+      depends: job.depends,
+      release,
+    };
+    // The source's normals may have been refreshed while the cut was in progress.
+    copyCutNormals(state);
+    cut.addEventListener('dispose', onDispose);
+    states.set(mesh, state);
+    this.active.set(mesh, state);
+    mesh.geometry = cut;
+    shareCutVertices(source, cut);
+    deriveRecoverable(source, cut);
+  }
+
   /** Restore original grids before normal tile disposal. */
   restore(root: THREE.Object3D): void {
     root.traverse((object) => {

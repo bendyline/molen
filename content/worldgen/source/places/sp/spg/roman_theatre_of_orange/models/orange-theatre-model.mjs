@@ -13,6 +13,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96 },
@@ -119,7 +120,8 @@ function cavea(out, mesh, level) {
   }
   // The mapped outer wall closes the rear of the cavea. At the skyline level retain the arc only.
   const back = level === 0 ? rim.filter((_, i) => i % 5 === 0) : rim;
-  extrude(mesh, 'ashlar', back, h(-4.43), h(23.82), worn, { topSlot: 'carving', topColor: trim });
+  // It stands on the base, whose edge runs in the same plane: carried down, the two flickered.
+  extrude(mesh, 'ashlar', back, h(0.04), h(23.82), worn, { topSlot: 'carving', topColor: trim });
   if (level >= 2) {
     const edge = outwardRing(back);
     for (let i = 0; i < edge.length; i++) {
@@ -388,8 +390,8 @@ function theatre(out, level) {
   cavea(out, mesh, level);
 }
 
-export const buildSkyline = (out) => theatre(out, 0);
-export const buildDistrict = (out) => theatre(out, 1);
-export const buildStreet = (out) => theatre(out, 2);
-export const buildCloseup = (out) => theatre(out, 3);
+export const buildSkyline = outward((out) => theatre(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => theatre(out, 1), { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward((out) => theatre(out, 2), { grade: -4, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => theatre(out, 3), { grade: -4 });
 export const buildMaster = buildCloseup;

@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -941,10 +942,10 @@ function build(target, d) {
   for (const p of plans.towers) tower(face, p, d);
   cupola(face, d);
 }
-export const buildCharminarSkyline = (o) => build(o, 0),
-  buildCharminarDistrict = (o) => build(o, 1),
-  buildCharminarStreet = (o) => build(o, 2),
-  buildCharminarCloseup = (o) => build(o, 3);
+export const buildCharminarSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildCharminarDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildCharminarStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildCharminarCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const charminarStudy = {
   id: 'charminar',
@@ -955,7 +956,7 @@ export const charminarStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

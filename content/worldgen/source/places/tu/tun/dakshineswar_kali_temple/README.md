@@ -16,7 +16,7 @@ Two registered recipes build the specific nine-spired Navaratna shrine, twelve r
 
 ## Model and axes
 
-30,742 triangles; 92,226 vertices; 4 material groups; 3,692,008 bytes. Native bounds: -57.761, -3.048, -51.773 to 15.106, 31.280, 82.412. Source hash: `sha256:742761bdce090ef12fe86268c35a915431ee16ba55f13d8631359b593d0c37f7`.
+30,745 triangles; 92,235 vertices; 4 material groups; 3,692,368 bytes. Native bounds: -57.761, -3.048, -51.773 to 15.106, 31.280, 82.412. Source hash: `sha256:e5343f2a74e648c123299c830ae12d137e442806c33d99b77f1edc0bfa1a278d`.
 
 {"x":"east","y":"up","z":"south"}
 

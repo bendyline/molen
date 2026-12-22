@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -419,10 +420,10 @@ function build(out, lod) {
   arrival(out, lod);
   shrine(out, lod);
 }
-export const israelMuseumSkyline = (out) => build(out, 0);
-export const israelMuseumDistrict = (out) => build(out, 1);
-export const israelMuseumStreet = (out) => build(out, 2);
-export const israelMuseumCloseup = (out) => build(out, 3);
+export const israelMuseumSkyline = outward((out) => build(out, 0), { ground: ['water'], grade: -7, maxTriangles: 1000 });
+export const israelMuseumDistrict = outward((out) => build(out, 1), { ground: ['water'], grade: -7, maxTriangles: 4000 });
+export const israelMuseumStreet = outward((out) => build(out, 2), { ground: ['water'], grade: -7 });
+export const israelMuseumCloseup = outward((out) => build(out, 3), { ground: ['water'], grade: -7 });
 
 const recipe = 'israel-museum-model.mjs';
 const camera = [339, 181, 304];

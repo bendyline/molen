@@ -14,4 +14,4 @@ The native outline controls location and width. The height to the finial uses th
 
 The 1877 engraving informs the surviving masonry details. The modeled roof is modern copper with green patina, following the federal heritage description.
 
-Build: `node content/worldgen/source/places/f2/f24/library_of_parliament/models/generate-library-of-parliament.mjs`. Add `--check` to verify exact regeneration. 10643 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f24/library_of_parliament/models/generate-library-of-parliament.mjs`. Add `--check` to verify exact regeneration. 10820 triangles; 5 materials; no embedded photographs.

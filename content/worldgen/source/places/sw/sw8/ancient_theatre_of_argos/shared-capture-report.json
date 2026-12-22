@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.ancient_theatre_of_argos",
-  "inputHash": "sha256:b8a6e2abd1452bedcda4724a2b6fe005f5b4f89c02cff3151da004a004ed9a9b",
-  "sourceHash": "sha256:254c47da4156d643b7828311155797d231f483d615877236923688e790ccfda7",
-  "runtimeHash": "sha256:a5fe0d41436f40ebbfcef494b0fe56ce800b1f5b4c5249869852bc748108f7b0",
+  "inputHash": "sha256:bed72874daa269dfa27113e1d41254cb6d01992613b6c728b3bc9b72b5c3c631",
+  "sourceHash": "sha256:88e15891dfa77ea0e1c106408d6d6c9cf08138b84ec1ce2df06916fcd510559a",
+  "runtimeHash": "sha256:188a9edd15537a985ceb212503ff03f453e2cb20d19f0738a3d0b9851fcc6e0d",
   "reviewGroundY": -0.08,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:d66ae53799da28c1a66bf081adaf522740418aa553c80f594b8e18af26e7518b",
   "footprintLabel": "Whole17pointArgostheatre/cavea/orchestra/sceneremains;no adjacentbaths/odeon/city parcel",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:6d92b8a4d4e222110f57a7e0d9e9e791ca6cc7052a375ce62d3eb41fd6a7a57c",
@@ -38,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:ed22ae442a5df68ae8d7f54ddfa81fcef1dbda8b976fbc2635e7919417f548c1",
+      "hash": "sha256:7490c8b5cf32355c63d6e3d3d9a74a5c76bceb2c7bd6bc7d27807ee697844bc2",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -54,26 +54,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -101,19 +101,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:178dd264c24643a63e96ed66b94dced760be4a0d798bb84cf43da738e2e69ffa",
+      "hash": "sha256:c87d0cefb25baf7424fe8cd346a593f07cc49b64fbfcd3ea805bd024e95912e8",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -129,26 +136,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -176,19 +183,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:7eea0480077726dceca03285a01cdbb9daf2cf62f62a06f831910438e09b3c2c",
+      "hash": "sha256:1231fc3e33128ee9989312373ab2cc1d4e16e6051f41c268719c554c100a6e1b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -204,26 +218,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -251,19 +265,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:723bd5d53f6375e892d7aa5064adef9c224f483da52f512df2371859cd83353d",
+      "hash": "sha256:33ae32f10001274295a819259181e25b93ac01fa32abaff3918bc9436191484f",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -279,26 +300,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -326,19 +347,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/whole-surviving-theatre-worn-narrow-cavea-and-low-stage.png",
-      "hash": "sha256:5554258f6bb5a2dccb9da3f2f5429f7e0dc4e7334bea1b8945e0e94ce0133030",
+      "hash": "sha256:3b3e52509b1fcb184bd53930d5f1d54575982b798d5e903ba87813f6dd7ae358",
       "camera": {
         "name": "whole-surviving-theatre-worn-narrow-cavea-and-low-stage",
         "position": [
@@ -364,26 +392,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -411,19 +439,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/eighty-three-rock-cut-rows-four-cunei-stairs-and-two-landings.png",
-      "hash": "sha256:5b4075513759ecd2faa5c06461ced1b9bf5aa35e1780e2caa855d1e98d424c3b",
+      "hash": "sha256:9931665b65cc5a7242e9c1c1afd7a8356b0c5ac57a960563c78b230be5769cb5",
       "camera": {
         "name": "eighty-three-rock-cut-rows-four-cunei-stairs-and-two-landings",
         "position": [
@@ -448,26 +483,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -495,19 +530,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/orchestra-partial-guide-ring-and-low-fragmentary-scene.png",
-      "hash": "sha256:7765db61be1e8f2cf80d5a0be31caf142d109a702a13ee99c1938a3358e100d2",
+      "hash": "sha256:e919035694e5d13f78c0ab05425551a0ee11ec7d584c92010e984fb4ce2e2597",
       "camera": {
         "name": "orchestra-partial-guide-ring-and-low-fragmentary-scene",
         "position": [
@@ -532,26 +574,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -579,19 +621,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/down-cavea-surviving-curved-wings-and-restored-low-proscenium.png",
-      "hash": "sha256:29f00d7ff3fc0c0de92c58a38c1c200cf23d2066b624c6ad8d7bec08bfad6324",
+      "hash": "sha256:900b8c3c547002c53f5005b5e77f31b79c78a051c3b639d6ca6ee5cc972dd25f",
       "camera": {
         "name": "down-cavea-surviving-curved-wings-and-restored-low-proscenium",
         "position": [
@@ -616,26 +665,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -663,19 +712,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 6,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:2fef8c18ac7634c2a891e3fce3ff9c5e1c1f7d7ea9a42aecf3b64ad29705a9d9",
+      "hash": "sha256:ca6e2704bf695a11c2546d8e9ea5358b1911ef7f0b400a8620af3533c2d35aaa",
       "camera": {
         "name": "placement",
         "placement": true
@@ -691,26 +747,26 @@
         ],
         "heading": -1.9084735352629383,
         "meshes": 5,
-        "triangles": 14313,
+        "triangles": 24882,
         "bounds": {
           "min": [
-            -78.9586652577418,
+            -71.11001915875919,
             0,
-            -50.03041243278264
+            -46.654211643013525
           ],
           "max": [
-            28.291451532373106,
+            27.047550363150105,
             28.238000869750977,
-            28.836805592914867
+            20.43835217569181
           ]
         },
         "reviewGroundY": -0.08,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.gravel": "4bd01df9-fe55-46a2-84f5-3043023746a0",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "fd0e3977-5664-4577-847c-2481c3f74fdd",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "ed92c6b1-ec51-43b5-bfb2-637948193eb9",
-          "worldgen:matgraph:molen.worldgen.material.brick": "3b32433d-5f47-4ae4-8031-4cc999abf034",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "38985c98-148e-4e18-a50e-f7a2dfa2367e"
+          "worldgen:matgraph:molen.worldgen.material.gravel": "2c3d7020-e61c-4790-85f8-04b917a041b3",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cf20950f-8bf0-4e43-9997-94db24eb7ccd",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "2fc937d7-a30e-4d22-b40a-a3b5898f69c5",
+          "worldgen:matgraph:molen.worldgen.material.brick": "30290eb8-43fd-43d5-ae05-95b44dc92602",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b07bb3b-d1a3-4ab4-bf55-f24e01c2478f"
         },
         "loads": [
           "molen.worldgen.structure.ancient_theatre_of_argos"
@@ -738,14 +794,21 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.storefront": 1
         },
         "draws": 7,
-        "renderedTriangles": 14315
+        "renderedTriangles": 24884
       }
     }
   ],

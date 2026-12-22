@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-    "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888"
+    "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2"
   },
-  "sourceHash": "sha256:402694ee128f908d3bd89de0e7d1967ae054f8236f9113efeeab1cb4b2edd315",
-  "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:d28a45ada2510f3f901b1522ce627e490c2ad80e836dbbdc8e8287458b260507",
+  "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
-      "bytes": 52872,
-      "gzipBytes": 13089,
-      "triangles": 605,
-      "cpuBytes": 47804,
-      "gpuBytes": 47804,
+      "hash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
+      "bytes": 77900,
+      "gzipBytes": 18664,
+      "triangles": 918,
+      "cpuBytes": 72828,
+      "gpuBytes": 72828,
       "errorMeters": 1.1,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
-      "bytes": 120904,
-      "gzipBytes": 28899,
-      "triangles": 1477,
-      "cpuBytes": 115820,
-      "gpuBytes": 115820,
+      "hash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
+      "bytes": 159668,
+      "gzipBytes": 37847,
+      "triangles": 1966,
+      "cpuBytes": 154572,
+      "gpuBytes": 154572,
       "errorMeters": 0.33,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:55f5f317f604d86b0a0ed7d2581763492ad0b84be633a810b58184a89750cfb9",
-      "bytes": 464900,
-      "gzipBytes": 95703,
-      "triangles": 5887,
-      "cpuBytes": 459800,
-      "gpuBytes": 459800,
+      "hash": "sha256:8763b778232b5bba7902331b584b6a416b3f0105ea45b788ea3e1d75209b50d8",
+      "bytes": 531424,
+      "gzipBytes": 111749,
+      "triangles": 6732,
+      "cpuBytes": 526320,
+      "gpuBytes": 526320,
       "errorMeters": 0.092,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
-      "bytes": 470516,
-      "gzipBytes": 96869,
-      "triangles": 5959,
-      "cpuBytes": 465416,
-      "gpuBytes": 465416,
+      "hash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
+      "bytes": 538760,
+      "gzipBytes": 113907,
+      "triangles": 6826,
+      "cpuBytes": 533652,
+      "gpuBytes": 533652,
       "errorMeters": 0.034,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ce3b3dc63bedf4c23648c45f026f8aca3b90612f33aeb3b48e2be0ac8c58780d",
+      "hash": "sha256:d0332bf6f6cca79f814ce5a3941318bca95bc57a69a92cba72afbb0ae92da929",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b74988c8b4e9c5024773d5414f020c5845f2874a8052ac1a64b1f0201a50d3e0",
+      "hash": "sha256:ebec904590ca71f492fd20a853e21f56b28f19211fe56c130510302e3f2ff779",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3c0ad59f5afb24b0caf37fb69f73125542c19a7b7a3d26617490e797e4cacf0c",
+      "hash": "sha256:269c91b9ebbea19edaf9263074e59a4272a28fb309708d67f13d9baeaf1a212f",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:dbf89f3aa372648f47832c7ddb61f52748db900ac712167f356d4fae1c172784",
+      "hash": "sha256:8597cdc0d5a32fc9fd6bbfd84c26b72e76b20982ee5d88a88d9c4fba86c35c77",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3badd30d4d9631f143ba961004fd4ddd09f11ed058935f66264b9aaee94561c1",
+      "hash": "sha256:4acc87fb56ccd54ab408376ad62e653b60e71fffb45202157facc18c0f943c08",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ac8c06cbefb416b7e6293379ee7d5901f04079afd8e3273e8ea60b9f337fe79c",
+      "hash": "sha256:7c1ee0487e23c3a802b8ca49c3ea891fd9f21495c99f7c61869fa0303ae3460d",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:97083380a8a6a8f38d0fe45ed98d66ca394b0983a1147355ca9088c425b724a4",
+      "hash": "sha256:2a195c5db677f60c884da46839793d1c1b7c6178dc9f2d30b2a22b69b666d49a",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f554c13b528ef49dd0dfc41bff1ab3f4cfd838c0349c2bdb5fc3dfcd7fc6d7a7",
+      "hash": "sha256:fd0393be0fbc5e700686eb8bc25b2b7509f64906dcf062a07193f984b814bb29",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:14d9da679f371d1f45b14061bac9de51c08f0dadf8ddd444309f693418a18811",
+      "hash": "sha256:98af5284f37612a341d76da830cd93d377a0620b55abe14c5ee437e53f2ea3f4",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b8add39a1a8b04bb2778211058cebb51e56f5d3c856574719d98d4dce2325300",
+      "hash": "sha256:651cb09e67e25bb5f6f07bae40171b897fa4f5b63bb058b4dea9a1f6706d0d85",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:46d69f1179c4c6f135165655bbb8a48273c523ebd9bb3449021a0a4aa27c791f",
+      "hash": "sha256:50fd21d9d07f2ac7846ed15cba6c2f9b423c46cfb4a8b6f4a5402ae6733d30b8",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4735e0cd057dd0e8d480111f10ce0454ebc96bf8e030a27725f70f6f669b4d77",
+      "hash": "sha256:8030aca64e358c680254ed33c347121721da3b511b5e52c9d85f4ede32fd959f",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b51187a9c40ed6c0a7ee879876432b80fcfd69fc700d1ccc18680484ffdb4082",
+      "hash": "sha256:1644acd01b55c450a93c3cd748463f9675d1b9a453d589d51384461d3efb6985",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 131679,
+        "triangles": 131992,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-site-from-the-west.png",
-      "hash": "sha256:71f4673eb2f5011763016500efe699280a437fa4e393a530d3a7bf160e9a9045",
+      "hash": "sha256:b614741e75982b404e73f75868f4d37fb24bae09e2d2379cba029e166a4cf79c",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/public-gate-and-raised-name.png",
-      "hash": "sha256:125c127c1de5db0943fb63f532ac8b5f8341db230bafe515105df621aa4238ea",
+      "hash": "sha256:029da51f60ef5ec85ee99e76afc23a28348bd2dd4e9a02299fb419f2345542c9",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-pavilion-pediments-and-red-roof.png",
-      "hash": "sha256:face7a71b34751d7bf80b9627d92eb0531426e9c04e802b5d2ba5dda2387bb40",
+      "hash": "sha256:2609b8cf2daf4ac65eba8f8d468eaade38a9cc300197e521c50a7c000d16fbc3",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-steel-bays-and-courtyard.png",
-      "hash": "sha256:4ce5afa1e09de97a574524bfc027afd4c586f2c804c8fd50f0343e8c0ab20f94",
+      "hash": "sha256:1ca13bb5594dda632eff92b049c9fd0f77f65cb8d1877dc21728a31b4923f66a",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maracay-skyline.png",
-      "hash": "sha256:caa64d32a61fab4fd98c364cc315af8a52c339f00ec736b317cc2f22faa93f83",
+      "hash": "sha256:d92db1907900862cd8568b8fac950160959ef1c8f6a6cfbecf0593788a732114",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maracay-district.png",
-      "hash": "sha256:8cd79ecab1847c0dc19f3a628d3db39094310c564790ad742813da0efd5c34ae",
+      "hash": "sha256:60c326ff9f5632d4e00490c32d68a4f521312919e1255063864d9f7c04a0a14e",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maracay-street.png",
-      "hash": "sha256:688ff829b95c888d2314cf60cf8cc77d8987bc75f512c68840a966cb2396ed67",
+      "hash": "sha256:ee837e97635f780f9106a9e49b5e84980598612b4216296829a25d8f40d22282",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:55f5f317f604d86b0a0ed7d2581763492ad0b84be633a810b58184a89750cfb9",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:8763b778232b5bba7902331b584b6a416b3f0105ea45b788ea3e1d75209b50d8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143201,
+        "triangles": 144046,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maracay-closeup.png",
-      "hash": "sha256:0295c4d92ea862b95c6cee56ff8e675db8b5e7d436b7cc579e70a11e5f1d2fed",
+      "hash": "sha256:cb5b077a8eb0a830349eddc21ab77f45cd890abcaa73c4e06e0411f71aa11a70",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6d43c026c7118f3cac135ddef4b4548de8881cfd1450fba3b8a7cdb924e29b76",
+      "hash": "sha256:270853240733592d8de0863f3ae0761048c7db1c00dca603f4be6168111e7ce1",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:71028dbd45672d8afc604573524b73691892195c605d84c77eba2e07826e692d",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:400412f221089505accf8508c89b00e922a97e97ac49814ec9a84a20e3026a82",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 137919,
+        "triangles": 138232,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ac8c06cbefb416b7e6293379ee7d5901f04079afd8e3273e8ea60b9f337fe79c",
+      "hash": "sha256:7c1ee0487e23c3a802b8ca49c3ea891fd9f21495c99f7c61869fa0303ae3460d",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:49fc294c0f2634f0faebf839ae70d65fcf0ac8c23c41716a2b0b697e72101f54",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:792d7a4d91d4fbdc282c454018a1c270aa4ac9e2c8cb669fdbad05b625493d8a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 138791,
+        "triangles": 139280,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8e7a10c9197c90cc393d33d8e0e2944671f909458b82feb3a71dd130bb3dc9df",
+      "hash": "sha256:872059ff27e856b62cabed10470e1dc0e6d3243a17eec6ff1ab001913f5bf402",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:55f5f317f604d86b0a0ed7d2581763492ad0b84be633a810b58184a89750cfb9",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:8763b778232b5bba7902331b584b6a416b3f0105ea45b788ea3e1d75209b50d8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143201,
+        "triangles": 144046,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1316,22 +1323,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:92487403cff79e9b416dd51c58acec82030d21c4d44ed62a4cde52c3b9c72655",
+      "hash": "sha256:6ba9c261d54ec7f042a3a23f74006ea4ad5cc3cc93a265eb918d1c19b66e8d24",
       "state": {
         "assetId": "molen.worldgen.structure.aeronautics_museum_of_maracay",
-        "runtimeHash": "sha256:f7ae874b8a8df32f43df044f2e2634797fd6031699e6b7062f181ee4375b0888",
-        "lodHash": "sha256:16c454d51617684b5b1c9b5c26267896ddd9824f98431cdfc9731fd5ab881c45",
+        "runtimeHash": "sha256:e8c7dfc4c82980f75e19cb0e9b1815f26b6ba175e27339b3ca643354f2e051f2",
+        "lodHash": "sha256:5494a6ba5cc85733c23d34611fd5b44cabdbee00e9e30290df63eaef42f58cc2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 143273,
+        "triangles": 144140,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d3/d3z/aeronautics_museum_of_maracay/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

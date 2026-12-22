@@ -52,8 +52,22 @@ export {
 } from './three/render-bounds';
 export { createStaticVisibility, type StaticVisibility } from './three/static-visibility';
 export {
+  armUploadRelease,
+  deriveRecoverable,
+  discardGeometry,
   geometryBufferBytes,
+  isRecoverable,
+  isRecoverableFromGpu,
+  isReleasedArray,
   isUploadOnly,
   isUploadReleased,
+  markIndexUploadOnly,
+  markOverlayUploadOnly,
+  markRecoverable,
   markUploadOnly,
+  type RecoverableRelease,
+  recoverGeometry,
+  releaseRecoverable,
+  releaseUploaded,
+  type UploadReadback,
 } from './three/upload-release';

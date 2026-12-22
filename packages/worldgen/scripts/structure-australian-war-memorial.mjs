@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/r3/r3d/australian_war_memorial/',
@@ -712,10 +714,16 @@ function build(o, _f, d = 3) {
   northern(o, d);
   southern(o, d);
 }
-export const australianWarMemorialSkyline = (o, f) => build(o, f, 0),
-  australianWarMemorialDistrict = (o, f) => build(o, f, 1),
-  australianWarMemorialStreet = (o, f) => build(o, f, 2),
-  australianWarMemorialCloseup = (o, f) => build(o, f, 3);
+export const australianWarMemorialSkyline = layered(
+    outward((o, f) => build(o, f, 0), {
+      maxTriangles: 1000,
+    }),
+  ),
+  australianWarMemorialDistrict = layered(
+    outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  ),
+  australianWarMemorialStreet = layered(outward((o, f) => build(o, f, 2))),
+  australianWarMemorialCloseup = layered(outward((o, f) => build(o, f, 3)));
 export const australianWarMemorialModel = {
   id: 'australian_war_memorial',
   key: 'australian_war_memorial',
@@ -724,7 +732,7 @@ export const australianWarMemorialModel = {
   title: 'Australian War Memorial',
   category: 'monument',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(outward(build)),
   surfaces,
   brief: p.authoringDirection,
   camera: [139, 111, 197],

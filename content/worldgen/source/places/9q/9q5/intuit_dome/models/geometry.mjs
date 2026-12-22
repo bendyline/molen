@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.85 },
@@ -284,7 +285,7 @@ function buildDome(out, detail) {
   plaza(out, detail);
   solar(out, detail);
 }
-export const buildSkyline = (out) => buildDome(out, 0);
-export const buildDistrict = (out) => buildDome(out, 1);
-export const buildStreet = (out) => buildDome(out, 2);
-export const buildCloseup = (out) => buildDome(out, 3);
+export const buildSkyline = outward((out) => buildDome(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildDome(out, 1));
+export const buildStreet = outward((out) => buildDome(out, 2));
+export const buildCloseup = outward((out) => buildDome(out, 3));

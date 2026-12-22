@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-grade.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const controls = {
   419053911: {
@@ -883,7 +884,7 @@ function build(out, level) {
   dome(out, level);
   entrance(out, level);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildStreet = (out) => build(out, 'street');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'), { grade: -4 });
+export const buildStreet = outward((out) => build(out, 'street'), { grade: -4 });
+export const buildDistrict = outward((out) => build(out, 'district'), { grade: -4 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { grade: -4, maxTriangles: 1000 });

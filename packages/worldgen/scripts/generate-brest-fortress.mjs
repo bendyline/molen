@@ -60,7 +60,8 @@ mesh.positions.forEach((value, i) => {
   actualBounds.max[axis] = Math.max(actualBounds.max[axis], value);
 });
 
-const [camera] = brief.cameras;
+// A scene's camera takes no name, the review's do.
+const { name: _name, ...camera } = brief.cameras[0];
 const spec = {
   id,
   planId: id,

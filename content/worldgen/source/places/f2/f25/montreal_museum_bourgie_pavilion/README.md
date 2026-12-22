@@ -14,4 +14,4 @@ The selected CC0 image establishes the principal frontage. Other elevations are 
 
 The underlying campus elevation samples and raw source tiles stay unchanged. The individual base is an approximate fit to the local grade.
 
-Build: `node content/worldgen/source/places/f2/f25/montreal_museum_bourgie_pavilion/models/generate-montreal-museum-bourgie-pavilion.mjs`. Add `--check` to verify exact regeneration. 4400 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f25/montreal_museum_bourgie_pavilion/models/generate-montreal-museum-bourgie-pavilion.mjs`. Add `--check` to verify exact regeneration. 6086 triangles; 7 materials; no embedded photographs.

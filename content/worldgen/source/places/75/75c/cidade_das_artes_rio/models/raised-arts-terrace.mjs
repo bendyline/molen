@@ -6,6 +6,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { plate, ramps, stageTower } from './alignment.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.94, metallic: 0 },
@@ -308,7 +309,7 @@ function build(out, detail) {
   supports(out, detail);
   for (const ramp of ramps) approach(out, ramp, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildMaster = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildMaster = outward((out) => build(out, 3), { grade: -2 });

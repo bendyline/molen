@@ -17,7 +17,7 @@ Five existing shared256-square sandstone/raw-stone/standing-seam/wood/plaster gr
 
 ## Model and axes
 
-6,195 triangles; 18,585 vertices; 8 material groups; 748,140 bytes. Native bounds: -42.600, -0.566, -21.095 to 39.692, 64.700, 20.873. Source hash: `sha256:298018780d92e5413170d1e46bb21020e682fd60169da0b7440c0d006faa74ec`.
+6,195 triangles; 18,585 vertices; 8 material groups; 748,140 bytes. Native bounds: -42.600, -0.566, -21.095 to 39.692, 64.700, 20.873. Source hash: `sha256:f161cf7e61622cdf0eb8e8f4f72cdd7b4f5bcb0c4a36098fab2d89e54427242d`.
 
 {"x":"east along nave from Gothic west porch","y":"up","z":"south across nave"}
 

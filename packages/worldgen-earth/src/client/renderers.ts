@@ -591,6 +591,20 @@ interface RecordedBuilding {
   land?: string;
 }
 
+/**
+ * An object a tile placed that a visitor finds again while it is on show (a tile's lit signs, its
+ * lamps): held weakly, so the record never keeps a tile the stream has let go.
+ */
+interface TrackedObject {
+  readonly ref: WeakRef<THREE.Object3D>;
+  /** Whether a visit has found it in a scene. */
+  seen: boolean;
+  /** When it was made, `performance.now()`. */
+  readonly made: number;
+}
+/** Fewest tracked objects a set holds before it is gone through as it grows. */
+const TRACKED_SWEEP = 64;
+
 /** What `WorldgenSemanticRenderers.buildingsNear` keeps and how it orders them. */
 export interface WorldgenBuildingQuery {
   /**
@@ -1871,34 +1885,60 @@ export function createWorldgenSemanticRenderers(
   // each has been seen in a scene and when it was made. A tile is built before it joins the
   // scene: its signs leave the set once they have been in it and are gone, or if they never join
   // within EMITTER_JOIN_MS (a tile built and dropped).
-  const emitters = new Map<THREE.Object3D, { seen: boolean; made: number }>();
+  //
+  // Held weakly. The set is gone through only by the night's visitors and, by day, as tiles
+  // arrive (`track`): held by the objects themselves, every tile a daylight flight let go stayed
+  // in memory whole, reached through its signs' and lamps' parents, about 20 MiB a second over
+  // Seattle with nothing in the stream's budget to show for it.
+  const emitters = new Set<TrackedObject>();
   const EMITTER_JOIN_MS = 60_000;
   function emitting(object: THREE.Object3D): THREE.Object3D {
-    if (object.userData.nightEmitters !== undefined)
-      emitters.set(object, { seen: false, made: performance.now() });
+    if (object.userData.nightEmitters !== undefined) track(emitters, object);
     return object;
   }
   // Placed lamps (`visitStreetLights`), tracked as the signs are, each made with the night factor
   // and glow material the others have.
-  const lampObjects = new Map<THREE.Object3D, { seen: boolean; made: number }>();
+  const lampObjects = new Set<TrackedObject>();
   let lampNight = 0;
   let lampGlow: THREE.Material | undefined;
   function lampObject(object: THREE.Object3D): THREE.Object3D {
-    lampObjects.set(object, { seen: false, made: performance.now() });
+    track(lampObjects, object);
     setPropLampGlow(object, lampGlow);
     updateTerrainStreetLights(object, lampNight);
     return object;
+  }
+  /** Sizes at which each set is next gone through as it grows (see `track`). */
+  const sweepAt = new Map<Set<TrackedObject>, number>();
+  /**
+   * Track `object` in `members`, and go through the set whenever it has doubled since it last
+   * was, so the records of tiles long gone do not pile up through a day nobody visits it in.
+   */
+  function track(members: Set<TrackedObject>, object: THREE.Object3D): void {
+    members.add({ ref: new WeakRef(object), seen: false, made: performance.now() });
+    if (members.size < (sweepAt.get(members) ?? TRACKED_SWEEP)) return;
+    visitShown(members, () => {});
+    sweepAt.set(members, Math.max(TRACKED_SWEEP, members.size * 2));
+  }
+  /** Each tracked object still in memory, on show or not. */
+  function* tracked(members: Set<TrackedObject>): IterableIterator<THREE.Object3D> {
+    for (const member of members) {
+      const object = member.ref.deref();
+      if (object === undefined) members.delete(member);
+      else yield object;
+    }
   }
   /**
    * Visit each tracked object shown now (it and every ancestor visible, up to a scene), dropping
    * those that have left the scene or never joined it within EMITTER_JOIN_MS.
    */
-  function visitShown(
-    members: Map<THREE.Object3D, { seen: boolean; made: number }>,
-    visit: (object: THREE.Object3D) => void,
-  ): void {
+  function visitShown(members: Set<TrackedObject>, visit: (object: THREE.Object3D) => void): void {
     const now = performance.now();
-    for (const [object, state] of members) {
+    for (const state of members) {
+      const object = state.ref.deref();
+      if (object === undefined) {
+        members.delete(state);
+        continue;
+      }
       let shown = object.visible;
       let top: THREE.Object3D = object;
       while (top.parent !== null) {
@@ -1906,7 +1946,7 @@ export function createWorldgenSemanticRenderers(
         shown &&= top.visible;
       }
       if (!(top as THREE.Scene).isScene) {
-        if (state.seen || now - state.made > EMITTER_JOIN_MS) members.delete(object);
+        if (state.seen || now - state.made > EMITTER_JOIN_MS) members.delete(state);
         continue;
       }
       state.seen = true;
@@ -3018,13 +3058,13 @@ export function createWorldgenSemanticRenderers(
       const next = Math.max(0, Math.min(1, factor));
       if (next === lampNight) return;
       lampNight = next;
-      for (const object of lampObjects.keys()) updateTerrainStreetLights(object, lampNight);
+      for (const object of tracked(lampObjects)) updateTerrainStreetLights(object, lampNight);
     },
     setNightGlow(material): void {
       lampGlow = material;
       // Those gone from the scene first, so no glow is made for a tile already disposed.
       visitShown(lampObjects, () => {});
-      for (const object of lampObjects.keys()) {
+      for (const object of tracked(lampObjects)) {
         setPropLampGlow(object, lampGlow);
         updateTerrainStreetLights(object, lampNight);
       }

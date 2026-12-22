@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.umananda_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.umananda_temple",
-    "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20"
+    "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3"
   },
-  "sourceHash": "sha256:9874b4a92dd49250d8e795f5a1d7f19457e2d9b7471ef4d93c1a5df6b3e8a01a",
-  "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:0cdf5a297f3746b14240617c4f108e100f7356db80077415f626fed2ce9a61b3",
+  "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
-      "bytes": 58348,
-      "gzipBytes": 16175,
-      "triangles": 689,
-      "cpuBytes": 52196,
-      "gpuBytes": 52196,
+      "hash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
+      "bytes": 61804,
+      "gzipBytes": 16845,
+      "triangles": 731,
+      "cpuBytes": 55652,
+      "gpuBytes": 55652,
       "errorMeters": 0.64,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
-      "bytes": 99344,
-      "gzipBytes": 28168,
-      "triangles": 1231,
-      "cpuBytes": 93176,
-      "gpuBytes": 93176,
+      "hash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
+      "bytes": 104516,
+      "gzipBytes": 29293,
+      "triangles": 1295,
+      "cpuBytes": 98348,
+      "gpuBytes": 98348,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5d4efd28ce17f733a031a70a10e4b142236ad9c9065308e230ef3a0cc46edeb9",
-      "bytes": 153256,
-      "gzipBytes": 44226,
-      "triangles": 1993,
-      "cpuBytes": 147068,
-      "gpuBytes": 147068,
+      "hash": "sha256:ce3855352d87124418a1bdbc722a78e2e7a712218a3dea5b4dced79f7b08f60f",
+      "bytes": 158428,
+      "gzipBytes": 45408,
+      "triangles": 2057,
+      "cpuBytes": 152240,
+      "gpuBytes": 152240,
       "errorMeters": 0.11,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
-      "bytes": 189740,
-      "gzipBytes": 55091,
-      "triangles": 2505,
-      "cpuBytes": 183548,
-      "gpuBytes": 183548,
+      "hash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
+      "bytes": 194912,
+      "gzipBytes": 56264,
+      "triangles": 2569,
+      "cpuBytes": 188720,
+      "gpuBytes": 188720,
       "errorMeters": 0.049,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dfef3e9667f1511667670f466b293e7ea421de2e954a233f8a94576b298a9256",
+      "hash": "sha256:f953a02f83911469c13cadcccadab425ec54548ca7da43d68f93f5945ac09a82",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c464db8259a7f6d22a2d1aecde6f7f8fb7115a0dcaf3a3fab33fdf5c77f8b820",
+      "hash": "sha256:c707447b3d9dd1eaf299ee8767716885ef75f56f423960aeeef38fdc2de21f26",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:17f02473d41f77444d9e6aab6aef69d66156b0ccec720ac1f8b77b4efe486741",
+      "hash": "sha256:96ca8a0b73f7809ef99f780a17c06a734850e6fc117cff1b1bd79d3ba6a0f82f",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e63bb3a280e2654b4f4b8da45a2ec81210a427dffee6eba453303d943a077809",
+      "hash": "sha256:addf8c0150d362a58b7b11a16e9dc76542f277f7b822870d91e26f04a39d32a3",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:604421fef02e71264ea3debd1c23277a52874ef20349b25761875c5503b272dc",
+      "hash": "sha256:1ddcf131511d162bc928b80b9d821b34cd1d1e780a37c1d7ae30c073cb8dd8e9",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:774e099ebf61ce92f931604bd4ba6259b103d06d0c4b8faa00f0aa2d83e4c845",
+      "hash": "sha256:d96a7c07144f323f9cc87898691e30744d393a03c8438c7d37ff97fb4a84a1cb",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8167adaed9dc04dd46980185d20a0a38fc846062c1adee99d123a7168cb9c20d",
+      "hash": "sha256:64ce1ef05ea46368d9306f2c692c928c1109fafca67d6a6b21b8370130ae72bf",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:49f74a3244474030adda9a1e942215ce1286cb7d9e65f6039e19a56dd1ac34cf",
+      "hash": "sha256:6021ccfd9d8ac795274835dd4f62fd1d01a92f88b7a67996533661215e4209b3",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:75628a23b86787bcd53fe50b35f3ec40dda36e62bd8395960e036754f539b8bf",
+      "hash": "sha256:e22495b2f646e30fc10daf04287e0c1ed93c85bd695468485a26fda48da9bc68",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bed6b5c0d42f92159b10b315fe919286fe9968afc7b6316ea73635447fbf17a0",
+      "hash": "sha256:59c07572dbf36689701b22840ed21ee9bdd074a6d6f75f670e56fe65aecebf08",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1add0ca865e0547835dee64a29b6ee5acfb323fefdf93e0be83cc38263ec724e",
+      "hash": "sha256:bf81d66c81478c6a8742750ddde1bfa28dab920b24989a2104f9d6d2910b6322",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:26c1b99fd91df3f372e5ef846661c45e9ba2cd804a11f936d8a02325259ee7c8",
+      "hash": "sha256:00a068a5b306dc182a28d56fcc6caba1638e7b1b57c28d887a2e5d6627ae68a5",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:33639017369307c5ab09bc92c41a8ce8f38954b29fb777e9d589ad3d4b01c22e",
+      "hash": "sha256:3cda9f01cd6d6fbea926c13a9bf93c919987638df9ac1036585afa5694251fa4",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33459,
+        "triangles": 33501,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/island-entry-forecourt-and-sanctuary.png",
-      "hash": "sha256:83901dd43b21d6df3a70ea0e302de2a250f5d3aa675d177cd9f8ade5f098efd8",
+      "hash": "sha256:8a9ee068d0a945ffc8d88fd35197ce000fa4b67007e7c4627125f8fc6e044379",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/white-dome-and-red-shrine.png",
-      "hash": "sha256:12c07f78e44e25184f882bab0e3acbba08ab3679ed0642babe3a81910c99e790",
+      "hash": "sha256:ce9eccf16d5346fb6c7ac13ce3409fc733a397c0ae054b8d8b118a1b86c286df",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roofline-from-ropeway.png",
-      "hash": "sha256:dcb2b43d4f53f0246d06a3c617b3e8d6b81b19be64fd7484dd5c06e2a145557a",
+      "hash": "sha256:3857ed1f8a7c07cab765eb7ec4d3bc3cb504065104eb04555dd3eeb634e2166d",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/umananda-skyline.png",
-      "hash": "sha256:dfa1590a8ae1eb17596897124a0dce601128668bf783a62e4ac880079781dec5",
+      "hash": "sha256:89c082b930df0bab376e97d3266daf582d4bb2884d42d08089361804e2215d42",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/umananda-district.png",
-      "hash": "sha256:7af20d4b7cbc033c96d27fc89aaead5d96832f9b20ccec2a1502aaa90f4fc820",
+      "hash": "sha256:d441e3bb9536c5e36d466a43f996d7735e2123ad2b9edcd4b524caffaf70b603",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/umananda-street.png",
-      "hash": "sha256:46a077b3e8cde0ea987135bf3a88dfdab380a5ea6606dc997d8551cdb037b89a",
+      "hash": "sha256:5cb9e3de2f3004cb33c1288db05488d07ac0d98821f99e3c3b8bde44ddab5821",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:5d4efd28ce17f733a031a70a10e4b142236ad9c9065308e230ef3a0cc46edeb9",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:ce3855352d87124418a1bdbc722a78e2e7a712218a3dea5b4dced79f7b08f60f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41003,
+        "triangles": 41067,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/umananda-closeup.png",
-      "hash": "sha256:6e2db4dcb245eed074e02e5e0fa5a76a80f23f9ebbd1a09845ed5d609b76c31b",
+      "hash": "sha256:d8c2d10598ca0564edfdec57b37ea8c1a8023005110709162863dc9039cbb740",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:63c07648edb1a9acb74ddd87d39c712d23fa51cc4f2486ec7b9b40c0ae55d446",
+      "hash": "sha256:c10188d12a8c5fc332186ceefd85bb80f8c091be0258a61cacfb2ed7e0a67288",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:c07cdc7b7c6e3b34ea409c04faf0ab538a4281d1cbc1570d2f5f1515800cc1aa",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:076b446340d0c1f363ab10b6d3a1a215fe6ab6ddfe10d327404c60a0216bce28",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39699,
+        "triangles": 39741,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:774e099ebf61ce92f931604bd4ba6259b103d06d0c4b8faa00f0aa2d83e4c845",
+      "hash": "sha256:d96a7c07144f323f9cc87898691e30744d393a03c8438c7d37ff97fb4a84a1cb",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:13870c6abb6572bd420e08b95d767436732049de0e3f43705b59bbeafd58a998",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:0e773e27628241eea2fb080f81ac089eae5ea6622373b1620a8f94814980eb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40241,
+        "triangles": 40305,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7a2940acaafa894e5cbc152fe8be32f2fb506245f6a67823d6fb1799907dacf6",
+      "hash": "sha256:a1cfb01ee24372de892897aa087ce588fce4891a521b05a2282fdf3df3139d55",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:5d4efd28ce17f733a031a70a10e4b142236ad9c9065308e230ef3a0cc46edeb9",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:ce3855352d87124418a1bdbc722a78e2e7a712218a3dea5b4dced79f7b08f60f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41003,
+        "triangles": 41067,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c3a07d3070dd7b20d0dfd98c84cc5b7f04b46d38036a256786c6ed3b3a6d1271",
+      "hash": "sha256:0c0f30c91f9ec80b72726f4c93bc3cf1cf93fdcee332a7a2b3f88ab597b4eb5f",
       "state": {
         "assetId": "molen.worldgen.structure.umananda_temple",
-        "runtimeHash": "sha256:7710d86f270229fae42cbb9dc6cf1555d7b66c8cb794f03b6054f4d96088ee20",
-        "lodHash": "sha256:36bf3682d79838316585abd9832168c57fe81e996a3d108802cd6d7a4da81961",
+        "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+        "lodHash": "sha256:033cf22b10e5bc6664693c1e6dd23f49ce892d66311598c6dc656c7474c2d5c7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41515,
+        "triangles": 41579,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh9/umananda_temple/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

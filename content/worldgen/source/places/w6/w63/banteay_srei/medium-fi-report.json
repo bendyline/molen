@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.banteay_srei",
-  "sourceHash": "sha256:15bafb0e6bad53ef1f0e64fa194c5b76cbcb84b0299fb869da483026c8992b17",
-  "runtimeHash": "sha256:8d6394e8fd47fdffd0cf47458cfbfea49809f5c728975bde95d9ec7cdb11ae54",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.banteay_srei",
+    "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674"
+  },
+  "sourceHash": "sha256:c15bec5a42349971e8919c2fe704cd82ef6a2f42d2b10df633940238f403f651",
+  "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5312,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9d2e210425826e328066121895af4df0a3e920bedeffa3b84f1f7d5f53875999",
-      "bytes": 102140,
-      "gzipBytes": 16718,
-      "triangles": 974,
-      "cpuBytes": 100704,
-      "gpuBytes": 100704,
+      "hash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
+      "bytes": 105320,
+      "gzipBytes": 17611,
+      "triangles": 1000,
+      "cpuBytes": 103884,
+      "gpuBytes": 103884,
       "errorMeters": 0.8,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:deebcefb6b1362320e648882f4fa675c686afcb02055abde2bfc716f61a226a5",
-      "bytes": 354620,
-      "gzipBytes": 75950,
-      "triangles": 3962,
-      "cpuBytes": 350688,
-      "gpuBytes": 350688,
+      "hash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
+      "bytes": 358592,
+      "gzipBytes": 78949,
+      "triangles": 4000,
+      "cpuBytes": 354660,
+      "gpuBytes": 354660,
       "errorMeters": 0.35,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a2dbc1a31960940363322f3e7b3fdaf070afbcb808c32268863bcd15f2022d03",
-      "bytes": 758000,
-      "gzipBytes": 164876,
-      "triangles": 8582,
-      "cpuBytes": 754032,
-      "gpuBytes": 754032,
+      "hash": "sha256:ce66d63bc04197cbc8fc4ce9984feeed85214cbda8b45d65c51061dca2e435b7",
+      "bytes": 826924,
+      "gzipBytes": 185075,
+      "triangles": 9299,
+      "cpuBytes": 822956,
+      "gpuBytes": 822956,
       "errorMeters": 0.14,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4f1e1df53ba8f14c2e00ee806c2a0107dde8b176abd1cd9ad5d970aed191b291",
-      "bytes": 1334148,
-      "gzipBytes": 276375,
-      "triangles": 15110,
-      "cpuBytes": 1330176,
-      "gpuBytes": 1330176,
+      "hash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
+      "bytes": 1517808,
+      "gzipBytes": 331118,
+      "triangles": 16937,
+      "cpuBytes": 1513832,
+      "gpuBytes": 1513832,
       "errorMeters": 0.05,
       "drawCalls": 3
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c83afa6daa9ddf9bfb68aca7e091095981f9a59aed9743c2a39cf245ea124d0f",
+      "hash": "sha256:b1fba2ea7f05edd6ee159c8e2759a81c503fa95352f46ef936bc2fd16495e183",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -123,20 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:278d0e2427e097eb317a318701d5ac371311d2e3020ff53adc65b9071ce113f0",
+      "hash": "sha256:9a7f8013a2b998c5a3b2cfadace59c12c1cabd6c254695d480b05675cd141720",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -162,20 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:89cc31ef0c45a395d96c283b445df57c7054c5d610b6a2c645e3c0948b5580b6",
+      "hash": "sha256:210ab60e57a5590cd9384b514c06d3a929cea971358b6c13a2ae41a53907ab69",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -201,20 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:cd2e36700170c93c4d6a4df5e3497a6c34195fc00a0ab73df20c3d8d170d32c5",
+      "hash": "sha256:a124dafe72533e0b6081df96d266a07fe2203ea172b62c748a1094bbab44ef69",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -240,20 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:830f7c26a2f2a2172c57f2714fcae145d31d9cb1c078ab127ea5bbb31eb104f1",
+      "hash": "sha256:61dde9e6303c17580522c03bf1fb0d6b12dce2f8e093a2ad351a5b5eef2cd61b",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -279,20 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a4f06f0d8b51a3a0cfd9a83826ee899f977ded9946eb351e0bf40ac1bc47460a",
+      "hash": "sha256:851246381af782c145601ae88c79c21314ac427b2b6f7e148f6dfac37270afb5",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -318,20 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:080cab70ce3cf990be295daeca516a133a9e21463adc80f83f061640f30c114b",
+      "hash": "sha256:a0fa9dcc2c43db01e8738f82814006f811dd20985505ae0a1aa2c2ee38c9adf3",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -357,20 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b2d696c42007f89d40306e5924c1ac18eca3edc3345de08e4f81e0e3bc620070",
+      "hash": "sha256:fd3101517b4ba2668465224af8a6254d05b02ef8b71577b1e2c5ebca3e78fe0b",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -396,20 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:67ee4325c1ff2e799fd0a67ba03c168f8c5c136e482f45b06d93c967d9901f1f",
+      "hash": "sha256:f2929800922158ad7c64271b509cea085fe3065da36f912ac3ab8ed51f8ae045",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -435,20 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:deea600e491cac24a9751b6527623d86491d2b2bb1078bcfe8087cac1cd61ea0",
+      "hash": "sha256:b877780634a67ce60594261de40e68f37b986a0862019a5b3df439d91ecde565",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -474,20 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:502bd0eae46530efa7c1e32bc9079d8fa918839bd745a00ea9fb9eb177fced63",
+      "hash": "sha256:3c29876f2959f9232a433fe3afdc2ae8d5ff1e5c7c62987796007d035c8e0dcb",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -513,20 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2b01bdc05dcc080aa10317eaf534a4d9e6874559be642278ef07439d7ed5838d",
+      "hash": "sha256:aa073702d377300a27ef21b960ba6b3eb542344abc461e9e5e0754eaf7506bc6",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -552,20 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:48ee9652cd8b5a646bb468705bf54ce0bee9ebe39cd1d5ef0ddc4bb4244df57d",
+      "hash": "sha256:9e3086520ecf5e888b888395e5109385d84e0454d7bde17a3feb5406bee1834d",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53456,
+        "triangles": 53482,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -591,20 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-west-false-doors-and-tiered-towers.png",
-      "hash": "sha256:03e73c305b51e89a39686b28e52b75d97d1a73b825342616347ec67085fa3810",
+      "hash": "sha256:50e467cccad9f936cf1125350b19f19132dd7e939885ee31e8c15aa88ee3fa3f",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -630,20 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-pediments-mandapa-and-libraries.png",
-      "hash": "sha256:252a3c078b22548fa1a4c20fdb1b0d8ac1a63733f710d4307f7f8fed7116c358",
+      "hash": "sha256:c4959da5babb4d1b3512415c81b86a19eb52187bfe4a1f54e0f212890d24f9ad",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -669,20 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lotus-finials-and-upper-aedicules.png",
-      "hash": "sha256:d061ec2800232e3823b8bc43a7918f091043cbd3b2d15cc7c57910dd2385502a",
+      "hash": "sha256:37a43f2908271125804d0bcc715f6250ebe3e4037b506d01c695a7bd30a86900",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -708,20 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/moat-enclosures-and-approach-gates.png",
-      "hash": "sha256:f7fb6e5fb7efa124918c142ccc294609f8b2f6dd9499d2d484e478d653036ce2",
+      "hash": "sha256:15d6d0e48f33bc2055c1fac1649a831b03cd84aba09dc541a9f245cdf4ccbb12",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -747,20 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-skyline.png",
-      "hash": "sha256:519774e7af4cf7db92fa6eabaa93ff8146a65aaa1f411c89b229d83fb9ce0c56",
+      "hash": "sha256:a8860294b2f4d316a70ea120beaa8e3ffffbb91c9f01fde99fe03ca54bef14fa",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -786,20 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-district.png",
-      "hash": "sha256:570a9f8b59afa57b3de601fa7d5a6dfd6910fefd39fcc8c1a7170a88281aeb45",
+      "hash": "sha256:9b1b4b040cb4c630c1eace149a1c96bba5207cb165dff60cb3182e600c94f51a",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -825,20 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-street.png",
-      "hash": "sha256:615dd069673886ab81c5dd37a426ced927a7b0a909f06f0e93492d765341d81a",
+      "hash": "sha256:ca266653c3f75a053c789c5e9e6baac81a73690bcd38ba298d4289421f7bac86",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ce66d63bc04197cbc8fc4ce9984feeed85214cbda8b45d65c51061dca2e435b7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 66376,
+        "triangles": 67093,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -864,20 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-closeup.png",
-      "hash": "sha256:cb2ff3f0091457bb8cf6b534772c1c8cf5565a1a3953830040fc36b2e4ca8648",
+      "hash": "sha256:9a198dbed222dc1e72ddf957d081cd7a6de6f30c716c72ea71cbaba6f05498be",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -903,20 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:68d757690fd98a5bea2652c3e4398e58729873ad340b4950cf403ee4cabb0763",
+      "hash": "sha256:90c590d445d4fb719841212ad69012fcffb0ef826659b2144c6eee9c2245d861",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ddf83b97ef6f783c0b776ba22737dedfaa9b3994ee61fef2d76b5a5bfb21371d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 58768,
+        "triangles": 58794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -942,20 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a4f06f0d8b51a3a0cfd9a83826ee899f977ded9946eb351e0bf40ac1bc47460a",
+      "hash": "sha256:851246381af782c145601ae88c79c21314ac427b2b6f7e148f6dfac37270afb5",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:e79def3e693bc49884076f0738f7ca1eafe77a985a5b1cf437d349f24f62a607",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 61756,
+        "triangles": 61794,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -981,20 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a1da6f33987535f872fd5946da8d29ad533097cf4410f513f615088639202bb2",
+      "hash": "sha256:35e5f6123712bb464dd23e688f5dd79d22147b9460bb8d8805e6274eec5c6b0b",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:ce66d63bc04197cbc8fc4ce9984feeed85214cbda8b45d65c51061dca2e435b7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 66376,
+        "triangles": 67093,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -1020,20 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e5f00801da674f1934a732d3853b415aa1eeb1e9b3d86b6672cab4018b579d68",
+      "hash": "sha256:cfd853075f718da36637ea2ccd0182432f0b39b6256d45b515118b1786ab71a2",
       "state": {
+        "assetId": "molen.worldgen.structure.banteay_srei",
+        "runtimeHash": "sha256:f4e99e624248227016fcceec0ebc47c0d3dac3043101a1df689916fccb8fc674",
+        "lodHash": "sha256:5e9a7e1ab0475f090a465aba7af2a29f034b35044cc8ad32a51c46be0b28f470",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 72904,
+        "triangles": 74731,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w63/banteay_srei/terrain-review.terrain.json",
@@ -1059,8 +1340,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.cotswold_cottage",
         "contextScale": 1,
+        "reviewCenter": [
+          82.49,
+          1.1387,
+          0.5
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

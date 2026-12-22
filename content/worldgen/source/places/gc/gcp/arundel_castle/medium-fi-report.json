@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.arundel_castle",
-  "sourceHash": "sha256:359b5177ad7e3ad38ac7ed1bfd96d1c9ec41e1cb3710b8d48b75832ef67cf1c4",
-  "runtimeHash": "sha256:9562500d29128a53ffc65f9e8fb54414780313de65c81e2c882551138fb6c90c",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.arundel_castle",
+    "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce"
+  },
+  "sourceHash": "sha256:d21d596d0a284ad10a166f1424ffbad70cb12ea03e9ae95f9dd6ff54281091a2",
+  "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5bab4723bc35774906e154d251b55cf04d37ad5c67a23346440b4b9e9cddd68f",
+      "hash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
       "bytes": 99724,
-      "gzipBytes": 18936,
+      "gzipBytes": 19007,
       "triangles": 973,
       "cpuBytes": 98288,
       "gpuBytes": 98288,
@@ -40,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:37fbf266bf214e313df481c11e7d13714ca7b663e47f450740db9e27ae585b10",
+      "hash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
       "bytes": 322948,
-      "gzipBytes": 101707,
+      "gzipBytes": 101755,
       "triangles": 3603,
       "cpuBytes": 313368,
       "gpuBytes": 313368,
@@ -52,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c5ba69ca54c7f54ff0e25877463d9117de66f6ef8ea8d07ec09e10d773abb9d2",
+      "hash": "sha256:e5ee57f558f5ff7c570adc6e7d3e939ba04bd3ef8dce2e0a284b66c4e1b58435",
       "bytes": 1333300,
-      "gzipBytes": 353588,
+      "gzipBytes": 353646,
       "triangles": 14869,
       "cpuBytes": 1323656,
       "gpuBytes": 1323656,
@@ -64,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:98ec72d5f6dbf7da08d85d665dc583c8fd30d760160c8da676fa669d6ae708e1",
+      "hash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
       "bytes": 1378484,
-      "gzipBytes": 366960,
+      "gzipBytes": 367025,
       "triangles": 15379,
       "cpuBytes": 1368836,
       "gpuBytes": 1368836,
@@ -90,8 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6f3e02fdaaabfcca612f0b6c7edb7924e7d050d5115c653ec90c1bc204b278d1",
+      "hash": "sha256:5f691ed8e026a6f88696d31d82b20d9bf6ec5a195cd0c89b9f0abc6fc7f0350f",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -124,13 +141,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c2f1129688e829bb43cad2ab6ad666131083960fc5f897de8827d73c38afbd16",
+      "hash": "sha256:ee8e007f63ab50444e318aa14fb3d614cb9457bbb673340eb6886a56dae5fd4c",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -163,13 +192,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e1a84e678ba7c913a26c199bcd82ec07b1f8c5cd56476b75d66d1f467c1eb570",
+      "hash": "sha256:baa6069e8d90ba2e0693eceedf8767dbce88ea0a6f79319b34660848a4d35fdd",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -202,13 +243,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:78e98db0fcb2948d4bb8917a21b058be3a24f4dcaba53f44c7d645bf73bf4411",
+      "hash": "sha256:5573baddd360924f1df1c9c3554a0f0e88cce08c73a939060ed0f6c194e20206",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -241,13 +294,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0560c136bbcdd220eb8ad841f456761d83a2a4b29c053df76050998a1da7ad65",
+      "hash": "sha256:754d92f8591944b28db58a89d1a1c1c72f7f789beb02b8a2427acc746fbf0bb3",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -280,13 +345,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:15852192a61a4cb6ad8dcf8bfdfaa03a81b31c31bc654d93e90a52051e7bd289",
+      "hash": "sha256:6ab9910c98da39f007d1031ecc42cbda81455e929ede82ea93db54b7533c52cf",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -319,13 +396,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bc4dd2e38724307265aa9c33911dbd9b91b4a3f942ae68da9670d1ea59cda72c",
+      "hash": "sha256:8069380d911eb460428a51a726302b109ac9b70aa0beb6cfd82a83f5fc73bcfb",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -358,13 +447,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cd8a859641019952c766bef0106b65ed9b959a8e6675e3d3ce08d6144d921d50",
+      "hash": "sha256:1115008f5516d006bbfcab00d5ac0374ae0930478e8e96164cc80f6f25c22526",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -397,13 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1e5aa5b3c19ed3cfe52ba44b089335373be072be395261ceea381b800cc75285",
+      "hash": "sha256:53b8c1303554085a8bc416f1885b4905f2f046c35331f9012fecbb05d2c7199d",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -436,13 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bfbf6c41980537eac47029edd81d90e33582530b815ea96578d6416598efb80c",
+      "hash": "sha256:7771656c4ed230d9d7b14eae4fee7ff14bef7eb9c49a66298deba6982e75c971",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -475,13 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3e28f585ad63b9470636f5ea3bde8d8ce1ed2ddf03eb15f8bcc6c858e8a9cfdc",
+      "hash": "sha256:c38ae07298feb3328ccb8e8fcd5d0ac9d1998e052c7706f25cd0d80051fd40f5",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -514,13 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c3e359eb235e2ff7cc55fcdafc173a98237282e83266997c8c77d33071b2fbb2",
+      "hash": "sha256:ee655e51e9dad6d6441afce92d6a199c76b1f989d33a8d8c38a39b987b76d581",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -553,13 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4128b57006880f75299d1edeebee1143e8513777dd670c3ae077384d8ab61a49",
+      "hash": "sha256:366d2b39ee63da3df21497c075a5e7745c7156c1ca31903311704a179d508363",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -592,13 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/keep-and-motte.png",
-      "hash": "sha256:bc68e9be7d0b36fe1627256a3c89ba462023570944e2af22d00c3ac490b344f7",
+      "hash": "sha256:87e8295d9b50f0c93a97b0fa92a4cc02c8629342c5ff357b8cc30292daed02ce",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -631,13 +804,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/residential-quadrangle.png",
-      "hash": "sha256:d14294d1e5ff71a0ca26f8c0bd5c82c9b6f60d0609b726c2e5c4e956479fd9fe",
+      "hash": "sha256:bb885a00a083dc9491343b0a35023fcdd43e1627acdcb049c64b11dd75a0ddff",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -670,13 +855,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-towers-and-roof.png",
-      "hash": "sha256:f21366e233537cbb5e52a87e333063e263a449a68b2455f58757cee07b15d631",
+      "hash": "sha256:cf155c00134cb88c9d567e8b8ae6affe0041a99f91beb4799ac2e47b74de721c",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -709,13 +906,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inner-gate-passage.png",
-      "hash": "sha256:d0e57159ec05406277c9c5aba904702b59843b7b2be0dc42856b1c364cdffd3c",
+      "hash": "sha256:68a9a45fe8fab9e1a40d59f62d0346dc90d928fc14bdea7dfc321f13593b6de0",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -748,13 +957,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-plan.png",
-      "hash": "sha256:9c0bab26a8fd7a8120e1834a04afb5ce8bd20cd4d7f8f20d7d14281d3b722526",
+      "hash": "sha256:c547b3857eb3873cae0eb7a1c26058429e0f357ab0d1e3cbe36766ed06cc4b73",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -787,13 +1008,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-bailey.png",
-      "hash": "sha256:8de298f417d01773d895a2fc5dd872730bb0348a82b80e9420242d0be55aabe3",
+      "hash": "sha256:b818590293446a31bd10dc7e432570c00e7992d111ce00e78508d5baf998f116",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -826,13 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-arundel-skyline.png",
-      "hash": "sha256:74c01991683c85e79c931d2deb847d7dbe3f140b0303c32045dfab7a0eb07d6e",
+      "hash": "sha256:97ea00c9c731c3b2c77931b656df4450c6de0f767c40c78a2610b82482df0eae",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -865,13 +1110,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-arundel-district.png",
-      "hash": "sha256:1f20ef6b8c3307b74ab0c10979bd1b4619f5a94ac70d40a99c743c3763414294",
+      "hash": "sha256:e46ee28003923662d4614ac050e4a2200f1baa953c37daeb3408e4560c50295d",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -904,13 +1161,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-arundel-street.png",
-      "hash": "sha256:17fd93030d81361fff4270739089d333428a9b981fe3bf6e0ae85a61b0eb0164",
+      "hash": "sha256:be97e9a76766fa8868455d9258d6f9f6d2ad9f1410c5d4ec3a2204adfa82b2cd",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:e5ee57f558f5ff7c570adc6e7d3e939ba04bd3ef8dce2e0a284b66c4e1b58435",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -943,13 +1212,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-arundel-closeup.png",
-      "hash": "sha256:ff1f2a31693da555f22061e035f1218069698c9eea01dedfce8ee2f6cff07607",
+      "hash": "sha256:8c0b74b4ea472207b0a65b4a738e1694accdf12261cd8abc5c576d1fd1f79022",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -982,13 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a6483898a991b7701df747261d55fae5f3655caa29bd38beedd883a20daadb90",
+      "hash": "sha256:6e33e9a5c34e8a6308de930c5a4704ab93b9eebcadfcf03f0b67976f181011e9",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:2fa91990b1392837d765e9d0a885cf3aca679d3d461a0503d2e2a2a890de27a4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1021,13 +1314,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:15852192a61a4cb6ad8dcf8bfdfaa03a81b31c31bc654d93e90a52051e7bd289",
+      "hash": "sha256:6ab9910c98da39f007d1031ecc42cbda81455e929ede82ea93db54b7533c52cf",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:7225731aa874df755e67b09f858b68686e5cb48d2149faac1c18d753fbf0f287",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1060,13 +1365,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d1f0e1e69c5a905bc51f42ec4ba186c88fb6c2dfbd244400381575f095efd545",
+      "hash": "sha256:a95d45a0db7934d8adb1f4b847a4c73b254a8e28bf729c68cf5cbb53f971bac4",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:e5ee57f558f5ff7c570adc6e7d3e939ba04bd3ef8dce2e0a284b66c4e1b58435",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1099,13 +1416,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7bd7bc88f7a7d7b5ccb6d177e55c496c556563884ed5523eae1b88da9e69ba70",
+      "hash": "sha256:51c6b4e9894e0af29035b4b985c831707d51d6a609de80fe5a7a0692897a3405",
       "state": {
+        "assetId": "molen.worldgen.structure.arundel_castle",
+        "runtimeHash": "sha256:a87bca6cb1bee6d6795c3ea5ce8c140b919bfbcda2211ed190d1adb0e2b931ce",
+        "lodHash": "sha256:77e05e18aff9c7d74b3cd1a0da022aaa7a277c14f8bda00e10f882a16d07596a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 5.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          19.5911,
+          7.3735,
+          -7.3402
+        ],
+        "cameraFar": 3060,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

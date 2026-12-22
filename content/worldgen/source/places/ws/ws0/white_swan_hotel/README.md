@@ -12,4 +12,4 @@ The podium bay rhythm, white facing materials, and balcony dimensions are recons
 
 Shamian’s public embankment, waterfront landscaping, detached structures, hotel interior and approach viaduct beyond the attached entrance are outside the selected scope.
 
-Build: `node content/worldgen/source/places/ws/ws0/white_swan_hotel/models/generate-white-swan-hotel.mjs`. Add `--check` to verify exact regeneration. 15852 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/ws0/white_swan_hotel/models/generate-white-swan-hotel.mjs`. Add `--check` to verify exact regeneration. 23744 triangles; 6 materials; no embedded photographs.

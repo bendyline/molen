@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './haczow-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'shingle_cedar', roughness: 0.96 },
@@ -228,6 +229,16 @@ function mainRanges(out, cfg) {
       tone(cedar, 0.96),
     );
   }
+  // The shoulder between the nave's north wall and the narrower chancel.
+  Q(
+    out,
+    'siding',
+    [8.49, -1.96, -1.9],
+    [8.49, -1.96, -3.92],
+    [8.49, roofAt([8.49, -3.92]) - 0.1, -3.92],
+    [8.49, roofAt([8.49, -1.9]) - 0.1, -1.9],
+    tone(cedar, 0.96),
+  );
   courses(out, 'roof', S0, S1, A, ridgeWest, ash, cfg.q, 1);
   courses(out, 'roof', N1, N0, ridgeWest, A, ash, cfg.q, 2);
   courses(out, 'roof', S1, S2, ridgeEast, A, tone(ash, 0.98), cfg.q, 3);
@@ -284,6 +295,32 @@ function northChapel(out, cfg) {
     [10.28, 6.86, -2.89],
     tone(ash, 0.86),
   );
+  // Beyond the nave the roof runs on at the same pitch to the narrower chancel, and the annexe has its end
+  // wall under it.
+  const leanTo = (v) => 4.38 + ((v + 8.06) * (6.86 - 4.38)) / (8.06 - 2.89);
+  const [outside, chancel] = [-7.66, -1.86];
+  Q(
+    out,
+    'roof',
+    [10.28, 6.86, -2.89],
+    [8.04, 6.86, -2.89],
+    [8.04, leanTo(chancel), chancel],
+    [10.28, leanTo(chancel), chancel],
+    tone(ash, 0.86),
+  );
+  for (const [lo, hi, shade] of [
+    [() => -1.54, () => 2.85, 0.83 * 0.58],
+    [() => 2.85, (v) => leanTo(v) - 0.02, 0.83],
+  ])
+    Q(
+      out,
+      'siding',
+      [10.02, lo(chancel), chancel],
+      [10.02, lo(outside), outside],
+      [10.02, hi(outside), outside],
+      [10.02, hi(chancel), chancel],
+      tone(cedar, shade),
+    );
 }
 
 function openWalk(out, cfg) {
@@ -516,8 +553,8 @@ function build(out, cfg) {
   westTower(out, cfg);
   ridgeTurret(out, cfg);
 }
-export const buildSkyline = (out) => build(out, tiers[0]);
-export const buildDistrict = (out) => build(out, tiers[1]);
-export const buildStreet = (out) => build(out, tiers[2]);
-export const buildCloseup = (out) => build(out, tiers[3]);
+export const buildSkyline = outward((out) => build(out, tiers[0]), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, tiers[1]), { grade: -3 });
+export const buildStreet = outward((out) => build(out, tiers[2]), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, tiers[3]), { grade: -3 });
 export const buildMaster = buildCloseup;

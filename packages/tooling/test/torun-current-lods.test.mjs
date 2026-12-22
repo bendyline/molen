@@ -126,7 +126,7 @@ it('rebuilds exact four-level bytes within triangle/draw/download budgets with f
     digest = (bytes) => createHash('sha256').update(bytes).digest('hex'),
     master = digest(await readFile(`${runtime}/model.glb`));
   expect(digest(await readFile(`${source}/models/source.glb`))).toBe(
-    'f2cbf6e87acbd496382745664eb9b10b829776bf943e67c6e52e916d406ac7fa',
+    '4d9f1095d0fc60b4051c0278909dd0e836a612b49e60deffac3e0940e9df03fa',
   );
   await buildModelLandmarkLods(`${runtime}/asset.json`, { force: true });
   const rebuilt = await read(`${runtime}/asset.json`);

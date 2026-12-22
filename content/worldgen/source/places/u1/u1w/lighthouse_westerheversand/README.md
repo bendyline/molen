@@ -19,7 +19,7 @@ Original geometry and shared procedural materials. Official photographs are rese
 
 ## Authored geometry and materials
 
-79,820 triangles, 168,754 vertices, 6 surface groups; 7,036,712 source bytes. SHA-256: `sha256:d19530cc4bb1ee5c32aa524bd82ff6e074d5ff03c06dad90b88b1ae047e8d369`. Actual bounds: -22.720, 0.000, -8.550 to 22.670, 40.000, 6.870 m.
+79,954 triangles, 169,022 vertices, 6 surface groups; 7,047,968 source bytes. SHA-256: `sha256:ad1c3075ecaefa05c4123ff3d18a85d38cfb6e8927c81425974a350abf1becb2`. Actual bounds: -22.720, 0.000, -8.550 to 22.670, 40.000, 6.870 m.
 
 Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.plaster_lime` (2 × 2 m), `matgraph:molen.worldgen.material.tile_ceramic` (2.4 × 2.4 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.stone_granite` (2 × 2 m), `matgraph:molen.worldgen.material.wood_plain` (2 × 0.25 m). Model-native axes: {"up":"+Y","front":"+Z","origin":"Authored main tower center at local base level; attached ensembles are offset from this origin."}.
 

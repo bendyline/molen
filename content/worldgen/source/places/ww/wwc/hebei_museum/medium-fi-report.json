@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hebei_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hebei_museum",
-    "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e"
+    "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e"
   },
-  "sourceHash": "sha256:713354a61ddbbb08c684a9ec2bb4e685c47d032ca57fd0ec5896339ebe3490ca",
-  "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:201d12daaea509e811b8da8892dd2c591e826092731470a57d6a18c71c3309b5",
+  "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
-      "bytes": 73656,
-      "gzipBytes": 17548,
-      "triangles": 908,
-      "cpuBytes": 68700,
-      "gpuBytes": 68700,
+      "hash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
+      "bytes": 76396,
+      "gzipBytes": 18107,
+      "triangles": 962,
+      "cpuBytes": 71436,
+      "gpuBytes": 71436,
       "errorMeters": 0.73,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
-      "bytes": 140344,
-      "gzipBytes": 31484,
-      "triangles": 1748,
-      "cpuBytes": 134220,
-      "gpuBytes": 134220,
+      "hash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
+      "bytes": 143240,
+      "gzipBytes": 32033,
+      "triangles": 1804,
+      "cpuBytes": 137112,
+      "gpuBytes": 137112,
       "errorMeters": 0.32,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4c0468a68777fa430c6e328e025c4a2bc2e7223bf0517cc9d88d3d2dc9b28a06",
-      "bytes": 233444,
-      "gzipBytes": 48217,
-      "triangles": 2950,
-      "cpuBytes": 227256,
-      "gpuBytes": 227256,
+      "hash": "sha256:c4a146bd0e64dcf3e1a51a5ae0fa604238f9637360e0624931b4a7d3c067eff4",
+      "bytes": 236336,
+      "gzipBytes": 48626,
+      "triangles": 3006,
+      "cpuBytes": 230148,
+      "gpuBytes": 230148,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
-      "bytes": 297092,
-      "gzipBytes": 55403,
-      "triangles": 3766,
-      "cpuBytes": 290904,
-      "gpuBytes": 290904,
+      "hash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
+      "bytes": 299984,
+      "gzipBytes": 55733,
+      "triangles": 3822,
+      "cpuBytes": 293796,
+      "gpuBytes": 293796,
       "errorMeters": 0.044,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9cb8ff896f031600dba0e3d81597dc286f21ffc3363d4b5e73904cce66b8d76c",
+      "hash": "sha256:26320dc62dd5a6a27a5506f39558958f57e6ac163ee1f24872ae36c69cda3dcc",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:254f3babb35be115da584c8bf9fd63874b5886b2d1a8378ecea9fd710ca211d5",
+      "hash": "sha256:a71c6e16ad2d1188ca661253a716aef70789f7d5d46a1b76a89230ac55b6746c",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0bce2b9e984d79482dd64b0b3b297a43bb5b80c83411f67ca99f5fe247496b66",
+      "hash": "sha256:2a141ad34117572b80e1d756c2f045c07b2b474576d714bc44229ad764ae5ef7",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7130256bbc8ec29151981f32c75e027a4bc5c6d3ea08e181ea89029e4253c291",
+      "hash": "sha256:6057702168a3b12a6a45a2ae6bc2e184e67aa37f34c94b2e259ea159e7ca102f",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6d2e2feac970195fecbc79e9c753f8b979e571ca08d292aa7fb5b20763955768",
+      "hash": "sha256:e10e8c7e57ff8d4adaa060d4c04b36e508156724d9f5766224b4946607416e78",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3c731d74f309c8391eeed5835067bcbb6de81cc1015dc0d24af042d944677361",
+      "hash": "sha256:440fa062ed443364bcecee0166c3bc275bfc974f33fbe294fe4e526d32274f7b",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e7b43824502a151c460b3b01f7186ff1ebcc4beda167ad41c1a0f06a29f292d6",
+      "hash": "sha256:c733000019c02eea78bd64362b9269829dd3da99efa0cb85f97e43224822ace8",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9e90df890597485d64412d9506735c4e9534947ed7acc7b5ed512167853a6802",
+      "hash": "sha256:9416d5199f66c02614c2b9d2f37f3327bb6004f1e3ec44995badd63c65e2c8a0",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:64ad9027a99f1d0f07fa17f87c18fc6d3accfe3552fad336b4dc51037b1d8600",
+      "hash": "sha256:247eb5637bd0bc04cc55ecd63b5a376d415a548c2e5aa92ea24e6691a1e0ba09",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7fb2fd06785d02bf7cd45170a28fb61b41f5ba02dd48ba5c54e0d53da2f20521",
+      "hash": "sha256:1f084d9457a9c00a212bad764b2a513225911b25c6af64868131a62310bbba52",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2a47fc2ff978d0d47f80190b81f426ac211d5d042700132d7e97c7bd84e27eb0",
+      "hash": "sha256:02d412e2b7e52ccb87a2e008dc5a65c95d3f091b6c6e6b35448bdfe0fa0aae16",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:43abd4fa7596bac2b2e7be1f9da921d20342912f79343b434aa4b538b9e71db3",
+      "hash": "sha256:90f355bbecd17e25fbf789af8ee0114d3808fefa21b42997b1f58ec2e9925c8d",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:46e1f806da07d9ebe3e2dad9229bf79fa9835bbed5f786d3cb7a9b875b76d389",
+      "hash": "sha256:c06b7f64ac9635e04dcb2625f28bb68fc8b25e5cea35fd59c61bfecc35d8d89d",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33678,
+        "triangles": 33732,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-colonnade-and-forecourt.png",
-      "hash": "sha256:93f2761bbba33149ccd67c6c0aef561d8996fe9a51bda67afebb4ba84f9657b5",
+      "hash": "sha256:addae72f109683b7c6cc5f9f70d0a97e6bfee6fe06e6d72dd79d7517b9db57e6",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-portal-and-gallery-piers.png",
-      "hash": "sha256:0f2b7c46a970c7fa44c86af52e5acdda20e2cae871648763cb641c5687a948b2",
+      "hash": "sha256:807a53938110ef2bcdb255fdb272dfa4332d933968455a8d85ec5ff89db7f39b",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-courtyards-and-link.png",
-      "hash": "sha256:4ed4f75cc4760cdd32ddc114ad7c903388a75e4dec2148f7ab27627f931c99ff",
+      "hash": "sha256:eb1c2248cc2e7ed725d0fa8bc6e771f1fb0d998c2bfcea2c874b6ddce4e6284b",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hebei-museum-skyline.png",
-      "hash": "sha256:3a5dde242fbeb9d0d53825f93d259b7fe66ab6a0dfde8f6ca021e8e7c24d603f",
+      "hash": "sha256:786ce76e2489cd7b77da31beb88914b05776b062fc08c78a5e90a8ecb40a49fa",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hebei-museum-district.png",
-      "hash": "sha256:64934b8e80fe39874510f34b19fc23999bf07bab07eee0cdb069ae57230aaf9e",
+      "hash": "sha256:b0f783e50feff72db4334aeda458cff907f1a65dd8082acca56eac15e121f3f8",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hebei-museum-street.png",
-      "hash": "sha256:896cdec2f32a6c2bb3bad794d69e0686c8491022942b1c296b59b7a78069d11d",
+      "hash": "sha256:13771cb34383d77ceb41cf50a9b55d90c34d00ffb395a4900775d6b37987e5a0",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:4c0468a68777fa430c6e328e025c4a2bc2e7223bf0517cc9d88d3d2dc9b28a06",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:c4a146bd0e64dcf3e1a51a5ae0fa604238f9637360e0624931b4a7d3c067eff4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41960,
+        "triangles": 42016,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hebei-museum-closeup.png",
-      "hash": "sha256:02a22d734f898c9a67399904fa236bbb2010a3eefd986dd5df88879f49bca43e",
+      "hash": "sha256:b55e79d378e80fc9f0258226c8c1e1e4d61f057be9b6b8b56d1a0dc3a33c4dce",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9a48c38fe0157acfb7eaaeb602239255ef320b2abc5be29fcb56bdac1ae70806",
+      "hash": "sha256:3bfe854f4782b139416fc4ce1aa33bc5e44810472dfa1dfaadc512c52f869d91",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:421b6fb4b74fe1eb52d73dd1f0be963c60a7f63a88e9a7200561b5297395af2b",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:92b28e4d562578ba897f809beb91da6dfbc6fc93060ed1a46737c10b8d765077",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39918,
+        "triangles": 39972,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3c731d74f309c8391eeed5835067bcbb6de81cc1015dc0d24af042d944677361",
+      "hash": "sha256:440fa062ed443364bcecee0166c3bc275bfc974f33fbe294fe4e526d32274f7b",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:bc8a8f8df2e5404ce1ac823528b527c0e0c5db4a8f8fad62c55f9429d5417b46",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:ae09465055c4003154bfd337eca92b7c5495973b691ebd25f3e7e1b34ba44aee",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40758,
+        "triangles": 40814,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9d80c0ccdf0d537dfb060a9eacd71db3c1eea1ab84d8ba94356c12a937db095a",
+      "hash": "sha256:1518ea73afbcd3cd2bb2a2fd71d3f7856ca65d220535a2eebeeef76ab8b36b87",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:4c0468a68777fa430c6e328e025c4a2bc2e7223bf0517cc9d88d3d2dc9b28a06",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:c4a146bd0e64dcf3e1a51a5ae0fa604238f9637360e0624931b4a7d3c067eff4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41960,
+        "triangles": 42016,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b02d3c9c5a6f7a369bb9e45acd3beb47a8e286bc6d955a1700da4e6ff277fdc1",
+      "hash": "sha256:9a18704705ae771a78ce38b257dac93d7054ba502d0c44a7dfb447a5c7305f67",
       "state": {
         "assetId": "molen.worldgen.structure.hebei_museum",
-        "runtimeHash": "sha256:85a8119d4af3d2fe606719f1143a43dbf51b21c9da82cfe2d00db9ed493a103e",
-        "lodHash": "sha256:1da705adf772ca2466f15fe12f1e241cf0852879f49d0df3a9c2f24ca1ea6eb2",
+        "runtimeHash": "sha256:7d5e77be8f087f3d645c575fe1fde4ba4a133dba60107385386890bb2ef7113e",
+        "lodHash": "sha256:1c43c05c1b09da11cdf14a7fe9aa6489a683d5847578ac35d1008595c80297d8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42776,
+        "triangles": 42832,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ww/wwc/hebei_museum/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

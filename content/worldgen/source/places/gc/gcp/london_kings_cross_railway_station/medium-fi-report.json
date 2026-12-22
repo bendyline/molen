@@ -1,39 +1,53 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+    "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a"
+  },
   "sourceHash": "sha256:243fb45927fe51ccf98c6d1dc18ad7acd1bab563e0010b03cb187f115ccddac5",
   "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3120f687112ac3f919934d81a5a36adccdb2f3de34c4fef472689317605db1b1",
-      "bytes": 67100,
-      "gzipBytes": 14847,
-      "triangles": 676,
-      "cpuBytes": 65724,
-      "gpuBytes": 65724,
+      "hash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
+      "bytes": 85472,
+      "gzipBytes": 18177,
+      "triangles": 882,
+      "cpuBytes": 84096,
+      "gpuBytes": 84096,
       "errorMeters": 4,
       "drawCalls": 1
     },
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:34823498e02a95d3d767efc5441095874ac5ff0e89ffd92873e12a4063b012b2",
+      "hash": "sha256:ec0d7030b23c36710abe6229c54216ca7b1b675d3950f9227312415e40b41a25",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -125,19 +142,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:120245a4f6e52cffca71835b78c70dd13eb43a3012237944b88a58beaf9c4874",
+      "hash": "sha256:b9aa089359c9ee0a084c49f08be1ea28efe78af077447ceccf6e854a9e9aeecf",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -165,19 +205,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:65a83434d44fb545d6f6858f3d2dfcf0787eaad233ef8f7eaf08558cbf40df25",
+      "hash": "sha256:382a090e2b20c27fa61a8262ace64e1ab98a0fcad625c1f9a2b32f5213cd909f",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -205,19 +268,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:69b485022e10e5e5a5c57cb5a7733feaad4ad93e1650f56960cfcf9fc416bdea",
+      "hash": "sha256:0134faea04533b15974b9daff5d9e5a183eab4df2e622fb2d5abb853596a00eb",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -245,19 +331,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f5c192d424cad623cfb69deff145ffc8f8ef75513e52e73477291b40d318ff68",
+      "hash": "sha256:80271f3da2d1b4e0427b96cb39e6d4f2de030c79d9483a4917f773db7420dd6a",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -285,19 +394,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:66ac18c0bca55ebcbdc3df8d76b9c42998fb8048e99942c9f9662462b818d1b4",
+      "hash": "sha256:f3748bb0f65178fe7194c7b67a6d4636d2c6d97feec9dbc9d545c3c789dc9c50",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -325,19 +457,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c8fd93cb3c9a7145269f5ef6780a731cbdb12a74eafcbb55419bf0a65e387b0b",
+      "hash": "sha256:5a964edb3d04cb93cee101568cf4cf2be32df4a320bf8e41b79c728b92af9c35",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -365,19 +520,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:680d3f269881a326f16a00032f13be2d1c294872648713b9e60cf675e3a642ed",
+      "hash": "sha256:0b8ffc094dcea0caca96d75e8bd1903a2445d475e4fb839da810745c87996742",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -405,19 +583,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4956e41b798202d32fb4f2ad33999c828173103cb5238c28fafdd9f2ceb7077e",
+      "hash": "sha256:b985464a8146cf14885c0f29cf9ca088a904793a3ae8bfcf81b5551bcdfde756",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -445,19 +646,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ab9d69326e10968896d9c44f33893677831d19bddb3e47e47e8e0df65355d764",
+      "hash": "sha256:b8517bc3114b0ac15ec2b53d87cb3ea9213cf65af1da99d22fb857966b9c68e5",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -485,19 +709,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:de1b191077b2cf2a9fcd65a4e3a29d5ae5f8db5bd7f47a8027eb09e6565ddd88",
+      "hash": "sha256:f2e827f13351b4a33a592d2cf70f4b58f5b062aabefb76c9aa2163656336933c",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -525,19 +772,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:633756c6ed691df418b3833a04e86bf933fbc99bbd802f70b8effefc55587a1e",
+      "hash": "sha256:10007d91bc895593c3031d9248ed087ae785c2d539b9e898fc93d7a93249ebc5",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -565,19 +835,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cf0bb145765ba4080542573d6fd5fa4a1d6ddbdd535007e5b236140ddb163e2f",
+      "hash": "sha256:2330b344e3b1a45ec5bea4fc09c563e768fe24fa039f0885f2852ea957448d85",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53158,
+        "triangles": 50793,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -605,19 +898,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/southern-front.png",
-      "hash": "sha256:e390239514ba3701849cd080f84e87245fb5e520e306b5b46f4039d433318c4a",
+      "hash": "sha256:450c9ee87988e696ea5184cd28907f779b6bcd0c1481346abde2193c6b2b3d14",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -645,19 +961,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/clock-face.png",
-      "hash": "sha256:9b42ba00aa0dad724bc5e0b2c58b64e13c77b1bb6c8394c90541566319aabe86",
+      "hash": "sha256:694bcfbe5c2f9080d5e35968446ec8bfb77006494dcecb4959ede509f8f24945",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -685,19 +1024,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/western-concourse.png",
-      "hash": "sha256:1210e7eadaf4598483dff0ca0b9a33a0cca4500886bdb38762d2f825d8ba34a4",
+      "hash": "sha256:1e0b4cc99b5ff8e19b631a4d90bf04c8d9c6ec1296c4346d60890ca7db6d1b60",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -725,19 +1087,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/concourse-funnel.png",
-      "hash": "sha256:6e22f6969eeef081fe6b2c30f0c543a8be51b62bf2ca0bdc57e2eb6636d25c00",
+      "hash": "sha256:f96e492b15b9a023f2e6396e48019165d72056b3d4053131965276d14b9e80af",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -765,19 +1150,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/roof-assembly.png",
-      "hash": "sha256:b7470068df8eb9a6a3830308c31faa30a000830bae5281aadcd739489f0a8fc4",
+      "hash": "sha256:96706b4cfa3852d27131acd6ca9d9be36b726cb9f5dafc421df743b64809cbd6",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -805,19 +1213,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eastern-range.png",
-      "hash": "sha256:3f799ba5eb739791f36be7a52379c60e3fe6d3061fa82e904bd8cc8096142df4",
+      "hash": "sha256:78f79e94b96e46e5605e7c4af71a98c1e9dac47dc7af8a4418fd72e45816c829",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -845,19 +1276,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/shed-interior.png",
-      "hash": "sha256:e554afa33e7648925b383158fef270bbd0ab149008b22e373c696e3179e270ac",
+      "hash": "sha256:b7ed3155c685cd26ec6546bbabdf01681f84c94639c02472a067bca7bcc5e92e",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -885,19 +1339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northern-sheds.png",
-      "hash": "sha256:8cd0fca2e724d33ecd7203bf7bbb6da21a43fa446cafd00804653687dae16bf3",
+      "hash": "sha256:fa59f80c2364215ff82001488e91e7e2e623a1abb9d9a80d4b16c76ceba32d5e",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -925,19 +1402,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/far-station.png",
-      "hash": "sha256:31e868ec34da5ad3068252f738045c9de7425bcaafb05df8fcfeb9ca6a673703",
+      "hash": "sha256:13d9433be601a198b2ce580a694c442eb189528ede7408fc4327d838552d6da0",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -965,19 +1465,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kings-cross-skyline.png",
-      "hash": "sha256:afdc569d7ba6db34bfb99dfd60cde865670781763e91ad96e1b2808630d00f16",
+      "hash": "sha256:6b07eff1cd8ee53d6cdd6b0c03cfbe0fc5499c712f020ff8e495dabcb5014239",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1005,19 +1528,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kings-cross-district.png",
-      "hash": "sha256:a7f38721eaf01695d85c81c94c17ef9d9596b0882dbb144563bb0d5e696484b9",
+      "hash": "sha256:a8a066280405fad850fb59be2faf277bdec143a5570707f27bea894631f6ae5b",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1045,19 +1591,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kings-cross-street.png",
-      "hash": "sha256:1cdd552a89b1b26742060604ddcff473bd94fd10ac9b5d7ad8acbbe45b45594b",
+      "hash": "sha256:87a1f7b3adf2ed8a3850d165014b8276e46bb79aee69d0767f3fb230e3791ff1",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:959e07313cdd14025006bdb4974300b7db4c95347c8bc27f5a159695acd4ac85",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72827,
+        "triangles": 70256,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1085,19 +1654,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-kings-cross-closeup.png",
-      "hash": "sha256:120245a4f6e52cffca71835b78c70dd13eb43a3012237944b88a58beaf9c4874",
+      "hash": "sha256:b9aa089359c9ee0a084c49f08be1ea28efe78af077447ceccf6e854a9e9aeecf",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1125,19 +1717,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2cad881df698cdbe6dd27ddafadd32234d52ac9c6aa75cd9748e2ce9b7bb0f05",
+      "hash": "sha256:c0e08c709c87a11ca589e387e0451b77a49cdc5290106209d3dc368c2d67beef",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:1b1a85f0ea457a5b3d9d93236669dc61c348f6df5d8c2abbc0f71b370e5edb18",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57714,
+        "triangles": 55349,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1165,19 +1780,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:66ac18c0bca55ebcbdc3df8d76b9c42998fb8048e99942c9f9662462b818d1b4",
+      "hash": "sha256:f3748bb0f65178fe7194c7b67a6d4636d2c6d97feec9dbc9d545c3c789dc9c50",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:a9ca9d24dc87ebb118bd9f70dc43d03f5b54fa5430d27dc08f58224418cf9f02",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 60978,
+        "triangles": 58407,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1205,19 +1843,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f57b294bd4e7c121758a32f654953cdec888525c6a8404e10d8a4e64fe090ce5",
+      "hash": "sha256:3a461354b31abe3ea21226a3e74f0b011b1d5d489a26386fc0c0a0575cc1c302",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:959e07313cdd14025006bdb4974300b7db4c95347c8bc27f5a159695acd4ac85",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 72827,
+        "triangles": 70256,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1245,19 +1906,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e39648d5163892b6200ffcdf03a532f6646a450cbf2efa853d1c2a40f1662e2c",
+      "hash": "sha256:8f825dedbe1a8ab7dceac560f998e0c5ceefd212520170b789913d2f5b22300c",
       "state": {
+        "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
+        "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+        "lodHash": "sha256:057bf0f0011137ed271ef5901e1af7f4dc2eb1cb8e676348647a7b13db32a843",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 120992,
+        "triangles": 118421,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/london_kings_cross_railway_station/terrain-cutout.terrain.json",
@@ -1285,7 +1969,27 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 4.5,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -1.405,
+          17.9853,
+          2.9557
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 36,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 8,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

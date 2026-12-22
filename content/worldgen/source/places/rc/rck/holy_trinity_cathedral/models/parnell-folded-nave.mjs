@@ -14,6 +14,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.95 },
@@ -176,7 +177,8 @@ function greatWindow(out, detail) {
 
 function wingHeight([x, z]) {
   if (z > -46.55) return 3.96;
-  if (z > -70.7) return x < -0.8 ? 20.62 : 12.96;
+  // Only the tall transept rises to 20.62; the link between it and the nave leans on the lower wall.
+  if (z > -70.7) return x < -0.8 && z < -57 ? 20.62 : 12.96;
   return 17.2;
 }
 
@@ -189,9 +191,8 @@ function eastWestWalls(out, detail) {
     if (l < 0.021) continue;
     const rail = Math.max(a[1], b[1]) > -46.57,
       p = f.P;
-    let A = wingHeight(a),
+    const A = wingHeight(a),
       B = wingHeight(b);
-    if (rail && Math.min(a[1], b[1]) > -46.81) A = B = 3.96;
     const stained = rail && Math.abs(f.normal[0]) > 0.85 && l > 4.3;
     face(out, 'base', f, 0, l, site.foundationBottom, floor, 0, ash);
     quad4(
@@ -346,8 +347,8 @@ function build(out, detail) {
   chapel(local, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
 export const buildMaster = buildCloseup;

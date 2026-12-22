@@ -14,4 +14,4 @@ The terrain is the original rotated Tasmanian elevation field, including the riv
 
 The modeled scope covers the above-grade architecture and waterfront approach. Underground interiors, held art, exterior installations, winery, lodges and other detached estate structures are outside scope.
 
-Build: `node content/worldgen/source/places/r2/r22/museum_of_old_and_new_art/models/generate-museum-of-old-and-new-art.mjs`. Add `--check` to verify exact regeneration. 3770 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r2/r22/museum_of_old_and_new_art/models/generate-museum-of-old-and-new-art.mjs`. Add `--check` to verify exact regeneration. 3808 triangles; 7 materials; no embedded photographs.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, normalize } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const dir = new URL(
@@ -649,10 +650,13 @@ function build(o, _frame, d = 3) {
   baradari(o, d);
   court(o, d);
 }
-export const daulatabadSkyline = (o, f) => build(o, f, 0),
-  daulatabadDistrict = (o, f) => build(o, f, 1),
-  daulatabadStreet = (o, f) => build(o, f, 2),
-  daulatabadCloseup = (o, f) => build(o, f, 3);
+export const daulatabadSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -9,
+    maxTriangles: 1000,
+  }),
+  daulatabadDistrict = outward((o, f) => build(o, f, 1), { grade: -9, maxTriangles: 4000 }),
+  daulatabadStreet = outward((o, f) => build(o, f, 2), { grade: -9, maxTriangles: 16000 }),
+  daulatabadCloseup = outward((o, f) => build(o, f, 3), { grade: -9, maxTriangles: 64000 });
 const by = H(p.pavilion.center),
   cy = H(p.palace.center),
   my = H([0, 0]),
@@ -667,7 +671,7 @@ export const daulatabadFortModel = {
   title: 'Daulatabad Fort',
   category: 'fortress',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -9 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [380, 260, 540],

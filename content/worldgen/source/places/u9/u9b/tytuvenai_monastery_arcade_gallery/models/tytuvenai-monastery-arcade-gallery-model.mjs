@@ -17,7 +17,9 @@ import {
   halfway,
   plinth,
 } from '../../../../../../../../packages/worldgen/scripts/tytuvenai-ensemble-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
+const SHARP_CORNER = 0.45;
 const c = palette({
   plaster: 'e5ddca',
   band: 'ece2cb',
@@ -56,6 +58,21 @@ function pier(out, w, low, high, bottom, top, width, color) {
   }
 }
 
+/** A wall's face from `top` down into the ground, which falls up to a meter along the court. */
+function footed(out, slot, w, low, high, top, floor, grade, depth, color) {
+  const foot = (u) => {
+    const [x, , z] = w.p(u, 0);
+    return Math.min(floor - 0.26, grade([x, z]) - 0.5);
+  };
+  face(
+    out,
+    slot,
+    [w.p(low, foot(low), depth), w.p(high, foot(high), depth), w.p(high, top, depth), w.p(low, top, depth)],
+    w.normal,
+    color,
+  );
+}
+
 function bays(out, lod, w, count, floor, eave) {
   const step = w.length / count,
     spring = floor + 1.87,
@@ -68,7 +85,8 @@ function bays(out, lod, w, count, floor, eave) {
     const first = mid - width / 2;
     const end = mid + width / 2;
     if (lod > 0) pier(out, w, u0(i), first, floor, eave, 0.48, c.plaster);
-    else panel(out, 'plaster', w, u0(i), first, floor, eave, 0, c.plaster);
+    // Far off, one flat face stands for the two half piers between neighboring arches.
+    else if (i === 0) panel(out, 'plaster', w, 0, first, floor, eave, 0, c.plaster);
     const q = (j) => {
       const t = (j * Math.PI) / offsets;
       return [mid - (Math.cos(t) * width) / 2, spring + Math.sin(t) * rise];
@@ -97,7 +115,10 @@ function bays(out, lod, w, count, floor, eave) {
       }
     }
     if (lod > 0) pier(out, w, end, u0(i + 1), floor, eave, 0.48, c.plaster);
-    else panel(out, 'plaster', w, end, u0(i + 1), floor, eave, 0, c.plaster);
+    else {
+      const next = i + 1 < count ? u0(i + 1) + (step - width) / 2 : w.length;
+      panel(out, 'plaster', w, end, next, floor, eave, 0, c.plaster);
+    }
   }
   if (lod > 0) panel(out, 'plaster', w, 0, w.length, eave - 0.28, eave, 0.075, c.band);
 }
@@ -141,7 +162,7 @@ function westGate(out, lod, w, floor, eave) {
   crossAt(out, w.p(u, top - 0.05, 0.17), 0.76, 0.53, c.iron);
 }
 
-function run(out, lod, run, floor, eave, rise) {
+function run(out, lod, run, floor, eave, rise, grade) {
   const { inner, outer } = run;
   const [a, b] = inner,
     [c0, d] = outer;
@@ -163,17 +184,6 @@ function run(out, lod, run, floor, eave, rise) {
     [0, 1, 0],
     c.roof,
   );
-  for (const triplet of [
-    [a, c0, m],
-    [d, b, n],
-  ])
-    face(
-      out,
-      'brick',
-      [at(triplet[0], eave), at(triplet[1], eave), at(triplet[2], eave + rise)],
-      w.normal,
-      c.brick,
-    );
   const lo = floor - 0.26;
   const western = run.name === 'west';
   const gate = outside.length * 0.49;
@@ -188,13 +198,85 @@ function run(out, lod, run, floor, eave, rise) {
     p: (u, y, d = 0) => outside.p(u, y, -d),
   };
   for (const [left, right] of ranges) {
-    panel(out, 'brick', outside, left, right, lo, eave, 0, c.brick);
-    panel(out, 'plaster', inside, left, right, lo, eave, 0.24, c.plaster);
+    footed(out, 'brick', outside, left, right, eave, floor, grade, 0, c.brick);
+    // Stop the inner face short of the sharp corner the south-east walls meet in.
+    const end = run.name === 'east' && right === outside.length ? right - SHARP_CORNER : right;
+    panel(out, 'plaster', inside, left, end, lo, eave, 0.24, c.plaster);
   }
   if (western) westGate(out, lod, outside, floor, eave);
   if (lod > 0) panel(out, 'plaster', outside, 0, outside.length, eave - 0.24, eave, 0.08, c.band);
   bays(out, lod, w, run.bays, floor, eave);
+  footed(out, 'stone', w, 0, w.length, floor, floor, grade, 0, c.stone);
   cap(out, 'stone', [a, b, d, c0], floor + 0.012, c.stone);
+}
+
+/**
+ * The gallery turns each corner of the court: a short bay with its own arch cuts the corner off, as
+ * the inner outline is mapped, and the tiled roof runs round it from one wing's ridge to the next.
+ * `walled` corners have no chapel outside them, so the brick wall goes round too.
+ */
+function corner(out, lod, { inner, outer, walled }, floor, eave, rise, grade) {
+  const [a, b] = inner,
+    [c0, d] = outer;
+  const turn = Math.hypot(c0[0] - d[0], c0[1] - d[1]) > 0.01;
+  const ridges = [halfway([a, c0]), halfway([b, d])].map((p) => at(p, eave + rise));
+  for (const triangle of [
+    [at(a, eave), at(b, eave), ridges[1]],
+    [at(a, eave), ridges[1], ridges[0]],
+    [at(c0, eave), ridges[0], ridges[1]],
+    ...(turn ? [[at(c0, eave), ridges[1], at(d, eave)]] : []),
+  ])
+    face(out, 'tile', triangle, [0, 1, 0], c.roof);
+  const w = innerWall(inner, turn ? outer : [c0, c0]);
+  bays(out, lod, w, 1, floor, eave);
+  footed(out, 'stone', w, 0, w.length, floor, floor, grade, 0, c.stone);
+  cap(out, 'stone', turn ? [a, b, d, c0] : [a, b, c0], floor + 0.012, c.stone);
+  if (!walled) return;
+  const outside = innerWall(outer, inner);
+  const inside = {
+    normal: outside.normal.map((value) => -value),
+    p: (u, y, depth = 0) => outside.p(u, y, -depth),
+  };
+  footed(out, 'brick', outside, 0, outside.length, eave, floor, grade, 0, c.brick);
+  panel(out, 'plaster', inside, SHARP_CORNER, outside.length, floor - 0.26, eave, 0.24, c.plaster);
+  if (lod > 0) panel(out, 'plaster', outside, 0, outside.length, eave - 0.24, eave, 0.08, c.band);
+}
+
+/**
+ * The plan's wings and chapels with their corners brought together. The south wing's outer wall is
+ * mapped 3 m north of the chapel at its west end, and two chapels stand on the wings' own corners.
+ */
+function ensemble({ runs, chapelettes }) {
+  const [west, north, east, south] = ['west', 'north', 'east', 'south'].map((name) =>
+    runs.find((r) => r.name === name),
+  );
+  const southWest = [-29.874, 33.38];
+  const wings = {
+    west: { ...west, outer: [west.outer[0], southWest] },
+    north,
+    east,
+    south: { ...south, outer: [southWest, south.outer[1]] },
+  };
+  const join = (p, i, q, j, walled = false) => ({
+    inner: [p.inner[i], q.inner[j]],
+    outer: [p.outer[i], q.outer[j]],
+    walled,
+  });
+  const [northEast, northWest, third] = chapelettes;
+  return {
+    runs: Object.values(wings),
+    corners: [
+      join(wings.west, 0, north, 0),
+      join(north, 1, east, 0),
+      join(east, 1, wings.south, 1, true),
+      join(wings.south, 0, wings.west, 1),
+    ],
+    chapelettes: [
+      [...northEast.slice(0, 4), north.outer[1], east.outer[0]],
+      [north.outer[0], ...northWest.slice(1, 5), west.outer[0]],
+      third,
+    ],
+  };
 }
 
 function cornerChapel(out, lod, outline, floor, eave, grade) {
@@ -211,9 +293,12 @@ function cornerChapel(out, lod, outline, floor, eave, grade) {
   crossAt(out, at(center, eave + 2.66), 0.6, 0.42, c.iron);
 }
 
-function draw(out, lod, { runs, chapelettes, floor, wallHeight, roofRise }, grade) {
+function draw(out, lod, dimensions, grade) {
+  const { floor, wallHeight, roofRise } = dimensions;
+  const { runs, corners, chapelettes } = ensemble(dimensions);
   const eave = floor + wallHeight;
-  for (const r of runs) run(out, lod, r, floor, eave, roofRise);
+  for (const r of runs) run(out, lod, r, floor, eave, roofRise, grade);
+  for (const turn of corners) corner(out, lod, turn, floor, eave, roofRise, grade);
   for (const outline of chapelettes) cornerChapel(out, lod, outline, floor, eave, grade);
 }
 
@@ -234,6 +319,6 @@ const asset = churchModel(
       { name: 'west-portal-and-corner-chapel', position: [-55, 8, 32], lookAt: [-27, 2.8, 11] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = asset;

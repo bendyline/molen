@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   laterite: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.98 },
@@ -256,8 +257,8 @@ function renderRuin(out, level) {
   standingTower(out, level);
 }
 
-export const buildSkyline = (out) => renderRuin(out, 0);
-export const buildDistrict = (out) => renderRuin(out, 1);
-export const buildStreet = (out) => renderRuin(out, 2);
-export const buildCloseup = (out) => renderRuin(out, 3);
+export const buildSkyline = layered((out) => renderRuin(out, 0));
+export const buildDistrict = layered((out) => renderRuin(out, 1));
+export const buildStreet = layered((out) => renderRuin(out, 2));
+export const buildCloseup = layered((out) => renderRuin(out, 3));
 export const buildMaster = buildCloseup;

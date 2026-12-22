@@ -12,6 +12,7 @@ import {
   cityWallBuilders,
   surfaces,
 } from '../../../../../structure-catalog/derbent-city-wall-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url)));
 
@@ -80,8 +81,8 @@ function build(output, level, detail) {
   wall[level](output);
   ruins(withFootprintCaps(output), detail);
 }
-export const buildSkyline = (out) => build(out, 'buildSkyline', 0);
-export const buildDistrict = (out) => build(out, 'buildDistrict', 1);
-export const buildStreet = (out) => build(out, 'buildStreet', 2);
-export const buildCloseup = (out) => build(out, 'buildCloseup', 3);
+export const buildSkyline = outward((out) => build(out, 'buildSkyline', 0), { grade: -207 });
+export const buildDistrict = outward((out) => build(out, 'buildDistrict', 1), { grade: -207 });
+export const buildStreet = outward((out) => build(out, 'buildStreet', 2), { grade: -207 });
+export const buildCloseup = outward((out) => build(out, 'buildCloseup', 3), { grade: -207 });
 export const buildMaster = buildCloseup;

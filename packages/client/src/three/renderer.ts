@@ -48,7 +48,7 @@ import {
 } from './haze';
 import { injectLampField, LampField } from './lamp-field';
 import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
-import { injectLodFade, type LodMaskFactory, prepareLodMask } from './lod-fade';
+import { injectLodFade, type LodMaskFactory, lodFadeOriginal, prepareLodMask } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
 import {
   createNightUniforms,
@@ -288,10 +288,11 @@ export interface RendererOptions {
   releaseContextOnDispose?: boolean;
   /**
    * WebGL only: free the arrays of attributes their builders marked upload-only
-   * (`markUploadOnly`) once this renderer has uploaded them. Default false, which keeps every
-   * array as three does. For a page short of memory (the Earth view's low-memory profile): the
-   * data stays on the GPU, but after a lost graphics context is restored those meshes must be
-   * built again, since nothing is left to upload. See upload-release.ts.
+   * (`markUploadOnly`) once this renderer has uploaded them, and note where it uploaded those
+   * marked recoverable, so that they can be freed and read back. Default false, which keeps every
+   * array as three does. The Earth view turns it on: the data stays on the GPU, but after a lost
+   * graphics context is restored those meshes must be built again, since nothing is left to
+   * upload. See upload-release.ts.
    */
   releaseUploadedGeometry?: boolean;
   /**
@@ -1901,7 +1902,11 @@ export class Renderer {
         () => {
           const release = this.releaseUploads && this.backend === 'webgl';
           // Three reports each upload; only what it reports is freed afterwards.
-          if (release) for (const attribute of batch.attributes) armUploadRelease(attribute);
+          // A recoverable attribute also notes where its data went, to be read back from.
+          if (release) {
+            const gl = (this.three as THREE.WebGLRenderer).getContext() as WebGL2RenderingContext;
+            for (const attribute of batch.attributes) armUploadRelease(attribute, gl);
+          }
           this.prepareWebGlGeometries(batch.meshes);
           if (release)
             for (const attribute of batch.attributes)
@@ -1943,8 +1948,10 @@ export class Renderer {
       builds = new Map();
       this.warmedVariants.set(mesh, builds);
     }
-    // Prepared with the mesh itself, which is published only once that is done.
-    builds.set(mesh.material as THREE.Material, null);
+    // Prepared with the mesh itself, which is published only once that is done. Under its own
+    // material: a mesh prepared again mid-fade draws a twin, and the map kept that twin for the
+    // mesh's life, with whatever fade came to use it next and every mesh that fade drew.
+    builds.set(lodFadeOriginal(mesh) as THREE.Material, null);
     mesh.userData.materialReady ??= (material: THREE.Material): boolean =>
       this.variantReady(mesh, material);
   }

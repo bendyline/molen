@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -522,10 +523,10 @@ function build(o, _f, d = 3) {
   }
   gate(o, d);
 }
-export const alexanderIPalaceSkyline = (o, f) => build(o, f, 0),
-  alexanderIPalaceDistrict = (o, f) => build(o, f, 1),
-  alexanderIPalaceStreet = (o, f) => build(o, f, 2),
-  alexanderIPalaceCloseup = (o, f) => build(o, f, 3);
+export const alexanderIPalaceSkyline = outward((o, f) => build(o, f, 0)),
+  alexanderIPalaceDistrict = outward((o, f) => build(o, f, 1)),
+  alexanderIPalaceStreet = outward((o, f) => build(o, f, 2)),
+  alexanderIPalaceCloseup = outward((o, f) => build(o, f, 3));
 export const alexanderIPalaceModel = {
   id: 'alexander_i_palace',
   key: 'alexander_i_palace',
@@ -534,7 +535,7 @@ export const alexanderIPalaceModel = {
   title: 'Alexander I Palace',
   category: 'palace-castle-fort',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [44, 27, 61],

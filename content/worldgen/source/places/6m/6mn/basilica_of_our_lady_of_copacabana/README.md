@@ -26,4 +26,4 @@ Primary green/yellowtiles inform roofpalette; stripe/checkerlayout, exposedbrick
 
 Heavyboundarywalls/irongate/fourcornerbrickchambers intrinsic to shrine forecourt, not solidreligiousestate geometry. No broadcourt floor/sitepad; sourceDEMhistoricgrade approximate and may conceal some lowerarchitecture.
 
-Build: `node content/worldgen/source/places/6m/6mn/basilica_of_our_lady_of_copacabana/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 39201 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6m/6mn/basilica_of_our_lady_of_copacabana/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 40513 triangles; 6 materials; no embedded photographs.

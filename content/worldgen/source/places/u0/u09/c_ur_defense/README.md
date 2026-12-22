@@ -24,6 +24,5 @@ Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs c_u
 
 - Facade blinds use a deterministic distribution informed by current photographs; their moment-to-moment open/closed positions are not fixed architectural facts. Small roof equipment and the atrium roof trusses are reconstructed at exterior viewing scale.
 - Glazing is original tinted PBR geometry; reusable painted-metal and concrete surfaces supply structural texture without per-model images. Interior offices are not part of this exterior asset.
-- Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

@@ -17,7 +17,7 @@ Deterministic specific Santa Cruz stone church facade, actual mapped nave and mo
 
 ## Model and axes
 
-11,827 triangles; 35,481 vertices; 7 material groups; 1,423,572 bytes. Native bounds: -19.492, -1.936, -66.404 to 71.567, 32.159, 12.980. Source hash: `sha256:720d2b24252d60f142d46afdf9ebd1a3bf2cb9fdc4c5346aac3ff3dd0f145709`.
+11,879 triangles; 35,637 vertices; 7 material groups; 1,429,812 bytes. Native bounds: -19.492, -1.936, -66.404 to 71.567, 32.159, 12.980. Source hash: `sha256:bc759874c1b6019fc0011da5e2272e2643852038010462f58fbb2a8352285a57`.
 
 {"x":"east","y":"up","z":"south"}
 

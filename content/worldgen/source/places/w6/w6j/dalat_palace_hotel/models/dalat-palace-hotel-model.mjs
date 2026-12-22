@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -536,10 +537,10 @@ export function buildDalat(o, _frame = null, lod = 3) {
       awning(o, x - 2.3, x + 2.3, -9, 3.2, lod, 3.8);
     }
 }
-export const dalatSkyline = (o) => buildDalat(o, null, 0),
-  dalatDistrict = (o) => buildDalat(o, null, 1),
-  dalatStreet = (o) => buildDalat(o, null, 2),
-  dalatCloseup = (o) => buildDalat(o, null, 3);
+export const dalatSkyline = outward((o) => buildDalat(o, null, 0), { grade: -3 }),
+  dalatDistrict = outward((o) => buildDalat(o, null, 1), { grade: -3 }),
+  dalatStreet = outward((o) => buildDalat(o, null, 2), { grade: -3 }),
+  dalatCloseup = outward((o) => buildDalat(o, null, 3), { grade: -3 });
 export const dalatModel = {
   id: 'dalat_palace_hotel',
   key: 'dalat_palace_hotel',
@@ -552,7 +553,7 @@ export const dalatModel = {
   brief:
     'Whole original mapped main building with native16control plan/signed bearing: cream stepped Art Deco front/crown, dark green shuttered physical windowrecesses, lower hipped-roof endwings, original rear projections, long bracketed cornices/central balcony, real open baluster parapets, glazed ground veranda/curved dark canopies and immediate stone entrance flight. Detached modern hotel/conference blocks/property grounds and interiors excluded; hidden elevations/sections/census bounded.',
   surfaces,
-  build: buildDalat,
+  build: outward(buildDalat, { grade: -3 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

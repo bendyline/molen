@@ -15,7 +15,7 @@ Four existing cached256-square ashlar,continuous limestone,standing-seam metal a
 
 ## Model and axes
 
-36,586 triangles; 109,758 vertices; 6 material groups; 4,393,992 bytes. Native bounds: -64.819, -3.610, -34.700 to 65.621, 135.350, 34.800. Source hash: `sha256:47a4d67b48194265514d5184966dcbd20f1240435b68716116012c197df946fd`.
+39,498 triangles; 118,494 vertices; 6 material groups; 4,743,432 bytes. Native bounds: -64.819, -3.610, -34.700 to 65.621, 135.350, 34.800. Source hash: `sha256:ba318bd1190d9d756226339adebb0f43dcacacfa7c6d449f460141bbe2314253`.
 
 {"x":"south-southeast toward choir and lower chapel crown","y":"up","z":"west-southwest toward low entry canopy"}
 

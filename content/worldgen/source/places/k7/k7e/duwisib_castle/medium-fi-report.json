@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.duwisib_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.duwisib_castle",
-    "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8"
+    "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f"
   },
-  "sourceHash": "sha256:fd917e868b44bcca4e1980f9bd7b93b7e52618148f3cfa99ea68890b78ad9756",
-  "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a8ca9fda286db0d833b70c44964efdba07b46d24324f0d67792738eeb72b3217",
+  "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
-      "bytes": 69168,
-      "gzipBytes": 16896,
-      "triangles": 865,
-      "cpuBytes": 61964,
-      "gpuBytes": 61964,
+      "hash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
+      "bytes": 79692,
+      "gzipBytes": 19963,
+      "triangles": 999,
+      "cpuBytes": 72488,
+      "gpuBytes": 72488,
       "errorMeters": 0.52,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
-      "bytes": 224060,
-      "gzipBytes": 46093,
-      "triangles": 2947,
-      "cpuBytes": 216800,
-      "gpuBytes": 216800,
+      "hash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
+      "bytes": 254140,
+      "gzipBytes": 52789,
+      "triangles": 3394,
+      "cpuBytes": 246876,
+      "gpuBytes": 246876,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:320b3e92aa086c75179d55067d2cbbb4775cf7142fc2a4039823d85e3226835b",
-      "bytes": 634336,
-      "gzipBytes": 136655,
-      "triangles": 8325,
-      "cpuBytes": 627068,
-      "gpuBytes": 627068,
+      "hash": "sha256:2b5ba09d2d200686eea5525a30a828383d577e5fda35e57850462c20e42ae3b4",
+      "bytes": 784384,
+      "gzipBytes": 176793,
+      "triangles": 10310,
+      "cpuBytes": 777108,
+      "gpuBytes": 777108,
       "errorMeters": 0.08,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
-      "bytes": 892524,
-      "gzipBytes": 188053,
-      "triangles": 11635,
-      "cpuBytes": 885248,
-      "gpuBytes": 885248,
+      "hash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
+      "bytes": 1154868,
+      "gzipBytes": 254655,
+      "triangles": 15126,
+      "cpuBytes": 1147572,
+      "gpuBytes": 1147572,
       "errorMeters": 0.024,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9f4ae5d47768eda4ce884e40f4b299d9d3f89dd220400845c76ae667b74b2013",
+      "hash": "sha256:9ec7808e811d58b36a1af59e87d503a5133fe84e53f80563dfa972deba67e3d6",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -141,22 +148,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9316d7956a9712d6fb892eb3d0b311edc906b8a16b463c6ec08c9f0ae9959290",
+      "hash": "sha256:c445e039f3597d4f0ca5aeb70406f47b3cda3f51fd095c2fa92877f261a40108",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -190,22 +197,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:88992aee99b21a0e076388599b8dc2f7c4078b2a7699cf72093f425ba790f0a4",
+      "hash": "sha256:e2a24c4170a0b4e8060b530ab3881a0066e4793e69405bf629a1e52744159f3e",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -239,22 +246,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:caf2326cd9a15e2fed2857842ed5bd78b331578b042e5f776a469840eae3d29b",
+      "hash": "sha256:0e04e7e2eea88c5c20a14f7a1eae69abbe62a8ae0b73f1331715e634a0c0fb07",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -288,22 +295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0a1ce36ee4576f18e9dc878d24f2758e81eb940b3dd07a7b376c68e0fc20185b",
+      "hash": "sha256:1b664ddcab65d65d6471b926a9f2a53d0d9f0dcb7ba87b78361625585b75432c",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -337,22 +344,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9a7ef388ce95e822632c0fe697892a53dfdd2604216cf1f7f54d044611b26ba0",
+      "hash": "sha256:97aab583f7c5988ac88528615acb62f93fcb30425b3850163770da99a12e3272",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -386,22 +393,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:361f52b1f873a422f8512600e25bbfbe8f7544b05ebe1842ab7007aded62cec8",
+      "hash": "sha256:2b0a30d658bc89a996cff10aa7dfeec1eed2ad31a0e8036ce71a278ec3a93878",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -435,22 +442,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9403b9920f9a6f11675d15887341fb5107b0dbd8344268b2140e3497842bac19",
+      "hash": "sha256:3c390f414608aa91f2ff222bb036c3f0404384cf533c4f0ad572619feca9c07b",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -484,22 +491,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b03ee4f7665017cbab2cd4d435eb94045cffa5ce5f75e52ef66c4077a04111bc",
+      "hash": "sha256:279ae02b774529f576fcee7d618f2420f5f4bf068270b79ad569bb1b64b365fc",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -533,22 +540,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4028b22070234bdd1831fa9b2a6edd9cd5a84d1fcfb665ee8d71f990adec57fa",
+      "hash": "sha256:5d8c977f2d884896e7c1feca689eaae8d226840651784c4390d3667acb2888c7",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -582,22 +589,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:95df44c49047715579ac305390f4829be6d1e1d959fd953a5bb5215ea7755398",
+      "hash": "sha256:b778fa89252f8befa2937652efabe3c0c6f0cf6b6979488dc918d0f7e79e339b",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -631,22 +638,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:45bc087ca0cb1fd8f08166ac34a91ebde1263fde2a2d96ad54b6ed5bef5eb8a8",
+      "hash": "sha256:a03be1d0730de46eaba8a1b9c0b80ac50bebf6e1fa22986c6ca099eb6a9eea22",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -680,22 +687,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7cf65857e05c6e136cc183a78b6d22598db90b3bc9659f54ad93d2bb1603ad79",
+      "hash": "sha256:497f5697ab3fc1c18dfea7d8f163faaf45639cc9f842506297d6c94a402c082c",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 45867,
+        "triangles": 46001,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -729,22 +736,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-oriel-gate.png",
-      "hash": "sha256:5a397cf63d5ac0c93baf6708114f3185cf37a83f129a2330cde61f9fc123883b",
+      "hash": "sha256:16b7eb27e43f960e2000c83f4c6bfa61e78dc696f812afd52c1a50de12db725f",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -778,22 +785,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-sandstone-corners.png",
-      "hash": "sha256:3cb96f6727ab08cbe829d495bc69de323e5c690f64b6440cb160e9d080bb2d82",
+      "hash": "sha256:8d7ed46aadb4b164e22d95cbbc101bf9f026dd34a2f512a800bcb9361cb6059b",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court.png",
-      "hash": "sha256:a86eb4425c2d5862da5078f9091708a7e392c9b34b248b6da5c595aaa9fbe0f4",
+      "hash": "sha256:43989681d894f5654afd3c4de5edcd0dcc64c7fe52c0ec85f20f5039f78e04f7",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -876,22 +883,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-parapet.png",
-      "hash": "sha256:932768c4e0098fc1556656e8de3375a607783df5426815f69855be3ca1ce39c8",
+      "hash": "sha256:c2b5ebd2e85384a1542ee351b1fc907a77d523199ee1e97b83e436a7409f0677",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -925,22 +932,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/duwisib-skyline.png",
-      "hash": "sha256:f2792149f596a139862a16e3bcaf2c262caff94c45a88a5b9cf74e9e3645f753",
+      "hash": "sha256:c91557fc98d61a7522fbe255f4387775abce4ef752e6a81e5de708d05726008b",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -974,22 +981,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/duwisib-district.png",
-      "hash": "sha256:8c7f8b552eb68abe00022913de413bc7370a807505575c3a03529edf2766e20b",
+      "hash": "sha256:7a95cd84112b3f676a1cca64b4b3224ab2283727434547be9e19733269d802a8",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1023,22 +1030,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/duwisib-street.png",
-      "hash": "sha256:19c1226f7dcfd7d695df9c4f8d4fe65f12b12c1c1a910c97c20e768e7b6c562f",
+      "hash": "sha256:9f5b18367596e5f09ff776b9660147e226e017b1f7997c524663821bc6853533",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:320b3e92aa086c75179d55067d2cbbb4775cf7142fc2a4039823d85e3226835b",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:2b5ba09d2d200686eea5525a30a828383d577e5fda35e57850462c20e42ae3b4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 59567,
+        "triangles": 61552,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1072,22 +1079,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/duwisib-closeup.png",
-      "hash": "sha256:8a03fabfd9fb491638f323b6a59365f771fac8b6f7244cce5c1c7c83854ff873",
+      "hash": "sha256:343be3e097d4a2b895c2f1673a93f8eefb8a9d6fb2f2e3ccac1666d57356656f",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1121,22 +1128,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f8e4ff66533e0132b39b49ea6a538ae2d2ed393c2a3409e4797542e802b636a4",
+      "hash": "sha256:e7cba9397b4ffeb3b431d487bbddb343efdafba072925e7da3ae5cb13f5a1a3c",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:6fad80a3c3198c6de6eeb8036539271f0d74e55e0e020f2cf79d1b18ea4a6e2c",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:8933888e826721fb701efcbb1e5c047fcaf457bf52a96372719a71f9290a2255",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52107,
+        "triangles": 52241,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1170,22 +1177,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9a7ef388ce95e822632c0fe697892a53dfdd2604216cf1f7f54d044611b26ba0",
+      "hash": "sha256:97aab583f7c5988ac88528615acb62f93fcb30425b3850163770da99a12e3272",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:be77156d07ea24c3d590634148f4a9c4e4122bec96409f2f24d9fd0697f82f82",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:6e39772d0c121a6075126eb75ceb3382862ff0f647fa4cc0e58b80bd9e3983a1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54189,
+        "triangles": 54636,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1219,22 +1226,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:17acd11eed880b2f74f22ad91c959d91aeb455740155f6d722a527f900b3387c",
+      "hash": "sha256:a67b94530e353b948680b2aa1194d211522d3435d498476ad11fc805c42c74dd",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:320b3e92aa086c75179d55067d2cbbb4775cf7142fc2a4039823d85e3226835b",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:2b5ba09d2d200686eea5525a30a828383d577e5fda35e57850462c20e42ae3b4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 59567,
+        "triangles": 61552,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1268,22 +1275,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b6948e3312f997074bfa434316a2b613e3b58bdd5043aa66ed2120d2b2c3f1f8",
+      "hash": "sha256:12501b43951eced5d296e4fa31ce7b7924bce82157a2008d875d8c1e8d7db128",
       "state": {
         "assetId": "molen.worldgen.structure.duwisib_castle",
-        "runtimeHash": "sha256:f000fb95dae76a4adc9badc2958748a6523e30630d9b89e30a2cb8eab537f3e8",
-        "lodHash": "sha256:0c7cdf6a25ee6a5bd2bd834aba2f5824c650f29fceecc473b8394160f04716a4",
+        "runtimeHash": "sha256:94e91304960a74db999c384984785b70394aaf50bb5a02e4d8abd70115fdfc9f",
+        "lodHash": "sha256:9fcfc85a795f573a9fe96e5e3fb41b2f3575d2c96009d8f4d73995839343ba57",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 62877,
+        "triangles": 66368,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k7/k7e/duwisib_castle/terrain-review.terrain.json",
@@ -1317,7 +1324,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

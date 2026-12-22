@@ -9,6 +9,10 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['stone', 'wood', 'glass'];
 export const eggenbergControls = JSON.parse(
   readFileSync(new URL('../layout.json', import.meta.url)),
 );
@@ -181,7 +185,8 @@ function shell(o, c, ring, holes, central = false) {
           : undefined;
     wall(o, c, A, Z, H.floor, H.eave, 'wall', C.wall, gate);
   }
-  floor(o, c, [r, ...holes], H.floor);
+  // A little under the walks and bridge decks laid on it, which keep the mapped floor's height.
+  floor(o, c, [r, ...holes], H.floor - 0.03);
   for (const y of [...H.upperFloors, H.eave]) cap(o, c, [r, ...holes], y, 'wall', C.wall);
 }
 function hip(o, c, x0, z0, x1, z1, ridge, along = 'x') {
@@ -786,7 +791,7 @@ function bridge(o, c, line, front) {
       o,
       c,
       [p[0] - 1, Math.min(low, H.floor - 0.5), p[2] - 3],
-      [p[0] + 1, H.floor, p[2] + 3],
+      [p[0] + 1, H.floor - 0.06, p[2] + 3],
       'stone',
       C.stone,
     );
@@ -821,7 +826,7 @@ function bridge(o, c, line, front) {
     Q(o, c, apron, 'stone', C.paving);
   }
 }
-export function buildEggenbergLevel(o, level = 'master') {
+function drawLevel(o, level = 'master') {
   const c = configs[level];
   if (!c) throw Error(level);
   shell(o, c, a.outline, a.holes);
@@ -862,6 +867,7 @@ export function buildEggenbergLevel(o, level = 'master') {
       B(o, c, [x - 0.47, y + 2.8, z - 0.47], [x + 0.47, y + 3.15, z + 0.47], 'stone', C.pale);
     }
 }
+export const buildEggenbergLevel = layered(drawLevel, { over: LAYERS });
 export const buildEggenbergSkyline = (o) => buildEggenbergLevel(o, 'skyline');
 export const buildEggenbergDistrict = (o) => buildEggenbergLevel(o, 'district');
 export const buildEggenbergStreet = (o) => buildEggenbergLevel(o, 'street');

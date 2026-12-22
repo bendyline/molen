@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -727,9 +728,9 @@ function build(o, _frame, d = 3) {
     stairs(o, [-134, sign * 65], [-118, sign * 65], 6, 0.7, 4, d);
   }
 }
-export const angkorSkyline = (o, f) => build(o, f, 0);
-export const angkorDistrict = (o, f) => build(o, f, 1);
-export const angkorStreet = (o, f) => build(o, f, 2);
+export const angkorSkyline = outward((o, f) => build(o, f, 0), { grade: -2, maxTriangles: 1000 });
+export const angkorDistrict = outward((o, f) => build(o, f, 1), { grade: -2 });
+export const angkorStreet = outward((o, f) => build(o, f, 2), { grade: -2, maxTriangles: 16000 });
 export const angkorWatModel = {
   id: 'angkor_wat',
   key: 'angkor_wat',
@@ -738,7 +739,7 @@ export const angkorWatModel = {
   title: 'Angkor Wat',
   category: 'temple',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Complete ancient Angkor Wat architectural ensemble: native three concentric galleries/open courts, five articulated lotus-bud towers, curved corbelled stone roofs, real gallery openings/colonnade and turned balusters, layered plinths/steep steps, six libraries and cruciform galleries, full outer laterite enclosure/four gateways, monumental west gopura and ancient causeway/naga rails. Exact native master plans with photographically estimated sections/repeats and simplified far levels; no natural moat/forest/site slab or later separate monastery/stupa.',

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.guadalajara_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-    "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9"
+    "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762"
   },
-  "sourceHash": "sha256:e3047e7a2aff7e2c0f1901f23912b4aaba757b9751c4d58209fa17553e05f773",
-  "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:790a86205fdb31d54d0256a3a917113f60b76256c01dae0e819b642b5c2c23ff",
+  "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
-      "bytes": 54624,
-      "gzipBytes": 12952,
-      "triangles": 656,
-      "cpuBytes": 49660,
-      "gpuBytes": 49660,
+      "hash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
+      "bytes": 76632,
+      "gzipBytes": 17933,
+      "triangles": 957,
+      "cpuBytes": 71660,
+      "gpuBytes": 71660,
       "errorMeters": 1.55,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
-      "bytes": 92920,
-      "gzipBytes": 22828,
-      "triangles": 1379,
-      "cpuBytes": 87944,
-      "gpuBytes": 87944,
+      "hash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
+      "bytes": 116204,
+      "gzipBytes": 27942,
+      "triangles": 1700,
+      "cpuBytes": 111216,
+      "gpuBytes": 111216,
       "errorMeters": 0.92,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ff4674837ce11281e62cde2c1cffa88a7ce07cb0ce1d800bd03899390e7a21ec",
-      "bytes": 821316,
-      "gzipBytes": 194886,
-      "triangles": 10999,
-      "cpuBytes": 816308,
-      "gpuBytes": 816308,
+      "hash": "sha256:0343d9bd91f8350b05baf6cf957dc46f2fb005ad9b10287d1b20dbe42f76063f",
+      "bytes": 1045692,
+      "gzipBytes": 251197,
+      "triangles": 13923,
+      "cpuBytes": 1040672,
+      "gpuBytes": 1040672,
       "errorMeters": 0.24,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
-      "bytes": 879572,
-      "gzipBytes": 209620,
-      "triangles": 11755,
-      "cpuBytes": 874556,
-      "gpuBytes": 874556,
+      "hash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
+      "bytes": 1113096,
+      "gzipBytes": 268490,
+      "triangles": 14806,
+      "cpuBytes": 1108068,
+      "gpuBytes": 1108068,
       "errorMeters": 0.085,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a9b26b7a558fa434da393c41f7f441c4acf6b3fa485b3e048d18bad215410281",
+      "hash": "sha256:c55445c1482fe191ab5a3acd2b8377e0f40c96ef767358661b882e0f4c1ce960",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:85f0d714f7aca5547b3d7eaf02fa64771986f90285a5abdaa4a2e65de7f2e51b",
+      "hash": "sha256:8d379997def47c715451459010e59e981438937807c2a08f8cf8fe000aedde47",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b5a439b244061e4f8bb67538b8e315ddff6f473a28de57d2f724c3c9439d5a55",
+      "hash": "sha256:203f7446890c933dd460b8120311cba033217126d5a87aa20f91e927432a4fb3",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:cee355120acdc6bae5b1e8161b45fb1107a8d88077557977ef3517ace83c4d68",
+      "hash": "sha256:0c17225feeb99fb415a66fb851378bdbd36c5002c1483dec13f0a609f9efa53e",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0e70fe5e938c4f805d9a5cbb1d61d5c28ca9b9e9a41c18cb3d62c2e9ca0b37eb",
+      "hash": "sha256:516597e75da0d477ae16b8e2f80ac5214f40a26499aedcf176350c7c2c5a2b4e",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5f8c582de1a4a6c8365109f5f31cc95c60709caaa536b381e5f4a560f95d51d9",
+      "hash": "sha256:022f0a0c419fa61b3ccbb0ddaf8a968d0cb952033956dfc3723f0cb3e58959d0",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1d0ea39144485db4cf7569e51c1189cc8e40150a11adfc1c3f2ba499111df782",
+      "hash": "sha256:1724e44a3a323568852d0bc968992ab14b01444cbd3ade84f8969372b29476a0",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f4bebc0ddd3b4dacd2b526364706596f1d964d634f2e35b667e2109dc2fdaf29",
+      "hash": "sha256:4c14e724317849214bc0fe1d3240a56f162b6878886027937a770447503b3f10",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:65fce0a2396ec4c4ea4dc9b4d7f4472dc54461abd6fe55422be8b808552f4673",
+      "hash": "sha256:1a29fb76fd35f89b05b1ddbb64db00e9d421c40957cd5a0c48af6a3315a7b3ed",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:35209c1f42ea50184ce1fc314c59d7b9933a17f08db6ba401918e01188bf789b",
+      "hash": "sha256:94e18809101f50aa5c55f298ce8f88eaa528cf6cdf2c3aec9b53bb4c87e07d9d",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:17ba17d832185e7b79a24378ad7e908f9c51220b51902ac4eaf894ea35c70644",
+      "hash": "sha256:6fa88820f5f17575e26c37c404272f60db4cfd250d9cb464562281e8dc99f81d",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:487f16500797ad9dd24237fd689e9f062efc74e98cb94deeea17d94751f827dd",
+      "hash": "sha256:702e5ee75e9f3768d1cb0f1b79da4c62e3a76f48a7fa4c88221be865c14e9232",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6b09b6f14e74a74867c1621a1f223bacb338e3119ccece83910054925ffc1d86",
+      "hash": "sha256:beebb62e7ff223ffb9f12695e75290858dc3d99252e9764cc4352581a3d7a1f8",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33426,
+        "triangles": 33727,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-portals-pediment-and-spires.png",
-      "hash": "sha256:cdad54bb9d62c237a0a98adfd7f02759f0e9fc2d3d659418e48eef0b14bfddc1",
+      "hash": "sha256:7b9c18e4c345dd0de7a0c74b51ea30976e6b518c3f8f0d1ff39f1924418349c0",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-side-and-cathedral-roof.png",
-      "hash": "sha256:1d849e3d6490697c128779e0cf0426304659097cc07c0eec9124b4d4374962de",
+      "hash": "sha256:9b55e2badb2ca0b0ecbb5a0b01932f426151c37ecb84b2beca5d668bd41a13be",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-lantern-and-basilica.png",
-      "hash": "sha256:0307d03ef7588a16748fd30ff767c5ad7c94f63f4818ff835f92ab62ddaab272",
+      "hash": "sha256:f9837f960710f68d85e3ca73fb5c52faae7925ecc743fa25b0bfe224d08cb072",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guadalajara-cathedral-skyline.png",
-      "hash": "sha256:0b08cc4d72bd908ff8cb93f8d59df7c0934437a6b2abcee0beb9e6ef9a5c5e8a",
+      "hash": "sha256:a6e0d3eef5dcfa3985549dbeedde7bb0b63d28b66f5239a17d4be1704bae0590",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guadalajara-cathedral-district.png",
-      "hash": "sha256:a82731ad99b389548600feaf64d749ccb24c87fa4415a79f265197ac0407dc73",
+      "hash": "sha256:e2e5a650ea955178cd98c7e7f97fe059dceeb1dfbbacf80bd568f03e9f37c245",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guadalajara-cathedral-street.png",
-      "hash": "sha256:2cf62feed621c9bb7189198151e8461989a9db2b4209d4c2c8fc014dc89a2558",
+      "hash": "sha256:3d21db2aa177b03f748b6266922e1be0e88b5ae4ef2aae425ec9cd38abaf3180",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:ff4674837ce11281e62cde2c1cffa88a7ce07cb0ce1d800bd03899390e7a21ec",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:0343d9bd91f8350b05baf6cf957dc46f2fb005ad9b10287d1b20dbe42f76063f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50009,
+        "triangles": 52933,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/guadalajara-cathedral-closeup.png",
-      "hash": "sha256:f1e70569033ad77d673361e8880e1777fcf46c05b9f91c6e59e202e72b3210ba",
+      "hash": "sha256:55be86f53707f989f782ca6080d03c2aff28e7efbd987c2d7e3a56374a8a1a03",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:48cf0c2edce1efa4b5e5c9f158138d1a3720228c27b99b84814e04d88f6e9d8d",
+      "hash": "sha256:6ba33511812ffbf727164b47425e137f58be111cda5734dd5faaf79f8eefbdc9",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:a81770cd8e5a812312626235a4d0fd7faa1d880973a645fdae39e3a69d51d368",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:78bd0992e178f68ed5886072c31c6dce26edee439b530f202a60c8702e84465f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39666,
+        "triangles": 39967,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5f8c582de1a4a6c8365109f5f31cc95c60709caaa536b381e5f4a560f95d51d9",
+      "hash": "sha256:022f0a0c419fa61b3ccbb0ddaf8a968d0cb952033956dfc3723f0cb3e58959d0",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:3fedf8836eb146aa8b00b2fa150c0415b47a6211a838b942fecfda8d2984dec3",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:2d7875c2552183f65122b61e7cf3f4dceaac157fc51800a39f307b3e187dd288",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40389,
+        "triangles": 40710,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ca0fc59422462048c374c3a141f92f2c3581c160bb40670167fce572bce0467b",
+      "hash": "sha256:31d91fb005002d06fc233954d949beadb3c9e197826272c631d3675df933528f",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:ff4674837ce11281e62cde2c1cffa88a7ce07cb0ce1d800bd03899390e7a21ec",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:0343d9bd91f8350b05baf6cf957dc46f2fb005ad9b10287d1b20dbe42f76063f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50009,
+        "triangles": 52933,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c4300e2ae6ba885723b454181e729e0becba6196e53e08fc6419559bee245753",
+      "hash": "sha256:84585ffc6a245c38084766a3fed2be4f6180e642497d2912174a6502c2d4770c",
       "state": {
         "assetId": "molen.worldgen.structure.guadalajara_cathedral",
-        "runtimeHash": "sha256:adcc7fd3d36390918e94085d12981733a589dd9269ac9948a061e9d1540f69d9",
-        "lodHash": "sha256:85c54e780dfd68bb1814db90e4d60a68b969c64a0d1c418e9e6fd183b593d8df",
+        "runtimeHash": "sha256:eadf239c869d3c6c4b57f5b337938ba8e34791b8b45e1848042c868ca11aa762",
+        "lodHash": "sha256:02cbff77600334015722b4eaf206a17163c22626b12ce48010c9299f2644a0a9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 50765,
+        "triangles": 53816,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9e/9ew/guadalajara_cathedral/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -12,4 +12,4 @@ Fine window placement, roof hardware and cantilever details are estimated from t
 
 The street facade is represented as a standing exterior. Interiors, commercial signs and adjoining unrelated structures sit outside the scope.
 
-Build: `node content/worldgen/source/places/xn/xn7/tokyo_stock_exchange/models/generate-tokyo-stock-exchange.mjs`. Add `--check` to verify exact regeneration. 21548 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/tokyo_stock_exchange/models/generate-tokyo-stock-exchange.mjs`. Add `--check` to verify exact regeneration. 24384 triangles; 5 materials; no embedded photographs.

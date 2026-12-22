@@ -288,7 +288,8 @@ Three workflows read GLBs and one builds them:
 A source build rewrites the sidecar of every GLB it builds differently, but only the GLBs are
 published; the other jobs have the committed sidecars. So `build` fails when a build changed a
 committed sidecar, and uploads those changes as the `asset-sidecars` artifact (kept 14 days).
-Review and commit them:
+Review and commit them (a sidecar whose `recipeHash` alone moved is only noted: its GLBs are the same,
+and the next local build you commit refreshes it):
 
 ```sh
 gh run download <run id> -n asset-sidecars && git apply sidecars.patch

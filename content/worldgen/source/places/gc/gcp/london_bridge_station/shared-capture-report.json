@@ -1,15 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.london_bridge_station",
-  "inputHash": "sha256:4e215031efe0ac219fc1d791f6bc23d284764e784f5a06b8501659682324ec5b",
-  "sourceHash": "sha256:3eb68c8b58bd0dfde9fb776aa04316959e8dcc3dda6f696d3ddfeba8c7eaff30",
-  "runtimeHash": "sha256:c72d3d955ad88bac157474a9e9d2db1b8fbb12c63e5e6627fb9da3b11ddeb1ca",
+  "inputHash": "sha256:990d2de6bdd5efccc35de917f7be67ed14c849f9a330a831a17abe776b0b94ac",
+  "sourceHash": "sha256:e277c618a200bd89f01a164faa59befd184b18007e57a31d0aa2ff0297c95772",
+  "runtimeHash": "sha256:197f474146973133b196b9fbf875e58897dfafb41778da44b9d603a2d85bb1a0",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:de79e9a5d81f86f1b4af1d49234af88e419c400fb30c8e4c8d3235322c645843",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:055389f7c64fec855a797148399e390cf713eca9399bdc677978fcdff8e1756f",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick": {
@@ -44,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:a6d6ae01217efaa8161e4fbd4dc1879d5a34a358361e80bb715a354de438597e",
+      "hash": "sha256:ce2859f0903aa5a7078a689e8f23f45722fae7fc272d24fc161a76b268033404",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -60,7 +61,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -87,22 +88,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -111,14 +111,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -130,21 +122,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:7ca1a9dbb90c135f9979bb91b09e629abca339dd5b2bd7cadcedd803e884580a",
+      "hash": "sha256:8bca958c0fe949fe0ac1358e42f27733d9ff8b29ff8c441248e59e7930585943",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -160,7 +156,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -187,22 +183,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -211,14 +206,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -230,21 +217,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:f98ea7d061efa5a918d5ae5be9a9a8d2b667acdb693544ed02e5fb940bc3a411",
+      "hash": "sha256:678bca1ae576685ae33adc48982c4321ecfe70d6c74434155c59bd0892dea8ec",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -260,7 +251,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -287,22 +278,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -311,14 +301,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -330,21 +312,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:2ffb4ae7d0658c46692720975a0bbeee905b3565090f557e83554b0841e1e191",
+      "hash": "sha256:de837db88dc841969e92fe9d6e2eec8d8255e63bd7f19057553ebf511e03ecdb",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -360,7 +346,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -387,22 +373,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -411,14 +396,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -430,21 +407,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/modern-tooley-street-front.png",
-      "hash": "sha256:196f6106d27f239642140d1864b938e4ee3faa97aa1648da0d0ece73691b0bf4",
+      "hash": "sha256:5fad807bd856ad2ba60239725189712dde650960ca11941ed67ae44d64ec5db5",
       "camera": {
         "name": "modern-tooley-street-front",
         "position": [
@@ -470,7 +451,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -497,22 +478,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -521,14 +501,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -540,21 +512,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/western-headhouse-and-rail-approach.png",
-      "hash": "sha256:4af4a87b4b4a6f8e40ccfc80e820a7ea444b479928b08874dcd9b789048e3cb7",
+      "hash": "sha256:0a79c3d7255ae918803346e5259dcbce34125cd51f0c783dbd73d4ec71cd2266",
       "camera": {
         "name": "western-headhouse-and-rail-approach",
         "position": [
@@ -580,7 +556,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -607,22 +583,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -631,14 +606,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -650,21 +617,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/all-fanned-southeast-ribbons.png",
-      "hash": "sha256:d5362e18ac05c5802ac8525ad32b8411eac9c14027543c3d9716ec55370df4dc",
+      "hash": "sha256:16ca4e1ef008dfc31a41951ebe7a862e6ca1092f9574fbd46c998b4a6c847ec8",
       "camera": {
         "name": "all-fanned-southeast-ribbons",
         "position": [
@@ -690,7 +661,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -717,22 +688,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -741,14 +711,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -760,21 +722,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/native-bermondsey-passage.png",
-      "hash": "sha256:1a35a6c6106032c087e61c115a793e5738e16c045fbed88ac9852ba4a3182c89",
+      "hash": "sha256:873a7272fbc3571993a04ff1012cd3920bdc40f6ae34d0a359d80304c26a534e",
       "camera": {
         "name": "native-bermondsey-passage",
         "position": [
@@ -800,7 +766,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -827,22 +793,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -851,14 +816,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -870,21 +827,25 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:d042b26ca11e3812d46469f27932f67d145c4cdcbc4246894defaf52afe78426",
+      "hash": "sha256:a12178fb985673b34127d52a88c4c5ab4d0a751d6981736a6b3c6207eded70ca",
       "camera": {
         "name": "placement",
         "placement": true
@@ -900,7 +861,7 @@
         ],
         "heading": -0.831742234588,
         "meshes": 7,
-        "triangles": 263723,
+        "triangles": 264122,
         "bounds": {
           "min": [
             -186.66220611180844,
@@ -927,22 +888,21 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "8568c24b-a09a-445b-b7f4-f9d29b7bed48",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "17b130ce-851c-48e0-b460-3ec6a6b31427",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "71171d50-baf6-438b-bda8-adf24d0171f1",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3288b4c-91c6-4994-9f71-7ae6902ebebc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "fd1ee9cf-e55d-4a88-81ea-4839be73b462",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "1ef2b078-aeb4-47c3-a023-373b343fb0a0",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94938249-d1f5-481b-833d-ca14ad16b661"
+          "worldgen:matgraph:molen.worldgen.material.brick": "165f504c-9b8a-4572-aba6-8a71a9eeb78c",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "a41e37ec-f3fc-4816-9ed7-4dc5b25c7f28",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "8755b014-dc8a-4695-9951-bbbdf8c819b6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2fc819bc-078e-40c5-bc81-a6f1c08a0528",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "a26c11f4-3bcb-4a75-9eb8-fd128f26b63f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "7989a675-286f-4626-861c-37f66a58a06a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "a089cac6-f206-45a3-80b7-e2cc1935e991"
         },
         "loads": [
-          "molen.worldgen.structure.london_bridge_station",
-          "molen.worldgen.structure.the_shard"
+          "molen.worldgen.structure.london_bridge_station"
         ],
         "selectionBounds": [
-          -0.0890925620345837,
-          51.50128612909927,
-          -0.08012839996541629,
+          -0.08909243181309609,
+          51.501286291224254,
+          -0.0801285301869039,
           51.50686595208948
         ],
         "terrainSamples": [
@@ -951,14 +911,6 @@
             "coordinate": [
               -0.08492368115558022,
               51.50535694260302
-            ],
-            "height": 0
-          },
-          {
-            "placementId": "the.shard",
-            "coordinate": [
-              -0.08703312639873045,
-              51.50472916498444
             ],
             "height": 0
           }
@@ -970,16 +922,20 @@
         "groundCoversCutoutProbe": true,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
-        "renderedTriangles": 263914
+        "renderedTriangles": 264293
       }
     }
   ],

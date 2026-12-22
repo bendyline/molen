@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.buckingham_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.buckingham_palace",
-    "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022"
+    "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729"
   },
-  "sourceHash": "sha256:d067827970a8b5fd9fd03968b8f8b78cd3004326166d5074bfb35dd368710e0e",
-  "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-  "fixtureHash": "sha256:dfc8344766522965b2ffc519d70b36f118775d0b3113ca62ecf08bc69163caff",
+  "sourceHash": "sha256:000fa1b910270ca84353a6893818b7fe568d65856b444417bb120ea513e43959",
+  "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
-      "bytes": 72124,
-      "gzipBytes": 19581,
-      "triangles": 993,
-      "cpuBytes": 70724,
-      "gpuBytes": 70724,
+      "hash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
+      "bytes": 80116,
+      "gzipBytes": 19812,
+      "triangles": 1000,
+      "cpuBytes": 72964,
+      "gpuBytes": 72964,
       "errorMeters": 3,
-      "drawCalls": 1
+      "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
-      "bytes": 302620,
-      "gzipBytes": 75835,
-      "triangles": 3993,
-      "cpuBytes": 295400,
-      "gpuBytes": 295400,
+      "hash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
+      "bytes": 304680,
+      "gzipBytes": 77639,
+      "triangles": 4000,
+      "cpuBytes": 297460,
+      "gpuBytes": 297460,
       "errorMeters": 1.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f914247af559f6dbbf3db5cbb7a50d0f8945a8b185500c8b9cbba05673b4b7e3",
-      "bytes": 1178132,
-      "gzipBytes": 267856,
-      "triangles": 15844,
-      "cpuBytes": 1170856,
-      "gpuBytes": 1170856,
+      "hash": "sha256:eb0ff56391a36ffcb41341e36a7dec9eef7ca8d14b30917dd7c087e9ae79d92a",
+      "bytes": 1192068,
+      "gzipBytes": 272685,
+      "triangles": 16000,
+      "cpuBytes": 1184788,
+      "gpuBytes": 1184788,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
-      "bytes": 7640628,
-      "gzipBytes": 1533753,
-      "triangles": 63641,
-      "cpuBytes": 7636920,
-      "gpuBytes": 7636920,
+      "hash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
+      "bytes": 7683588,
+      "gzipBytes": 1540668,
+      "triangles": 63999,
+      "cpuBytes": 7679880,
+      "gpuBytes": 7679880,
       "errorMeters": 0,
       "drawCalls": 7
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:36355ca236236decc5f71ae4de735466940d9e12e235a79d9ccd144f6f449977",
+      "hash": "sha256:84f4a6138c22bc15d393b6b8ac3c5d444ea5cea3975a11cc39a6161dec42f932",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -132,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:99886b94264d19ae26ad9fea91856872ef280e51a1f3891a370522b9173d2770",
+      "hash": "sha256:41731a19db63adf9c3daf4875a70f038ccf1286761088324061108a3085b08e3",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -175,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1be6840986a42c838a1aad11e601bad3c54086a16c394ec515d862ec78881376",
+      "hash": "sha256:bc5272f14f30fc495dbb960729a620cab443f8ab40885d9be02d62e0efc6e361",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -218,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7e32c811e8bdc8653d0482468a2b0781cc732fa33823565b701bf7a729c7c439",
+      "hash": "sha256:62a3ecb286c8b46cd10544ebbc0142e2cab7dc8789d8bc5f7dd355e549ce013f",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -261,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:702d1d255b1c9b62b63ba3fadc71f6494c1327b26509176ac7f92daa95926a98",
+      "hash": "sha256:96c0186f6fd4e3dbfe44bfb526815b8dd2d1103acfd50cb39018476af1be4161",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 83963,
+        "triangles": 83970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -304,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5cf9b657c66c2113ca0ddc0858cf4ed9efe54c852e5ca02df8c8e340f4e78e30",
+      "hash": "sha256:51a0f27fe9aa29b16dbd246ca41870164d38934f81e642789aa1c3019b1cf504",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 83963,
+        "triangles": 83970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -347,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3f8b33855cca53733af2e7b52a5817847c3ef7d0788aa515638b042fd93c9d49",
+      "hash": "sha256:acb9b3cb5c448b0e0fcaa950eee74f1889fd249045e7df6173c330b60db8f539",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 83963,
+        "triangles": 83970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -390,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c433bd910d9c9147ff927a764451c4fc66f1ac808b4455a3d75beec4545e5025",
+      "hash": "sha256:7d6459d954d71991d5463b19193edde67712916d16216f74f9875a8606e96cf3",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 83963,
+        "triangles": 83970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -433,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:26d14c2f4c09c7a757b478311bfebb16514fb13d2e205ad4747250cc11942a75",
+      "hash": "sha256:1d749eb27a0d5a67bcd74338ab81e4f8a29363a6b8c0c072405937b30b6f987d",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 80963,
+        "drawCalls": 12,
+        "triangles": 80970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -476,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7827f3d0676a7ebd5f49e530adb7d9fdafe4d643aa5cacfc650527eb96fc9b61",
+      "hash": "sha256:dc3e7c82c348022712a256d6b8eb0920133d7021f006f0182f84a2904914afbf",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 80963,
+        "drawCalls": 12,
+        "triangles": 80970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -519,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9e333554e56fa5303f1229b8cc30c5bc36d980f894dfe54b925b459a8d08145f",
+      "hash": "sha256:5b797b1c2e5e797a2a502b2ba1cd75d69b6f54d5ec2afc7b72669c45b658e553",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 80963,
+        "drawCalls": 12,
+        "triangles": 80970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -562,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fa1aa376873f76ee515bfc18ad0a24fbfea7ee46988aaa5c1be7bf06878aeeb9",
+      "hash": "sha256:d50e28509353605f4f98447dec101066baf65b547419c9bf88fb50eda3f66c50",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 80963,
+        "drawCalls": 12,
+        "triangles": 80970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -605,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:63dc70e7830871ed4b897d7e0553d75c1b99ab39b36222447425c7f2e35be534",
+      "hash": "sha256:afe64311d1e9651d19cd93f6f83aad140d13e92f7c1a44e11d5534c508633a01",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 74723,
+        "drawCalls": 8,
+        "triangles": 74730,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -648,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:a760010e56f6dd9c4468352e1f90eb7e9fd3fba2d6f2b570a6633c742addcc3e",
+      "hash": "sha256:cbc8ae35a72f851d60056a7ce54f1c16865c207996ede9fe46884d9e72e598ff",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -691,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/balcony-detail.png",
-      "hash": "sha256:18c034b7ee117ae2c3e0f4e1458e17faa620559975254addc159f00a686e010e",
+      "hash": "sha256:8b0b5830f601e772ae42934da4c0cc972756d14ca5a5330b99e69dab64e08302",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -734,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-pavilion.png",
-      "hash": "sha256:19191183e3667c462cea8ab354998cdb6fa4eafb9e69d32e731ef293d359f7f8",
+      "hash": "sha256:394e0712b0ba3a2310598ae2347368cfd7695e2bbbbf6cc32c4d0a6fbcbd1fba",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -777,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/quadrangle.png",
-      "hash": "sha256:f1998c8053826d8b4c3d133c801a7d101d15655c66f6419bc85cbc89ff6849cc",
+      "hash": "sha256:dd7a3c7d4a8c894f4651ed0a1a544feeaea2e08ab7bf4d5af7f79c3fa9cb491e",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -820,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/court-portico.png",
-      "hash": "sha256:a69dd1db75e88f57e8f988d8fd34d9a3a81de1886aa194ec53c1f7505c1f5466",
+      "hash": "sha256:6f2cd81b48c322888faa69ddfb633e95934f4d4bd604a7b28a4841fe81244f66",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -863,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-bow.png",
-      "hash": "sha256:aae542262984a4556787357f54be5aa63232bb858adf03ace29a45e6994501f4",
+      "hash": "sha256:9356651be2ca17ae6ab4c1f58e676bd03b61a1ae20650c150d665ab6cd082976",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -906,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-terrace.png",
-      "hash": "sha256:3cfefb954fd8578ce46bff356149d51fa0dbfc99181f8b35a812385d57209aa2",
+      "hash": "sha256:dce3dadea4adf09556c716e9f597ee75ee5d93be14861dbeca40725aba59f854",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -949,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ambassadors-court.png",
-      "hash": "sha256:862acf2f78fe9f57ac19789daa7234f42f32a506c5aabe79bc21c4a34680dafd",
+      "hash": "sha256:dd0c15d0160a2fb95e03e591122538d289d17130b181ab7c59ab512430077728",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -992,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:371d53e24630b682a59f5181965ed4780c3bfa935729fcccb6b1d01a63a8ded3",
+      "hash": "sha256:cbb4df04b239710321c65d6edf1dceb8432d55e1cafb9f20ed322e306d27018e",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:50878a3015780999ae879da78abd626959bb4011404d260119d088a03cde8d56",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:f9d8b85c046d85a35487867ad9e48a3f419511583f8d05fe42ac4958e4607b25",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 80963,
+        "drawCalls": 12,
+        "triangles": 80970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -1035,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5cf9b657c66c2113ca0ddc0858cf4ed9efe54c852e5ca02df8c8e340f4e78e30",
+      "hash": "sha256:51a0f27fe9aa29b16dbd246ca41870164d38934f81e642789aa1c3019b1cf504",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:a6b82a5a1cd40ceb9dbf8e35908d1c59b0236e16a7786cfb2fc2a44a730c09f1",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:b39b3189b0767af2d2ed253028fd886d71b01cba473f09563519fd0d8d2fe352",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 83963,
+        "triangles": 83970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -1078,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6ecc9ca0108e7cf34f96ff3a733bbe8ddf20bc46826d1051e0a23810eae05a3e",
+      "hash": "sha256:651b4cb94fa02a05af5748940ea136f437da9ba02c009225e3778f39e7cf255a",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:f914247af559f6dbbf3db5cbb7a50d0f8945a8b185500c8b9cbba05673b4b7e3",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:eb0ff56391a36ffcb41341e36a7dec9eef7ca8d14b30917dd7c087e9ae79d92a",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 95814,
+        "triangles": 95970,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -1121,23 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d8192e28b0450c5934b7c41fc435b83ea6895445036ac8ab1f9dd65d24ef353f",
+      "hash": "sha256:e00ed4c6bed8209ae2bedb2c28a4fd1e13ff7ad9cb5e0f62f00147b465c4ca67",
       "state": {
         "assetId": "molen.worldgen.structure.buckingham_palace",
-        "runtimeHash": "sha256:7f1c61d8887a54e905853bcba1bcc853ecac4dc6dd99af494a576499b05e0022",
-        "lodHash": "sha256:3dc9bfafd944af0d64aad59adb315e189168c87e1b0c930f6ff73f84598b68ea",
+        "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+        "lodHash": "sha256:944a0a6c32aae7f460633eb9667518b526e625334497528c04fd1aa661795f96",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 143611,
+        "triangles": 143969,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/buckingham_palace/terrain-review.terrain.json",
@@ -1164,17 +1365,18 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -15.4821,
+          15.14,
+          -8.9561
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "referenceOnlyRebind": {
-    "originalInputHash": "sha256:0f304c9c7773fb741f8fb16006560bb8c5da47400468d60b7170e25f905ec34a",
-    "newReviewInputHash": "sha256:1a55106652bbfc90fc5fee13c537b7c139bad3fcd9d8dca3ec7e7a00f2582dfb",
-    "sourceRuntimeUnchanged": true,
-    "renderedImagesUnchanged": true,
-    "newCapture": false
-  }
+  "errors": []
 }

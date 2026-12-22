@@ -3,6 +3,7 @@ import { normalFor } from '../../../../../../../../packages/worldgen/scripts/aut
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   white: { graph: 'concrete_plain', slot: 'wall', roughness: 0.76, metallic: 0 },
@@ -207,6 +208,6 @@ function ivoire(out, tier) {
   wing(out, site.westWing, tier, true);
   wing(out, site.eastWing, tier, false);
 }
-export const buildMaster = (out) => ivoire(out, 'master');
-export const buildDistrict = (out) => ivoire(out, 'district');
-export const buildSkyline = (out) => ivoire(out, 'skyline');
+export const buildMaster = outward((out) => ivoire(out, 'master'), { grade: -7 });
+export const buildDistrict = outward((out) => ivoire(out, 'district'), { grade: -7, maxTriangles: 4000 });
+export const buildSkyline = outward((out) => ivoire(out, 'skyline'), { grade: -7, maxTriangles: 1000 });

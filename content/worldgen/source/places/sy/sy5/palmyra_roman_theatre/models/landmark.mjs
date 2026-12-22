@@ -8,6 +8,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 const ashlar = 'ashlar',
@@ -367,7 +368,8 @@ function architecture(out, level) {
 }
 
 function podium(out, level) {
-  block(out, ashlar, -22.85, -2.38, -18.87, 45.6, deckY + 2.38, 22.93, c.wall);
+  // Up to the paving, not through it: both tops at one height would flicker.
+  block(out, ashlar, -22.85, -2.38, -18.87, 45.6, deckY - 0.075 + 2.38, 22.93, c.wall);
   block(out, paving, -22.85, deckY - 0.075, -18.87, 45.6, 0.075, 22.93, c.orchestra);
   for (const sign of [-1, 1]) {
     const x = sign < 0 ? -22.5 : 4.4;
@@ -453,8 +455,8 @@ function build(out, level) {
   rubble(out, level);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

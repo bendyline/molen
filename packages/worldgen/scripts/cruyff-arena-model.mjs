@@ -2,7 +2,7 @@
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { cruyffPlan } from './cruyff-plan.mjs';
 import { transformed } from './lighthouse-models.mjs';
-import { letterAt, lettering } from './stadium-lettering.mjs';
+import { lettering } from './stadium-lettering.mjs';
 import { chair, curve, face, soccerPitch } from './stadium-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
 
@@ -33,7 +33,7 @@ function tri(out, slot, ps, col, n) {
     col,
   );
 }
-function rounded(a, hx, hz, r, y = 0) {
+export function rounded(a, hx, hz, r, y = 0) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
   let t = Math.min(hx / (dx || 1e-9), hz / (dz || 1e-9));
@@ -56,13 +56,13 @@ function rail(out, ps, col = white) {
   for (let i = 0; i < ps.length; i += 2)
     tube(out, 'metal', ps[i], [ps[i][0], ps[i][1] + 1.08, ps[i][2]], 0.027, col, 8);
 }
-function archY(x) {
+export function archY(x) {
   return 52 + 25.6 * (1 - (x / 88.5) ** 2);
 }
-function outer(a, y = 0) {
+export function outer(a, y = 0) {
   return rounded(a, 95, 117, 67, y);
 }
-function roofPoint(a, t) {
+export function roofPoint(a, t) {
   const p = rounded(a, 35.5, 53.5, 0),
     q = outer(a),
     v = mix(p, q, t);
@@ -250,7 +250,7 @@ function roof(out) {
     }
 }
 
-function seat(a, t, row) {
+export function seat(a, t, row) {
   return rounded(
     a,
     t ? 62 + row * 0.79 : 39 + row * 0.8,
@@ -258,6 +258,98 @@ function seat(a, t, row) {
     t ? 29 + row * 0.9 : 12,
     t ? 31 + row * 0.53 : 11.2 + row * 0.4,
   );
+}
+const strokes = {
+  A: [
+    [
+      [0, 0],
+      [0.5, 1],
+      [1, 0],
+    ],
+    [
+      [0.23, 0.45],
+      [0.77, 0.45],
+    ],
+  ],
+  J: [
+    [
+      [1, 1],
+      [1, 0.2],
+      [0.8, 0],
+      [0.2, 0],
+      [0, 0.2],
+      [0, 0.35],
+    ],
+  ],
+  O: [
+    [
+      [0.2, 0],
+      [0, 0.2],
+      [0, 0.8],
+      [0.2, 1],
+      [0.8, 1],
+      [1, 0.8],
+      [1, 0.2],
+      [0.8, 0],
+      [0.2, 0],
+    ],
+  ],
+  U: [
+    [
+      [0, 1],
+      [0, 0.2],
+      [0.2, 0],
+      [0.8, 0],
+      [1, 0.2],
+      [1, 1],
+    ],
+  ],
+  X: [
+    [
+      [0, 0],
+      [1, 1],
+    ],
+    [
+      [0, 1],
+      [1, 0],
+    ],
+  ],
+};
+/**
+ * AJAX in white chairs on the lower east stand, read from the field: each stroke as two points, with
+ * z along the stand and the row (9 to 26 of its 27).
+ */
+export const ajaxStrokes = [...'AJAX'].flatMap((letter, i) =>
+  strokes[letter].flatMap((line) => {
+    const points = line.map(([x, y]) => [38 - (i + 0.125 + x * 0.75) * 19, 9 + y * 17]);
+    return points.slice(1).map((point, j) => [points[j], point]);
+  }),
+);
+const ajaxChair = (z, row) =>
+  ajaxStrokes.some(([a, b]) => {
+    // A row is 0.89 m up the slope.
+    const d = [b[0] - a[0], (b[1] - a[1]) * 0.89],
+      p = [z - a[0], (row - a[1]) * 0.89],
+      t = Math.max(0, Math.min(1, (p[0] * d[0] + p[1] * d[1]) / (d[0] ** 2 + d[1] ** 2)));
+    return Math.hypot(p[0] - t * d[0], p[1] - t * d[1]) < 1.35;
+  });
+/** The stadium's name over the entrance; the shared lettering has no J, O or U, so they are drawn here. */
+export function arenaName(out) {
+  const text = 'JOHAN CRUIJFF ARENA',
+    width = 67,
+    height = 1.8,
+    stroke = 0.24;
+  lettering(out, text, { width, height, y: 0, z: 0, color: white, stroke });
+  for (const [i, letter] of [...text].entries())
+    for (const line of 'JOU'.includes(letter) ? strokes[letter] : [])
+      for (let j = 1; j < line.length; j++) {
+        const [a, b] = [line[j - 1], line[j]].map(([x, y]) => [
+          ((i - text.length / 2 + x * 0.75) * width) / text.length,
+          y * height,
+          0,
+        ]);
+        beam(out, 'metal', a, b, stroke, stroke, white);
+      }
 }
 function bowl(out) {
   soccerPitch(transformed(out, 0, [0, 10.5, 0]));
@@ -282,14 +374,7 @@ function bowl(out) {
           const v = mix(p, q, (j + 0.5) / n),
             f = ((((Math.atan2(v[0], v[2]) / TAU) * 40) % 1) + 1) % 1;
           if (f < 0.047 || f > 0.953) continue;
-          let color = red;
-          if (
-            !t &&
-            v[0] < -45 &&
-            Math.abs(v[2]) < 38 &&
-            letterAt('AJAX', (v[2] + 38) / 76, (26 - row) / 27, 0.16)
-          )
-            color = white;
+          const color = !t && v[0] < -45 && ajaxChair(v[2], row + 0.5) ? white : red;
           chair(out, Math.atan2(-(q[2] - p[2]), q[0] - p[0]), v, color);
         }
       }
@@ -646,7 +731,7 @@ function cornerCore(out, sx, sz) {
     }
 }
 
-function eastSurface(z, y, bulge = 0) {
+export function eastSurface(z, y, bulge = 0) {
   const r = Math.abs(z) > 50 ? Math.sqrt(Math.max(0, 67 ** 2 - (Math.abs(z) - 50) ** 2)) + 28 : 95;
   return [-r - 3.8 * Math.sin((Math.PI * (y - 29)) / 23) - bulge, y, z];
 }
@@ -802,14 +887,7 @@ function westEntrance(out) {
     for (let j = 0; j < 5; j++)
       box(out, 'glass', [112.02, 0.3, z - 5 + j * 2], [112.05, 3.2, z - 3.3 + j * 2], glass);
   const o = transformed(out, Math.PI / 2, [112.2, 27.4, 0]);
-  lettering(o, 'JOHAN CRUIJFF ARENA', {
-    width: 67,
-    height: 1.8,
-    y: 0,
-    z: 0,
-    color: white,
-    stroke: 0.14,
-  });
+  arenaName(o);
 }
 export function buildCruyff(out) {
   bowl(out);

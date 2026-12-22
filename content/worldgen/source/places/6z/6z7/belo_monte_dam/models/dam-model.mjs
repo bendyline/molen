@@ -4,6 +4,8 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -1220,7 +1222,7 @@ export function buildDamLevel(o, level = 'master') {
   for (const pipe of controls.pipes) penstock(o, c, pipe);
   powerhouse(o, c);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = layered(outward((o) => buildDamLevel(o, 'skyline'), { ground: ['gravel'], grade: -40 }));
+export const buildDamDistrict = layered(outward((o) => buildDamLevel(o, 'district'), { ground: ['gravel'], grade: -40 }));
+export const buildDamStreet = layered(outward((o) => buildDamLevel(o, 'street'), { ground: ['gravel'], grade: -40 }));
+export const buildDamCloseup = layered(outward((o) => buildDamLevel(o, 'closeup'), { ground: ['gravel'], grade: -40 }));

@@ -1,4 +1,5 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const controls = {
   anchor: [73.645213113, 33.128735667],
   heading: 0,
@@ -853,7 +854,7 @@ export function buildDamLevel(o, level = 'master') {
   mainSpillway(o, c);
   powerhouse(o, c);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = layered((o) => buildDamLevel(o, 'skyline'));
+export const buildDamDistrict = layered((o) => buildDamLevel(o, 'district'));
+export const buildDamStreet = layered((o) => buildDamLevel(o, 'street'));
+export const buildDamCloseup = layered((o) => buildDamLevel(o, 'closeup'));

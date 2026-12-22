@@ -1,8 +1,9 @@
 import { buildHalicComponent } from '../../halic_bridge/models/bridge-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const id = 'halic_bridge_northwest_deck';
 export const buildBridgeLevel = (out, level) => buildHalicComponent(out, level, id);
-export const buildBridgeSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildBridgeDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildBridgeStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildBridgeCloseup = (out) => buildBridgeLevel(out, 'closeup');
+export const buildBridgeSkyline = outward((out) => buildBridgeLevel(out, 'skyline'));
+export const buildBridgeDistrict = outward((out) => buildBridgeLevel(out, 'district'));
+export const buildBridgeStreet = outward((out) => buildBridgeLevel(out, 'street'));
+export const buildBridgeCloseup = outward((out) => buildBridgeLevel(out, 'closeup'));

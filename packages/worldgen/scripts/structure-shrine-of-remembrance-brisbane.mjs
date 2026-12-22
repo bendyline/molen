@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/r7/r7h/shrine_of_remembrance_brisbane/',
@@ -808,10 +810,19 @@ export function brisbaneShrineTriangleStats(d) {
     ),
   );
 }
-export const brisbaneShrineSkyline = (o, f) => build(o, f, 0),
-  brisbaneShrineDistrict = (o, f) => build(o, f, 1),
-  brisbaneShrineStreet = (o, f) => build(o, f, 2),
-  brisbaneShrineCloseup = (o, f) => build(o, f, 3);
+export const brisbaneShrineSkyline = layered(
+    outward((o, f) => build(o, f, 0), {
+      grade: -6,
+      maxTriangles: 1000,
+    }),
+  ),
+  brisbaneShrineDistrict = layered(
+    outward((o, f) => build(o, f, 1), { grade: -6, maxTriangles: 4000 }),
+  ),
+  brisbaneShrineStreet = layered(
+    outward((o, f) => build(o, f, 2), { grade: -6, maxTriangles: 16000 }),
+  ),
+  brisbaneShrineCloseup = layered(outward((o, f) => build(o, f, 3), { grade: -6 }));
 export const brisbaneShrineModel = {
   id: 'shrine_of_remembrance_brisbane',
   key: 'shrine_of_remembrance_brisbane',
@@ -820,7 +831,7 @@ export const brisbaneShrineModel = {
   title: 'Shrine of Remembrance, Brisbane',
   category: 'religious',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(outward(build, { grade: -6 })),
   surfaces,
   brief: p.authoringDirection,
   camera: [-43, 24, 46],

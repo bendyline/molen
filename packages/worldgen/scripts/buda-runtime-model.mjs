@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -879,8 +880,12 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildBudaReviewedMaster = (o) => buildBudaRuntime(translated(o), 'closeup');
-export const buildBudaReviewedCloseup = (o) => buildBudaRuntime(translated(o), 'closeup');
-export const buildBudaReviewedStreet = (o) => buildBudaRuntime(translated(o), 'street');
-export const buildBudaReviewedDistrict = (o) => buildBudaRuntime(translated(o), 'district');
-export const buildBudaReviewedSkyline = (o) => buildBudaRuntime(translated(o, true), 'skyline');
+export const buildBudaReviewedMaster = layered((o) => buildBudaRuntime(translated(o), 'closeup'));
+export const buildBudaReviewedCloseup = layered((o) => buildBudaRuntime(translated(o), 'closeup'));
+export const buildBudaReviewedStreet = layered((o) => buildBudaRuntime(translated(o), 'street'));
+export const buildBudaReviewedDistrict = layered((o) =>
+  buildBudaRuntime(translated(o), 'district'),
+);
+export const buildBudaReviewedSkyline = layered((o) =>
+  buildBudaRuntime(translated(o, true), 'skyline'),
+);

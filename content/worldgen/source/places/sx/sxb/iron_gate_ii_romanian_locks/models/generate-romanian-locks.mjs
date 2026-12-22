@@ -13,6 +13,7 @@ import {
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { buildRomanianLocks, surfaces } from './romanian-lock-model.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const { files } = JSON.parse(await readFile(new URL('../source.json', import.meta.url)));
 const [model] = files.models;
@@ -22,7 +23,7 @@ const old = await readFile(destination).catch((error) => {
 });
 const author = createArchitecturalSurfaceAuthoring(surfaces);
 const builder = new MeshBufferBuilder();
-buildRomanianLocks(author.wrap(builder), 'master');
+layered(buildRomanianLocks)(author.wrap(builder), 'master');
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, model.assetId);
 const bytes = Buffer.from(

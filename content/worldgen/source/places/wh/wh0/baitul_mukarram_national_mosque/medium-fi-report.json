@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
-  "sourceHash": "sha256:0f8cab5833ef32df64bb4ddc740c4475324bab3043c2f35af5a8f4cd29414dd3",
-  "runtimeHash": "sha256:b4c06fd853f3c69abff5aeae97ee8d45fd4e7351e33f5282afe5ae0ab69cb42b",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+    "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5"
+  },
+  "sourceHash": "sha256:83173018bcf81e900141aab0e5c89c0b0adb2d6d3ac3b9e1859fb074fa3d03ae",
+  "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
-  "neighborTriangles": 5990,
+  "neighborTriangles": 5960,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d5269fadd41aaf394f62d5d17d484fd9a0eea9333c142f6e960b15de0ede3b5f",
+      "hash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
       "bytes": 74476,
-      "gzipBytes": 11428,
+      "gzipBytes": 11480,
       "triangles": 768,
       "cpuBytes": 73044,
       "gpuBytes": 73044,
@@ -40,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e029a7c610e9f72e42bc69a54f255712ab1532e2f412f1622ee421ef2b98c6d4",
+      "hash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
       "bytes": 189716,
-      "gzipBytes": 42705,
+      "gzipBytes": 42955,
       "triangles": 2462,
       "cpuBytes": 181240,
       "gpuBytes": 181240,
@@ -52,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8eb7a325c3571f47a07b07b8bb1994ea3b85248950887f6185c1d9d8e1fad391",
-      "bytes": 359140,
-      "gzipBytes": 78349,
-      "triangles": 4758,
-      "cpuBytes": 350608,
-      "gpuBytes": 350608,
+      "hash": "sha256:e99c66858f500b34a65706324be63fb51888e6340d7005e574bda785e088e497",
+      "bytes": 364560,
+      "gzipBytes": 79383,
+      "triangles": 4822,
+      "cpuBytes": 356032,
+      "gpuBytes": 356032,
       "errorMeters": 0.14,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e4c551fe77357b0b446d1eafdc61237d671ef98b80f5fcac8f92c298f07551bf",
-      "bytes": 578988,
-      "gzipBytes": 138032,
-      "triangles": 8296,
-      "cpuBytes": 570448,
-      "gpuBytes": 570448,
+      "hash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
+      "bytes": 584412,
+      "gzipBytes": 139062,
+      "triangles": 8360,
+      "cpuBytes": 575872,
+      "gpuBytes": 575872,
       "errorMeters": 0.07,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:139244c525bc9addfe3e90083d148fd3919d44bd2cf2adf4a85f29a58f49c942",
+      "hash": "sha256:4d9bdc7cc80a06599266937af81ab4482af8781bca405b87f6ec8df11396ca9f",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -114,9 +131,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -125,20 +143,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c8edc6178b5cbed53d65f9263b1936c8a59c716cf48711fddf8b3d63a5b3bd8a",
+      "hash": "sha256:32cb30b72cf5d52dbfa3fd75fb5cbb437af8e21f19ba1d65334b1f567f5e55a9",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -155,9 +195,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -166,20 +207,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cd48f40c7be875e9941158a51aca097c3f554e98c9e6c0ce70640bb58141347f",
+      "hash": "sha256:725354eaab52583c1f58146ef8cc4d1e9710fcdb9dd10802d689082dffa38b51",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -196,9 +259,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -207,20 +271,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:38ae19a6c92210832c3a78c79e80a216c46c5349986a80f2ce007c8c6eef6b11",
+      "hash": "sha256:ffb44fcdf13f8a214cea65c34445152859458fcf522ea3369922773aae7e091d",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -237,9 +323,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -248,20 +335,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:70ba4d1302c41cc81bdf174daef7608bce70d797b2a1aba1a0985a02da554623",
+      "hash": "sha256:9591cd8d9de0c463a1af0577dea5488e8169f8f8cb1e0e864c7c6166a95f6f88",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -278,9 +387,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -289,20 +399,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b9f45943c340672233f3316236dfe5bcdcadb1d9df5e80561c3b24c677c639e4",
+      "hash": "sha256:358d7c4fa28840528350f9e2430c161e05904087584999eb30fcd6c39419b328",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -319,9 +451,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -330,20 +463,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:60fdbdad8f3c453b2d4b507261b296f8e6c57915e26ea7d529cacebb82c03cf6",
+      "hash": "sha256:bf499735ecd0e2c90b4366da7e2089e03f6011fe3a01d90b2d2b09333171ff25",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -360,9 +515,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -371,20 +527,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:312748a5c7ba1d6ab0f98fb745ccf5be2223fe49b99541c74c1ea7b3c4765106",
+      "hash": "sha256:414f4aa4df19df65387f0b8af5d2cab129af8448e47ecc03c12ea861fae7beee",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -401,9 +579,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -412,20 +591,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:714aeae681eb411674d65330821483a8d4dc7817e414247784f8332e519c1baf",
+      "hash": "sha256:1156ed8669d86e68deb1db55c784c37cd3fa6d0580c243292d1d24901bf4d87f",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -442,9 +643,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -453,20 +655,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0fc82173072013f9a50df66fcb047d1fe8791cbc8a2313092504689f68d56dbf",
+      "hash": "sha256:f1eb80a8ddfacbfb510a681950b1e5ce472cdf3f9c9c7ce741bad6ecb3ada781",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -483,9 +707,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -494,20 +719,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:51783082fe5e503cae8d4e8d3077184be99dc00a4f4b1915501a037d03877403",
+      "hash": "sha256:af16d7832b7e691b426f7412a104f2b51810447d90d0783407e66eb61ac2ce17",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -524,9 +771,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -535,20 +783,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c5f6e522370007a47192281aefb6d9061f01971519ed0a1d2791596aba6a3e3d",
+      "hash": "sha256:e947c140e3e1614c0a680da00c4f96534cfe967510c5e56fe823a4a1f1da445c",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -565,9 +835,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -576,20 +847,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fc8118f72b5011c34e14904cc12c1c25990e9fe3e01ccf0446901938d711ca25",
+      "hash": "sha256:ecda7a93549e7e7a3efd3941b7fb93006941508c2530a1017a1cd8c279b73d57",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21570,
+        "triangles": 20326,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -606,9 +899,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -617,20 +911,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/cubic-hall-and-three-dark-bands.png",
-      "hash": "sha256:15cea2f1b715197fb193536ecefecd884260394ef6b41c09c89bb9cb29c3ff4f",
+      "hash": "sha256:6903cb94025fad66bec96a2d34af1d2fcbe12d6811018659e51edbd9440b0170",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 35080,
+        "drawCalls": 13,
+        "triangles": 33870,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -647,9 +963,10 @@
           1.5
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -658,20 +975,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/triple-pointed-hall-entrance.png",
-      "hash": "sha256:2933965782cf741c41804f3ca5ed1bb6d94e5b12d8637fb01dae7cda166f617f",
+      "hash": "sha256:72dca00723047785819c62b0a84ce71e1aad5526d0f72719cd1fb3c62dfab38d",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 35080,
+        "drawCalls": 13,
+        "triangles": 33870,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -688,9 +1027,10 @@
           1.5
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -699,20 +1039,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/east-through-gate.png",
-      "hash": "sha256:41964a870e99b8381c9c1cdbc9a40253db0df99132d9e117f6fa14a4131d3ba8",
+      "hash": "sha256:de1cf44f5dce40bd17ccf1710938d129c4551a4785d7df0ffbb4abd03028c2fc",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 35017,
+        "drawCalls": 11,
+        "triangles": 33807,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -729,9 +1091,10 @@
           1.5
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -740,20 +1103,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/pointed-court-galleries.png",
-      "hash": "sha256:4adf2d7c1a8586537369c40ff6feda2e61cc3383395e48483efbd78bd81c76d1",
+      "hash": "sha256:af561cec108c593b1580bfbe078f30c8a57a8ef018a01b29351db17cbcf5b35f",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 35017,
+        "drawCalls": 11,
+        "triangles": 33807,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -770,9 +1155,10 @@
           -31
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -781,20 +1167,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/octagonal-minaret-and-lantern.png",
-      "hash": "sha256:d7192c3206995666e0ffaf7532736bfd8abd4517e11da5659fc3aefd8b59cdc8",
+      "hash": "sha256:6f50a1a9df27e31fb378792050bd4e3ca3ddf43b466408ef5f9d7924b9a25d69",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -811,9 +1219,10 @@
           28
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -822,20 +1231,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/north-up-compound-plan.png",
-      "hash": "sha256:26d4f9eebb60b58742f37465b6b4a85c9fbf1716bdfc73d32d7615bc33270e60",
+      "hash": "sha256:6eecd7cf7840255a983b45980a29f14c8e18d1c1c7c93cfadeabb916acebd9aa",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -852,9 +1283,10 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -863,20 +1295,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-baitul-skyline.png",
-      "hash": "sha256:ee3eaf46a5a7c3e1c270f7d7f72f29875d6dcf2f1468c6b2d6161a57e422135c",
+      "hash": "sha256:d7aceb02fcad476b2c168fcb2f693cd5805b3d941792f1f3dfc7338969338152",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -893,9 +1347,10 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -904,20 +1359,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-baitul-district.png",
-      "hash": "sha256:2e615212ce0f6d54050c8eae5ee4a5964858e3aecd0eaf548aa5b6b42c53a211",
+      "hash": "sha256:86aa98d4a1ff53799044eae4fcea904ec4ea17ad7880c7292ab817d83ae7d9be",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -934,9 +1411,10 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -945,20 +1423,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-baitul-street.png",
-      "hash": "sha256:904100b6c029c7d933ef8d8b7b4d81a5947cca81b217ec0a9591756333de8362",
+      "hash": "sha256:8d42deaa81b0788e233c851a9aafec245f74caf084eb2f00e97d527b92918d3f",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:e99c66858f500b34a65706324be63fb51888e6340d7005e574bda785e088e497",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 31550,
+        "drawCalls": 14,
+        "triangles": 30340,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -975,9 +1475,10 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -986,20 +1487,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-baitul-closeup.png",
-      "hash": "sha256:b3d6d6ecabf9067094b2389af19cf2d383868096901ebd012691b189e6ea0206",
+      "hash": "sha256:1cc0970d27d0818caf04ceb983f804931dc2da6d8d58c86174f3f94a78f9b837",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -1016,9 +1539,10 @@
           0
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -1027,20 +1551,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:44e4663fbec9c7a46b8109e4bcca4df25542b77f9360bfc6d96a1f869111a799",
+      "hash": "sha256:356038687d6b137e5b464f7fcee9179989e732fd975cdb87790658866fab0d3e",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:5acbec05691140ce647217abcce1776ffecadb5afc65ce269bdfd5643d03fd36",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 27560,
+        "drawCalls": 8,
+        "triangles": 26286,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -1057,9 +1603,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -1068,20 +1615,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b9f45943c340672233f3316236dfe5bcdcadb1d9df5e80561c3b24c677c639e4",
+      "hash": "sha256:358d7c4fa28840528350f9e2430c161e05904087584999eb30fcd6c39419b328",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:d0cd0fc7976a4370ca0c6e9fdecfc153f6d0ef1557829b3bb3746b1e5e6ab899",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 29254,
+        "drawCalls": 14,
+        "triangles": 27980,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -1098,9 +1667,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -1109,20 +1679,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8f3b7efc132e160db05fddeaf9890c6abf87005efdc54b1c917724a1a4e492a3",
+      "hash": "sha256:6c729789bdfe5d638cb6d37f51d1b88c418addec4fb9e98816ec5962f6f90130",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:e99c66858f500b34a65706324be63fb51888e6340d7005e574bda785e088e497",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 31550,
+        "drawCalls": 14,
+        "triangles": 30340,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -1139,9 +1731,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -1150,20 +1743,42 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:039018809ebd5527c134985f755515a9d9dc011f5933947dab41d7e5da78c314",
+      "hash": "sha256:6a3750950ecac4362fdac7917c8ac2937c89837a59f90e7741a1557bb127f8ee",
       "state": {
+        "assetId": "molen.worldgen.structure.baitul_mukarram_national_mosque",
+        "runtimeHash": "sha256:6838bcff5d2628b6a0f62418474f808856a876cb5045c9e3b35a42afc15d13b5",
+        "lodHash": "sha256:0dc6c67cf0475f7c708fe7bad166fc387e43e40498bdb16b42fee38f34059a9c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 35088,
+        "drawCalls": 14,
+        "triangles": 33878,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wh/wh0/baitul_mukarram_national_mosque/terrain-review.terrain.json",
@@ -1180,9 +1795,10 @@
           -0.0809
         ],
         "graphReads": {
+          "molen.worldgen.material.earth_adobe": 1,
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.window_louvre": 1,
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.metal_painted": 1,
@@ -1191,8 +1807,27 @@
         },
         "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0731,
+          26.4072,
+          -0.0809
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 1,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 7,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

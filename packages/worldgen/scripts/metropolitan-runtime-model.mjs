@@ -8,6 +8,7 @@ import {
   sphere as originalSphere,
   radialRing,
 } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   mappedCap,
@@ -1099,8 +1100,15 @@ function build(out, name) {
     };
   buildNative(target);
 }
-export const buildMetropolitanReviewedMaster = (out) => build(out, 'closeup');
-export const buildMetropolitanSkyline = (out) => build(out, 'skyline');
-export const buildMetropolitanDistrict = (out) => build(out, 'district');
-export const buildMetropolitanStreet = (out) => build(out, 'street');
-export const buildMetropolitanCloseup = (out) => build(out, 'closeup');
+export const buildMetropolitanReviewedMaster = outward((out) => build(out, 'closeup'));
+export const buildMetropolitanSkyline = outward((out) => build(out, 'skyline'));
+export const buildMetropolitanDistrict = outward((out) => build(out, 'district'), {
+  maxTriangles: 4000,
+});
+export const buildMetropolitanStreet = outward((out) => build(out, 'street'), {
+  maxTriangles: 16000,
+});
+export const buildMetropolitanCloseup = outward((out) => build(out, 'closeup'), {
+  maxTriangles: 64000,
+  dropUnseen: true,
+});

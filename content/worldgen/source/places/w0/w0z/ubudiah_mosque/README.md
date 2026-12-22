@@ -12,4 +12,4 @@ The standing worship building with the attached entry and four major minarets. D
 
 Precise minaret heights, cornice details and side bays are estimated from the public-domain photographs.
 
-Build: `node content/worldgen/source/places/w0/w0z/ubudiah_mosque/models/generate-ubudiah-mosque.mjs`. Add `--check` to verify exact regeneration. 13871 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w0/w0z/ubudiah_mosque/models/generate-ubudiah-mosque.mjs`. Add `--check` to verify exact regeneration. 19689 triangles; 7 materials; no embedded photographs.

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { MeshBufferBuilder } from '../dist/kernel.mjs';
 import { beam, cross, loft, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
 const frame = JSON.parse(readFileSync(structureSourcePath('red_bridge_yerevan', 'map-frame.json')));
@@ -172,7 +173,8 @@ function build(destination, detail) {
     'palette:#ffffff',
     poly,
     [],
-    () => 9.9,
+    // The paving lies on the masonry, whose top is at 9.9.
+    () => 9.93,
     [0, 1, 0],
     (p) => p,
     mortar,
@@ -214,7 +216,7 @@ function build(destination, detail) {
     }
   }
 }
-export const buildRedBridgeSkyline = (out) => build(out, 0);
-export const buildRedBridgeDistrict = (out) => build(out, 1);
-export const buildRedBridgeStreet = (out) => build(out, 2);
-export const buildRedBridgeCloseup = (out) => build(out, 3);
+export const buildRedBridgeSkyline = layered((out) => build(out, 0));
+export const buildRedBridgeDistrict = layered((out) => build(out, 1));
+export const buildRedBridgeStreet = layered((out) => build(out, 2));
+export const buildRedBridgeCloseup = layered((out) => build(out, 3));

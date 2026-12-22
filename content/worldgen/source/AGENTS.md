@@ -83,7 +83,17 @@ batches of about 10–25 from the queue, not the whole list at once.
    `node packages/worldgen/scripts/import-structure-models.mjs --ids=<id>`,
    `node packages/tooling/scripts/generate-landmark-lods.mjs --ids=<id>` and
    `node packages/tooling/scripts/check-medium-fi.mjs --ids=<id> --strict`. Budgets: skyline 1,000
-   triangles, district 4,000, street 16,000, closeup 64,000. When you move a placement, edit its record under
+   triangles, district 4,000, street 16,000, closeup 64,000. Faces are drawn from the front only, so
+   one that looks the wrong way, or a sheet without a back, is a hole:
+   `node packages/worldgen/scripts/check-outward-faces.mjs --ids=<id>` lists them, and wrapping the
+   recipe's builders in `outward()` (`packages/worldgen/scripts/outward-faces.mjs`) mends them. Two
+   colors or materials on one plane, such as a roof laid on its wall block at the block's own height,
+   flicker: wrap the builders in `layered()` (`layered-faces.mjs`, outside `outward()`) and name what
+   lies on what. A master with every chair, pane or cable drawn cannot be simplified to the far
+   levels: façades vanish, roofs tear and painted bands run together. Model those levels in
+   `models/runtime-lods.mjs` from the master's own dimensions, named by `runtimeLodOverlay` in
+   `review-scope.json`; `stadium-level-kit.mjs` has the parts, the Maracanã is the example.
+   When you move a placement, edit its record under
    `content/earth/source/placements/`. Keep the world-fixed `buildingCutout` over the same
    ground, move `bounds` and `terrainReference` with the model, correct a sea-level elevation by
    the terrain difference, and move the file if its geohash cell changes.
@@ -122,12 +132,12 @@ At a batch milestone, rebuild the indexes, galleries and assets, then run the ch
   tools write them; a review binds to what you inspected. The one exception: a generator that
   asserts its own output pin (`expectedDraftMasterHash`) may have it updated to the value it
   produced.
-- **An identical model keeps its review** (the owner's rule, 2026-12-18). When only the input hash is
-  out of date, and the shipped model is byte for byte the one reviewed and the last asset build made
-  it from today's sources, the review stands without a new look. Never decide that yourself: run
-  `node packages/worldgen-earth/scripts/accept-identical-models.mjs` (add `--write`), which checks
-  the bytes and records why in `qa.json`'s `identicalModel`. It leaves the review's own hashes alone,
-  and the next edit reopens the review. A model whose bytes changed needs a real review.
+- **A model is reviewed once** (the owner's rule, 2026-12-20). After its first passed visual review and
+  model check, an edit, a rebuild, a changed shared helper or new detail levels do not reopen either.
+  Do not recapture or re-review a model only because a hash moved, and do not rewrite the review's
+  hashes: they record what was looked at. Look again when you change a model's shape or look on
+  purpose, for your own work; nothing waits for it. A model that has never passed still needs a real
+  review, and a moved placement still needs its fit checked.
 - **Do not overstate precision.** A heading chosen by rule is "approximate", with an honest
   uncertainty. Use `orientationPolicy: "approximate-visualization"` where it fits.
 - **Do not take over neighbours.** Never invent an OSM id or claim a neighbouring building.

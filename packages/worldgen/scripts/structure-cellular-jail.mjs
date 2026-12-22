@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -497,9 +501,9 @@ function build(o, _f, d = 3) {
   shed(o, plan.workshed, d);
   shed(o, plan.gallows, d, true);
 }
-export const cellularJailSkyline = (o, f) => build(o, f, 0);
-export const cellularJailDistrict = (o, f) => build(o, f, 1);
-export const cellularJailStreet = (o, f) => build(o, f, 2);
+export const cellularJailSkyline = layered((o, f) => build(o, f, 0), { over: LAYERS });
+export const cellularJailDistrict = layered((o, f) => build(o, f, 1), { over: LAYERS });
+export const cellularJailStreet = layered((o, f) => build(o, f, 2), { over: LAYERS });
 const F = wings[1].F,
   front = wings[1].width / 2;
 export const cellularJailModel = {
@@ -510,7 +514,7 @@ export const cellularJailModel = {
   title: 'Cellular Jail',
   category: 'historic-prison',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build, { over: LAYERS }),
   surfaces,
   brief: plan.authoringDirection,
   camera: [190, 135, 295],

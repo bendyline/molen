@@ -15,7 +15,7 @@ Five existing shared256-square graphs supply limestone walls, marble trim, patin
 
 ## Model and axes
 
-18,216 triangles; 54,648 vertices; 7 material groups; 2,190,060 bytes. Native bounds: -40.300, -1.301, -28.145 to 35.970, 53.650, 28.060. Source hash: `sha256:8186fc8e7b4aff59b4e74a6c22a4d42c9c3246fe1edde7a8b51ebe84859828eb`.
+20,555 triangles; 61,665 vertices; 7 material groups; 2,470,744 bytes. Native bounds: -40.300, -1.301, -28.145 to 35.970, 53.650, 28.060. Source hash: `sha256:3ecb21c2a82dfcc669ccdca34833ed945fbcfb155536c1f61caf2973c504530d`.
 
 {"x":"east toward apse/main gold dome","y":"up","z":"south"}
 

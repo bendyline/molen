@@ -1,904 +1,1598 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.burgos_cathedral",
-  "inputHash": "sha256:8fa1394e262955d52ad2fda12ee553479b5af4739d0382b0cc5c58fe2663fb14",
-  "sourceHash": "sha256:4e5d56c717b5976af948e81009e9247d1a338d27edfba3e1bc831487beb73659",
-  "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.burgos_cathedral",
-    "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c"
+    "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316"
   },
+  "sourceHash": "sha256:36b0548fda80d94357262b8e9f0a708a7d05a8abadcd2008f3d6701a018afabc",
+  "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-      "bytes": 94564,
-      "gzipBytes": 27993,
-      "triangles": 998,
-      "cpuBytes": 85984,
-      "gpuBytes": 85984,
+      "hash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+      "bytes": 95516,
+      "gzipBytes": 28617,
+      "triangles": 1000,
+      "cpuBytes": 86936,
+      "gpuBytes": 86936,
       "errorMeters": 2.2,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-      "bytes": 296748,
-      "gzipBytes": 90703,
-      "triangles": 3598,
-      "cpuBytes": 288104,
-      "gpuBytes": 288104,
+      "hash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+      "bytes": 333724,
+      "gzipBytes": 101907,
+      "triangles": 3999,
+      "cpuBytes": 325072,
+      "gpuBytes": 325072,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-      "bytes": 1231800,
-      "gzipBytes": 367624,
-      "triangles": 15052,
-      "cpuBytes": 1223092,
-      "gpuBytes": 1223092,
+      "hash": "sha256:a1693ed5d531e6ecb35586d5f90464144274e3e2289a1906b64464fa09635b3b",
+      "bytes": 1317592,
+      "gzipBytes": 395915,
+      "triangles": 15998,
+      "cpuBytes": 1308872,
+      "gpuBytes": 1308872,
       "errorMeters": 0.33,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7b6c7798da0cd2532ed921b85cda0e870ff3172ee040c447f51d0fced2db72b5",
-      "bytes": 3954068,
-      "gzipBytes": 1106496,
-      "triangles": 46706,
-      "cpuBytes": 3945344,
-      "gpuBytes": 3945344,
+      "hash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+      "bytes": 4489256,
+      "gzipBytes": 1263217,
+      "triangles": 52885,
+      "cpuBytes": 4480512,
+      "gpuBytes": 4480512,
       "errorMeters": 0.09,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:e6d83281d06c6d8cd5aee4810567d3e8e55ce51755d16c30cd53879515db68df"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:afa18d50f3472c384960d3c3abf39698d5a69bed07f1a1df246a2b6095c4c025"
+    }
   },
-  "fixtureHash": "sha256:10244556b9e757f165110bb42043577e164c097788dadae15b7d14599077afd8",
+  "focus": {
+    "center": [
+      0,
+      21,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:278e7d8a4413a25200a4c7418f891194c31bc576cd05e4c6fc96f6983808fb91",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -140,
-          36,
-          50
-        ],
-        "lookAt": [
-          -2,
-          24,
-          -10
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-        "level": "skyline",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1209573,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d4345d9c3c936dacd4d3ee763021f93d5b67bdd74b98c06b3986b888034c4eb",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -267,
-          144,
-          214
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 1210163,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:12ef6a9592bedef181e3808babb713858124d6c37358497121772f0aa2f9ea77",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -267,
-          144,
-          214
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 1210163,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f9ed806df4260710ac99132cb9b78c30dac47af1361853c169e3d14263120ca1",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -267,
-          144,
-          214
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 1210163,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2db0aca1c91c40a537c1b8ba2880dfac17b38c607a55af505b639f16eb399f90",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -267,
-          144,
-          214
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:e2107d91550efb03aced7dae2d8c27e5682914de66f43c78a3c4e396ce367997",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 1210163,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4f813ebbdbea29a8be31e31d051056473178d0d07afe841fe4153764cbb84469",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -140,
-          36,
-          50
-        ],
-        "lookAt": [
-          -2,
-          24,
-          -10
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-        "level": "district",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1212173,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3bb2e0e5f5663e0d7c1c916cbc08f5c45b5d4d8d75b7f2fd11e4c5a3a0da2c7b",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -154,
-          85,
-          123
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1212173,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:902d1448ffb516076ed62a50a86fc2534c4122d950fde165118d03747c506193",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -154,
-          85,
-          123
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1212173,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2389598eb34a4cc18b4781f2b367ce76f2aef5fa7f0947c14c68b106b7e2c3ab",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -154,
-          85,
-          123
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1212173,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:17b3c10a4e3175d5603bb22066003d9610b34075cba1d29543ba944cc3c8f1f7",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -154,
-          85,
-          123
-        ],
-        "lookAt": [
-          -5,
-          23,
-          -8
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:b34cb292a27c0bc1ced045338d87a1b19b3ca00aa33231d3fcbed8b2f6536fad",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1212173,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:cb60070b8ce639f2533d7774771d5caff8a2ddc136ca12f3e5eafab3646bac54",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -140,
-          36,
-          50
-        ],
-        "lookAt": [
-          -2,
-          24,
-          -10
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-        "level": "street",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1223627,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5ef89c5a5dff995e4207dd5291724994a0613ead3d13ab7fcfc9c8d5a71f29b6",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -88,
-          22,
-          70
-        ],
-        "lookAt": [
-          -14,
-          30,
-          -12
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:2b4ed278227c1bf5dd71e866df2d0a5442f9f2d87c29d3cb69af8ea95b1b3e03",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-        "level": "street",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1223627,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          47,
+          83
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6d8db16665f5d04cb07bb8952a909fa9931e5a3aa6f284df4e3da0180ece6a12",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -88,
-          22,
-          70
-        ],
-        "lookAt": [
-          -14,
-          30,
-          -12
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:a8657e73269cbd6589cfd0613579a7a5c9903217ea999eba8cc588b44a73fbfa",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-        "level": "street",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1223627,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          47,
+          83
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4699b85e949ca5955f9be1c996e7a896039c0576bec1ae651e82364e0ad1afb3",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -88,
-          22,
-          70
-        ],
-        "lookAt": [
-          -14,
-          30,
-          -12
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:1499c8037ada25c15c0d7f8e9e9f65657bae83ee21376669e949f1e1ff2e672e",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-        "level": "street",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1223627,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          47,
+          83
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:beb1e302eeef414f79257b74bfcffbb3efe3ad2352e2669c6940d3bb7842f709",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -88,
-          22,
-          70
-        ],
-        "lookAt": [
-          -14,
-          30,
-          -12
-        ],
-        "fov": 48,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.67,
-          0.44,
-          -0.57
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:3d545524a353f3d203a35d23ae3d74d68e571aa9351398c778175c5cb0a6322b",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:02b0ecf8668b52c1fb076ddef4a9943126c04eb10acc5dec4d065b084cdd5621",
-        "level": "street",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1223627,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          47,
+          83
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7812b4421d330f4abc75ea7311e9c0beac3b71bf549da59f8b8d086e888c5a42",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -140,
-          36,
-          50
-        ],
-        "lookAt": [
-          -2,
-          24,
-          -10
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:f922f791c3b181b26777e7847782acc720cd6cc6d2666ee5bb0699c130c0b192",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:7b6c7798da0cd2532ed921b85cda0e870ff3172ee040c447f51d0fced2db72b5",
-        "level": "closeup",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1255281,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:dd785ed5349f6a32682bf3656a7aaadcd25f7fd80f2997df0447a5e090709c9c",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:54d01ef23f71212332a22a3b3a8913a3feffacd4c40d62767f9de4dafa794806",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:91e6a1cc888ccbf7a5d9522b85cdf58f27f7f3e12c1315ed4c58bdecebea1f8f",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:7562dee86c422e011df38391d251005432653058b4d0031252e5e47aa333c668",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          121,
+          336
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:80826f6e78485539e152f53f5c79f703aa9e3fda40c70ce82a6e51fd317fa95e",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          121,
+          336
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:6f7724ca4b71ff580a06a7a069b86a0db4e192858d32f89ad38b6b81ba7d8d28",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          121,
+          336
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:94dc4bb007ea53052640b084e6be2716fd3c4dc4c5eb1d6ff09b4007105c3408",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          121,
+          336
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fc7de6fd5f44f25e016ef189f72f04687198262442478930a4c7d1c9956bad2e",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -140,
-          36,
-          50
-        ],
-        "lookAt": [
-          -2,
-          24,
-          -10
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.55,
-          1,
-          0.34
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:096b40bc999b460be1f6abcb46fe0944e74abce4ac17c8dad8a1043c2d8f00c4",
       "state": {
         "assetId": "molen.worldgen.structure.burgos_cathedral",
-        "runtimeHash": "sha256:393bd806d133f441e7fb299094d62b646bcf60b5230c21d6976f936d45e2038c",
-        "lodHash": "sha256:7b6c7798da0cd2532ed921b85cda0e870ff3172ee040c447f51d0fced2db72b5",
-        "level": "closeup",
-        "placementId": "burgos.cathedral",
-        "visibleDraws": 7
-      },
-      "view": {
-        "draws": 25,
-        "triangles": 1255281,
-        "visibleMemberDraws": {
-          "burgos.cathedral": 7
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 132074,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          194,
+          121,
+          336
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/santa-maria-west-front.png",
+      "hash": "sha256:37eaa73a25504a6e95238fd537964d725004ce1ef2a6f6b5c25993c178c16021",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -113,
+          20,
+          -11
+        ],
+        "lookAt": [
+          -46,
+          36,
+          -12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/openwork-spires.png",
+      "hash": "sha256:8547e29168e9895f864e0c4075d40edc820f9e88ab0b6c8d74480537c95be237",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -75,
+          69,
+          1
+        ],
+        "lookAt": [
+          -43.5,
+          57,
+          -11.5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/sarmental-portal-and-rose.png",
+      "hash": "sha256:4f8a311042f7e7166b1227ae7d11012ad4f92500d8c25e2f59552fad4e0c63fc",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -2,
+          15,
+          49
+        ],
+        "lookAt": [
+          -1.2,
+          14,
+          15
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cimborrio-pinnacles.png",
+      "hash": "sha256:df4c81d5bd5d01c07b78384677acf7e4d9be799147fb7eac040817bce609b192",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          24,
+          70,
+          36
+        ],
+        "lookAt": [
+          -1,
+          48,
+          -12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/constable-chapel.png",
+      "hash": "sha256:e3915e93056522bacd054fbca55eb6390d4f4340c4982921d355b61966b604a4",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          89,
+          44,
+          -14
+        ],
+        "lookAt": [
+          53,
+          24,
+          -17
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cloister-court.png",
+      "hash": "sha256:b9b4413ad8dc19739788cf16e9af982d1decfb6b6581cfba86e9ce8ab6d7f8e8",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 190127,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          27,
+          28,
+          25
+        ],
+        "lookAt": [
+          21,
+          8,
+          32
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-end-and-roofs.png",
+      "hash": "sha256:250f335ea3a56b4cedb7f1114830372aed3218a07f90515f9397074a644bdb4e",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          113,
+          78,
+          83
+        ],
+        "lookAt": [
+          25,
+          22,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/burgos_cathedral-skyline.png",
+      "hash": "sha256:905adbbbbb47d52dd5c3b594a93287ed95aa9e747874728bd43087dd823efb96",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -132,
+          65,
+          131
+        ],
+        "lookAt": [
+          -4,
+          21,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/burgos_cathedral-district.png",
+      "hash": "sha256:86d1be08bbee8979b91b6da37c92c12ae2248e22ee735515105e7635b2adc962",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -132,
+          65,
+          131
+        ],
+        "lookAt": [
+          -4,
+          21,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/burgos_cathedral-street.png",
+      "hash": "sha256:3c431f1d12c5e49ffbe45ffd80a237ba2eee509080d93c32e039a46b27dec91e",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a1693ed5d531e6ecb35586d5f90464144274e3e2289a1906b64464fa09635b3b",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 153312,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -132,
+          65,
+          131
+        ],
+        "lookAt": [
+          -4,
+          21,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/burgos_cathedral-closeup.png",
+      "hash": "sha256:4d01958f935799bac0b1b7c77a4e0d14a096d9532fa640f45f6009a5091bb8a8",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          -132,
+          65,
+          131
+        ],
+        "lookAt": [
+          -4,
+          21,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:0d2b408e67f763b919437a394732a9de011118f3720a07f33cf839e2e8d10a52",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a140726dd0a6f7b7c63ae74814157cc9ca82ffef6ac266c3ce68291bfe7270a2",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 138314,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:dd785ed5349f6a32682bf3656a7aaadcd25f7fd80f2997df0447a5e090709c9c",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:15ec7f906e95120360e31fa22ad4acaa7a2ea012ddc11837f91d14cc94566a98",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 141313,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:c26dc7fd71a11499ebdbb0d589c98d111e55c58a73a3589e62c2e9780c4aa230",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:a1693ed5d531e6ecb35586d5f90464144274e3e2289a1906b64464fa09635b3b",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 153312,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:9ad648d1add50c23f25c2799f4b7df53d049f21666a8e4ea7d793890c00744c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.burgos_cathedral",
+        "runtimeHash": "sha256:1a106689451279f9c76aac9a4758153733d1cb6a303bb11c25a55ef048d78316",
+        "lodHash": "sha256:c8760b0f3cded453e46b8423010da2e9ee7cbb85118238ab6ca64719b0e81f17",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 190199,
+        "groundY": -18,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ezt/burgos_cathedral/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          83,
+          168
+        ],
+        "lookAt": [
+          0,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          21,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Four tiers on standard terrain and PMTiles keep the twin towers and crossing lantern, tiled roof groups, open cloister and both entrance stairs. The nearer tiers add pierced belfries, tracery, sculptural relief and buttresses."
+  "errors": []
 }

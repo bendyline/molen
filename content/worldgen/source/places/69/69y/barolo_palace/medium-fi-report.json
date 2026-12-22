@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.barolo_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.barolo_palace",
-    "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1"
+    "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6"
   },
-  "sourceHash": "sha256:a4186fde8a136189b80ac258b7e1b9f1f72ccf17dc60788531f695e7a3ac3548",
-  "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:a8345f169d098dc17f91a58c6ec5ec4cc4fb79baf9272f5fb628be53321881d6",
+  "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,36 +42,36 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
-      "bytes": 42140,
-      "gzipBytes": 7280,
-      "triangles": 550,
-      "cpuBytes": 40740,
-      "gpuBytes": 40740,
+      "hash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
+      "bytes": 43700,
+      "gzipBytes": 7600,
+      "triangles": 570,
+      "cpuBytes": 42300,
+      "gpuBytes": 42300,
       "errorMeters": 7,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
-      "bytes": 293784,
-      "gzipBytes": 61390,
-      "triangles": 3820,
-      "cpuBytes": 287664,
-      "gpuBytes": 287664,
+      "hash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
+      "bytes": 307344,
+      "gzipBytes": 62512,
+      "triangles": 4000,
+      "cpuBytes": 301200,
+      "gpuBytes": 301200,
       "errorMeters": 1.8,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:4746318b71505ebbedd46504ceeee25ec624877d5ae90dc8eaa4b3ae27e90cf2",
-      "bytes": 1037012,
-      "gzipBytes": 213736,
-      "triangles": 14748,
-      "cpuBytes": 1030896,
-      "gpuBytes": 1030896,
+      "hash": "sha256:c4bc976d980e1e9f7e7e598fe3aaf69362570d0ab67a7435088af410f8588b17",
+      "bytes": 1126340,
+      "gzipBytes": 231989,
+      "triangles": 16000,
+      "cpuBytes": 1120200,
+      "gpuBytes": 1120200,
       "errorMeters": 0.75,
       "drawCalls": 5
     },
@@ -97,10 +104,10 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3008e005853bb9e637bae78fca6504524f764d304536eaa1e968570ec6b177e6",
+      "hash": "sha256:81cdcb91f36e3fcc447a116ea8c2566373117fd413d9971088056861222c24c8",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -133,16 +140,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3a385fed15e02a0bb0c892465feb5f86fac917cc2c97404529a6dc851089ac65",
+      "hash": "sha256:93bc74b22928c40eca31b8cccbdea1b3f33b2ea3e9eb30446880525616d34f93",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -175,16 +190,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:76f5afc67529ec854f78e5d8af4933d6a1608677960ee404ed9177d1ab22f528",
+      "hash": "sha256:d59c3f158944e82fb29e29eba7dc75658916d0f24324f56bff39ac33c81216c8",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -217,16 +240,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7f30411b1a2e57fc5a63987f5cce15ab604f433a85a9a269e68a7cbf45a387a3",
+      "hash": "sha256:87768ec5b27d18afcc749d958e6316159588930b02f7ea78f04535db26f438bb",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:03854c5d0fbaf0d26d0608e2c0c585537071b23453cc883d6f31a991b6e0a8d9",
+      "hash": "sha256:9f6d29d2d786f95d6f87e53b2105d880938afcbb9a930d62492fbeeb2ea86d84",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:15ef3761ba9d5bdf4d024c0b9dd9db8bb64595357fe2f27c11cb86a367675d24",
+      "hash": "sha256:7d355838b1d9922c2c507b43238a217d1477d1500566ec970bfe9a527109930a",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b70c48e62014286e3dd0191c05b4ad0d753ebd4e4ccdbd47d3ffc140b158b9c2",
+      "hash": "sha256:e31ef7a2baca7cd3740e28b8fe9bc4ea7b94b9b9d889eb9d071f0de453875c73",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4bbf2e731d8941935b1b651140d5a54a7af97e9776137aa24af9aa8f8489ee74",
+      "hash": "sha256:4174a9f8e87acf8800155c753cee52870d92d3116c98fcc8c5393e7388cb95de",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0baaaa46d5b3622aae7f8d4c6fd4f57eb9bd512d19466f45d672a570b1d5b206",
+      "hash": "sha256:e9707c55bfd511e4f12663bce491637130eb01ade729861ec27ea4391e7e4695",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b704efce161c20e38c2e7d7b4ae0f9f4f7da945a8d2a5b5c73ddd5178e1b1db4",
+      "hash": "sha256:ce45096c95d5f9e5745494475f50ce44aa45aafd89623105216d3abc0fdaef9a",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f94a6af26f14c19c97609daf7b3bc4582b129bbc3d6c6bb1bfa2d2ef279a10ab",
+      "hash": "sha256:3987c99fa6536996dcbb74c9c0b140abc1ba06d25e474eef2d3b52526cb83dc9",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:490cf9684e1cd380a9e6ee857d7ff91b329ac10dfa8a0e242f7d53025e4d189f",
+      "hash": "sha256:d7c88fe2474c23c06ac9fb88872d3171378ab1bd7f93b4c62e3bbef2eb37d0bc",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:69ce15b2cce19fd81ef8f67bbd5024445242cf27504bb6cfa13261eefd4a49ba",
+      "hash": "sha256:82ae9beb2ce21bf8af0e71cf09197a3d54170601c63c7ab51fde0a0d20118699",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21352,
+        "triangles": 21372,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -637,16 +740,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/avenida-front.png",
-      "hash": "sha256:560989e05aa354f12bab6b19dae4fbb6c53ef707f51309bc2cf8938f10d9ef4f",
+      "hash": "sha256:4a128fd7878475eabf88c5605a550c9ab621827860a2fa6b26618769953d7077",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -679,16 +790,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bow-window-relief.png",
-      "hash": "sha256:4ef4d2e77b3097a2419372f6c4e3c223b55a6d48b3eb8dde79c7763d3dc89b29",
+      "hash": "sha256:4719be98f79e1812e18117b83cf69454402578ebad3e5ec04ad929ac0ac5cc67",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -721,16 +840,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/portal.png",
-      "hash": "sha256:83778e8e852ac512e50af61b62e6e59ebc5d0034b2f2c7b65691df8cfdb7ab1a",
+      "hash": "sha256:e7c558cebdc3641562fe006fd7bd15ba9be19f47d90d0fa96bde86ef47827fd6",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -763,16 +890,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/through-passage.png",
-      "hash": "sha256:34e0c74f5a649dbab11e138355462941e24c87d127857f43bc7d60c4c2e7c79b",
+      "hash": "sha256:412f91538fbc649d25ae021f2687c8a9dc57c15807e3b889259ca494ad82369e",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -805,16 +940,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/green-mansard.png",
-      "hash": "sha256:643595ba237e4f5a06e816e1be5e34c28c4fe15cce9eb9e9ae47e0d7fad259a1",
+      "hash": "sha256:4bd5ef1d77f1616d1d6f7f9c44119d0adcbc8d039db66c18ece0fbdd3d894b95",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -847,16 +990,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-pointed-arch.png",
-      "hash": "sha256:b3ab431dbf3b35334d1cd37fb9096804ecd8c93b31f496d1096d1f6eb0e5bb1d",
+      "hash": "sha256:13f1ad096e1760aac0ef23347fdc80b5c238685d0e803edec8cf15b22a2ed669",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -889,16 +1040,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/balconies.png",
-      "hash": "sha256:4b55683ddb7522e93dd51aab0f64e651eacbc10cb849f1fcdbcd22e75075e267",
+      "hash": "sha256:77e6caef9920452e9edbf646832dcd44d67c7f0339688be40f54c86ab64eb81d",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -931,16 +1090,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-and-lantern.png",
-      "hash": "sha256:e8b6adcf4d508d9eea07c4479772c28e28f4f69325bb23fc5f00083df3c12d46",
+      "hash": "sha256:261902ea271dd9c231a56e36dd61637f9e77abfee38dd24c0eef4fb8cd72ba92",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -973,16 +1140,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lantern-mechanism.png",
-      "hash": "sha256:3c8898be26c9c09609edc2be7134c1ef5dbf43766bc3675767909379e376c583",
+      "hash": "sha256:78a8ed85a3b04fc03094611f753498c7a76777c73371bc3b41bd79a13e9282e2",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1015,16 +1190,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-elevation.png",
-      "hash": "sha256:fdf49ddf800da374ab7ddcd300112a296d017e4b384fd6a363e677a01659281d",
+      "hash": "sha256:6747bae301446a8ca702bc0bc087c29badc31708752614214fda13c0daf958b1",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1057,16 +1240,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/courtyards.png",
-      "hash": "sha256:79919f48be91449303e315e8c53cb65aaa7275f53c086e52f6462633d739b6b6",
+      "hash": "sha256:915e0bd0b39f0e8a3bba532dd1503666afd037a4a99f4434bed697e6a838184c",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1099,16 +1290,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-reviewed-palacio.png",
-      "hash": "sha256:efc6c6e360a07cd7b85291fe7c1c4bacd1f4ce922df3132263cd3a8d83f9f73f",
+      "hash": "sha256:cd82d0543bc4b36adb1d08b6bc1aa9e3fd91f59b45e006faf71941d59ba8cb53",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1141,16 +1340,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-passage-street.png",
-      "hash": "sha256:652274ee7b027cb166e194fa495541e6eb54cfcf742098a38862abd774bf5a77",
+      "hash": "sha256:c4b98034a8f34884c96ca6e403ee48fb05989deac91b292ca455e24f8bb58ee4",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1183,16 +1390,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-h-plan-courts.png",
-      "hash": "sha256:86ed3598290079849cfc53a6b2a72b8649031ea82d8ee5f63b61c540563097ce",
+      "hash": "sha256:a99d57f04f53607d734fa6de1b5289d1a3dd3deb6dda5db3d909f3a2e8d2f396",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1225,23 +1440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-barolo-skyline.png",
-      "hash": "sha256:8a1a895afca3c528adfac1a43e76e656bd7c9f720a47c9f9429d572bab3c319e",
+      "hash": "sha256:e3ab769031dee31faebf017ce3cebe8868ad72820a5698c609f0a3bb9bb28003",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1267,23 +1490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-barolo-district.png",
-      "hash": "sha256:15ebb69b40032ff131b2db554c6049dfba4a3fd992badc2a73a86220153e9a99",
+      "hash": "sha256:13a37921269257a1a4cc7cff5467c4158945e6e050adc652a4be4c7f0d4ad709",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1309,23 +1540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-barolo-street.png",
-      "hash": "sha256:2713e57068b6557826da4a0ec0edf6bf6cc078e2394923b5547033701ece9f58",
+      "hash": "sha256:1384078ced2b6d98270921f24e1a76299c73f3c3434d2ebc9e8277872887384d",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:4746318b71505ebbedd46504ceeee25ec624877d5ae90dc8eaa4b3ae27e90cf2",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:c4bc976d980e1e9f7e7e598fe3aaf69362570d0ab67a7435088af410f8588b17",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41338,
+        "triangles": 42590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1351,16 +1590,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-barolo-closeup.png",
-      "hash": "sha256:efc6c6e360a07cd7b85291fe7c1c4bacd1f4ce922df3132263cd3a8d83f9f73f",
+      "hash": "sha256:cd82d0543bc4b36adb1d08b6bc1aa9e3fd91f59b45e006faf71941d59ba8cb53",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "street",
@@ -1393,23 +1640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4ba29b28e0238ac5f9a15fb264bf8fa7930408e37c5ba24b3a351479e5890bce",
+      "hash": "sha256:05a7c4bdf2ce4bb834cbdb00c7c26fdd8ac40fcbd1cb39eb6a263e3c13af6887",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:2878cad8a8b0d89a6e7c9ac7e9c593a5f4238e8577745c4158bbc8c15bc5e98a",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:356403d9d95cbe051e3c7d7bce86a7d33be5e096df9bc1b8ea3bf7292e33f76c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27048,
+        "triangles": 27068,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1435,23 +1690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:15ef3761ba9d5bdf4d024c0b9dd9db8bb64595357fe2f27c11cb86a367675d24",
+      "hash": "sha256:7d355838b1d9922c2c507b43238a217d1477d1500566ec970bfe9a527109930a",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:27d909512d50e2767834c0d9529bad13f6c3d6f97d9011e6a6487b8e15e5a733",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:df7236cd285e6a885ad5e1db3956e24cf1ef20523d0872087c982f73b6ac2724",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 30410,
+        "triangles": 30590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1477,23 +1740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:25deb7e630353b1eb449ce0bb0528aa69befac50ce2b6149ff34a61412ae623c",
+      "hash": "sha256:595fac58b3c2f8bd643001f10d85abab3724c73835ad8507d6959a63e204d87a",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
-        "lodHash": "sha256:4746318b71505ebbedd46504ceeee25ec624877d5ae90dc8eaa4b3ae27e90cf2",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
+        "lodHash": "sha256:c4bc976d980e1e9f7e7e598fe3aaf69362570d0ab67a7435088af410f8588b17",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41338,
+        "triangles": 42590,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/barolo_palace/terrain-fit.terrain.json",
@@ -1519,16 +1790,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4472d1d7a32a5374d8a50535840bc6035917bc727aed8ed8c0dd23d8f0039860",
+      "hash": "sha256:a835e3bb57b16b1968451a5cb94524454080d7d249f84010a622ed0aee10ba1c",
       "state": {
         "assetId": "molen.worldgen.structure.barolo_palace",
-        "runtimeHash": "sha256:c57e52e5a9da16e98f12b104ac5600e2c76f57b5709598790635a229680ba0a1",
+        "runtimeHash": "sha256:4d4d80064c692486f51ab2630edaa25671a9768ee57896c3e25b37ee7b63e9b6",
         "lodHash": "sha256:0021d931b0bc3f3c3c9147add6cab9b0931613a8a7e405d547c6bf532b201a44",
         "level": "closeup",
         "distance": "block",
@@ -1561,8 +1840,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          50,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

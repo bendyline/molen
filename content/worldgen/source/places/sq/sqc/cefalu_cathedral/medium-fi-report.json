@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cefalu_cathedral",
-  "sourceHash": "sha256:fc27b4e5ec435364c4baa2a337e12589a2be6aa481f537c66b9d9e756e82d87c",
-  "runtimeHash": "sha256:57fedd0d2c3c610d9eeaac05a9d5accdabaace8b21da73112ca47384470f63eb",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cefalu_cathedral",
+    "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854"
+  },
+  "sourceHash": "sha256:7c1db7e439a6ae2f7dd5f5656cad598e4e190cabeb7201b7ce5d3e0de4c8517e",
+  "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:952a03a37e2f9ebd83ec18c55c48d2bfcde837ceab3f30a65bbbfb9a23fea86e",
+      "hash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
       "bytes": 48028,
-      "gzipBytes": 8388,
+      "gzipBytes": 8529,
       "triangles": 442,
       "cpuBytes": 46608,
       "gpuBytes": 46608,
@@ -40,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:25e1e97bb7c02194d4820c7322d8027265f43fa7810d374bd4ddec03d8e2a162",
-      "bytes": 178644,
-      "gzipBytes": 50683,
-      "triangles": 1957,
-      "cpuBytes": 169032,
-      "gpuBytes": 169032,
+      "hash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
+      "bytes": 180480,
+      "gzipBytes": 51291,
+      "triangles": 1981,
+      "cpuBytes": 170868,
+      "gpuBytes": 170868,
       "errorMeters": 0.8,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f94493786348d9d75b791bb995affbaf9dce444e7208fa95da0a0c6f8d1ba40e",
-      "bytes": 768304,
-      "gzipBytes": 189226,
-      "triangles": 8867,
-      "cpuBytes": 758664,
-      "gpuBytes": 758664,
+      "hash": "sha256:706fbd6af4542af191b3f7b366fd13d05cef7ed6d7fcd8de9fccf3eb60067410",
+      "bytes": 770620,
+      "gzipBytes": 189906,
+      "triangles": 8893,
+      "cpuBytes": 760980,
+      "gpuBytes": 760980,
       "errorMeters": 0.25,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5fa464d43c77f59e8a20a22bec7254501917d80c59315dcc400e3e4e0c4539db",
-      "bytes": 909096,
-      "gzipBytes": 227416,
-      "triangles": 10777,
-      "cpuBytes": 899436,
-      "gpuBytes": 899436,
+      "hash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
+      "bytes": 911412,
+      "gzipBytes": 228349,
+      "triangles": 10803,
+      "cpuBytes": 901752,
+      "gpuBytes": 901752,
       "errorMeters": 0.06,
       "drawCalls": 8
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e0663ffe7d26fad0ed3945dc7bca1409fa0b23212923716aa0ccf5314042104f",
+      "hash": "sha256:55eb28121650cc38523ba923b773e9002e65b8f1b5818cef1bf77d49b807a8a7",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6a6f3dc45cf006cceb73824a471818a8eff2b0c77da327fd3ee845c261610e62",
+      "hash": "sha256:b7107978bed4fc8ab0e101b5435e84b6e343f03794393321d15ab12a8b038b45",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cf7c0ebb358d6c6a8946c2b52f14b557763ff778a1f8bc4b7271ae6cf428dbaf",
+      "hash": "sha256:e90e21ebac3ef37d6b8d3fd59e99dcfc9244888683cf72363b2c02223b5706ec",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f77893467d2063aaedf01b652761a9c2bb76bb5c1c2c3672926f340eba5d3523",
+      "hash": "sha256:7904cd4b4ed871b30191d3061ad749a441f0a60641efc70ef9d25735c1f7b3a9",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f757ffb700abbb5e35bd91369e3ef176850aa7074dd61f50ad8b4caa012dfbf2",
+      "hash": "sha256:cc274a665106622bc85a1f715d5101566bb419755ba201374b1bbc916787cd27",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6c84689a6f79f01fa938c04fc0035c729d2248d205969074cfde347c80fc6d03",
+      "hash": "sha256:8501af218e58b60de69f1d57a84c773dd98af2b3a7245337f5fc2208711b490c",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:66eec522143acf87a48276963381ef1617e69b6e82b958a73c43fac186a4e8be",
+      "hash": "sha256:e865ee342439d6ffa2eac7ae82d988dd949044f6856b25db6cd9823a45c5a896",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:025b743a6054fda4f16996ce694b0d883b193743ea52c545c2c168d7f570f289",
+      "hash": "sha256:068aa507575dbb8b3500b99b8a01cd853f288bfb89fcbf9649281bf3e97d4b0d",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -404,14 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:87b03fa88d4e6ca7196320995f352909f3cf83a0cb3db3aabdfc4fdf1084b8fd",
+      "hash": "sha256:5f7e9eaaf83497bbe9293cb86b94ed5147e12775eb42ae6ffbeb93efa8744428",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -444,14 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dfc34e775db916e221fd137733446b0357c19ba70d3f4d5366cb26c8fd3c0a40",
+      "hash": "sha256:5c10dc29aa0f5fb5cedb8149499a9c06e5f4aa1858686f5717617e171986c37d",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -484,14 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ec1656abfe83e93439af832517e5eba3329f74354694142799822c9e0c12ef15",
+      "hash": "sha256:75409a1a5deb87b904b8e6f320e2b1faeea5b548d89f5f9aeb9eed714a618a1a",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -524,14 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d3a6954cf3c7756429d47277629276dca1cc7a1917cf71f63f74036e7904854e",
+      "hash": "sha256:84a7178479985390ea40abdae65556c33570ecee7cc66dbf37c6c4e289bdec10",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -564,14 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:366fc3a2ed160196d68bacec516d062c9c81c24d2b72a96eceba5e4326142707",
+      "hash": "sha256:1741b1a73e9309729e61b168263083b0b21a53a4d45ec7f16cbf5a7db9f2e0fb",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/unequal-tower-crowns.png",
-      "hash": "sha256:7cab0cc75848cae5d30061f153fc6939f2c4bd5b1aacb189bbd046e9b901d01e",
+      "hash": "sha256:472e8bdd6c6a62c2859907a9b14851de5bac7b2a16375e0176289d468938c8d0",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-arch-porch-and-blind-facade.png",
-      "hash": "sha256:6f2d4816e19de26d940bfe9fd80760e00351ec2edc292f7622e0a87a96a1639d",
+      "hash": "sha256:77e485907cbe3c9f1435e89829db267d70cdfe53a010bb9c4eb855458107ffa2",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/raised-nave-and-aisles.png",
-      "hash": "sha256:40c8654a3e3ff83a74cfba2dcb370c3b73d2e76efbb1e44ec5bf8434cfa69fb4",
+      "hash": "sha256:5bbc90db912f0a26b43b932c590570c173c8fcad9640dde87d68f331fa22ea5e",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tall-triple-eastern-apses.png",
-      "hash": "sha256:16a1bef500ddf7714c8687dcef43e65b6d17885c7e3cb238b11e7c3817893d33",
+      "hash": "sha256:f62e53b4d0d13a6487a8922113931429ff43655b3621428e695d9a954a547104",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/barrel-crossing-and-high-choir.png",
-      "hash": "sha256:ca2f9580b8f1a5ae7f6907a2a4f77ae86942d3521c90f9c6e6901329d28b4159",
+      "hash": "sha256:bc9965db160a0a55ca6f2aaedaaa2715320b3df3005126c96211ef1e072515a4",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-stairs-and-open-portico.png",
-      "hash": "sha256:c6e4ab6ea81132008bc373fdc8fa3198e527380b9c4e4c3589bebd94dc496f45",
+      "hash": "sha256:368467357ddbcd5be808b5458a90bc5fa8c1f9ccdd6d11e77acf846b8da40087",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -844,14 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cefalu-skyline.png",
-      "hash": "sha256:ea0478d9242b79ce6420c31c3cc3840186b3170ec2446237a50e7abd1b4d5651",
+      "hash": "sha256:470f29f24c6bdbff224abb50689f2cc4ba515fc07fb2c89e1c9ad84af0a2676a",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cefalu-district.png",
-      "hash": "sha256:be13d34ffdf69194bec3836d0f5fbc2ff36a752e7ccd10c3efbdd4c1bf1c3778",
+      "hash": "sha256:c468185303c6b575b709076423fc914337dbb20b5e5304f666c864f6fee7b41a",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cefalu-street.png",
-      "hash": "sha256:50c7021d40705c0b28eceaf40a87386547a13fd4128e0b4024cba4b08fba398b",
+      "hash": "sha256:6b009e20fead2fdba83d13310ce0a5c9d01fff279f5fa3be459f9d8bb41c9529",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:706fbd6af4542af191b3f7b366fd13d05cef7ed6d7fcd8de9fccf3eb60067410",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33937,
+        "triangles": 33963,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cefalu-closeup.png",
-      "hash": "sha256:e04b618f7be9958413a1982bd3b68a8f349305a14a33134e9af5e0b32366d9fb",
+      "hash": "sha256:fb4e73c6dc46304f9b61f10c64b3d052b9d2c78bc6a8882f4e5639c024794192",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -1004,14 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:93174b34591fe8b5f498c035c57d94723f9eef67a935d2c96b73eaf334f174e8",
+      "hash": "sha256:0fe081054bcd4701ed500f20a1c0e31e716ca9f557b6b40326ef8ff5f359db17",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:968fd8e5cf874d26e1f2504a91ab50e858812c2af15602590cc95013f489dbe5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6c84689a6f79f01fa938c04fc0035c729d2248d205969074cfde347c80fc6d03",
+      "hash": "sha256:8501af218e58b60de69f1d57a84c773dd98af2b3a7245337f5fc2208711b490c",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:ad773c25d41e0e988dc510b1477e81f1f4ef949ee7c7d1c489ae4739741ffc39",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 27027,
+        "triangles": 27051,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e5f641863515a7c6b23abffe94acbc51f58eef3eb1d0db2539f0327dbb9be802",
+      "hash": "sha256:02cacaa00571cf86618a12e700556fbbe9c71380e6d29cc0b1aad4492ef8b0f8",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:706fbd6af4542af191b3f7b366fd13d05cef7ed6d7fcd8de9fccf3eb60067410",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 33937,
+        "triangles": 33963,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:23699a07beb87decc6487c1a92816f41c4bd62e9cc7360faa33caba0df6ef6f1",
+      "hash": "sha256:50dd8005493cd6e8a788efb2c3b23da8828522628de3319e55213034bd22ac75",
       "state": {
+        "assetId": "molen.worldgen.structure.cefalu_cathedral",
+        "runtimeHash": "sha256:930df512e8df8a8e3bf7b70adfd64393e515cc37c2110cf4c63dbd26b330e854",
+        "lodHash": "sha256:fd1fc7aa25d83c9bf57fe436d7b84b429bbf1c159c48a79cff04eadac1751368",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 35847,
+        "triangles": 35873,
         "groundY": -35,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sqc/cefalu_cathedral/terrain-review.terrain.json",
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.05,
+        "reviewCenter": [
+          -7.8507,
+          17.8612,
+          0.0394
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": -2.8797932657906435,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

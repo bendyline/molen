@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.stowe_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.stowe_house",
-    "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69"
+    "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47"
   },
-  "sourceHash": "sha256:860536554aa48dcfbc3a65dd642630e957c445c675c8400a3a6a58e7bdee44b6",
-  "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:65dbd037e4d565d6a32c9fa1e816d42ca55b141f02e08d82e3ba41c7f79f864f",
+  "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
-      "bytes": 51796,
-      "gzipBytes": 9662,
+      "hash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
+      "bytes": 55124,
+      "gzipBytes": 14364,
       "triangles": 668,
-      "cpuBytes": 50376,
-      "gpuBytes": 50376,
+      "cpuBytes": 50232,
+      "gpuBytes": 50232,
       "errorMeters": 0.6,
-      "drawCalls": 1
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
-      "bytes": 294632,
-      "gzipBytes": 65168,
-      "triangles": 3882,
-      "cpuBytes": 289692,
-      "gpuBytes": 289692,
+      "hash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
+      "bytes": 300016,
+      "gzipBytes": 66624,
+      "triangles": 3945,
+      "cpuBytes": 295076,
+      "gpuBytes": 295076,
       "errorMeters": 0.27,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2488b4560f3f589893785d0f34cedbdc17c2e9aa1e9e18e78599d829b88448de",
-      "bytes": 1158312,
-      "gzipBytes": 264961,
-      "triangles": 15529,
-      "cpuBytes": 1152116,
-      "gpuBytes": 1152116,
+      "hash": "sha256:8da71e4273d3c55c680cb25183fabbded3e11d9da4b9b2c206641cfc5543c61f",
+      "bytes": 1195596,
+      "gzipBytes": 274693,
+      "triangles": 16000,
+      "cpuBytes": 1189396,
+      "gpuBytes": 1189396,
       "errorMeters": 0.1,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
-      "bytes": 7492236,
-      "gzipBytes": 1460524,
-      "triangles": 62407,
-      "cpuBytes": 7488840,
-      "gpuBytes": 7488840,
+      "hash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
+      "bytes": 7683276,
+      "gzipBytes": 1462417,
+      "triangles": 63999,
+      "cpuBytes": 7679880,
+      "gpuBytes": 7679880,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:05b1e6725ea695d2682431491cd9489cefcc7a0285a5750b1398bb85f16e04f9",
+      "hash": "sha256:c49e4ac374796b76ea2bf8c50f5dd2075a58be5e11729bd154f4795251f339e0",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -133,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:51b533b3fb40d685953d7d05a8ed0fc057e49242c1358a7d2a531f286d2b31f9",
+      "hash": "sha256:a46cc93a51cba97ca4e70ee1d71fea359c9e62ebcf04fa71315b439610269365",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -177,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c47845d754489fb3d469464afe50f84d9e4455d4fcde54c276b5d6dd48a4eef9",
+      "hash": "sha256:b7365620cf3c43437a0f6ca189f014d7ccb5c464da203208a66b9a4288837f66",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -221,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c31022e9703576730f991ca41621e60fb98e21217735faceb60970515a724c1a",
+      "hash": "sha256:67147605ed24ab867c2aae32371551d068eded6b9cc7b918fb845fb46fca44d2",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -265,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:36db4d48f486d58b6af8f6d3c66ed5e98b0f1d93d709b90fd61b493a1a9a9247",
+      "hash": "sha256:62897e8036b37ed9a345a69ce92c26786b3ef378c02e9d1f0168775d0d48befb",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 18316,
+        "triangles": 18379,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -309,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0479102ea35bfee2eb247a9dd2a2fd66ac15a9a69ce71856ed2447c036673f2c",
+      "hash": "sha256:7a13639e935f89b4a14a117a1739e00a2492185874e488ed4a5f323d5cc74d3b",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18316,
+        "triangles": 18379,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -353,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:695e387d91c8f3eaf25b59e65621575788459b1fb8d49cdf44e66cd1ed801244",
+      "hash": "sha256:e742fb18d10d37c8b45382c588300e62e7dd38652f3cdd8b71fa154f1bb0f98d",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 18316,
+        "triangles": 18379,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -397,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3126842c0ce071da6c1d8cdb188e3ebe961dd765e2b9b49cd3495e58e279a1b7",
+      "hash": "sha256:b4426bd6d1211d52be16526ead05e0e722d83dc4d816cba46312da422e061f23",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18316,
+        "triangles": 18379,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -441,22 +506,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cfda73702d78f8e6153c24bdfc747a6d58793cb9f66619a0a40ebf7bf5d89c22",
+      "hash": "sha256:f39d00fbeb141e4cefe34cd5632a5b6c39cf674166ccbca2889a8f60055567f7",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
+        "drawCalls": 10,
         "triangles": 15102,
         "groundY": -7,
         "terrainFixture": {
@@ -485,22 +558,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:33778cc6eb369f915fb54fca783d0612f1299619570406909066a3ae275376f6",
+      "hash": "sha256:e22ca8b7005d06762d5e4d2ac08bd391154df3b5ac2b19ea6bec418656ed8bcf",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 10,
         "triangles": 15102,
         "groundY": -7,
         "terrainFixture": {
@@ -529,22 +610,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:25e2dad2d084daffaa8ad3017a8c265d8e4691b5aa4a3b988fd71ba5beb6fc73",
+      "hash": "sha256:902417871f0dfeb9b1f5fa2466c04ce8cc24c81b3ef99e4b6829741ca17ed6c0",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
+        "drawCalls": 10,
         "triangles": 15102,
         "groundY": -7,
         "terrainFixture": {
@@ -573,22 +662,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dcd45c7cdb8aa354427b68bcc26c59687fefb3fb6689485db8e605d94f036631",
+      "hash": "sha256:4fa40635788195a3aab12c6c1f3c4834bb4997828a782720686d3152ca61dce0",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 10,
         "triangles": 15102,
         "groundY": -7,
         "terrainFixture": {
@@ -617,22 +714,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6926306ca03e03f2f9cd0ac4b324342f34de069b06b76fb26ede0bf8b4888f9f",
+      "hash": "sha256:b5f3a039bf756a7593a92244a8bab9ca499dbd8c40b85f8c12a758e151bbee18",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
+        "drawCalls": 6,
         "triangles": 8862,
         "groundY": -7,
         "terrainFixture": {
@@ -661,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:28b42d38510abdc3da5ffaba35f498dc73b0cd06ceb25e14b3607b15f9ea9980",
+      "hash": "sha256:ee0333559feae288d76f12630cd6c971f8b1b3cb8f659ef0f3e0708b9ba5a4fe",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -705,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/back.png",
-      "hash": "sha256:c06d4c56ae6694c2be6f9baeebb9d7f286675300616b4ada27e5f3adb57cc109",
+      "hash": "sha256:1cd18156c24d7efaa3c9bd3a5036b77e07ef878841246670adee477e634eb7a0",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -749,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-capital-crown.png",
-      "hash": "sha256:9f51009e5627afbfe07f49536c00ecff1c9c98484109a8b529940be61221e988",
+      "hash": "sha256:286537c872e01c97a9fdada25a4bebff216ce37d1a9ff31a0e64da66561ce9cb",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -793,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-portico-capitals.png",
-      "hash": "sha256:5873e54531835730a6dbc712d46d093a9b4ded51987bac8d76f6bea6badb6d40",
+      "hash": "sha256:8c532df2f215ae80b3e55bc8b99e1ab5f5cd3087a7d3623fa54d665377d2378f",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -837,22 +974,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4329e3f2f6f24ddeef56c12baba75bd0d362b782cc63b4b59e1bf8b6f4fefe8d",
+      "hash": "sha256:08e31ecf57fbd43db47dae2587eae889ee9311f9aa349ca3b0013a1659f3f76b",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:5b2aba0626b26df9404cb0ff1a51ee741fc1a37aa6211da13658ba54cf473ae5",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:9eda6daa47b180efc36d3347515f99b584b8b51053449aa49eb96f3319ab102a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
+        "drawCalls": 10,
         "triangles": 15102,
         "groundY": -7,
         "terrainFixture": {
@@ -881,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0479102ea35bfee2eb247a9dd2a2fd66ac15a9a69ce71856ed2447c036673f2c",
+      "hash": "sha256:7a13639e935f89b4a14a117a1739e00a2492185874e488ed4a5f323d5cc74d3b",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:0cfa9e70a4865855175aabd5bbff449f000069dd0963805367e011dac9353a88",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18316,
+        "triangles": 18379,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -925,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:69dd794710fdc191e435b0ecaf387d2a2ef7fed531f58044779ab58e1fcfeb52",
+      "hash": "sha256:b99294218401d3ac9a40085dd3b7526f5fae2c0898b54c52c84227d5d48021e2",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:2488b4560f3f589893785d0f34cedbdc17c2e9aa1e9e18e78599d829b88448de",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:8da71e4273d3c55c680cb25183fabbded3e11d9da4b9b2c206641cfc5543c61f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 29963,
+        "triangles": 30434,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -969,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:30fcd16845cc0b851188d6d57952430b4786420a6f6b6bf8aa3cab5e8f9513d5",
+      "hash": "sha256:4daa04eefe17e4790ddb2b34bd7e3bee08cda1433ee0add7fec1ebe38920dc6a",
       "state": {
         "assetId": "molen.worldgen.structure.stowe_house",
-        "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-        "lodHash": "sha256:d268a128f194d358b14f949f30ffa99097db96711a94ed27c4cf8bde9ec597b9",
+        "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+        "lodHash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 76841,
+        "triangles": 78433,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/stowe_house/terrain-review.terrain.json",
@@ -1013,6 +1182,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.65,
+          10.4,
+          -14.7875
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

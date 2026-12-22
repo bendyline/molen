@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildForbiddenCity } from './forbidden-city-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/wx/wx4/forbidden_city/',
@@ -69,10 +70,13 @@ function build(out, detail) {
   };
   buildForbiddenCity(emit, detail, r);
 }
-export const buildForbiddenSkyline = (o) => build(o, 0),
-  buildForbiddenDistrict = (o) => build(o, 1),
-  buildForbiddenStreet = (o) => build(o, 2),
-  buildForbiddenCloseup = (o) => build(o, 3);
+export const buildForbiddenSkyline = outward((o) => build(o, 0), {
+    grade: -12,
+    maxTriangles: 1000,
+  }),
+  buildForbiddenDistrict = outward((o) => build(o, 1), { grade: -12, maxTriangles: 4000 }),
+  buildForbiddenStreet = outward((o) => build(o, 2), { grade: -12, maxTriangles: 16000 }),
+  buildForbiddenCloseup = outward((o) => build(o, 3), { grade: -12, maxTriangles: 64000 });
 export const forbiddenStudy = {
   id: 'forbidden_city',
   key: 'forbidden_city',

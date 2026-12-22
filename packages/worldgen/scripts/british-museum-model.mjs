@@ -3,6 +3,10 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildBritishMuseum } from './british-museum-geometry.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['roof'];
 
 const source = new URL(
     '../../../content/worldgen/source/places/gc/gcp/british_museum/',
@@ -72,10 +76,10 @@ function build(out, detail) {
   };
   buildBritishMuseum(emit, detail, r);
 }
-export const buildBritishSkyline = (o) => build(o, 0),
-  buildBritishDistrict = (o) => build(o, 1),
-  buildBritishStreet = (o) => build(o, 2),
-  buildBritishCloseup = (o) => build(o, 3);
+export const buildBritishSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildBritishDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildBritishStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildBritishCloseup = layered((o) => build(o, 3), { over: LAYERS });
 export const britishStudy = {
   id: 'british_museum',
   key: 'british_museum',

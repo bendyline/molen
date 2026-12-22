@@ -17,6 +17,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const surfaces = {
   stone: surface('foundation', 'stone_ashlar'),
@@ -473,7 +474,7 @@ const castle = pavilion(
       { name: 'south-gate-and-crown-bakery', position: [6, 13, 66], lookAt: [-7, 7, 22] },
     ],
   },
-  draw,
+  layered(draw),
 );
 export const { skyline, district, street, closeup } = castle;
 export const model = { ...castle.model, category: 'castle' };

@@ -18,6 +18,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -39,7 +40,6 @@ const colors = palette({
   green: '466e60',
   mutedGold: 'a48653',
   paleRoof: 'ac9d89',
-  tile: 'a67963',
   fabric: 'c0b6a0',
   fabricShade: 'ada28c',
   rib: '706c60',
@@ -172,9 +172,10 @@ function hippedRoof(out, x, z, width, length, base, rise, ridgeLength) {
   const ring = shape(x, z, width, length).map((p) => at(p, base));
   const near = [x, base + rise, z + ridgeLength / 2],
     far = [x, base + rise, z - ridgeLength / 2];
-  face(out, 'roof', [ring[0], ring[1], near], up, colors.tile);
+  // One pale covering all round: the ends in red tile read as wedges lying on the roof.
+  face(out, 'roof', [ring[0], ring[1], near], up, colors.paleRoof);
   face(out, 'roof', [ring[1], ring[2], far, near], up, colors.paleRoof);
-  face(out, 'roof', [ring[2], ring[3], far], up, colors.tile);
+  face(out, 'roof', [ring[2], ring[3], far], up, colors.paleRoof);
   face(out, 'roof', [ring[3], ring[0], near, far], up, colors.paleRoof);
 }
 
@@ -502,7 +503,7 @@ function greenGate(out, level) {
       [20.2, 0.13],
       [20.64, 0.034],
     ],
-    8,
+    level === 0 ? 4 : 8,
     colors.mutedGold,
   );
   if (level > 0) {
@@ -539,7 +540,7 @@ function greenGate(out, level) {
       [cornice + 5.52, 0.17],
       [cornice + 5.96, 0.025],
     ],
-    8,
+    level === 0 ? 4 : 8,
     colors.mutedGold,
   );
 }
@@ -638,10 +639,10 @@ function build(out, level) {
   greenGate(out, level);
   umbrellas(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 const recipe = 'al-hussein-mosque-model.mjs',
   camera = [-82, 53, 131],
   lookAt = [0, 13, 17];

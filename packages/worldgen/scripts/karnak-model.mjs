@@ -11,6 +11,7 @@ import {
 } from './karnak-ptah-taharqa-model.mjs';
 import { buildKarnakSouth, karnakSouthCandidateId } from './karnak-south-model.mjs';
 import { buildKarnakWest, karnakWestCandidateId } from './karnak-west-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/ss/ssx/karnak_temple_complex/',
@@ -570,10 +571,10 @@ function build(out, d, posed = true, groundJoin = true) {
     for (const facet of foundations.levels[name]) face('flat', facet.points, facet.normal);
   }
 }
-export const buildKarnakSkyline = (o) => build(o, 0),
-  buildKarnakDistrict = (o) => build(o, 1),
-  buildKarnakStreet = (o) => build(o, 2),
-  buildKarnakCloseup = (o) => build(o, 3);
+export const buildKarnakSkyline = layered((o) => build(o, 0)),
+  buildKarnakDistrict = layered((o) => build(o, 1)),
+  buildKarnakStreet = layered((o) => build(o, 2)),
+  buildKarnakCloseup = layered((o) => build(o, 3));
 /** Reconstruct the complete detailed master before geographic vertical poses. */
 export const buildKarnakUnposed = (o) => build(o, 4, false);
 /** Authoring tools derive ground joins from the graded body, avoiding a circular dependency. */
@@ -587,7 +588,7 @@ export const karnakStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

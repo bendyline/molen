@@ -15,7 +15,7 @@ Science Museum connected exterior on its actual long mapped footprint: giant Ion
 
 ## Model and axes
 
-39,285 triangles; 117,735 vertices; 7 material groups; 4,714,192 bytes. Native bounds: -287.236, -3.079, -34.413 to 4.517, 29.900, 65.107. Source hash: `sha256:2d7a00b83ce2a02d91e116feac8f0e263e8420065ed7022a5d7c009f07099e26`.
+41,329 triangles; 123,867 vertices; 7 material groups; 4,959,472 bytes. Native bounds: -287.236, -3.079, -34.413 to 4.517, 29.900, 65.107. Source hash: `sha256:dbf806b5b2228ac7bc357fc08eadb280cf644fb5f7f16085c8f6facd8cdfdaef`.
 
 {"x":"east","y":"up","z":"south"}
 

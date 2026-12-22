@@ -8,6 +8,7 @@ import {
   panel,
   trimBlock,
 } from './montreal-museum-pavilion-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import { churchModel } from './tytuvenai-ensemble-geometry.mjs';
 
 const c = palette({
@@ -293,7 +294,11 @@ export function perimeterModel(url, config) {
   const slots = config.standing
     ? ['brick', 'stone', 'plaster', 'tile']
     : ['brick', 'stone', 'plaster'];
-  const asset = churchModel(url, { ...config, slots }, draw);
+  const asset = churchModel(
+    url,
+    { ...config, slots },
+    outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
+  );
   asset.model.category = 'landmark';
   asset.model.sourceLicense =
     'Independent reconstruction from the written Lithuanian heritage register, mapped location controls and open terrain tiles.';

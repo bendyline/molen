@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dover_castle",
-  "reviewedOn": "2026-10-12",
-  "inputHash": "sha256:d7ca0dc9e4f70a1a00bc55f5f7dd0de8492191223df1a54c21f9beb37a880375",
-  "sourceHash": "sha256:828ca564441df5aaf6c59fd6d7ac3e811a648881de370a243a8e505745b7b49b",
-  "runtimeHash": "sha256:bce9d2d0df976e19d0c0eeae644b979f91fe55ede2c12656a2bee31693d09708",
-  "captureReportHash": "sha256:1c1b2eb4b10fae1364a8bd8048b144e3599b44acf164edf4a954b4fced152b3c",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:e6db5f6dadd70d8f54ae52b055c42d6cde7f264b75960488c7dedf5383cadcfd",
+  "sourceHash": "sha256:4c7bc15c91de8cd5a12c730aa8b848ed639c5dcec27ff5628fb37f15c340e8f3",
+  "runtimeHash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+  "captureReportHash": "sha256:8b60d146f3c0463dfa28bdd3194bc2c083f51d5af2a9bcd371e732600fc32d63",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/great-tower-and-concentric-ward.png",
-      "shots/flint-keep-and-forebuilding.png",
-      "shots/roman-pharos-and-saxon-church.png",
-      "shots/western-curtain-and-constable-gate.png",
-      "shots/northern-spur-and-reduced-defenses.png",
-      "shots/later-barracks-and-chalk-hill.png"
+      "preview.png"
     ],
-    "notes": "Inspected all 11 final portable views after the keep-crown correction. The square banded Great Tower, four raised corner crowns, forebuilding, concentric ward, church/pharos group and selected barracks match the inspected picture at medium-fi scale. The runtime contains architecture; standard PMTiles supplies the surrounding hill."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 9.06% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.07% of one changed). The earlier findings still hold. Inspected all 11 final portable views after the keep-crown correction. The square banded Great Tower, four raised corner crowns, forebuilding, concentric ward, church/pharos group and selected barracks match the inspected picture at medium-fi scale. The runtime contains architecture; standard PMTiles supplies the surrounding hill.",
+    "captureReportHash": "sha256:8b60d146f3c0463dfa28bdd3194bc2c083f51d5af2a9bcd371e732600fc32d63"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c8aeca1c631149d50cd5bf0cf0c3d77cefb8bf318d88d3c4411227204f101b32",
+    "captureReportHash": "sha256:1b5bfc063f0cf6edb522830a4655181c3411f909346376f3d8ccc16a1f9d28c3",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/great-tower-and-concentric-ward.png",
-      "shots/shared/flint-keep-and-forebuilding.png",
-      "shots/shared/roman-pharos-and-saxon-church.png",
-      "shots/shared/western-curtain-and-constable-gate.png",
-      "shots/shared/northern-spur-and-reduced-defenses.png",
-      "shots/shared/later-barracks-and-chalk-hill.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all 11 final shared-material views. Five common stone/brick/slate/paving graphs and one explicit recess slot are bound correctly. Map placement retains true east/south orientation inside the cached site boundary. Material-cache reuse and unload checks passed. The shared fixture uses flat ground for materials and orientation; it does not establish hillside fit."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 11 final shared-material views. Five common stone/brick/slate/paving graphs and one explicit recess slot are bound correctly. Map placement retains true east/south orientation inside the cached site boundary. Material-cache reuse and unload checks passed. The shared fixture uses flat ground for materials and orientation; it does not establish hillside fit."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2d68d4eb39d89b42fe31912ac8065defd647642a263cc39190ecc57a99963734",
+    "captureReportHash": "sha256:89410259c509d4d9b181309a16a7527874fa418f70fb20b05a40bede3b3f0906",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/great-tower-and-concentric-ward.png",
-      "medium-fi/flint-keep-and-forebuilding.png",
-      "medium-fi/roman-pharos-and-saxon-church.png",
-      "medium-fi/western-curtain-and-constable-gate.png",
-      "medium-fi/northern-spur-and-reduced-defenses.png",
-      "medium-fi/later-barracks-and-chalk-hill.png",
-      "medium-fi/whole-dover-skyline.png",
-      "medium-fi/whole-dover-district.png",
-      "medium-fi/whole-dover-street.png",
-      "medium-fi/whole-dover-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all 27 final medium-fi views on retained PMTiles ground: noon/late lighting, high/economy quality, silhouette, six feature views and four matched tier views. Keep/church floors and outer defenses fit the coarse hill without a second embedded terrain patch; site structure and crown remain readable through LOD transitions."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 27 final medium-fi views on retained PMTiles ground: noon/late lighting, high/economy quality, silhouette, six feature views and four matched tier views. Keep/church floors and outer defenses fit the coarse hill without a second embedded terrain patch; site structure and crown remain readable through LOD transitions."
   },
   "geographicReview": {
     "status": "passed",
@@ -98,9 +53,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/u1/u10/dover_castle/models/source.glb",
-        "hash": "sha256:828ca564441df5aaf6c59fd6d7ac3e811a648881de370a243a8e505745b7b49b",
-        "bytes": 571596,
-        "triangles": 4732,
+        "hash": "sha256:4c7bc15c91de8cd5a12c730aa8b848ed639c5dcec27ff5628fb37f15c340e8f3",
+        "bytes": 601356,
+        "triangles": 4980,
         "materials": 6,
         "images": 0,
         "min": [
@@ -119,9 +74,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/u1/u10/dover_castle/model.glb",
-        "hash": "sha256:bce9d2d0df976e19d0c0eeae644b979f91fe55ede2c12656a2bee31693d09708",
-        "bytes": 571040,
-        "triangles": 4732,
+        "hash": "sha256:521ce77a4df1721f65256e87535fc4dcbc3dfc02acdf92952cffb8d5d5f369ed",
+        "bytes": 600800,
+        "triangles": 4980,
         "materials": 6,
         "images": 0,
         "min": [
@@ -140,9 +95,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/u1/u10/dover_castle/model.skyline.glb",
-        "hash": "sha256:5e572ed82099c4bb587f1cd2032f8deca871359eca266ed2025672c0e3e4d869",
-        "bytes": 83480,
-        "triangles": 846,
+        "hash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
+        "bytes": 84392,
+        "triangles": 854,
         "materials": 1,
         "images": 0,
         "min": [
@@ -161,9 +116,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/u1/u10/dover_castle/model.district.glb",
-        "hash": "sha256:e851c6605bc263cd2fc1c9a6a28ddce954b7289f4f1dee80a48a8c1c8ea61328",
-        "bytes": 226508,
-        "triangles": 2836,
+        "hash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
+        "bytes": 231380,
+        "triangles": 2892,
         "materials": 6,
         "images": 0,
         "min": [
@@ -182,9 +137,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/u1/u10/dover_castle/model.street.glb",
-        "hash": "sha256:ec845a24a6bf5f78c47014003b0019d5e29cc0a09a01b15d9fa07198150fdaf3",
-        "bytes": 367936,
-        "triangles": 4492,
+        "hash": "sha256:83c76cf278d4e04c3443646117607f536b8fc416afe8775369816934e6ed6e4d",
+        "bytes": 389224,
+        "triangles": 4740,
         "materials": 6,
         "images": 0,
         "min": [
@@ -203,9 +158,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/u1/u10/dover_castle/model.closeup.glb",
-        "hash": "sha256:8913c5e688105ca4029ab0139978068b61d748b81f146c76ca69d1a750d348b0",
-        "bytes": 386656,
-        "triangles": 4732,
+        "hash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
+        "bytes": 407944,
+        "triangles": 4980,
         "materials": 6,
         "images": 0,
         "min": [
@@ -230,58 +185,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:ad72ee4c942a54ca10c4c871defa32fba4917c25a1f0513ca7f98d594310d42b",
+    "recipeHash": "sha256:eef9123d256421e58f7b8a597f70c85155bb6b53126e0086f1b2844cb0bd6731",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:5e572ed82099c4bb587f1cd2032f8deca871359eca266ed2025672c0e3e4d869",
-        "bytes": 83480,
-        "gzipBytes": 14127,
-        "triangles": 846,
-        "cpuBytes": 82044,
-        "gpuBytes": 82044,
+        "hash": "sha256:f316066dc91b4edf4b5b1cac7821daef353257be1c813478a5849678b166b761",
+        "bytes": 84392,
+        "gzipBytes": 14421,
+        "triangles": 854,
+        "cpuBytes": 82956,
+        "gpuBytes": 82956,
         "errorMeters": 1,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:e851c6605bc263cd2fc1c9a6a28ddce954b7289f4f1dee80a48a8c1c8ea61328",
-        "bytes": 226508,
-        "gzipBytes": 58099,
-        "triangles": 2836,
-        "cpuBytes": 219156,
-        "gpuBytes": 219156,
+        "hash": "sha256:d7271c53ecaf2279ac4c4e0909a14e2c85f2b33c199324805341329d9eb85fd0",
+        "bytes": 231380,
+        "gzipBytes": 59121,
+        "triangles": 2892,
+        "cpuBytes": 224028,
+        "gpuBytes": 224028,
         "errorMeters": 0.7,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ec845a24a6bf5f78c47014003b0019d5e29cc0a09a01b15d9fa07198150fdaf3",
-        "bytes": 367936,
-        "gzipBytes": 87543,
-        "triangles": 4492,
-        "cpuBytes": 360564,
-        "gpuBytes": 360564,
+        "hash": "sha256:83c76cf278d4e04c3443646117607f536b8fc416afe8775369816934e6ed6e4d",
+        "bytes": 389224,
+        "gzipBytes": 92436,
+        "triangles": 4740,
+        "cpuBytes": 381852,
+        "gpuBytes": 381852,
         "errorMeters": 0.3,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:8913c5e688105ca4029ab0139978068b61d748b81f146c76ca69d1a750d348b0",
-        "bytes": 386656,
-        "gzipBytes": 91583,
-        "triangles": 4732,
-        "cpuBytes": 379284,
-        "gpuBytes": 379284,
+        "hash": "sha256:a301ff1baf8e0bcbb1057da17079aa15c929d9a5032b67b656b02100412a4264",
+        "bytes": 407944,
+        "gzipBytes": 96531,
+        "triangles": 4980,
+        "cpuBytes": 400572,
+        "gpuBytes": 400572,
         "errorMeters": 0.1,
         "drawCalls": 6
       }
     ],
-    "initialBytes": 309988,
+    "initialBytes": 315772,
     "notes": "skyline: 846 triangles, 83480 bytes, 1 draws; district: 2836 triangles, 226508 bytes, 6 draws; street: 4492 triangles, 367936 bytes, 6 draws; closeup: 4732 triangles, 386656 bytes, 6 draws. Initial skyline+district 309988 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured."
   },
   "limitations": [

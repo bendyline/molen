@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-    "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44"
+    "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01"
   },
-  "sourceHash": "sha256:0e45fc7b2a84047a9f10642b7d967b21a8d41fa339d2a776b5250e1532229887",
-  "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:95b96a444297bb75aed4d293ab57408d7905295f0fdacf9dcc802d62d2456e2e",
+  "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
-      "bytes": 91824,
-      "gzipBytes": 24795,
-      "triangles": 996,
-      "cpuBytes": 85608,
-      "gpuBytes": 85608,
+      "hash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
+      "bytes": 91632,
+      "gzipBytes": 24828,
+      "triangles": 1000,
+      "cpuBytes": 85416,
+      "gpuBytes": 85416,
       "errorMeters": 0.8,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
-      "bytes": 306416,
-      "gzipBytes": 82949,
-      "triangles": 3368,
-      "cpuBytes": 299064,
-      "gpuBytes": 299064,
+      "hash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
+      "bytes": 356732,
+      "gzipBytes": 93699,
+      "triangles": 4000,
+      "cpuBytes": 349376,
+      "gpuBytes": 349376,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:586309356940e31966dbbadaef86f00829ddf995107624919968c1213a7beaba",
-      "bytes": 1521388,
-      "gzipBytes": 407727,
-      "triangles": 15824,
-      "cpuBytes": 1513992,
-      "gpuBytes": 1513992,
+      "hash": "sha256:4c399a7787013519f667b2703e96fb88861424792637d323387b199e15fadc9f",
+      "bytes": 1539148,
+      "gzipBytes": 412943,
+      "triangles": 16000,
+      "cpuBytes": 1531752,
+      "gpuBytes": 1531752,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
-      "bytes": 5467448,
-      "gzipBytes": 1429091,
-      "triangles": 56284,
-      "cpuBytes": 5460024,
-      "gpuBytes": 5460024,
+      "hash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
+      "bytes": 5616584,
+      "gzipBytes": 1473327,
+      "triangles": 57831,
+      "cpuBytes": 5609160,
+      "gpuBytes": 5609160,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -86,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:de51d1f46c116a9d7185d0c5d3047597f6d877d1353c1192a107d40522e8cbc9",
+      "hash": "sha256:0d9f0c5318eff09bb7fecc9f8c103781ff3f9268956ae586c35543c1e785ea71",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -121,23 +130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3765213f076093c06c66fa0ddc7b2772c570470f186cece142ff525e34e4c745",
+      "hash": "sha256:8f0ad78210a5028b0dbc0a4422447905ea9ea4984f00299629fa7cecacfcbe05",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -162,23 +179,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c9a94cf3d162c1e5a72ad6732f6568d4c6b55dcc056adeaeaedb523a0dba2741",
+      "hash": "sha256:b5b07b21aa4027546ece5c2ddb0c386ba684c5a6c533965eefc280f2a8a81998",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -203,23 +228,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a624d460ce6bf14a4a72aa1325a20a50d95b9a52ccd80b9e34c75d6d2e1e3dce",
+      "hash": "sha256:3a040b7546e17cb582f366966e1f62aa5de76e1824806985df573ca60e99e077",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -244,23 +277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2b268a5098f2ab2132583fb1e9a1f391af3baefe6781b3790732859d79dcb4b7",
+      "hash": "sha256:6318016e194dc0bcb02d159911e0231f8ae80d49ae7441442ffb57767ee748d3",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9130,
+        "triangles": 9685,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -285,23 +326,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0fca0ea3b4e61371b866b7a3db0183b034bb44b43ed89d4f1731091eef76fe49",
+      "hash": "sha256:d29dc325cc2157d46e5c7e962197b10eb79a48bca46af7780ef619b866d06872",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9130,
+        "triangles": 9685,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -326,23 +375,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:87d2b9492760fc1fc3f83d99166316588649abab781c3e3ebd5a1f228778640c",
+      "hash": "sha256:c2703fd0f4089c1d7f58ba8bd01acdfa16d6f8f5a882e40c2dfde9ab08b35620",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9130,
+        "triangles": 9685,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -367,23 +424,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dea2f3dfc8d759db3fa7074dadbe99160f29c025571682cb29ccc1f518d12738",
+      "hash": "sha256:7b506e67b173ad7ee27f2adaefc6d67b65ebb02c463d562a203fadf2adec9862",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9130,
+        "triangles": 9685,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -408,23 +473,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5cd39b1ef95cc1a9a751156e74f96abaa64677c26cd325d9d875641c7bc658e3",
+      "hash": "sha256:39619181723fa1e5c73d363a98f5afadbb299eac68fec2a2cbcc1b2121df02f1",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7098,
+        "triangles": 7110,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -449,23 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c4be897d64dc1c8ec38ad123f087c3c1edb62d4d180f84984f7c25fa682c147c",
+      "hash": "sha256:f38556ce7279107152fcf2c95720f5907e12b3aca880ddec5f3958916b26f52f",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7098,
+        "triangles": 7110,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -490,23 +571,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c7847d399085ad0971f540e2b6298775df72d42d2b2cd23229db73804f257efe",
+      "hash": "sha256:15dd416d6bb24db44de86a11e2334498920fab01fee345f6b8af8d735d29475b",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 7098,
+        "triangles": 7110,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -531,23 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:086fffa055f68e4076352eb66cce3b9326f74c4159e03ed9d6bdc560f08916d0",
+      "hash": "sha256:1707ce09cf88c244ab2e0705db7db513a0cc1c59a46873f489d769e62558888e",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7098,
+        "triangles": 7110,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -572,23 +669,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d577ed1c8f1efa00f7e51c9e20cc41dab72d4438c59f0cac18189dcf3457917e",
+      "hash": "sha256:4d405e6cb6eeecfb06adcdc1d34daeac7ea6488c5b15a3a51e90f48757112d67",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 858,
+        "triangles": 870,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -613,23 +718,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/full-eleven-span-crossing-two-road-arches-and-fixed-center.png",
-      "hash": "sha256:f4f4df4fe89705159d76212a1e793d9d3f48d7c76895083658fb561dd6b55732",
+      "hash": "sha256:7a2c9b57faed067b4cec7ce26c384ca4045fe9f738ab718efcbd0961790bf23c",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7238,
+        "triangles": 7242,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -654,23 +767,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-vault-cutwaters-eagle-piers-balustrades-and-lamps.png",
-      "hash": "sha256:312e1c1fccc0390a2d6261302757ecb9e841bf42ee6c229497e0218f5dd1c377",
+      "hash": "sha256:12ca86d5758453f1783203e3c4f329fc8bc088b65cb14d42e01103a60005ea0e",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -695,23 +816,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fixed-steel-central-fascia-and-open-under-truss.png",
-      "hash": "sha256:27f8bd2da733fdfdd4d5313e97b465049f95613ccdee0d8e77e8ab22d40485d5",
+      "hash": "sha256:1ac5175a0c353eb801053ca7bb195a8be56bc40ed05e699ae6be2aadd7cd4240",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -736,23 +865,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/washington-entry-paired-gilded-horse-groups-and-ohio-road-arch.png",
-      "hash": "sha256:9922583c477cf6b27b51445c35b8aa20a81e8ae1f80ed1ecbfc07867d5fc2886",
+      "hash": "sha256:48e2c6ee4681e613760adb4af5bdded7d207a6f1b46350a4b15b6e6cc0a1ed3c",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 62526,
+        "triangles": 64073,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -777,23 +914,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-end-gw-parkway-through-arch-and-continuous-sidewalks.png",
-      "hash": "sha256:dd4c01e0af2fbceeb4980a619c9dca1398c7582b5c9daba68e7a6f6489f2da32",
+      "hash": "sha256:ce931927635a6e453df2cdebaa7b6223ba720110db9c4770c65fbda9835cf248",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -818,23 +963,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a679d7ad2c237a3d540acd7ce4614a0a5c31ce897b89d1b52c47add35ec726cb",
+      "hash": "sha256:dbc288b9ee57fc0fa6b2cd68752cab9f0d0c91cec2b4414911da1b809421d15a",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:8a46a0d6939fe79f84fd7eb286a75c1753de5f8771dc1b38e0922f3e918cc6cf",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:bf17a7eba2a4a2153ad6d89640664644234b4f8e0ff5c99960975a685d97f519",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 7098,
+        "triangles": 7110,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -859,23 +1012,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0fca0ea3b4e61371b866b7a3db0183b034bb44b43ed89d4f1731091eef76fe49",
+      "hash": "sha256:d29dc325cc2157d46e5c7e962197b10eb79a48bca46af7780ef619b866d06872",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:c06e16ab00ed73dd89740e97d02b863f687fdc87ac374bcc6ca9591b8496a849",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:326b22bff5fd150f97b41bd125cfc2ebe541654ac7bca47ad5e3e3aba87b4761",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9130,
+        "triangles": 9685,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -900,23 +1061,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4d8ec6925380a3dfe18cf5db239161c720bd370a02ee50425bd972ff30a99dbe",
+      "hash": "sha256:bd789f195b09a1052b79e28360c3f305d6aac5bf6c4899310f4cbbb38ee856df",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:586309356940e31966dbbadaef86f00829ddf995107624919968c1213a7beaba",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:4c399a7787013519f667b2703e96fb88861424792637d323387b199e15fadc9f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20862,
+        "triangles": 21038,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -941,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8f0264dd7dfcffbc86b079544c2e05782b48e2aee3175d858c6d007c2f89cdf5",
+      "hash": "sha256:2488b046a1432272bd33294a14300fb483c933f61c97263ea1c4edf72a7e0c6e",
       "state": {
         "assetId": "molen.worldgen.structure.arlington_memorial_bridge",
-        "runtimeHash": "sha256:e6a99933f399dcd2ab7fa2a1adafb902fcc515c86ee1b0242c1e7ef025b74c44",
-        "lodHash": "sha256:3596b9daae6c84e34b2ec78abb06f0a9b51b186851f7553c3c759b6d1358f935",
+        "runtimeHash": "sha256:176e244a04cdf95155943701e448fbd096a93ddab49a16c0dc1339d0eb1fde01",
+        "lodHash": "sha256:9bd3f35eb4657516cf07213bd1d726f4802251e556d25afd72ca46c54c1a9a04",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60274,
+        "triangles": 61821,
         "groundY": -0.08,
         "terrainFixture": null,
         "position": [
@@ -982,6 +1159,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

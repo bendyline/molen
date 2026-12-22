@@ -33,8 +33,8 @@ function ray(poly, a) {
   if (!hits.length) throw Error('Rostov envelope ray missed');
   return Math.max(...hits);
 }
-const outer = (a) => ray(rostovPlan.outer, a);
-function rounded(a, hx, hz, r, y = 0) {
+export const outer = (a) => ray(rostovPlan.outer, a);
+export function rounded(a, hx, hz, r, y = 0) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
   let t = Math.min(hx / (dx || 1e-9), hz / (dz || 1e-9));
@@ -98,7 +98,7 @@ const path = Array.from({ length: 1841 }, (_, i) => rounded((i * TAU) / 1840, 49
   dist = [0];
 for (let i = 1; i < path.length; i++)
   dist.push(dist.at(-1) + Math.hypot(path[i][0] - path[i - 1][0], path[i][2] - path[i - 1][2]));
-function angleAt(u) {
+export function angleAt(u) {
   const target = (((u % 1) + 1) % 1) * dist.at(-1);
   let i = 1;
   while (dist[i] < target) i++;
@@ -106,7 +106,7 @@ function angleAt(u) {
     p = mix(path[i - 1], path[i], t);
   return Math.atan2(p[0], p[2]);
 }
-function roofPoint(u, t, bulge = true) {
+export function roofPoint(u, t, bulge = true) {
   const a = angleAt(u),
     p = rounded(a, 49, 70, 6),
     r = Math.hypot(p[0], p[2]) + (outer(a) - Math.hypot(p[0], p[2])) * t;
@@ -276,7 +276,7 @@ function roof(out) {
       12,
     );
 }
-function seatPoint(a, row) {
+export function seatPoint(a, row) {
   const r0 = Math.hypot(...rounded(a, 44, 63, 11).filter((_, i) => i !== 1)),
     r1 = outer(a) - 16,
     t = row / 61,

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/sw/sw8/acrocorinth/';
 const read = (name) => JSON.parse(readFileSync(new URL(root + name, import.meta.url)));
@@ -506,7 +507,7 @@ export const acrocorinthStudy = {
   wikidataId: 'Q420810',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildAcrocorinthRuntime(o),
+  build: outward((o) => buildAcrocorinthRuntime(o), { ground: ['foliage'], grade: -142 }),
   brief:
     'Fortified twin ridge with three successive western gates,surviving terrain-following curtains,inner towers,rectangular Ottoman summit keep,citadel,cistern terrace and selected roofless remains. A relative terrain study,not a flat site-boundary extrusion.',
   appearance: {

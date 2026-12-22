@@ -1,3 +1,4 @@
+import { markRecoverable, recoverGeometry } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -8,6 +9,7 @@ import {
   markTerrainPavementSurface,
   markTerrainTileSurface,
   markTerrainWaterSurface,
+  releaseGroundCopies,
   setTerrainGroundCutout,
   setTerrainGroundCutouts,
   setTerrainWaterCutout,
@@ -28,6 +30,7 @@ import {
 } from '../src/pyramid-types';
 import { createTerrainSemanticObject, disposeTerrainSemanticObject } from '../src/semantic-client';
 import { createEmptyTerrainSemanticTile } from '../src/semantic-types';
+import { FakeBuffers } from './helpers/fake-buffers';
 
 function plane(size = 10): THREE.BufferGeometry {
   const g = new THREE.PlaneGeometry(size, size, 1, 1)
@@ -1017,6 +1020,91 @@ describe('model-owned ground openings', () => {
     expect(ground.geometry).toBe(source);
     expect(Array.from(source.getAttribute('tint').array)).toEqual(before.tint?.values);
     expect(area(source)).toBeCloseTo(40000, 4);
+    controller.dispose();
+  });
+  it('gives up a cut and its grid together, and cuts again from what the GPU holds', () => {
+    const root = new THREE.Group(),
+      ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(200, 200, 20, 20).rotateX(-Math.PI / 2).translate(100, 0, 100),
+      ),
+      owner = new THREE.Group(),
+      gl = new FakeBuffers();
+    markTerrainGroundSurface(ground);
+    markRecoverable(ground.geometry);
+    root.add(ground, owner);
+    setTerrainGroundCutout(owner, square);
+    const source = ground.geometry;
+    const whole = [...source.getAttribute('position').array];
+    const held = (geometry: THREE.BufferGeometry): number =>
+      [...Object.values(geometry.attributes), geometry.index].reduce(
+        (bytes, attribute) => bytes + ((attribute?.array.buffer as ArrayBuffer).byteLength ?? 0),
+        0,
+      );
+    // On the GPU before it is cut, as a tile is before it shows.
+    gl.prepare(root);
+    const controller = new TerrainGroundCutoutController();
+    controller.update(root);
+    const cut = ground.geometry;
+    expect(cut).not.toBe(source);
+    const opened = area(cut);
+    // The cut itself is not uploaded yet: nothing goes, for the two share their arrays.
+    expect(releaseGroundCopies(ground)).toEqual({ freed: 0, waiting: 'upload' });
+    expect(held(source)).toBeGreaterThan(0);
+    gl.prepare(root);
+    expect(releaseGroundCopies(ground).waiting).toBe(false);
+    expect(held(cut) + held(source)).toBe(0);
+    // Nothing changed: the cut stands, and nothing is read back to find that out.
+    expect(controller.update(root)).toBe(false);
+    owner.position.y += 1;
+    controller.update(root);
+    expect(ground.geometry).toBe(cut);
+    expect(gl.reads).toBe(0);
+    // Someone near reads the cut.
+    expect(recoverGeometry(cut)).toBe(true);
+    expect(area(cut)).toBeCloseTo(opened, 4);
+    releaseGroundCopies(ground);
+    // Another opening is cut from the grid, read back whole.
+    setTerrainGroundCutout(owner, [
+      [20, 20],
+      [60, 20],
+      [60, 60],
+      [20, 60],
+    ]);
+    controller.update(root);
+    const next = ground.geometry;
+    expect(next).not.toBe(cut);
+    expect(next).not.toBe(source);
+    expect(area(next)).toBeCloseTo(40_000 - 1_600, 2);
+    expect(held(cut)).toBe(0);
+    gl.prepare(root);
+    releaseGroundCopies(ground);
+    // Its openings gone, the grid draws again, and reads back as it was.
+    owner.visible = false;
+    controller.update(root);
+    expect(ground.geometry).toBe(source);
+    expect(recoverGeometry(source)).toBe(true);
+    expect([...source.getAttribute('position').array]).toEqual(whole);
+    controller.dispose();
+  });
+  it('leaves ground as it is while a lost graphics context has what it gave up', () => {
+    const root = new THREE.Group(),
+      ground = new THREE.Mesh(plane()),
+      owner = new THREE.Group(),
+      gl = new FakeBuffers();
+    markTerrainGroundSurface(ground);
+    markRecoverable(ground.geometry);
+    root.add(ground, owner);
+    const source = ground.geometry;
+    gl.prepare(root);
+    releaseGroundCopies(ground);
+    setTerrainGroundCutout(owner, square);
+    gl.lost = true;
+    const controller = new TerrainGroundCutoutController();
+    expect(controller.update(root)).toBe(false);
+    expect(ground.geometry).toBe(source);
+    gl.lost = false;
+    expect(controller.update(root)).toBe(true);
+    expect(ground.geometry).not.toBe(source);
     controller.dispose();
   });
   it('copies refreshed normals from the retained grid onto its cut without cutting again', () => {

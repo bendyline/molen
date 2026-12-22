@@ -4,6 +4,7 @@ import {
 import { beam, loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import { canopyOpening, stadiumOutline } from './site-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   footing: { slot: 'foundation', graph: 'stone_granite', roughness: .90 },
@@ -224,6 +225,6 @@ function build(sink,detail) {
   canopy(out,ring,detail);
 }
 
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildMaster=out=>build(out,2);
+export const buildSkyline=outward(out=>build(out,0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict=outward(out=>build(out,1), { grade: -2, maxTriangles: 4000 });
+export const buildMaster=outward(out=>build(out,2), { grade: -2 });

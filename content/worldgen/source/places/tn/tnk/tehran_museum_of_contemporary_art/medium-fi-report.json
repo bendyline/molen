@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-    "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2"
+    "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3"
   },
-  "sourceHash": "sha256:46b257c417dee6d0118990ce77cc3159486ad7e4e5339f09e084a934fa2024eb",
-  "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:ec33f5656df8403ccc3624a8716cc81bb23798706350a64c20190861c6c355e3",
+  "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
-      "bytes": 78428,
-      "gzipBytes": 20808,
+      "hash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
+      "bytes": 78496,
+      "gzipBytes": 21083,
       "triangles": 1000,
-      "cpuBytes": 72276,
-      "gpuBytes": 72276,
+      "cpuBytes": 72348,
+      "gpuBytes": 72348,
       "errorMeters": 0.62,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
-      "bytes": 194136,
-      "gzipBytes": 48091,
-      "triangles": 2440,
-      "cpuBytes": 186756,
-      "gpuBytes": 186756,
+      "hash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
+      "bytes": 194520,
+      "gzipBytes": 48578,
+      "triangles": 2444,
+      "cpuBytes": 187140,
+      "gpuBytes": 187140,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b90ade0fa44e2982bad58e4739549fe17fccf954e97cb8ecc434e9c0113999a1",
-      "bytes": 409620,
-      "gzipBytes": 100507,
-      "triangles": 5177,
-      "cpuBytes": 402224,
-      "gpuBytes": 402224,
+      "hash": "sha256:93262aa6ef5f8abf7b38fd9552b33fbeebeb998d3b089fbfdbb28a974ddc0de0",
+      "bytes": 410612,
+      "gzipBytes": 101056,
+      "triangles": 5186,
+      "cpuBytes": 403216,
+      "gpuBytes": 403216,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
-      "bytes": 457768,
-      "gzipBytes": 112068,
-      "triangles": 5749,
-      "cpuBytes": 450368,
-      "gpuBytes": 450368,
+      "hash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
+      "bytes": 459384,
+      "gzipBytes": 112698,
+      "triangles": 5760,
+      "cpuBytes": 451984,
+      "gpuBytes": 451984,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:772b5378a14332060920eb085e4a1b68a85993de7730fc9042398e80cb9c45f3",
+      "hash": "sha256:1c1d91fd98066a5b00a0d41522ceedb9e9458efa757dd88ca736af4be894bdfe",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4b6f099254da90a175b2cc298c2fc769df76c73cb23c222220e078d4d028ab13",
+      "hash": "sha256:a8f74e4a509d3a40892d4e894d2330288b349a55b730dd6071b2b73b80188ccb",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:32c5d540288dd49b8bcd353aad399e45c9873bb325a04c5c520f7f42fc0b1cff",
+      "hash": "sha256:aa98b371a533ab2dfafa9b152b3ae00d1d514c4aae302899bfa4c6c70b82850b",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:942e01b6c30c4c0fbffdf62f067aed8f5021e01656d30e4bb697e8cd0d81aab2",
+      "hash": "sha256:5a1e40d8a2ab27620f4b96f16bf841bd396d25c03c29ea8203dd887503b36532",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:156b491b8bc7cbede5c6bc7a9a55f843b9003595886d46ed979303db5b2a941c",
+      "hash": "sha256:b310bfa478f6de2e78ad8a1154fa2714ea880a4ee29882bb6ac8dd1426ad512d",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ee7a8ac9d8bd0b5401f283be8a4bde95eb1ee32ec6355a745443d4890d738705",
+      "hash": "sha256:ac83b89b47a18e4a56aaebcc28b19cbc9d9e3b97982dc3722c7d577969296062",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2951a26943aeb7401c283c733c6a1c04d4c59c81fe408ddada40cb4cb982423d",
+      "hash": "sha256:3ff64da96cefd9e0a58710e4537ea13a8ffd58e4a293866784055484e1e7dcfb",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4c099c416ad048fcb6498f095598b324b4b16e31a73b9f3e8671541be9c2058b",
+      "hash": "sha256:83a719b20b2ba11c3bd4dbd8ecd58473a66b1ac7e0eeec72cae11e5809ba7226",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -508,16 +515,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a3afeb4571b1e8228f751391ed1d754d37cffc12a4b039826e0eace110694a6b",
+      "hash": "sha256:cdfe8720777d8885a1655147b130f7908acba3aa44253c110a41cc175fe70e8c",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -560,16 +567,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a4668595dd88fe0193cac386b9b6a98770d4790cf613e3fa50aff4b911acf73b",
+      "hash": "sha256:2ebd1904373e2004363da024404a7a45af1fc128e27a64132391064d2fb892e4",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -612,16 +619,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5058fe46844a6d5290892645aefe45b307b4d9a5f73eb8f10bcf06a7986a745c",
+      "hash": "sha256:f45b786b7c3cc0363abe2ecf337209ab25cec9bf7913832c4870539f9bf82bc4",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -664,16 +671,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dc21e6a9f47006633c2bd23c95c09f9ac9e48ac45b59f991e279255c202347be",
+      "hash": "sha256:abcd9a3c93e67a671851c48b20552b37962a38536f2cc3a167e5b7fee9a6a1eb",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -716,16 +723,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9422749dbfb9beb41ffa109ca588841f043cdcfd935356a28ee297267100d8e6",
+      "hash": "sha256:c41e2eebc04abff5ccc43161d4037293e50c129fe80f41429baf0084fa11b588",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kargar-entrance-and-foyer.png",
-      "hash": "sha256:db7bce5deec82ce25f200e987d2a1c4a9a0f3485fecde98515797883ce5f5939",
+      "hash": "sha256:c8e474ac1b99d9b0c6babf079460037fef6abc84462a4b0438fbee9821cc892b",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terraced-sculpture-court.png",
-      "hash": "sha256:50ea9a925954fa7a117d61b241541b2f98bfb849dd50c5c2ae804035ac43fc72",
+      "hash": "sha256:be6eff5bc15f5ead9e12ae011a18101ed3af77fc8ca8827977477f85f071f195",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gallery-roof-and-light-catchers.png",
-      "hash": "sha256:10d4148f9442a0a5e5297b6ccf40fd43f44c7186f0158e22d5009d054f28b1aa",
+      "hash": "sha256:5170927497b641c2c70734de1a02c2a0f6685c1fcd7d936ea0f409409208aa40",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -924,16 +931,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-skyline.png",
-      "hash": "sha256:11a964d45bbe553197ac23300fbed9e4449b8387b2ce87017e45b39a15e37613",
+      "hash": "sha256:a234005edbdbf384db469b3f574100d5606212737a9b378bf98d4da49a67b65e",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-district.png",
-      "hash": "sha256:bbd44292ed5889855b35cca007afee22831efee94c3fedbe7b75a997ca473590",
+      "hash": "sha256:b5bd7fcd2d41d0c8d7d4aec12b270972cf7737fe6bec60854169128a1465866a",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-street.png",
-      "hash": "sha256:9b569353c1fb724d3f1f5a065e8c9e5e0b9e8e82cc909c0fba15d64d6b56ff07",
+      "hash": "sha256:fedc331e3e5398efb611d39afa9995a894b1565510387787fd7875680a0c636f",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:b90ade0fa44e2982bad58e4739549fe17fccf954e97cb8ecc434e9c0113999a1",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:93262aa6ef5f8abf7b38fd9552b33fbeebeb998d3b089fbfdbb28a974ddc0de0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44187,
+        "triangles": 44196,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-closeup.png",
-      "hash": "sha256:1eabbee20545fdbf20bc69b591bcbabdb64440cdb17b0b72e62dda0c46271042",
+      "hash": "sha256:5f810958af4c9d1f03bcc2f5666f46ea6de0127c32e36dd3f4a5c0d485b811f0",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1132,16 +1139,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f122ff65c826567a786b7873815b3c859e97891d9b03246e36508726772f5c4c",
+      "hash": "sha256:2c446fc859daf3d55f0c019fcb80e4c5b470d5026e32e671aa87c7b82bb2422f",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:55d13ca9c99230ba6ca424760de67f4f5e8e4477203fca0ef922b287a878502c",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:7f04ca9f760a1d25b895c0e3ba3e49f356446d3bae1b0f45b1ba078b05b5748a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ee7a8ac9d8bd0b5401f283be8a4bde95eb1ee32ec6355a745443d4890d738705",
+      "hash": "sha256:ac83b89b47a18e4a56aaebcc28b19cbc9d9e3b97982dc3722c7d577969296062",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:216b17a01c2941651c8f95581a55dd0132a27c4833a150203c3d6b80b6739c5d",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:033dadb20f5c923dcb8632006d406027a887ef626b1ceba205984083ab7174a2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41450,
+        "triangles": 41454,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9e3824553c355cd7f8b8edf54120db658943388a1a1320625c7ca4a7a1ff163c",
+      "hash": "sha256:fdab9feb0b62e340395cdab655688ccdbcbff2b42a00a409452c253b387f5fb0",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:b90ade0fa44e2982bad58e4739549fe17fccf954e97cb8ecc434e9c0113999a1",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:93262aa6ef5f8abf7b38fd9552b33fbeebeb998d3b089fbfdbb28a974ddc0de0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44187,
+        "triangles": 44196,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:753c991c477e7901d540b3491c27b4b225e85680aefdee59d9c2ec5700ba6d21",
+      "hash": "sha256:2e913e38efc8f573a6acb5f47b935f7656621d64f1cfe02fefa73f312bf3d85e",
       "state": {
         "assetId": "molen.worldgen.structure.tehran_museum_of_contemporary_art",
-        "runtimeHash": "sha256:aa0c539ffaaf77faef874938147472570d0aa49b06c85c8190ff4d873ceb3dd2",
-        "lodHash": "sha256:c83574458455736327c113765128153e24d4199942d4114aaddeffe3eeee487f",
+        "runtimeHash": "sha256:36cceab274b518dbd0f67f4bd8fa8330888f72c673e4b176091621379a4f93a3",
+        "lodHash": "sha256:a95d0d8e766c244ba72ef632bc84fb781cca824b703f772f6af432ec176ba9cb",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44759,
+        "triangles": 44770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

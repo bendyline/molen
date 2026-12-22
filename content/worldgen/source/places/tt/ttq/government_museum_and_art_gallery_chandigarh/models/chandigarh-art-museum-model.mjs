@@ -12,6 +12,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 const frame = read('map-frame.json');
@@ -521,10 +522,10 @@ function build(out, lod) {
   roofDrain(out, -5.4, false, lod);
 }
 
-export const chandigarhSkyline = (out) => build(out, 0);
-export const chandigarhDistrict = (out) => build(out, 1);
-export const chandigarhStreet = (out) => build(out, 2);
-export const chandigarhCloseup = (out) => build(out, 3);
+export const chandigarhSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const chandigarhDistrict = outward((out) => build(out, 1));
+export const chandigarhStreet = outward((out) => build(out, 2));
+export const chandigarhCloseup = outward((out) => build(out, 3));
 
 const recipe = 'chandigarh-art-museum-model.mjs';
 const camera = [-69, 31, 105];

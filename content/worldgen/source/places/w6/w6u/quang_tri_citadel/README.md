@@ -14,4 +14,4 @@ The gate photo shows the site in 2012. Its event banner, flags and other tempora
 
 Wall fragment heights, parapet details, the central lamp’s section, the small exhibition building’s elevations and the student memorial’s position inside the documented northeastern quadrant are estimated.
 
-Build: `node content/worldgen/source/places/w6/w6u/quang_tri_citadel/models/generate-quang-tri-citadel.mjs`. Add `--check` to verify exact regeneration. 8624 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w6/w6u/quang_tri_citadel/models/generate-quang-tri-citadel.mjs`. Add `--check` to verify exact regeneration. 10309 triangles; 8 materials; no embedded photographs.

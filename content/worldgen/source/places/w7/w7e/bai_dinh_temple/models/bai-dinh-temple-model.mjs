@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -1114,10 +1115,10 @@ export function buildBaiDinh(o, _frame, lod = 3) {
   gateway(o, -60, -531, 32, 13, F.innerGate, lod);
   ancient(o, lod);
 }
-export const baiDinhSkyline = (o) => buildBaiDinh(o, null, 0),
-  baiDinhDistrict = (o) => buildBaiDinh(o, null, 1),
-  baiDinhStreet = (o) => buildBaiDinh(o, null, 2),
-  baiDinhCloseup = (o) => buildBaiDinh(o, null, 3);
+export const baiDinhSkyline = outward((o) => buildBaiDinh(o, null, 0), { grade: -17, maxTriangles: 1000 }),
+  baiDinhDistrict = outward((o) => buildBaiDinh(o, null, 1), { grade: -17, maxTriangles: 4000 }),
+  baiDinhStreet = outward((o) => buildBaiDinh(o, null, 2), { grade: -17, maxTriangles: 16000 }),
+  baiDinhCloseup = outward((o) => buildBaiDinh(o, null, 3), { grade: -17, maxTriangles: 64000 });
 export const baiDinhModel = {
   id: 'bai_dinh_temple',
   key: 'bai_dinh_temple',
@@ -1130,7 +1131,7 @@ export const baiDinhModel = {
   brief:
     'Whole temple architectural ensemble: three large tiered-roof worship halls with recessed timber entrances/round windows/verandas/stone terraces, separate wooden inner and pale stone northern gateways with actual open passages, octagonal three-roof Bell Tower,13-storey100m Bao Thien stupa, small Tu An tower and complete native long stepped galleries/crossgable pavilions. Original small ancient mountain shrine exterior/portal estimates at separately identified native points retain the old part of the site without pretending surveyed plans. Natural mountain/caves, courts/ponds/gardens/roads/parking/convention center/restaurants/neighbors/sculpture/interiors excluded.',
   surfaces,
-  build: buildBaiDinh,
+  build: outward(buildBaiDinh, { grade: -17 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

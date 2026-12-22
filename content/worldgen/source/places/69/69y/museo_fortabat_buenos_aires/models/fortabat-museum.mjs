@@ -1,6 +1,7 @@
 /** The dockside gallery, glazed steel vault and fixed open state of its twelve shades. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad, tubePath } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'concrete_panel', slot: 'wall', roughness: 0.89, metallic: 0 },
@@ -258,6 +259,6 @@ function museum(out, tier) {
   roofSurface(out, tier);
 }
 
-export const buildMaster = (out) => museum(out, 'master');
-export const buildDistrict = (out) => museum(out, 'district');
-export const buildSkyline = (out) => museum(out, 'skyline');
+export const buildMaster = outward((out) => museum(out, 'master'), { grade: -2, open: ['vaultGlass'] });
+export const buildDistrict = outward((out) => museum(out, 'district'), { grade: -2, open: ['vaultGlass'] });
+export const buildSkyline = outward((out) => museum(out, 'skyline'), { grade: -2, open: ['vaultGlass'], maxTriangles: 1000 });

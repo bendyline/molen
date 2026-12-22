@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.new_cathedral_linz",
-  "reviewedOn": "2026-10-15",
-  "inputHash": "sha256:b26e8632557bfbe29c0ed6e64903b76a86f14e4e9e0c10e81358abd3fb4cb1bc",
-  "sourceHash": "sha256:47a4d67b48194265514d5184966dcbd20f1240435b68716116012c197df946fd",
-  "runtimeHash": "sha256:8feb6a72c2fe2d3959b5bd4b9a055ef268ae70b2fe1e7ec88c026a95fc6a2694",
-  "captureReportHash": "sha256:ce03a113b5baa029ff3657a7266c2b95e32f9dae99733f77dab4f5fb985db0d5",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:d735897e1be7a17ca15f1da73262bab1c0a9cfb5512667c7ca288feae1baf156",
+  "sourceHash": "sha256:ba318bd1190d9d756226339adebb0f43dcacacfa7c6d449f460141bbe2314253",
+  "runtimeHash": "sha256:15e8e51d3dd529c7adfe68d44508f96244acb103be3dbf438fc5e7a92aff5be5",
+  "captureReportHash": "sha256:31a2749f14286cab7ea6e7c520d6dad99b860518eb17b5c8fcd6e857e062e5cc",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/transept-pointed-rose-and-portal.png",
-      "shots/northern-clock-tower-and-open-belfry.png",
-      "shots/pierced-crown-and-ribbed-stone-spire.png",
-      "shots/crossing-open-fleche-and-copper-roofs.png",
-      "shots/southern-choir-chapels-and-aisle-bays.png",
-      "shots/whole-roof-plan-and-low-west-canopy.png"
+      "preview.png"
     ],
-    "notes": "Inspected11 current portable/source-terrain frames. Linz Mariendom has an individually authored long warm-stone cruciform nave/transept,high polygonal choir and lower chapel envelope,gray-green copper roof hierarchy and small dormers. Double-centered faceted Gothic recesses,pointed rose/tracery windows,deep timber transept portals,blind gable panels,stepped buttresses/flying struts and pinnacles distinguish the facade. The tall northern50m tower has clocks,an open mapped50..68m belfry,pierced68..80m crown,long ribbed stone cone131m and134.7m finial. Smaller dark cross-braced open crossing fleche reaches67m. Separate mapped western canopy remains a low4m glass enclosure. Corrected missing high-choir walls/overlapping roof termination,short chapel facets without windows,a canopy gap below its roof,and overly bare crossing posts. Reduced alternate small chapel bays only in district to keep its budget. Fine sculpture,exact rose lobes/glass art,clock lettering and hidden roof/window rhythm remain simplified."
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the trim on top). Drawn at several depth settings, nothing changes look now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: By hand: The flat roof strips between transept and choir chapels are drawn again on both sides; they were there in the recipe, but the face-turning pass had turned the wide roof sheet they belong to the wrong way round. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected11 current portable/source-terrain frames. Linz Mariendom has an individually authored long warm-stone cruciform nave/transept,high polygonal choir and lower chapel envelope,gray-green copper roof hierarchy and small dormers. Double-centered faceted Gothic recesses,pointed rose/tracery windows,deep timber transept portals,blind gable panels,stepped buttresses/flying struts and pinnacles distinguish the facade. The tall northern50m tower has clocks,an open mapped50..68m belfry,pierced68..80m crown,long ribbed stone cone131m and134.7m finial. Smaller dark cross-braced open crossing fleche reaches67m. Separate mapped western canopy remains a low4m glass enclosure. Corrected missing high-choir walls/overlapping roof termination,short chapel facets without windows,a canopy gap below its roof,and overly bare crossing posts. Reduced alternate small chapel bays only in district to keep its budget. Fine sculpture,exact rose lobes/glass art,clock lettering and hidden roof/window rhythm remain simplified.",
+    "captureReportHash": "sha256:31a2749f14286cab7ea6e7c520d6dad99b860518eb17b5c8fcd6e857e062e5cc"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/transept-pointed-rose-and-portal.png",
-      "shots/shared/northern-clock-tower-and-open-belfry.png",
-      "shots/shared/pierced-crown-and-ribbed-stone-spire.png",
-      "shots/shared/crossing-open-fleche-and-copper-roofs.png",
-      "shots/shared/southern-choir-chapels-and-aisle-bays.png",
-      "shots/shared/whole-roof-plan-and-low-west-canopy.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected11 current shared/geographic frames. Four existing cached256-square ashlar,continuous limestone,standing-seam metal and plain timber graphs serve six merged groups;skyline uses one draw. Warm light stone,cream trim,muted gray-green copper and wood tints are linear,with metric UVs and flat architectural normals. Glass,clock faces/hands and small lattice/finial elements use local geometric PBR colors. No embedded images,unique facade maps,reference-photo textures or baked lighting. Actual texture presence,one read per graph and unload pass with zero live model geometries. Shared details show real stone courses,copper seams,curved Gothic recesses,geometric rose spokes/foils and genuinely open belfry/crown/fleche. Native and signed geographic plan agree with eight controls. Generic roof/detail views deliberately crop the very tall spire;four matched whole LOD views contain the complete envelope.",
-    "captureReportHash": "sha256:f622a4a413999ef1883171dbd0d47230f1ebd4f925ed7d1003c9dac6c795822b"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected11 current shared/geographic frames. Four existing cached256-square ashlar,continuous limestone,standing-seam metal and plain timber graphs serve six merged groups;skyline uses one draw. Warm light stone,cream trim,muted gray-green copper and wood tints are linear,with metric UVs and flat architectural normals. Glass,clock faces/hands and small lattice/finial elements use local geometric PBR colors. No embedded images,unique facade maps,reference-photo textures or baked lighting. Actual texture presence,one read per graph and unload pass with zero live model geometries. Shared details show real stone courses,copper seams,curved Gothic recesses,geometric rose spokes/foils and genuinely open belfry/crown/fleche. Native and signed geographic plan agree with eight controls. Generic roof/detail views deliberately crop the very tall spire;four matched whole LOD views contain the complete envelope.",
+    "captureReportHash": "sha256:6239e02566864dff343b0c09fec3fb37312a6d6c2752c9abc72a95ba0bc6c871"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/transept-pointed-rose-and-portal.png",
-      "medium-fi/northern-clock-tower-and-open-belfry.png",
-      "medium-fi/pierced-crown-and-ribbed-stone-spire.png",
-      "medium-fi/crossing-open-fleche-and-copper-roofs.png",
-      "medium-fi/southern-choir-chapels-and-aisle-bays.png",
-      "medium-fi/whole-roof-plan-and-low-west-canopy.png",
-      "medium-fi/whole-linz-cathedral-skyline.png",
-      "medium-fi/whole-linz-cathedral-district.png",
-      "medium-fi/whole-linz-cathedral-street.png",
-      "medium-fi/whole-linz-cathedral-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected27 current Earth-lighting frames:Economy/High,noon/late,three distances,texture-free silhouette,six details,four matched whole LODs and four transitions. Skyline550 triangles preserves massive cruciform roof hierarchy,lower chapel envelope,tall stone spire/open stages,crossing fleche and separate low canopy. District2739 adds shared surfaces,selected recessed glazing/portals,clock disks,crown arches and main buttress silhouette;alternate small chapel bays are omitted. Street14115 adds fuller choir/clerestory bays,mullions,rose spokes,dormers and flying struts. Closeup35818/master36586 add simple foils/transoms,blind gable panels,parapet rhythms and sparse geometric crockets. Far belfry uses posts;near has true arched walls. The upper stone cone is intentionally solid with ribs;its lower crown and crossing fleche keep air. Near street-context views crop the top/base;four matched whole LODs contain the135.35m local finial. Regional Austrian inn neighbors and coarse standard terrain are fixtures. Physical laptop/phone timing remains pending.",
-    "captureReportHash": "sha256:9a895fed331b1c987bdd148e5f51420fae5c3d800982781d9aa24c704fa3f8f2"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected27 current Earth-lighting frames:Economy/High,noon/late,three distances,texture-free silhouette,six details,four matched whole LODs and four transitions. Skyline550 triangles preserves massive cruciform roof hierarchy,lower chapel envelope,tall stone spire/open stages,crossing fleche and separate low canopy. District2739 adds shared surfaces,selected recessed glazing/portals,clock disks,crown arches and main buttress silhouette;alternate small chapel bays are omitted. Street14115 adds fuller choir/clerestory bays,mullions,rose spokes,dormers and flying struts. Closeup35818/master36586 add simple foils/transoms,blind gable panels,parapet rhythms and sparse geometric crockets. Far belfry uses posts;near has true arched walls. The upper stone cone is intentionally solid with ribs;its lower crown and crossing fleche keep air. Near street-context views crop the top/base;four matched whole LODs contain the135.35m local finial. Regional Austrian inn neighbors and coarse standard terrain are fixtures. Physical laptop/phone timing remains pending.",
+    "captureReportHash": "sha256:218f9897304a4fc57ad4209232a0ccabd41a9047351ece3f545de22537a8fe59"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2d/new_cathedral_linz/models/source.glb\",\"hash\":\"sha256:47a4d67b48194265514d5184966dcbd20f1240435b68716116012c197df946fd\",\"bytes\":4393992,\"triangles\":36586,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2d/new_cathedral_linz/models/source.glb\",\"hash\":\"sha256:ba318bd1190d9d756226339adebb0f43dcacacfa7c6d449f460141bbe2314253\",\"bytes\":4743432,\"triangles\":39498,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.glb\",\"hash\":\"sha256:8feb6a72c2fe2d3959b5bd4b9a055ef268ae70b2fe1e7ec88c026a95fc6a2694\",\"bytes\":4393420,\"triangles\":36586,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.glb\",\"hash\":\"sha256:15e8e51d3dd529c7adfe68d44508f96244acb103be3dbf438fc5e7a92aff5be5\",\"bytes\":4742860,\"triangles\":39498,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.skyline.glb\",\"hash\":\"sha256:66d73e19f8956ba24261bb43da4f9d92748283070198c859159e977d2924f42d\",\"bytes\":57888,\"triangles\":550,\"materials\":1,\"images\":0,\"min\":[-63.51025390625,-3.3388657569885254,-32.5],\"max\":[64.95521545410156,135.35000610351562,32.99028778076172],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.skyline.glb\",\"hash\":\"sha256:296d53a35b6346b3ca7911f3fe9ee477b53d8383eb83a5130ce7f069ae690997\",\"bytes\":85448,\"triangles\":811,\"materials\":1,\"images\":0,\"min\":[-63.51025390625,-3.3388657569885254,-32.5],\"max\":[64.95521545410156,135.35000610351562,32.99028778076172],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.district.glb\",\"hash\":\"sha256:49ea297d2bb79d8888dbdb53193560b1612a68cd87820f864019c874d21d28c1\",\"bytes\":267580,\"triangles\":2739,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-33.900001525878906],\"max\":[64.95521545410156,135.35000610351562,34],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.district.glb\",\"hash\":\"sha256:593dad3b1dcf3c42e7795d38e20921b333fbfadcaa786838242ed90be43336d7\",\"bytes\":347596,\"triangles\":3546,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-33.900001525878906],\"max\":[64.95521545410156,135.35000610351562,34],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.street.glb\",\"hash\":\"sha256:4804d7c6e2241d735cf0a24581262e5d2882871a1e2f702ee13b62a5461ff45b\",\"bytes\":1301832,\"triangles\":14115,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.street.glb\",\"hash\":\"sha256:86923c0303826d1ed5b9aa68b5e7ef0572d87a1cc8018bebbc46335066dc073c\",\"bytes\":1490944,\"triangles\":16000,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.closeup.glb\",\"hash\":\"sha256:0c5ffdff3bf8585fbb20573900aeb1207f94e5b8ff6576a0078c6d923bbd8a88\",\"bytes\":3361360,\"triangles\":35818,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2d/new_cathedral_linz/model.closeup.glb\",\"hash\":\"sha256:0cabace193b4f9850ffbf02e993fb5fabbc10b8fe46a2e3d5f03c9d5414476b7\",\"bytes\":3652848,\"triangles\":38668,\"materials\":6,\"images\":0,\"min\":[-64.819091796875,-3.6104438304901123,-34.70000076293945],\"max\":[65.62117767333984,135.35000610351562,34.79999923706055],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "raw-map-controls-and-exact-identity",

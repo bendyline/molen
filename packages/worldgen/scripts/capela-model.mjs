@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildCapelaComplex } from './capela-complex-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/ey/eyf/capela_dos_ossos/',
@@ -81,10 +82,10 @@ function build(out, detail) {
   };
   buildCapelaComplex(emit, detail, r, sampleCapelaTerrain);
 }
-export const buildCapelaSkyline = (o) => build(o, 0),
-  buildCapelaDistrict = (o) => build(o, 1),
-  buildCapelaStreet = (o) => build(o, 2),
-  buildCapelaCloseup = (o) => build(o, 3);
+export const buildCapelaSkyline = layered((o) => build(o, 0)),
+  buildCapelaDistrict = layered((o) => build(o, 1)),
+  buildCapelaStreet = layered((o) => build(o, 2)),
+  buildCapelaCloseup = layered((o) => build(o, 3));
 export const capelaStudy = {
   id: 'capela_dos_ossos',
   key: 'capela_dos_ossos',
@@ -94,7 +95,7 @@ export const capelaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: layered((o) => build(o, 3)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

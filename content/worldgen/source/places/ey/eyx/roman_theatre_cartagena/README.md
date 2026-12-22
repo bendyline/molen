@@ -14,4 +14,4 @@ The lower seating follows published dimensions. The spacing and surviving height
 
 The original relief remains unchanged. Exact excavation and exposed floor heights are unavailable, so the visible archaeology and local embedment are approximate.
 
-Build: `node content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/models/generate-cartagena-theatre.mjs`. Add `--check` to verify exact regeneration. 18036 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ey/eyx/roman_theatre_cartagena/models/generate-cartagena-theatre.mjs`. Add `--check` to verify exact regeneration. 20308 triangles; 5 materials; no embedded photographs.

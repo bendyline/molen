@@ -557,6 +557,10 @@ for (const asset of [
           sha256: hash(glb),
         },
       ],
+      // Scripts recorded beside the bundle since, such as its runtime-lods.mjs.
+      ...(priorSource?.files?.generators?.length
+        ? { generators: priorSource.files.generators }
+        : {}),
       scripts: [],
       textures: [],
       sounds: [],

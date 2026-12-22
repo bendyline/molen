@@ -14,6 +14,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -721,10 +722,10 @@ function build(out, lod) {
   }
 }
 
-export const sriMariammanSkyline = (out) => build(out, 0);
-export const sriMariammanDistrict = (out) => build(out, 1);
-export const sriMariammanStreet = (out) => build(out, 2);
-export const sriMariammanCloseup = (out) => build(out, 3);
+export const sriMariammanSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const sriMariammanDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const sriMariammanStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const sriMariammanCloseup = outward((out) => build(out, 3), { grade: -3 });
 
 const recipe = 'sri-mariamman-temple-model.mjs';
 const camera = [27, 28, 69],

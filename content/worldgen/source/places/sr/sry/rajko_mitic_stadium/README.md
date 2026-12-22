@@ -16,7 +16,7 @@ Specific Rajko Mitić/Red Star stadium in the established2012–2013 reference c
 
 ## Model and axes
 
-45,302 triangles; 135,906 vertices; 6 material groups; 5,440,104 bytes. Native bounds: -139.074, -0.700, -138.273 to 103.423, 59.000, 140.623. Source hash: `sha256:da9388512b6d175b9c5602d253905c3c32314602a44f17001eba1d1ecab1e73f`.
+45,594 triangles; 136,782 vertices; 6 material groups; 5,475,144 bytes. Native bounds: -139.074, -0.700, -138.273 to 103.423, 59.000, 140.623. Source hash: `sha256:ed2b773e12ee0083a1b2565d966cfe3b0ba63586d3d7db5576281ae1cf94493b`.
 
 {"x":"east","y":"up","z":"south"}
 

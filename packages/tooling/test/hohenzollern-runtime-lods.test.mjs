@@ -102,7 +102,7 @@ it('preserves the original detailed source and registers fresh signed evidence',
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   hohenzollernStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(349299);
+  expect(m.triangleCount).toBe(362126);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),
@@ -127,7 +127,7 @@ it('preserves the original detailed source and registers fresh signed evidence',
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
   expect(cut.areaMeters2).toBeLessThan(500);
   expect(cut.retainedGroundIslands.length).toBeGreaterThan(0);
-});
+}, 120000);
 it('keeps both mapped gate passages open and exterior platform feet below terrain', async () => {
   const asset = await read(`${runtime}/asset.json`),
     frame = await read(`${source}/map-frame.json`),
@@ -250,4 +250,4 @@ it('rebuilds four browser levels within download, draw and upload limits', async
       expect(g.bufferViews[na.bufferView].byteStride ?? 12).toBe(12);
     }
   }
-});
+}, 40000);

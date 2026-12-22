@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.bratislava_castle",
-  "sourceHash": "sha256:bd983d93d5a6d05029e6571d2c3924533600fc42c1def78f7c3d3962967d819e",
-  "runtimeHash": "sha256:9e3aa515fd180dc4e6f3f90c7c8376dcbaef9384a63ec2878488e32e6c05b20c",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.bratislava_castle",
+    "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637"
+  },
+  "sourceHash": "sha256:69b20269695593d5ba6c1f78bf30eb3797d109fd78e6244a5f2cfeb218dbd533",
+  "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e8455729d5d5fabce61625f4c517decac57b752617f346e81838844d549c3aa8",
-      "bytes": 91900,
-      "gzipBytes": 19397,
-      "triangles": 984,
-      "cpuBytes": 90468,
-      "gpuBytes": 90468,
+      "hash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
+      "bytes": 93580,
+      "gzipBytes": 19864,
+      "triangles": 1000,
+      "cpuBytes": 92148,
+      "gpuBytes": 92148,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b7d9a6e8a994929fddd849f202ffa2b3367c4878ac1689fcd752890c5f3401e0",
-      "bytes": 300044,
-      "gzipBytes": 97450,
-      "triangles": 3885,
-      "cpuBytes": 291556,
-      "gpuBytes": 291556,
+      "hash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
+      "bytes": 309156,
+      "gzipBytes": 100472,
+      "triangles": 4000,
+      "cpuBytes": 300668,
+      "gpuBytes": 300668,
       "errorMeters": 0.9,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5bcbb184a8220e61abcffde3be8213421f8de3a1c81ced5f883340c633a5cee9",
-      "bytes": 1035104,
-      "gzipBytes": 314198,
-      "triangles": 15630,
-      "cpuBytes": 1025396,
-      "gpuBytes": 1025396,
+      "hash": "sha256:7941bc7d144413e24a39cf419ad67de24dcff14eaadfb4d38316012065889ca6",
+      "bytes": 1064472,
+      "gzipBytes": 323930,
+      "triangles": 16000,
+      "cpuBytes": 1054764,
+      "gpuBytes": 1054764,
       "errorMeters": 0.4,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:55bed6fff0363edc314dd3311bd505397ff325786c19c2731c28b0540f4dd9b1",
-      "bytes": 4498516,
-      "gzipBytes": 1123071,
-      "triangles": 57728,
-      "cpuBytes": 4488728,
-      "gpuBytes": 4488728,
+      "hash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
+      "bytes": 4964428,
+      "gzipBytes": 1269306,
+      "triangles": 64000,
+      "cpuBytes": 4954636,
+      "gpuBytes": 4954636,
       "errorMeters": 0.2,
       "drawCalls": 8
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:6fff614932c91862f3633e3ef1fd22f8b45bf5632967e0a6713140d78137a167"
+      "hash": "sha256:02d55bbe2d19a9e37ffe6ded91ccefbcbb190837df4abdb01ff1f7f25af7ad61"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d7a7cdeaf7191e5e8cf27740ed23743bb66cdea068160d1b38d8e784b3c23900",
+      "hash": "sha256:225c6163b220add4b08144b0cdbd63727cfcb35111ce248c6081267f07ada97d",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -126,19 +143,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:84e31b5468927a2ea15edcb62673d6ffa5713e3136e89309a6fdb035cbf57cc0",
+      "hash": "sha256:e40adfd710714d3535fafd472ad80f3f7d9ce52b58edf81e2b6647e076390078",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -167,19 +196,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3d4da032fc54add0e8e5023c11122b8fa24761c92456d01ade66f1c06a4ed6b7",
+      "hash": "sha256:9f27a6d3463c271d3f9579ac799dffd1afa73d0babe4a618eb5193d6bc1a779e",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -208,19 +249,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f4638119692ad88912b19d85c0a5ea17eb465e76000255e28577484208c97803",
+      "hash": "sha256:cf230c852394cb46090d1ba9ea339721af1f77cece6e092813b93dd9a85ff330",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -249,19 +302,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d3e2fdaae67257e12fdb978b4bd0c4a2f57e7e87cc854763086be12628354f46",
+      "hash": "sha256:26a3301d066e976bd398214749ab8e5c24e1983702fded13fc848a6c9590dd88",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -290,19 +355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8b78168f284a0ed8b0398923e7d6c6d514682cfca37b669e1375f3008520a76f",
+      "hash": "sha256:5b652413cc918ec4a5e4b265e8d3036a5740f05dcb5705deddaeac8ef66c16b3",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -331,19 +408,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cc32cef39542126e72efe7ae87be13af88fec45fdaf63a3939e71680d0e6950d",
+      "hash": "sha256:5c8db719244570e71b73d4a143ab717e761e5031ac9e4c0ba58a186ebe52d61a",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -372,19 +461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e5aadeb404a82d6e418c59338e2c26f7684a2b10ec6f9d53222ccaed7a427af3",
+      "hash": "sha256:1249ba9c49ecf28992b7791c272bbf4722bdd17f4a2497e4dc3a781dd893ee10",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -413,19 +514,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:578b767b257ce3edec6a2667a9d0fadd8026c8d46474ba4446496a1610add833",
+      "hash": "sha256:c43f191873a18b192a72b26f0b5491905ae868009ac0b2e617ebf4f179b6dc53",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -454,19 +567,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3aa53738b0531d2ea800836bc8be444e99d73e80ca1068cca2b1f4a38f56749e",
+      "hash": "sha256:9c5d6cc07fca087e740be44410311c66711ad960c92f54a0d228ab9f7d3d6026",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -495,19 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:45ebd55249f4004bbf798cb89440b2e269f9f0b6122614d1c34108ec16870c3e",
+      "hash": "sha256:f47ee973377dc67834a6a9365138ba5fc2e4303378ebb3f1af643a10a2e288c4",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -536,19 +673,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5d949c97af375558de500ebd79e6a1bb08906181658d504cc9016a7c13b80e89",
+      "hash": "sha256:7649a28f9999d8a8d0eda494691bc19fb001eef70bccde617c14610d88c5d454",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -577,19 +726,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bbaad38df84de0f5166f03ab900c6ad58fb3bc35c2df634efe379e137258d35c",
+      "hash": "sha256:89b7e13d45122fcc5388dbb5169ac5218b26ac3a5516f5354848ab0410f49cc5",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 34778,
+        "triangles": 34794,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -618,19 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-palace-and-garden-plan.png",
-      "hash": "sha256:2c06b6821acd0d618e84b613c455b49330329a7f189639c6c6bc498bc78a9298",
+      "hash": "sha256:2ebf219db47468383d8eb97f13bccd9c25add49ac10da3df1099e319e501eb6d",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -659,19 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-court-of-honour.png",
-      "hash": "sha256:4ef90e1509f38c429f6c06da9783aed487e2b4396f61ef941592aefc702df92d",
+      "hash": "sha256:ed644d67090a4c08028c7000df542a822a39d9a586d7822515a556de69847047",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -700,19 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crown-tower-and-western-barracks.png",
-      "hash": "sha256:5c7473c9c538d7839ea19b3d3e96183ac27553e0f32b6d72eab8d9a5df8875bd",
+      "hash": "sha256:d623f70c7a4710a0c8f3990dccf557758d0dabc651f6b0bc3dca3539d701f92f",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -741,19 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courtyard.png",
-      "hash": "sha256:af06089e0aea0684cabd3425fa7e50a6af7fc9ab9f9117dbb7bc1d6889ae720d",
+      "hash": "sha256:9ceea8b4da6c6ea5d9f6809b955599da2508302ca3838d388fa43794ef70dfa7",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -782,19 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-and-riding-hall.png",
-      "hash": "sha256:eb294222af7358716c82cd78a9c6dc31bda6957a2afdf24a4c7a2d4239532e92",
+      "hash": "sha256:73aad4696305bdda20f09c790405be92538270bf2a44bc870ed46c75b78f2a8d",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -823,19 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-parterre-and-fountain.png",
-      "hash": "sha256:990ea64e0fe16180247e3f908b2824c1d421238eea2e12a5b5fc90b726bf6ffa",
+      "hash": "sha256:bf68474efcab111763a9f7782ec82db7eb9e1725468ef7f78eb36d2199ed5af5",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -864,19 +1097,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-barracks-and-nicholas-gate.png",
-      "hash": "sha256:9634e458a019f8a7372a7fa30a3b60553abb5dad4f9997123ded959ced54706f",
+      "hash": "sha256:9296bb4ccb574759e17be63f0b07a26b12a65dd2bfa71acfef3009e9b33092a6",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -905,19 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sigismund-gate-and-lower-park.png",
-      "hash": "sha256:f94d04c3e222a4189ede3304b49dd8936a8cd529f6f2e14354e2365765271bf4",
+      "hash": "sha256:845940ba5f6fb7d8fc4bce26f8f8180e515ab974fb86487a76655e35985a46fb",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -946,19 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/leopold-gate-and-buttressed-terrace.png",
-      "hash": "sha256:d26ca05f50f1289b4cc09d5c978c51c0c85587d3780c9156c557897de76bab1a",
+      "hash": "sha256:011dcfe79d8187ac4cb64afa56fccf9faca11d6bac04a3542932b09305cf57f5",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -987,19 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/vienna-signed-open-gate.png",
-      "hash": "sha256:557b3c8d0ed6064a5cc3417ef14a5d85be193cd28f56c26a403aaa9f5f3351ac",
+      "hash": "sha256:83c3a10d2cee06b0e5da0f483cd4d9c066bf9ff0ede57c04e3fd32f44c0c8a11",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 91900,
+        "triangles": 97966,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1028,19 +1309,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sigismund-signed-open-gate.png",
-      "hash": "sha256:288800db20700b2d72ec80502dd7ba60bb04f9b3ccd954f94160b6d3a4071583",
+      "hash": "sha256:d8781b128c7b46534e52a4586512d0db9f72156cd164492311a270a122222007",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 86339,
+        "triangles": 92405,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1069,19 +1362,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nicholas-signed-open-gate.png",
-      "hash": "sha256:d0b68d39296f5e4997b22407fce176a0893f4292a4b39f75faf7462098cbb9e1",
+      "hash": "sha256:42a2d517ae9cabf15838f0a337ce1a86fc623772fb756d9b8690d594c032115b",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 90627,
+        "triangles": 96693,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1110,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/leopold-signed-open-gate.png",
-      "hash": "sha256:7ec3696583a4216a097129570ed464e0659d18cb3b46e08e39a9337c625e2385",
+      "hash": "sha256:d9cae3e16fbd2bfa5e14c1a275e7c750e3890d17717ef9b60531222242558617",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 91900,
+        "triangles": 97966,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1151,19 +1468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-skyline.png",
-      "hash": "sha256:6fe5324397a8050ce9aa59fad91a5867aee670b5fb2ed8d5b07db66217f5c4d0",
+      "hash": "sha256:52cb0328c89d2d1e8e27250f4691c121efc350e7d2703c27f78f8acab6c57fbb",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1192,19 +1521,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-district.png",
-      "hash": "sha256:1fb2b4b47d9db76ef2d5d0d7b68362c2d70257eeab9145e7e7505a325d23084b",
+      "hash": "sha256:69aef0bda818500421337674edf0042ab33692e0c6a66e8391445929fce2c617",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1233,19 +1574,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-street.png",
-      "hash": "sha256:b9ccdb5100929c8390812c3e2520d91b1c50d1b02df0509ce8effd1da14024c7",
+      "hash": "sha256:9d2fc02f61af656ac4665c811477bb7d72423350c7e76f7d8513cdd424d79a6f",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:7941bc7d144413e24a39cf419ad67de24dcff14eaadfb4d38316012065889ca6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55664,
+        "triangles": 56034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1274,19 +1627,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-closeup.png",
-      "hash": "sha256:6c7a65e9cd9f46595e2b233450fab5f24a1292b010c54ef592d50c9e10d73a25",
+      "hash": "sha256:4df086e719f2117bbe901617de2189a9e6ef44079821689dcef3c9f9863108d8",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1315,19 +1680,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:dce58814db3819edd052919831c8c4824743506e8a59cad5dd97853ddd60b97d",
+      "hash": "sha256:4921d42e0e67573ec67341cde14b7e8ee42ad725934edf651d5d94e8141cbad5",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:48a53a6333f047e547b8ee2a5256b09184b353cf6ddf12c5eb2780d412cc0546",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 41018,
+        "triangles": 41034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1356,19 +1733,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8b78168f284a0ed8b0398923e7d6c6d514682cfca37b669e1375f3008520a76f",
+      "hash": "sha256:5b652413cc918ec4a5e4b265e8d3036a5740f05dcb5705deddaeac8ef66c16b3",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:a8b3e69a756b3b2326c303eb215a32da0af4101a10333586791ec68676128cf6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43919,
+        "triangles": 44034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1397,19 +1786,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:bd616669720dd1f327004686efe4ba68ca882b4b22659e98acbb9465dbb45621",
+      "hash": "sha256:cfae59d0d307da53b7d569d15ef66d989d1ab224368aa5a6ff21be539beb534a",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:7941bc7d144413e24a39cf419ad67de24dcff14eaadfb4d38316012065889ca6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 55664,
+        "triangles": 56034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1438,19 +1839,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:053edfcd5bfaa14d239d3a65641e535ba3432135743c106c40383908aa0e9fae",
+      "hash": "sha256:5035d396c6a8404a769338fea2cbb1fcf41fac7640afb2fb91f8be8a003a1afe",
       "state": {
+        "assetId": "molen.worldgen.structure.bratislava_castle",
+        "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+        "lodHash": "sha256:8696a691c60a7d1e4538388eea87cdaf7c9b1167d8347f3be5123599b00b6c68",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 97762,
+        "triangles": 104034,
         "groundY": -73,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/bratislava_castle/terrain-review.terrain.json",
@@ -1479,7 +1892,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 3,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -2.9185,
+          10.004,
+          1.8111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

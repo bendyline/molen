@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildDakshineswarTemple } from './dakshineswar-temple-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/tu/tun/dakshineswar_kali_temple/',
@@ -76,10 +77,10 @@ function build(out, detail) {
   };
   buildDakshineswarTemple(emit, detail, r, sampleDakshineswarTerrain);
 }
-export const buildDakshineswarSkyline = (o) => build(o, 0),
-  buildDakshineswarDistrict = (o) => build(o, 1),
-  buildDakshineswarStreet = (o) => build(o, 2),
-  buildDakshineswarCloseup = (o) => build(o, 3);
+export const buildDakshineswarSkyline = layered((o) => build(o, 0)),
+  buildDakshineswarDistrict = layered((o) => build(o, 1)),
+  buildDakshineswarStreet = layered((o) => build(o, 2)),
+  buildDakshineswarCloseup = layered((o) => build(o, 3));
 export const dakshineswarStudy = {
   id: 'dakshineswar_kali_temple',
   key: 'dakshineswar_kali_temple',
@@ -89,7 +90,7 @@ export const dakshineswarStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: layered((o) => build(o, 3)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

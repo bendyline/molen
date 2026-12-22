@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -631,10 +632,10 @@ function build(out, lod) {
   bell(out, lod);
 }
 
-export const lavraSkyline = (out) => build(out, 0);
-export const lavraDistrict = (out) => build(out, 1);
-export const lavraStreet = (out) => build(out, 2);
-export const lavraCloseup = (out) => build(out, 3);
+export const lavraSkyline = layered((out) => build(out, 0));
+export const lavraDistrict = layered((out) => build(out, 1));
+export const lavraStreet = layered((out) => build(out, 2));
+export const lavraCloseup = layered((out) => build(out, 3));
 const recipe = 'lavra-belltower-model.mjs',
   camera = [101, 72, 140],
   lookAt = [0, 45, 0];

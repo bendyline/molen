@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildCentenarioStadium } from './centenario-stadium-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/6c/6cb/estadio_centenario/',
@@ -73,10 +74,10 @@ function build(out, detail) {
   };
   buildCentenarioStadium(emit, detail, r);
 }
-export const buildCentenarioSkyline = (o) => build(o, 0),
-  buildCentenarioDistrict = (o) => build(o, 1),
-  buildCentenarioStreet = (o) => build(o, 2),
-  buildCentenarioCloseup = (o) => build(o, 3);
+export const buildCentenarioSkyline = layered((o) => build(o, 0)),
+  buildCentenarioDistrict = layered((o) => build(o, 1)),
+  buildCentenarioStreet = layered((o) => build(o, 2)),
+  buildCentenarioCloseup = layered((o) => build(o, 3));
 export const centenarioStudy = {
   id: 'estadio_centenario',
   key: 'estadio_centenario',

@@ -8,6 +8,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -387,10 +388,10 @@ function build(out, lod) {
   southRemains(out, lod);
   entrance(out, lod);
 }
-export const delphiSkyline = (out) => build(out, 0);
-export const delphiDistrict = (out) => build(out, 1);
-export const delphiStreet = (out) => build(out, 2);
-export const delphiCloseup = (out) => build(out, 3);
+export const delphiSkyline = outward((out) => build(out, 0), { grade: -8 });
+export const delphiDistrict = outward((out) => build(out, 1), { grade: -8 });
+export const delphiStreet = outward((out) => build(out, 2), { grade: -8 });
+export const delphiCloseup = outward((out) => build(out, 3), { grade: -8 });
 const recipe = 'stadium-of-delphi-model.mjs';
 const camera = [145, 73, 165],
   lookAt = [-5, 2.1, 0];

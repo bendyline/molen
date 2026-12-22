@@ -9,6 +9,7 @@ import { buildHeavenPrecinct } from './heaven-precinct-model.mjs';
 import { buildHeavenServices } from './heaven-service-model.mjs';
 import { buildHeavenSkylineSite as buildHeavenRemoteHalls } from './heaven-skyline-model.mjs';
 import { buildHeavenVault } from './heaven-vault-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/wx/wx4/temple_of_heaven/',
@@ -624,10 +625,10 @@ function groundPatches(face) {
       [0, 1, 0],
     );
 }
-export const buildHeavenSkyline = (o) => build(o, 0),
-  buildHeavenDistrict = (o) => build(o, 1),
-  buildHeavenStreet = (o) => build(o, 2),
-  buildHeavenCloseup = (o) => build(o, 3);
+export const buildHeavenSkyline = outward((o) => build(o, 0), { grade: -14, maxTriangles: 1000 }),
+  buildHeavenDistrict = outward((o) => build(o, 1), { grade: -14, maxTriangles: 4000 }),
+  buildHeavenStreet = outward((o) => build(o, 2), { grade: -14, maxTriangles: 16000 }),
+  buildHeavenCloseup = outward((o) => build(o, 3), { grade: -14 });
 export const heavenStudy = {
   id: 'temple_of_heaven',
   key: 'temple_of_heaven',
@@ -637,7 +638,7 @@ export const heavenStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -14 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

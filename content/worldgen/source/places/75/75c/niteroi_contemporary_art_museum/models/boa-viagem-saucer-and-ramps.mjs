@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.93 },
@@ -325,8 +326,8 @@ function build(out, detail) {
   for (const [i, lane] of site.lanes.entries()) wing(out, lane, detail, n, i);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outwardFaces((out) => build(out, 0), { grade: -10, maxTriangles: 1000 });
+export const buildDistrict = outwardFaces((out) => build(out, 1), { grade: -10 });
+export const buildStreet = outwardFaces((out) => build(out, 2), { grade: -10 });
+export const buildCloseup = outwardFaces((out) => build(out, 3), { grade: -10 });
 export const buildMaster = buildCloseup;

@@ -17,7 +17,7 @@ Five existing shared256² brick,raw limestone,flat tile,painted metal and plain 
 
 ## Model and axes
 
-12,363 triangles; 37,089 vertices; 6 material groups; 1,487,312 bytes. Native bounds: -32.257, -2.371, -11.175 to 32.874, 31.000, 11.085. Source hash: `sha256:10beba58c10bc398c1d51b28d80f916077b56e6b827706272e18e8804633ec10`.
+15,731 triangles; 47,193 vertices; 6 material groups; 1,891,476 bytes. Native bounds: -32.257, -2.371, -11.175 to 32.874, 31.000, 11.085. Source hash: `sha256:e1971e57b1922e471873c7950de101e4f30b351c294e035a76a2223bd30f014f`.
 
 {"x":"south toward main facade/street","y":"up","z":"west toward courtyard"}
 

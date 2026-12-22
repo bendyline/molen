@@ -1,904 +1,1626 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-  "inputHash": "sha256:6522e1ef99c7fbc7c983ddd40b6afc45fcc3d97dc9cf87b9485f9bfa6848c409",
-  "sourceHash": "sha256:6eaa65beafba66dd88d68c4ef76ce9bce09e45949acf47cf8cd1c3d4a60471f4",
-  "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
     "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee"
   },
+  "sourceHash": "sha256:6eaa65beafba66dd88d68c4ef76ce9bce09e45949acf47cf8cd1c3d4a60471f4",
+  "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-      "bytes": 88492,
-      "gzipBytes": 21348,
-      "triangles": 995,
-      "cpuBytes": 78728,
-      "gpuBytes": 78728,
+      "hash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+      "bytes": 89060,
+      "gzipBytes": 21673,
+      "triangles": 1000,
+      "cpuBytes": 79296,
+      "gpuBytes": 79296,
       "errorMeters": 1.87,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-      "bytes": 306216,
-      "gzipBytes": 76057,
-      "triangles": 3838,
-      "cpuBytes": 296380,
-      "gpuBytes": 296380,
+      "hash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+      "bytes": 319004,
+      "gzipBytes": 79587,
+      "triangles": 4000,
+      "cpuBytes": 309160,
+      "gpuBytes": 309160,
       "errorMeters": 0.92,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-      "bytes": 1144816,
-      "gzipBytes": 295340,
-      "triangles": 15295,
-      "cpuBytes": 1134908,
-      "gpuBytes": 1134908,
+      "hash": "sha256:87207cccec51ffbc99dd5956e72ab75c41e7bf7c2fad987274185e4202c4e5c8",
+      "bytes": 1196676,
+      "gzipBytes": 307764,
+      "triangles": 16000,
+      "cpuBytes": 1186764,
+      "gpuBytes": 1186764,
       "errorMeters": 0.3,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:50f78318864070f6c64258b7bb30a389dd33ab3df6d8e93ce8c592fca7f00d5a",
-      "bytes": 2815744,
-      "gzipBytes": 734661,
-      "triangles": 37099,
-      "cpuBytes": 2805776,
-      "gpuBytes": 2805776,
+      "hash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+      "bytes": 3770416,
+      "gzipBytes": 994307,
+      "triangles": 49552,
+      "cpuBytes": 3760444,
+      "gpuBytes": 3760444,
       "errorMeters": 0.11,
       "drawCalls": 8
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:49a14289622941a1e6bf6c915e4cfd5c3d42f03bf379960ba4c92a1c1d3b208a"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:f447da21b3d1cee4a038c974524d524bfc7f5ed3c550d52223288407a9d0e10e"
+    }
   },
-  "fixtureHash": "sha256:83c7c43c8be2233b7905e197123ed8609b654fcc20a4fcbc8cea4a58910ae676",
+  "focus": {
+    "center": [
+      -6,
+      15,
+      -3
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1c78ee8a76a7d41a508b47219724a1350a356dab9534438d051d258f996bf2ab",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -81,
-          32,
-          52
-        ],
-        "lookAt": [
-          -2,
-          16,
-          -4
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-        "level": "skyline",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 610016,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ef1e3e985fb37125384f184f918680a3ade5580f44bfb188072fb772397f2c10",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -169,
-          104,
-          144
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 610016,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:89dade52427aa06c76abd691a2cc38296b8efee7c4257340818ae0bf71d88e83",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -169,
-          104,
-          144
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 610016,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:976accae8e5c53fad5920deea94b4e964907a5336628af8d46024727aacd97a0",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -169,
-          104,
-          144
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 610016,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e51b150a32ceeaf3c68f37b40d81f82b5dd2cc011f5b087b78989d0f0c40c503",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -169,
-          104,
-          144
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:441961451a84b7d3ab991be65b0b59268e63aaf1341b548134e10ce9c684683f",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 610016,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fd30ffed94c38411e792223b7ac6c36a531e2d706374dfb04c1d367587d81284",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -81,
-          32,
-          52
-        ],
-        "lookAt": [
-          -2,
-          16,
-          -4
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-        "level": "district",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 612859,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:44008f9665603f59573172e5bb90b21c195bea3028d6c618ce2fb045d90dbcb9",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -110,
-          58,
-          82
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 612859,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:331fc58c707ee3361b2715c88572c6dafbf11de9f52a8b40f65351ba18138cfc",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -110,
-          58,
-          82
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 612859,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0c8a6d90dfee40e50a31ddb82a830977ef4fbe5cee429a3ed2e7df39b8b7b821",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -110,
-          58,
-          82
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 612859,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0ade2792f6e3428386c685989cfcfafea2ff227ad0783579338e0f42de6ba011",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -110,
-          58,
-          82
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:8a7df863b5ea268653098aaedc3d320dd2f02edf9b3f9d2c19de6f1267fdc8c0",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 612859,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:390359115a3f190082a9607a2a92e5109cb48084eed605d465bc41f4bddb60cf",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -81,
-          32,
-          52
-        ],
-        "lookAt": [
-          -2,
-          16,
-          -4
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
-        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-        "level": "street",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 624316,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7052e55a0df2bb6abb735ea469a57b5320b15840370cbc18312e2f8021195cc0",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          -61,
-          12,
-          36
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:a23a798c22da5548329e1c1358270c8aa5f38165947f50ec6fd7f9c2d8f9c9c0",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-        "level": "street",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 624316,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          42,
+          41,
+          80
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:751905b83f6cec48c27c38a81f24b209be56fc094fd58e4f1a4eba19539a1b2c",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          -61,
-          12,
-          36
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:7fb2f8e83d058bbb302fdcfdf703353851cab3bf519110a466e03fe9d0b6895d",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-        "level": "street",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 624316,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          42,
+          41,
+          80
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b2da41d435586383e9c3c4499bdf7b94e8727b7843902dd74f9e38ed5f7dd324",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          -61,
-          12,
-          36
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:5c7814b8b916e71127d7dda52da0d7e272bee2014e49c47ff630d6ccc4ac102a",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-        "level": "street",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 624316,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          42,
+          41,
+          80
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d351c2547649189ff5e20d46c5dd3b1d92805e09cd0c7150c60128d523689726",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          -61,
-          12,
-          36
-        ],
-        "lookAt": [
-          -3,
-          16,
-          -4
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          -0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:836cdc7028bc00be5f1fd8d2716b2885a24a6e0013123ab841c1a999e3f0014c",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:c5bf0d352db94b152f64419dd5fcfff0c4dcc2103de10ba1f6ebfb352eb6afce",
-        "level": "street",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 624316,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          42,
+          41,
+          80
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:18952f29399f3cf716bc366af2e8e06947447755d8d96da60cfe05fb61e1d60a",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -81,
-          32,
-          52
-        ],
-        "lookAt": [
-          -2,
-          16,
-          -4
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:e263a43b39dc5b742b892723bac078d9dacb49bdac16fd84ce2b8b6c4c28ea79",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:50f78318864070f6c64258b7bb30a389dd33ab3df6d8e93ce8c592fca7f00d5a",
-        "level": "closeup",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 646120,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:66fca9e8db80f76e8e51dab51db3757cdeda29352fdc01b15eee8a3b92e581d5",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:99732bc5f559d76117f16cfb1f3346c18ba5e207b859891147bb21663329d245",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:5fda4fafc9fe24e8d885aed5a5d66686bf7d849218d640aa7d0f205e523147cd",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:64828e112e565fe171f7d8490106854f9e8f2776f7ecd92bbc8fe8aaadee1f00",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          188,
+          115,
+          333
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:b87ec5dfee41c7a74d082aadf138af9543e9d91eb0c23cd6d150d90f1d6c5ce7",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          188,
+          115,
+          333
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:bd322167d90e05d514c7acb76d4d81793abe7a55c16ce6e957abb6ff0c38f55e",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          188,
+          115,
+          333
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:680fbafaa0409ab457bbdb4c8e114da39ad496f7420c2db9338dceb6e5923441",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          188,
+          115,
+          333
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1483cb43877cd74675e898d3de9ba56ed5cf6856494d5ec90e82088913aff003",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -81,
-          32,
-          52
-        ],
-        "lookAt": [
-          -2,
-          16,
-          -4
-        ],
-        "fov": 49,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.64,
-          1,
-          0.56
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:5259c4b0e808e3ae09d855a207b63e7808fd4d8d67315c9987aaa8ab0291a7ea",
       "state": {
         "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
         "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
-        "lodHash": "sha256:50f78318864070f6c64258b7bb30a389dd33ab3df6d8e93ce8c592fca7f00d5a",
-        "level": "closeup",
-        "placementId": "cathedral.of.la.laguna",
-        "visibleDraws": 8
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 646120,
-        "visibleMemberDraws": {
-          "cathedral.of.la.laguna": 8
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 132074,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          188,
+          115,
+          333
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-portico-and-doors.png",
+      "hash": "sha256:35927fbcb626c1b4a7971dcfd11a0a491bc403d25103ec9c244f4bfc94cd5b7e",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -60,
+          5,
+          -4
+        ],
+        "lookAt": [
+          -33,
+          7,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-pediment-and-twin-towers.png",
+      "hash": "sha256:30bd54ba791e5421a2c7334acb666e8c372e37f5bdc11f82113b7671466d6a59",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -84,
+          19,
+          -8
+        ],
+        "lookAt": [
+          -33,
+          19,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-belfry-and-clock.png",
+      "hash": "sha256:659faff63ec65ee7e4a895b5e0529e26d9c71c9262fe35d2f28cab7f422f4f72",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 186666,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -47,
+          29,
+          24
+        ],
+        "lookAt": [
+          -32,
+          29,
+          11
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/red-cupolas-and-drum.png",
+      "hash": "sha256:8aa7ac0545cad9a6763d2a7cb4daf5182c591aab3763050e986a931381c43f9f",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 186666,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -11,
+          33,
+          39
+        ],
+        "lookAt": [
+          8,
+          23,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-apse-and-side-chapels.png",
+      "hash": "sha256:d34c512dcf934c11edfb2ad0e37f92db084ba484f6876fbc64b1aa19dc3a4406",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          59,
+          14,
+          39
+        ],
+        "lookAt": [
+          22,
+          13,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-windows-and-terrace.png",
+      "hash": "sha256:9d9b53bcb47b7c2e7bb032726bbc430e79cc5f072e0c1a50d3fcc4631c4a14c5",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -9,
+          13,
+          -42
+        ],
+        "lookAt": [
+          -2,
+          11,
+          -10
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/overhead-roof-layout.png",
+      "hash": "sha256:13ffc01782a43f90cba31094138ee3a90a6b26e7e28ce75db53cc0cbb7407938",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          20,
+          93,
+          32
+        ],
+        "lookAt": [
+          -1,
+          11,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cathedral_of_la_laguna-skyline.png",
+      "hash": "sha256:d8725810f849bc728b7ad45e1bb9a24caebec3347e246acb8449710ea6fe10ae",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -94,
+          44,
+          68
+        ],
+        "lookAt": [
+          -1,
+          14,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cathedral_of_la_laguna-district.png",
+      "hash": "sha256:84147031e8935a06f96c7ab798e8991baae294a6ad0bd0fbeb42cee1169a1aac",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -94,
+          44,
+          68
+        ],
+        "lookAt": [
+          -1,
+          14,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cathedral_of_la_laguna-street.png",
+      "hash": "sha256:44da4fd4a804dc300e569d7eaed2016c031856b9685fd9a82f1fbf725ad57930",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:87207cccec51ffbc99dd5956e72ab75c41e7bf7c2fad987274185e4202c4e5c8",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 153314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -94,
+          44,
+          68
+        ],
+        "lookAt": [
+          -1,
+          14,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/cathedral_of_la_laguna-closeup.png",
+      "hash": "sha256:b58f629012fac798501dd133642e7f03da6ed855a3460fbd7a73185295a84a6e",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          -94,
+          44,
+          68
+        ],
+        "lookAt": [
+          -1,
+          14,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:b5056c5323fd4ae7105540960c037dfcdc889c929e97214d2ab8a7ac2400bffe",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:9480958dc6bc1499f5f8942b26c206e6f3602dbfff450964584be35767c78608",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 138314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:66fca9e8db80f76e8e51dab51db3757cdeda29352fdc01b15eee8a3b92e581d5",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:6612d58c98d0eddee481607535acd09d10d7a309ecbf1c62181eacaf10891107",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 141314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:e06d50be76517ba4c39f7d64453ca183f38ee1ab975736eab4202511e0b006e9",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:87207cccec51ffbc99dd5956e72ab75c41e7bf7c2fad987274185e4202c4e5c8",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 153314,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:df4fabe43397de4f7094de38787ecca5c9d6d7d76f9a4210bb1b98135a741b93",
+      "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_la_laguna",
+        "runtimeHash": "sha256:b6acb3a4fe6a62cecd03d36cdaf6aeeff097306d09a2ebfdf82c69e3c4bff6ee",
+        "lodHash": "sha256:65009c0c99ec75d1ddf355618d6e6f85e65d7d5a6d41b39f4fd0980caa20ab9a",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 14,
+        "triangles": 186866,
+        "groundY": -28.575000000000045,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/et/eth/cathedral_of_la_laguna/terrain-review.height.png"
+        },
+        "position": [
+          91,
+          77,
+          165
+        ],
+        "lookAt": [
+          -6,
+          26,
+          -3
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -6,
+          15,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The four tiers retain the twin bell towers, recessed west portico, rounded apse, eighteen red cupolas and crossing dome on the mapped footprint. Near tiers add open arches, bells, balustrades and facade trim."
+  "errors": []
 }

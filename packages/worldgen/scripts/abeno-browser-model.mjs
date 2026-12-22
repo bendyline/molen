@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import {
   face,
   bandPlan as fullBandPlan,
@@ -198,7 +199,7 @@ function build(target, tier) {
     box(out, 'metal', [x, 44.1, 17], [x + 4.5, 47.2, 25], [0.61, 0.65, 0.65]);
 }
 
-export const buildAbenoSkyline = (o) => build(o, 0),
-  buildAbenoDistrict = (o) => build(o, 1),
-  buildAbenoStreet = (o) => build(o, 2),
-  buildAbenoCloseup = (o) => build(o, 3);
+export const buildAbenoSkyline = layered((o) => build(o, 0)),
+  buildAbenoDistrict = layered((o) => build(o, 1)),
+  buildAbenoStreet = layered((o) => build(o, 2)),
+  buildAbenoCloseup = layered((o) => build(o, 3));

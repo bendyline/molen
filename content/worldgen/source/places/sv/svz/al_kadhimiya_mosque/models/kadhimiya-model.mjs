@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const kadhimiyaControls = JSON.parse(
   readFileSync(new URL('../layout.json', import.meta.url)),
 );
@@ -989,7 +990,7 @@ export function buildKadhimiyaLevel(o, level) {
     }
   gatewayDecks(o, c);
 }
-export const buildKadhimiyaSkyline = (o) => buildKadhimiyaLevel(o, 'skyline');
-export const buildKadhimiyaDistrict = (o) => buildKadhimiyaLevel(o, 'district');
-export const buildKadhimiyaStreet = (o) => buildKadhimiyaLevel(o, 'street');
-export const buildKadhimiyaCloseup = (o) => buildKadhimiyaLevel(o, 'closeup');
+export const buildKadhimiyaSkyline = outward((o) => buildKadhimiyaLevel(o, 'skyline'), { grade: -12, maxTriangles: 1000 });
+export const buildKadhimiyaDistrict = outward((o) => buildKadhimiyaLevel(o, 'district'), { grade: -12, maxTriangles: 4000 });
+export const buildKadhimiyaStreet = outward((o) => buildKadhimiyaLevel(o, 'street'), { grade: -12, maxTriangles: 16000 });
+export const buildKadhimiyaCloseup = outward((o) => buildKadhimiyaLevel(o, 'closeup'), { grade: -12 });

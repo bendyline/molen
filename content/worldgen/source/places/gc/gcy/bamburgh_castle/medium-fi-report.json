@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.bamburgh_castle",
-  "sourceHash": "sha256:a9ee21f63b837c49a48de63b4fe531c9115bf7674f73a959b2ff497933854d15",
-  "runtimeHash": "sha256:3fd32d23558d910378108ef06527791136bf08c4c844089e2facc3126e5c42ea",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.bamburgh_castle",
+    "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7"
+  },
+  "sourceHash": "sha256:aacb292d8c567e45a26bc95f4ef548bb2daf4c4b6cc35b508e020a46c85d045a",
+  "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:350463a9134331b02fc3e6b2ca504848a6a6e457e5a3fa681846923ccd85ec4f",
-      "bytes": 96348,
-      "gzipBytes": 18877,
-      "triangles": 939,
-      "cpuBytes": 94916,
-      "gpuBytes": 94916,
+      "hash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
+      "bytes": 103304,
+      "gzipBytes": 20389,
+      "triangles": 1000,
+      "cpuBytes": 101868,
+      "gpuBytes": 101868,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:09d9223f80a61c66a3462988e6c8e41003874c523818530b9ac331e26d6dfb07",
-      "bytes": 353232,
-      "gzipBytes": 102735,
-      "triangles": 3670,
-      "cpuBytes": 346020,
-      "gpuBytes": 346020,
+      "hash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
+      "bytes": 391844,
+      "gzipBytes": 117241,
+      "triangles": 4000,
+      "cpuBytes": 384616,
+      "gpuBytes": 384616,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9fe30d43a4765a7c45ce967e3562f0700b6f225553629f8ea33fb091f6b8194f",
-      "bytes": 906580,
-      "gzipBytes": 262573,
-      "triangles": 9199,
-      "cpuBytes": 898172,
-      "gpuBytes": 898172,
+      "hash": "sha256:3b443df764be43723a65ae011637b2b2f445e9b6eafbcbcd97aa70f84839f4d3",
+      "bytes": 1198328,
+      "gzipBytes": 357408,
+      "triangles": 12032,
+      "cpuBytes": 1189888,
+      "gpuBytes": 1189888,
       "errorMeters": 0.25,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cce5a673d51f104af3b139a67718f0e1eb1d0bde1ee0116c2b056b37ef01b722",
-      "bytes": 976192,
-      "gzipBytes": 280045,
-      "triangles": 9959,
-      "cpuBytes": 967748,
-      "gpuBytes": 967748,
+      "hash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
+      "bytes": 1279392,
+      "gzipBytes": 377402,
+      "triangles": 12899,
+      "cpuBytes": 1270908,
+      "gpuBytes": 1270908,
       "errorMeters": 0.1,
       "drawCalls": 7
     }
@@ -90,26 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0a08f169c5c5b245334c896a9c9ab39be16ec5f86501fe79a270ff0e31594dc0",
+      "hash": "sha256:815a38a8fe15ba2b10b175bdad1cfe9357b68a8ecae4ffdc778701ca719b7638",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          52.205400000000004,
+          52.08070000000001,
           35.3864,
           91.49820000000001
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -124,31 +141,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:527f572c1da1bb19e5811b2916056a41f9bb66f6d5ac5b7f4d1503d801b5eb70",
+      "hash": "sha256:21711e14eda92da0632eeca0f580be4cf96a45de210a8cdd434cd0b40a28c46e",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          52.205400000000004,
+          52.08070000000001,
           35.3864,
           91.49820000000001
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -163,31 +192,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:592319d5af82133e0afe6ffb566e90b6257f9e411e9c4cc81b71326e72ec8597",
+      "hash": "sha256:d625f167b1a4cc569b57af77397fa5c4a17072d3d34c59f8f9f2b04ad376cd9f",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          52.205400000000004,
+          52.08070000000001,
           35.3864,
           91.49820000000001
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -202,31 +243,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6f35c552b1595074228d0c153012d1669a5c3b809a0c7290a3b65410bd895a8e",
+      "hash": "sha256:9cf14a531461d13a39dd0daf30ca0f600c7cb42f8d22cac64259f48fbc7fa2c2",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          52.205400000000004,
+          52.08070000000001,
           35.3864,
           91.49820000000001
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -241,31 +294,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:18b4ed15efb196a0ae36ecd893226dfd3f55bbb26a0d133a588b1ad78b8b0d38",
+      "hash": "sha256:8e3732a274029caf4fa9e9b7a956c369f927e66fe958d23eb00e105c2afebceb",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -280,31 +345,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0b5927042e5eec175e2c6acbb38b08e8081a6d738509ce683d25634eed8d78ea",
+      "hash": "sha256:c09819361e4b4c4d4883adcd1f4564ac28d395f10a9f253e4cbd134a2a27c861",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -319,31 +396,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:393302e3100d74baccb8b860afbb2163e8fafda3af90f98476bc3ad343f4082b",
+      "hash": "sha256:8bb8d31a7ffd1ef7407a70cd7f48fa94dc19496828a4d365086990594ff286ae",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -358,31 +447,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:81f4e01cd8a82acb1e345777f5eb1876f5460ddae9aaacdc85adce6f578f4060",
+      "hash": "sha256:62d437d51b599d146ef9f16dced3c9e57ba99a450a111e8868a7abcb8e74797a",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -397,31 +498,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3f08b938ddf8bebd3057e9c6ba34e2af270125b0ee0ba6161743790acb48dd84",
+      "hash": "sha256:7744cc11bab93239524e43fce8d748dba1e6626bf0fefb7c95f43f4ef001132a",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          212.8054,
+          212.6807,
           116.78640000000001,
           369.7982
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -436,31 +549,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:eff960cac27375da092532836f124ec0786ba99da24100b1e7c94d36aa40de3e",
+      "hash": "sha256:6954e050cfb707d6bc675fda32e2b4d66d7088291338cb83e6d190085a63e7dd",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          212.8054,
+          212.6807,
           116.78640000000001,
           369.7982
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -475,31 +600,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:13a5a44b4d6fb86cbfd58ea2c2d3e5e780496ff69e647c4b3bb0016dabe757f6",
+      "hash": "sha256:531b5df8bf2e4bc25690e27dd389ff41ca6e29915fe64b3968a473e5281b73fb",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          212.8054,
+          212.6807,
           116.78640000000001,
           369.7982
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -514,31 +651,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e1dd319ded553ce25d32146c28cc4c0ee9ac70d57c727979b4c35bea2c2ec410",
+      "hash": "sha256:824a780687565f2e4eb570e3e30bb984c94b452e5dc30571d809fb4de4baeb98",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          212.8054,
+          212.6807,
           116.78640000000001,
           369.7982
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -553,31 +702,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2e43949a3af15ca6983a61cfd1fb4b00a8fcd8d9356c8d76ae485ae37c3041b6",
+      "hash": "sha256:1965b4f97d3e80dfd737f7402680c994d53645e24cf89a14d61a77917c35fdae",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21741,
+        "triangles": 21802,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          212.8054,
+          212.6807,
           116.78640000000001,
           369.7982
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -592,19 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/keep-and-long-palace.png",
-      "hash": "sha256:0e42a21a492eb6630e863a1197feb92149f52cd453fb1a96dbeb92b0f0d57dc3",
+      "hash": "sha256:36c4edb95959040245c85bc23cc0c9ba02193f0e725490ec3326c5354ab548d7",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35285,
+        "triangles": 38193,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -631,19 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/eastern-hall-and-rounded-return.png",
-      "hash": "sha256:a814a0ac5425d7184b7b11fff371f1355ab0d4b175705ad8bf244229b833709d",
+      "hash": "sha256:bc240ba2cbadaaa309b432b1f16ecaeae2e4e889dfe2ecc3ffa722434ff6851c",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -670,19 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seaward-curtain-and-upper-passage.png",
-      "hash": "sha256:2416ec93bc129522792ce6ebdf72fe240a012b39ca76a040059cf5a7293b4627",
+      "hash": "sha256:765686ce56463836bb7e270dc7a28cd251a0a0ffff304007df13f7473030e242",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35285,
+        "triangles": 38193,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -709,19 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-west-gate.png",
-      "hash": "sha256:1af0a33dd5d135773bcae3b9377ef832e470189e532cdafd93c4a9b9e6a4bdeb",
+      "hash": "sha256:43ebb8ec233a791273dbd1de5ae49eabeeb2e9b81e7e32c9fe90ccb2f7aac30e",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 35285,
+        "triangles": 38193,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -748,19 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-bailey-and-windmill.png",
-      "hash": "sha256:7894708ca37911e42dfc6a8c5245de13552c67243956137dbf7368f3b3604b1b",
+      "hash": "sha256:b83ca962e98f50fe4b26da0c75ef4a1750b9096da9f593c53d7c544189f5eefd",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -787,19 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mapped-castle-plan.png",
-      "hash": "sha256:bb3ba0e3a969d418ae93c6a8659bad5578778ad894a434f5e819fb4ad847ec8b",
+      "hash": "sha256:72d4604a3ff8f11503e4d3582f4f075d559fdb174245c5c9f86a5d218f25711b",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -826,19 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bamburgh-skyline.png",
-      "hash": "sha256:e25ef71823673249345817ec6a2dcad246c48e7820a3fc2342fa4d973f2b5fc2",
+      "hash": "sha256:00531b7c5c28b5a83ac1fd92948dc4a2f984bf939a08092c2193d103de1ef704",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -865,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bamburgh-district.png",
-      "hash": "sha256:bc340e75346bf4588bd0c5754a0ccffdee90eedf7ee4ab817aa740cf1c3f625e",
+      "hash": "sha256:0a9177c5c6b2d336e35afc763d042199db6c00aba7ec9d420e53f060df865f6f",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -904,19 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bamburgh-street.png",
-      "hash": "sha256:ef17e0cd7a2b56561a1131299c2e6064c5a413d4745f52118d0939901f1dd387",
+      "hash": "sha256:8b5873e4653366c8169460fcc1d290745a464c02108753102803f2f3b0dd002f",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:3b443df764be43723a65ae011637b2b2f445e9b6eafbcbcd97aa70f84839f4d3",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34557,
+        "triangles": 37390,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -943,19 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bamburgh-closeup.png",
-      "hash": "sha256:e5d3d52fa5e07604a4693e8f3cb47547411b67c8b55f4448fcdaf6a52826cdc6",
+      "hash": "sha256:89a9f6e0ce1c0814d84465b7b1818180e485c93347d8a4e58e4f3ae9a2bb6292",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
@@ -982,31 +1263,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:41754e8bfc8f5d2fde472f9c61fa92e4c3008b1061548f2cf728db3a403252e9",
+      "hash": "sha256:2fd039414adf8cac5000e5a49487ee5cb22b3381dd4a76f5350f64644d51a5f7",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:f575433bc575a14812a2ba3dc7aefa3e3542797e4538b2bf501fbe52a61ac09f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 26297,
+        "triangles": 26358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -1021,31 +1314,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0b5927042e5eec175e2c6acbb38b08e8081a6d738509ce683d25634eed8d78ea",
+      "hash": "sha256:c09819361e4b4c4d4883adcd1f4564ac28d395f10a9f253e4cbd134a2a27c861",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:9dfb074189447df98f7a898f2886a6da2751cdbb3762726d7fb24b491aff20c6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 29028,
+        "triangles": 29358,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -1060,31 +1365,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1c4ccfe5b3a9c77e74876f7b21a7c3d15c2756307b4f2f3539b58eb30a6aef07",
+      "hash": "sha256:d71c746203d0335aa3bdd3f4501e83544ef5c5c94739e0cd7ee9ed275f9f86ef",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:3b443df764be43723a65ae011637b2b2f445e9b6eafbcbcd97aa70f84839f4d3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 34557,
+        "triangles": 37390,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -1099,31 +1416,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1cf04bafb181b8a0da840bdd7726ac3d13dbe999e5189f3d19fd9e663d2b5c09",
+      "hash": "sha256:7fffcfed5eb1540d2e444ccad47b4bc5955fc03d0f81af8c07062829fd73a188",
       "state": {
+        "assetId": "molen.worldgen.structure.bamburgh_castle",
+        "runtimeHash": "sha256:60f8427e9dbc012027e5e037ebceecee4f1595b7c47ad94349cc8f2981212bf7",
+        "lodHash": "sha256:112ce2b5413e8c48ce6bf80406882a77ecb954a848d56e4591da7b570abadcf5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 35317,
+        "triangles": 38257,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcy/bamburgh_castle/terrain-review.height.png"
         },
         "position": [
-          106.1054,
+          105.9807,
           74.9864,
           184.99820000000003
         ],
         "lookAt": [
-          -0.5946,
+          -0.7193,
           18.886400000000002,
           0.1982
         ],
@@ -1138,7 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 1.1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          -0.7193,
+          6.7864,
+          0.1982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -12,6 +12,10 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['cream', 'pink', 'timber'];
 
 export const surfaces = {
   lime: { slot: 'wall', graph: 'plaster_lime', roughness: 0.98 },
@@ -805,16 +809,16 @@ function build(sink, level) {
   cupola(out, level);
   lantern(out, level);
 }
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { over: LAYERS });
+export const buildDistrict = layered(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+}, { over: LAYERS });
+export const buildStreet = layered(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+}, { over: LAYERS });
+export const buildCloseup = layered(function buildCloseup(out) {
   build(out, 3);
-}
+}, { over: LAYERS });
 export const buildMaster = buildCloseup;

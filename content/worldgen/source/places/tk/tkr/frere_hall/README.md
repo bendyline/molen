@@ -22,4 +22,4 @@ Archivephotoauthorupload2009-11-13 is latestpublicationbound, capturedaynotprove
 
 IndependenturbanDEMmayconceal lowerfoundations or slightlyintersectstairs. Originalfield/mainsections retained; exactmetric/gradefit notrequired.
 
-Build: `node content/worldgen/source/places/tk/tkr/frere_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 42993 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tk/tkr/frere_hall/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 43195 triangles; 6 materials; no embedded photographs.

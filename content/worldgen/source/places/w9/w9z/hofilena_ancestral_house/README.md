@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/models/generate-hofilena-ancestral-house.mjs`. Add `--check` to verify exact regeneration. 8389 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/models/generate-hofilena-ancestral-house.mjs`. Add `--check` to verify exact regeneration. 10025 triangles; 6 materials; no embedded photographs.

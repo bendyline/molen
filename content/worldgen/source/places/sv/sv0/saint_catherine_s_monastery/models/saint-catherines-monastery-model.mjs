@@ -10,6 +10,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { buildFortification } from './fortification.mjs';
 import { buildCampanile, buildMinaret, galleryCupola } from './monastery-towers.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -523,10 +524,10 @@ function build(out, lod) {
   upperCourts(out, lod);
 }
 
-export const monasterySkyline = (out) => build(out, 0);
-export const monasteryDistrict = (out) => build(out, 1);
-export const monasteryStreet = (out) => build(out, 2);
-export const monasteryCloseup = (out) => build(out, 3);
+export const monasterySkyline = outwardFaces((out) => build(out, 0), { grade: -18, maxTriangles: 1000 });
+export const monasteryDistrict = outwardFaces((out) => build(out, 1), { grade: -18, maxTriangles: 4000 });
+export const monasteryStreet = outwardFaces((out) => build(out, 2), { grade: -18 });
+export const monasteryCloseup = outwardFaces((out) => build(out, 3), { grade: -18 });
 const camera = [-61, 62, -131],
   lookAt = [6, -1, 2];
 const recipe = 'saint-catherines-monastery-model.mjs';

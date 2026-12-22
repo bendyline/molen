@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-    "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841"
+    "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e"
   },
-  "sourceHash": "sha256:3c773d2e8f147cce2d0b3ad410f23b56c1ef3c01d85aabcd5ae10466fc7e62fb",
-  "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:30f5c8a33638615c000d792fac727ff00bb5c5b9162e4546450d5b4841e80fa1",
+  "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
-      "bytes": 86424,
-      "gzipBytes": 22858,
-      "triangles": 990,
-      "cpuBytes": 80136,
-      "gpuBytes": 80136,
+      "hash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
+      "bytes": 86556,
+      "gzipBytes": 22923,
+      "triangles": 1000,
+      "cpuBytes": 80268,
+      "gpuBytes": 80268,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
-      "bytes": 230476,
-      "gzipBytes": 61228,
-      "triangles": 2828,
-      "cpuBytes": 222960,
-      "gpuBytes": 222960,
+      "hash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
+      "bytes": 320748,
+      "gzipBytes": 79099,
+      "triangles": 4000,
+      "cpuBytes": 313228,
+      "gpuBytes": 313228,
       "errorMeters": 0.9,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d140dce972667cab88165ca866f470f4102f5182378cceb3c156219cc8bb9fe2",
-      "bytes": 651196,
-      "gzipBytes": 204213,
-      "triangles": 8530,
-      "cpuBytes": 643668,
-      "gpuBytes": 643668,
+      "hash": "sha256:875b623345b671c708ca7936f0030a3e295ef83b213914990456066eb71906f0",
+      "bytes": 914828,
+      "gzipBytes": 281966,
+      "triangles": 11973,
+      "cpuBytes": 907292,
+      "gpuBytes": 907292,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
-      "bytes": 709192,
-      "gzipBytes": 219280,
-      "triangles": 9274,
-      "cpuBytes": 701664,
-      "gpuBytes": 701664,
+      "hash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
+      "bytes": 986776,
+      "gzipBytes": 302570,
+      "triangles": 12894,
+      "cpuBytes": 979236,
+      "gpuBytes": 979236,
       "errorMeters": 0.12,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:f4734d629b17f898e3c6803bf17d6844f4e852d760571b33098453c391ed47e8",
+      "hash": "sha256:c3eaecfa02ab30c976f5e52def14a77545eea6b685ab536322c99023b77b12cc",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5a3941d70a72db1cbcfc978e3c2e40f8d46e70c1f4eeacdf27f4b2ab29fa2e96",
+      "hash": "sha256:8551e12c59cba8bdf796b9af90c6ae8396f939ead3143f8a58289ab9b4d2cfdf",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fbf0cb90a48dc0de64004842629b99accbd15f00074ce85952d80c9f23ff05e0",
+      "hash": "sha256:3457e2e552d0b7393d96d5da1ec8787cc8f7cb4bd20a07afd6f1f4c2dda3281b",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0517bdcb6e83d8c17963756ac66e9681f580c8effa15ff3ba2a4ea3cb56b6fa7",
+      "hash": "sha256:7c78901189fc29b935d0abd89ec40865e29030a01d3214b8c18747d8a3ae1e0b",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9a14c0fe31ea13aa70760a4e9d03a8343ece9b75ef464108c70e162a59647677",
+      "hash": "sha256:3ba8542b33c30e4bb3547ea02a2d984646a5618f0fb19809ca0a92a07aec6577",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:631207a1b63df7747025cc11d276f26c831936ed763946e38dadf8b09860b237",
+      "hash": "sha256:649c7caa3fad7b52dbbc7e3fb003f7fb56604791aee6adc42c65a397cfcbba00",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:857a6b31af701ab8661ac8b383ae38511327ea950517d147ce55d304dee8e5c6",
+      "hash": "sha256:49ab564fe7a2f4700c4699b5fbbf74ad8d73fbc4f290fbfe551e74adab4bccc2",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:59c8f22e09bbfecc61713ea7379ecbb2569ec64bedc46b2f52d596f77566d89e",
+      "hash": "sha256:45e769c5ff2cdd1706649b3029b4ba1ddb3acb445d6c5e18b889667ffdbe80c6",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1720e21f9fb57b7cd99b9ca9a9a17c2975357d25ff5b1fae568538565ce9d710",
+      "hash": "sha256:3f3154fe1afd44f1cca3a43dc18b99726df1471e620fdfa0bb302ba468b43c85",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3978689fa803fa1e4ee8469112d8f3a25843c253a507cdae3ade9e595a3c3804",
+      "hash": "sha256:6fae307b5415a7cf89e2b95e433e67df20e0f98f1be239fb21e1892abea82442",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:21146d234c22e9b5cef092e26368e48d488d29a92fc5f07cfd4f0aa1db371700",
+      "hash": "sha256:f0d80960b86f5e60e86537e69cac94d67ea27ce5f9cf3dfed75664c83ab3067c",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:14221573190fe6d5934a2f2b43634fd39a910d7e097880ce9fd02f5b1948688a",
+      "hash": "sha256:ebc3437ea6084ab04670ad7f36d2c7e8684d3e79d5e889fe2e9b3b913d66922a",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:286edec1a7be324a2c9e338c84b839d0812b8df5b85df6cffe304fd70aa6e320",
+      "hash": "sha256:3fac154ad160b3bfc66262fab47c32cd8ba974d757294d9414ae0ddcc1e96b9e",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 52192,
+        "triangles": 52202,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-precinct-on-original-hill.png",
-      "hash": "sha256:cb118109a96c89022e1c9f41a2b07040fa2fc62023d7d0389a6dcbcb9855dbbc",
+      "hash": "sha256:ab088764ba8843a59418b2acff3001744e09bb8df7f1b16a0e62a09536464a39",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-gopuram-and-covered-approach.png",
-      "hash": "sha256:7bbc4f4c45fe6f5af12ea0737380e315161ed119b0f22070d91e300695f4868c",
+      "hash": "sha256:484ecb5f88141320070695e22724bca9645e081e876db8f9176178b494d31758",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sanctuary-crown-and-pavilions.png",
-      "hash": "sha256:10b4e4b763865d64d6bb7bea32ac57cd9195e1aab721f90490ba25a5975d98db",
+      "hash": "sha256:a6a216bd50586082cffea5a3d5ac4cf584734ffe5538288214f663f14fcfe111",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/orange-and-white-south-precinct.png",
-      "hash": "sha256:e5aad6f0fa56605be4438bedb8fbda90e6beb6bb41770016ff881718587ce9e3",
+      "hash": "sha256:c1955a2cd6febe049f5294fdcdbc9ab73235c41a7741472a554a704694f348cc",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-tower-relief-and-colors.png",
-      "hash": "sha256:ad0ee0b88783686336ea09b966db2235c444be235982affd86566622717ad2e4",
+      "hash": "sha256:515a1cf07f6daf572fba8156f039c0bf5b8ab499fb817ae4a0847d5c50c9b6fd",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sita-ramachandraswamy-temple-bhadrachalam-skyline.png",
-      "hash": "sha256:2c92d429738266d13816ecee81025b9f554990bddccfd84ff6519774c8b22032",
+      "hash": "sha256:7a133e2ff575fd91e353f072bf90938ec973b163b9fbde59031de20ac3becc79",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sita-ramachandraswamy-temple-bhadrachalam-district.png",
-      "hash": "sha256:77a92d6864e8d488abe08f5d79c287d1a975fbac3e01a353f9ed308ef8e64507",
+      "hash": "sha256:9e724ddf76264db0463d9a668b63bd967bd6b98af772056148e700e331825a19",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sita-ramachandraswamy-temple-bhadrachalam-street.png",
-      "hash": "sha256:515299a7478d9e78e39d60240a4662cbe91bec1f4ef4b40762b3d80493ee5d17",
+      "hash": "sha256:605333e58128e1441461b6576bc08b5db99e77a90827f44ea0fd4ef4a98ec71b",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:d140dce972667cab88165ca866f470f4102f5182378cceb3c156219cc8bb9fe2",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:875b623345b671c708ca7936f0030a3e295ef83b213914990456066eb71906f0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65972,
+        "triangles": 69415,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sita-ramachandraswamy-temple-bhadrachalam-closeup.png",
-      "hash": "sha256:4541da6ec3d2009f35b03e74b4ce9b39010030760c2af5d3ced6a89d5cca2771",
+      "hash": "sha256:1e62255d524b904b388f3ac1f05e80e1d24ecdf0042cf3745976b8fef6be263a",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:bf17fb0500f5ab7b244207cfb06f630e2ec5e90a4eba39f96e479d2d4439073e",
+      "hash": "sha256:e3b5d5507d0c4606dc33c029b48eb9b4c75b430bb1f79b907d0ecc180cf21208",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:bee07fc896fb1959c4d655183decbf33041a05b6aced44540bc99e3d28ee2f58",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:3367e5ca59bf40241e4c80c4a5336c4413df6c6670b6fb72a4533dcf3fb6d311",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 58432,
+        "triangles": 58442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:631207a1b63df7747025cc11d276f26c831936ed763946e38dadf8b09860b237",
+      "hash": "sha256:649c7caa3fad7b52dbbc7e3fb003f7fb56604791aee6adc42c65a397cfcbba00",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:e007b9f2b29788ed70aadbb83f497934af8a4ef98e5f57cc66a1d0562a2cd448",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:412490014f50e01448a011326f943b2757832be30a8198dc6226daef63071a61",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60270,
+        "triangles": 61442,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:97001510c3e46e20375e442b9cb5dddd7dba4d2e00188f249826203b1589f434",
+      "hash": "sha256:b40c7c46a8771a8445d45a528d1fe99fdf2f64f01a3bd5213e0bccd9b4bfeab7",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:d140dce972667cab88165ca866f470f4102f5182378cceb3c156219cc8bb9fe2",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:875b623345b671c708ca7936f0030a3e295ef83b213914990456066eb71906f0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 65972,
+        "triangles": 69415,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1424,22 +1431,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bdd98060a0ca89fd4914ffe0b67d2396b4a0f35df46f88c61846eff3c4217b61",
+      "hash": "sha256:fe228e148c9048ac70077109e13833d599fe5feead3b042eedca9d23725d8280",
       "state": {
         "assetId": "molen.worldgen.structure.sita_ramachandraswamy_temple_bhadrachalam",
-        "runtimeHash": "sha256:47e5fba720802d7735cdb8b1b1263ba984fbee9dd03ebb02d3f7c200721ec841",
-        "lodHash": "sha256:0b6ee859493ee6bae67b1988f65aef40b2199f4eda0ec0ad8ce5f826212bd2eb",
+        "runtimeHash": "sha256:210ba21e8019566d205b3a38b24d9a0115806b00f8e6d55a229fdd03e838971e",
+        "lodHash": "sha256:f214faea68ef27ff7d9836ee89725b6098505d9507a6dc3f8dbbb75c3509d6d4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 66716,
+        "triangles": 70336,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/terrain-review.terrain.json",
@@ -1477,7 +1484,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.76,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

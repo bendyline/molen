@@ -16,4 +16,4 @@ The mapped outline establishes the exterior extents. Internal court edges, the u
 
 The original 128 m elevation field predates model construction. Its coarse pavement slope conflicts with the relative heights of the three documented stair approaches. The terrain and fixed house datum are preserved. Photographic stair proportions are estimates and placed terrain contact remains pending.
 
-Build: `node content/worldgen/source/places/6e/6ex/casa_de_la_independencia_museum/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2484 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6e/6ex/casa_de_la_independencia_museum/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3806 triangles; 6 materials; no embedded photographs.

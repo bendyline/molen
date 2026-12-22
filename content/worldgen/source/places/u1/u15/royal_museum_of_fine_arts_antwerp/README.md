@@ -12,4 +12,4 @@ Street-side volumes and courtyard roof follow the present footprint, archival fa
 
 The surface survey predates the 2022 reopening, so modern rooflight height and exact glass panels are estimated.
 
-Build: `node content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/models/generate-royal-museum-of-fine-arts-antwerp.mjs`. Add `--check` to verify exact regeneration. 26000 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp/models/generate-royal-museum-of-fine-arts-antwerp.mjs`. Add `--check` to verify exact regeneration. 31610 triangles; 8 materials; no embedded photographs.

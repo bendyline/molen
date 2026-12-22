@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, profile as radialProfile } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -572,9 +573,9 @@ function build(o, _f, d = 3) {
   portico(o, d);
   chimneys(o, d);
 }
-export const arlingtonHouseSkyline = (o, f) => build(o, f, 0);
-export const arlingtonHouseDistrict = (o, f) => build(o, f, 1);
-export const arlingtonHouseStreet = (o, f) => build(o, f, 2);
+export const arlingtonHouseSkyline = outward((o, f) => build(o, f, 0));
+export const arlingtonHouseDistrict = outward((o, f) => build(o, f, 1));
+export const arlingtonHouseStreet = outward((o, f) => build(o, f, 2));
 export const arlingtonHouseModel = {
   id: 'arlington_house_the_robert_e_lee_memorial',
   key: 'arlington_house_the_robert_e_lee_memorial',
@@ -583,7 +584,7 @@ export const arlingtonHouseModel = {
   title: 'Arlington House, The Robert E. Lee Memorial',
   category: 'historic-residence',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete named Arlington House central two-story block/northsouthwings/nativewestoffsets plus intrinsic deep east eight-column Doric portico: six front and two return smooth massive tapered columns, open porch/recessed closed entry and upper sash, pale scored faux-sandstone stucco/entablature/pediment/ownlowsteps, tall round-headed winglights/slate central pitch/low gravel wings/lower rear service sections/pale chimneys. No detached quarters/foregroundgrave/cemeteryforecourt/site.',

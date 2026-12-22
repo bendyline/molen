@@ -822,6 +822,9 @@ record the completed result once. Revisit it when a defect or relevant change wa
 2. **Budget.** Record triangles, materials and draw calls per level, and check them against the
    tables above. A level far over target usually means the master repeats a framed part per
    cell or per floor; find the helper that emits most of the triangles before tuning anything.
+   For a structure in the engine repository, `check-structure-models.mjs` (in
+   `packages/tooling/scripts/`) comes before any picture: it finds surfaces that flicker, faces that
+   are not drawn and levels that lost a part, none of which show in a still.
 3. **Palette and material accuracy.** Check large surfaces against their palette bands. For a
    real structure, compare walls, roofs and recognizable accents with the daylight photos
    already used for the build. Judge hue, relative lightness and warmth within the same photo to

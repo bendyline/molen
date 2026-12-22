@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -910,10 +911,10 @@ function build(target, d) {
     cap(face, plans.outer, 8.15, 'trim', [inner]);
   }
 }
-export const buildAleppoSkyline = (o) => build(o, 0),
-  buildAleppoDistrict = (o) => build(o, 1),
-  buildAleppoStreet = (o) => build(o, 2),
-  buildAleppoCloseup = (o) => build(o, 3);
+export const buildAleppoSkyline = outward((o) => build(o, 0)),
+  buildAleppoDistrict = outward((o) => build(o, 1)),
+  buildAleppoStreet = outward((o) => build(o, 2)),
+  buildAleppoCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const aleppoStudy = {
   id: 'great_mosque_of_aleppo',
@@ -924,7 +925,7 @@ export const aleppoStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

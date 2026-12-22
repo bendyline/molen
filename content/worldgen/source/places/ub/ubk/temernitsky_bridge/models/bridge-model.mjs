@@ -8,6 +8,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   asphalt: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
@@ -349,8 +350,8 @@ export function buildBridgeLevel(out, level) {
   railing(out, d);
   lamps(out, d);
 }
-export const buildSkyline = (out) => buildBridgeLevel(out, 'skyline');
-export const buildDistrict = (out) => buildBridgeLevel(out, 'district');
-export const buildStreet = (out) => buildBridgeLevel(out, 'street');
-export const buildCloseup = (out) => buildBridgeLevel(out, 'closeup');
-export const buildMaster = (out) => buildBridgeLevel(out, 'master');
+export const buildSkyline = outward((out) => buildBridgeLevel(out, 'skyline'));
+export const buildDistrict = outward((out) => buildBridgeLevel(out, 'district'), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildBridgeLevel(out, 'street'));
+export const buildCloseup = outward((out) => buildBridgeLevel(out, 'closeup'));
+export const buildMaster = outward((out) => buildBridgeLevel(out, 'master'));

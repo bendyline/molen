@@ -12,6 +12,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lime: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95 },
@@ -248,6 +249,8 @@ function facade(out, tier) {
     const q = [f.P(x0, y), f.P(x0, spring), f.P(x0, spring, -0.366), f.P(x0, y, -0.366)];
     quad4(out, 'stone', ...(i === 0 ? q.toReversed() : q), warm);
   }
+  // The threshold between the door and the wall face.
+  quad4(out, 'shale', f.P(l, y), f.P(b, y), f.P(b, y, -0.366), f.P(l, y, -0.366), foot);
   if (tier > 0) {
     for (const u of [-0.314, 0.317])
       panel(
@@ -576,6 +579,20 @@ function roof(out, tier) {
         );
       }
   }
+  // The end walls of the raised nave, up to the gables.
+  for (const [a, b, v] of [
+    [u0, u1, v0],
+    [u1, u0, v1],
+  ])
+    quad4(
+      out,
+      'lime',
+      P(a, main.aisle, v),
+      P(a, eave, v),
+      P(b, eave, v),
+      P(b, main.aisle, v),
+      chalk,
+    );
   tri(out, 'lime', P(u0, eave, v0), P(mid, ridge, v0), P(u1, eave, v0), chalk);
   tri(out, 'lime', P(u1, eave, v1), P(mid, ridge, v1), P(u0, eave, v1), chalk);
 }
@@ -627,8 +644,8 @@ function build(sink, tier) {
   facade(out, tier);
   for (const q of shape.towers) tower(out, q, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -5, ground: ['tile'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -5, ground: ['tile'] });
+export const buildStreet = outward((out) => build(out, 2), { grade: -5, ground: ['tile'] });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -5, ground: ['tile'] });
 export const buildMaster = buildCloseup;

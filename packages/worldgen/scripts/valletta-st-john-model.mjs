@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sq/sq6/st_johns_co_cathedral/',
@@ -965,10 +966,10 @@ function build(out, d) {
       solid(face, r, footing, -i * 0.12, 'wall');
     }
 }
-export const buildVallettaSkyline = (o) => build(o, 0),
-  buildVallettaDistrict = (o) => build(o, 1),
-  buildVallettaStreet = (o) => build(o, 2),
-  buildVallettaCloseup = (o) => build(o, 3);
+export const buildVallettaSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildVallettaDistrict = outward((o) => build(o, 1)),
+  buildVallettaStreet = outward((o) => build(o, 2)),
+  buildVallettaCloseup = outward((o) => build(o, 3));
 export const vallettaStudy = {
   id: 'st_johns_co_cathedral',
   key: 'st_john_s_co_cathedral',
@@ -978,7 +979,7 @@ export const vallettaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

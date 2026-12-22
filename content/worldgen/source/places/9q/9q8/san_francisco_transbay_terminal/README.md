@@ -14,4 +14,4 @@ Most vertical dimensions, the street elevations and exact roof equipment lack a 
 
 The current unmodified ground samples provide an approximate grade datum for the historical building. Regional viaduct ramps and interiors are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/9q/9q8/san_francisco_transbay_terminal/models/generate-san-francisco-transbay-terminal.mjs`. Add `--check` to verify exact regeneration. 3126 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q8/san_francisco_transbay_terminal/models/generate-san-francisco-transbay-terminal.mjs`. Add `--check` to verify exact regeneration. 4184 triangles; 6 materials; no embedded photographs.

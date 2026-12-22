@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.singapore_art_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.singapore_art_museum",
-    "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75"
+    "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452"
   },
-  "sourceHash": "sha256:7df90b0d15595e87852e843ed1251f34978baf622bb28df223e07f9056c99a78",
-  "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:d636dcfb72e5c9b539972631399bd87f1dfabbd90152087e3c9077799d79ad96",
+  "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
-      "bytes": 58364,
-      "gzipBytes": 16221,
-      "triangles": 714,
-      "cpuBytes": 52204,
-      "gpuBytes": 52204,
+      "hash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
+      "bytes": 80464,
+      "gzipBytes": 22191,
+      "triangles": 1000,
+      "cpuBytes": 74296,
+      "gpuBytes": 74296,
       "errorMeters": 1.04,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
-      "bytes": 213612,
-      "gzipBytes": 58038,
-      "triangles": 2964,
-      "cpuBytes": 207400,
-      "gpuBytes": 207400,
+      "hash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
+      "bytes": 286940,
+      "gzipBytes": 76509,
+      "triangles": 4000,
+      "cpuBytes": 280720,
+      "gpuBytes": 280720,
       "errorMeters": 0.39,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bf2d1755955a60b93a96a8033fc9e44d0dde3e2e252c373739c5abfadbcb58f5",
-      "bytes": 846964,
-      "gzipBytes": 241824,
-      "triangles": 11735,
-      "cpuBytes": 840740,
-      "gpuBytes": 840740,
+      "hash": "sha256:052e59da2c69616f46184ed274dcb6d71d1c8e30d21f6bca2c210d6d1b36b712",
+      "bytes": 1113616,
+      "gzipBytes": 335158,
+      "triangles": 16000,
+      "cpuBytes": 1107384,
+      "gpuBytes": 1107384,
       "errorMeters": 0.19,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
-      "bytes": 2521504,
-      "gzipBytes": 670377,
-      "triangles": 34051,
-      "cpuBytes": 2515256,
-      "gpuBytes": 2515256,
+      "hash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
+      "bytes": 3210160,
+      "gzipBytes": 870478,
+      "triangles": 44407,
+      "cpuBytes": 3203900,
+      "gpuBytes": 3203900,
       "errorMeters": 0.055,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2526b5a3165a86690de5fc7eb8119c60f39df22b43b545c83457f8388710b93b",
+      "hash": "sha256:8ee9dac5d6cdd60310798465c3aa1da9d6f0a3cac3917efa3017d4c39a194fa5",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6fe93562a9c252e863f12c162f20455407ffd412899a40bff920c31f9d1a73d0",
+      "hash": "sha256:e7e2342c4ab4e61b2c1d7bae4a1480dbb64622943e3f87a5b19baa4e4a092bc1",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d8c2ed46a452401c8ff177fd5c5127a18b3cf679a34954d630c7ef15d4e89f1f",
+      "hash": "sha256:bd96a06c4b62e960405719a40fe91d01ad6dedee692e62213ca56bfc04fa7aae",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d6bb62d2765b849a2dea4236ca5b5da5f7177c35dffe6dc80f8be5b21bb39d43",
+      "hash": "sha256:610816c6c31ad2e5af9dce082c7f7ffe954b7bfd943a11cb62200d5352d9c15b",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6dd80d527edfd50a6c0a132a8b53f8ee8a365f618722204553679bad7416dfa5",
+      "hash": "sha256:f5368289e5b0ef84702d65f0e232b7a144f59ea6fdfc50bb7043983a28f8873d",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:785c8c207c32a481e792ab851edd9ed469597e144e05d425867124c304a43fa5",
+      "hash": "sha256:5c8666ffe777675e26a64aee7958701a24703b1c5918d01eaeb357652ba26972",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f36e8710ace987953a23b9fb096374b16ccda7a9fc70f0ad4c5752a9be88d7d3",
+      "hash": "sha256:730bb78f88cfdce8f8e6dea5cca8ff25e1c8a1dab958291c69947f8ac36952c1",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:794ac8b9ecde31945a6086ade4d4786519f0dff5421f55a4da2713889e0c6f61",
+      "hash": "sha256:bf62e232f1c607c76b4ef9f9ec7d9dba43b72db4d95f1fc2072286f3360ea228",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e5b9c8c91db636dac0ad48860fbc21a478e24af3f87cddbb7c74b50b7e9b5139",
+      "hash": "sha256:0a8ae7894ff21b0ec261bbdeab05712f9d8c6d7f7fa3ec41ff03137358c40f72",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7ff6e4c0099bdeeec66a16f0ffd7bdf24b8fa2c606dd46f10b92a86739cf9d7f",
+      "hash": "sha256:a1acbc03b64a10c497e60f93e2f5f06810538c71f4b4198f059fe08f9cce5c48",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:72166ff4b49a4a05fdbfcf40d065395939330c6bd43f462a4d117be0cfa6b281",
+      "hash": "sha256:771d8e3c36e44fccbeb3d20809a29074b5ec341822f3a9f4c21d40b66fcb1e09",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:99eb63df9131c6f882116c8030e8776a4465e42e161334f38ac99eb5878965f4",
+      "hash": "sha256:909e2388e2d5c166a6805294968fd92c505be1202a56fd40cabe1f46f7b8c0db",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:75754271712105fd6e2676a5894a61d9b181453f79ec5807277f599ea3420b75",
+      "hash": "sha256:f84edab426304b71fb89d0f3f5a5a57a16da82e32b4325e818eaeaf6a5c16d67",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33484,
+        "triangles": 33770,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bras-basah-portico-and-dome.png",
-      "hash": "sha256:361d5cd3f67f6d7772f825aa66a596d150a01509d4bc9f47e45cd50cc8308fec",
+      "hash": "sha256:21d102a60ebc25db13ff0bc67da03a4fed0dba0c4dfb158947b62edda9b040ae",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-wings-and-terracotta-roofs.png",
-      "hash": "sha256:1ace481548bc8f4cdd7b971b0539535c39ca78255ab7ff83aaee260b8e258eb9",
+      "hash": "sha256:4dce9c0981972d12dba5c3c8c8d24d038e60de40173132b615706a5fd94cfefb",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-chapel-and-roof-enclosure.png",
-      "hash": "sha256:bd3daa1b8c1b21337b786677c1a13ab6830b600c8f9691a315484e7c61492387",
+      "hash": "sha256:76f6d14d64eaab9151df28739a4a14a861c2fbe87773d9147e46a3decc9b8e5c",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-singapore-art-museum-skyline.png",
-      "hash": "sha256:dfa05fac4a5defd119e8d93cf81fefd5adc44de89779c8f5fe0fd187408b40a6",
+      "hash": "sha256:309df279e7d48d7a7cfe39605fec8d85a9b278122a6e3178a21efaa6734574cc",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-singapore-art-museum-district.png",
-      "hash": "sha256:a985d651630046f767ec7a99088d2e7729cd3a2f35e30e685bba6e8a7ce3f72c",
+      "hash": "sha256:edd07608a66f8e9cfdd2bbdfbe332eebfe75b5322f270d5712e4039d86d63f95",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-singapore-art-museum-street.png",
-      "hash": "sha256:5a519044645c41b346cf66f128048395a5bf94ab84ffec2ce970a2ce564fb75a",
+      "hash": "sha256:3f0a5f19b53d93b53f77b99a641919a3aac7fe2d0d06052ea58c688ea2fa06a3",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:bf2d1755955a60b93a96a8033fc9e44d0dde3e2e252c373739c5abfadbcb58f5",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:052e59da2c69616f46184ed274dcb6d71d1c8e30d21f6bca2c210d6d1b36b712",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50745,
+        "triangles": 55010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-singapore-art-museum-closeup.png",
-      "hash": "sha256:a7889e86172f8f266ef12a042b868dc29890b7f2cad8f607d378762ec160f628",
+      "hash": "sha256:149177f6f8fe629aa01a7150276758bd3c0b6e26ecbdaa41cfcde0de669df7a6",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c65c60622a27c1a086b22064c060128aeaadb01c0e167d04d11573f634d5f317",
+      "hash": "sha256:f15d7acdaded2f1ec81e2954ea40fa83b8d11a326695181153c915c4dba07e85",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:3327630bfa12f2421b3d231b98a3cb4efc9bd834be9728ba8271ed4d2c8c6e65",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:57f4526cd86faa23e5f8d6e891345e2342b8b035ba25212c287df09fdc4ba4b4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39724,
+        "triangles": 40010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:785c8c207c32a481e792ab851edd9ed469597e144e05d425867124c304a43fa5",
+      "hash": "sha256:5c8666ffe777675e26a64aee7958701a24703b1c5918d01eaeb357652ba26972",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:a7a7e3ea9e2520e70cde1fe46f2b186620d4c2b5c2fed882808f77d813bb0146",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:1d5c6283f57a62e3168e3a1708bfd479107b788da0f3090d7be7c9feaa701b97",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41974,
+        "triangles": 43010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b8ab97a84a47d22bd5e33695c8312667325f6d0046a2614f695b38b0f1c174f7",
+      "hash": "sha256:ceb60b94a282409c7c77fa1f6912ce726b093afa7587fd0ad7558813bbcba914",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:bf2d1755955a60b93a96a8033fc9e44d0dde3e2e252c373739c5abfadbcb58f5",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:052e59da2c69616f46184ed274dcb6d71d1c8e30d21f6bca2c210d6d1b36b712",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50745,
+        "triangles": 55010,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:65b8e822c20b62bd91a063be7bcd45cdacc415f338f7a0b7cdebb75c88f0a385",
+      "hash": "sha256:e82d458bddddc3a4b264732ac6069f527744fbea6d7418059d40b45e717cdac3",
       "state": {
         "assetId": "molen.worldgen.structure.singapore_art_museum",
-        "runtimeHash": "sha256:51765618d2fa8fef446921af11ed284045e57a0af39219a57e394c3301934e75",
-        "lodHash": "sha256:ea03b39024736efa9e076fdd664548c4d0bc0adfe9c2045fbfc57a912e6f9127",
+        "runtimeHash": "sha256:14006d727cedd8f8a4cff3fa16f2d80b785c52e42da78aff734584ab589ba452",
+        "lodHash": "sha256:b49e17413f9a949811c532f2a169ec70cae7483980aaddf397f0a0ec3870478f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 73061,
+        "triangles": 83417,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w21/singapore_art_museum/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.82,
+        "reviewCenter": [
+          -2.6183,
+          11.7058,
+          -16.1532
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

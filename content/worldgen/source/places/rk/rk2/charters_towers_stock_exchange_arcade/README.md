@@ -12,4 +12,4 @@ Wall, roof, interior passage and entry dimensions are estimates within the mappe
 
 The arcade passage and ground-floor glazing are represented. Individual offices, event displays and neighboring businesses are outside scope.
 
-Build: `node content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/models/generate-stock-exchange-arcade.mjs`. Add `--check` to verify exact regeneration. 10878 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/rk/rk2/charters_towers_stock_exchange_arcade/models/generate-stock-exchange-arcade.mjs`. Add `--check` to verify exact regeneration. 11266 triangles; 6 materials; no embedded photographs.

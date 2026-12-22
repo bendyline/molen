@@ -2,6 +2,7 @@ import {
   abox, extrude, facade, fbox, gableRoof, opening, outwardRing, quad4, rgb, wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../footprint-inputs.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: .95 },
@@ -124,9 +125,9 @@ function shell(out, tier) {
   }
 }
 
-export const buildSkyline = out => shell(out, 0);
-export const buildDistrict = out => shell(out, 1);
-export const buildStreet = out => shell(out, 2);
-export const buildCloseup = out => shell(out, 3);
+export const buildSkyline = outward(out => shell(out, 0), { grade: -8 });
+export const buildDistrict = outward(out => shell(out, 1), { grade: -8 });
+export const buildStreet = outward(out => shell(out, 2), { grade: -8 });
+export const buildCloseup = outward(out => shell(out, 3), { grade: -8 });
 
 export const buildMaster = buildCloseup;

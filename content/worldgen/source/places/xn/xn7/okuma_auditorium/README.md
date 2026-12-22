@@ -14,4 +14,4 @@ The source elevation field is unchanged. Entry thresholds, stair geometry and fo
 
 The model is the permanent 2024 auditorium exterior. Interiors, adjacent high-rise, statue and separate grounds are outside scope.
 
-Build: `node content/worldgen/source/places/xn/xn7/okuma_auditorium/models/generate-okuma-auditorium.mjs`. Add `--check` to verify exact regeneration. 3279 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn7/okuma_auditorium/models/generate-okuma-auditorium.mjs`. Add `--check` to verify exact regeneration. 3739 triangles; 5 materials; no embedded photographs.

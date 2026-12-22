@@ -8,6 +8,7 @@ import {
   palette,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = { stone: surface('foundation', 'stone_limestone_raw', 0.96) };
 export const fit = JSON.parse(readFileSync(new URL('../group-fit.json', import.meta.url), 'utf8'));
@@ -447,8 +448,8 @@ function build(out, lod) {
   for (const [i, item] of fit.bodies.entries()) throne(out, item, i, lod);
   for (const [i, item] of fit.heads.entries()) headShape(out, item, i * 31 + 80, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

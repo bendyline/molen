@@ -14,6 +14,7 @@ import {
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import data from '../shelter-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   sillar: surface('wall', 'stone_limestone', 0.96),
@@ -986,8 +987,8 @@ function build(output, level) {
   roofDeck(out, level);
   bellTower(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

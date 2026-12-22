@@ -1,6 +1,7 @@
 /** Individually reviewed triangular tower, nine gardens, flat crown and lattice mast. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   bandPlan,
   face,
@@ -414,19 +415,22 @@ function build(out, level) {
   mastStrut(out, [tip[0], 299.8, tip[1]], [tip[0], 300, tip[1]], 0.025, silver, level);
   entrance(target, level);
 }
-export function buildCommerzbankReviewedMaster(out) {
+export const buildCommerzbankReviewedMaster = outward(function buildCommerzbankReviewedMaster(out) {
   build(out, 'source');
-}
-export function buildCommerzbankCloseup(out) {
+});
+export const buildCommerzbankCloseup = outward(function buildCommerzbankCloseup(out) {
   build(out, 'closeup');
-}
-export function buildCommerzbankStreet(out) {
+});
+export const buildCommerzbankStreet = outward(function buildCommerzbankStreet(out) {
   build(out, 'street');
-}
-export function buildCommerzbankDistrict(out) {
-  build(out, 'district');
-}
-export function buildCommerzbankSkyline(out) {
+});
+export const buildCommerzbankDistrict = outward(
+  function buildCommerzbankDistrict(out) {
+    build(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);
+export const buildCommerzbankSkyline = outward(function buildCommerzbankSkyline(out) {
   const wrapped = {};
   for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
     wrapped[method] = (component, _ref, p, n, uv, color) => {
@@ -444,4 +448,4 @@ export function buildCommerzbankSkyline(out) {
       );
     };
   build(wrapped, 'skyline');
-}
+});

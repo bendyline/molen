@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
-  "sourceHash": "sha256:728551c4796c709d4f699a2526c252a1de9c2d9042d1fb1158452c5868bbf74f",
-  "runtimeHash": "sha256:0fef05d96e556755a45799191a77fb364e5265754be5ed21a98eb0f7dcb37f2a",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+    "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187"
+  },
+  "sourceHash": "sha256:46f8c375bd9b9891445ffdaea2f9ae349fa1bb277a931f30a8f3a5c739baa4da",
+  "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 9870,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c10649c3e537962c9c9c3dfcc2a5219630e792b9bc5e913aa2862508132c3756",
-      "bytes": 97984,
-      "gzipBytes": 16926,
-      "triangles": 947,
-      "cpuBytes": 96548,
-      "gpuBytes": 96548,
+      "hash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
+      "bytes": 104204,
+      "gzipBytes": 19057,
+      "triangles": 1000,
+      "cpuBytes": 102768,
+      "gpuBytes": 102768,
       "errorMeters": 1.25,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5ed02a0bebeaced331416e4bf425ebd80b1a1cceac47e9e5b9105ba8b20fef05",
-      "bytes": 219992,
-      "gzipBytes": 52789,
-      "triangles": 2381,
-      "cpuBytes": 211460,
-      "gpuBytes": 211460,
+      "hash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
+      "bytes": 267920,
+      "gzipBytes": 64270,
+      "triangles": 2904,
+      "cpuBytes": 259384,
+      "gpuBytes": 259384,
       "errorMeters": 0.5,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cea0247f97f0ef1a919c07a3923c4fd173a0842499b9ff85b3651fa10fc5e42b",
-      "bytes": 525996,
-      "gzipBytes": 138457,
-      "triangles": 5888,
-      "cpuBytes": 517444,
-      "gpuBytes": 517444,
+      "hash": "sha256:e7690dcf0070bdf55ee76ff11ca7ab693a1096b5e4ce679c57b25dcab5d63be4",
+      "bytes": 589656,
+      "gzipBytes": 155097,
+      "triangles": 6586,
+      "cpuBytes": 581104,
+      "gpuBytes": 581104,
       "errorMeters": 0.15,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:15b4350b27d9994479a2dc713cb1b6df3b16ed53f5fbbc642f99d53f4327777a",
-      "bytes": 750812,
-      "gzipBytes": 199940,
-      "triangles": 8280,
-      "cpuBytes": 742252,
-      "gpuBytes": 742252,
+      "hash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
+      "bytes": 813948,
+      "gzipBytes": 216286,
+      "triangles": 8974,
+      "cpuBytes": 805388,
+      "gpuBytes": 805388,
       "errorMeters": 0.06,
       "drawCalls": 7
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:915ea473a45860f2e336fd65137be556521af83b0332a792726c0b7c83eb458f",
+      "hash": "sha256:f22335cd974601cfdfabb430175ccc96522903643b341a7835ccecddef1c494e",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -123,19 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ca7a2a7962261905eb0af0129e4fcbe41d32255caa0a67950f0798b718e1f5b6",
+      "hash": "sha256:5d4cac9ad7e06fb294e49dbdb54824b40e2fd368c7bf61a41204ebdd6ce2fc75",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -161,19 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:861c652bb0c13d22740e18cb2b705bf9b258b99d080ce89877f71df5db5fb384",
+      "hash": "sha256:2664bc867246b46d0fb3160aacb563106d7bdd00e328175d8d48608d8849dc93",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -199,19 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3aef14b0faf4513aa4f9943ac2cf27151505d333a8b9d720c4289733b29ff584",
+      "hash": "sha256:5618392c7e97fa19b2d200724f7f40ddf64db35d659a6594f8fbc1672d1d0122",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -237,19 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:88e2b9abe2053081e6dc4e1adf9dbbbc045074f7f52c814f1e500559ce8e0fe0",
+      "hash": "sha256:ad529c55d03706bec82360bdfd03779e481b556d1e2a441f5f0e4ef3b569e9e9",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -275,19 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8d682c9cd398716c2722db177bf4c487b7516ec253b9d01be8a384e2670ab5e2",
+      "hash": "sha256:78933f3a9bc6ff5dda4c123c9892f53cf4533429fbfa1cfbc4221a18c508d3d4",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -313,19 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4d771333092c8d327ce03c316dec8c74f2e705d584dca95eba51f2dba95041f1",
+      "hash": "sha256:ed8b118443f16c0cc202ae7c4b73f570e36df4d264e162f9d44f66afd6728b57",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -351,19 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:419abb70aeabb413921a70652d1a99ed09dd638d42f87f9b5e8be63e43812d38",
+      "hash": "sha256:450bdb29b865a1dcaf7d8ce2e9731010af27fae6284f72f27f10b4db5460dc8d",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -389,19 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:38bd381a29d7f8a4ff1b16fecc9d48668cc68d4c1e1c2fd2de2d566e366141bc",
+      "hash": "sha256:7b7188c19d423c5670d7e0225bc524f66e223313efaf7e7a52492ace87765eb0",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -427,19 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:220b2d9f0f2ea575b890da88312b9142fc6512f969741e75d80ec1e8c5e9c311",
+      "hash": "sha256:2b9b59ffd8765ee40c9bba0456283547a138c3e2c1ebf76dab3a9e4c1b8121d9",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -465,19 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cdd2afcfc15e4cf392180ba01e3a8fb8b412bf4bc5fdc8e054ca8fb55532e3b6",
+      "hash": "sha256:c5d8a955b583f5b92d797b4b10daa2f2b9e0e609b7cf4c4b9eaf186b5a9c0c41",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -503,19 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0fb970191add38b498fba6bfefc6c9b51988d559e47a2e8044edd76da3187447",
+      "hash": "sha256:5eac1d8685e3985dc0143a073e5440d3dc88d5e59dccb00119ba4a28d0530918",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -541,19 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4ed14acd8796e1cfe6731f62ac5bf03dc2323490121df2eb0add684e1dfaacdd",
+      "hash": "sha256:cb7551ad884ca4598d1cfa5e673ec655903201c6eb5cb97e9b61aad99c3f98a4",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21749,
+        "triangles": 21802,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -579,19 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-gable-and-embedded-tower.png",
-      "hash": "sha256:550a1eb48165b57ab94d292daa27481f371c533da928e31ab5954787f8ccf716",
+      "hash": "sha256:03f04a565843127cee73c8f3fd8d58503cc0977de0ad467f9e6978080170d044",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -617,19 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-belfry-copper-lantern-and-crown.png",
-      "hash": "sha256:92a15e7fa0c36322f9435c758e53c3355b87bae6c539de89f2a8cb0c298c531a",
+      "hash": "sha256:c58049d98d04fc666ac5e240f427da01bfb0c6d64c5e797388fcbd7ed7b398bc",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -655,19 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-vestibule-closed-recessed-portal.png",
-      "hash": "sha256:379f1cd9dfc80cd751defe9f5091020bb158eed2acafa509fe1456ea5e47b363",
+      "hash": "sha256:a642404a457aac395ab8378e0bf3e277227db297b6c6d1abf8ce1737ed5c9923",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 35050,
+        "triangles": 35647,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -693,19 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nave-lancets-and-stepped-buttresses.png",
-      "hash": "sha256:a62ff4b34cffb76d5560d654cbdf0660c3bcf6607278dd893f22a2ac5dab4c47",
+      "hash": "sha256:f9e39e5e8b1a5920048581a231666296303b4e6f4d47932e6d88376a81081188",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 35050,
+        "triangles": 35647,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -731,19 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-polygonal-eastern-chancel.png",
-      "hash": "sha256:ae0cbdc1e91f36bd795154025f18c5fa94f9edb965c5d926745eb40ae78e3d64",
+      "hash": "sha256:07e16cde4a711e50be5381f34ede8cab916c4ee3fbb84d540e720cab944125c4",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37630,
+        "triangles": 38284,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -769,19 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-chapels-and-roof-stages.png",
-      "hash": "sha256:a1ee0e81d17e7ea18c4181b5cf8c5417d372f12f7d22532b1aff79846d15f0c4",
+      "hash": "sha256:2708484aaa1e2f984e0a16c7f2dcd319979e46a86abdb598e304dc5f7394145f",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 35050,
+        "triangles": 35647,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -807,19 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-skyline.png",
-      "hash": "sha256:c02ecda560cd710d218ba1f375ba156ae2681778ba4bddd25325687e44dbe66a",
+      "hash": "sha256:fb26fc07cf96a48c6db172d2b4384a9acc062642b6cf194e12efd8ea0f695072",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -845,19 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-district.png",
-      "hash": "sha256:598d76e263758f71fff2f436d7f8ebc53757ee09e089942e51e84f6bcdd50336",
+      "hash": "sha256:cfebd9c1c996abcb749afaa6582b2573971198860763472a7799d4453179d612",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -883,19 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-street.png",
-      "hash": "sha256:63d15640d6b8dfbcda87c2db14bdc3c0ff526c64eb0afdff8e581525742ca964",
+      "hash": "sha256:44854b5bee261990d04eb2b4e4553adb6d2de1545fa9ee109bfa01412703158f",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e7690dcf0070bdf55ee76ff11ca7ab693a1096b5e4ce679c57b25dcab5d63be4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36560,
+        "triangles": 37258,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -921,19 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-bratislava-closeup.png",
-      "hash": "sha256:38f42145a1bc72816fc7ba1b666d55d6c17040432a53522f9150a1548a83a945",
+      "hash": "sha256:9132f08e16dcb04caf4c1cb8af494d18a22f73aff986af3681be68fa9007c4e8",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -959,19 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1708d9405299431e3cc87c463951e3b1ad236d37aeedeaa7847dddb3d4d8dc4c",
+      "hash": "sha256:81ef82d555f8aa67174a916bc557c19121fbe4144768c74e201ec061ee9cfc6f",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:15edf783a6fa3b20724d47b18316f4dfdb6d680645d32378cc6e30d2e27408a2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 31619,
+        "triangles": 31672,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -997,19 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8d682c9cd398716c2722db177bf4c487b7516ec253b9d01be8a384e2670ab5e2",
+      "hash": "sha256:78933f3a9bc6ff5dda4c123c9892f53cf4533429fbfa1cfbc4221a18c508d3d4",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:b98573a25351bb78e145fc2451b7df354871bc008cd712238e7fa5c34ad0cf44",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 33053,
+        "triangles": 33576,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -1035,19 +1340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:523546e011a0aafd1203fd8546023e75533d6b96f3d0510679f7a62490cbb5ef",
+      "hash": "sha256:a071fa9536b545946397aab4239bd6f49950f93a7bd0a1f97807899ddd7a2f76",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e7690dcf0070bdf55ee76ff11ca7ab693a1096b5e4ce679c57b25dcab5d63be4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 36560,
+        "triangles": 37258,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -1073,19 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:a728ccbb5472c4bfa35de05dfd174acbf251e419b8ad3a33f925797bee128b80",
+      "hash": "sha256:52b54c826538ce0f8350a9b4752c5793dcd2878656e56581c5c07e2c5eefcaf0",
       "state": {
+        "assetId": "molen.worldgen.structure.st_martins_cathedral_bratislava",
+        "runtimeHash": "sha256:0f75c7de499457913cdbdc8954bf636bb32d940abea3b9e20c29eb114b99d187",
+        "lodHash": "sha256:e987cbf2794cb22ee7515b34402eea35ca60b2ae4d4810133a4f9b7650cede6a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 38952,
+        "triangles": 39646,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2s/st_martins_cathedral_bratislava/terrain-review.terrain.json",
@@ -1111,7 +1440,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.italian_palazzo",
         "contextScale": 1.05,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0.0234,
+          42.1193,
+          0.0611
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

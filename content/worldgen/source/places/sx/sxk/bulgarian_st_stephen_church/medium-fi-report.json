@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-    "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f"
+    "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00"
   },
-  "sourceHash": "sha256:b02af66c2bea52d29b442de31a4c9888af650c1f1e8635b2b41926b1582127ec",
-  "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:46687e3c774bdee00be638a574ecb54d23a56e3d3f11407db2b86ef50b4bbe80",
+  "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
-      "bytes": 62148,
-      "gzipBytes": 14960,
-      "triangles": 747,
-      "cpuBytes": 56072,
-      "gpuBytes": 56072,
+      "hash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
+      "bytes": 80860,
+      "gzipBytes": 18296,
+      "triangles": 985,
+      "cpuBytes": 74780,
+      "gpuBytes": 74780,
       "errorMeters": 0.83,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
-      "bytes": 291428,
-      "gzipBytes": 77219,
-      "triangles": 3769,
-      "cpuBytes": 284228,
-      "gpuBytes": 284228,
+      "hash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
+      "bytes": 309648,
+      "gzipBytes": 84045,
+      "triangles": 3999,
+      "cpuBytes": 302456,
+      "gpuBytes": 302456,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:020da7d3985a4c7302bdd0adca1fc4ab11599098e12e71f27e724a9c58faaea7",
-      "bytes": 730980,
-      "gzipBytes": 205488,
-      "triangles": 9945,
-      "cpuBytes": 723764,
-      "gpuBytes": 723764,
+      "hash": "sha256:d5e9c5b502820fc470068c20c95a91dbbf9a9eb82cdb94a7103f04aef79a4b00",
+      "bytes": 964732,
+      "gzipBytes": 280016,
+      "triangles": 12939,
+      "cpuBytes": 957512,
+      "gpuBytes": 957512,
       "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
-      "bytes": 1196992,
-      "gzipBytes": 330610,
-      "triangles": 16379,
-      "cpuBytes": 1189760,
-      "gpuBytes": 1189760,
+      "hash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
+      "bytes": 1572012,
+      "gzipBytes": 449296,
+      "triangles": 21197,
+      "cpuBytes": 1564772,
+      "gpuBytes": 1564772,
       "errorMeters": 0.045,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3c411fc5349edc3e65b468e3688af27d6cfbbfd02ea295486ff8b633cd9b290c",
+      "hash": "sha256:8f8b8c8ba5dc94d441b3fa0accd69adbd57d5b3d978c960797a69ea1405ca8a5",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6d9b24d313ee9484cf1301100791e788830ee30144837945afeaa5b996d467c3",
+      "hash": "sha256:30d27bd924f5130373a9f46c70e375c142c42456446c8a1cf8c9c4f10f4892ed",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dd654e77e4aeda7e31a62f7a75810613e31de708c0535c99c0eaa02e7a34a29f",
+      "hash": "sha256:6d7b74c68c552ebbd4390b6da1b9f3a5806ab3890941cc05582894b4f0224ed5",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b2148e9edd549b7bb289d2a69dadea3df372faf280992641d3a8504661322233",
+      "hash": "sha256:33629fccc9f120e8b4cff56745e4cdd49983250b6dc177e4a11d872df6b12945",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:67cf391bce3fb62bc2ad76508f892341298b09357009ca553abee6e4ce06383d",
+      "hash": "sha256:d49ba0fd17fa7933c73bfe40014bc3df0cd599896bddb8fcbb1aa10637aa760a",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:492c59b6dd28b0ab59b76a0cfd70abc5ad3877e6041015dab4e235870ae13ec5",
+      "hash": "sha256:c993cbcb9de3f06366e57917c026159735044488a868db7ae7ffb0a01d54c139",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bee3c7708169ca051a32311dc88d2dce5d427c9307efbf5fbda5417647be6dd3",
+      "hash": "sha256:1f101a705e476da4f7117db53a3512a4750dd5329a092ef4eb325931afcd2ccb",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e0cee96b4a785f5d42083852bf83eb2bc520559acecc4f8f186427b2864cb088",
+      "hash": "sha256:fc096fd8e4463e92f2ce4f7280c22bca62269f7978efd63f4564611d9fc1952d",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:af1415ac862c33e6e7efa09d729175d12008f71e6f94e47bcea4a043733985a0",
+      "hash": "sha256:5b19c35b14b9d7e65e63a196ea607fdc464c3118de0bc6808ac964a384f7d8c6",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:765f25053fb6a08d5379c4879c2357f3587a55a0b41d8637d71532be0c39892d",
+      "hash": "sha256:d0f89ca0fd59698380f0a85e8dcd215b11d28df764aae2e191c23c451d651a5d",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2437dfee1747ffdb4a7031f743b6439c1dea6ca3c79d629b48ecdd1a3b5ab9eb",
+      "hash": "sha256:e7b24b18c54f01e40e2f36ab16b635e5c96f9574712aeda9471c0d9ebc547715",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6bdce64ce8036f5abdea261ffb250c1f02373cc47ba1acc4efa69fb78062955c",
+      "hash": "sha256:88eb212e2d776d0c8c7637f9a92c4a8f5b53af0787045bd3a230d57c6154970b",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:864ca45a4ac25191074b9cdbe0e39b25f7a428827afb216b4fcd1bc84d229b27",
+      "hash": "sha256:7a0c34e362a17d8ef41386b8fd82cb3042b485c41aa9b4dceb6283760b1bf886",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33517,
+        "triangles": 33755,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/golden-horn-apse-and-transept.png",
-      "hash": "sha256:319ce7d0f240254dc418c92a5e591084c52e0db23b6c9d8cca17f41be1d1813e",
+      "hash": "sha256:2d423c01482337b6d6af2ea52e5ab8a906071674557d3b500692cd5009c513c8",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cast-iron-opening-and-portal.png",
-      "hash": "sha256:7e76e714320a630dfa47ddbb9afa9e83e07c1ae1a235f124a6d4a9691790522c",
+      "hash": "sha256:38898662ae5b2b153518df3b4acca48c9954d9ca3ec7a225d3e49559822605d8",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/belfry-and-zinc-spire.png",
-      "hash": "sha256:4dd193023a46a053d696998e5b2fb7376ef932d0aa779378cd41dc1fa435b0d1",
+      "hash": "sha256:918eba521cc3f7b7e0610e6de1cca465bf9da19b0005c304b7640e8671426da9",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bulgarian-st-stephen-church-skyline.png",
-      "hash": "sha256:7af30f620dce788e0546c5671154aa21bdba0548f0e6211ee61faa386a5e16b5",
+      "hash": "sha256:2b90f83f1a6dc3f1314c636ae58629fd8696418f3b2a5b6207b6f9212389c09a",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bulgarian-st-stephen-church-district.png",
-      "hash": "sha256:58d18eb353ffa26e4c76bf3bed9264b892ffc88f90508070f0e8c8bd84496a4c",
+      "hash": "sha256:6dcfd80906af9cb85918515b32de67df8ad49d7498f2aba0f19bb24bd4e5e54b",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bulgarian-st-stephen-church-street.png",
-      "hash": "sha256:dd5af4f499ec40b6608339020569ea1421c6895df3c78b9dc6528a6a755e67db",
+      "hash": "sha256:36661cd8813588f55b9452fd8b7ad09d05fd9ce1b341cbc9bb489b70eaec0d47",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:020da7d3985a4c7302bdd0adca1fc4ab11599098e12e71f27e724a9c58faaea7",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:d5e9c5b502820fc470068c20c95a91dbbf9a9eb82cdb94a7103f04aef79a4b00",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48955,
+        "triangles": 51949,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bulgarian-st-stephen-church-closeup.png",
-      "hash": "sha256:d5784cdd3c4111f1cbd754c338a2defbb6f1b120ac1fc4b12d5437b277a4f2b7",
+      "hash": "sha256:7c56a7dd746ceb86e6764882d60c2fd2255b45b89bb9f2a536ffcba0cf88d477",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d978e2000098bb7f5eff4ebb9ca97f5b84beb4312ce118dcf915b6b695833c8c",
+      "hash": "sha256:4b0db238f62652298d788fd429ab663bec009c5d964215ff3da4642fb38db95c",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:80ab5a79fcc80153e49e8f74a6fb135f1e6670bc34ba5f349dea1e25cdda5e1d",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:242989a5b854f093e507f4e720b9be463b9ce6f4be144f85d7d9b8193d14fc7d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39757,
+        "triangles": 39995,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:492c59b6dd28b0ab59b76a0cfd70abc5ad3877e6041015dab4e235870ae13ec5",
+      "hash": "sha256:c993cbcb9de3f06366e57917c026159735044488a868db7ae7ffb0a01d54c139",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:65588c6d4aa57ee70140936cfde547139d04620297457a394ed3653bacbc41e9",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:4469544831a15d5a2d97e1d6d7edfb1b2061b395ffccfa81ca0cfd53496dfc26",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42779,
+        "triangles": 43009,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b0ba95a5e6b351b029d9509e7a3d89e9347e9f141db5f4791292f126511dc74c",
+      "hash": "sha256:abc0fec05f7900a00a6e239f248db6390bc933ad8a5fc2d1a459fb2351733b51",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:020da7d3985a4c7302bdd0adca1fc4ab11599098e12e71f27e724a9c58faaea7",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:d5e9c5b502820fc470068c20c95a91dbbf9a9eb82cdb94a7103f04aef79a4b00",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48955,
+        "triangles": 51949,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cd62bb4fad4a094185213077b72c60e262ac8817691d78567a89d1ebc30dfa5c",
+      "hash": "sha256:22f4aa665964be70063db93d36793e684e0585bd5e4f5aa771eb407d8bb06a45",
       "state": {
         "assetId": "molen.worldgen.structure.bulgarian_st_stephen_church",
-        "runtimeHash": "sha256:87b3ffda31d2c87e2a985d0f64d2f11fbfff611eadfd70daa81c0dd240654d7f",
-        "lodHash": "sha256:d503e32a6388dcb7cd11602bfb069610570ae3d0c26d73a2c2a623309ff63e87",
+        "runtimeHash": "sha256:dd0217f73a327ee2977e7a146ce97cd027d494dff3e9b64043c751432de75d00",
+        "lodHash": "sha256:19a5e731428a94206d49e1f6c00ee2686d9f9f0f5b7ffa8e57b7e2c01a7fb09a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 55389,
+        "triangles": 60207,
         "groundY": -7,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

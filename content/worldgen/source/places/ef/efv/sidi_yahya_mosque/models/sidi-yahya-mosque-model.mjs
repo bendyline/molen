@@ -17,6 +17,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_limestone_raw', 0.97),
@@ -591,7 +592,7 @@ const mosque = pavilion(
       { name: 'mihrab-and-two-courtyards', position: [20, 23, 18], lookAt: [-3.8, 2, -1] },
     ],
   },
-  draw,
+  outward(draw, { grade: -2, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = mosque;
 export const model = { ...mosque.model, category: 'religious' };

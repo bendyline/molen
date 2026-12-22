@@ -5,6 +5,7 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -613,7 +614,7 @@ export function buildStationLevel(o, level = 'master', onStage) {
   services(o, c);
   onStage?.('services');
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = layered((o) => buildStationLevel(o, 'skyline'));
+export const buildStationDistrict = layered((o) => buildStationLevel(o, 'district'));
+export const buildStationStreet = layered((o) => buildStationLevel(o, 'street'));
+export const buildStationCloseup = layered((o) => buildStationLevel(o, 'closeup'));

@@ -17,7 +17,7 @@ Four existing shared256² longformat brick,sandstone,mosaic and wood graphs;six 
 
 ## Model and axes
 
-17,105 triangles; 51,315 vertices; 6 material groups; 2,056,360 bytes. Native bounds: -74.131, -10.934, -73.097 to 74.225, 54.826, 73.233. Source hash: `sha256:57b1a42aa022c60b0dba168c51f6f00b89655562ed48337bcdefdcfc1e832fe6`.
+19,643 triangles; 58,929 vertices; 6 material groups; 2,360,920 bytes. Native bounds: -74.131, -10.934, -73.097 to 74.225, 54.826, 73.233. Source hash: `sha256:51d3460514ce70c6f9f45290fd3c11720057581733582bf0a40ce9f58cc8a17a`.
 
 {"x":"northeast angled square entrance,opposite southwest prayer hall/main dome","y":"up","z":"southeast side iwan/pavilion,opposite northwest iwan"}
 

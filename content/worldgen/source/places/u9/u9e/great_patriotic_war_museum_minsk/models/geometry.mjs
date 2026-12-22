@@ -7,6 +7,7 @@ import {
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { dome, entries, foundation, outline, ribs, sectors } from './plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   panel: { graph: 'concrete_panel', slot: 'wall', roughness: 0.87 },
@@ -105,30 +106,26 @@ function gallery(out, sector, detail) {
         wall(out, 'plinth', a, b, foundation, foundation, lower, lower, footing);
         if (e) {
           wall(out, 'panel', a, b, e.threshold + 3.48, e.threshold + 3.48, h0, h1, stone);
-          const left = hallway(e, -e.width, 0),
-            right = hallway(e, e.width, 0);
-          wall(
-            out,
-            'panel',
-            a,
-            left,
-            e.threshold,
-            e.threshold,
-            e.threshold + 3.48,
-            e.threshold + 3.48,
-            stone,
-          );
-          wall(
-            out,
-            'panel',
-            right,
-            b,
-            e.threshold,
-            e.threshold,
-            e.threshold + 3.48,
-            e.threshold + 3.48,
-            stone,
-          );
+          // The park doors stand across the joint of two sectors: each has the wall on its own side
+          // only, or the other piece would run back across the doors.
+          const along = ([x, z]) =>
+            (x - e.mid[0]) * e.tangent[0] + (z - e.mid[1]) * e.tangent[1];
+          for (const [from, to] of [
+            [a, hallway(e, -e.width, 0)],
+            [hallway(e, e.width, 0), b],
+          ])
+            if (along(to) > along(from))
+              wall(
+                out,
+                'panel',
+                from,
+                to,
+                e.threshold,
+                e.threshold,
+                e.threshold + 3.48,
+                e.threshold + 3.48,
+                stone,
+              );
         } else if (frontage) {
           const upper = Math.min(h0, h1) - 1.03;
           wall(out, 'glass', a, b, lower, lower, upper, upper, glass);
@@ -363,7 +360,7 @@ function make(out, detail) {
     for (const x of [-9.4, -3.2, 5.65]) capRoofBand(out, sectors[1], x, -30, 38.3);
   }
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildStreet = (out) => make(out, 2);
-export const buildCloseup = (out) => make(out, 3);
+export const buildSkyline = outward((out) => make(out, 0));
+export const buildDistrict = outward((out) => make(out, 1));
+export const buildStreet = outward((out) => make(out, 2));
+export const buildCloseup = outward((out) => make(out, 3));

@@ -254,9 +254,271 @@
   },
   "quality": "detailed",
   "geometrySource": "Original component-authored exterior mesh using cited dimensional evidence and separately described photo/map reconstructions. No downloaded mesh, texture or reference image is embedded.",
+  "fidelityTarget": "maximum",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thk/khalifa_international_stadium/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "plastic": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "molded-seat-and-paint",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#fefefe",
+        "name": "pitch-grass",
+        "roughness": 1,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "dark-glazing",
+        "roughness": 0.24,
+        "metallic": 0.14
+      },
+      "etfeClear": {
+        "slot": "window",
+        "localRef": "palette:#fffefc",
+        "name": "transparent-etfe-roof-film",
+        "roughness": 0.2,
+        "metallic": 0,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.14
+        ],
+        "alphaMode": "BLEND",
+        "doubleSided": true
+      }
+    },
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "plastic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "molded-seat-and-paint",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#fefefe",
+            "name": "pitch-grass",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark-glazing",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "etfeClear": {
+            "slot": "window",
+            "localRef": "palette:#fffefc",
+            "name": "transparent-etfe-roof-film",
+            "roughness": 0.2,
+            "metallic": 0,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.14
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "plastic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "molded-seat-and-paint",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#fefefe",
+            "name": "pitch-grass",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark-glazing",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "etfeClear": {
+            "slot": "window",
+            "localRef": "palette:#fffefc",
+            "name": "transparent-etfe-roof-film",
+            "roughness": 0.2,
+            "metallic": 0,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.14
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "plastic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "molded-seat-and-paint",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#fefefe",
+            "name": "pitch-grass",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark-glazing",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "etfeClear": {
+            "slot": "window",
+            "localRef": "palette:#fffefc",
+            "name": "transparent-etfe-roof-film",
+            "roughness": 0.2,
+            "metallic": 0,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.14
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.4
+      }
+    }
+  },
   "assetId": "molen.worldgen.structure.khalifa_international_stadium",
   "category": "stadium",
   "actualBounds": {
+    "min": [
+      -201.1999969482422,
+      -1.0100903511047363,
+      -145.65647888183594
+    ],
+    "max": [
+      148,
+      93.99897766113281,
+      145.65647888183594
+    ]
+  },
+  "mesh": {
+    "triangles": 972856,
+    "vertices": 2091416,
+    "materials": 7,
+    "bytes": 86969184,
+    "sha256": "sha256:88de09786f05764454779d0e142a61deb293b5b09b338224d036f17677117c52",
     "min": [
       -201.1999969482422,
       -1.0100903511047363,

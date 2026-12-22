@@ -9,6 +9,10 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['trim'];
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -716,10 +720,10 @@ function build(target, d) {
     d,
   );
 }
-export const buildFutuhSkyline = (o) => build(o, 0),
-  buildFutuhDistrict = (o) => build(o, 1),
-  buildFutuhStreet = (o) => build(o, 2),
-  buildFutuhCloseup = (o) => build(o, 3);
+export const buildFutuhSkyline = layered((o) => build(o, 0), { over: LAYERS }),
+  buildFutuhDistrict = layered((o) => build(o, 1), { over: LAYERS }),
+  buildFutuhStreet = layered((o) => build(o, 2), { over: LAYERS }),
+  buildFutuhCloseup = layered((o) => build(o, 3), { over: LAYERS });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const futuhStudy = {
   id: 'baitul_futuh_mosque',
@@ -730,7 +734,7 @@ export const futuhStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4), { over: LAYERS }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-    "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff"
+    "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c"
   },
-  "sourceHash": "sha256:61a9b0f1c41e1e286f42c6ff9282700fc19f8930b08be54312966e245ca910a0",
-  "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9d882f7a0e453e63fe251151a354158c12ccfaf04c5e6a1083d1736f1f3e99a2",
+  "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
-      "bytes": 68924,
-      "gzipBytes": 16677,
-      "triangles": 905,
-      "cpuBytes": 61628,
-      "gpuBytes": 61628,
+      "hash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
+      "bytes": 69548,
+      "gzipBytes": 16831,
+      "triangles": 913,
+      "cpuBytes": 62252,
+      "gpuBytes": 62252,
       "errorMeters": 1.02,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
-      "bytes": 136616,
-      "gzipBytes": 31317,
-      "triangles": 1859,
-      "cpuBytes": 129272,
-      "gpuBytes": 129272,
+      "hash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
+      "bytes": 137240,
+      "gzipBytes": 31467,
+      "triangles": 1867,
+      "cpuBytes": 129896,
+      "gpuBytes": 129896,
       "errorMeters": 0.45,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:210cafe0a2c03cc9ccb1a1400fdc45312ea4f8f496f07ca7e27198fc49825a57",
-      "bytes": 698584,
-      "gzipBytes": 159303,
-      "triangles": 9375,
-      "cpuBytes": 691220,
-      "gpuBytes": 691220,
+      "hash": "sha256:fda26fed136314decb05213551a652a790a901ccbaa40598fd578e5f1c2eac68",
+      "bytes": 699208,
+      "gzipBytes": 159478,
+      "triangles": 9383,
+      "cpuBytes": 691844,
+      "gpuBytes": 691844,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
-      "bytes": 804664,
-      "gzipBytes": 179319,
-      "triangles": 10735,
-      "cpuBytes": 797300,
-      "gpuBytes": 797300,
+      "hash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
+      "bytes": 805288,
+      "gzipBytes": 179479,
+      "triangles": 10743,
+      "cpuBytes": 797924,
+      "gpuBytes": 797924,
       "errorMeters": 0.055,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8b2943e73a53747ee6108eee16ef392e00f0fa59a273fa2b453a46466f981a97",
+      "hash": "sha256:ddedb69ae584ec0e23d96c4c7196fb7a9517c95acefd6adc5440ee134821d18a",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bd62005bc3c2e46bd702df05658973ae39a09f42d523c8f03ebb2a405a5ff345",
+      "hash": "sha256:150b4ce92b3a578d321a8bbbf954458491ed9c0440f1a6b2d5df24113864f3fa",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8d561965089e4c34f54f1a0d20238439cfc82b380f4c86f0ff154c78769fa222",
+      "hash": "sha256:6a1bc4e5c9f6553172d54a8ed15b9e34eb23b75bb5214a25b8296746394730da",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a621997fb3e4bcbff0d8c8f9384244bff844cc03b626bfa25dd57325504f33a1",
+      "hash": "sha256:b6a1817a57e182c71963cd00802805d3bfccb2f61e2df72eac951ff9abeab8a8",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7539788a8b961d7e6d843f0b9a8a94d05181dd55b87147625ff9851b65c0d742",
+      "hash": "sha256:bedc57c4fef1f834bba121cbc0715136c816f832f066bf74a6e71fe168396db3",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5309f1b21516eb235e4860ff9c670bf9eedceb20da933b5d69b81f135357d45f",
+      "hash": "sha256:2c20cbfc5466b7f263c73cad308c236d940634929b00932da73b708465dfe94f",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17790ecfa49f571f597ca94a4ad63a26bf1797ef25829756950ff1acb775c69a",
+      "hash": "sha256:594e2586ea17682a0edcbaa92f071556c9f885150ebf2d9c0dd73ba0fc5d72fb",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ccaa6c67ff208278408f10af97b759e105810f95eb4851033a3b9eb80e9b08b8",
+      "hash": "sha256:648f10f1384c4bb6b43018aefad89c73acf73ef0b68a285e63f41478588319d8",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f00b561e88d7d9aa62f294923eaeca1041ecb6c1f52380740627144ec17f890a",
+      "hash": "sha256:c2904b2fc27a7f27a8fca432be1ebca6a8cbfd347cdd32a0d572bd56dc624efb",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:489fd74008b48810adb22c7af400ab96297ff99eb49f7fe5e270b5a8ecfd83eb",
+      "hash": "sha256:14ad5c6e8dff7ed07ab8268799fe3db4b5f7a9a1af0a31b63966549152e383f3",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:29c4d136bb6ad2ff45de5f6fcd371f607ee38468193cad190ff63af008e204e1",
+      "hash": "sha256:69d6fb848b14969627a6ea8cc6f630fcd8f92319b507a251f5fa2733b8903aee",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b9fd8740a0655be89a651bb75c21eedb19aa28a59580abf6a6b519a546a5751a",
+      "hash": "sha256:ae1d5a85f47cf9f974dd43fc8b3827266ce1acaaf0e4f5cdc0f8ad7cde4b310e",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:67e55358f0e16a240d4b6bdc68461ca34af6282f6c1d6d784444b2b523a99936",
+      "hash": "sha256:12fb5a9556beb1a04f80db3b7096194660d3432c5c5fc06f5cd30718c63716b1",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33675,
+        "triangles": 33683,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entrance-tower-and-rooster.png",
-      "hash": "sha256:ef39143d38d66a8d31f10fd83b19f3d7a0e65a2e9ff3baf7781d21075db163ec",
+      "hash": "sha256:a27d21c16ef56587cf7bc34f731799b3a1a3c0a7d1d041051ac3a0089212b789",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-aisle-and-clerestory.png",
-      "hash": "sha256:6845767801d8d2fc4467a57702ac8413991288052f31fda8cadfbb76d3871d35",
+      "hash": "sha256:55b216a844683ab4af14219b088d36d6e2b712b14354bde81a46cbc21132e3da",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rounded-sanctuary-and-transept.png",
-      "hash": "sha256:aa1df0f252e67b34bea14a9d1aee3e957c0e28ac3b148317fb96302582a4c3fe",
+      "hash": "sha256:a752dfdabce62600f8d506e9bf34ee930e907f307c9205c4746157a78e445351",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/da-lat-cathedral-skyline.png",
-      "hash": "sha256:1f5eeb5d011530420405e03b380e3c27dd12a428697a6b323fe8480289fda895",
+      "hash": "sha256:d27183eb3acbf64f74688faa46816b0d045c90424f166c779ea3d5247e7e054f",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/da-lat-cathedral-district.png",
-      "hash": "sha256:d6dd43a85b9ec26eb6180396ba5355aa0d004ca19305cd5c17a61a3b30f99d66",
+      "hash": "sha256:55ff8e92db9afb9b7c16cd17c6c5cbf325f8d676eb1ab6bd5e17148abffb52c3",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/da-lat-cathedral-street.png",
-      "hash": "sha256:a253710f983405ab1e72409c22c38e372ca8b896b9edb054b852fb930bf4c9b9",
+      "hash": "sha256:75e11cf736e1bb54dff9a234ae5edd1b683fd948c99045f532559192c1c376ef",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:210cafe0a2c03cc9ccb1a1400fdc45312ea4f8f496f07ca7e27198fc49825a57",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:fda26fed136314decb05213551a652a790a901ccbaa40598fd578e5f1c2eac68",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48385,
+        "triangles": 48393,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/da-lat-cathedral-closeup.png",
-      "hash": "sha256:ef39143d38d66a8d31f10fd83b19f3d7a0e65a2e9ff3baf7781d21075db163ec",
+      "hash": "sha256:a27d21c16ef56587cf7bc34f731799b3a1a3c0a7d1d041051ac3a0089212b789",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:232888190494f826fbb0094b4a870c53c103231de3d93113b0d07e874c4abfe3",
+      "hash": "sha256:55a7d2e23c3a31ee6eadb621388ab46e85ba253ea0b5283fba98e767dadcbdec",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:3d3e4470658b72686273e6a54ba07b6a6719f36bc0157db894b022a065f6abae",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:88944707f0da1f1e186914a209b47acce524d10b384f99c0fe8e1643586bf43f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39915,
+        "triangles": 39923,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5309f1b21516eb235e4860ff9c670bf9eedceb20da933b5d69b81f135357d45f",
+      "hash": "sha256:2c20cbfc5466b7f263c73cad308c236d940634929b00932da73b708465dfe94f",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:4487efe94213866cbcf4558401c231417047f7abd92108f1ed72435e55a72bf2",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:0923eea01e052e111bbaf57cea4f4cfe965cf8558a87b8b0a5c32cf409c3c54c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40869,
+        "triangles": 40877,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:476edf2ed9c65d92d4644cb5c9d8acd0b11586b8af1e01a2ad7ea81d68c5f685",
+      "hash": "sha256:ea030ca4f0f9dae9527c84a6945843785452818471969c95cbbe6bc01331555c",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:210cafe0a2c03cc9ccb1a1400fdc45312ea4f8f496f07ca7e27198fc49825a57",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:fda26fed136314decb05213551a652a790a901ccbaa40598fd578e5f1c2eac68",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48385,
+        "triangles": 48393,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e34422028668d1f33a0bd52c5507be9fd972eb83acddd1f400e5a64c0e0b4fa9",
+      "hash": "sha256:39336c9691b3b16dde0c689e26388e0537e212492920261ebb56a78d2217f1a6",
       "state": {
         "assetId": "molen.worldgen.structure.st_nicholas_cathedral_da_lat",
-        "runtimeHash": "sha256:e68edf819d5a86c5eef69005cc756e077895420c4dec858626aec28c55cbd2ff",
-        "lodHash": "sha256:43072769a266a1e620215c307ece8e85b5fb93decbca27439e3920a8840f57eb",
+        "runtimeHash": "sha256:86d38c66828f81c78096d13ea8d6758fe05cd0813259c1b1b818a8b8a45f5e9c",
+        "lodHash": "sha256:9036869b1b27d32835a69b3c5041b5bc458293cdfcd8700aca6211fafbea361b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49745,
+        "triangles": 49753,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6j/st_nicholas_cathedral_da_lat/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

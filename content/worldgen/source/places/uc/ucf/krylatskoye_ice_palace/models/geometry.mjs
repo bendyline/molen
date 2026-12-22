@@ -2,6 +2,7 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import { beam, loft, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
@@ -230,6 +231,6 @@ function ice(out, detail) {
   cablePylon(out, detail);
   spectatorApproach(out, detail);
 }
-export const buildModel = out => ice(out, 'master');
-export const buildDistrict = out => ice(out, 'district');
-export const buildSkyline = out => ice(out, 'skyline');
+export const buildModel = outward(out => ice(out, 'master'), { open: ['canopy'] });
+export const buildDistrict = outward(out => ice(out, 'district'), { open: ['canopy'] });
+export const buildSkyline = outward(out => ice(out, 'skyline'), { open: ['canopy'] });

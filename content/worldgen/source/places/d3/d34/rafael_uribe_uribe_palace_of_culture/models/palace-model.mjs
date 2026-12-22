@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -440,12 +441,24 @@ function entrance(out, lod) {
       [
         s.at(u + sign * 6.8, roofLine - 0.2, 0.17),
         s.at(u + sign * 6.8, roofLine - 0.2, -5.0),
-        s.at(u, roofLine + 4.48, -5.0),
+        s.at(u, roofLine + 6.62, -5.0),
         s.at(u, roofLine + 6.62, 0.17),
       ],
       [0, 1, 0],
       tint.slate,
     );
+  // A plain rendered gable closes it toward the court, as behind the palace's other roofs.
+  face(
+    out,
+    'plaster',
+    [
+      s.at(u - 6.8, roofLine - 0.2, -5.0),
+      s.at(u + 6.8, roofLine - 0.2, -5.0),
+      s.at(u, roofLine + 6.62, -5.0),
+    ],
+    s.normal.map((v) => -v),
+    tint.court,
+  );
   const center = s.at(u, 0, -0.46);
   radial(
     out,
@@ -592,10 +605,10 @@ function build(out, _frame, lod = 3) {
   cupola(out, lod);
   pinnacles(out, lod);
 }
-export const palaceSkyline = (out) => build(out, undefined, 0);
-export const palaceDistrict = (out) => build(out, undefined, 1);
-export const palaceStreet = (out) => build(out, undefined, 2);
-export const palaceCloseup = (out) => build(out, undefined, 3);
+export const palaceSkyline = outward((out) => build(out, undefined, 0), { grade: -2, maxTriangles: 1000 });
+export const palaceDistrict = outward((out) => build(out, undefined, 1), { grade: -2 });
+export const palaceStreet = outward((out) => build(out, undefined, 2), { grade: -2 });
+export const palaceCloseup = outward((out) => build(out, undefined, 3), { grade: -2 });
 
 const recipe = 'palace-model.mjs',
   camera = [89, 48, -105],
@@ -607,7 +620,7 @@ export const palaceModel = {
   title: plan.title,
   recipe,
   surfaces,
-  build,
+  build: outward(build, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

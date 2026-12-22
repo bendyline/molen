@@ -18,4 +18,4 @@ Fixed landing/stair pose and pile depths are estimates, not tidal/structural eng
 
 Neighboring Royal Pier Hotel, shore Glass Box/streets/landscape/rock/sea/boats, temporary flags and visitors, nonintegral sculptures/furniture and interiors excluded.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=clevedon_pier`. Add `--check` to verify exact regeneration. 63612 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=clevedon_pier`. Add `--check` to verify exact regeneration. 63851 triangles; 7 materials; no embedded photographs.

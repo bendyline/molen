@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-    "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7"
+    "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582"
   },
-  "sourceHash": "sha256:af8033fd541b8bf0ebf34bbbfe00b8faf914001630216beec0f5a405b4da317c",
-  "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:62fd38d08fc59fc9d41a0f594ff1ef030411740da5922d08a11adeb5393ae0fa",
+  "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
-      "bytes": 84388,
-      "gzipBytes": 18237,
-      "triangles": 996,
-      "cpuBytes": 74736,
-      "gpuBytes": 74736,
+      "hash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
+      "bytes": 84720,
+      "gzipBytes": 18330,
+      "triangles": 1000,
+      "cpuBytes": 75048,
+      "gpuBytes": 75048,
       "errorMeters": 0.62,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
-      "bytes": 292400,
-      "gzipBytes": 64728,
-      "triangles": 3852,
-      "cpuBytes": 282672,
-      "gpuBytes": 282672,
+      "hash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
+      "bytes": 293316,
+      "gzipBytes": 64814,
+      "triangles": 3866,
+      "cpuBytes": 283584,
+      "gpuBytes": 283584,
       "errorMeters": 0.26,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ae4db3eef28b459d2fa2440ad655067a3cf5f35f6597b6ca0c216a7e89119e3a",
-      "bytes": 693120,
-      "gzipBytes": 160430,
-      "triangles": 9320,
-      "cpuBytes": 683364,
-      "gpuBytes": 683364,
+      "hash": "sha256:f1c5f89768d74128a2a12e48c31569e45c6fc02ce81a989bb2ec5d5abbcf0fcd",
+      "bytes": 694192,
+      "gzipBytes": 160491,
+      "triangles": 9336,
+      "cpuBytes": 684432,
+      "gpuBytes": 684432,
       "errorMeters": 0.078,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
-      "bytes": 964468,
-      "gzipBytes": 216084,
-      "triangles": 12806,
-      "cpuBytes": 954696,
-      "gpuBytes": 954696,
+      "hash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
+      "bytes": 966164,
+      "gzipBytes": 216237,
+      "triangles": 12830,
+      "cpuBytes": 956388,
+      "gpuBytes": 956388,
       "errorMeters": 0.021,
       "drawCalls": 8
     }
@@ -97,29 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d3f7ca87638a6c28656cab012b51158f5b1740068e2f2b30cf878cca8616e359",
+      "hash": "sha256:7361f8afc849a52e20e2b5ca92c9212bbab04d7435779a4f6bb1e03e5f9563ac",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          59.684999999999995,
+          59.669999999999995,
           42.405,
           96.3915
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -136,7 +143,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -144,34 +151,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2ea885853e57b3b3a920c2f74813e74e8b1a6249753e0c8c0a4586b2b4dcd21b",
+      "hash": "sha256:1b33131f14f92c8945bf12d1e58a9635ccde9605ed02fd4e91cd9473995a99ee",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          59.684999999999995,
+          59.669999999999995,
           42.405,
           96.3915
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -188,7 +195,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -196,34 +203,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:752646c5041ee9e46573ef8492ea688c83f64a9703c9372df2a9b0613b24cd4d",
+      "hash": "sha256:36fd6589c61490d07abb78b804d535e17783afdcaa797eba420e26705deed598",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          59.684999999999995,
+          59.669999999999995,
           42.405,
           96.3915
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -240,7 +247,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -248,34 +255,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b3a40285c3c4c2a9ddbef2762eda26467aa95d5682313d2bad55d5b9b782d5a8",
+      "hash": "sha256:8584f3032518d88e7308f695b4bb4d25cd635af10e3cbb3c3a8acdd2c9fc15fb",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          59.684999999999995,
+          59.669999999999995,
           42.405,
           96.3915
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -292,7 +299,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -300,34 +307,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e555087324fc021f677a8f52c394e5ad254dde8a6aeb9f59805b7146b33cddd0",
+      "hash": "sha256:3bd99e141e0fecb519a1e39081a03862ee20f87b274e3c4e4ee84c71a28379dc",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -344,7 +351,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -352,34 +359,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:026064cd9d34ccb224661d0226f60a6e5004a1b23b39d6632e9a16a99e6b5489",
+      "hash": "sha256:65639cb26fed946600313aa80901eee040d3734868737d2fbf001b2c906532dd",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -396,7 +403,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -404,34 +411,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:78d6ea4c53d7c04ace49bea86980ce4f8de3e71c05dd00589468a101f49e03eb",
+      "hash": "sha256:65fb426c3beda2592e00305359bb3f927f4197e05f749715a535581a3611a06e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -448,7 +455,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -456,34 +463,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c59982d09993860937f4409d5084e95e38c11e2d72ab5ee733954d4abb6dd4e6",
+      "hash": "sha256:386b69555856d8f19de89ebf02c12935031f35cbafe3a83825ca00a08eaea44a",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -500,7 +507,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -508,34 +515,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a0ca1502571f210da4d82b3b8fc5cb1cb042624ea9b1b1b3a390ffc03a576f73",
+      "hash": "sha256:0fefad53a6320111588b00227209bdc14c98b2d17f328a25b1ae722e3941d70f",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          233.42499999999998,
+          233.41,
           130.465,
           397.4615
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -552,7 +559,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -560,34 +567,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dddfdcfc54d9320a310c728257282f19b81b33e2f91b1903750cea5317cd71f1",
+      "hash": "sha256:dfda7d5653c33d0b1286d3406d6b253ec0e80804629e993d9d40fd46be994ef0",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          233.42499999999998,
+          233.41,
           130.465,
           397.4615
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -604,7 +611,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -612,34 +619,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9bf8a45ccd51c078f244c3aeb8ce6d831999e02fc2dbe7b5688c93647055a316",
+      "hash": "sha256:01c1bb54165f25f8a73bddb90128e19b1e78f22829870f889e04f5bb759eb5a4",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          233.42499999999998,
+          233.41,
           130.465,
           397.4615
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -656,7 +663,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -664,34 +671,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b41d69fc8705e50d6fe5741962cad93c1b0c658740fba0f3669daf412bd27b28",
+      "hash": "sha256:664ea868005bd9dd9b5b8167f981b30db0b5e1f03fdfd365d96282fdd527a62c",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          233.42499999999998,
+          233.41,
           130.465,
           397.4615
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -708,7 +715,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -716,34 +723,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:034b0ae84db97da0d9214a3a74c80408eff149da19599681dc4adc0bfd1c7bc5",
+      "hash": "sha256:d0d317ea7886aa898342171c9e3b5f83fc27a373a951d912c7551883d7ce49a0",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 25198,
+        "triangles": 25202,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          233.42499999999998,
+          233.41,
           130.465,
           397.4615
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -760,7 +767,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/acatepec-atrium.png",
-      "hash": "sha256:3f919b3577aeb1300a049930fd107063c0eafcbfbe243f80073eb08850d471d8",
+      "hash": "sha256:6bc5a42377cd9fe696e2fa34dbd4259b7db7ab8b8fd454c4f64feeebb838c35e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -812,7 +819,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/talavera-west-front.png",
-      "hash": "sha256:4c5fc585408dce91aa60dd3ee80bff883017b2d9c040bca89e1836fc4589a200",
+      "hash": "sha256:95e51af936a3a47f9fd94aa5569fd27878057b03ed1e48d1326b0284d98a3c57",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -864,7 +871,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/crossing-dome-and-courtyard.png",
-      "hash": "sha256:531c651c906563f8cac7f09fa6342021ac130084b6187893970677ca05c979b4",
+      "hash": "sha256:b7e8c9ba39d568911fed871881388013e82ca308f6bf3527d623ae4cbf54a576",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -916,7 +923,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-san-francisco-acatepec-skyline.png",
-      "hash": "sha256:1a9232aab19f0e2e9895a74fc25b54875e49786fb362445ea828e66f48efc18c",
+      "hash": "sha256:adb671cb5d8976f36367d81602477cf69ac52b6882efc0fd8746e72a757e24fa",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -968,7 +975,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-san-francisco-acatepec-district.png",
-      "hash": "sha256:58b998ca0e095b2bedc8886b5a2cfa33614aba9dbdb6588fbbc5e12d633dbbe7",
+      "hash": "sha256:e3f28a5ec984be19782486c6d61bacb3ae835c846d77f2c76185992fdcdce16b",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -1020,7 +1027,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-san-francisco-acatepec-street.png",
-      "hash": "sha256:64e1c18d340c258650f038bb4fe141302305c39161f9b36d2e17adec032512f0",
+      "hash": "sha256:65f9afaca8ae271487d3829e85e6f4c73ce0c4c27918e4c10ffb924ee46ab03a",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:ae4db3eef28b459d2fa2440ad655067a3cf5f35f6597b6ca0c216a7e89119e3a",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1c5f89768d74128a2a12e48c31569e45c6fc02ce81a989bb2ec5d5abbcf0fcd",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39762,
+        "triangles": 39778,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -1072,7 +1079,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-of-san-francisco-acatepec-closeup.png",
-      "hash": "sha256:3f919b3577aeb1300a049930fd107063c0eafcbfbe243f80073eb08850d471d8",
+      "hash": "sha256:6bc5a42377cd9fe696e2fa34dbd4259b7db7ab8b8fd454c4f64feeebb838c35e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
@@ -1124,7 +1131,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1132,34 +1139,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9aa70ea6278b4a672184c6cbde886a15bf80ed3b355c32f13da61966c2ae2417",
+      "hash": "sha256:81695de487e8924b1a6efceee200585de54b5cc7196c2477d1023c687650c43d",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:e0c386d66e5b4c7ea86d5eb73c70fcc6fb9d2ca291f718cef566d2a17c104f98",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:9914307d1c43aedf7ce302213611e15f7cb94b593b49fa782e238a0891880677",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 31438,
+        "triangles": 31442,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -1176,7 +1183,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1184,34 +1191,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:026064cd9d34ccb224661d0226f60a6e5004a1b23b39d6632e9a16a99e6b5489",
+      "hash": "sha256:65639cb26fed946600313aa80901eee040d3734868737d2fbf001b2c906532dd",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:310c244827f3857da2dcf0f9856d41f64b44eabcdc8f4879cbc095ed489a2ed4",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1ee367f2c513e5b0716c5b97af7bee24d22f95cafaffa51bfb51b4ac1e61444",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 34294,
+        "triangles": 34308,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -1228,7 +1235,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1236,34 +1243,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1840241c1b49a1e35303012e7358e1a9e98c1efa004ebbdd8e06d324b1ea8b5d",
+      "hash": "sha256:5c7b0ff8656554c2c44c0597bf11a28cb6224a8d9c95445cdd5e2e62b3b6a833",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:ae4db3eef28b459d2fa2440ad655067a3cf5f35f6597b6ca0c216a7e89119e3a",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:f1c5f89768d74128a2a12e48c31569e45c6fc02ce81a989bb2ec5d5abbcf0fcd",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39762,
+        "triangles": 39778,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -1280,7 +1287,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1288,34 +1295,34 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3b1b9648f2f8a2a8941645bf2257432179f79ba4f87f5e7b5ac98044008f50b5",
+      "hash": "sha256:72efe16eb30cdd46298a652cb3c02e1a5a00e01dd7e6d8850a5cf643c75f50e0",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_san_francisco_acatepec",
-        "runtimeHash": "sha256:33a4055688361d872ac1c92f9d23318efd1e7201a265d00119c426852ce50bc7",
-        "lodHash": "sha256:1ac102dd32728ca09c8e40df71db479b5c6e1f0a2efb05ecc07df55e22e47a9b",
+        "runtimeHash": "sha256:62f2e75fde7aa8bfe952ed4d848bdd4d16e0b4e4871c5c946b6a4694b9708582",
+        "lodHash": "sha256:0c5148c0706fb76f99a3b8cf1494ae74158c7cc569742d7348c87db160dc50cd",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43248,
+        "triangles": 43272,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9g/9g6/church_of_san_francisco_acatepec/terrain-review.height.png"
         },
         "position": [
-          117.99499999999999,
+          117.97999999999999,
           85.245,
           197.54149999999998
         ],
         "lookAt": [
-          2.565,
+          2.55,
           24.555,
           -2.3785
         ],
@@ -1332,7 +1339,7 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.19,
         "reviewCenter": [
-          2.565,
+          2.55,
           11.465,
           -2.3785
         ],
@@ -1340,7 +1347,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

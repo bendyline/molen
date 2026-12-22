@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.campeche_fuerte_de_san_miguel",
-  "inputHash": "sha256:b3ed88796a1b08c508189b38ddc8f71bd86cc90c7468acce4eb24fe851dfec44",
-  "sourceHash": "sha256:b563eb140f022e1c097c83a45fddde1ebc1a02eb80314a480c38033b2ee7ed34",
-  "runtimeHash": "sha256:1841c79336c45f156f17479555b73d00f9a9d2d36524f4a7e4ee97c7db0f5c1d",
+  "inputHash": "sha256:e1efafd522e50fd3521b1b1df14badf44bc79f2a105dc4e78da079804601f8bc",
+  "sourceHash": "sha256:b8e8f97dd3d8b6f8a72802be2e836fa57aa2b9cd8e250ebbd789371ee8fb2e1b",
+  "runtimeHash": "sha256:7d5ee3726170a8722a42de80ce13ed8ad70478ce349661420c066d809359f0db",
   "reviewGroundY": -0.26,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:71162e3cc3ac7017706070a3b4ed8eda93344204921009048219580e689c2f1d",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:1dfadc51ad662756c0a1b04728f036feaa1d78fda992b4547beec2c5a2d4a737",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d91a4036377d4cfe5c81cdebe8dd78c6309a145e9a9e02bed09e0225c7abf6b3",
+      "hash": "sha256:f0fcd4d0ae1af9203462da255b222816c24aff078f3bd9c4913dc7bf9b2a9347",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -61,7 +61,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -88,13 +88,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -113,21 +113,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:e2c55c548a7cdfb33fd176a2d101afdeb20fb0e7f96520ddeab9e243dd570070",
+      "hash": "sha256:63bce4968a1cc0827c76df9349b4c44322ec789d2380dcf04daa550fe8861853",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -143,7 +146,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -170,13 +173,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -195,21 +198,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:8c36b09976dc23ec965da23ba49293f25249466b10cb539b9b62d37659d20c2c",
+      "hash": "sha256:453c4664a316860362d8bb486ee426123eefc592bc3ff1453a0719c06ac25859",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -225,7 +231,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -252,13 +258,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -277,21 +283,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:fa3d8b8bf20552bd79e1ee1b41aeb403265c8498f45a032af5ae3c07ccd48990",
+      "hash": "sha256:c92e9577a37edcc12d7b17670bef57ed80ac6b2fab06a57a1eca67389eb81f41",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -307,7 +316,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -334,13 +343,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -359,21 +368,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/limestone-ramparts-dry-moat-and-curved-approach.png",
-      "hash": "sha256:eb8cfe101344919a35d6501edcadf3597ccc9b48e2376f44d28ac41fb1c5d31b",
+      "hash": "sha256:38e8f1073da76e11632f030998b1f0570be0e0566cd246f334d0cb385b0204e8",
       "camera": {
         "name": "limestone-ramparts-dry-moat-and-curved-approach",
         "position": [
@@ -399,7 +411,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -426,13 +438,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -451,21 +463,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/curved-masonry-approach-and-open-gate.png",
-      "hash": "sha256:90777c8bb2a2e85f6efbbc52aeeec60c9045ca9f7f2f88e5cb6cf9d7382b7348",
+      "hash": "sha256:8d85f65748a311631fc8d648d6c27c3fccc2dbad6321e47c627a60e5b1443dc6",
       "camera": {
         "name": "curved-masonry-approach-and-open-gate",
         "position": [
@@ -491,7 +506,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -518,13 +533,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -543,21 +558,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/ochre-courtyard-and-roof-ramps.png",
-      "hash": "sha256:73d7ce220da5b530f0d91a00972658fc7504ed4b57076ebf966c15811acc1593",
+      "hash": "sha256:929e01a6ac44597c9156118348b965ada4d73cb7bf2154683909cf405a140f51",
       "camera": {
         "name": "ochre-courtyard-and-roof-ramps",
         "position": [
@@ -583,7 +601,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -610,13 +628,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -635,21 +653,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/curved-coastal-wall-and-ditch.png",
-      "hash": "sha256:95f54e24f35d3e5ea48126ac8394f11827c431b39de44fda7e481ec1150b65c9",
+      "hash": "sha256:b66037bfa35fddaa1a7870992cd22afa46ae7acc13d995f14a9092f4ead72b3a",
       "camera": {
         "name": "curved-coastal-wall-and-ditch",
         "position": [
@@ -675,7 +696,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -702,13 +723,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -727,21 +748,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:e0467fd9d17c5f615d6202ddad1cb06fabbe10cae3a48a437d45b2ad414b8dde",
+      "hash": "sha256:8092962bc9ae6a1d0022ceffbdce8990b6154348064102752aed774c6313c412",
       "camera": {
         "name": "placement",
         "placement": true
@@ -757,7 +781,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 4079,
+        "triangles": 4828,
         "bounds": {
           "min": [
             -32.19594955444336,
@@ -784,13 +808,13 @@
         },
         "reviewGroundY": -0.26,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "91d191e1-cea9-4206-9655-a46e772fe94c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "97d1dfe3-2c96-4b54-b58f-9204951357a6",
-          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "cf0533be-9db6-4012-9c23-d33b99eaea52",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "8a76c3d1-e395-412f-b42c-3aa38ac4f385",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "47effc88-0675-44f6-81b8-7801a6aba586",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "768e9f88-9afb-4a8f-9dd1-af2bbf285256",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "59fd997c-d3dc-4eab-abf7-7ad97dc22a88"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "df582125-ee68-4bd0-bccc-e31b7cdfd4c2",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "c32e92c8-6960-4dee-8163-4c08a4f294e6",
+          "worldgen:matgraph:molen.worldgen.material.metal_bronze_cast": "2ba24757-8c12-471a-a875-30d9351e6168",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "21db86da-369a-486d-bf36-da251f2cdc54",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "3c39c4df-ed66-495b-841e-5e16ebda9537",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "3ea8902e-21fa-4eaa-83cd-3da23b251f28",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "d4e766b4-3bc7-495b-b7bb-074dd6814955"
         },
         "loads": [
           "molen.worldgen.structure.campeche_fuerte_de_san_miguel"
@@ -809,16 +833,19 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.metal_bronze_cast": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 10,
-        "renderedTriangles": 4162
+        "renderedTriangles": 4907
       }
     }
   ],

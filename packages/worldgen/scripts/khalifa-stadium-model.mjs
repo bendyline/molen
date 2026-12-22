@@ -14,8 +14,8 @@ const white = [0.86, 0.87, 0.83],
   dark = [0.025, 0.045, 0.05],
   glazing = [0.075, 0.17, 0.18],
   brick = [0.35, 0.19, 0.12];
-const E = (a, rx, rz, y = 0) => [rx * Math.sin(a), y, rz * Math.cos(a)];
-const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+export const E = (a, rx, rz, y = 0) => [rx * Math.sin(a), y, rz * Math.cos(a)];
+export const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
 const down = (p, d) => [p[0], p[1] - d, p[2]];
 const lathe = (out, slot, profile, c, n = 96) =>
   latheY(
@@ -72,18 +72,19 @@ function slab(out, rx, rz, ix, iz, y, t = 0.3, c = concrete) {
 }
 // New east and strengthened west arches meet at the north/south massive buttresses.
 // Heights 94/66m, 270m chord, CHS1100/800 and 3.8/2.4m chord spacing are published.
-const upper = (a) =>
+export const upper = (a) =>
   E(
     a,
     Math.sin(a) >= 0 ? 124 : 100,
     135,
     5 + (Math.sin(a) >= 0 ? 60.6 : 88.45) * Math.abs(Math.sin(a)),
   );
-const lower = (a) => E(a, 130, 135, 5 + (Math.sin(a) >= 0 ? 27 : 43) * Math.abs(Math.sin(a)));
-const inner = (a) => E(a, 53, 81, 42 - 3 * Math.sin(a));
-const net = (a, t) =>
+export const lower = (a) =>
+  E(a, 130, 135, 5 + (Math.sin(a) >= 0 ? 27 : 43) * Math.abs(Math.sin(a)));
+export const inner = (a) => E(a, 53, 81, 42 - 3 * Math.sin(a));
+export const net = (a, t) =>
   mix(lower(a), inner(a), t).map((v, i) => v - (i === 1 ? 1.5 * Math.sin(t * Math.PI) : 0));
-const innerFilm = (a) => {
+export const innerFilm = (a) => {
   const p = inner(a),
     f = Math.max(0, -Math.cos(a));
   return [p[0] * (1 - 0.12 * f), p[1] - f, p[2] * (1 - 0.2 * f)];
@@ -340,7 +341,7 @@ function canopy(out) {
   rail(out, [...path, path[0]], 0.92);
 }
 
-function trackPoint(a, r, y = 0.01) {
+export function trackPoint(a, r, y = 0.01) {
   // Standard athletics oval: parallel straights and semicircular ends.
   return [Math.sin(a) * r, y, Math.cos(a) * r + Math.sign(Math.cos(a)) * 42.2];
 }
@@ -395,14 +396,14 @@ function athletics(out) {
     for (let j = 0; j < 10; j++)
       box(out, 'metal', [s * 48 - 1, 0.1, -42 + j * 8.5], [s * 48 + 1, 0.7, -37 + j * 8.5], dark);
 }
-const tierPoint = (a, row, upperTier) =>
+export const tierPoint = (a, row, upperTier) =>
   E(
     a,
     (upperTier ? 78 : 52) + row * 0.76,
     (upperTier ? 105 : 92) + row * 0.73,
     (upperTier ? 16 : 1) + row * (upperTier ? 0.48 : 0.39),
   );
-const count = (a, up) =>
+export const count = (a, up) =>
   up ? Math.round(6 + (Math.sin(a) >= 0 ? 21 : 36) * Math.pow(Math.abs(Math.sin(a)), 1.4)) : 27;
 function seating(out) {
   athletics(out);

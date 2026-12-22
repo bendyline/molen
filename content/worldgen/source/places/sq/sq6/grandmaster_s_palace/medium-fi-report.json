@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.grandmaster_s_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-    "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d"
+    "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9"
   },
-  "sourceHash": "sha256:47dc56dc9a43f94768c662519184327496bfee820e39c8f084e98e4783fa7214",
-  "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:046c3eada595a84f5228f1feb99662f23f9ec83621eedacbdfecafe3f05230a5",
+  "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
-      "bytes": 196892,
-      "gzipBytes": 52099,
-      "triangles": 3014,
-      "cpuBytes": 189480,
-      "gpuBytes": 189480,
+      "hash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
+      "bytes": 198380,
+      "gzipBytes": 52577,
+      "triangles": 3040,
+      "cpuBytes": 190968,
+      "gpuBytes": 190968,
       "errorMeters": 0.53,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0507e2019c08b77fcaee911669756c9470b1bba3db65a1fd5539e92bfb719037",
-      "bytes": 719904,
-      "gzipBytes": 172625,
-      "triangles": 10180,
-      "cpuBytes": 712464,
-      "gpuBytes": 712464,
+      "hash": "sha256:34106d3368f88da0bf2c06b580a03090bf29b3e1f4e1c6bb68d915dafd782820",
+      "bytes": 722324,
+      "gzipBytes": 173224,
+      "triangles": 10218,
+      "cpuBytes": 714888,
+      "gpuBytes": 714888,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
-      "bytes": 780816,
-      "gzipBytes": 189996,
-      "triangles": 11308,
-      "cpuBytes": 773376,
-      "gpuBytes": 773376,
+      "hash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
+      "bytes": 783240,
+      "gzipBytes": 190765,
+      "triangles": 11346,
+      "cpuBytes": 775800,
+      "gpuBytes": 775800,
       "errorMeters": 0.048,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9e56fc27afc32c8e62c6443ba2e40955bce8a87662b723563e13bbec32535312",
+      "hash": "sha256:fb5ee01f07852b047e205320c031f4426f4fe853fd1bae66d6789f32e1986a81",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -156,17 +163,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:46bd24f2a33630cee89aa86cadce3d9d5cd3460528412db9ca2e0ca471800472",
+      "hash": "sha256:ede54b477c8b66b7ab3ad86b59c88188735188f5ae035a400ab6360f77006463",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -208,17 +215,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e0c20da7bae3552aea4aea211665ce429bb17f4b1538f8b10a0ebd39252ccf1c",
+      "hash": "sha256:393bb2d2ec76474c2b88e54f10b6f61a26d061ccc0b3336bba76b2f9dcfb9551",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -260,17 +267,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9c047fa647e3edee40c45c227193d3d9fc60f73a58215bbd8e1b2b28f1bf10e6",
+      "hash": "sha256:2739ddf2fca1e08b3266eb5c25bed724f20371452803c383585547fb7af6838d",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -312,17 +319,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:94c42773256b803f542a0d0eec2853afb5ae376b347e77c7d47f5021b4f2b9f5",
+      "hash": "sha256:114f00cd64ca4d56e45c51572b31b2f3f33a599c1c758d04fc3cf53601c5b2ff",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17448,
+        "triangles": 17474,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -364,17 +371,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1df0bc51bb2894f197c3df818293f42ac1d215a621c2b4250c31757d06a8bee5",
+      "hash": "sha256:479404cc442bdde11adda090256679572ea9533a91922e4232da93b4e57ed7e4",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17448,
+        "triangles": 17474,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -416,17 +423,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0bdbdc830977857119b78aace294e3b87a3a3543f13835b0619f58cf68897ee0",
+      "hash": "sha256:5af5be738373fa3c7793ec8d29a7a3d21d4d16eb4e17602b1db0eb40ee6997ac",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 17448,
+        "triangles": 17474,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:30c74c4bd35d04ea776a7867a4ab9761ead1eb9a3d78e457aaa2bd2467639b22",
+      "hash": "sha256:43877b1fe840abc5934ff115aa253b1f7babc1ff99519e079af8853520ab3f75",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17448,
+        "triangles": 17474,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -520,10 +527,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:caa6818c1d494d2690c25b6cf34b6c956eb600f33c45f36594bf8541158fad8b",
+      "hash": "sha256:e326fdc68ddeeaa7f2bbd1acccb5bc164304d26c51b724fb92ba23fed74fe17c",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "skyline",
@@ -572,10 +579,10 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4fe5d2233e7577feb1d20ddb39dd1f364f9b0faf06eec65cbb0e634784f768a5",
+      "hash": "sha256:b10d0d27660ee2f63a09488973258cb4fd6cabcbd59e18ee9ed810e34a7fe70a",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "skyline",
@@ -624,10 +631,10 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:934044ea7cd680bff36da31073cf3594104f3c9be0d6dae570a921ccaaf79a49",
+      "hash": "sha256:bde10dd519794fb0e217b6a84298a322e76944aeab11351bec212bc64d380717",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "skyline",
@@ -676,10 +683,10 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e252404a3a725b0db13856cca7d2639013201e191ed6f23e925c7c8127f3ba0c",
+      "hash": "sha256:cb9b7a5a4970647d47abaed22774bd0239f91e3a6c16c32870899c70278a5284",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "skyline",
@@ -728,10 +735,10 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:349fca6e84e822db9ab615c1204f26911343816ae319da34997f95e11034f6be",
+      "hash": "sha256:eac2f2bd50f938a9e14299cf749f2b499968403ee685ab66a40dfdd6e34b1785",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "skyline",
@@ -780,17 +787,17 @@
     },
     {
       "path": "medium-fi/square-facing-portals-and-painted-balconies.png",
-      "hash": "sha256:51951425af15302d43bdf320f1cc2517d8b2f143002ddc3f3e1774b27ca701ec",
+      "hash": "sha256:a98794ea4aed75da853a115a5253adb9f19d0c6976b4732ef67588235bba2b82",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -832,17 +839,17 @@
     },
     {
       "path": "medium-fi/prince-alfred-courtyard-and-clock.png",
-      "hash": "sha256:76ada8cae83db5fc2bc11d1d3ca2016093d38412d530a3e407be23cfb68b8681",
+      "hash": "sha256:e451f82c654b91a73efd8f0e5c07be94690564282602880664a14adee9b59b2e",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25676,
+        "triangles": 25714,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -884,17 +891,17 @@
     },
     {
       "path": "medium-fi/two-open-courtyards-and-limestone-ranges.png",
-      "hash": "sha256:02bea8b0e5978973332286230a999037bba28a3d6c454c3a642192ebed860525",
+      "hash": "sha256:cd4984cbfaef4a3c9ca0bfd5fcc633a74939bef0138134d8195cd3da267a47b9",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -936,10 +943,10 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d61f20ec352a41eb2dcd344e03201e06e53c4fb70e90d721e48a31d155efa0f5",
+      "hash": "sha256:4bfafb06297c3165a1f5308db460abbc8f8765d6f0a1325a620953cad01683cd",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
         "lodHash": "sha256:5fe023da1f7ba283ada1cfa7212c8d17232d04e73c797159cf9d30991d3091ff",
         "level": "skyline",
         "distance": "block",
@@ -988,17 +995,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1df0bc51bb2894f197c3df818293f42ac1d215a621c2b4250c31757d06a8bee5",
+      "hash": "sha256:479404cc442bdde11adda090256679572ea9533a91922e4232da93b4e57ed7e4",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:5f3c5bf2f08718ab84fea6210dc2d1277d0e973b88dabb6487b5a6b9450d487c",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:6ad4d54dd39d089673082b749d64659a27b8261cb600086755f00507a73cde5b",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 17448,
+        "triangles": 17474,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -1040,17 +1047,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ba2eb375ebd2ddc8c4e4fb376cd501e1865126db070856bbe96be36bf655f9c6",
+      "hash": "sha256:f00a3ab8f5d5716b5de8d84932229fc171d6b1c851c36b82c2e68f6219f0b51a",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:0507e2019c08b77fcaee911669756c9470b1bba3db65a1fd5539e92bfb719037",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:34106d3368f88da0bf2c06b580a03090bf29b3e1f4e1c6bb68d915dafd782820",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 24614,
+        "triangles": 24652,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",
@@ -1092,17 +1099,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:37ea15e17620623a26f955b5d8ae77e51ed0f8c5434bbc08848c308caa9c0853",
+      "hash": "sha256:b361d102faaaae6a3ac14da7371f6d01463e2e120750af9a1f2f197cb8f2b841",
       "state": {
         "assetId": "molen.worldgen.structure.grandmaster_s_palace",
-        "runtimeHash": "sha256:ccf959c7b25d0939a1a34792f559f56d7722bca9b298282ea47922811087033d",
-        "lodHash": "sha256:a2eb9f4ad1f7a271ab7b0c7a70a51551336daba64d427942c3f4888dd0ea8914",
+        "runtimeHash": "sha256:b4937224c84aca1be977d67a1b58be4218dcaf3ffd29c7fc2dc3ff3f208d1df9",
+        "lodHash": "sha256:e4d9597a0bef8d1b813d70faee6862af2b6db03ef5468fefa1314c4a33ecfbec",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 25742,
+        "triangles": 25780,
         "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/terrain-review.terrain.json",

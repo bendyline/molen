@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box as boundsBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const bodrumControls = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 const a = bodrumControls,
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url))),
@@ -871,7 +872,7 @@ export function buildBodrumLevel(o, level) {
   chapel(o, c);
   if (!c.far) for (const k of a.gates) gateBarrel(o, c, k);
 }
-export const buildBodrumSkyline = (o) => buildBodrumLevel(o, 'skyline');
-export const buildBodrumDistrict = (o) => buildBodrumLevel(o, 'district');
-export const buildBodrumStreet = (o) => buildBodrumLevel(o, 'street');
-export const buildBodrumCloseup = (o) => buildBodrumLevel(o, 'closeup');
+export const buildBodrumSkyline = layered((o) => buildBodrumLevel(o, 'skyline'));
+export const buildBodrumDistrict = layered((o) => buildBodrumLevel(o, 'district'));
+export const buildBodrumStreet = layered((o) => buildBodrumLevel(o, 'street'));
+export const buildBodrumCloseup = layered((o) => buildBodrumLevel(o, 'closeup'));

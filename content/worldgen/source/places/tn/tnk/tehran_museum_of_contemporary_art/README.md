@@ -12,4 +12,4 @@ OpenStreetMap supplies the exact mapped exterior outline and main door. The cour
 
 Independent source terrain is preserved. The foundation follows the sloping site approximately. The exterior includes the sculpture court without its art, galleries or subterranean circulation.
 
-Build: `node content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/models/generate-tehran-contemporary-art.mjs`. Add `--check` to verify exact regeneration. 5749 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnk/tehran_museum_of_contemporary_art/models/generate-tehran-contemporary-art.mjs`. Add `--check` to verify exact regeneration. 5760 triangles; 6 materials; no embedded photographs.

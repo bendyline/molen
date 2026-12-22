@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.fallingwater",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fallingwater",
-    "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6"
+    "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632"
   },
-  "sourceHash": "sha256:f576f97441de49bfde4a468bf8c9561d3b09ed05082afbbac010d40d9a10d2f2",
-  "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:5d6cc07da79bbb592f355b9e78144e15782b0541035b30eb4d77b0b43984981f",
+  "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
-      "bytes": 84176,
-      "gzipBytes": 20572,
-      "triangles": 998,
-      "cpuBytes": 82740,
-      "gpuBytes": 82740,
+      "hash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
+      "bytes": 84728,
+      "gzipBytes": 20556,
+      "triangles": 1000,
+      "cpuBytes": 83292,
+      "gpuBytes": 83292,
       "errorMeters": 1.1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
-      "bytes": 315432,
-      "gzipBytes": 70349,
-      "triangles": 3966,
-      "cpuBytes": 309204,
-      "gpuBytes": 309204,
+      "hash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
+      "bytes": 318580,
+      "gzipBytes": 70631,
+      "triangles": 3999,
+      "cpuBytes": 312356,
+      "gpuBytes": 312356,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:49b8999ed4adaf08631eea5304534cbda5df26c0bc55eb1665d620947f27c80c",
-      "bytes": 1345452,
-      "gzipBytes": 309899,
-      "triangles": 15670,
-      "cpuBytes": 1339188,
-      "gpuBytes": 1339188,
+      "hash": "sha256:7cdef4af71a287e5b5397ed0942e019b8a9be389520135e320322990dab50929",
+      "bytes": 1361724,
+      "gzipBytes": 314448,
+      "triangles": 15921,
+      "cpuBytes": 1355460,
+      "gpuBytes": 1355460,
       "errorMeters": 0.15,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
-      "bytes": 5180088,
-      "gzipBytes": 829421,
-      "triangles": 43142,
-      "cpuBytes": 5177040,
-      "gpuBytes": 5177040,
+      "hash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
+      "bytes": 5216208,
+      "gzipBytes": 836732,
+      "triangles": 43443,
+      "cpuBytes": 5213160,
+      "gpuBytes": 5213160,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8737c9f616f84f65381d494a9d60a04f92a9c43a6f02bfaa64ca325a2a2c747e",
+      "hash": "sha256:d78b5ca4cc65eb2515e10888bee7c4c0b1e5b63c73b24e02eb3b2e86c5a4bba7",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -132,6 +141,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -149,17 +166,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:809a33b9bb75c9c06c0a5c65696835481872a7465ef9adf67f5345c2258d6261",
+      "hash": "sha256:5188d72c44c5aaf4e193dc64c0de90019834bf1f4e2349aa25287d9ec9f2dce9",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -186,6 +203,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -203,17 +228,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:31a567f765b31725ccd82a6da98adb8b2b6ddd386cdd7bc51a44b3a0c476ff73",
+      "hash": "sha256:209ab81bc358fa68d2b3c56108d7412f0984454b3296ced82db0c589abf50115",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -240,6 +265,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -257,17 +290,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1b20c990d32a05fabebf032b86189818ea073652397d0447a2820e77303d8a34",
+      "hash": "sha256:94b88c54f9879b5600309a41f02c943947cedfbfe91a6b8035e7ce693d04fef6",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -294,6 +327,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -311,17 +352,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:003033d2cb5f255462298fc97a6395dbdb6a69ec0ffda239223af2f03d2069c7",
+      "hash": "sha256:783d23d761dbc4f244f57e556d5586abc4f8b309f555b2225dfb86f3d784935d",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42613,
+        "triangles": 42422,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -348,6 +389,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -365,17 +414,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:028184353e7f879f222aa884fa5b22b671c91081e9be95e40cb0e0c7ccc2a623",
+      "hash": "sha256:82c3d745aa2deb7c01c2b87cd3b75e4d90721d876e7527f754dd003e88daf1b5",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42613,
+        "triangles": 42422,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -402,6 +451,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -419,17 +476,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:24c88cff6b18740ce82aa46499e5457763d9c2b19c8aff12c11ff803ca78b08d",
+      "hash": "sha256:0b3828644e82e0443e2ce96cbc56a30471e931ce25552ba094037aea1658e29e",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42613,
+        "triangles": 42422,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -456,6 +513,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -473,17 +538,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b71c708f3f9b9a5c20da95a33be2e08833c20c95a0fb91597ec38586bae45905",
+      "hash": "sha256:8b189e6c887ad5fb0dc3896a3c4e6eb208e0f2b974c1de962b859bce8a7f876f",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42613,
+        "triangles": 42422,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -510,6 +575,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -527,17 +600,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dc405057d7a054adbaddc9e4d4f694b44731b6634740586c21bcb7e7b8273d7f",
+      "hash": "sha256:d063da702fc5611449d6583cea58ce79971a97605b1b1224e3ded6c8ecf5ebcc",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39645,
+        "triangles": 39423,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -564,6 +637,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -581,17 +662,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e69cca0b128f007ceb8b4c7de45d0649b006988fe722aee72d0dede58c65dbc9",
+      "hash": "sha256:f4c0f5628d4f47456ffed3ff046c3168ec28b366679cb7fa8cda98ff660e123c",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39645,
+        "triangles": 39423,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -618,6 +699,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -635,17 +724,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:71ad0329dd85e5b98c10d858b5d120a89498f02c2ad03e8ec595994da03ce411",
+      "hash": "sha256:329e7fa87740403c975cec57b329dcca26eca02e8c8484b8eba4c673bd6c94c1",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39645,
+        "triangles": 39423,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -672,6 +761,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -689,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:379788e7eda514d1f1a740ee259153666490def47e1528c46bb4e7b832b3744f",
+      "hash": "sha256:79a9f3a483e5fab3175b66c9a864701faa2c0756bd6be216b03ec40d064493f5",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39645,
+        "triangles": 39423,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -726,6 +823,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -743,17 +848,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7bb812f14ddbd4334da70315868a3c998886cb6dc24f5e03182f5c0ecfa796a8",
+      "hash": "sha256:3e23015e3edc051a9ef374ca6765a44179e08f25903b4fb133069bd43b2526f7",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33405,
+        "triangles": 33183,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -780,6 +885,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -797,17 +910,17 @@
     },
     {
       "path": "medium-fi/front.png",
-      "hash": "sha256:756f2a605f055e46353be241ab240ef8fe51619ac4a01233cd5495fdf92da0d0",
+      "hash": "sha256:b3693fcd6a30b654b8bed6e9243425eda902f9e25d6b0644135f1bb25c3c8c22",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -834,6 +947,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -851,17 +972,17 @@
     },
     {
       "path": "medium-fi/back.png",
-      "hash": "sha256:6c72c60484f3fb66596c33467e3d39e48f8df17110dab6b2b6922c13528ed7df",
+      "hash": "sha256:00cb5da24a61ba88d66488c5f0be23aed4b3fd4cf57ab09984003c3c1e89becb",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -888,6 +1009,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -905,17 +1034,17 @@
     },
     {
       "path": "medium-fi/guest-wing-detail.png",
-      "hash": "sha256:178308ecf0c713fbfb85cf975efcabc2e69f146a4ee8a4bd4f42ec4916b98cba",
+      "hash": "sha256:e9ef249d6c30d3222534e7db09698f3f82d45ef093c67e051ec5bf4511d02e68",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -942,6 +1071,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -959,17 +1096,17 @@
     },
     {
       "path": "medium-fi/canopy-detail.png",
-      "hash": "sha256:3a5c1493f579e8d5534190e393dd4bfb4ea019af0a8690d62fddbece76cd0a92",
+      "hash": "sha256:041ee6c850c8ae911b3a6a6658eec7652c07614b632ace2381db9ae35b4e4195",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -996,6 +1133,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1013,17 +1158,17 @@
     },
     {
       "path": "medium-fi/guest-court-detail.png",
-      "hash": "sha256:d8d9ce10e7dcb9114706cb40ec296a003a0bba6fd0d67c6ef32d656187b029e2",
+      "hash": "sha256:9c53c37e40416a27dd8c654db85d7b77a6571b7b9a6892de08a73595936f3cea",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1050,6 +1195,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1067,17 +1220,17 @@
     },
     {
       "path": "medium-fi/pool-detail.png",
-      "hash": "sha256:d942c0371eac6e9c0f40ef02302ec0dbbc26852d1cc9a2a57c79cdf06deb4a4f",
+      "hash": "sha256:588d43a2db381f3056b151fd49ecf4fc54f321b2820a2bb069c1e0710ceb4bc9",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1104,6 +1257,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1121,17 +1282,17 @@
     },
     {
       "path": "medium-fi/river-detail.png",
-      "hash": "sha256:6a0c20f936d934568b029ad051550871a850b5689891c36adc698e902204720e",
+      "hash": "sha256:3c5337b491960f8e3a5ca23d3ca873d6adbd6ef16bcde6df87257217282e1eb6",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1158,6 +1319,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1175,17 +1344,17 @@
     },
     {
       "path": "medium-fi/stream-stair-detail.png",
-      "hash": "sha256:389a29d01ae01dbac698fc1ae13360f30809de5f78f5b711dce9fee9140eb18c",
+      "hash": "sha256:1e16f0080281bb22c21d11595e3bb179e451f0bda869d6a878612d2f39a3786c",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1212,6 +1381,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1229,17 +1406,17 @@
     },
     {
       "path": "medium-fi/north-stair-detail.png",
-      "hash": "sha256:464a0411055405de8df6e57bc838ef1b4273af38e55c2f24f189b2a614181df6",
+      "hash": "sha256:8cb873f970923ee3d948f4762b909ca1757177a826c2033fc55cd791e90a31c0",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1266,6 +1443,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1283,17 +1468,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:84a8c2f566a992bd914eda3744ea5a00a0cd2a98420ae2b606617e77e0692bc3",
+      "hash": "sha256:11c2da280cf5f48b07c78f68fcc3f0be16c20447d91d192da48a723a11cf15f8",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:6f18560a26ea0926d56fb0110331c64db950943f051bd62be50bd6184b294999",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:3a972c10aaab193a5075a8fdb236e4dd22341f7a5e86ecc32db9a5fc707a5b8d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39645,
+        "triangles": 39423,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1320,6 +1505,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1337,17 +1530,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:028184353e7f879f222aa884fa5b22b671c91081e9be95e40cb0e0c7ccc2a623",
+      "hash": "sha256:82c3d745aa2deb7c01c2b87cd3b75e4d90721d876e7527f754dd003e88daf1b5",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:42031c4295aa337f057e1101ee5bc20c6264e70c438fc6a5f6894aa683b16a18",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:8e0174f47b18306618bf0fdb825a894dbf13d3bdfafb126336efbb3ecb41f687",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42613,
+        "triangles": 42422,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1374,6 +1567,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1391,17 +1592,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1e717dc485d9a2f657058913888ab43bab4481450a34c027eb105069f672d8ae",
+      "hash": "sha256:478cde590f29ce3aac752eb095434164ab4ea27bef75c3a054c320bca3cf8ed5",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:49b8999ed4adaf08631eea5304534cbda5df26c0bc55eb1665d620947f27c80c",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:7cdef4af71a287e5b5397ed0942e019b8a9be389520135e320322990dab50929",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54317,
+        "triangles": 54344,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1428,6 +1629,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {
@@ -1445,17 +1654,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8cdf9521a9116abf151dab7dd78e1c5be3f6cf3a53abd4ad8950b311ecaff838",
+      "hash": "sha256:a1659101a3295cf164e03e5cc22dc36f6f81f81d1d9a74a141bc99b70a4a3eaa",
       "state": {
         "assetId": "molen.worldgen.structure.fallingwater",
-        "runtimeHash": "sha256:2dd73d28f52242fac64e0763a4d00db67a5c79301cdb9fac323efb02c1d83ed6",
-        "lodHash": "sha256:d13dcd2c0753e553b0cb4b32747d8ae6eb9a258a456ba09db51bc1687d0914b8",
+        "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+        "lodHash": "sha256:08c4677af726f7f506babaff13865b7f1176c7dbc21cd02f1bcd41e8779859e6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 81789,
+        "triangles": 81866,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dpp/fallingwater/terrain-review.terrain.json",
@@ -1482,6 +1691,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.7,
+        "reviewCenter": [
+          2.62,
+          2.3214,
+          -8.0982
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none",
         "groundOpening": {

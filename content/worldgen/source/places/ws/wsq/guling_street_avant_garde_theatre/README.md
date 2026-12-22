@@ -12,4 +12,4 @@ The 2008 public-domain photo pre-dates the city-funded rehabilitation. Post-rest
 
 The model follows the retained historic building and street entry. Interiors, surrounding tenancies, street signs and machinery are outside the selected exterior scope.
 
-Build: `node content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/models/generate-guling-street-avant-garde-theatre.mjs`. Add `--check` to verify exact regeneration. 1632 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsq/guling_street_avant_garde_theatre/models/generate-guling-street-avant-garde-theatre.mjs`. Add `--check` to verify exact regeneration. 2111 triangles; 7 materials; no embedded photographs.

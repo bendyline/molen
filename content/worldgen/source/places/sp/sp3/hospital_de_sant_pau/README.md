@@ -14,4 +14,4 @@ The exact photographs govern the principal elevations, roof finishes and ornamen
 
 The original public DEM establishes relative ground level. Foundation depths compensate for the approximated grades without modifying the elevation source.
 
-Build: `node content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/models/generate-hospital-de-sant-pau.mjs`. Add `--check` to verify exact regeneration. 8392 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sp/sp3/hospital_de_sant_pau/models/generate-hospital-de-sant-pau.mjs`. Add `--check` to verify exact regeneration. 8994 triangles; 5 materials; no embedded photographs.

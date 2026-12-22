@@ -1,4 +1,5 @@
 /** Original Afsluitdijk causeway, five sluice banks and open navigation chambers. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beam,
   beamPath,
@@ -2147,7 +2148,7 @@ export function buildStationLevel(o, level = 'master') {
   if (c.detail) for (const h of controls.houses) house(o, c, h);
   for (const l of controls.locks) lock(o, c, l);
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'), { grade: -12, ground: ['grass'], maxTriangles: 1000 });
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'), { grade: -12, ground: ['grass'], maxTriangles: 4000 });
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { grade: -12, ground: ['grass'], maxTriangles: 16000 });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'), { grade: -12, ground: ['grass'], maxTriangles: 64000 });

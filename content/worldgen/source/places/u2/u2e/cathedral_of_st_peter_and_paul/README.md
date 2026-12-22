@@ -17,7 +17,7 @@ Four existing shared256-square rubble stone, limestone, standing-seam metal and 
 
 ## Model and axes
 
-8,764 triangles; 26,292 vertices; 6 material groups; 1,055,332 bytes. Native bounds: -36.601, -3.503, -19.301 to 38.042, 84.400, 19.122. Source hash: `sha256:cfedb7f6fbe98f7689bb21b68380521d98915814c32b9f17667afa41ef9cde88`.
+8,804 triangles; 26,412 vertices; 6 material groups; 1,060,132 bytes. Native bounds: -36.601, -3.503, -19.301 to 38.042, 84.400, 19.122. Source hash: `sha256:5f7c1bcc5d5756d0f3c7b75de6095a624f513010e70688090dd34df5e1092f99`.
 
 {"x":"east-southeast toward choir","y":"up","z":"south-southwest"}
 

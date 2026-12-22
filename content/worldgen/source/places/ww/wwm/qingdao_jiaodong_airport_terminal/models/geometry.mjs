@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.85, metallic: 0 },
@@ -242,6 +243,6 @@ function terminal(out, tier) {
   headhouse(out, tier);
   for (const data of piers) pier(out, data, tier);
 }
-export const buildModel = (out) => terminal(out, 2);
-export const buildDistrict = (out) => terminal(out, 1);
-export const buildSkyline = (out) => terminal(out, 0);
+export const buildModel = layered((out) => terminal(out, 2));
+export const buildDistrict = layered((out) => terminal(out, 1));
+export const buildSkyline = layered((out) => terminal(out, 0));

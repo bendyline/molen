@@ -2,6 +2,7 @@ import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scr
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import survey from '../gorge-controls.json' with { type: 'json' };
 import fit from '../gorge-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rock: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.97 },
@@ -269,8 +270,8 @@ export function buildRelief(out, split) {
     boulder(x, z, w, d, h, dark[2]);
 }
 
-export const buildSkyline = (out) => buildRelief(out, 1);
-export const buildDistrict = (out) => buildRelief(out, 2);
-export const buildStreet = (out) => buildRelief(out, 3);
-export const buildCloseup = (out) => buildRelief(out, 4);
+export const buildSkyline = outward((out) => buildRelief(out, 1), { ground: ['floor', 'rock'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildRelief(out, 2), { ground: ['floor', 'rock'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildRelief(out, 3), { ground: ['floor', 'rock'] });
+export const buildCloseup = outward((out) => buildRelief(out, 4), { ground: ['floor', 'rock'] });
 export const buildMaster = buildCloseup;

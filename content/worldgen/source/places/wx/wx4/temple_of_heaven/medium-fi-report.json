@@ -1,77 +1,89 @@
 {
-  "additionalCaptureScriptHash": "sha256:eb24c2056324c678ae774a81bbf637af4f75bc4bdfa4e143fc532102f597c33d",
-  "additionalCaptureMethod": "Reuses68 current hash-verified views;adds16 explicit corridor-component cameras using the unchanged shared Earth rig. Synthetic neighbors remain outside the full park DEM tile. Park context is not a dense-city benchmark.",
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.temple_of_heaven",
-  "sourceHash": "sha256:a9cc9bb22e0e84587831978d60b00c1959ee31b4af4583fdb2f7865ddb0e5116",
-  "runtimeHash": "sha256:01108f5a43b6bbf1daa1aae7fa760e9b080f7ddce6ec4e83af0ee521644a9d71",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.temple_of_heaven",
+    "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6"
+  },
+  "sourceHash": "sha256:81bbea2ff7c386e7031141a17f07391c99b12e607df0fc1c21a6dc22755847b5",
+  "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 5696,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:46a4b12c7b04cfcb21d47d6f8065c6446db9114891712d8c1a572ad79ec7a496",
-      "bytes": 102028,
-      "gzipBytes": 20296,
-      "triangles": 979,
-      "cpuBytes": 100592,
-      "gpuBytes": 100592,
+      "hash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
+      "bytes": 104132,
+      "gzipBytes": 20606,
+      "triangles": 1000,
+      "cpuBytes": 102696,
+      "gpuBytes": 102696,
       "errorMeters": 12,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:bf38a455d29f8d4d9ff1777536a711895eaba5c2bb77bec3f2056524cf3dc6ce",
-      "bytes": 387696,
-      "gzipBytes": 102040,
-      "triangles": 3998,
-      "cpuBytes": 377944,
-      "gpuBytes": 377944,
+      "hash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
+      "bytes": 391488,
+      "gzipBytes": 103585,
+      "triangles": 4000,
+      "cpuBytes": 381736,
+      "gpuBytes": 381736,
       "errorMeters": 4,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b74ca9357c1445516fb6fc57ba5ccee84defdd1dcecc6d35bc8d8d95718f8087",
-      "bytes": 1478532,
-      "gzipBytes": 334601,
-      "triangles": 15985,
-      "cpuBytes": 1468736,
-      "gpuBytes": 1468736,
+      "hash": "sha256:0a4fb08190861844ba701b08c0a8c6cfd9b79cb005554ca52d46b02741a2fc0d",
+      "bytes": 1479956,
+      "gzipBytes": 335066,
+      "triangles": 16000,
+      "cpuBytes": 1470160,
+      "gpuBytes": 1470160,
       "errorMeters": 1.8,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cdd51e47c890ce1e89f7278dad4bb714f4d1ac7c32ad35d30e42505eaebb8226",
-      "bytes": 4577696,
-      "gzipBytes": 1079032,
-      "triangles": 50721,
-      "cpuBytes": 4567844,
-      "gpuBytes": 4567844,
+      "hash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
+      "bytes": 5416184,
+      "gzipBytes": 1295270,
+      "triangles": 57721,
+      "cpuBytes": 5406332,
+      "gpuBytes": 5406332,
       "errorMeters": 0.15,
       "drawCalls": 8
     }
@@ -92,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6c0aba14ce27472ac76b8a84e0f2f58ab9a271d12b19c8a9fba8f3d6fb360396",
+      "hash": "sha256:2c1d93346a3875d1f4b43cc8a89694456c4a2cccc9df0519abc5390a6d236d1b",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -129,20 +144,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6c69b3af164bcd60c424657717b4e2be534320950209f4b98999d2a0fac8dcb0",
+      "hash": "sha256:f24e7c83fbe7ea9d86636cf578c8ae5e732bd83dc23be4aece9f489bf1662cad",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -172,20 +209,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5f58268f705c7b8de801a9d9b42ecb06526c1c256aab6c7f3fe2fade7c2a888a",
+      "hash": "sha256:47f4249b4f077d947150acbeac36d1e8269b5ae7baab38019f064c52f11e91d6",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -215,20 +274,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2a28ebabf0f32fe76e7994ee569ce58f9569c063100b9fd94f8efbe53da552ac",
+      "hash": "sha256:1714d6201e2ce1f855518368e35e9062d09e4346cb35f3b9a9f0f4f00bbb0bf7",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -258,20 +339,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c17284bc16b0f6da19e56bf2d287df47c50234443f26bf93cc4852faf31a8e0a",
+      "hash": "sha256:92f2886ede9a71fddf520da6ed18a27032d0070cf45ae0f480bf50383dcf2960",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -301,20 +404,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:54c7e059a7db67b09c53b991a9c199f6889bd0d98aef2ad4b4593851edab2a28",
+      "hash": "sha256:8b4e2e585c07fc3144f8e8d4b47919f2832bd8546227bb156da039f147e3e6f4",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -344,20 +469,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:99b439fcada7b4b466176031c7c0aca98af7bf8bc11690933047300ad94a851f",
+      "hash": "sha256:2f5798255646f12aae5828adaefd47003c9e4f2d15c51c0dd1d321eb139ad10e",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -387,20 +534,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6e21ca1c6d4bf516c689759257b40ee2456636d0a8089f33d68542659f233f0f",
+      "hash": "sha256:8ea1df79d7dc7ff687352b89814752b6262489ac58e8232c599876c19d5e10cb",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -430,20 +599,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a214fb7f231e78b76ab2d454628631c04f32bc27c31b6f21b8dec5331f600e68",
+      "hash": "sha256:5a62e35c1468af7be9b2413573d933e50ac31421077e158a9a7cdbce2f3c0171",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -473,20 +664,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d26331a0b0b9bd52dd923f913ec3d3828dd7ea72c8bc6d3f6ed217f84a578fa1",
+      "hash": "sha256:11250268e1a49259703cc8aa4ef9e8644646994359f2dad84c18ee2524403c34",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -516,20 +729,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:38cb7e1d09b5c231964a62afba4a8ce466f30c01c225e0b26ef396906cc564b1",
+      "hash": "sha256:be748c7080c2e58022fd25e477612de9773e294ac7d8a33f084d2a9ce80a1fcc",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -559,20 +794,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cf0caeac98a15ec90d96d7193ae04d39c20e4eb58363462184642a80d2a39ef5",
+      "hash": "sha256:d7c5b7eb5f2984e39cce7d99bc125774790de9c3dd57422e4cd4dc0784f2e609",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -602,20 +859,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ba12006651851e68d55ff09da066e3fe968c3c60f4603b12bb1bec1f25ce09cd",
+      "hash": "sha256:dff66dc7a34fe8bc0205dd96c999348ec2388f69d6abcb9dd33313c40843e7e8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 134101,
+        "triangles": 131520,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -645,20 +924,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/south-entry-and-stairs.png",
-      "hash": "sha256:a1cdca83fcf56f53e02779377c0e24c9d761362c384955c784c6e479c45e2c79",
+      "hash": "sha256:474555315fa0d37fd682f4b4cb6835c262521a76a3e1d582c5c13258e92ac574",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -688,20 +989,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/triple-eaves-and-finial.png",
-      "hash": "sha256:4bf673edf9be3d2912a88dd6207a985e8682d1edc516c335be65266b712b08ce",
+      "hash": "sha256:5072371817e971a854df7f1608d1dd6e8650eeb1379a18a454bb63d2a46992d9",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -731,20 +1054,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/marble-terrace-stairs.png",
-      "hash": "sha256:b539ac494e3fcceae7b5c50bd3e241b8b93c5005c269af1e87608122d07ccc5d",
+      "hash": "sha256:3bd62bd680a71fc9e8f94efc5b3eaa8e4dd1f2ba248a8357f4b2216f4acf7590",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -774,20 +1119,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/painted-bay-rhythm.png",
-      "hash": "sha256:0e6cfdfd012d9d8211035f4585ee1c780c4ca4718707420b50a231b56a528106",
+      "hash": "sha256:c021c53ebca79f0554693360133de32151462dc0a73570667cd110f2ab5aa74d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -817,20 +1184,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/west-stair-and-rails.png",
-      "hash": "sha256:4656b2c7f6987fbba007c888db0906d77d60316272c9367845fbba376a316354",
+      "hash": "sha256:bb3942267593516350ad49d9db2878a94e669a5d2bec9d0717f789b1bfa1b15c",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -860,20 +1249,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/terrace-plan.png",
-      "hash": "sha256:0701fcf4ef5d9077d588267f8ee16fd1b46e82231535f4084aa06e44eacaa1b7",
+      "hash": "sha256:f5ca209d5b2fb0fe505cc8f0dce88965f591bb35798b2228f33805f0041c42d1",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -903,20 +1314,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/imperial-hall-front.png",
-      "hash": "sha256:d9e6b59688d7b67480b7e64faaf1ce5b987bdebd628a28969ea128d9720e6869",
+      "hash": "sha256:77d67afd7615c5ab0d0f65d1de42663ad1a28e7be2d59ca41db5c455e595f567",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -946,20 +1379,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/imperial-courtyard-oblique.png",
-      "hash": "sha256:b1b5b5c130268a69559f06a4860c42aa5cce7e331d6cbdb8f91aa2fc20f2a0a4",
+      "hash": "sha256:0ac43b6e56bb05084f9ca97660d575d1976458f0b22cb33424097e6ab0773351",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -989,20 +1444,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/three-open-glazed-gates.png",
-      "hash": "sha256:40ef4971634de6d8c46b0ca56cf3414e0ecef21a5c105e8578ae256ddad846db",
+      "hash": "sha256:73c3f79dc99744b9e67e69c4d57b3bff367cda2cb95ebad41d333c3b4707e200",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1032,20 +1509,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/imperial-roof-back.png",
-      "hash": "sha256:7d36affeef9db42071362ea5a6ea2ccb95c7970dad876393402fce7e7926d3b0",
+      "hash": "sha256:ba8b2ad080804242b7199b15ba8e50c39c76abc6f77bf83fe08f755c05b2522d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1075,20 +1574,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/imperial-platform-stairs.png",
-      "hash": "sha256:f3889e4d62c6d911157e0f52ccc4ad8a40db66d94cc29c17c3ea20987f453517",
+      "hash": "sha256:c87c8eaa06d34e80474d007ee1ffd81a3d80a1e18791a587874b8d662ccc098f",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1118,20 +1639,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/northern-courtyard-plan.png",
-      "hash": "sha256:6979facf504cc72f12a90dca89a4376a4249ecaa295cccb229688e5fd67b981b",
+      "hash": "sha256:5592fa61c2e6fea279770115766eb4f2866a0329c203944818bd0413c626dd62",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1161,20 +1704,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-front-and-marble-stairs.png",
-      "hash": "sha256:ebf7ebd8fd0274bb0bf4c9f2af2e5a4982e88da4e001c2aa32081545e1ec8541",
+      "hash": "sha256:fe87627ed36749a26861dc9bfe2686e7ce9dccacf464efd84f62005715985fa1",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1204,20 +1769,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-masonry-rear.png",
-      "hash": "sha256:3c765ca73da5521bd6ee7dec26fb6af80afa4508944f3ee042a48a78d2b50fc9",
+      "hash": "sha256:fc842f193f533e556728e83c28c0371652b9e93eb42ea82be6cbe230e5bef029",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1247,20 +1834,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-enclosure-oblique.png",
-      "hash": "sha256:7108511e11db938d52c73637b73e6b1f2c7d6aee4e82957a74cace75a87757d2",
+      "hash": "sha256:a17dd797d7d31738ef9a719a9f57ee4dfa7897d61635aeb32fc0d56e93ac1f75",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1290,20 +1899,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-three-arched-gate.png",
-      "hash": "sha256:c97c67909340f1a3c920c5edf7800eed80af4203c8069373047dc677f20e6484",
+      "hash": "sha256:6621222a2061dce0a64ab46fc1245d436219c6bed40c14d422a1c880982622f2",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1333,20 +1964,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-east-annex-front.png",
-      "hash": "sha256:6137cbd6b9e7ece59c3ba0609c4d5a9629a654a70dcf307ec1b54e6043ff0979",
+      "hash": "sha256:e68d77f3b4cf0e1498201d17961122fadaf3ab757cfa82036a079f9e58c2c17d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1376,20 +2029,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-west-annex-front.png",
-      "hash": "sha256:82bcd72de153701c3f82464dc507d06977909fdd67803e1444cf2c0ae2595090",
+      "hash": "sha256:444bae333e5bdf978ae9381fc85ffbbbafa7432a7f2126dd25dfc0333b699a28",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1419,20 +2094,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-echo-wall-inner.png",
-      "hash": "sha256:391250aae38ace15f8a7b34fea40e423495520aafe45841ed731a4b3ae58576c",
+      "hash": "sha256:c58534e0dd104b3d76897e3803a6bf245fdb6061b614456f8d2dcc70cf84c311",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1462,20 +2159,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/vault-court-plan.png",
-      "hash": "sha256:0f0c5a93edb60d86663c97ee30382067f8a9830324e45858e607aa385475bac2",
+      "hash": "sha256:36cd0f15eaf563311c95b37ba174d63d238c3d1d098d51a8c7d25648bb46f761",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1505,20 +2224,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-terraces-and-four-stairs.png",
-      "hash": "sha256:ddbdb1114e5ed46953d203bf5e20ae98badd01f36c69166e20fee1066c50f5de",
+      "hash": "sha256:2b0476e1d4996c770d82721c387ce2aeb29c937d425a7da897782e6ea2f4ee61",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1548,20 +2289,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-stair-and-open-rails.png",
-      "hash": "sha256:9f2c88313732f5acfdcf38d61ecaf38e810af867f3e4c27783a62b3b1de82cfe",
+      "hash": "sha256:91c0be8799b97a6dda2769080d5ee5b8d62c96425992a1031e2d4fee59af9336",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1591,20 +2354,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-eight-gates-and-enclosures.png",
-      "hash": "sha256:a9c482e9aa59e689c51f66638eb160ef7ac0cd1d74cc948091966ae43f3401d5",
+      "hash": "sha256:997b5931ed61c2c67f2f449f07c9a95637bfa4667a126befcdc7e3192ec0f8a7",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1634,20 +2419,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-top-platform.png",
-      "hash": "sha256:c8eb2db2b59a48db9e3ef589848ded84274d1968c7ade32f696223a91da5a971",
+      "hash": "sha256:96d14ab07626e2c117e2bb4f9f5d4874c45fd027d327bb46f0259695e76059eb",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1677,20 +2484,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-inner-lingxing-gate.png",
-      "hash": "sha256:36dfeed539b19a1a81892ef04d3906776ed9c2e3d730f37d6cf3dd46e0c20026",
+      "hash": "sha256:e8905a9b9c2346bcf26ac3004c1b5330226fc909511e32da30dba251629624f8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1720,20 +2549,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/altar-precinct-plan.png",
-      "hash": "sha256:04a36790ba2f1ec638d9b2e7275326f152c0150ed1cacaf2a854622942c81a6b",
+      "hash": "sha256:4b10d53cb2c0fa23684008b691b29d3adf882f1bebda4080277b6baabf9a9f17",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1763,20 +2614,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-main-hall-front.png",
-      "hash": "sha256:425e3c6fd26e26d8518ab277e88cfb8a8e14e100a6c459dece63f2a81532b4e2",
+      "hash": "sha256:714bc1e1f1464185d85821c46799e49762325a90c89f4ea0bbe65be95f69ebfd",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1806,20 +2679,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-east-gate-and-three-bridges.png",
-      "hash": "sha256:214b56facf6b11cb9e3ad8b37fc617cd3531f795da796f7c5d29f5f965fa1112",
+      "hash": "sha256:f9f5d726cddd1ae868abea90a06c5d5d2606a155bf2ccbf8e65200ffbb238756",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1849,20 +2744,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-court-and-inner-moat.png",
-      "hash": "sha256:320ec1deb89d3e2f8a6e3c8d417086c4de8b1924d681e10467b2deb3189b6dcc",
+      "hash": "sha256:49cf9cc8149c279e96726829a796d5cf89308b24086cec443deed5f9c65d296e",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1892,20 +2809,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-rear-and-ancillary-halls.png",
-      "hash": "sha256:fd1d046402f0d56b0aedc7389d3a094129c4e57b9e60893c42b3509bee891738",
+      "hash": "sha256:1640cb140c072187467eee93771102940c6375f1a0dea4596a719bf623a1461b",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1935,20 +2874,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-whole-precinct-plan.png",
-      "hash": "sha256:54684f636ba7e5711b0fd99bc2aab0bf656fad52e39e8f740cc63e138e6991ad",
+      "hash": "sha256:e70541b33cbbe78d0093556db334daee039cb9038ca27a2e688ce7e259058965",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -1978,20 +2939,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/palace-main-hall-bays.png",
-      "hash": "sha256:ef0ddd344cfc842ecfa16b028b84f26e28af0596a563e16ed87c8e8a6dd2eef9",
+      "hash": "sha256:ae5dcb6f91b8f4524229ac604512d0b4f657f5d4b14d4fbf4202805ccc423e9a",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2021,20 +3004,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-music-main-front.png",
-      "hash": "sha256:0a1b073a6ca2c55426bd333633c270b49a1de42871f70f8945273b38a148463d",
+      "hash": "sha256:5349481f841622f8b6f3685fe02a2eb0a4abf1d92f9f52f8aa576e9f1d82b1ae",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 188213,
+        "triangles": 192585,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2064,20 +3069,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-music-courts-and-roofs.png",
-      "hash": "sha256:53b08860072f6cc949d8a201d5affa79ba48240a0f54233e2ee72b6c3e12627f",
+      "hash": "sha256:fb1dbd3c372b14afa6495e20b367f4d8d885872ec97dcb95292fb20970c383a8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 188213,
+        "triangles": 192585,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2107,20 +3134,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-music-rear-and-ranges.png",
-      "hash": "sha256:36ec31438837ca53721ed66c020f0018ee035b2a4545481f6b11b4478b28e302",
+      "hash": "sha256:f33c65155b6b244d59513ebe7d48bc5a9ddb7b2cfd7eee62e1588bbbae375a86",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2150,20 +3199,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-north-kitchen.png",
-      "hash": "sha256:abe454d17f5728f820ad77dd2ef9bf4887555dfa649f9886d70c49b8118848ff",
+      "hash": "sha256:97908a5ed39fb1d170ca63bcdc605c12bd9077da6bcff9f8465cdfc00b7c5e87",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2193,20 +3264,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-north-sacrificial-pavilion.png",
-      "hash": "sha256:719c06573d7a82552203014e750540a5bf0279819695ddc18e4dc784c1588d4f",
+      "hash": "sha256:03d5290310786526b0eb6b192d2096825fc8b80ca7452493f985aedb2bb8fe1a",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 188213,
+        "triangles": 192585,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2236,20 +3329,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-south-groups-and-pavilions.png",
-      "hash": "sha256:b39384bbaa73b6072ea24f4ffd7027c3f0101dd34d7372b71258026b15db65e3",
+      "hash": "sha256:059363948e50e295e4235c4e08128910938e6408bd66291be84f2cef1231b6d8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2279,20 +3394,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/service-music-plan.png",
-      "hash": "sha256:f341992101742f87c7a7582dc95332ccb2fda6cdc136946b5f2a04041bf50a2c",
+      "hash": "sha256:16bf7b51d85214f5f22d508672708028756107c8b020dcb22e1faad9d219b4ce",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2322,20 +3459,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-corridor-bends.png",
-      "hash": "sha256:2555e91fc31bbd6d0e6c238470102c858945224839ebe8d2b12e4e031dd0f223",
+      "hash": "sha256:3199e695fe15c14d8427d043f5f2e5397b6c2ec6445702a75b3ed53ed7cd936f",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2365,20 +3524,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-corridor-open-bays.png",
-      "hash": "sha256:8945add417cdc5d8aa1ca29d1384c223d94de0565d1aca32ec24c50e42bf5344",
+      "hash": "sha256:81692b2f26fda53f9442f245021580ca5391da0c342ab30af6fa43996b0a2961",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2408,20 +3589,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-longevity-double-roofs.png",
-      "hash": "sha256:26a9287aa8fca3183df3c1688b6f8a0421774a897aea1917ec2f84389b65d1d4",
+      "hash": "sha256:ee69a23f77705a19bb403a8423fc42d4eca9ead2d9ccef5584083da3c4e37135",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2451,20 +3654,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-longevity-open-columns.png",
-      "hash": "sha256:3c2b8b59afad02ce18907654e7c7f5d9e5dbbefed4a017ce8903632ee78cd863",
+      "hash": "sha256:35843f845da0d6d32242b400fbb3ed2894d79bb2e2f3cd9978a60d6ecc6e3dab",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2494,20 +3719,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-north-gate.png",
-      "hash": "sha256:8f3e0f7b9f55175843a81d5cf25043dd8349c04875ff1a455627a53a10ac8be1",
+      "hash": "sha256:bb88835df28cfc3562b5d501469f1639f9c50bb33ca5c7696ef9ba1c682bb348",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 188213,
+        "triangles": 192585,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2537,20 +3784,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-west-gate-and-wall.png",
-      "hash": "sha256:24ac4ca6f21d62b2fa53d7db7ae51b0df11a7d732c788fb1a4f96a495bc7bd2f",
+      "hash": "sha256:f74d78b0322411baf4325f42b4bcfa70e94a2841bc6f8274a496231b2f283cda",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2580,20 +3849,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-south-zhaoheng-gate.png",
-      "hash": "sha256:e87da9f0e555262c5f7c1eb17240c184c80f705b1a338bbdf2a13ff810caf277",
+      "hash": "sha256:e633adfdcc7aa2ed0f893f21caafe4fda65fc00bafce2eeebd10c3661b41a0b4",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2623,20 +3914,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/precinct-causeway.png",
-      "hash": "sha256:2221bcdc15025cd4b728f035ac04aece71e75849e381fc6964352ace9a097e48",
+      "hash": "sha256:982366ee9511f29be0d30528362cc2952baa3c60c867410d14694f91813a36e8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 189513,
+        "triangles": 193893,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2666,20 +3979,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-skyline.png",
-      "hash": "sha256:30a9e447efef216ae01b5512ba6e36b66f99984871c4892e4e4180982468fe30",
+      "hash": "sha256:e4ecfd215b65cf72283f8079e66ca25aaf943107bb62586c99154a91f92f4786",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2709,20 +4044,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-district.png",
-      "hash": "sha256:d7d92147906ff960ba36dd31ad1f9e3cc2ae1947d8910a3ebff57ed8998928da",
+      "hash": "sha256:8d20808d82684d2c301dff3e848ba634c52d5babee9a4ee94a652a31f4708ec8",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2752,20 +4109,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-street.png",
-      "hash": "sha256:3d3bc9a5e733dfa950a40e596fbebd90352a0e69d884434831fbc1b9dad1125f",
+      "hash": "sha256:539f689a8563f638f7739f00ca65ccc5feef7c1159142112e60f13b5935bfc25",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:0a4fb08190861844ba701b08c0a8c6cfd9b79cb005554ca52d46b02741a2fc0d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 154803,
+        "triangles": 152216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2795,20 +4174,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/whole-stage-closeup.png",
-      "hash": "sha256:30a29292d08c9871cc6685e329eea4f6a49ed109376ae36ec1b19a1e8e2b709a",
+      "hash": "sha256:e3c0ee18589143ad899b671c857deb82eb8c8f446d1fdc99453cb2c1879e57d4",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2838,20 +4239,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4711133a251d1b3b3644893fb2030748bbf70792697b816f3015b0945d126c8e",
+      "hash": "sha256:e74e51b066aed98f8cea383c74f5a1e702bfbfa88043f17b0f1fa262f0683781",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:586099d2b8d803f848d686f7b93a1afc33fe570884df0e8475fc740cc746c997",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 139797,
+        "triangles": 137216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2881,20 +4304,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:54c7e059a7db67b09c53b991a9c199f6889bd0d98aef2ad4b4593851edab2a28",
+      "hash": "sha256:8b4e2e585c07fc3144f8e8d4b47919f2832bd8546227bb156da039f147e3e6f4",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:80363db9b5fc54c92fed0b06d228c872e4c189e883585e183de3d21ead008d78",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 142816,
+        "triangles": 140216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2924,20 +4369,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:49bcf966369ffe8edbbd051913db604b5b92c6cd8e06d6dc5b4d862fe762873b",
+      "hash": "sha256:71a2e6b67e50583909639596c348b7b7272f1a6583db3ccdd78d661b7af1ea84",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:0a4fb08190861844ba701b08c0a8c6cfd9b79cb005554ca52d46b02741a2fc0d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 154803,
+        "triangles": 152216,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -2967,20 +4434,42 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3bca8f68f66f8bd3049436ee587ad661a67c7f1be3691c660d8ccedc628d0a85",
+      "hash": "sha256:5625db68bb57e031c072318a67ac115b4a9ab5c6006fdde8cc77df35b8761f9d",
       "state": {
+        "assetId": "molen.worldgen.structure.temple_of_heaven",
+        "runtimeHash": "sha256:4929875239df40f9b4c483f90da01f28c023ff61461705f836938883a0791ef6",
+        "lodHash": "sha256:403848548ae12619a8405f81592108021db97f6cf7c40561ab4310775a9755e2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 189539,
+        "triangles": 193937,
         "groundY": -22,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
@@ -3010,703 +4499,29 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          -299.1803,
+          9.9886,
+          386.2247
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-street-noon-economy.png",
-      "hash": "sha256:4a59b8f131863c7574863aae645746620da98c64feb5a3077667afddeb266997",
-      "state": {
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 189513,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          300.22693517337876,
-          56.01291836690936,
-          94.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-street-noon-high.png",
-      "hash": "sha256:7041100213ee100a108a38bfae261f95f646903c606b0924f6d9333f004e3e9f",
-      "state": {
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 189513,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          300.22693517337876,
-          56.01291836690936,
-          94.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-street-late-economy.png",
-      "hash": "sha256:5ac9678ad83a67cc97db2c8659d7333981335278184209086deef9a930421e5b",
-      "state": {
-        "level": "closeup",
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 189513,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          300.22693517337876,
-          56.01291836690936,
-          94.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-street-late-high.png",
-      "hash": "sha256:ec7a6420086386fb7eba32ad2ee5b3700a4ed27900dcfd9f4e2b74e2b2d6aab3",
-      "state": {
-        "level": "closeup",
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 189513,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          300.22693517337876,
-          56.01291836690936,
-          94.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-block-noon-economy.png",
-      "hash": "sha256:3f11c6c16f6d1f86a309a7536115bda1989825bc61d2b38232a16854d197673a",
-      "state": {
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 142790,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          395.22693517337876,
-          121.01291836690936,
-          199.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-block-noon-high.png",
-      "hash": "sha256:46dd2c40f8e325a74133adc5ad9b14fb00eae8c27f37a2784762424c85254225",
-      "state": {
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 142790,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          395.22693517337876,
-          121.01291836690936,
-          199.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-block-late-economy.png",
-      "hash": "sha256:56bee73b55902c29877289a9b8d432e1cf5afc649ef7ed883dac56e09d4a1b60",
-      "state": {
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 142790,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          395.22693517337876,
-          121.01291836690936,
-          199.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-block-late-high.png",
-      "hash": "sha256:464cd477e16795318e375a1d3217d121ebec16d0df94d1ddb788c361e2aee2ce",
-      "state": {
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 142790,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          395.22693517337876,
-          121.01291836690936,
-          199.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-skyline-noon-economy.png",
-      "hash": "sha256:5fecbc39ee4622726c71ba2bbc71ec77f64bb8c9249b8712263a032fac3ec77c",
-      "state": {
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 139797,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          585.2269351733787,
-          196.01291836690936,
-          459.4936741731739
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-skyline-noon-high.png",
-      "hash": "sha256:e656bf80e3196770387a51b56488ff5a30f32b7751183072cf6e6715bfbd4df7",
-      "state": {
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 7,
-        "triangles": 139797,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          585.2269351733787,
-          196.01291836690936,
-          459.4936741731739
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-skyline-late-economy.png",
-      "hash": "sha256:e387d93ad74febc36fc4e454fd550c9e3ba4dcde782e6ec413da25bfe68517c4",
-      "state": {
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 139797,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          585.2269351733787,
-          196.01291836690936,
-          459.4936741731739
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-context-skyline-late-high.png",
-      "hash": "sha256:c0049bc20283f1ea9905938ea4876533ee2ebd900f735005f7d459ca0dcc8058",
-      "state": {
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "drawCalls": 7,
-        "triangles": 139797,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          585.2269351733787,
-          196.01291836690936,
-          459.4936741731739
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-lod-skyline.png",
-      "hash": "sha256:e4c260a2924b478d64fc62df7a94cb0dd361f984278256d08ee0c3970ad70100",
-      "state": {
-        "level": "skyline",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 7,
-        "triangles": 139797,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          375.22693517337876,
-          126.01291836690936,
-          189.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-lod-district.png",
-      "hash": "sha256:f340a97ace3ef122f9dcd20032273725a81db008bc32533fa661e3656caf2b75",
-      "state": {
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 142790,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          375.22693517337876,
-          126.01291836690936,
-          189.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-lod-street.png",
-      "hash": "sha256:d6eda0d64a75dd085c53caa548659a4def444cc57a038a7427cf61e746f6ab8e",
-      "state": {
-        "level": "street",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 154777,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          375.22693517337876,
-          126.01291836690936,
-          189.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/precinct-lod-closeup.png",
-      "hash": "sha256:14bf397914b12df56d06135e5475046460234f02a85f7a4b1143094e894c3183",
-      "state": {
-        "level": "closeup",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 13,
-        "triangles": 189513,
-        "groundY": -22,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/temple_of_heaven/terrain-review.height.png"
-        },
-        "position": [
-          375.22693517337876,
-          126.01291836690936,
-          189.49367417317387
-        ],
-        "lookAt": [
-          205.22693517337876,
-          2.012918366909362,
-          -20.506325826826128
-        ],
-        "graphReads": {
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.metal_bronze_cast": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 116,
+          "outlines": 13,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 110,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],
-  "errors": [],
-  "inputHash": "sha256:102480a99dcac3701deba50fe8e9bcf0a8368737e2fb7648a54d62fa7fdef3ea",
-  "metadataClarification": {
-    "previousInputHash": "sha256:06761fdbb11c725e4e91f0a2d497279239534054ca951da442118346693501a8",
-    "notes": "Replaced stale stage-only terrain text with the completed approximate integration basis. All6model files and all captured image bytes are unchanged;placement,materials,cameras,terrain fixtures and cutout shapes are unchanged."
-  }
+  "errors": []
 }

@@ -12,4 +12,4 @@ The standing hotel’s envelope is surveyed. Small dormers, finials, trim, coppe
 
 The separate parking building, Upper Fort Garry Gate, Union Station, interiors, sidewalks and adjoining apartments are outside scope.
 
-Build: `node content/worldgen/source/places/cb/cbf/fort_garry_hotel/models/generate-fort-garry-hotel.mjs`. Add `--check` to verify exact regeneration. 21166 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/cb/cbf/fort_garry_hotel/models/generate-fort-garry-hotel.mjs`. Add `--check` to verify exact regeneration. 21170 triangles; 6 materials; no embedded photographs.

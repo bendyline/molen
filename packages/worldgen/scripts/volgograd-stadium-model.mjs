@@ -13,9 +13,9 @@ const TAU = Math.PI * 2,
   blue = [0.15, 0.37, 0.57],
   pale = [0.77, 0.83, 0.85];
 const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
-const rad = (a, r, y = 0) => [2.1 + Math.sin(a) * r, y, 3.15 + Math.cos(a) * r];
-const E = (a, rx, rz, y) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
-const cone = (a, y) => rad(a, 127.5 + ((y - 8.4) / 41.1) * 24, y);
+export const rad = (a, r, y = 0) => [2.1 + Math.sin(a) * r, y, 3.15 + Math.cos(a) * r];
+export const E = (a, rx, rz, y) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
+export const cone = (a, y) => rad(a, 127.5 + ((y - 8.4) / 41.1) * 24, y);
 function rounded(a, hx, hz, r, y) {
   const x = Math.sin(a),
     z = Math.cos(a);
@@ -469,11 +469,11 @@ function roof(out) {
     }
   }
 }
-const tiers = [
+export const tiers = [
   { rows: 26, hx: 43.5, hz: 63.5, r: 15, dr: 0.6, run: 0.85, y: 0.9, rise: 0.42 },
   { rows: 34, hx: 72, hz: 91.5, r: 34, dr: 1.29, run: 0.87, y: 18.1, rise: 0.56 },
 ];
-const seat = (a, t, row) =>
+export const seat = (a, t, row) =>
   rounded(a, t.hx + row * t.run, t.hz + row * t.run, t.r + row * t.dr, t.y + row * t.rise);
 function bowl(out) {
   soccerPitch(out);

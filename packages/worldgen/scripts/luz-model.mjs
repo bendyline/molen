@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildLuzStadium } from './luz-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/ey/eyc/estadio_da_luz/',
@@ -69,10 +70,10 @@ function build(out, detail) {
   };
   buildLuzStadium(emit, detail, r);
 }
-export const buildLuzSkyline = (o) => build(o, 0),
-  buildLuzDistrict = (o) => build(o, 1),
-  buildLuzStreet = (o) => build(o, 2),
-  buildLuzCloseup = (o) => build(o, 3);
+export const buildLuzSkyline = outward((o) => build(o, 0), { grade: -8 }),
+  buildLuzDistrict = outward((o) => build(o, 1), { grade: -8, maxTriangles: 4000 }),
+  buildLuzStreet = outward((o) => build(o, 2), { grade: -8 }),
+  buildLuzCloseup = outward((o) => build(o, 3), { grade: -8 });
 export const luzStudy = {
   id: 'estadio_da_luz',
   key: 'estadio_da_luz',

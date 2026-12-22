@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.copeton_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.copeton_dam",
-    "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0"
+    "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b"
   },
-  "sourceHash": "sha256:1436308af9039d35b4e31f968ba616cd450636a8e4f2a00ffa63024b1f1df58b",
-  "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:1ba0fcc024801b76cb46a6d220c792c8bbf889e047f3742b187ac9e25aa94f90",
+  "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
-      "bytes": 93752,
-      "gzipBytes": 29729,
-      "triangles": 904,
-      "cpuBytes": 87468,
-      "gpuBytes": 87468,
+      "hash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
+      "bytes": 102904,
+      "gzipBytes": 31557,
+      "triangles": 1000,
+      "cpuBytes": 96616,
+      "gpuBytes": 96616,
       "errorMeters": 12,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
-      "bytes": 170696,
-      "gzipBytes": 48458,
-      "triangles": 1766,
-      "cpuBytes": 164388,
-      "gpuBytes": 164388,
+      "hash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
+      "bytes": 183684,
+      "gzipBytes": 52224,
+      "triangles": 1890,
+      "cpuBytes": 177372,
+      "gpuBytes": 177372,
       "errorMeters": 7,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c717b5d8ab4e756df4b02abfbd164d95a6156dd06cc324faa5b95de5b0c12004",
-      "bytes": 446492,
-      "gzipBytes": 124649,
-      "triangles": 4606,
-      "cpuBytes": 440160,
-      "gpuBytes": 440160,
+      "hash": "sha256:a5ee3414f69ef66b6f84b4b839f7ac1d8547e38f5e746ee6975116cbcd962322",
+      "bytes": 470240,
+      "gzipBytes": 131021,
+      "triangles": 4826,
+      "cpuBytes": 463908,
+      "gpuBytes": 463908,
       "errorMeters": 2.5,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
-      "bytes": 862304,
-      "gzipBytes": 260656,
-      "triangles": 8632,
-      "cpuBytes": 855960,
-      "gpuBytes": 855960,
+      "hash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
+      "bytes": 902648,
+      "gzipBytes": 277022,
+      "triangles": 8996,
+      "cpuBytes": 896304,
+      "gpuBytes": 896304,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9c7801f22af8db1368d1eb0ecf2968154f9dcdeb9a70fef09552bb7e77c6d21a",
+      "hash": "sha256:08f5b2f8c6cf8508c7006061949982e84e8b831933403381d18581e8b7c04028",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -135,8 +142,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -152,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:06c3377fd28a1170855995effc7443bbcdc31a99631e4c5ed55c39776aca0032",
+      "hash": "sha256:b816b9b483631f0197e520d266d5e517a5ff3ae33e3c2dc168979bf3c1291178",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -190,8 +205,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -207,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ca765c7dfc1b354f57eabd08536d8d628f9bf2b953e64f7c08035fb6c55b135f",
+      "hash": "sha256:f56ddcc6fcb6bb92fd420d5d89b3fef4a56801ccbb967ac617e15a8dbb88c6e6",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -245,8 +268,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -262,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0d6ab090a480fa80606027bf80f45cd139ddc08d7f216dfd705b7ca09079f26c",
+      "hash": "sha256:1066dbff7d5a9c0ed04b3e8827202e2fb5e78fd2cdf440118cf6d67264d5b895",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -300,8 +331,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -317,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:7d118bde1e0867809685857219847c7bfa9764be640ade1db048dcc0ab0853e9",
+      "hash": "sha256:e221ad4f3ed63db18d9577d958d267975fb4308a724b505fee6fda0c1c1f8ece",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -355,8 +394,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -372,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:607af7348b9714a0f70ef262c6a54b1bcf7e9397c468c4ef6c1314fed454ac59",
+      "hash": "sha256:0ee26f11eb5f1f6b40fe46ae3dcd34e390673c2f2cf6c9dc64cf03d2bf79151c",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -410,8 +457,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -427,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f06157bd62dc58c6419cf061245de87aa5826a5790beddb42f4815ed347f7e53",
+      "hash": "sha256:8aacd64a4d318e55be5fc4a86375973680a09094f3fa3640c641979151395f0d",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -465,8 +520,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -482,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2247d5025e6f974f4b4fc4603138f79b61b80c28827564730848ac6298ad8b9d",
+      "hash": "sha256:7de8af6d65081ab55ce7038719060704fde948eb0e7ef195ad0bbba5ad7d3e37",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -520,8 +583,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -537,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:afebc78368446832b59b9ee01562daaa81c9d955eacea313bb697285d11361dc",
+      "hash": "sha256:11c0d7500b38c4a05425c5b2f323997828609e5edadf906ef8cd888516c61378",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -575,8 +646,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -592,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dc83c2d995d9d2b643b03a641974e35f48233856a32e7abe00600ffdf9752cb1",
+      "hash": "sha256:a1e479147d0c7456e849a71cdcc5af6e8359d8e962d3482a706686304fbf0153",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -630,8 +709,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -647,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:32cff713efa10faeface3ad2faaddc8ddd037abe2313208bfde8e1a6ecbcdeaa",
+      "hash": "sha256:4e69fd80289e7ea1b36083f1611ad6c0bdd4fb728cdcb79d7cc18577c257d8cb",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -685,8 +772,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -702,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:45f2f6b811169638bc26a4421903876589b4c0e87a19ecc1357a434c7d69ba44",
+      "hash": "sha256:b19fbdc7f2c069630bd276572dba7ee4ae2f63277692bf96fca212acca6bd542",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -740,8 +835,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -757,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f6622a766c21bc434e61d90c350baaf41c525482cdab26876c9ea52d00cb8793",
+      "hash": "sha256:41022f3c7f440fc554a2cd5659be804a04cc9e155ef0d7b0e51f11ec7fa62542",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -795,8 +898,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -812,17 +923,17 @@
     },
     {
       "path": "medium-fi/whole-main-wall-and-western-gates.png",
-      "hash": "sha256:8938ed4d734b9fcf9e60fa2e86b9bd550100363bc4adfb1fa7ddf2fb87ffca60",
+      "hash": "sha256:5ab4c1aba9f8c3c549cb0ebd9c084c2d4e5dcd57f7055b43b4f79ea67fd7bb32",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -850,8 +961,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -867,17 +986,17 @@
     },
     {
       "path": "medium-fi/all-nine-recessed-radial-gates-and-crossing.png",
-      "hash": "sha256:68d251a8ced654a5c3163167681e7c3d811f3f338756dcc84e502108a87325ce",
+      "hash": "sha256:55be495977003ca0e17d02aced74d3588f9c9327f5741feb711b35c271bf506b",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 5,
-        "triangles": 37660,
+        "triangles": 37414,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -905,8 +1024,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -922,17 +1049,17 @@
     },
     {
       "path": "medium-fi/rounded-pier-toes-curved-leaves-and-fascia-openings.png",
-      "hash": "sha256:3e734554a1a49dea360ba0cc0223488d3c957454e799184d3c198454ed30627f",
+      "hash": "sha256:b226f67514fc592ce4e16d2276fcf99a94ee7b0d83352af0cc744c0f8e4edb3e",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -960,8 +1087,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -977,17 +1112,17 @@
     },
     {
       "path": "medium-fi/whole-rockfill-face-and-original-crest.png",
-      "hash": "sha256:e10d219eb75fa892400f4aa4a7ef5e8ecd23e48c6a0e4e1874dfb869305a5c16",
+      "hash": "sha256:70bf2941d8ef927a3d8641010eae30e3b53e0bbbd53b7d392bc220020b7adcba",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 36400,
+        "triangles": 36422,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1015,8 +1150,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1032,17 +1175,17 @@
     },
     {
       "path": "medium-fi/whole-dam-skyline.png",
-      "hash": "sha256:d494e551c4d0627a917432070cf4b1cf8cc14012117fedf50eb4e9bc71b27bd8",
+      "hash": "sha256:29c547df3f2c918814a9ac7ada49eed4158851ffaf5fc15b0a4b327a0470642b",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1070,8 +1213,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1087,17 +1238,17 @@
     },
     {
       "path": "medium-fi/whole-dam-district.png",
-      "hash": "sha256:44bb24d76dba5beaf344c7d13960bb5136a0fa28e9b8dbe592809953131b01dd",
+      "hash": "sha256:ac45b598b1a23f8b9b64d0b6b5a627bec45e0b9482186571699b3f61e411d4f8",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1125,8 +1276,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1142,17 +1301,17 @@
     },
     {
       "path": "medium-fi/whole-dam-street.png",
-      "hash": "sha256:27642ac5d79d5bf3a435630247bc634331c424c8e551aea8c004ee31b1d21ee7",
+      "hash": "sha256:b21201365101239db116a5cb5b834ce1e31605c9965c31e5873b75d1627c63e2",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:c717b5d8ab4e756df4b02abfbd164d95a6156dd06cc324faa5b95de5b0c12004",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:a5ee3414f69ef66b6f84b4b839f7ac1d8547e38f5e746ee6975116cbcd962322",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 37188,
+        "triangles": 37114,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1180,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1197,17 +1364,17 @@
     },
     {
       "path": "medium-fi/whole-dam-closeup.png",
-      "hash": "sha256:df968a7314b9cdeced37adf2e1a9e85772ef58f2bede32363fe6b7505f9d9996",
+      "hash": "sha256:22993d99db5da501f3ab08ce2c881ee507b7bdf5fb95d7d55bfca8a9fe229ddc",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1235,8 +1402,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1252,17 +1427,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:02be09e790264b4c9a28127d1ba3559036ab25dd529e3e7e66ca655a6278ea08",
+      "hash": "sha256:ff8d7069de97c278b75cef624e6172b2082ab3744942b7b7ee682f70ff7b61b0",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:17e1bea7bdd5cad2b7cbbc2fe9fe479944be7f99975c36ecc3ad980c03a6ccab",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 33486,
+        "triangles": 33288,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1290,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1307,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:607af7348b9714a0f70ef262c6a54b1bcf7e9397c468c4ef6c1314fed454ac59",
+      "hash": "sha256:0ee26f11eb5f1f6b40fe46ae3dcd34e390673c2f2cf6c9dc64cf03d2bf79151c",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:a9b8db6a39da5a26cb1bf6bba949f70d6810a15ba7df5a142dc7de009f6294a9",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 34348,
+        "triangles": 34178,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1345,8 +1528,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1362,17 +1553,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8b7c195cfaca75ca45f7145ba8a120bce2c52bd1cacfd3f2e547b79f35ca4228",
+      "hash": "sha256:484b018dafc6ee60babaf8d51450b06bece378c4e8f6d3e825af895091b812d4",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:c717b5d8ab4e756df4b02abfbd164d95a6156dd06cc324faa5b95de5b0c12004",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:a5ee3414f69ef66b6f84b4b839f7ac1d8547e38f5e746ee6975116cbcd962322",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 37188,
+        "triangles": 37114,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1400,8 +1591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,
@@ -1417,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bbd088316cd0da4d91558398c64647b016daf154fc899e964f6f3f8297cbe602",
+      "hash": "sha256:91a40d592533b447dc58168ce4b79b84cf5d3bb4c05522456ae530bd2fc926c7",
       "state": {
         "assetId": "molen.worldgen.structure.copeton_dam",
-        "runtimeHash": "sha256:e75c0e4ddd11a1d1505ed55592bd87aa9acf5324337da2d913d086aab70c5ed0",
-        "lodHash": "sha256:ee844a3b624804682bd88eb70e3e5eb4826fb4e739add9b72d8eca17380a830c",
+        "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+        "lodHash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 41214,
+        "triangles": 41284,
         "groundY": -9268,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r6/r6e/copeton_dam/terrain-review.terrain.json",
@@ -1455,8 +1654,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          29.448,
+          -67.0248,
+          6.405
+        ],
+        "cameraFar": 6500,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 65,
           "outlines": 2,

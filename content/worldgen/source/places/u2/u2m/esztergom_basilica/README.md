@@ -16,7 +16,7 @@ Four existing cached256-square coursed limestone, continuous limestone, oxidized
 
 ## Model and axes
 
-29,430 triangles; 88,290 vertices; 6 material groups; 3,535,260 bytes. Native bounds: -58.639, -13.531, -47.279 to 63.900, 90.800, 47.322. Source hash: `sha256:13a9e122c88bbf320d7fab02bbe5b2a84612d6d34fd4a5e2f185cb89fa650129`.
+29,450 triangles; 88,350 vertices; 6 material groups; 3,537,660 bytes. Native bounds: -58.639, -13.531, -47.279 to 63.900, 90.800, 47.322. Source hash: `sha256:eebcc7416d2f92d7e93d725e4a271676d59af1832e1ac087702df3d4ebe1199b`.
 
 {"x":"eastward from western rear toward eight-column portico","y":"up","z":"southward across lateral wings/towers"}
 

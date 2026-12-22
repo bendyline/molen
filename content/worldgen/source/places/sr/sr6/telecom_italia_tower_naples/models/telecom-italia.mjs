@@ -1,6 +1,7 @@
 /** Torre Telecom Italia, the tall central office volume and two lower framing wings. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.62, metallic: 0.28 },
@@ -98,6 +99,6 @@ function build(out, level) {
     }
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = layered((out) => build(out, 'master'));
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildSkyline = layered((out) => build(out, 'skyline'));

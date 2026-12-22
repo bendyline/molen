@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-    "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1"
+    "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e"
   },
-  "sourceHash": "sha256:59f30686c3474a76af5e3f7338a29ac7f485e8f47a2e5f40c0b2f10344c3f37d",
-  "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:aa11ebe436ea46f618b41f0f3d6062169b9a2be169a5f9d81b11bc254e8a63ac",
+  "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
-      "bytes": 37212,
-      "gzipBytes": 8633,
-      "triangles": 430,
-      "cpuBytes": 35772,
-      "gpuBytes": 35772,
+      "hash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
+      "bytes": 37668,
+      "gzipBytes": 8952,
+      "triangles": 434,
+      "cpuBytes": 36228,
+      "gpuBytes": 36228,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
-      "bytes": 203888,
-      "gzipBytes": 38731,
-      "triangles": 2250,
-      "cpuBytes": 196488,
-      "gpuBytes": 196488,
+      "hash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
+      "bytes": 204344,
+      "gzipBytes": 38962,
+      "triangles": 2254,
+      "cpuBytes": 196944,
+      "gpuBytes": 196944,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f4a1a2c96164df6c71be7e2a0579293a47bb8bec944829c688f84751add92994",
-      "bytes": 981012,
-      "gzipBytes": 184712,
-      "triangles": 11128,
-      "cpuBytes": 973572,
-      "gpuBytes": 973572,
+      "hash": "sha256:781d67d5efde430f875f93672b446ab277946dba12efccde33cab1b027c0360d",
+      "bytes": 981468,
+      "gzipBytes": 185052,
+      "triangles": 11132,
+      "cpuBytes": 974028,
+      "gpuBytes": 974028,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
-      "bytes": 5282648,
-      "gzipBytes": 1043131,
-      "triangles": 53714,
-      "cpuBytes": 5275188,
-      "gpuBytes": 5275188,
+      "hash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
+      "bytes": 5283892,
+      "gzipBytes": 1043836,
+      "triangles": 53727,
+      "cpuBytes": 5276432,
+      "gpuBytes": 5276432,
       "errorMeters": 0.15,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e3076e74c455502fd5a0604195f8f89e08843be02b001d06876ec629800a6d50",
+      "hash": "sha256:47d8a4aedf72f16fbb6902795166f1d89ca85ab4d717ef78c3330ab285fba6ab",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -135,8 +142,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -152,17 +167,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:84e890fe90d50c03b6f5623eca0af293acdacb2641b313d7443d3bb3ee4e60c0",
+      "hash": "sha256:032dabb1b1c2d973317a84ffc0b4b6d3e1b0e1d466e2cb192ced96e2950345b3",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -190,8 +205,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -207,17 +230,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0ba8470c00d273d2ca598bb8385d2244f160b1b319e793fc6f2c1ee9a4621fb1",
+      "hash": "sha256:0efe633352e35cba4c7d541339466bff60ab8216bc9a6b3afbcdec515abc86a6",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -245,8 +268,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -262,17 +293,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:661c360a3e422082036a9c5423179341f6b53f20dde973c3bb6fd09c9f2925de",
+      "hash": "sha256:b0219fc32157d132dfbcf0c7e40a8623b4775e9389faf9d8ecf5e721313dc3e4",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -300,8 +331,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -317,17 +356,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:348d0326391731b97cbd295fab01e0f13d7eab950fc86b8046e3b8b577c291ee",
+      "hash": "sha256:6c954028dd013b6901d03d4cefdb22980d88935c382fa06c64e79342f322c8ea",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -355,8 +394,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -372,17 +419,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:72852701277661349746799d84bc98d3438c9585e61862abd517b01bb932780d",
+      "hash": "sha256:25e96655a6858f47c6984fe35b52427945ec515918b66d0c1e7588ed368e75df",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -410,8 +457,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -427,17 +482,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a27afd84fc5713d2c1a57b361f4cc04945588f16a830ee79e1671aba74a6626e",
+      "hash": "sha256:40b3da6347d5f994e7c73836ba14dbe94f5b65ddfa24e4297c952327ced26f2e",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -465,8 +520,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -482,17 +545,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e79df9cba2eb9122e2d417880ad48942f342ef3233e6cf968e52d409c5c7a01c",
+      "hash": "sha256:db4303996acd806ec2608744457101f2544b28b12d45a02e5eece16fa6ebb082",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -520,8 +583,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -537,17 +608,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fc5c14b4ad5c72abb41be812c72395943c394057fe4115eac766e4ff17923411",
+      "hash": "sha256:de36c04f5010d1dfb68952b33784ceada2a245cb1272a7e6fe1441f4885f860a",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -575,8 +646,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -592,17 +671,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:819b33d489abe73a15c2c2998175711fd1a838607402b9499692933fa59e1be0",
+      "hash": "sha256:2a0cf4a367bee2a1af35efcb744e2e66a0dfcc011040298598e45162c6eef8fa",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -630,8 +709,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -647,17 +734,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:eca01b1fa3374cedc4b4e93d90fd590b9316371f0acb9fd0c419e1a3947e26b2",
+      "hash": "sha256:2b307e95e9c44a2b5ae8fe3f8e51581bd3f810dd0f0b9146cc3145c70f3d6f36",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -685,8 +772,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -702,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2f57080c62325fc0471928eaa86ef1c0527d490711a621d2a5a635314a24c117",
+      "hash": "sha256:fe6aa57197776bdffe8d809e5c5b16554a58cbf6070cb44edefc8ed22570377f",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -740,8 +835,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -757,17 +860,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:997982dc0c242f61676be911339648f116698e0d04b379d1c7ea1ddd8df9aacf",
+      "hash": "sha256:0159a3c9ca3a92c0d3042eed1a4c42e9e638a2e590df67956a2fe870edf39bec",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 127702,
+        "triangles": 127703,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -795,8 +898,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -812,17 +923,17 @@
     },
     {
       "path": "medium-fi/whole-opposite-entrance-open-edge-canopy-and-hotel.png",
-      "hash": "sha256:d403d764b5c1034de0a86e21a591580260262b1c67b9c46019ba1f9dbc627c9b",
+      "hash": "sha256:daa492382e4013136bc276254dcdeeae90146863b40f07c03c8c648c31195083",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -850,8 +961,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -867,17 +986,17 @@
     },
     {
       "path": "medium-fi/principal-recessed-two-level-curtain-wall.png",
-      "hash": "sha256:4eced09f29dcf566548065492c52e58bb676b1c1b84e68803955d81747637697",
+      "hash": "sha256:5883a9f1263cf4eb481eb60aa0b2becb7cad19d70139b2622815d061b0adc523",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -905,8 +1024,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -922,17 +1049,17 @@
     },
     {
       "path": "medium-fi/podium-exterior-stairs-window-grid-and-mirrored-end.png",
-      "hash": "sha256:ab79af55d38a190fbe63fc36be328db385792c40af4e46a5cddc693432c12b3b",
+      "hash": "sha256:f719bd4200fdb416f65a515fa155b636ef1ce2089ae231b345aac1b2544541c1",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -960,8 +1087,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -977,17 +1112,17 @@
     },
     {
       "path": "medium-fi/open-supported-eastern-canopy-and-parking-rails.png",
-      "hash": "sha256:4da6a012e4dce56937ce1e10ecbcf00b7b68e76e18bd04fb7c51d1cc9d02d3b6",
+      "hash": "sha256:389ebd0ce88f5700b3f7df763c0e4649aa60acd8b2f07b370722119c23919c24",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1015,8 +1150,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1032,17 +1175,17 @@
     },
     {
       "path": "medium-fi/whole-barcelona-sants-skyline.png",
-      "hash": "sha256:3e92aa2fb3a5a93a87fc85d424ccf5ebba02aef8498a8537d421413ae4bc306e",
+      "hash": "sha256:c17d7c6bf34a7b77bf35421266233d06043def595d91ab0d433160a4604f1007",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1070,8 +1213,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1087,17 +1238,17 @@
     },
     {
       "path": "medium-fi/whole-barcelona-sants-district.png",
-      "hash": "sha256:d5e8ecff36a6cbb42dea0169a989b7c145698f864674aa62e02e85f41e0b5611",
+      "hash": "sha256:b83aa6c8f20f78d8b1811b2dca4b1c69002cdb0ad0c6c9ef7c6173d291c6fa28",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1125,8 +1276,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1142,17 +1301,17 @@
     },
     {
       "path": "medium-fi/whole-barcelona-sants-street.png",
-      "hash": "sha256:d19571308dff72f546e71d816883236db68a66ff2f4dff2e8415efcdf24a245e",
+      "hash": "sha256:24a1260b7db925f376a4e8e53181b73679547b71a67109b415c8c6af87a75440",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:f4a1a2c96164df6c71be7e2a0579293a47bb8bec944829c688f84751add92994",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:781d67d5efde430f875f93672b446ab277946dba12efccde33cab1b027c0360d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144096,
+        "triangles": 144097,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1180,8 +1339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1197,17 +1364,17 @@
     },
     {
       "path": "medium-fi/whole-barcelona-sants-closeup.png",
-      "hash": "sha256:ac2da8c79db60ceb2c013401b219f01edf319993b82ca0169805c41dc1b05c9f",
+      "hash": "sha256:b032fb6d7cab62ba5093cd2a31063bbe6130314d4c26c4652c71fd9b7f04c2e3",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1235,8 +1402,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1252,17 +1427,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:573456c6c2213f7db77d511a0b7b999c83768ed19ec277d4f9017fd649f68120",
+      "hash": "sha256:1c70ec04b503d76e571131c452005a2115cb4fce5b8145c8f54cb785cc53f6e2",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:1b91451a1f3ddece948f06540c2359e1f87630cc5865fafad33602b8a4913e50",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:e158b0068e954b90b79d1a7f4e1b7db068ce33b46b7478231397c87ff07076d8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 133398,
+        "triangles": 133399,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1290,8 +1465,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1307,17 +1490,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:72852701277661349746799d84bc98d3438c9585e61862abd517b01bb932780d",
+      "hash": "sha256:25e96655a6858f47c6984fe35b52427945ec515918b66d0c1e7588ed368e75df",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:e17273963b86eaf77c9569dbe8c245d38ead27401cee564eddfc5dee2ff8ca83",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:5ad3908ce0d7495fdda93c57506b6d6d7d76e0a12167d50d0bbf93336d8f7487",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 135218,
+        "triangles": 135219,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1345,8 +1528,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1362,17 +1553,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:52b3402a728b721261126a906f25c90421d6ba9555aaf9b6c118130892237585",
+      "hash": "sha256:f69252aae758441fe1054cb4e5b83fedb416ada965cfb0109ed1950ff158fbf7",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:f4a1a2c96164df6c71be7e2a0579293a47bb8bec944829c688f84751add92994",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:781d67d5efde430f875f93672b446ab277946dba12efccde33cab1b027c0360d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 144096,
+        "triangles": 144097,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1400,8 +1591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,
@@ -1417,17 +1616,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b7c2217a42396dfb1c172ec5fa4abc7d07f889e006a834c934299369c0948623",
+      "hash": "sha256:16a175a884319a61160a8b398ed1bc8c52f6baeeb9a05b03614cfeb3b26e7f67",
       "state": {
         "assetId": "molen.worldgen.structure.barcelona_sants_railway_station",
-        "runtimeHash": "sha256:5a067f200b99bfd7ead567dc8fc54ad4d379d30aa1eed5920aff1cd009a635e1",
-        "lodHash": "sha256:16db24f1d8a212a98871d3d687eab0db7bc4d3f71106b609b1f36578561b1312",
+        "runtimeHash": "sha256:f467a0d329b00681d82b9c639ebd2fc4556af2f39397395caadf05d72ae5ea3e",
+        "lodHash": "sha256:99ef2a3e6714aa12717d4b3cf3afaf10581721a64c0920801d7a1b13d436b12a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 186682,
+        "triangles": 186692,
         "groundY": -6.614246666666666,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/sp3/barcelona_sants_railway_station/terrain-review.terrain.json",
@@ -1455,8 +1654,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.45,
+        "reviewCenter": [
+          6.354,
+          18.6,
+          -17.5777
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 8,
           "outlines": 1,

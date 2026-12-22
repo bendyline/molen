@@ -3,6 +3,8 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/u4/u4x/akershus_fortress/';
 const frame = JSON.parse(readFileSync(new URL(`${root}map-frame.json`, import.meta.url)));
@@ -889,7 +891,7 @@ export const akershusStudy = {
   wikidataId: 'Q644464',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildAkershusRuntime(o),
+  build: layered(outward((o) => buildAkershusRuntime(o), { ground: ['foliage'], grade: -22 })),
   brief:
     'Akershus inner-fortress study:open mapped castle court,two faceted clock spires,stepped-gable wings,stone lower towers,terraced bastion silhouette and selected low museums,magazines and barracks. Wider site/elevations explicitly approximate.',
   appearance: {

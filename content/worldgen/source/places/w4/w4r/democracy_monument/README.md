@@ -16,4 +16,4 @@ Four exact July2006 creator-public-domain originals already published on Qualla 
 
 Independent400m129x129 sourcefield/two raw tiles frozen before all floors/sections. Fixed8.0674m provider datum unmodified. Urban DEM artifacts/source grade unsurveyed; exact footing and fountain basin contacts unresolved. Geographic preview/replaceFootprint=false; no fit/flatten/reacquire.
 
-Build: `node content/worldgen/source/places/w4/w4r/democracy_monument/models/generate-democracy-monument.mjs`. Add `--check` to verify exact regeneration. 26112 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w4/w4r/democracy_monument/models/generate-democracy-monument.mjs`. Add `--check` to verify exact regeneration. 27086 triangles; 4 materials; no embedded photographs.

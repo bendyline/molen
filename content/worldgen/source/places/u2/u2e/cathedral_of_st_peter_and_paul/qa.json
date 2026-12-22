@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
-  "reviewedOn": "2026-10-15",
-  "inputHash": "sha256:389eb63594a55779e26c77a095b7f0dcd6430ca24881a1d7023ea4ba547d7eda",
-  "sourceHash": "sha256:cfedb7f6fbe98f7689bb21b68380521d98915814c32b9f17667afa41ef9cde88",
-  "runtimeHash": "sha256:f380a479e7d9a1be7e69480a152ed928a8746ac2dffedc8d63af3a2232c99512",
-  "captureReportHash": "sha256:388b38aa67050f637f93bbad375c250bad6ecc4a0c04aff9d05859e93dec7afc",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:26f8843cb129bb2df3bde03f5b7455511db99a65922f46a6055b2e76adbe347d",
+  "sourceHash": "sha256:5f7c1bcc5d5756d0f3c7b75de6095a624f513010e70688090dd34df5e1092f99",
+  "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+  "captureReportHash": "sha256:003a826aedce08a73d013a8b4852805893403d4b02adac52942dc6547abe83b4",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/west-gabled-window-and-open-portal.png",
-      "shots/paired-junction-belfries-and-needle-spires.png",
-      "shots/east-polygonal-choir-and-ridge-fleche.png",
-      "shots/north-stone-windows-and-low-chapels.png",
-      "shots/south-tower-and-vestry.png",
-      "shots/metal-roof-dormers-and-height-tiers.png"
+      "preview.png"
     ],
-    "notes": "Inspected all 11 current portable/source-terrain frames. Individual Brno Petrov cathedral has twin square stone towers at the nave/choir junction, tall open pointed belfries, small open crowns and very slender green metal needle spires. The broad higher western nave has a gray-green metal roof and four small dormers per side; the lower polygonal eastern choir has a smaller ridge fleche. Warm rubble masonry, pale stone trim, recessed pointed glazing, stepped buttresses/pinnacles, low northern chapels and southern vestry retain the exterior hierarchy. Western gabled facade has a broad pointed upper window, narrower flanking windows, modeled arch surrounds and an open outer porch with a closed wood entry behind it. Corrected the porch back face that occluded the recessed entry and cut both side arch apertures fully through the inner wall skin; deeper cavity probes pass. Removed the extra horizontal foundation cap from the entry area. Exact carved figures, reliefs/inscriptions, stained-glass art and fine latticework omitted."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (trim on top; otherwise the smaller on the larger). In the worst of the views tried 1.5% of the picture changed look from one depth setting to the next before; 0.06% does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. Inspected all 11 current portable/source-terrain frames. Individual Brno Petrov cathedral has twin square stone towers at the nave/choir junction, tall open pointed belfries, small open crowns and very slender green metal needle spires. The broad higher western nave has a gray-green metal roof and four small dormers per side; the lower polygonal eastern choir has a smaller ridge fleche. Warm rubble masonry, pale stone trim, recessed pointed glazing, stepped buttresses/pinnacles, low northern chapels and southern vestry retain the exterior hierarchy. Western gabled facade has a broad pointed upper window, narrower flanking windows, modeled arch surrounds and an open outer porch with a closed wood entry behind it. Corrected the porch back face that occluded the recessed entry and cut both side arch apertures fully through the inner wall skin; deeper cavity probes pass. Removed the extra horizontal foundation cap from the entry area. Exact carved figures, reliefs/inscriptions, stained-glass art and fine latticework omitted.",
+    "captureReportHash": "sha256:003a826aedce08a73d013a8b4852805893403d4b02adac52942dc6547abe83b4"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/west-gabled-window-and-open-portal.png",
-      "shots/shared/paired-junction-belfries-and-needle-spires.png",
-      "shots/shared/east-polygonal-choir-and-ridge-fleche.png",
-      "shots/shared/north-stone-windows-and-low-chapels.png",
-      "shots/shared/south-tower-and-vestry.png",
-      "shots/shared/metal-roof-dormers-and-height-tiers.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all 11 current shared-material/geographic frames. Four existing shared 256-square rubble stone, limestone, standing-seam metal and plain wood graphs serve six merged groups. Main roof and needle spires reuse the same graph with gray-green/green tints; warm masonry/pale trim use linear colors and metric UVs. Dark glazing, small geometric clocks and accents use flat PBR colors. No embedded images, unique facade textures or baked snow/soot/shadows. Every graph reads once; unload disposes model geometry, leaves zero live model geometries and restores ground. Flat geographic view confirms the signed mapped plan and partly masks below-datum entry geometry; source-terrain views show approximate porch/threshold contact. Ground bands are diagnostic.",
-    "captureReportHash": "sha256:ef70dd36befbee0e122889ce4cf2a8cd595898a2536a19a3bead0910a063758f"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 11 current shared-material/geographic frames. Four existing shared 256-square rubble stone, limestone, standing-seam metal and plain wood graphs serve six merged groups. Main roof and needle spires reuse the same graph with gray-green/green tints; warm masonry/pale trim use linear colors and metric UVs. Dark glazing, small geometric clocks and accents use flat PBR colors. No embedded images, unique facade textures or baked snow/soot/shadows. Every graph reads once; unload disposes model geometry, leaves zero live model geometries and restores ground. Flat geographic view confirms the signed mapped plan and partly masks below-datum entry geometry; source-terrain views show approximate porch/threshold contact. Ground bands are diagnostic.",
+    "captureReportHash": "sha256:1c1e77262de4be46c6d13bdc930e3352c886d7011f46f9e2ce06712813efcfae"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/west-gabled-window-and-open-portal.png",
-      "medium-fi/paired-junction-belfries-and-needle-spires.png",
-      "medium-fi/east-polygonal-choir-and-ridge-fleche.png",
-      "medium-fi/north-stone-windows-and-low-chapels.png",
-      "medium-fi/south-tower-and-vestry.png",
-      "medium-fi/metal-roof-dormers-and-height-tiers.png",
-      "medium-fi/whole-brno-petrov-skyline.png",
-      "medium-fi/whole-brno-petrov-district.png",
-      "medium-fi/whole-brno-petrov-street.png",
-      "medium-fi/whole-brno-petrov-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all 27 current Earth-lighting frames: Economy/High, noon/late, three distances, silhouette, six detail crops, four matched whole-model levels and four transitions. Skyline preserves the paired junction needles, higher broad nave/lower choir, fleche, coarse buttresses and open outer porch. District adds textures, flat glazing/doors, geometric clocks/dormers and open tower belfries/crowns. Street adds facade/entry recesses, stepped supports/pinnacles, arch surrounds and restrained tracery; closeup/master refine facets. All four matched whole-model views show both complete spire tips and the church; detail/default street crops intentionally show portions. Synthetic Swedish-cottage neighbors and terrain bands represent review fixtures rather than mapped Brno town or snow/paving.",
-    "captureReportHash": "sha256:507cd8682aec92f0ac441eef5e56bc5b9fbc4b3894b756db284c45500694672f"
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. Inspected all 27 current Earth-lighting frames: Economy/High, noon/late, three distances, silhouette, six detail crops, four matched whole-model levels and four transitions. Skyline preserves the paired junction needles, higher broad nave/lower choir, fleche, coarse buttresses and open outer porch. District adds textures, flat glazing/doors, geometric clocks/dormers and open tower belfries/crowns. Street adds facade/entry recesses, stepped supports/pinnacles, arch surrounds and restrained tracery; closeup/master refine facets. All four matched whole-model views show both complete spire tips and the church; detail/default street crops intentionally show portions. Synthetic Swedish-cottage neighbors and terrain bands represent review fixtures rather than mapped Brno town or snow/paving.",
+    "captureReportHash": "sha256:3fafed8b2e0cf4f0cb79ba1639ffeff4d6147ab198ba08b441486f738f364962"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/models/source.glb\",\"hash\":\"sha256:cfedb7f6fbe98f7689bb21b68380521d98915814c32b9f17667afa41ef9cde88\",\"bytes\":1055332,\"triangles\":8764,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/models/source.glb\",\"hash\":\"sha256:5f7c1bcc5d5756d0f3c7b75de6095a624f513010e70688090dd34df5e1092f99\",\"bytes\":1060132,\"triangles\":8804,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.glb\",\"hash\":\"sha256:f380a479e7d9a1be7e69480a152ed928a8746ac2dffedc8d63af3a2232c99512\",\"bytes\":1054748,\"triangles\":8764,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.glb\",\"hash\":\"sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8\",\"bytes\":1059548,\"triangles\":8804,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.skyline.glb\",\"hash\":\"sha256:5ce54740deb601ea1d09e07f0ed8bbb45f66f6f3d7e2309769f622b44758c685\",\"bytes\":94972,\"triangles\":1000,\"materials\":1,\"images\":0,\"min\":[-36,-3.480738401412964,-19.300996780395508],\"max\":[37.692237854003906,84.4000015258789,17.312335968017578],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.skyline.glb\",\"hash\":\"sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef\",\"bytes\":94972,\"triangles\":1000,\"materials\":1,\"images\":0,\"min\":[-36,-3.480738401412964,-19.300996780395508],\"max\":[37.692237854003906,84.4000015258789,17.312335968017578],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.district.glb\",\"hash\":\"sha256:47f867a48995243bf046ce0990ccb546c22c2b3bb18e240b5cd7561e05841c54\",\"bytes\":296008,\"triangles\":3913,\"materials\":6,\"images\":0,\"min\":[-36,-3.480738401412964,-19.300996780395508],\"max\":[37.692237854003906,84.4000015258789,17.312335968017578],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.district.glb\",\"hash\":\"sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6\",\"bytes\":297520,\"triangles\":3937,\"materials\":6,\"images\":0,\"min\":[-36,-3.480738401412964,-19.300996780395508],\"max\":[37.692237854003906,84.4000015258789,17.312335968017578],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.street.glb\",\"hash\":\"sha256:2e110dcc301f64141d0090dba178a367160ba887519001169399f6d771e35af5\",\"bytes\":669576,\"triangles\":8182,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.street.glb\",\"hash\":\"sha256:cc67f3b9bc22760c5cd2bf002a84ee5a914e914e896a1afb29464ee13729d589\",\"bytes\":672480,\"triangles\":8222,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.closeup.glb\",\"hash\":\"sha256:06638644cb756cb2e38ff69d4f8073f7cd0ffb8b67a2bc08b9f085726643e822\",\"bytes\":727288,\"triangles\":8764,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2e/cathedral_of_st_peter_and_paul/model.closeup.glb\",\"hash\":\"sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70\",\"bytes\":730192,\"triangles\":8804,\"materials\":6,\"images\":0,\"min\":[-36.60105895996094,-3.5031306743621826,-19.300996780395508],\"max\":[38.04205322265625,84.4000015258789,19.12176513671875],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "seven-current-map-controls-and-signed-frame",

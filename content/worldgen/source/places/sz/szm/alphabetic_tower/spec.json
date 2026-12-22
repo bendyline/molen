@@ -92,10 +92,9 @@
   ],
   "limitations": [
     "Thirty-three separate readable Georgian glyphs are represented using the openly licensed Noto Sans Georgian design. They are a typographic reconstruction, not copied fabrication CAD for the original sculptures.",
-    "The observed open steel structure and outer globe are complete. Rotating restaurant motion, interior furniture and seasonal light shows are not part of this static exterior asset.",
-    "Near/far visual QA, shared-material inspection and maximum-fidelity approval remain pending."
+    "The observed open steel structure and outer globe are complete. Rotating restaurant motion, interior furniture and seasonal light shows are not part of this static exterior asset."
   ],
-  "reviewStatus": "source-geometry; visual verification required",
+  "reviewStatus": "medium-fi; current hash-bound visual acceptance recorded in qa.json",
   "importOptions": {
     "optimize": false
   },
@@ -165,5 +164,123 @@
         0
       ]
     }
-  ]
+  ],
+  "fidelityTarget": "medium-fi",
+  "mesh": {
+    "triangles": 163028,
+    "vertices": 415834,
+    "groups": 3,
+    "bytes": 16928728,
+    "sha256": "sha256:ad5c22c8700eff0dc5b379d4ce94a705a95db9be124683c19ec8394567268bf2",
+    "min": [
+      -15.380000114440918,
+      0,
+      -15.380000114440918
+    ],
+    "max": [
+      15.275080680847168,
+      130.03985595703125,
+      15.376410484313965
+    ]
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sz/szm/alphabetic_tower/models/runtime-lods.mjs",
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.14
+      }
+    },
+    "errorMeters": 2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  }
 }

@@ -16,4 +16,4 @@ The restored masonry and arched industrial openings follow the university’s ac
 
 The unchanged Terrarium field sets the street-side approach and local slope. The stair, masonry base and side contacts are approximate.
 
-Build: `node content/worldgen/source/places/sx/sxk/rezan_has_museum/models/generate-rezan-has-museum.mjs`. Add `--check` to verify exact regeneration. 16074 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/rezan_has_museum/models/generate-rezan-has-museum.mjs`. Add `--check` to verify exact regeneration. 19655 triangles; 6 materials; no embedded photographs.

@@ -15,7 +15,7 @@ Specific standing eastern/southeastern Maneckji dakhma at Yazd: irregular mapped
 
 ## Model and axes
 
-3,420 triangles; 10,260 vertices; 4 material groups; 413,348 bytes. Native bounds: -14.248, -6.911, -26.223 to 16.196, 5.409, 16.196. Source hash: `sha256:c02bb5995031733e2385d356db573c57840be55857defd01da2569b64b830b3d`.
+3,445 triangles; 10,335 vertices; 4 material groups; 416,348 bytes. Native bounds: -14.248, -6.911, -26.223 to 16.196, 5.409, 16.196. Source hash: `sha256:5cac2fd2cf1b4ea38005708aceb30c00aff56768f736912c490e4f231dc6c13d`.
 
 {"x":"east","y":"up","z":"south"}
 

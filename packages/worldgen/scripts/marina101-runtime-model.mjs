@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { beam } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   mappedCap,
@@ -702,8 +703,20 @@ function build(out, name) {
   };
   render(target, frame);
 }
-export const buildMarina101ReviewedMaster = (out) => build(out, 'closeup');
-export const buildMarina101Skyline = (out) => build(out, 'skyline');
-export const buildMarina101District = (out) => build(out, 'district');
-export const buildMarina101Street = (out) => build(out, 'street');
-export const buildMarina101Closeup = (out) => build(out, 'closeup');
+export const buildMarina101ReviewedMaster = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+});
+export const buildMarina101Skyline = outward((out) => build(out, 'skyline'), {
+  open: ['clear_glass'],
+});
+export const buildMarina101District = outward((out) => build(out, 'district'), {
+  open: ['clear_glass'],
+  maxTriangles: 4000,
+});
+export const buildMarina101Street = outward((out) => build(out, 'street'), {
+  open: ['clear_glass'],
+});
+export const buildMarina101Closeup = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+  maxTriangles: 64000,
+});

@@ -4,7 +4,7 @@ import { lathe, transformed } from './lighthouse-models.mjs';
 import { chair, curve, face, soccerPitch } from './stadium-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
 
-const outerPlan = [
+export const outerPlan = [
   [-126.83706, 83.11546],
   [-125.67179, 85.9646],
   [-122.97279, 91.80061],
@@ -152,7 +152,7 @@ const outerPlan = [
   [-129.11448, 76.94007],
   [-126.83706, 83.11546],
 ];
-const glassOuterPlan = [
+export const glassOuterPlan = [
   [76.41873, 40.97809],
   [75.82494, 45.72612],
   [71.02602, 60.84905],
@@ -193,7 +193,7 @@ const glassOuterPlan = [
   [78.10569, 27.3506],
   [76.41873, 40.97809],
 ];
-const openingPlan = [
+export const openingPlan = [
   [-32.6538, -78.23139],
   [-40.06968, -72.16923],
   [-45.33386, -64.92925],
@@ -232,7 +232,7 @@ const openingPlan = [
   [-20.45035, -81.58562],
   [-32.6538, -78.23139],
 ];
-const mastsPlan = [
+export const mastsPlan = [
   [-113.95986, -22.21272],
   [-43.5712, -132.12279],
   [83.74055, -108.34167],
@@ -261,7 +261,7 @@ const TAU = Math.PI * 2,
   seat = [0.53, 0.59, 0.58];
 const native = (p, y) => [p[0], y, p[1]],
   outward = (a) => [Math.sin(a), 0, Math.cos(a)];
-function boundary(poly, a) {
+export function boundary(poly, a) {
   const dx = Math.sin(a),
     dz = Math.cos(a);
   let nearest = Infinity;
@@ -279,7 +279,7 @@ function boundary(poly, a) {
   if (!Number.isFinite(nearest)) throw Error('missing plan ray');
   return [dx * nearest, dz * nearest];
 }
-function rounded(a, hx, hz, r) {
+export function rounded(a, hx, hz, r) {
   const sx = Math.sign(Math.sin(a)) || 1,
     sz = Math.sign(Math.cos(a)) || 1,
     dx = Math.abs(Math.sin(a)),
@@ -293,7 +293,7 @@ function rounded(a, hx, hz, r) {
   }
   return [sx * t * dx, sz * t * dz];
 }
-function pathLoop(fn) {
+export function pathLoop(fn) {
   const points = Array.from({ length: 721 }, (_, i) => fn((i * TAU) / 720)),
     dist = [0];
   for (let i = 1; i < points.length; i++)
@@ -302,7 +302,7 @@ function pathLoop(fn) {
     );
   return { points, dist, total: dist.at(-1) };
 }
-function at(l, u) {
+export function at(l, u) {
   const d = (((u % 1) + 1) % 1) * l.total;
   let i = 1;
   while (l.dist[i] < d) i++;

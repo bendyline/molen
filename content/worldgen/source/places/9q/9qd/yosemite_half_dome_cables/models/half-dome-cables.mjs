@@ -1,5 +1,6 @@
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   steel: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.56, metalness: 0.44 },
@@ -177,8 +178,8 @@ function rails(out, level) {
   }
 }
 
-export const buildSkyline = (out) => rails(out, 0);
-export const buildDistrict = (out) => rails(out, 1);
-export const buildStreet = (out) => rails(out, 2);
-export const buildCloseup = (out) => rails(out, 3);
+export const buildSkyline = outward((out) => rails(out, 0), { ground: ['granite'], grade: -87, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => rails(out, 1), { ground: ['granite'], grade: -87 });
+export const buildStreet = outward((out) => rails(out, 2), { ground: ['granite'], grade: -87, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => rails(out, 3), { ground: ['granite'], grade: -87 });
 export const buildMaster = buildCloseup;

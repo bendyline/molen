@@ -14,4 +14,4 @@ Curtain-wall subdivisions, concrete seams, copper panel widths and Morse apertur
 
 The exterior represents the standing museum with finished grass roofs and public terrace. The archive photo was taken during construction. Site hoardings, unfinished roof surfaces and current exhibition objects are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/f2/f24/canadian_war_museum/models/generate-canadian-war-museum.mjs`. Add `--check` to verify exact regeneration. 2078 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f24/canadian_war_museum/models/generate-canadian-war-museum.mjs`. Add `--check` to verify exact regeneration. 2756 triangles; 7 materials; no embedded photographs.

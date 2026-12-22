@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, normalize, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1239,27 +1240,40 @@ function grounded(out, detail, shift, baseY = 0) {
   };
 }
 
-export const buildEdinburghReviewedMaster = (o) => buildEdinburghRuntime(o, 'closeup');
-export const buildEdinburghReviewedCloseup = (o) => buildEdinburghRuntime(o, 'closeup');
-export const buildEdinburghReviewedStreet = (o) => buildEdinburghRuntime(o, 'street');
-export const buildEdinburghReviewedDistrict = (o) => buildEdinburghRuntime(o, 'district');
-export function buildEdinburghReviewedSkyline(out) {
-  const o = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-      k,
-      (s, r, p, n, u, c) =>
-        out[k](
-          s,
-          r,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  buildEdinburghRuntime(o, 'skyline');
-}
+export const buildEdinburghReviewedMaster = outward((o) => buildEdinburghRuntime(o, 'closeup'), {
+  grade: -23,
+});
+export const buildEdinburghReviewedCloseup = outward((o) => buildEdinburghRuntime(o, 'closeup'), {
+  grade: -23,
+});
+export const buildEdinburghReviewedStreet = outward((o) => buildEdinburghRuntime(o, 'street'), {
+  grade: -23,
+  maxTriangles: 16000,
+});
+export const buildEdinburghReviewedDistrict = outward((o) => buildEdinburghRuntime(o, 'district'), {
+  grade: -23,
+  maxTriangles: 4000,
+});
+export const buildEdinburghReviewedSkyline = outward(
+  function buildEdinburghReviewedSkyline(out) {
+    const o = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+        k,
+        (s, r, p, n, u, c) =>
+          out[k](
+            s,
+            r,
+            p,
+            n,
+            u,
+            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    buildEdinburghRuntime(o, 'skyline');
+  },
+  { grade: -23, maxTriangles: 1000 },
+);
 
 /** Tapered cylinder; explicit radii, segment count and color match this recipe's calls. */
 function tube(out, slot, a, b, r0, r1, sides, color) {

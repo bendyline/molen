@@ -14,4 +14,4 @@ Precise gate profiles, clock ornament, parapet repairs, rear openings and absolu
 
 The original elevation samples are preserved. Neighboring buildings, exhibits, historic weapons and room interiors are outside the model.
 
-Build: `node content/worldgen/source/places/de/de3/fort_christian/models/generate-fort.mjs`. Add `--check` to verify exact regeneration. 2111 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/de/de3/fort_christian/models/generate-fort.mjs`. Add `--check` to verify exact regeneration. 2253 triangles; 4 materials; no embedded photographs.

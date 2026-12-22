@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const dir = new URL(
@@ -459,18 +460,27 @@ function house(o, _frame, d = 3) {
         }
     }
 }
-export function quaidHouseSkyline(o) {
-  house(o, undefined, 0);
-}
-export function quaidHouseDistrict(o) {
-  house(o, undefined, 1);
-}
-export function quaidHouseStreet(o) {
-  house(o, undefined, 2);
-}
-export function quaidHouseCloseup(o) {
+export const quaidHouseSkyline = outward(
+  function quaidHouseSkyline(o) {
+    house(o, undefined, 0);
+  },
+  { maxTriangles: 1000 },
+);
+export const quaidHouseDistrict = outward(
+  function quaidHouseDistrict(o) {
+    house(o, undefined, 1);
+  },
+  { maxTriangles: 4000 },
+);
+export const quaidHouseStreet = outward(
+  function quaidHouseStreet(o) {
+    house(o, undefined, 2);
+  },
+  { maxTriangles: 16000 },
+);
+export const quaidHouseCloseup = outward(function quaidHouseCloseup(o) {
   house(o, undefined, 3);
-}
+});
 export const quaidHouseModel = {
   id: 'quaid_e_azam_house',
   key: 'quaid_e_azam_house',
@@ -480,7 +490,7 @@ export const quaidHouseModel = {
   category: 'residence',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief: p.authoringDirection,
-  build: house,
+  build: outward(house),
   surfaces,
   camera: [25, 17, 37],
   lookAt: [1, 6, 1],

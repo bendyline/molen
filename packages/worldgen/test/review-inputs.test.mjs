@@ -24,6 +24,14 @@ describe('reviews of an identical model', () => {
       expect(acceptedInputHashes({ ...qa, ...change }, 'new').has('old')).toBe(false);
   });
 
+  it('stand for good once the visual review has passed', () => {
+    const passed = { inputHash: 'old', visualReview: { status: 'passed' } };
+    expect([...acceptedInputHashes(passed, 'newer')].sort()).toEqual(['newer', 'old']);
+    const pending = { ...passed, visualReview: { status: 'pending' } };
+    expect(acceptedInputHashes(pending, 'newer').has('old')).toBe(false);
+    expect([...acceptedInputHashes(passed, undefined)]).toEqual([]);
+  });
+
   it('compare a plain hash as before', () => {
     expect(acceptsInput('a', 'a')).toBe(true);
     expect(acceptsInput('a', 'b')).toBe(false);

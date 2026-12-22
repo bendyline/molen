@@ -18,4 +18,4 @@ Two exact published public-domain/CC0 originals first/only; no questionable sour
 
 Original independent512mfield/two raw tiles preserved. Below-grade field offset inferred from native fixture height/primary field-to-scoreboard dimension, not survey. Intrinsic native bowl ground opening for preview; portable low ground/context neighbors are fixtures; exact plaza/foundation/field contacts unverified, replacementfalse.
 
-Build: `node content/worldgen/source/places/dn/dnq/bank_of_america_stadium/models/generate-bank-of-america-stadium.mjs`. Add `--check` to verify exact regeneration. 61416 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnq/bank_of_america_stadium/models/generate-bank-of-america-stadium.mjs`. Add `--check` to verify exact regeneration. 74514 triangles; 6 materials; no embedded photographs.

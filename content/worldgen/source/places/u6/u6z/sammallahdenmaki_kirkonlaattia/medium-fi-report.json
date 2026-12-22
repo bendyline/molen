@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:3e4f33973c82db0e7dadeed3adfa3499c172d25dae098e8604499dd694e80ecc",
   "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:70bd9add6053008469a03803370a1d9ccbfefd78fd2ca50df093e346b8385839",
+      "hash": "sha256:dc7d0c1d9895e6a0882a5ae429e15d15e61028a38569ab44c805776177f76262",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -152,7 +159,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1227078d6b40892f93877f9f22b3dd433d9cf09c786443cdbc4760ada7acb4ef",
+      "hash": "sha256:97a5e8a7abcc39de710543f19a038bd5b7f881ea653191b681b889b1cbfaa70e",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -200,7 +207,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:362e63d7c2cb8c3fca768975cbdd8398bcbe7eb50fbd9ae0f631eab1f1042445",
+      "hash": "sha256:7bfbcb8cc6e1043f7d90bf8f8aa2ee346cd819411db407711f20d586e78d0416",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -248,7 +255,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c17a8de417563c631c0d88952302906133c3eaf40d68a1cb7877093664d1fde8",
+      "hash": "sha256:e13437645bde4498ecf91c49e2aeb46f84199a879c740fec0a68fd41dae2da7c",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -296,7 +303,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fb88070f59e9efefa9d953f2064c946eedf90c1bc58e7598b5f37b46ffddb2a9",
+      "hash": "sha256:958296a006ca97f61f9dcdc04d86b9deca6782d405304104bfb4c65c4b3fea7a",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -344,7 +351,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f9eda7253f56cff87467c709860713096e456bff82230fcaa1fad19ae8029517",
+      "hash": "sha256:220d7512483cc2fa7aac59e3de647c3ca938a524b45e45b20595f17b2b367c54",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -392,7 +399,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3dff1a5d86e6e4adc0271801c3eca3712d2c0edfd2dd21e69662daf4c775f693",
+      "hash": "sha256:7f55c56e5e9b36d25e4da764bb97f56a90cfbcb8105bf81e552fd4b451816301",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -440,7 +447,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9000215a3e33cdf339a495b512767382d7f6c6c5e1716aa4d1e4f70bffa65584",
+      "hash": "sha256:e881463c923cb57f23c049dc096003f7f730b1879adb86e2a035605bcf9a0eb8",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -488,7 +495,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6cd60c33f85436d6b97feccb2ac8240875757abe101bebac0c01a19ae0c3216a",
+      "hash": "sha256:7981985e183ce190d9c3cb1fd3d6fc32c8b435be0b965ac201baebad0bd079b3",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -536,7 +543,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:561bb58af1ecc98688d3686c6bc69e52f9264538b9e76ae2d19650a14a1589ee",
+      "hash": "sha256:8ea387e1501d66c8ae9a3c5fb25ccf9510ada55bbc7111a751e286f155857957",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -584,7 +591,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4a6acc59b16bba683d847f8cd5f98f269aabdda09f2d05afbc4cc375b5731470",
+      "hash": "sha256:c8623d3639e9a63c32f18eb623b836f626ab7cf8224bfe039b3efc4c6cf9e7ce",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -632,7 +639,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:abfc92452de21b86f590e7093e30d303c39902d50520afbe25eeadc4a90c5a21",
+      "hash": "sha256:2f89f656254279a45ad632542f82a651f9b2d97dde02634d0ba418c3e8978e05",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -680,7 +687,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:480d8d6405f4923bb63b668dcb9294e471c8a79478eef81b6b440b0fd62fd3a2",
+      "hash": "sha256:900248911f9747997f63da9cd259b7f6414f82284c6ee47434a9d0ee68895429",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -728,7 +735,7 @@
     },
     {
       "path": "medium-fi/lichen-covered-cairn-and-edge.png",
-      "hash": "sha256:6b0efc5fe76a2445960b480d08994fb37105702b4bd3ba6e1b2a502f8db6910b",
+      "hash": "sha256:0f8d2686c1d0a04ce0d4ffddfacac2e40273056a41ba44c83802a5f7427257a6",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -776,7 +783,7 @@
     },
     {
       "path": "medium-fi/low-shoulder-and-pale-granite.png",
-      "hash": "sha256:00128a4757e94c0c6a8e1af3fe12a787a15080fd4d4c7868853c7d3093a005ec",
+      "hash": "sha256:abc533f7baacc2e017ae874d4d9e09f4211d17adbf9203bb80edc471df67aab2",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -824,7 +831,7 @@
     },
     {
       "path": "medium-fi/irregular-four-edged-plan.png",
-      "hash": "sha256:731b668be13e059665dc3c933d2f8ba014d037155a913bd39a43b8f9f5a056da",
+      "hash": "sha256:767999916fa1e601be980ef9986824d590d8f79f326ee1fbcdfdce4b0522a1ee",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -872,7 +879,7 @@
     },
     {
       "path": "medium-fi/thin-interior-and-thicker-edge.png",
-      "hash": "sha256:8e5258a0a12bf8bc95311b27641c19d13aba74f8a1cc60175b987125fd09a61d",
+      "hash": "sha256:9646353662ab12cac2c7fe650c1678bfb1d29b0de140b5e931e80f181bdc44c0",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -920,7 +927,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d180f99819b154c53424aa52c63fe6943cde8010c1c5492547bf36a34c977aec",
+      "hash": "sha256:cef95ff7001a8ce82f6383ea20e2b6890ddfdfc0378e602ea152da91815b1cb3",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -968,7 +975,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f9eda7253f56cff87467c709860713096e456bff82230fcaa1fad19ae8029517",
+      "hash": "sha256:220d7512483cc2fa7aac59e3de647c3ca938a524b45e45b20595f17b2b367c54",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -1016,7 +1023,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9aa51872517ed2fd3e6f90eac6429a9c2be7aafa9139df5afa78e4443f1b123b",
+      "hash": "sha256:b4e8c7dd14fe2407cfa2b498d2db0ccf9603e26fbb66a972f018da6f0cdcc862",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",
@@ -1064,7 +1071,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:736b290e33c6b3f1bc95cc1ebe960e3d9d57feabbc8dd61fdabd260e3f3c683c",
+      "hash": "sha256:2ea7a668a87ae5e9e3cfe19d122801e2937d9d1028e3b014d1f026ae8f72d141",
       "state": {
         "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
         "runtimeHash": "sha256:ab7dab393b8c15ff73c2aa38bcc875092240676e3e6be570215e40ceacb8d0a8",

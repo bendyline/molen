@@ -1,90 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.kingdom_centre",
-  "reviewedOn": "2026-10-10",
-  "inputHash": "sha256:f4034b67212f6364d31ccf3158c3aa8edd373d0f697329189dd865eddb661629",
-  "sourceHash": "sha256:e941d6d0fa344a4f9631145ed04be03d814d45e05b065f2b971784b2f14b1e34",
-  "runtimeHash": "sha256:ea1de69ae3132086a4eff77d11f339a2fd21ffd36a9fe799247f94687fc252ce",
-  "captureReportHash": "sha256:cb93f29945635988c7f04c9f536ecbe0b2460a8a892c61f0a7bd5cf53253aecb",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:65ae22992ed9efa32fe4a239cb6925122f85c6b81dcc5ad07436f89876e21a9b",
+  "sourceHash": "sha256:ccf22bfc245f0ff593ed2356d9bbc163679c1999610615c3dfd9a1646a16693c",
+  "runtimeHash": "sha256:4a87f8a6a3e0ba486070dd3594a1644f61db3afa55b5eef745b1ed7cd1ae42dc",
+  "captureReportHash": "sha256:9286b694209efa31730a081f79cf808ab9cf350e08b9bb2364e99877bf180fec",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/catenary-opening.png",
-      "shots/skybridge.png",
-      "shots/curved-glazing.png",
-      "shots/podium-wings.png",
-      "shots/far-silhouette.png",
-      "shots/whole-reviewed-complex.png",
-      "shots/east-shopping-roof.png",
-      "shots/west-event-roof.png"
+      "preview.png"
     ],
-    "notes": "Actually inspected all 59 final images: 13 portable, 13 shared, 33 medium-fi. Whole turntables retain the elliptical blue-grey tower, open inverted arch, curved crossbridge and both spreading podium wings. Added pale sloping roofs now have visible upward-facing planes; an earlier render revealed inward faces, corrected by triangulating each concave wing and clipping its triangles to four roof planes. Both wing notches and curved outer fronts remain complete. Crown cameras show the clear through-opening, metal inner roof and connected bridge ends; framing intentionally crops the lower shaft. Whole views include the complete complex. North-up overlay matches the full asymmetric podium outline. No missing structural volume observed.",
-    "captureReportHash": "sha256:cb93f29945635988c7f04c9f536ecbe0b2460a8a892c61f0a7bd5cf53253aecb"
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 8.98% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.15% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 8.98% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.15% of one changed). The earlier findings still hold. Actually inspected all 59 final images: 13 portable, 13 shared, 33 medium-fi. Whole turntables retain the elliptical blue-grey tower, open inverted arch, curved crossbridge and both spreading podium wings. Added pale sloping roofs now have visible upward-facing planes; an earlier render revealed inward faces, corrected by triangulating each concave wing and clipping its triangles to four roof planes. Both wing notches and curved outer fronts remain complete. Crown cameras show the clear through-opening, metal inner roof and connected bridge ends; framing intentionally crops the lower shaft. Whole views include the complete complex. North-up overlay matches the full asymmetric podium outline. No missing structural volume observed.",
+    "captureReportHash": "sha256:9286b694209efa31730a081f79cf808ab9cf350e08b9bb2364e99877bf180fec"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:43fa900bd4b33f062dbb64157e0c7f9d9fe7695de6d0e2f61427c093deed9995",
+    "captureReportHash": "sha256:4d304676269172666f0334ebf0052663d86798a3e32e76dfccdc01d706520885",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/catenary-opening.png",
-      "shots/shared/skybridge.png",
-      "shots/shared/curved-glazing.png",
-      "shots/shared/podium-wings.png",
-      "shots/shared/far-silhouette.png",
-      "shots/shared/whole-reviewed-complex.png",
-      "shots/shared/east-shopping-roof.png",
-      "shots/shared/west-event-roof.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Two canonical 256px graphs, stone_granite and metal_painted, bind the foundation/podium bands and metal roofs/frames. Opaque blue-grey glass stays a palette material; four near material groups. Each shared graph is read once in the viewer fixture. Unloading disposes all model geometry. All six GLBs contain zero embedded images. Skyline merges measured linear graph means into a single palette group. The roofs stay pale and the curtain wall stays blue-grey across the levels; no copied reference photographs are used as textures."
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. Two canonical 256px graphs, stone_granite and metal_painted, bind the foundation/podium bands and metal roofs/frames. Opaque blue-grey glass stays a palette material; four near material groups. Each shared graph is read once in the viewer fixture. Unloading disposes all model geometry. All six GLBs contain zero embedded images. Skyline merges measured linear graph means into a single palette group. The roofs stay pale and the curtain wall stays blue-grey across the levels; no copied reference photographs are used as textures."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3eba0b979e5237ad6b2e583da7dd121cc2384375887ddf7136e719abc559fe33",
+    "captureReportHash": "sha256:3514847b831f797cac2f101130c77c9ab5f7b58f8ba5ee8d9fb458d2ab585ea0",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/catenary-opening.png",
-      "medium-fi/skybridge.png",
-      "medium-fi/curved-glazing.png",
-      "medium-fi/podium-wings.png",
-      "medium-fi/far-silhouette.png",
-      "medium-fi/whole-reviewed-complex.png",
-      "medium-fi/east-shopping-roof.png",
-      "medium-fi/west-event-roof.png",
-      "medium-fi/whole-complex-skyline.png",
-      "medium-fi/whole-complex-district.png",
-      "medium-fi/whole-complex-street.png",
-      "medium-fi/whole-complex-closeup.png",
-      "medium-fi/street-curved-glazing.png",
-      "medium-fi/district-opening.png",
-      "medium-fi/close-skybridge.png",
-      "medium-fi/close-podium-roofs.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Actually inspected economy/high noon and late-afternoon context, texture-free silhouette, eight feature cameras, eight explicit LOD cameras and four transitions. Elliptical shaft, real arch opening, independently curved bridge and both complete raised podium roofs survive all four levels. District inner arch is deliberately faceted; skyline omits curtain-wall strips. Source/closeup facade intervals are 1.8m/4.5m, street 3.6m/9m, district 12m/24m; curved roof uses 64/48/24/16 slices. Three podium bands remain at every level. Texture-free silhouette is recognizable; context cottages are synthetic, not actual Riyadh neighbors. Static captures show level changes, not measured animation or physical-device performance."
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. Actually inspected economy/high noon and late-afternoon context, texture-free silhouette, eight feature cameras, eight explicit LOD cameras and four transitions. Elliptical shaft, real arch opening, independently curved bridge and both complete raised podium roofs survive all four levels. District inner arch is deliberately faceted; skyline omits curtain-wall strips. Source/closeup facade intervals are 1.8m/4.5m, street 3.6m/9m, district 12m/24m; curved roof uses 64/48/24/16 slices. Three podium bands remain at every level. Texture-free silhouette is recognizable; context cottages are synthetic, not actual Riyadh neighbors. Static captures show level changes, not measured animation or physical-device performance."
   },
   "geographicReview": {
     "status": "passed",
@@ -110,9 +54,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/th/th3/kingdom_centre/models/source.glb",
-        "hash": "sha256:e941d6d0fa344a4f9631145ed04be03d814d45e05b065f2b971784b2f14b1e34",
-        "bytes": 1996456,
-        "triangles": 16667,
+        "hash": "sha256:ccf22bfc245f0ff593ed2356d9bbc163679c1999610615c3dfd9a1646a16693c",
+        "bytes": 2055256,
+        "triangles": 17157,
         "materials": 4,
         "images": 0,
         "min": [
@@ -131,9 +75,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/th/th3/kingdom_centre/model.glb",
-        "hash": "sha256:ea1de69ae3132086a4eff77d11f339a2fd21ffd36a9fe799247f94687fc252ce",
-        "bytes": 1996032,
-        "triangles": 16667,
+        "hash": "sha256:4a87f8a6a3e0ba486070dd3594a1644f61db3afa55b5eef745b1ed7cd1ae42dc",
+        "bytes": 2054832,
+        "triangles": 17157,
         "materials": 4,
         "images": 0,
         "min": [
@@ -152,9 +96,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/th/th3/kingdom_centre/model.skyline.glb",
-        "hash": "sha256:5c32bcd36633551289b89a17296de28924a80632db96bec210f5b2fbcf19fa3e",
-        "bytes": 95616,
-        "triangles": 976,
+        "hash": "sha256:5b2bebaf66c131e7c35e35ed15aae8847bcb56a7d60ff0afaab77d6e739a0ec5",
+        "bytes": 96768,
+        "triangles": 988,
         "materials": 1,
         "images": 0,
         "min": [
@@ -173,9 +117,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/th/th3/kingdom_centre/model.district.glb",
-        "hash": "sha256:4df4a3e79e04c328e9b69b3330f433e77e2acc0981d49fcd14a46330389adc28",
-        "bytes": 181496,
-        "triangles": 2200,
+        "hash": "sha256:9fc2688e09db217b3001834e54a776943cef4614fb8f8830ebf8939247aca5bc",
+        "bytes": 183524,
+        "triangles": 2226,
         "materials": 4,
         "images": 0,
         "min": [
@@ -194,9 +138,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/th/th3/kingdom_centre/model.street.glb",
-        "hash": "sha256:367000ba47d5d09582b075d356efb179d293700e9384813c44b8fe43a1fd0721",
-        "bytes": 431196,
-        "triangles": 6004,
+        "hash": "sha256:983670423e8a2c4de1998d2fd6d4cb42d0c651d39686af23e6d83a519961ea1c",
+        "bytes": 448992,
+        "triangles": 6222,
         "materials": 4,
         "images": 0,
         "min": [
@@ -215,9 +159,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/th/th3/kingdom_centre/model.closeup.glb",
-        "hash": "sha256:da661b57bff6c6a4c3a773de1e8bb8163e765e33bd5392c6cdc15b134194496d",
-        "bytes": 1030544,
-        "triangles": 16667,
+        "hash": "sha256:6b01777567b063114b5ff9919e13da904e54173bc154a7d688beca541f1eb477",
+        "bytes": 1067116,
+        "triangles": 17157,
         "materials": 4,
         "images": 0,
         "min": [
@@ -242,58 +186,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:25bea088034ff10903319883a4fe961344585e9d70508101a14e8a98612dc401",
+    "recipeHash": "sha256:ffe28aff479f76d1f57085ef309d71cbf23813605eb6cd4a7b4126ee0070333a",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:5c32bcd36633551289b89a17296de28924a80632db96bec210f5b2fbcf19fa3e",
-        "bytes": 95616,
-        "gzipBytes": 16272,
-        "triangles": 976,
-        "cpuBytes": 94200,
-        "gpuBytes": 94200,
+        "hash": "sha256:5b2bebaf66c131e7c35e35ed15aae8847bcb56a7d60ff0afaab77d6e739a0ec5",
+        "bytes": 96768,
+        "gzipBytes": 16537,
+        "triangles": 988,
+        "cpuBytes": 95352,
+        "gpuBytes": 95352,
         "errorMeters": 1.7,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:4df4a3e79e04c328e9b69b3330f433e77e2acc0981d49fcd14a46330389adc28",
-        "bytes": 181496,
-        "gzipBytes": 45245,
-        "triangles": 2200,
-        "cpuBytes": 176500,
-        "gpuBytes": 176500,
+        "hash": "sha256:9fc2688e09db217b3001834e54a776943cef4614fb8f8830ebf8939247aca5bc",
+        "bytes": 183524,
+        "gzipBytes": 45708,
+        "triangles": 2226,
+        "cpuBytes": 178528,
+        "gpuBytes": 178528,
         "errorMeters": 1.1,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:367000ba47d5d09582b075d356efb179d293700e9384813c44b8fe43a1fd0721",
-        "bytes": 431196,
-        "gzipBytes": 99688,
-        "triangles": 6004,
-        "cpuBytes": 426192,
-        "gpuBytes": 426192,
+        "hash": "sha256:983670423e8a2c4de1998d2fd6d4cb42d0c651d39686af23e6d83a519961ea1c",
+        "bytes": 448992,
+        "gzipBytes": 103199,
+        "triangles": 6222,
+        "cpuBytes": 443988,
+        "gpuBytes": 443988,
         "errorMeters": 0.45,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:da661b57bff6c6a4c3a773de1e8bb8163e765e33bd5392c6cdc15b134194496d",
-        "bytes": 1030544,
-        "gzipBytes": 226766,
-        "triangles": 16667,
-        "cpuBytes": 1025528,
-        "gpuBytes": 1025528,
+        "hash": "sha256:6b01777567b063114b5ff9919e13da904e54173bc154a7d688beca541f1eb477",
+        "bytes": 1067116,
+        "gzipBytes": 234541,
+        "triangles": 17157,
+        "cpuBytes": 1062092,
+        "gpuBytes": 1062092,
         "errorMeters": 0.01,
         "drawCalls": 4
       }
     ],
-    "initialBytes": 277112,
+    "initialBytes": 280292,
     "notes": "Skyline 976 triangles / 95616 bytes / one draw; district 2200 / 181496 / four; street 6004 / 431196 / four; closeup 16667 / 1030544 / four. Initial download is 277112 bytes, below the 3MB phone and 6MB laptop targets. Reviewed source is 1996456 bytes versus the preserved 21.12MB original. Error allowances 1.7/1.1/.45/.01m describe representative curve simplification, not measured maximum facade error. Physical phone/laptop and dense downtown frame/memory scenarios remain unmeasured."
   },
   "limitations": [

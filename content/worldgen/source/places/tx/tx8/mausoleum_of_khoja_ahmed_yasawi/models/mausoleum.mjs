@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick_flemish', roughness: 0.96 },
@@ -204,8 +205,9 @@ function portal(out, p, nearX, detail, front) {
         out,
         'brick',
         [
-          [nearX(outer), wingHeight, outer],
-          [outerBack, wingHeight, outer],
+          // From the roof up: the middle block reaches further back than the wings beside it.
+          [nearX(outer), eaves, outer],
+          [outerBack, eaves, outer],
           [outerBack, crest(outer), outer],
           [nearX(outer), crest(outer), outer],
         ],
@@ -538,8 +540,8 @@ function mausoleum(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => mausoleum(out, 0);
-export const buildDistrict = (out) => mausoleum(out, 1);
-export const buildStreet = (out) => mausoleum(out, 2);
-export const buildCloseup = (out) => mausoleum(out, 3);
+export const buildSkyline = outwardFaces((out) => mausoleum(out, 0));
+export const buildDistrict = outwardFaces((out) => mausoleum(out, 1));
+export const buildStreet = outwardFaces((out) => mausoleum(out, 2));
+export const buildCloseup = outwardFaces((out) => mausoleum(out, 3));
 export const buildMaster = buildCloseup;

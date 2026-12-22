@@ -1,917 +1,1258 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.ponte_coperto_main",
-  "inputHash": "sha256:bfb97ba65d946846cd13dd6409ed9142798587d8e77bdbb6f30d1e7228393806",
-  "sourceHash": "sha256:2475cfa2ac27eabb581a7c5327cdc0f28c2526679ffa0c016741fd1e94f102f3",
-  "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.ponte_coperto_main",
     "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2"
   },
+  "sourceHash": "sha256:2475cfa2ac27eabb581a7c5327cdc0f28c2526679ffa0c016741fd1e94f102f3",
+  "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-      "bytes": 71852,
-      "gzipBytes": 14428,
-      "triangles": 950,
-      "cpuBytes": 66864,
-      "gpuBytes": 66864,
+      "hash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+      "bytes": 75508,
+      "gzipBytes": 15358,
+      "triangles": 999,
+      "cpuBytes": 70508,
+      "gpuBytes": 70508,
       "errorMeters": 1,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-      "bytes": 208312,
-      "gzipBytes": 40260,
-      "triangles": 2936,
-      "cpuBytes": 202080,
-      "gpuBytes": 202080,
+      "hash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+      "bytes": 220204,
+      "gzipBytes": 42591,
+      "triangles": 3118,
+      "cpuBytes": 213972,
+      "gpuBytes": 213972,
       "errorMeters": 0.35,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-      "bytes": 773752,
-      "gzipBytes": 159466,
-      "triangles": 10412,
-      "cpuBytes": 767496,
-      "gpuBytes": 767496,
+      "hash": "sha256:e02ece36aafd4a4517e9bfbba73d220c1780687f33ef3025b53cff5f17307d2c",
+      "bytes": 786112,
+      "gzipBytes": 162828,
+      "triangles": 10600,
+      "cpuBytes": 779856,
+      "gpuBytes": 779856,
       "errorMeters": 0.12,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c365fcd72e460c3a19017ba24afc108970fd454be58775e826ced66e64becd32",
-      "bytes": 954764,
-      "gzipBytes": 196289,
-      "triangles": 12932,
-      "cpuBytes": 948504,
-      "gpuBytes": 948504,
+      "hash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+      "bytes": 968996,
+      "gzipBytes": 200297,
+      "triangles": 13144,
+      "cpuBytes": 962736,
+      "gpuBytes": 962736,
       "errorMeters": 0.04,
       "drawCalls": 5
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
-  },
-  "fixtureHash": "sha256:5bbe13df90409a7002abe151562f7792e506a2ad436e0fcee36971783452a119",
   "terrainFixture": {
-    "parent": "../ponte_coperto/terrain-grid.json",
-    "hash": "sha256:13c07114cc3be8c3eb1ce9cd23de7fd31b4e2060a8e14705c56dfdd0bef80440"
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:388cf2421eaa99f03d9d80eacee02cc05f00180af907a504c472a9dabb716837"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:a00f630cd78654790574b2344aa4f89781084ccb755335dfd1cf58f773d4c897"
+    }
   },
+  "focus": {
+    "center": [
+      0,
+      12,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c05c5d7b07d4fc1d8c0fb16a9cbc7fe811932d2e4d1fd14f34afbc592c5e3f1a",
-      "camera": {
-        "name": "main-transition-skyline",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "fov": 55
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-        "level": "skyline",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 4
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 209996,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 4,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:596f9b607a9bd228879d30ab7e38faf7126977f2d135d3a98ee0686eddfd66aa",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "mediumName": "skyline-noon-economy",
-        "group": "main",
-        "position": [
-          240,
-          150,
-          440
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 4
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 209996,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 4,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:156ecbea9b75e7d7d055a11a09a2290a5c4e38af507af08e6f2ef2614ed712ce",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "mediumName": "skyline-noon-high",
-        "group": "main",
-        "position": [
-          240,
-          150,
-          440
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 4
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 209996,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 4,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:eca57caf15d3fb13e12ff1cd1fc27947b575ef6b2d2f5d00477ee87589e76198",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "mediumName": "skyline-late-economy",
-        "group": "main",
-        "position": [
-          240,
-          150,
-          440
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 4
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 209996,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 4,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b6eebffbcbc6872b4e244332b2e8dcff8d7fc6bf0a74b5f2a81e2887533324d8",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "mediumName": "skyline-late-high",
-        "group": "main",
-        "position": [
-          240,
-          150,
-          440
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:34b919681456878e618246bfec6590280c23e6ab0ec6cbd3f2216221d13e8610",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 4
-      },
-      "view": {
-        "draws": 22,
-        "triangles": 209996,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 4,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:2e66e8a6854cb142ac2d8a5f02b2a906bf81af3cd99d024e566005639924f392",
-      "camera": {
-        "name": "main-transition-district",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "mediumName": "transition-district",
-        "shadows": true,
-        "fov": 55
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-        "level": "district",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 212372,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9e9bf78dee84d967cfe67a6cd54400f9281cddc170932e169d2cea05896d9cd3",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "mediumName": "block-noon-economy",
-        "group": "main",
-        "position": [
-          145,
-          75,
-          230
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 212372,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:61412faa96bbeabb86c6a5f8fb646b962ac74cf463e6007de73c5ffa923153af",
-      "camera": {
-        "name": "main-block-noon-high",
-        "mediumName": "block-noon-high",
-        "group": "main",
-        "position": [
-          145,
-          75,
-          230
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 212372,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6c0cc31e20e1827d60e4b72803e69f9acca3cb92da2ed866e49f2e69d3d44326",
-      "camera": {
-        "name": "main-block-late-economy",
-        "mediumName": "block-late-economy",
-        "group": "main",
-        "position": [
-          145,
-          75,
-          230
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 212372,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:729e473e005b60a917a5380d86e4a05876b26459582631060cb59d6455c11183",
-      "camera": {
-        "name": "main-block-late-high",
-        "mediumName": "block-late-high",
-        "group": "main",
-        "position": [
-          145,
-          75,
-          230
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:0f260bbd25fad6b9a6b37f42801b08c0268eaa69a140298be21722def5f93842",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 212372,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:152896b0a407405a0b1ed3d9703ce02fe8a3ee2cc19ebbf43e45269777d695b0",
-      "camera": {
-        "name": "main-transition-street",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "mediumName": "transition-street",
-        "shadows": true,
-        "fov": 55
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.ponte_coperto_main",
-        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-        "level": "street",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 220316,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9b778500c87254b018c2ef61212f45dce1cac9130325362516a2bf79e5ef142f",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "mediumName": "street-noon-economy",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:5b86dfc45dd49ccd9abc7f7827a314ac6a9c71950d49d46864f1e78e5b56c6ae",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-        "level": "street",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 220316,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:152896b0a407405a0b1ed3d9703ce02fe8a3ee2cc19ebbf43e45269777d695b0",
-      "camera": {
-        "name": "main-street-noon-high",
-        "mediumName": "street-noon-high",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "lightDirection": [
-          -0.6,
-          1,
-          0.6
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
+      "hash": "sha256:314e436941edc2d94daabcc4dc73b915074ee454dad56b04ceea9a7e902263f7",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-        "level": "street",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 220316,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c3a252eb551a4609702ada286a5911cb59cf279a411af4dbe3b9cb08f6b50a06",
-      "camera": {
-        "name": "main-street-late-economy",
-        "mediumName": "street-late-economy",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": false,
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:6a42d61835a11b40455871ed87157fe6c2285c6640535d2163b347acf19c3571",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-        "level": "street",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 220316,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7ceaa51fd5dcd37f3329d353eee71a232812606b9943801949a44db6793e8666",
-      "camera": {
-        "name": "main-street-late-high",
-        "mediumName": "street-late-high",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "fov": 55,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "lightDirection": [
-          -1,
-          0.28,
-          0.25
-        ],
-        "shadows": true,
-        "resolutionScale": 1
-      },
+      "hash": "sha256:15e1193d07c34c981dca6403f752b883667517fc631b66cd87280a2575c87e7c",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:21b710586037c6ec4dfb512ca8a45936a5ff6ffdebf95d2f246f9f6c85b2c1c4",
-        "level": "street",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 220316,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          38,
+          83
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:03146f28b70a87a527f62a2d6ba5d75d6e15e24d99318d55e6efee959f3800b1",
-      "camera": {
-        "name": "main-transition-closeup",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "fov": 55
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:9e1dab75488f07d4dfdfaab3474dbc8cb1c5a26f2d94432ecd0cf5e4592277e4",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:c365fcd72e460c3a19017ba24afc108970fd454be58775e826ced66e64becd32",
-        "level": "closeup",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 222836,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "lodHash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 42128,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:92484fa94bb91c4815028aedff1b2a8a25b4be527576109fc2c19159bd423118",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 42128,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:36ff3a40fe1c072d3002f9598ee5ae9ebbbd2cbaff2369d7f26077858feac1dd",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 42128,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:40ce461ca6a02ca98e57244b1c5421e6bba79b0adc88023c5902e1bfaab41aec",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 42128,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:554767985394e910be59d5c0ec9e5891063c794bc03364386210d8f12f9ecbcb",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 40009,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:86eb9bd46342f60942ab0771917d670eadc0a5157f356c4786b2acdb9827703e",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40009,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:bbb445e6a729407702acc6eba87ac93e574513c8e308876ce06a4ad49c0f239c",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 40009,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:af9699a8eb0c60c37826a87728f9601b530752d4f39bdcbf534a3e0e86a1b6c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40009,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:3ce1fd4aa216a8c5254532b6d6545303b60378a5f8e9770b102cd4f1d85194c2",
-      "camera": {
-        "name": "main-silhouette",
-        "group": "main",
-        "position": [
-          15,
-          23,
-          70
-        ],
-        "lookAt": [
-          0,
-          15,
-          0
-        ],
-        "mediumName": "silhouette",
-        "shadows": false,
-        "fov": 55,
-        "silhouette": true
-      },
+      "hash": "sha256:564cf7d449ec35516da11240354e6cae0094af779d313a472ff958c6c73b2b47",
       "state": {
         "assetId": "molen.worldgen.structure.ponte_coperto_main",
         "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
-        "lodHash": "sha256:c365fcd72e460c3a19017ba24afc108970fd454be58775e826ced66e64becd32",
-        "level": "closeup",
-        "scope": "Native assembly group main",
-        "placementId": "ponte.coperto.main",
-        "visibleMemberDraws": 5
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 222836,
-        "visibleMemberDraws": {
-          "ponte.coperto.main": 5,
-          "ponte.coperto.west.stairs": 3
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 6,
+        "triangles": 33769,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          194,
+          112,
+          336
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/river-arches-and-chapel.png",
+      "hash": "sha256:c766d230c3dfb3862b248b412987d1e1bae098b76d0c03fb239b2d65203fafcd",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          -15,
+          22,
+          -90
+        ],
+        "lookAt": [
+          0,
+          14,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/covered-road-and-trusses.png",
+      "hash": "sha256:d2fbbbae91acbcb51334a86bafbc337543de3670c14e4da0ced35f25ad1f2d70",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          -65,
+          11.74185639229422,
+          0
+        ],
+        "lookAt": [
+          -25,
+          16.473684210526315,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-three-opening-portal.png",
+      "hash": "sha256:2121010aa574113d56d33080007a8925e3b34ee2e618a2278365f5fc6eed5809",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          106,
+          19.90543648719289,
+          8
+        ],
+        "lookAt": [
+          92,
+          21.005436487192892,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/chapel-and-supported-pier.png",
+      "hash": "sha256:a16a6fc74a873c2f717e061aec98b30ceea0b87c7d894520b8c3bdd819b5f847",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          20,
+          28,
+          -35
+        ],
+        "lookAt": [
+          -1.35,
+          21,
+          -8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-stair-opening.png",
+      "hash": "sha256:5a2e741f60ae6ac021718d6a09632677ba43a893e09fc643c8a837e708af585f",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          -86,
+          13,
+          -19
+        ],
+        "lookAt": [
+          -86,
+          8,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:cc017f11aa21ada66082f1fef69755b3813ecd4312f25a93ffc1edeb1f93ecda",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:b0f93aace7c2416dd8bbb945c36dbefdcc9fb60ec9ce2dd84c81c52090e8e6d2",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 40009,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:92484fa94bb91c4815028aedff1b2a8a25b4be527576109fc2c19159bd423118",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:2ab3dce42d9afeb96af3e4114688d5915aa85526d5e60c84689ff45a97a8e061",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 42128,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:43cf823f4a339dd4e5af0e96fd81101872fd6f68ad839ed85642c7d6e72d451c",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:e02ece36aafd4a4517e9bfbba73d220c1780687f33ef3025b53cff5f17307d2c",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 49610,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:147e2a81cbe23f6834abc9f84e2c9a6c267fb2e62043c34957e02c1b62a4457b",
+      "state": {
+        "assetId": "molen.worldgen.structure.ponte_coperto_main",
+        "runtimeHash": "sha256:9a7b5a0c40de3c61aae3d4db998ffba73e5edea1e77c1933f05790968224eba2",
+        "lodHash": "sha256:0720ffa98942e8fdda5a8de30c7f6809c7ee238b7de01d528302013c6dc17b19",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 52154,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u0/u0n/ponte_coperto_main/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          74,
+          168
+        ],
+        "lookAt": [
+          0,
+          23,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          12,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "Current component rendered from its exposed side in the actual native assembly. Three distances, two lighting directions, shadowless reduced-resolution Economy and High, four fixed-camera LOD transitions and flat untextured silhouette. Source materials, terrain and independent map context retained."
+  "errors": []
 }

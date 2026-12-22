@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.fort_christian",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.fort_christian",
-    "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34"
+    "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6"
   },
-  "sourceHash": "sha256:2173c0372228860dbd8939b4cff3c0cec9f79440af94062ddfa8244ba5af6656",
-  "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:5f716c0c214427c9f1e8d9b16d0cf14c78579f6a9cd32acbed39d4b5135ae83a",
+  "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
-      "bytes": 73844,
-      "gzipBytes": 22538,
-      "triangles": 909,
-      "cpuBytes": 68852,
-      "gpuBytes": 68852,
+      "hash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
+      "bytes": 80720,
+      "gzipBytes": 24441,
+      "triangles": 999,
+      "cpuBytes": 75728,
+      "gpuBytes": 75728,
       "errorMeters": 0.32,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
-      "bytes": 92504,
-      "gzipBytes": 29099,
-      "triangles": 1151,
-      "cpuBytes": 87512,
-      "gpuBytes": 87512,
+      "hash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
+      "bytes": 102752,
+      "gzipBytes": 31610,
+      "triangles": 1287,
+      "cpuBytes": 97760,
+      "gpuBytes": 97760,
       "errorMeters": 0.16,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:536a0a90648858f214887b87f08b8794d16e784a5c0eb1bd41ff99dd67d828a5",
-      "bytes": 129272,
-      "gzipBytes": 38925,
-      "triangles": 1661,
-      "cpuBytes": 124268,
-      "gpuBytes": 124268,
+      "hash": "sha256:5beb3eaf2d4a85366dea31bcffdf5a4627c51e27a434b06de2f68335f681812b",
+      "bytes": 139988,
+      "gzipBytes": 41740,
+      "triangles": 1803,
+      "cpuBytes": 134984,
+      "gpuBytes": 134984,
       "errorMeters": 0.065,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
-      "bytes": 164376,
-      "gzipBytes": 50862,
-      "triangles": 2111,
-      "cpuBytes": 159368,
-      "gpuBytes": 159368,
+      "hash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
+      "bytes": 175096,
+      "gzipBytes": 53577,
+      "triangles": 2253,
+      "cpuBytes": 170084,
+      "gpuBytes": 170084,
       "errorMeters": 0.023,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c60e784f7dec31c36d409249c48c5ffaba55ff1d44f30e186b176815e6be5df5",
+      "hash": "sha256:0c5c79c923d07db6222f524e2924852b0559811fc28fbe4913849cd5fdfe552a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -132,23 +139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ff35deb776612f094f262d469269809e02de72ff0138233cfaf9f28c5f28981d",
+      "hash": "sha256:952468df46469eecbabfccb7d2b46f33ae06aba1e0ae1a4643754446c04dd0d1",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -173,23 +188,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:49da5e6128959c24f83c0d9227b45692da0f48d47f5aa0e5a50ea8e6d8a2b735",
+      "hash": "sha256:8c124d383a8d02fcadc36f1be428069ad75733121cded3005326630c42700663",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -214,23 +237,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d6cf3303d7450afcf17d1c56bf27984d556dbdc789d8171938eae3e2d30bd272",
+      "hash": "sha256:897a7cbdeb729bb29d06763ae73ff2dc1b05fc7fecf957c391814a1806e262ac",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -255,23 +286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ed7871bf60367007180addfbd307cc2053091ba6804ef6b726b4b9b928c1ca20",
+      "hash": "sha256:e1f4b32150bc28036337623b0be2e8e3b3c275b985ee3eb314698190b63410e5",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -296,23 +335,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:77a3f6ff23d96161b6804b1c8e41168c99dfdc9aa305c524bdc4f0cdf2a908df",
+      "hash": "sha256:52f48f6043992c954ee51e48df50d9bfdbaa9001fc4850543b67868c506c882d",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -337,23 +384,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ac19010fc7d8ebcb1c7dcf0003c5265c4f1de50646ec65e14d41f7ac06804a58",
+      "hash": "sha256:57eb7f693524a7d0fa70f19added6e273b9e04923518262a33cfeb89f2148037",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -378,23 +433,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dc0004ecbfdbb7fe77965b513908d5fac55bc364842745dc22cd5722681509a6",
+      "hash": "sha256:2622f22499954ab6c29656efd91ee577c50fffc86d4657e71feb06da4edfa9e8",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -419,23 +482,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a217637d8c3f25fc536961e4bef45aacfc3679447a27e9028d2463bcfa352250",
+      "hash": "sha256:07e391bab97948e1c45e5945f2f2d15b5244b0ba63e29855ad6ba031012411d7",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -460,23 +531,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bcbe91951968bb2bc1015540656065e6338bb894cbdffe41f271deb229fde777",
+      "hash": "sha256:652a5786c26875274707959339056c009f6e33fd54fc8b8f93e59ce015e834a3",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -501,23 +580,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c41a8fc4345f0893dc4bdd857ae35357cda5188759484240de05e7562041da22",
+      "hash": "sha256:857662dc0cd964cdd8ddab28e87bfefc9e2074eec6ba79ea2c4fde094ad9ac74",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -542,23 +629,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3e19cc5212d03e7a88dfcd975b6b44296f72c8793631fb70f1ef63c19a091f2e",
+      "hash": "sha256:781b20ec68521295b8125e402afee7117432835fb184f1f735c80be2162c1d23",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -583,23 +678,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9f5bcb8af07faf52be46f49c6ce1369a49be640c49c9b7261710cf3e7597a365",
+      "hash": "sha256:c0c668d13a887c8ef5cdf4cb2604ed11150515be849c3b44715152753a0fb961",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33679,
+        "triangles": 33769,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -624,23 +727,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/weathered-bastions-and-harbor-wall.png",
-      "hash": "sha256:1ad9d5c4017fe75186af37b019d7a3b7eaf9b2a6a6ef2b3ec01a6e5b6e068229",
+      "hash": "sha256:a91c509ca19ad5acfef5c8b2a0e5ea7cd427d33b360a54bec692940787fbbe20",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -665,23 +776,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gothic-clock-tower-and-gate.png",
-      "hash": "sha256:c44ce6097cc21dbd779d8a0a374f9dd500b2d69f1667fd665af2eb31f10e92bc",
+      "hash": "sha256:00b3d3182a622369ae1911c473c59660817cd293fcc22be4bc3cf221cb333607",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -706,23 +825,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-and-bastion-decks.png",
-      "hash": "sha256:9615ad5e6bfedf8fa404c106c9f9be1077d16bc43fe67f7c86b9e16d06bd877f",
+      "hash": "sha256:e571eb3bef0301de75ceefe04af986dde8eec2468461d57f4f5acfe90d28ea88",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -747,23 +874,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-charlotte-amalie-fort-skyline.png",
-      "hash": "sha256:5ffba93b3273953b9a4180832cea988f4a5cb08b514265433745d264345a71a7",
+      "hash": "sha256:48d9ad0a65197695f0cd9437631b95481f38e6109996731b40a633cae82dab4a",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -788,23 +923,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-charlotte-amalie-fort-district.png",
-      "hash": "sha256:af4d5cbcf53ca989500b36c434e839bb060ebe98c1f422e7ee169bdb68d44c72",
+      "hash": "sha256:2152fb4bad88ea8ce5de7d1a0f1f1cc4ea4329335399447915d9069c41b7818d",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -829,23 +972,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-charlotte-amalie-fort-street.png",
-      "hash": "sha256:aaffd8f8b251c3538131ecb76fdb44699d6c4f497cf66979c0fe7c5d5fa7b7b1",
+      "hash": "sha256:9bec31e42f2ea7fffb9ca0ab3925c3c6d7fa1f3613426365ee0ac21b4846df57",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:536a0a90648858f214887b87f08b8794d16e784a5c0eb1bd41ff99dd67d828a5",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:5beb3eaf2d4a85366dea31bcffdf5a4627c51e27a434b06de2f68335f681812b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40671,
+        "triangles": 40813,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -870,23 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-charlotte-amalie-fort-closeup.png",
-      "hash": "sha256:d17c5d4879822b4b6cc1a30eed88e2b6379b438fdc0a1f8bfa10e68146635802",
+      "hash": "sha256:ff35eaf1db065cc4b2c47df1a5c38f6941023ca8f2bb7b26996fa7de5cf659a1",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -911,23 +1070,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8a621a5af41169c284f07686404f52330d9fcc6696a3ec364b58a37301acf063",
+      "hash": "sha256:258a50fae1e90d2241f54078869a842da36c7f2c8bf16d1e87b25aa704f644c7",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:78ba358acc3f711b9bc1a94a05fefc60755776702df91c410f9eb495adfc77b7",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:926dee4f7e42c1408f71ef6e8866abd6062a940f39b73cb6702b53df60a9decb",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39919,
+        "triangles": 40009,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -952,23 +1119,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:77a3f6ff23d96161b6804b1c8e41168c99dfdc9aa305c524bdc4f0cdf2a908df",
+      "hash": "sha256:52f48f6043992c954ee51e48df50d9bfdbaa9001fc4850543b67868c506c882d",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:6c97a1c26d9b3032b8e8b36325c66c536f1e908e4876f1dca92c9a341517ff18",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:daeb3efd003b4cb570de5ed352dca45ad93681dc9ef7ea5d5641ee4e29d8ab3c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40161,
+        "triangles": 40297,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -993,23 +1168,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0eab278265397b9fab933bd7e401f17f5f322274252a154f2f9c7ab6549cddc7",
+      "hash": "sha256:484cc47ff61464a7cfcb7d5e689efcf58506bf6f1169e14f53b98d64d8a81fdb",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:536a0a90648858f214887b87f08b8794d16e784a5c0eb1bd41ff99dd67d828a5",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:5beb3eaf2d4a85366dea31bcffdf5a4627c51e27a434b06de2f68335f681812b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40671,
+        "triangles": 40813,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -1034,23 +1217,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6532a5769d063cb4f18deb0c9f4cb3f4442b2612b80c2c2aee5c1ad8cc06e06e",
+      "hash": "sha256:042f0b9df2579784ddbb6f8a5beee397ee0ac2b650c885db07a997ee224fdcf9",
       "state": {
         "assetId": "molen.worldgen.structure.fort_christian",
-        "runtimeHash": "sha256:303dc2b0bc9625a551206be5e42c7e0aa7ce90474a67d5043f5b25abf0e9cd34",
-        "lodHash": "sha256:cf47ba109801a77cb61b8fdf1fcd13d0b1a8c47c1a2ab2dac9c7440631c8594a",
+        "runtimeHash": "sha256:06dcd5175c0115f55ed3a7dea66b3ce143a2a7351518c261aec2d27eea0b4aa6",
+        "lodHash": "sha256:3b6137a18b1d2d343d7836acb75da682dc638894978610dffaa48fa0bde29e50",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41121,
+        "triangles": 41263,
         "groundY": -1,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/fort_christian/terrain-review.terrain.json",
@@ -1075,8 +1266,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.27,
+        "reviewCenter": [
+          0.1964,
+          6.51,
+          0.5813
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

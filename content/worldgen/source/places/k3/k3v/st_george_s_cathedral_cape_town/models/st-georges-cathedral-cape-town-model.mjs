@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -330,7 +331,23 @@ function nave(out, lod) {
     tint.stone,
   );
   pitched(out, at, -32.0, 3.95, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
-  pitched(out, at, 3.95, 28.6, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
+  // The chancel roof ends at its walls, on a gable that stands over the lower roof of the apse.
+  pitched(out, at, 3.95, 27.45, 0, 15.76, 19.96, 27.7, { trim: lod > 0 });
+  area(
+    out,
+    'stone',
+    (v, y, d) => at(27.2 + d, y, v),
+    [
+      [-7.8, 17.8],
+      [7.8, 17.8],
+      [7.8, 20.0],
+      [0, 27.66],
+      [-7.8, 20.0],
+    ],
+    0,
+    east,
+    tint.stone,
+  );
 }
 
 function northFront(out, lod) {
@@ -548,7 +565,7 @@ function crossAndChancel(out, lod) {
       reveal(out, wall, window, 0.24, tint.darkStone);
       area(out, 'glass', wall, window, -0.24, normal, tint.glass);
     }
-    panel(out, 'clay', [at(u, 18.5, v), at(b[0], 18.5, b[1]), at(27, 26.6, 1.2)], up, tint.clay);
+    panel(out, 'clay', [at(u, 18.5, v), at(b[0], 18.5, b[1]), at(27, 26.5, 1.2)], up, tint.clay);
   });
 }
 
@@ -558,10 +575,10 @@ function build(out, lod) {
   crossAndChancel(out, lod);
   northFront(out, lod);
 }
-export const cathedralSkyline = (out) => build(out, 0);
-export const cathedralDistrict = (out) => build(out, 1);
-export const cathedralStreet = (out) => build(out, 2);
-export const cathedralCloseup = (out) => build(out, 3);
+export const cathedralSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const cathedralDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const cathedralStreet = outward((out) => build(out, 2), { grade: -3 });
+export const cathedralCloseup = outward((out) => build(out, 3), { grade: -3 });
 const recipe = 'st-georges-cathedral-cape-town-model.mjs';
 const camera = at(-36, 34, 66);
 const lookAt = at(0, 11.2, 0);

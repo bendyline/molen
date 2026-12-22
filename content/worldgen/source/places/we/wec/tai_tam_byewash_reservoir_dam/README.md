@@ -14,4 +14,4 @@ The published full water level is 151.4 m HKPD. The visual crest is registered 1
 
 The subsidiary dam valve house and the upstream aqueduct are distinct geographic structures. The surrounding reservoir surface belongs to the scene.
 
-Build: `node content/worldgen/source/places/we/wec/tai_tam_byewash_reservoir_dam/models/generate-tai-tam-byewash-reservoir-dam.mjs`. Add `--check` to verify exact regeneration. 1546 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tai_tam_byewash_reservoir_dam/models/generate-tai-tam-byewash-reservoir-dam.mjs`. Add `--check` to verify exact regeneration. 1603 triangles; 5 materials; no embedded photographs.

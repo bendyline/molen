@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildSantaCruzMonastery } from './santacruz-monastery-model.mjs';
 
 const source = new URL(
@@ -80,10 +81,10 @@ function build(out, detail) {
   };
   buildSantaCruzMonastery(emit, detail, r, sampleSantaCruzTerrain);
 }
-export const buildSantaCruzSkyline = (o) => build(o, 0),
-  buildSantaCruzDistrict = (o) => build(o, 1),
-  buildSantaCruzStreet = (o) => build(o, 2),
-  buildSantaCruzCloseup = (o) => build(o, 3);
+export const buildSantaCruzSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+  buildSantaCruzDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildSantaCruzStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildSantaCruzCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const santacruzStudy = {
   id: 'monastery_of_santa_cruz',
   key: 'monastery_of_santa_cruz',
@@ -93,7 +94,7 @@ export const santacruzStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

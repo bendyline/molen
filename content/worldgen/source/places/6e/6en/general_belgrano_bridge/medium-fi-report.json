@@ -1,863 +1,1082 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-  "inputHash": "sha256:8e3fbd6e93dc3f8f7579a59d054d4bc4c88c4c78a886791bb076cbdc8d527f32",
-  "sourceHash": "sha256:a80ed65099441bc40d861997fab42d3d688f5076e15a8650356853e81e9224a1",
-  "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.general_belgrano_bridge",
     "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af"
   },
+  "sourceHash": "sha256:a80ed65099441bc40d861997fab42d3d688f5076e15a8650356853e81e9224a1",
+  "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-      "bytes": 78500,
-      "gzipBytes": 26015,
-      "triangles": 888,
-      "cpuBytes": 74592,
-      "gpuBytes": 74592,
+      "hash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+      "bytes": 79640,
+      "gzipBytes": 26421,
+      "triangles": 898,
+      "cpuBytes": 75732,
+      "gpuBytes": 75732,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-      "bytes": 290996,
-      "gzipBytes": 91780,
-      "triangles": 3492,
-      "cpuBytes": 287064,
-      "gpuBytes": 287064,
+      "hash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+      "bytes": 334584,
+      "gzipBytes": 99623,
+      "triangles": 4000,
+      "cpuBytes": 330648,
+      "gpuBytes": 330648,
       "errorMeters": 0.68,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-      "bytes": 1057860,
-      "gzipBytes": 334729,
-      "triangles": 13194,
-      "cpuBytes": 1053900,
-      "gpuBytes": 1053900,
+      "hash": "sha256:3d149b73e415ad912f43b6670b323bb0d8b86ecd070c929fd0f3a0def7384fe7",
+      "bytes": 1138980,
+      "gzipBytes": 361463,
+      "triangles": 14174,
+      "cpuBytes": 1135020,
+      "gpuBytes": 1135020,
       "errorMeters": 0.3,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d401fea9980ccb4b99e3df1f0c1ecafc0984a357448cb08014b67e93daa0f537",
-      "bytes": 2003732,
-      "gzipBytes": 490203,
-      "triangles": 25374,
-      "cpuBytes": 1999764,
-      "gpuBytes": 1999764,
+      "hash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+      "bytes": 2005328,
+      "gzipBytes": 490933,
+      "triangles": 25388,
+      "cpuBytes": 2001360,
+      "gpuBytes": 2001360,
       "errorMeters": 0.12,
       "drawCalls": 3
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:863e4bf408f6fdad0bac687a0adfdf5f9a530f83bd48aa93151204e3f19ca39a"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:598906b8198ea86c41a2f24430d91b5a92eac9c9f436e2e387643c7042478d77"
+    }
   },
-  "fixtureHash": "sha256:e2a6b16bd8da95859ca2addd33fa3e684d4ebeada67e794c94e1c6efe220b0b8",
+  "focus": {
+    "center": [
+      70,
+      13,
+      68
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d4712399bd9593f0aceb50ae4afec88875e1884fb7e8917368c97690e2d2f876",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          285,
-          970,
-          905
-        ],
-        "lookAt": [
-          20,
-          15,
-          45
-        ],
-        "fov": 64,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-        "level": "skyline",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 395550,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:db68c7fd87a9aa4c391ba159f33a068b26040d8d2e22a75c5f2540e2f5503c81",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          342,
-          1040,
-          868
-        ],
-        "lookAt": [
-          42,
-          18,
-          55
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 395550,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:56437a00385f87c7c31897727be4a9961e38a0a15f217924d6d3be841e78465e",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          342,
-          1040,
-          868
-        ],
-        "lookAt": [
-          42,
-          18,
-          55
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 395550,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:275e266528264d8e8b65eb4ca86e2bed5fc37499640b4a3bf03c28dd089aef90",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          342,
-          1040,
-          868
-        ],
-        "lookAt": [
-          42,
-          18,
-          55
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 395550,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dfe1f6aff7b712cbb08243b36486eac2109ae10ab0d0962e4eb51452aa745b1a",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          342,
-          1040,
-          868
-        ],
-        "lookAt": [
-          42,
-          18,
-          55
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:11cc08a627051d7a278bb24d7cf07681513dcf9c5e723bc5b5bdcbcd59995382",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 395550,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3275b021bb9a96cfd6d3104080c8e77dfb40c1af3595f583887e3491d3500a2a",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          285,
-          970,
-          905
-        ],
-        "lookAt": [
-          20,
-          15,
-          45
-        ],
-        "fov": 64,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-        "level": "district",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 398154,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ed8b57304cae82b15504b3cd41e57723809446c90d8bd0377af7de4508679c89",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          445,
-          166,
-          436
-        ],
-        "lookAt": [
-          315,
-          22,
-          108
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 398064,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:245091787ae05453a0b34ff4b875c26e895554ed6760c7b2870526b6dd9a6d82",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          445,
-          166,
-          436
-        ],
-        "lookAt": [
-          315,
-          22,
-          108
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 398064,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:36fa42d0e1cbeaeba40c0f759ad4bd657115046a7479fff69c47a2166dbcf38a",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          445,
-          166,
-          436
-        ],
-        "lookAt": [
-          315,
-          22,
-          108
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 398064,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7d86a461613050eb0f8b3e81fc69d070fc3563ffe03fa58225e887e403584791",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          445,
-          166,
-          436
-        ],
-        "lookAt": [
-          315,
-          22,
-          108
-        ],
-        "fov": 66,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:db306d29841038e629f041bd5e0a349a45e8d4c0c35e9733341a9a66ab317054",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 398064,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a9af45c4bbe2e3019b598cd41a73d0babe15b1e449d84da37d5ca348d4d96881",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          285,
-          970,
-          905
-        ],
-        "lookAt": [
-          20,
-          15,
-          45
-        ],
-        "fov": 64,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
-        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-        "level": "street",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 407856,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cebdc1621ed2e29f08e16eb4bf4a3c0deca0c56e21fc6122426559fa3da2d97a",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          387,
-          44,
-          164
-        ],
-        "lookAt": [
-          386,
-          40,
-          119
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:a9b23eb5b19fcf8e87ea0fe6dfc07ea7d6b1e714f1923fc4e0a65d6750e630cb",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-        "level": "street",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 407766,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          118,
+          39,
+          151
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9e6a5dade487b327aa11b72a4835f65f8831529df1cf34a95ca913c7ced77b57",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          387,
-          44,
-          164
-        ],
-        "lookAt": [
-          386,
-          40,
-          119
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:b74a8c9d125d2f6a173d06d355a40ac5f59c3c8e94bf22a7e2106a34bb9ec70e",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-        "level": "street",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 407766,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          118,
+          39,
+          151
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8d964f13f9dc9788593f6b3911c1ca54b545c0f5f67c36e2433aaffd9eaef257",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          387,
-          44,
-          164
-        ],
-        "lookAt": [
-          386,
-          40,
-          119
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:3a7ede54c04db17825be71af27b24a814b10c3b4e0409fb1e989d0c58342f8af",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-        "level": "street",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 407766,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          118,
+          39,
+          151
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:49d7ee610a9dc988b86e6736ed6e59b4032f768471ff08bd51f84490a6416b3b",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          387,
-          44,
-          164
-        ],
-        "lookAt": [
-          386,
-          40,
-          119
-        ],
-        "fov": 54,
-        "lightDirection": [
-          0.69,
-          0.56,
-          0.45
-        ],
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:4e0c57fbf954ea8257b5c9c70f061fc60e6b27948f06ee7ccb5f287206e8bd2a",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:736266fa665110b8c9f1ec512381f69469fc5b2daa28bb86e5b01d931ffc5f47",
-        "level": "street",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 407766,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          118,
+          39,
+          151
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:40e097702dfca2b3817a57efc067d5e00dc5ae4583724cb773c2f0f72f0e4714",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          285,
-          970,
-          905
-        ],
-        "lookAt": [
-          20,
-          15,
-          45
-        ],
-        "fov": 64,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
-        ],
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:2c4b385152c767156c0830990e9393c35e4e24349d3186b9fb73fe5dd23d787c",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:d401fea9980ccb4b99e3df1f0c1ecafc0984a357448cb08014b67e93daa0f537",
-        "level": "closeup",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 420036,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:af728f8b4d28721174d12e2a670a49d83aee580af308347fae2d8e0b093a2c76",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:37a0288a714258462a9b60ae3d9c26e8a62a3303fd9379c30d76aff16d30de55",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:e4ea4879cb157883fe169130dc44c41cd87769aaa37cd94669c70f7304095db3",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:cbec3f967ae0e490262d79076262b2401f3ed15a0955ea19a0d40bf1c706584c",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          113,
+          404
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:10c432e188d56bf7572f4350597b7b5ab8fb5e54c24d2509ea158c95024fb950",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          113,
+          404
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:455198c3529e8ac6f91a2c7cc91e77efe7d7f2526ea9a2aa643727c1511bb115",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          113,
+          404
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:bc51eb6c9b33b85228a69db1ccb0c592d2c80ef6a8ea40701f26ec802b7554dc",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          113,
+          404
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0f1958ab1b2167825fd54a6210560531dc5bfb60664a1ff85c1a6e60edac38ec",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:2eb470dbf8639c35302bd63d6cac06ba5d68685c8a348f5f7501ff9d8030cb3b",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 116100,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          264,
+          113,
+          404
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/paired-stay-towers.png",
+      "hash": "sha256:39ee33f03a1afaebd12864586110f223dabc5a264f9d59feef6376168a76d2ea",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          400,
+          103,
+          368
+        ],
+        "lookAt": [
+          327,
+          35,
+          112
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/stay-fan-from-deck.png",
+      "hash": "sha256:4373c745d932739a5d95512b98a05c11b5684c00f13ceabfeab7bcc6a9eec329",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          475,
+          36,
+          101
+        ],
+        "lookAt": [
+          359,
+          49,
+          111
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/through-navigation-span.png",
+      "hash": "sha256:3b09555c1df320e000ea8628fb3d2dfaebe2c01de5874d54914b1709c2613ea5",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          334,
+          6,
+          296
+        ],
+        "lookAt": [
+          333,
+          31,
+          111
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/corrientes-curve.png",
+      "hash": "sha256:d55dbef21c894e3131e3a4757d0bce7df73579a3102ed72c70ed512e2bd13aaa",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          907,
+          109,
+          380
+        ],
+        "lookAt": [
+          807,
+          20,
+          130
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/chaco-viaduct-and-landing.png",
+      "hash": "sha256:071c080de887a37e6124a353ce126eed08e226390615178a47e317838f1c71e8",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          -1033,
+          62,
+          156
+        ],
+        "lookAt": [
+          -873,
+          8,
+          22
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/corrientes-landing.png",
+      "hash": "sha256:fe4ca3cb567f6e75a50d5177b5f6f9d919d73dbd01ccdc4c10f50085b1791eea",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          1165,
+          47,
+          65
+        ],
+        "lookAt": [
+          1021,
+          8,
+          52
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/general_belgrano_bridge-skyline.png",
+      "hash": "sha256:efde428722020a5322684b8c302baa2ce136b2c66775855208015ea0d2a72e72",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
         "position": [
           285,
           970,
@@ -868,37 +1087,378 @@
           15,
           45
         ],
-        "fov": 64,
-        "lightDirection": [
-          0.58,
-          1,
-          0.75
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
         ],
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "silhouette": true
-      },
+        "cameraFar": 3518.164621196641,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/general_belgrano_bridge-district.png",
+      "hash": "sha256:ebbf233dc98fe89a907aa6479955705df3bfe6c40df243d8fa25c42a7cb34857",
       "state": {
         "assetId": "molen.worldgen.structure.general_belgrano_bridge",
         "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
-        "lodHash": "sha256:d401fea9980ccb4b99e3df1f0c1ecafc0984a357448cb08014b67e93daa0f537",
-        "level": "closeup",
-        "placementId": "general.belgrano.bridge",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 21,
-        "triangles": 420036,
-        "visibleMemberDraws": {
-          "general.belgrano.bridge": 3
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          285,
+          970,
+          905
+        ],
+        "lookAt": [
+          20,
+          15,
+          45
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3518.164621196641,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/general_belgrano_bridge-street.png",
+      "hash": "sha256:b511a21d385ff87acaa5b11060110ea3dea61b0e6c457d5680f0af1df74c9b5f",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:3d149b73e415ad912f43b6670b323bb0d8b86ecd070c929fd0f3a0def7384fe7",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 135616,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          285,
+          970,
+          905
+        ],
+        "lookAt": [
+          20,
+          15,
+          45
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3518.164621196641,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/general_belgrano_bridge-closeup.png",
+      "hash": "sha256:5907d83ece213c739813a6d8a7fd88645dddb232cabbe96a87bff6253fd7d741",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          285,
+          970,
+          905
+        ],
+        "lookAt": [
+          20,
+          15,
+          45
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3518.164621196641,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:4c5a0de3c68c54018ee068dccb3a548f9fe5dd7d24e2c2427d56bf69bfdd2034",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:d9ae011b3a7f1d8f55a5ceb500fca0eeed39255c200be8d8ea73afbd87474c3e",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 122340,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:af728f8b4d28721174d12e2a670a49d83aee580af308347fae2d8e0b093a2c76",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:ffdaca7a81d21d9b2f5246cc11b828c80706ddad6bbdf062c8996395ace5f678",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 125442,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:68a86493d4ef68955a782fe3d76cf5c1b37d22c356627220c50d1f88347ae005",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:3d149b73e415ad912f43b6670b323bb0d8b86ecd070c929fd0f3a0def7384fe7",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 135616,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:b02acc838904496a745584155cd37cdf68868f860c242dd78fe8defcd67cf876",
+      "state": {
+        "assetId": "molen.worldgen.structure.general_belgrano_bridge",
+        "runtimeHash": "sha256:a43f1002641a264816cb3a95f314b2bdd0c380d9542633c55ec3b73d17b7d1af",
+        "lodHash": "sha256:f844908c3a34afcbc9147e0a0197329cd5eae7ee4ddedb34e3c7f2ae6440e750",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 146830,
+        "groundY": -11,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6e/6en/general_belgrano_bridge/terrain-review.height.png"
+        },
+        "position": [
+          167,
+          75,
+          236
+        ],
+        "lookAt": [
+          70,
+          24,
+          68
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          70,
+          13,
+          68
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The curving approach, twin split-leg pylons, cable fans and red triangular fenders read at all four levels. Near tiers add separate raised sidewalks, anchorages, open rails, lamps and expansion joints."
+  "errors": []
 }

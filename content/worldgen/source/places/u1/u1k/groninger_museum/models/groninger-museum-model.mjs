@@ -8,6 +8,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const requireWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -400,10 +402,10 @@ function build(out, lod) {
   depot(out, lod);
   eastPavilion(out, lod);
 }
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = layered(outward((out) => build(out, 0)));
+export const museumDistrict = layered(outward((out) => build(out, 1)));
+export const museumStreet = layered(outward((out) => build(out, 2)));
+export const museumCloseup = layered(outward((out) => build(out, 3)));
 const recipe = 'groninger-museum-model.mjs';
 const camera = [77, 55, 113],
   lookAt = [0, 8, 8];

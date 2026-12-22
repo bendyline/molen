@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.al_hussein_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.al_hussein_mosque",
-    "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f"
+    "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a"
   },
-  "sourceHash": "sha256:6a2b390c943021c9201ed5be635730f5e9a098b774cec22a2259cb401d2eb32b",
-  "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:634559bdb248a3a2fdb70f2adb1207cc8b1ec838e31b221977677ebfd7c8331b",
+  "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
-      "bytes": 83008,
-      "gzipBytes": 24369,
-      "triangles": 992,
-      "cpuBytes": 75648,
-      "gpuBytes": 75648,
+      "hash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
+      "bytes": 83568,
+      "gzipBytes": 24496,
+      "triangles": 1000,
+      "cpuBytes": 76204,
+      "gpuBytes": 76204,
       "errorMeters": 1.78,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
-      "bytes": 294328,
-      "gzipBytes": 91264,
-      "triangles": 3955,
-      "cpuBytes": 286928,
-      "gpuBytes": 286928,
+      "hash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
+      "bytes": 299200,
+      "gzipBytes": 92653,
+      "triangles": 3999,
+      "cpuBytes": 291800,
+      "gpuBytes": 291800,
       "errorMeters": 0.87,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:afd9d1a5c6075c1eebc0e05c571c6d9c154b470843a3cec2c011a89a6aa395b0",
-      "bytes": 647144,
-      "gzipBytes": 193087,
-      "triangles": 8743,
-      "cpuBytes": 639728,
-      "gpuBytes": 639728,
+      "hash": "sha256:3b977f664ac2a1833b7259042e99346932e146174f01fb4c79b2ebc8f63f25a6",
+      "bytes": 878352,
+      "gzipBytes": 269037,
+      "triangles": 11894,
+      "cpuBytes": 870928,
+      "gpuBytes": 870928,
       "errorMeters": 0.34,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
-      "bytes": 743760,
-      "gzipBytes": 228030,
-      "triangles": 10217,
-      "cpuBytes": 736340,
-      "gpuBytes": 736340,
+      "hash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
+      "bytes": 1009600,
+      "gzipBytes": 311457,
+      "triangles": 13848,
+      "cpuBytes": 1002172,
+      "gpuBytes": 1002172,
       "errorMeters": 0.095,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:55dd3128b27e97cb8aab090dc0c07b66802fbf11cb6b6a6cfb0dc56ff1a5b1c7",
+      "hash": "sha256:c95a96209fe7e497d44b3b9239744e80da797e61dc057dee4c9506d6e7916013",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8bda33e23836a7387a150eadb1768f0a2eeee19b0d1a183caa5054f6eba34d6b",
+      "hash": "sha256:07e1dd3c7c905006f804a619c4dfe916b1fc70c9706a6edb7afa93057f0f4544",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fe6bdb77c1d8e41e89358e7cc7a10df6ff77215da0b8cfff53b8f3d4f059a502",
+      "hash": "sha256:23c6b2cd6948ca362e94e02e7a7930e4851008c6e4052a80f81038316e5adf20",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bc740094673b631a15c732ffaf40c1a1df47ee99ed58fa88f9d88e7269f8d268",
+      "hash": "sha256:b901640492df286115159c3965d8a3ab7f608b8205e166d5345ba62c072964ac",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f8d91f3e3a10ba1b6a40dde80338ae2b85331738a8e277070be6b5286a56e699",
+      "hash": "sha256:79d44054b2e1af605c09feac54d9a5618fa1398e30954da9dd172f4dd8acc424",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7028ceeec9feb69e262d453846dbfe5cfc5dc32168a94c1a5dfa3a8230491786",
+      "hash": "sha256:1923226b4f4544282d97faf7eb576cf77b1f0b87d2292003f381c0148f4d0971",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:d831a77dfd3d48b52234ae8dbe156cbd0a57a1a41f63f78c7043f667466893bf",
+      "hash": "sha256:3bf8aff038ead1d404b320614e7480f4ae7743833cd6a3e5906519b5f0b0248d",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:51830ceb5d49f75714cdfa460dc04c36682a02e5ac3965f14f7400262cf97392",
+      "hash": "sha256:19ba51035a20a1df93c05fde8ba6ed1fa9424b83ff1433f1f26107241d2b7126",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4a2a351de0c4cb217b7fbb903c4d58e54f25fdc417da398447efa38f79a5286a",
+      "hash": "sha256:7578158eeb207ea3ac3960626a4c070e33863c654975a0490525ca3af18b4af2",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e4bd7532567cda0b8f4f1a6ac8975fb19e1fcc9dc49e56fe00a72cbc68688a78",
+      "hash": "sha256:eac36266df23df2310a42d0f920c397e287a62b87d1fa4835a7982859aa65714",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1560f3e7d164e8a36379d73d03ab1c4d96a6eb619bb3418d7a765a2618491483",
+      "hash": "sha256:7d91e929f9c3716a7e1f26ca34476ae7dcd7ed7ed2b21e94550d973dde8c4367",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b2539fae270a0d1389a45751c27785fb5cf16c006650bd82d03c553be9e6672f",
+      "hash": "sha256:0dc3427ad276715270d795dbaf0ee74684e4e02de43c22b8f58cfb021fb2d67a",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:40a38d69e30fae200d19f10e84addcb57356ec22013e4e0a4d7c62e7cbf04ae3",
+      "hash": "sha256:d1874b098ccfe995360b8990b979073c940ac5f868d33de9c5c5e92801577456",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33762,
+        "triangles": 33770,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/midan-hussein-facade-and-minaret.png",
-      "hash": "sha256:9d149e7715b9e960de30c5908238c80cd0527e1e9e78fcf4d2e96ee9fe1ab3c1",
+      "hash": "sha256:ed0976830583ddd840104e98d9abee20ff9e327282858dea3ae16b74e39a78b5",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -820,22 +827,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pointed-arches-and-shade-canopies.png",
-      "hash": "sha256:6e97b4380c0c5823368665982eebd4bbd28ec56b5e30dbba4877dbbb1515c691",
+      "hash": "sha256:4551ce616b6287eabe84b9b97c38decaf39fa2e59689365a4066c2007d1d0b45",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -872,22 +879,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fluted-minaret-and-balconies.png",
-      "hash": "sha256:8ae46ed126e95674c052108673e846a524c34e8b45c0d336f6aa50c19ef6aa50",
+      "hash": "sha256:cc7e42b84984704c34f1925ab34fef8c8a6146d5393dc6f94026ed7ff92cc7df",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -924,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/green-gate-and-shrine-dome.png",
-      "hash": "sha256:937ecc26fe7e5ea2b820e3f9b94b595032447b1416b2c657318f5b883b868afa",
+      "hash": "sha256:497d1e9762c14e7a554c3d84824b742b1c7e94267ba7da3f60c6f4b954dcec25",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -976,22 +983,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hussein-skyline.png",
-      "hash": "sha256:af60ef03e2b482af65c166f80621e2465d23a40f3b2241e723399d7aedac45c7",
+      "hash": "sha256:abf991edeba6456e759651ec3e4553606907bd7280c72b1e145234f919a70da2",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1028,22 +1035,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hussein-district.png",
-      "hash": "sha256:980095a8025d7327a42abb579e23a3e16e74d3c1557507cc66dee238b7977214",
+      "hash": "sha256:e00715c8c1401abacaad31f2bdc3b12699ad6015196ff266783ee55e3ea25bb1",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1080,22 +1087,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hussein-street.png",
-      "hash": "sha256:8da954ec891cd9615213b32672c6bd37f32aa211a754c34f9d1ebffc7fedc63f",
+      "hash": "sha256:9f41d2656c7ec952b2b8b60de21cef6eecf19f622c45ef27b3ec6ae0253878ea",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:afd9d1a5c6075c1eebc0e05c571c6d9c154b470843a3cec2c011a89a6aa395b0",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:3b977f664ac2a1833b7259042e99346932e146174f01fb4c79b2ebc8f63f25a6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47753,
+        "triangles": 50904,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1132,22 +1139,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hussein-closeup.png",
-      "hash": "sha256:b83328b75c2b7a7d1d55ccb66ca5895ca825cbc8d88a969db0fccb12d29afd5b",
+      "hash": "sha256:2667c139ed9fe40624baa4d60fcbdd691c1895281cdabc307ff2516a8d147bc8",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1184,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:61ceb89033770e7496e7bb1894b30610db932705c1835bf9b66a9fff95fc4e00",
+      "hash": "sha256:947334279a63008df33d4da0257bad367f93dfcdfaf5fbadf3d2cd4a69cfb4eb",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:eabc39f34d85626ae3ab52d386b890917242d6dc547333a075b87953d2f00de7",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:cd0c5b19d6c282a03d1474b8faef887baddaf5e4b7a47a5f938c3fac1569fced",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40002,
+        "triangles": 40010,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1236,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7028ceeec9feb69e262d453846dbfe5cfc5dc32168a94c1a5dfa3a8230491786",
+      "hash": "sha256:1923226b4f4544282d97faf7eb576cf77b1f0b87d2292003f381c0148f4d0971",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:9a38a99a65d0818ae71fbb5a05a51c27f51d9326211732454c3ab5fc9a834c02",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:e96901238252abb99d2829ba51cbdc5a8e8baba1aa39ff2add9742ce64aa5db6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42965,
+        "triangles": 43009,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1288,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0e61fb0320a474247643507343bbae51ffcc77b920022bedb7742339d2f68926",
+      "hash": "sha256:dd5b38e1c8d7319641a4419f19cbdc1a6cdc88957aab409a6f6a541631657c0c",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:afd9d1a5c6075c1eebc0e05c571c6d9c154b470843a3cec2c011a89a6aa395b0",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:3b977f664ac2a1833b7259042e99346932e146174f01fb4c79b2ebc8f63f25a6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47753,
+        "triangles": 50904,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1340,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7dd29723b2554d4c92640367e0ec9c7b172edea95eee6a3ba4c5e1f56cb3634e",
+      "hash": "sha256:cf0db56508756c74c3782d659a423d176ecca0165f6801335fe9a80cdbc98a72",
       "state": {
         "assetId": "molen.worldgen.structure.al_hussein_mosque",
-        "runtimeHash": "sha256:cb7873f395dfb6bee1b093b16dd4d48ffcf5ec3300089e396081e8ca4eff836f",
-        "lodHash": "sha256:f128bc84b96876d5f2ed6ca883f8e7b35d33f4d2bb26521116fa343a8a1c5cad",
+        "runtimeHash": "sha256:c5006570de761ba6644ddb03d7d97ed234c4499daedcf4b36726913736d7680a",
+        "lodHash": "sha256:23e933a94e9a1d192d85461fd658e03e93b23d131bfe4f6853283da7bab429e1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 49227,
+        "triangles": 52858,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/st/stq/al_hussein_mosque/terrain-review.terrain.json",
@@ -1392,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

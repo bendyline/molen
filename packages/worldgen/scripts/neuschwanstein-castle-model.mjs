@@ -1,5 +1,6 @@
 /** Neuschwanstein: original, individually arranged exterior from the official plan and photos. */
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const limestone = [0.83, 0.83, 0.78],
@@ -1180,7 +1181,7 @@ export const neuschwansteinStudy = {
   title: 'Neuschwanstein Castle',
   category: 'castle',
   wikidataId: 'Q4152',
-  build: (out) => buildNeuschwansteinRuntime(out),
+  build: outward((out) => buildNeuschwansteinRuntime(out), { grade: -2 }),
   brief:
     'Individually arranged cranked Palas and Throne Hall, unequal spiral stair towers, open galleries, paired Romanesque windows, copper dormers, Bower, Knights’ House, Square Tower and red-brick/yellow-stone gatehouse around two open courts.',
   sourceFacts: {

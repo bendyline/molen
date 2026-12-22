@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:50b37489933eaccd081d3eb5ddfb42737474014b37af5ad2101692493642a8f7",
   "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2e1941aa65d22af595c4f71a00ce338a2a6d32cf4ff4c04ce8d1d47497e18dd9",
+      "hash": "sha256:de048be4d886349ea5ef7ecc0b987848e6dbea57c7190b17799a039e0fad06ce",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -165,7 +172,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0a73e5e40e17e8bce72765e7a84bbfdf352bcde6fae61e6236623ad29e7a9e89",
+      "hash": "sha256:e6edd1f69c841d32193136c8f472b11244232f5ddd7a6b06c6f265466ee10714",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -175,7 +182,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:95e8aa802ca993689ed41a52022028cd92dbd1366a7b143dce7e01a6b1d9926c",
+      "hash": "sha256:526a94512b3d126cd509276d7144723d3054699502a649f78d13d5feabb242e1",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -236,7 +243,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -287,7 +294,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:61da50995d226762e2647859d0f706754eef6633b2105cda26d871cedbb5d2b4",
+      "hash": "sha256:01a7373f0c96e8566af9564700a6ee2eee46b68301109983925a8e05816234a2",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -297,7 +304,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -348,7 +355,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b4f38124f63af2faa4fed7cd923d41af30ad62aa17de3867024e8ecdb879fe91",
+      "hash": "sha256:f9128cd376fcb882ed28f547914fd354f12180b25d6d8b82ff51c96c6b252740",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -358,7 +365,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 15500,
+        "triangles": 15482,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -409,7 +416,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f74496cc6f0851fba354cded1493553f6888fa012fcba918c215646d5842fb0e",
+      "hash": "sha256:80312eeba2290f57d579c7daee7c1b9a0e24f0129fe28a677724300fa5ef0a23",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -419,7 +426,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 15500,
+        "triangles": 15482,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -470,7 +477,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6daa11f94d4d5208e0b841bf81b1e6da32907095a725e5af1940b7766497c2e9",
+      "hash": "sha256:e9b563562457b31da454339e0a3cbb625e33ae76639a1e8266d382dd79f29325",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -480,7 +487,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 15500,
+        "triangles": 15482,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -531,7 +538,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:61cd8f57a520903da5543a4fd9b0333814b52a92d34fbcdaee0caab142a4a635",
+      "hash": "sha256:7c727449007cab777092b5978f7d013c49e8b5737409915b120298ef7ba6d36e",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -541,7 +548,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 15500,
+        "triangles": 15482,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -592,7 +599,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1231220a0ec59cafcd2024d695c6b7b6a2d8fdef8dd16849c9262fb7ab5cf90f",
+      "hash": "sha256:0e17bff9ca1ccae453c3ed3af64a0ba0e0ca040790ca2eee68c0a95bfa738b92",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -602,7 +609,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14944,
+        "triangles": 14926,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -653,7 +660,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:47fcb34af984f6e063147b0158efac23095363c393f97fbdee22c5b132c41212",
+      "hash": "sha256:61fec7db53ac5a57f00838feb901a4526f33e75216c8b000ade90f2602cb8f01",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -663,7 +670,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14944,
+        "triangles": 14926,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -714,7 +721,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:448bafe1bf15b97782ed768fa369bfb859f8a0d37874ce43cf7f69d92cfda9e6",
+      "hash": "sha256:5511650a1702385578598f17319ba50c790428c54103ca938a30aaf64ae2a36c",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -724,7 +731,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 14944,
+        "triangles": 14926,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -775,7 +782,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bac085592bb5c257e7b808c5b49cab4c933ff33cca7c709188c3f69ff579974d",
+      "hash": "sha256:ba7305a4312977f77cc8025d35f36d17a8883ed808ef3dd8f6043d08e4bcb417",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -785,7 +792,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14944,
+        "triangles": 14926,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -836,7 +843,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a3ffa8b0295e05fb0002e83ad0d300ba7793e3017bba32b56a0a3bf50d10c8a1",
+      "hash": "sha256:acf6607922a0ed0830903f7c5e2b48a7e044daaab87f5272182d0ba1d2e26d8e",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -846,7 +853,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 8704,
+        "triangles": 8686,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -897,7 +904,7 @@
     },
     {
       "path": "medium-fi/preserved-layout-and-silhouette.png",
-      "hash": "sha256:eb309303b068ea705d06e547f06b6ed7e39daf40205aa9e9c07b3b12b8009658",
+      "hash": "sha256:a91c5a728506e5524dd6ea170b2653fb738b5df51a87ac65721647fe0e535beb",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -907,7 +914,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -958,7 +965,7 @@
     },
     {
       "path": "medium-fi/ancient-masonry-and-open-routes.png",
-      "hash": "sha256:428c840d1eb2cd8245f33c823cec9b65afa3be8dc57d868862111775596a2c1e",
+      "hash": "sha256:2a35d7a72643c40214a1701d21c8d46347ad88f5c87088182c3fba051be82a05",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -968,7 +975,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -1019,7 +1026,7 @@
     },
     {
       "path": "medium-fi/opposite-side-and-column-lines.png",
-      "hash": "sha256:acd9da4c23147f7966e0f390e94c42ecfdc71ddb9411ed7833be259226c09cd0",
+      "hash": "sha256:3b9bdb22b834749b1fc30e57a961c2286e8fe3197da14b3fa8cad543baad71b0",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -1029,7 +1036,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -1080,7 +1087,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:07f65a225b881b4704059e236dd7c3366c0886e5bd91b88f709382592a52b474",
+      "hash": "sha256:6cd20074cbfd21185457d042ca1f2a4f6be036b4559e85a0ec2d306372cdac43",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -1090,7 +1097,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 14944,
+        "triangles": 14926,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -1141,7 +1148,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f74496cc6f0851fba354cded1493553f6888fa012fcba918c215646d5842fb0e",
+      "hash": "sha256:80312eeba2290f57d579c7daee7c1b9a0e24f0129fe28a677724300fa5ef0a23",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -1151,7 +1158,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 15500,
+        "triangles": 15482,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -1202,7 +1209,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2fca97c53d9cf7900fc6486ebee898bbc55e876777764c1e05e74d6891653f8e",
+      "hash": "sha256:730aa54f7cdc19d60da9bd6d3ee8e8689a7d219df5149fa2d56f71738ac38ce0",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -1212,7 +1219,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",
@@ -1263,7 +1270,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:da66393d1e8a2d040f6f29e1fd1598a6fc9a9fc921188121a1a4cd6ee1451694",
+      "hash": "sha256:f2386e7da0539348f651ef4dbb9061bce95acfaa758c7477882cdc5836bcae10",
       "state": {
         "assetId": "molen.worldgen.structure.apollo_theatre_amphitheatre_cyrene",
         "runtimeHash": "sha256:4e805c8b1e43a3cbe6b36e928cb268c0e3fc53c76ee5ee9cfd6ff01f74262e03",
@@ -1273,7 +1280,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 17048,
+        "triangles": 17030,
         "groundY": -72,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sm/smz/apollo_theatre_amphitheatre_cyrene/terrain-review.terrain.json",

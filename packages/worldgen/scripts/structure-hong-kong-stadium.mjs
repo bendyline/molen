@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -541,10 +542,10 @@ function build(o, _f, d = 3) {
   roofs(o, d);
   entrance(o, d);
 }
-export const hongKongStadiumSkyline = (o, f) => build(o, f, 0),
-  hongKongStadiumDistrict = (o, f) => build(o, f, 1),
-  hongKongStadiumStreet = (o, f) => build(o, f, 2),
-  hongKongStadiumCloseup = (o, f) => build(o, f, 3);
+export const hongKongStadiumSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  hongKongStadiumDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  hongKongStadiumStreet = outward((o, f) => build(o, f, 2)),
+  hongKongStadiumCloseup = outward((o, f) => build(o, f, 3));
 export const hongKongStadiumModel = {
   id: 'hong_kong_stadium',
   key: 'hong_kong_stadium',
@@ -553,7 +554,7 @@ export const hongKongStadiumModel = {
   title: 'Hong Kong Stadium',
   category: 'stadium',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-240, 155, -285],

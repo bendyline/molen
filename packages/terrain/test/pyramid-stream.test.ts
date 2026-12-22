@@ -4,10 +4,17 @@ import {
   RENDER_BOUNDS,
   RENDER_BOUNDS_STALE,
 } from '@bendyline/molen-client';
+import {
+  geometryBufferBytes,
+  isReleasedArray,
+  markRecoverable,
+  recoverGeometry,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
   cutTerrainGroundRequest,
+  markTerrainGroundSurface,
   setTerrainGroundCutout,
   TerrainGroundCutoutController,
   type TerrainGroundCutRequest,
@@ -35,6 +42,7 @@ import {
   terrainPyramidTileSize,
 } from '../src/pyramid-types';
 import { taggedTerrainObjects, tagTerrainObject, terrainRootOffset } from '../src/tagged-objects';
+import { FakeBuffers } from './helpers/fake-buffers';
 
 function descriptor(overrides: Partial<TerrainPyramidDescriptor> = {}): TerrainPyramidDescriptor {
   return {
@@ -4868,6 +4876,46 @@ describe('building ahead of a moving camera', () => {
       stream.dispose();
     }
   });
+  it('builds the soonest ground ahead that fits maxAheadBytes, and shows it finished', async () => {
+    const free = rig();
+    const capped = rig();
+    const bytesPerTile = (stream: TerrainPyramidStream): number =>
+      stream.pressure().residentBytes / stream.stats().resident;
+    try {
+      await free.fly(100, 2);
+      const all = free.stream.stats().aheadTiles;
+      expect(all).toBeGreaterThan(4);
+      const cap = Math.ceil(bytesPerTile(free.stream) * 3.5);
+      expect(() => capped.stream.setBudget({ maxAheadBytes: -1 })).toThrow(/maxAheadBytes/);
+      capped.stream.setBudget({ maxAheadBytes: cap });
+      await capped.fly(100, 2);
+      const few = capped.stream.stats();
+      expect(few.aheadTiles).toBeGreaterThan(0);
+      expect(few.aheadTiles).toBeLessThan(all);
+      expect(few.aheadReady).toBe(few.aheadTiles);
+      // Those the track reaches first, either side of it 315 units off, 3 s on.
+      const soonest = ['4/11/7', '4/11/9'];
+      expect(capped.built).toEqual(expect.arrayContaining(soonest));
+      // Built once, and complete when the view comes to them.
+      await capped.fly(100, 6);
+      const shown = capped.stream.displayedTiles().map(terrainPyramidTileKey);
+      for (const tile of [...soonest, key(12)]) {
+        expect(shown).toContain(tile);
+        expect(capped.built.filter((built) => built === tile)).toHaveLength(1);
+      }
+      expect(capped.stream.stats().rebuiltTiles).toBe(0);
+      const [band] = capped.stream.viewCoverage([1_000]);
+      expect(band?.complete).toBe(band?.tiles);
+      // None at all leaves the view's own ground as it was.
+      capped.stream.setBudget({ maxAheadBytes: 0 });
+      await capped.fly(100, 1);
+      expect(capped.stream.stats().aheadTiles).toBe(0);
+      expect(capped.stream.stats().fallbackLeaves).toBe(0);
+    } finally {
+      free.stream.dispose();
+      capped.stream.dispose();
+    }
+  });
   it('builds ground the track reaches before the camera selects it, then shows it finished', async () => {
     const { stream, built, fly } = rig();
     try {
@@ -6542,6 +6590,163 @@ describe('terrain pyramid tile bounds', () => {
       expect(tile.userData[RENDER_BOUNDS_STALE]).toBeUndefined();
       expect((tile.userData[RENDER_BOUNDS] as THREE.Box3).max.y).toBeGreaterThanOrEqual(200);
     } finally {
+      stream.dispose();
+    }
+  });
+});
+
+describe('page copies of tile geometry', () => {
+  const d = descriptor({ rootSize: 4_096, maxLevel: 2, height: { min: 0, max: 1 } });
+  const at = (x: number, height: number): typeof VIEW => ({
+    ...VIEW,
+    position: [x, height, 1_024],
+  });
+
+  function rig(kind: 'plain' | 'ground' | 'cut' = 'plain') {
+    const gl = new FakeBuffers();
+    const meshes = new Map<string, THREE.Mesh>();
+    const layer: TerrainPyramidTileLayer = {
+      id: 'detail',
+      category: 'human-feature',
+      createTile({ address }) {
+        const size = terrainPyramidTileSize(d, address.level);
+        const geometry = new THREE.PlaneGeometry(size, size, 4, 4).rotateX(-Math.PI / 2);
+        geometry.translate(size / 2, 0, size / 2);
+        markRecoverable(geometry);
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+        if (kind !== 'plain') markTerrainGroundSurface(mesh);
+        meshes.set(terrainPyramidTileKey(address), mesh);
+        if (kind !== 'cut') return mesh;
+        const owner = new THREE.Group();
+        setTerrainGroundCutout(owner, [
+          [100, 100],
+          [200, 100],
+          [200, 200],
+          [100, 200],
+        ]);
+        return new THREE.Group().add(mesh, owner);
+      },
+      disposeTile: (object) =>
+        object.traverse((part) => (part as Partial<THREE.Mesh>).geometry?.dispose()),
+    };
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address, 0) },
+      {
+        initialView: at(200, 60),
+        maxScreenSpaceError: 1,
+        viewDistance: 6_000,
+        maxSelectedTiles: 64,
+        maxConcurrentLoads: 8,
+        maxConcurrentLayerLoads: 8,
+        maxResidentTiles: 128,
+        lookAhead: false,
+        prepareObject: async (object) => gl.prepare(object),
+        layers: [layer],
+        pageCopies: { near: 250, far: 400 },
+      },
+    );
+    const position = (key: string): ArrayBufferView & ArrayLike<number> =>
+      (meshes.get(key) as THREE.Mesh).geometry.getAttribute('position').array as Float32Array;
+    /** Frames enough for one look over the tiles and the work it finds. */
+    const frames = (ms: number): void => {
+      for (let t = 0; t < ms; t += 50) {
+        vi.advanceTimersByTime(50);
+        stream.updateTransitions(performance.now());
+      }
+    };
+    return { stream, gl, meshes, position, frames };
+  }
+
+  it('keeps them by the camera, gives them up elsewhere, and reads them back on approach', async () => {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const { stream, gl, meshes, position, frames } = rig();
+    try {
+      await stream.whenIdle();
+      const near = '2/0/1';
+      const far = '2/3/1';
+      const whole = [...position(far)];
+      const bytes = stream.pressure().geometryBytes;
+      frames(1_000);
+      expect(position(near).length).toBe(whole.length);
+      expect(position(far).length).toBe(0);
+      expect(gl.reads).toBe(0);
+      // Its bytes are still on the GPU, and count as they did.
+      expect(stream.pressure().geometryBytes).toBe(bytes);
+      stream.refreshMemoryUsage();
+      expect(stream.pressure().geometryBytes).toBe(bytes);
+
+      stream.update(at(3_900, 60));
+      await stream.whenIdle();
+      frames(1_000);
+      expect([...position(far)]).toEqual(whole);
+      expect(position(near).length).toBe(0);
+      stream.refreshMemoryUsage();
+      expect(stream.pressure().geometryBytes).toBe(bytes);
+
+      // From high above nothing is near; what someone read lately stays a while longer.
+      const read = (meshes.get(near) as THREE.Mesh).geometry;
+      expect(recoverGeometry(read)).toBe(true);
+      stream.update(at(3_900, 900));
+      stream.refreshMemoryUsage();
+      frames(3_000);
+      expect(position(far).length).toBe(0);
+      expect(position(near).length).toBe(whole.length);
+      frames(12_000);
+      expect(position(near).length).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      stream.dispose();
+    }
+  });
+
+  it('uploads a cut no frame has drawn, so that its copy can go as well', async () => {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const { stream, gl, meshes, position, frames } = rig('cut');
+    try {
+      await stream.whenIdle();
+      const far = '2/3/1';
+      const mesh = meshes.get(far) as THREE.Mesh;
+      frames(1_000);
+      const cut = mesh.geometry;
+      expect(terrainGroundSourceGeometry(mesh)).not.toBe(cut);
+      expect(position(far).length).toBeGreaterThan(0);
+      frames(3_500);
+      await Promise.resolve();
+      await Promise.resolve();
+      frames(2_000);
+      expect(mesh.geometry).toBe(cut);
+      expect(position(far).length).toBe(0);
+      expect(terrainGroundSourceGeometry(mesh).getAttribute('position').array.length).toBe(0);
+      // The ground by the camera keeps its own, cut or not.
+      expect(position('2/0/1').length).toBeGreaterThan(0);
+      expect(gl.reads).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      stream.dispose();
+    }
+  });
+
+  it('leaves ground its copy until its cuts are made, and frees a tile it drops at once', async () => {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const { stream, position, frames } = rig('ground');
+    try {
+      await stream.whenIdle();
+      const far = '2/3/1';
+      frames(2_000);
+      expect(position(far).length).toBeGreaterThan(0);
+      frames(3_000);
+      expect(position(far).length).toBe(0);
+      const near = position('2/0/1');
+      const size = near.byteLength;
+      expect(size).toBeGreaterThan(0);
+      stream.dispose();
+      expect(isReleasedArray(near)).toBe(true);
+      expect(near.length).toBe(0);
+      expect(geometryBufferBytes(near.buffer)).toBe(size);
+      expect(stream.pressure().geometryBytes).toBe(0);
+    } finally {
+      vi.useRealTimers();
       stream.dispose();
     }
   });

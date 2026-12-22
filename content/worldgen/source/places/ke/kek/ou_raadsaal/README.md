@@ -20,4 +20,4 @@ The sourcephoto foreground retainingwall/underpass belongs to the square and is 
 
 Independent400m129x129field/16641values frozen at native northapproach before geometry, original source values/raw tilebytes unchanged. CompositeurbanDEMmay include building/vegetation returns and is not surveyed threshold/groundheight. Portable/shared/context use separate flatreviewstage; actual approach/footing/courtyard/hostterrain contact remains approximate geographicpreview/replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ou_raadsaal`. Add `--check` to verify exact regeneration. 20448 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ou_raadsaal`. Add `--check` to verify exact regeneration. 22900 triangles; 6 materials; no embedded photographs.

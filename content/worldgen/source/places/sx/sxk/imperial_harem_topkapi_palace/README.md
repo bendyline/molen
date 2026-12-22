@@ -16,7 +16,7 @@ Specific Imperial Harem relation4743322: exact notched multi-court footprint, st
 
 ## Model and axes
 
-27,055 triangles; 73,053 vertices; 8 material groups; 2,959,396 bytes. Native bounds: -78.496, -11.900, -70.744 to 78.529, 17.293, 70.747. Source hash: `sha256:7e22c6fd6761ff86e4e35320732d357294434a10ba565c39012ce12babe2d622`.
+27,458 triangles; 74,244 vertices; 8 material groups; 3,007,108 bytes. Native bounds: -78.496, -11.900, -70.744 to 78.529, 17.293, 70.747. Source hash: `sha256:397e66d857ab3e5721989bb8f928a76cca8397e2eef5bcac2eabc2979d76eb14`.
 
 {"x":"east","y":"up","z":"south"}
 

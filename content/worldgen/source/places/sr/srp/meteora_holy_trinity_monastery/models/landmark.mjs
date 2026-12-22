@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../monastery-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 1 },
@@ -90,6 +91,28 @@ function hipRoof(out, b, stage, key) {
       box(out, 'timber', F, 0, F.length, b.eave - 0.095, b.eave - 0.025, -0.16, 0.015, wood);
     }
   }
+}
+
+/**
+ * The plans a block's roof covers, each by a hip of its own. One hip fitted to an L-shaped block folds
+ * over at its inner corner and hangs out over the yard; two overlapping ones meet in a valley.
+ */
+function roofPlans(b) {
+  const p = b.outline,
+    q = p.map(local);
+  const on = (i, j, d) => mix(p[i], p[j], (d - q[i][1]) / (q[j][1] - q[i][1]));
+  if (b.name === 'middle') return [p.slice(1, 5)]; // The gallery's eave covers the strip beside it.
+  if (b.name === 'west')
+    return [
+      [p[0], ...p.slice(2, 5), on(4, 5, q[7][1]), p[7], p[8]],
+      [...p.slice(2, 8), W(q[7][0], q[0][1])],
+    ];
+  if (b.name === 'south')
+    return [
+      [p[0], p[1], on(1, 2, q[4][1]), ...p.slice(4)],
+      [...p.slice(0, 5), W(q[4][0], q[0][1])],
+    ];
+  return [p];
 }
 
 function shutter(out, F, u, y, w, h, stage, key) {
@@ -365,15 +388,15 @@ function landing(out, stage) {
 function build(out, stage) {
   for (const [i, b] of [...plan.blocks, ...plan.sheds].entries()) {
     ordinaryWall(out, b, stage, i * 379, b.name === 'gallery');
-    hipRoof(out, b, stage, i * 237);
+    for (const outline of roofPlans(b)) hipRoof(out, { ...b, outline }, stage, i * 237);
     if (b.name === 'gallery') archGallery(out, b, stage);
   }
   church(out, stage);
   landing(out, stage);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['cliff'], grade: -14 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['cliff'], grade: -14 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['cliff'], grade: -14 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['cliff'], grade: -14 });
 export const buildMaster = buildCloseup;

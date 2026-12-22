@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:285b230d8615cb1ea3f6541db138166a590f7bd5d86b8732898d93ebb7218936",
   "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
-      "bytes": 82860,
-      "gzipBytes": 23592,
-      "triangles": 930,
-      "cpuBytes": 81432,
-      "gpuBytes": 81432,
+      "hash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
+      "bytes": 92100,
+      "gzipBytes": 26882,
+      "triangles": 1000,
+      "cpuBytes": 90672,
+      "gpuBytes": 90672,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
-      "bytes": 304884,
-      "gzipBytes": 67881,
-      "triangles": 3926,
-      "cpuBytes": 296260,
-      "gpuBytes": 296260,
+      "hash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
+      "bytes": 315300,
+      "gzipBytes": 71026,
+      "triangles": 4000,
+      "cpuBytes": 306676,
+      "gpuBytes": 306676,
       "errorMeters": 1.5,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:12b060bf07043f0dd89e9998978a88ad152e7dbf98166af98dd033dd3a6a2e0b",
-      "bytes": 709412,
-      "gzipBytes": 177383,
-      "triangles": 9136,
-      "cpuBytes": 700732,
-      "gpuBytes": 700732,
+      "hash": "sha256:5e6d507f724e17d336e82f7c27c6efd9421ab1524f0a9e02b8051956ae2a3f15",
+      "bytes": 776192,
+      "gzipBytes": 196409,
+      "triangles": 9934,
+      "cpuBytes": 767512,
+      "gpuBytes": 767512,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
-      "bytes": 1958892,
-      "gzipBytes": 452654,
-      "triangles": 25198,
-      "cpuBytes": 1950184,
-      "gpuBytes": 1950184,
+      "hash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
+      "bytes": 2076040,
+      "gzipBytes": 487549,
+      "triangles": 26614,
+      "cpuBytes": 2067328,
+      "gpuBytes": 2067328,
       "errorMeters": 0.25,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:aa3201a5ed1c96570b50bd818a5c8684862abc27673492a9560169cfd6a5acce",
+      "hash": "sha256:e4ab891208c7f198965ae12a2a2f8da48593031bbd9defdb6a65cc1f5c5bce7a",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -137,8 +144,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -154,17 +169,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7d3bef6a962930bf7485f215c49fdced191499bbf953bc3953ec67bd0ad4fcf5",
+      "hash": "sha256:15a367c001898b23ea0a24dd68af8b1eb16d738fe8292d2f05e38e9fb8f2a191",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -194,8 +209,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -211,17 +234,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f59912f461cc0aa5c3d3522f4d37cf29d71fb6dfae5c09f0981ca40b31ec6e90",
+      "hash": "sha256:8520c1f196b47560e20de7fa99cb8044c58ab38831ec62b00e13d7ff9c6910c9",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -251,8 +274,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -268,17 +299,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9c715d04ad21e3d3e37148d873bc75f586ea3723d592a2e18286a7f43a13c704",
+      "hash": "sha256:4eb8d26da2f1b3a03df7935f66b20987cea2a8f1e73324b65d6dd379da86e008",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -308,8 +339,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -325,17 +364,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:10e22d1282728b078a6bec001e1df3ae3ed54c7b12ad291a377ba3d8da7bb550",
+      "hash": "sha256:0a23446554c8efcd0d0ade7582ecd80d169fcff80fb67848b516ef110219d657",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -365,8 +404,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -382,17 +429,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9fe509aa3961eb88a436d0000c038e833f271bec12a84f7b34cb03b6452da87e",
+      "hash": "sha256:3a034527051f900fd0facebb43c64eed420940d420a6a234cc41358a8d3b4dea",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -422,8 +469,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -439,17 +494,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ccf6dd6ce7da6b21115c19b663cfedf913d3818c2ba457d5aceed7f3fba5c750",
+      "hash": "sha256:578a3ce4324ee2b9e31aa36e90d7057c20b0054ff8d83b3d42b7fce58511c2bf",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -479,8 +534,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -496,17 +559,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f30485eb1ea1dcf8ab4f9507e56230513a3ff6b2a6eeda694a2369c33eb4e599",
+      "hash": "sha256:199bcbecb86aee44a17a2e32bd7f219295efb9f95557f588c586570c40dcc8eb",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -536,8 +599,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -553,17 +624,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:178dbbc0fadef0487f45b19ae0efe7baae9a033fdaa86a597d9942f6f6ed2f06",
+      "hash": "sha256:5f6bee3289be87af83f8867310dade2a50c019f009594b147311f6ccbeb450be",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -593,8 +664,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -610,17 +689,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:73f0d78de4f1e94b5a9aff266b42e45c89c4c4b82e7369e6d0e3fac3e39971a2",
+      "hash": "sha256:fb2a4d52d8d43c6722ddd3ff06c848c03e096f50ea6c6be607d00993ad746699",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -650,8 +729,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -667,17 +754,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bc12abe041f48fd64aed21e964c8e4c3a682eae29c4058aecb652853f9b8ddea",
+      "hash": "sha256:c60b0035871801adb56b02a4f546c854b6f8b72be55422dee8b7b0a3a03cf39c",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -707,8 +794,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -724,17 +819,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a1e390bd7f8e0205887d9382bec82d1bc49e266a100fff085b296a423234aca6",
+      "hash": "sha256:53d543bc243bb8bf4cf34e29cc8947ebad409d1a2a1d58dd75c627efde331b50",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -764,8 +859,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -781,17 +884,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b40ee62f19287341cfde8374f6e592dea2cce5ede825291193006827bd167780",
+      "hash": "sha256:05421e021faa5cfba258c79d14e6fa48f93be4e4e004c0550458647959a5c67d",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 71518,
+        "triangles": 71559,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -821,8 +924,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -838,17 +949,17 @@
     },
     {
       "path": "medium-fi/whole-private-ranges-and-western-native-boundary.png",
-      "hash": "sha256:ee3df12c215864841af5d6e5c74b43c0ad0e875627a71a640af562ec6457bda9",
+      "hash": "sha256:0409c974d95567acee18f31835796226d40fb385732889642f5d2d8131cf572a",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -878,8 +989,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -895,17 +1014,17 @@
     },
     {
       "path": "medium-fi/three-open-native-courts-and-hip-roof-joints.png",
-      "hash": "sha256:a17c9049e9912cd54be9ef7f5b6797188cccca295064fbe1f1c558555b27b85c",
+      "hash": "sha256:0d14833094074f70baac9b14a2b89672d743f046099e0e4d61c0926c178713e2",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -935,8 +1054,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -952,17 +1079,17 @@
     },
     {
       "path": "medium-fi/east-pediment-basement-and-glazed-entrance-canopy.png",
-      "hash": "sha256:68ca18ceee8c36c6f0ac8a5a9201bf84422ee1b285885e73349c4ceed707e43d",
+      "hash": "sha256:168872c5c8d6ebae308715ec076bc558da56c6f826a7befff7c26ff3f79996bb",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -992,8 +1119,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1009,17 +1144,17 @@
     },
     {
       "path": "medium-fi/south-gallery-pilasters-attic-and-urn-silhouette.png",
-      "hash": "sha256:198ae87882623a72ae6c7f96dc3bab2abb22417a66e4b235b512f239a28e5504",
+      "hash": "sha256:878bab3708c2ac3bdfa564f6bb26172e06d2d033ebf72706e09b333c9c2f0068",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1049,8 +1184,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1066,17 +1209,17 @@
     },
     {
       "path": "medium-fi/clock-court-stage-open-lantern-and-deep-entry.png",
-      "hash": "sha256:51fb589f770459155bc8e6f576773c9b4850f2ecaa9e856bac90bec285892167",
+      "hash": "sha256:8da43863d4eb138a8d1c71b40dedae848cbdc2a73abb40338034afbc154b2c40",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1106,8 +1249,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1123,17 +1274,17 @@
     },
     {
       "path": "medium-fi/supported-clock-entry-stairs-and-closed-rear-doors.png",
-      "hash": "sha256:7639e1b396e5eae228117dcfa2a661207c45fabf24a3a17f49a581dc9da85757",
+      "hash": "sha256:9440c261571b9a785532ef58257a331ebe621fa01087509b3533ed9c73a06ee8",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1163,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1180,17 +1339,17 @@
     },
     {
       "path": "medium-fi/open-white-clock-lantern-and-cap.png",
-      "hash": "sha256:ee9d8809bef7b6afd2737e9dd190bb9cb3f20a6d5203e34b33b2771bfa5e565f",
+      "hash": "sha256:dc429a0f8ef566a87c0c8531362c7e21d8e586ccc052a31ea98d8fc55bd9440b",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1220,8 +1379,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1237,17 +1404,17 @@
     },
     {
       "path": "medium-fi/northern-dormers-chimneys-and-window-seating.png",
-      "hash": "sha256:6fa3336248938cd168871d854a2d7585ffc57e703de7065e091475631d38638e",
+      "hash": "sha256:a3beb29c94f52786f6e488ce5ee6779f788e322c8eeb5d2e42d1163dea065808",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1277,8 +1444,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1294,17 +1469,17 @@
     },
     {
       "path": "medium-fi/whole-palace-skyline.png",
-      "hash": "sha256:10b7c321d03aa7c54eb5922638fee0ef610692018a3d92a79f529ae7850978a9",
+      "hash": "sha256:6403f4d977950708283437d818ce75bf5f11c2acd6ae5b1d6afd38cf25676080",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1334,8 +1509,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1351,17 +1534,17 @@
     },
     {
       "path": "medium-fi/whole-palace-district.png",
-      "hash": "sha256:e3620e8a1e90d90386320d82e2b8abb411b4e5d07a7e62c1ec45020ee46dabae",
+      "hash": "sha256:7fc971bdc43fb1021c24db0dec7a8379328e1bb4dcaba526bb6b20448515077f",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1391,8 +1574,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1408,17 +1599,17 @@
     },
     {
       "path": "medium-fi/whole-palace-street.png",
-      "hash": "sha256:e1d3b325c100fc2b161233f446e9c711c7a37d3e131330c64244d9884cabbdfa",
+      "hash": "sha256:efc1d6265c5bc1936fc419c34723c7234fa518529d9758ed1c19710e717280bd",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:12b060bf07043f0dd89e9998978a88ad152e7dbf98166af98dd033dd3a6a2e0b",
+        "lodHash": "sha256:5e6d507f724e17d336e82f7c27c6efd9421ab1524f0a9e02b8051956ae2a3f15",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 85420,
+        "triangles": 86189,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1448,8 +1639,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1465,17 +1664,17 @@
     },
     {
       "path": "medium-fi/whole-palace-closeup.png",
-      "hash": "sha256:11667da2cf483f02c6291d9f50e0605fde48e7d02e30fceb031169dc1d43e402",
+      "hash": "sha256:298c2bc5b8b44cce8227d5ea9d0ea294f09eea81efd34a45b479d228c05c95ac",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1505,8 +1704,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1522,17 +1729,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5b70ff08a48d2333cbd7e36ecd59bbd69ed68ee9e4b77890f82eb921b6a2125c",
+      "hash": "sha256:12cbf4ef870d7a7d89ce45c8ee64750b58b9c66ff05339f8e2bfb0f70d3bf467",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:47e1a3dfef6b45df88cf484af2d96069ac1be870044ac70156cffd9ac9fc6622",
+        "lodHash": "sha256:e070197b8c0dfc4e3df70df8e7c7213e6541d4870965fc5db83e153c6e669384",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 77214,
+        "triangles": 77255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1562,8 +1769,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1579,17 +1794,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9fe509aa3961eb88a436d0000c038e833f271bec12a84f7b34cb03b6452da87e",
+      "hash": "sha256:3a034527051f900fd0facebb43c64eed420940d420a6a234cc41358a8d3b4dea",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:158505457578d67a72884638fc570e6c879bf835a89520f03856964740ca6eb7",
+        "lodHash": "sha256:a1a83917748cd75ba7b1aad0a30ff2f86a3bb0670fee0fa6916af6a2d21019bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 80210,
+        "triangles": 80255,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1619,8 +1834,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1636,17 +1859,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:24f03573e8f481c625be117b4d88b625cdf2f99966a406158f83b2ddc5782102",
+      "hash": "sha256:3008ad118c1e3e13bf585ea396f6f6e04f1016f8dd39cf9a22b6a29c1536f786",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:12b060bf07043f0dd89e9998978a88ad152e7dbf98166af98dd033dd3a6a2e0b",
+        "lodHash": "sha256:5e6d507f724e17d336e82f7c27c6efd9421ab1524f0a9e02b8051956ae2a3f15",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 85420,
+        "triangles": 86189,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1676,8 +1899,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,
@@ -1693,17 +1924,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4659b906434863c2b67e78056b0b2f2fcd891231f7b097814b649b61696229ea",
+      "hash": "sha256:5c568ab0a03ea4bdef88864f5e5c0a326dc204617ab6ee94e5d11f42ffc46e81",
       "state": {
         "assetId": "molen.worldgen.structure.kensington_palace",
         "runtimeHash": "sha256:973684d570e2356e8aec067e1ae09e8659c113bf29b10d95b5dbf8de9b83fc91",
-        "lodHash": "sha256:4b3a0a080a38d3a15d3f91456e738e6264e3d6d19f90592813a7b49ec40a2673",
+        "lodHash": "sha256:5c99873bfffdf54180f0d9b4c593f148c9c17b64444b3bcfeb11c7f448343d04",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 101482,
+        "triangles": 102869,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcp/kensington_palace/terrain-review.terrain.json",
@@ -1733,8 +1964,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.0399,
+          11.64,
+          -1.2599
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 33,
           "outlines": 1,

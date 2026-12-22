@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.al_jalali_fort",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.al_jalali_fort",
-    "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935"
+    "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255"
   },
-  "sourceHash": "sha256:73df761ec92c7dfeef0962e6ec758ba917b490fb64c07551b0a2f66c05c0c82f",
-  "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:f5d26efa4b31653253f90a1097e1084ebef9c7af9ffb65f53e47632ba8c79456",
+  "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
-      "bytes": 83164,
-      "gzipBytes": 23379,
-      "triangles": 959,
-      "cpuBytes": 77000,
-      "gpuBytes": 77000,
+      "hash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
+      "bytes": 88776,
+      "gzipBytes": 25446,
+      "triangles": 1000,
+      "cpuBytes": 82612,
+      "gpuBytes": 82612,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
-      "bytes": 215756,
-      "gzipBytes": 54528,
-      "triangles": 2683,
-      "cpuBytes": 208376,
-      "gpuBytes": 208376,
+      "hash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
+      "bytes": 270988,
+      "gzipBytes": 68443,
+      "triangles": 3348,
+      "cpuBytes": 263596,
+      "gpuBytes": 263596,
       "errorMeters": 0.75,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:777c6ab06d1940af64b3b77e71ba70ce706d8e19b61994411ed3733256e67daf",
-      "bytes": 276032,
-      "gzipBytes": 76120,
-      "triangles": 3391,
-      "cpuBytes": 268640,
-      "gpuBytes": 268640,
+      "hash": "sha256:0de03cebe7f74fd8f6cb9e66c645dcf4cf36638a0e7369169631eff20b85aba4",
+      "bytes": 365488,
+      "gzipBytes": 99506,
+      "triangles": 4422,
+      "cpuBytes": 358096,
+      "gpuBytes": 358096,
       "errorMeters": 0.33,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
-      "bytes": 370064,
-      "gzipBytes": 109371,
-      "triangles": 4387,
-      "cpuBytes": 362672,
-      "gpuBytes": 362672,
+      "hash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
+      "bytes": 521356,
+      "gzipBytes": 158937,
+      "triangles": 6004,
+      "cpuBytes": 513964,
+      "gpuBytes": 513964,
       "errorMeters": 0.13,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dc4ecb2db92f3378d8a1b2ae61d41841b4e3ed7761aaf4567977ccdc7a1a7e0c",
+      "hash": "sha256:c9a666329ef3125095d7839a13ee08cc9d5dd2aae2e30544a344bfb3cdadd5f5",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:bedc75ce9727ecf2baadeb5a733236f9bf4fddef69149a05f0b7971f88f532fc",
+      "hash": "sha256:1588e9d9307b2126be31a993b1b6d9936cb4571ec86121b983976d10416e6433",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1cf04e8cffb04dfe3d9bd0c11d79670d22db4a8681d7d7566e210ca0f981264f",
+      "hash": "sha256:e21bdfe0505e602f0351949cfaa1cd74878d23bac9f4a4eca9b49565f6aa84c8",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:42cd4773dc9a64d9dbe53052dc65e561c278f64de09c0759d017dc9654f209f4",
+      "hash": "sha256:36b0998941292c18e8c2d9f053ac93c4f846fa6030e4a6b53b2dd788a49cde9e",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:fc268983c7c969afe28bbde27d4a3cda3f5bbff47c6c966a8b92f6662e792205",
+      "hash": "sha256:b6d77df90b8a84abcacd11d9520e0ecf77ad29a583d750edcd394c52972ee6ab",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:07d0c15fb65e30940d6b969e58d8482d466a9fdd91275ab913138e3e7472420d",
+      "hash": "sha256:aaaaaf655f4590e15cb367fb4ed4088bb5a6be8b22454fe4dbf8c7e5ca198456",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5303953e8ffb220fd4b8dac07d771918d8087b73d1e50e3a213aeb3c2a146aec",
+      "hash": "sha256:f95607cf7668b1495c439914fa2ea944ef5badfb2bfad098b1579cc1786b0dd3",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:85badffd3d29d491f690a8c068a2234c7b713ef5a332ebf4937f8b492eb3ad4f",
+      "hash": "sha256:6499720a9c250c4ecab3ccc539cfddfdbabfa1e7ae41239e74ddcba75bdaafc2",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9187832c2bf962c64f726a8725263470c4c95853b8a6c503b71e601eb88818c0",
+      "hash": "sha256:baabcf407ef48de9325a8f9cc7d2fa59a1a14f1e120380c9ea88832993a58450",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:803d6561e3f61e30e6e39b9b2e6b1e75f52305c65e2f278a82a951908411efce",
+      "hash": "sha256:f2c796ed105259b8de9084a4cedeae0477de57ac8d62fbef46110439a7fefc47",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:455957cb8e52cd9950ed9d9c35e2d11dc4d94cef2d649f871ddc82661cc224bc",
+      "hash": "sha256:9bede9f697c6e0842690043c75913d925689d77bfeee6e85cbe0e9233dc01d57",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:829ab0ad11c64078e21b537f3ddb0b003863bf368548f004a73455f813f89133",
+      "hash": "sha256:66cc8e33f4df59d9d9dc06d458d833ab94e03aa8a17c3e434f8b1e42940a789e",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c5b8e77b9b09a778c8082068be3e9be25ecf215dc0f3029aaf784c190325b790",
+      "hash": "sha256:e746b1defdb55e208cf3d5a9ddd50abc164ed086bd3c1d6bb2c594ff5015616f",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/harbor-curtain-and-lower-stair.png",
-      "hash": "sha256:5ec5807bb0097e6f81c64325c9702fe5f164cb8e56d7935ff5e2f816c2d3e435",
+      "hash": "sha256:66c4d56d0cc454ad815c78dd937ca1f05229eb3dbcdf69f779d51574e8b9c5e2",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/enclosed-court-and-east-bastion.png",
-      "hash": "sha256:2309670115ede17e6467144455cd77aa1ff73cc4717dab8281ec3535e910c760",
+      "hash": "sha256:290745ea6b780a77ae21c4fba5a8669e50ffb7166b188b195f72fbb1c5130a27",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-approach-and-square-keep.png",
-      "hash": "sha256:5ad57de14b5f21abbcd8d2a1f199dbb6d4e1276caeebb2753d97ab63937a7948",
+      "hash": "sha256:e471b3027a168a1b02dcc5035c76333b598560e0017c9c22a29e0eb4060314f2",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-al-jalali-fort-skyline.png",
-      "hash": "sha256:78a32a044a4f56d265bd1e86b6dce482034b18a03f1eb7f633fc5c97a99a6410",
+      "hash": "sha256:1f09b2c9ab2ea73463ed9abd2828d7e177b1652d7ea73e6baf4069a2b34d8bf0",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-al-jalali-fort-district.png",
-      "hash": "sha256:5dfa42e8a419ddd49df29f68c3db6d242406a1c93d7b3e4e470598c2dc50f205",
+      "hash": "sha256:24d5dbcb3fc0315e5c1a86c389af3a0be3e49be774ace92b4cbcd2df1fc8e1a2",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-al-jalali-fort-street.png",
-      "hash": "sha256:36b40dad045bdd49b3a1d21cad8fc6c5520dd9936b215881a2f8eca5a6d249f4",
+      "hash": "sha256:33b13a8b0cc2b01c2f2d356017b6b92450d2af76264e4972e836e4e7806e8ff0",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:777c6ab06d1940af64b3b77e71ba70ce706d8e19b61994411ed3733256e67daf",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:0de03cebe7f74fd8f6cb9e66c645dcf4cf36638a0e7369169631eff20b85aba4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 36161,
+        "triangles": 37192,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-al-jalali-fort-closeup.png",
-      "hash": "sha256:8333ecefcb07acbc254bbeed69306b9d958c001a8c13e5b8b9f46779fbeabb59",
+      "hash": "sha256:b0280be1ca066b42d897dc155891dde7614e339c9467e46f973f1301de2c5168",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d880d514916578d42a90b78a3a5ef3775d6cc19bbf0cd6edfb8de72b5273c162",
+      "hash": "sha256:31e7aa62c7773045ae7c76c1e6051f5318d18da544ef556aefeac6a40f9af829",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:0ca69f083ee6da1a224313f36d79bf1e2befd5668dc9a4473b5ab3e8997cf714",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:f60776b59d3cb7d63affb96b14a2e734534dbc99f99910eb554f777561dc0525",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 33729,
+        "triangles": 33770,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:07d0c15fb65e30940d6b969e58d8482d466a9fdd91275ab913138e3e7472420d",
+      "hash": "sha256:aaaaaf655f4590e15cb367fb4ed4088bb5a6be8b22454fe4dbf8c7e5ca198456",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:beb5c75f9fd84872ccceb37489087a1350e24a9f95853f6e6c2d8d42e496596c",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:6d267f269b63e3de423e32db1c27c8ab7902783dc0c67632e8e47213d2faa7cc",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 35453,
+        "triangles": 36118,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:43def444457c39d501d6a60bdd5a745e9971e8db9c1f3088d55c3ffb219e45a9",
+      "hash": "sha256:55d3f5343e97dbbcd35f4c3c2a0317cd5955c1737f90ed516d318377f4e42420",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:777c6ab06d1940af64b3b77e71ba70ce706d8e19b61994411ed3733256e67daf",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:0de03cebe7f74fd8f6cb9e66c645dcf4cf36638a0e7369169631eff20b85aba4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 36161,
+        "triangles": 37192,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6593e2b07eab84c797364361e941ea1b2b2508ce143bf3cd0687044eda82c355",
+      "hash": "sha256:16e06c60731fa938550544330903e9a192731db921d73df01ecb6c99ac733406",
       "state": {
         "assetId": "molen.worldgen.structure.al_jalali_fort",
-        "runtimeHash": "sha256:5950ed4326effc6675b17ee737472bf81fc34a196dbbd1664b8e37f396808935",
-        "lodHash": "sha256:da870d4634060198b528b9f0860d4544137d8391728206768ac6969dd39f70d9",
+        "runtimeHash": "sha256:4a64d643ee3db06ece33d39d06f055e51f4c26ed4e58cb07a8e04ec046cb9255",
+        "lodHash": "sha256:5e58f4237fd5316471b33ccaf0dca435163f0322300b5c7aec6d3c05932e9801",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 37157,
+        "triangles": 38774,
         "groundY": -383,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tk/tk1/al_jalali_fort/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.93,
+        "reviewCenter": [
+          1.0724,
+          16.9834,
+          5.268
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

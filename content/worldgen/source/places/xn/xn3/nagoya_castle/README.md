@@ -14,4 +14,4 @@ Native main stone-cap and five tier polygons guide plan and12.48/16.71/23.57/31.
 
 Original GSI elevation PNGs retained unchanged;25663 fine-layer and258 coarse-fallback samples.1m review grid oversamples approximately3.9m/7.8m native pixels. Foundation/hidden-ground classification and epoch are unspecified; no survey accuracy or geodetic transformation claimed. Compatible host terrain is required; default coarse Earth terrain not certified. Footprint replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=nagoya_castle`. Add `--check` to verify exact regeneration. 56741 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=nagoya_castle`. Add `--check` to verify exact regeneration. 63732 triangles; 7 materials; no embedded photographs.

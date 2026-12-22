@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -986,10 +987,13 @@ function build(target, d) {
   frontScreen(out, face, d);
   drum(out, face, d);
 }
-export const buildBeijingImmaculateSkyline = (o) => build(o, 0),
-  buildBeijingImmaculateDistrict = (o) => build(o, 1),
-  buildBeijingImmaculateStreet = (o) => build(o, 2),
-  buildBeijingImmaculateCloseup = (o) => build(o, 3);
+export const buildBeijingImmaculateSkyline = outward((o) => build(o, 0), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+  buildBeijingImmaculateDistrict = outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+  buildBeijingImmaculateStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildBeijingImmaculateCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const beijingImmaculateStudy = {
   id: 'cathedral_of_the_immaculate_conception',
@@ -1000,7 +1004,7 @@ export const beijingImmaculateStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

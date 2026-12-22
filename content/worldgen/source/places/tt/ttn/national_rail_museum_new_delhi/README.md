@@ -16,4 +16,4 @@ The original elevation field controls the terrain and track grade. India’s com
 
 The structures represent the preserved railway yard in 2023. Rolling stock, station exhibits, gardens and interiors are outside this model.
 
-Build: `node content/worldgen/source/places/tt/ttn/national_rail_museum_new_delhi/models/generate-national-rail-museum-new-delhi.mjs`. Add `--check` to verify exact regeneration. 31720 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttn/national_rail_museum_new_delhi/models/generate-national-rail-museum-new-delhi.mjs`. Add `--check` to verify exact regeneration. 37989 triangles; 6 materials; no embedded photographs.

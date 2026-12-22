@@ -6,6 +6,7 @@ import {
   prism,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'stone_limestone', slot: 'wall', metallic: 0, roughness: 0.82 },
@@ -263,6 +264,6 @@ function build(out, sides, rows, mode) {
   }
   stair(out, details ? 17 : 5, details);
 }
-export const buildSkyline = (out) => build(out, 20, 6, 'skyline');
-export const buildDistrict = (out) => build(out, 37, 9, 'district');
-export const buildMaster = (out) => build(out, 64, 15, 'master');
+export const buildSkyline = outward((out) => build(out, 20, 6, 'skyline'), { ground: ['paving'], grade: -4 });
+export const buildDistrict = outward((out) => build(out, 37, 9, 'district'), { ground: ['paving'], grade: -4 });
+export const buildMaster = outward((out) => build(out, 64, 15, 'master'), { ground: ['paving'], grade: -4 });

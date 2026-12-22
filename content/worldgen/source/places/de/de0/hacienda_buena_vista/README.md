@@ -14,4 +14,4 @@ The pale west wall and red roof follow the cleared photograph. East finish, exac
 
 Original elevations are preserved. The roofline follows the measured manor section. Historic garden and warehouse grades are approximate.
 
-Build: `node content/worldgen/source/places/de/de0/hacienda_buena_vista/models/generate-manor.mjs`. Add `--check` to verify exact regeneration. 2508 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/de/de0/hacienda_buena_vista/models/generate-manor.mjs`. Add `--check` to verify exact regeneration. 2535 triangles; 5 materials; no embedded photographs.

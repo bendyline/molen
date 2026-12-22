@@ -2,6 +2,8 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildYadHistory } from './yad-history-geometry.mjs';
 
 const source = new URL(
@@ -94,10 +96,15 @@ function build(out, detail) {
   };
   buildYadHistory(emit, detail, r);
 }
-export const buildYadHistorySkyline = (o) => build(o, 0),
-  buildYadHistoryDistrict = (o) => build(o, 1),
-  buildYadHistoryStreet = (o) => build(o, 2),
-  buildYadHistoryCloseup = (o) => build(o, 3);
+export const buildYadHistorySkyline = layered(
+    outward((o) => build(o, 0), {
+      grade: -4,
+      maxTriangles: 1000,
+    }),
+  ),
+  buildYadHistoryDistrict = layered(outward((o) => build(o, 1), { grade: -4 })),
+  buildYadHistoryStreet = layered(outward((o) => build(o, 2), { grade: -4 })),
+  buildYadHistoryCloseup = layered(outward((o) => build(o, 3), { grade: -4 }));
 export const yadHistoryStudy = {
   id: 'holocaust_history_museum_yad_vashem',
   key: 'history',

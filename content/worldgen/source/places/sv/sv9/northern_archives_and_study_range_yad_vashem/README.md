@@ -16,7 +16,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-3,397 triangles; 6,837 vertices; 5 material groups; 290,312 bytes. Native bounds: -88.735, 0.000, -20.412 to 103.080, 21.230, 26.401. Source hash: `sha256:6a5c0e278685670e948ea304645311a0579e1ea216e3bd50a134d4101b9c93b7`.
+3,641 triangles; 7,325 vertices; 5 material groups; 310,808 bytes. Native bounds: -88.735, 0.000, -20.412 to 103.080, 21.230, 26.401. Source hash: `sha256:391c4c137f6db2559eea28b1b6c0bc122d4fba4706f7269dba22a07593bb768a`.
 
 undefined
 

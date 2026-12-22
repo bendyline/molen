@@ -8,6 +8,8 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.73, metallic: 0.15 },
@@ -277,7 +279,7 @@ function build(out, tier) {
   eastShelters(out, options);
 }
 
-export const buildSkyline = (out) => build(out, 'skyline');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildStreet = (out) => build(out, 'street');
-export const buildCloseup = (out) => build(out, 'closeup');
+export const buildSkyline = layered(outward((out) => build(out, 'skyline'), { grade: -2, maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, 'district'), { grade: -2 }));
+export const buildStreet = layered(outward((out) => build(out, 'street'), { grade: -2 }));
+export const buildCloseup = layered(outward((out) => build(out, 'closeup'), { grade: -2 }));

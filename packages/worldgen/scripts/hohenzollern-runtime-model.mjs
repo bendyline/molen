@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -100,7 +101,15 @@ function groundIslands(o) {
         [p[0], y0, p[1]],
       ];
       // The simple outer cut ring is clockwise in the native X/Z frame.
-      face(o, 'sandstone', [...panel].reverse(), color(plaster, 0.78));
+      // Where the Eagle Gate's own walls follow the cut, the earth's face stays just behind them.
+      const back = [...panel].reverse(),
+        n = normalFor(...back);
+      face(
+        o,
+        'sandstone',
+        back.map((v) => v.map((x, axis) => x - n[axis] * 0.05)),
+        color(plaster, 0.78),
+      );
     }
   }
 }
@@ -983,7 +992,8 @@ function rampExterior(_o, f, a, b, z, y0, y1, foot, wallHi, id, side) {
       [left, topLeft, z],
       [right, topRight, z],
     ];
-    if (side < 0) p.reverse();
+    // Outward: toward +z on the +z side.
+    if (side > 0) p.reverse();
     face(f, 'sandstone', p, color(plaster, 0.9));
   };
   for (let i = 1; i < cuts.length; i++) {
@@ -1001,6 +1011,54 @@ function rampExterior(_o, f, a, b, z, y0, y1, foot, wallHi, id, side) {
       section(left, right, hi, topLeft, topRight);
     }
   }
+}
+/** At a bend the straight pieces leave a wedge open on the outside: its deck, walls, top and roof. */
+function rampBend(o, id, a, v, b, y, covered) {
+  const unit = (p, q) => {
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+    },
+    u = unit(a, v),
+    w = unit(v, b),
+    turn = u[0] * w[1] - u[1] * w[0];
+  if (Math.abs(turn) < 0.02) return;
+  // Offsets to the left of the way are [-dz, dx]; the open side is away from the turn.
+  const side = turn > 0 ? -1 : 1,
+    at = (d, r) => [v[0] - d[1] * r * side, v[1] + d[0] * r * side],
+    width = id === 275154218 ? 1.5 : 1.7,
+    wallHi = covered ? 4.5 : 1.1,
+    inner = [at(u, width), at(w, width)],
+    outer = [at(u, width + 0.35), at(w, width + 0.35)],
+    up = (points, height, slot, c) => {
+      const q = points.map((p) => [p[0], height, p[1]]);
+      if (normalFor(...q)[1] < 0) q.reverse();
+      if (q.length === 3) tri(o, slot, q, c);
+      else face(o, slot, q, c);
+    },
+    upright = ([p, q], low, high, c, away) => {
+      const r = [
+          [p[0], low, p[1]],
+          [q[0], low, q[1]],
+          [q[0], high, q[1]],
+          [p[0], high, p[1]],
+        ],
+        n = normalFor(...r),
+        facing = n[0] * (p[0] - v[0]) + n[2] * (p[1] - v[1]) > 0;
+      if (facing !== away) r.reverse();
+      face(o, 'sandstone', r, c);
+    };
+  up([v, ...inner], y, id === 275154218 ? 'wood' : 'stone', id === 275154218 ? wood : stone);
+  const holes = rampPassages(outer[0], outer[1], 0, y, id),
+    foot = holes.length
+      ? Math.max(...holes.map((h) => h.hi))
+      : [275154213, 275154218].includes(id)
+        ? Math.max(0, y - 0.45)
+        : Math.min(y, buriedEdge(outer[0], outer[1]));
+  if (foot < y + wallHi) upright(outer, foot, y + wallHi, color(plaster, 0.9), true);
+  if (covered) up([v, ...outer], y + 4.5, 'stone', stone);
+  if (o.detail === 'skyline') return;
+  upright(inner, y, y + wallHi, plaster, false);
+  up([inner[0], inner[1], outer[1], outer[0]], y + wallHi, 'sandstone', trim);
 }
 function ramp(o, id, lo, hi, covered) {
   const p = points(id);
@@ -1021,6 +1079,11 @@ function ramp(o, id, lo, hi, covered) {
   const lengths = p.slice(1).map((b, i) => Math.hypot(b[0] - p[i][0], b[1] - p[i][1]));
   const total = lengths.reduce((a, b) => a + b, 0);
   let walked = 0;
+  for (let i = 1; i < p.length - 1; i++) {
+    walked += lengths[i - 1];
+    rampBend(o, id, p[i - 1], p[i], p[i + 1], lo + ((hi - lo) * walked) / total, covered);
+  }
+  walked = 0;
   for (let i = 1; i < p.length; i++) {
     const a = p[i - 1],
       b = p[i],
@@ -1051,7 +1114,7 @@ function ramp(o, id, lo, hi, covered) {
         [len, y1 + wallHi, z],
         [0, y0 + wallHi, z],
       ];
-      if (side < 0) q.reverse();
+      if (side > 0) q.reverse();
       if (o.detail !== 'skyline') face(f, 'sandstone', q, plaster);
       const exterior = [
         [
@@ -1071,7 +1134,7 @@ function ramp(o, id, lo, hi, covered) {
         [0, y0 + wallHi, outer],
         [len, y1 + wallHi, outer],
       ];
-      if (side < 0) exterior.reverse();
+      if (side > 0) exterior.reverse();
       if ([275154213, 275154218].includes(id)) face(f, 'sandstone', exterior, color(plaster, 0.9));
       else
         rampExterior(
@@ -1140,6 +1203,99 @@ function ramp(o, id, lo, hi, covered) {
       }
   }
 }
+/** Coping and merlons along a bastion wall's top. */
+function battlements(f, o, len, hi) {
+  if (o.detail !== 'skyline') box(f, 'sandstone', [0, hi, -0.6], [len, hi + 0.4, 0.03], trim);
+  if (fine(o))
+    for (let xx = 0.25; xx < len - 0.6; xx += 2.1)
+      box(f, 'sandstone', [xx, hi + 0.4, -0.5], [xx + 0.85, hi + 0.95, 0.03], plaster);
+}
+/**
+ * The bastions below the upper gate, either side of the entrance loops. Each is a terrace filled up
+ * behind its mapped wall, as air photographs show them, at the level of the road it lies beside.
+ * `wall` runs along the outside, `back` closes the outline against the platform and under the road.
+ */
+function lowerBastions(outline, clipped) {
+  const nearest = (x, z) =>
+    outline.reduce((best, p) =>
+      Math.hypot(p[0] - x, p[1] - z) < Math.hypot(best[0] - x, best[1] - z) ? p : best,
+    );
+  const [north, south] = clipped
+    .filter((p) => Math.abs(p[0] - 29) < 0.001)
+    .sort((p, q) => p[1] - q[1]);
+  const between = (from, to) => {
+    const n = outline.length,
+      start = outline.indexOf(from),
+      way = [from];
+    for (const step of [1, n - 1]) {
+      const path = [from];
+      for (let i = start; outline[i] !== to; ) {
+        i = (i + step) % n;
+        path.push(outline[i]);
+      }
+      if (path.every((p) => p[0] > 29)) return path;
+    }
+    return way;
+  };
+  const first = (z) =>
+    outline
+      .filter((p) => p[0] > 29 && Math.sign(p[1]) === Math.sign(z))
+      .sort((p, q) => p[0] - q[0])[0];
+  return [
+    {
+      floor: 20.8,
+      top: 22,
+      wall: [north, ...between(first(-1), nearest(69.4, -3.8)), [57.4, 8.8], [53.6, 8.4]],
+      back: [
+        [54.6, 3.2],
+        [52.3, -0.1],
+        [47.6, -1.4],
+        [43, -2],
+        [43, -21.5],
+        [29, -21.5],
+      ],
+    },
+    {
+      floor: 9.5,
+      top: 11.4,
+      wall: [south, ...between(first(1), nearest(55.4, 37)), [55.2, 30.2], [53.2, 29.2]],
+      back: [
+        [51, 33.6],
+        [46.5, 36.8],
+        [42.9, 38.6],
+        [39.2, 38.3],
+        [36.3, 35.4],
+        [35.6, 31.4],
+        [37.1, 28.1],
+        [28.6, 28.1],
+      ],
+    },
+  ];
+}
+function lowerBastion(o, { floor, top, wall, back }) {
+  const p = [...wall, ...back],
+    sign = area(p) < 0 ? -1 : 1;
+  cap(o, p, floor, 'stone', [0.69, 0.66, 0.57]);
+  for (let i = 1; i < wall.length; i++) {
+    const [a, b] = sign > 0 ? [wall[i - 1], wall[i]] : [wall[i], wall[i - 1]],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      f = edgeFrame(o, b, a);
+    panel(f, len, buriedEdge(a, b), top, [], 'sandstone', color(plaster, 0.85));
+    if (o.detail !== 'skyline')
+      face(
+        f,
+        'sandstone',
+        [
+          [len, floor, -0.6],
+          [0, floor, -0.6],
+          [0, top, -0.6],
+          [len, top, -0.6],
+        ],
+        color(plaster, 0.85),
+      );
+    battlements(f, o, len, top);
+  }
+}
 function bastions(o) {
   // Keep the major bastion corners; omit sub-metre survey jogs at skyline range.
   const outline = ring(93612350, o.detail === 'skyline' ? 1.6 : 0.09);
@@ -1182,20 +1338,16 @@ function bastions(o) {
     color(plaster, 0.85),
   );
 
-  edges(o, outline, (f, len, i) => {
-    const a = outline[i],
-      b = outline[(i + 1) % outline.length];
-    const x = (a[0] + b[0]) / 2;
-    if (x > 65) return; // Eagle entry and loop walls supply this end's open enclosure.
-    const lo = x > 29 ? 0 : 17,
-      hi = x > 29 ? 22 : 30;
-    panel(f, len, lo, hi, [], 'sandstone', color(plaster, 0.85));
-    if (near(o)) masonry(f, len, lo + 0.2, hi - 0.3, [], i);
-    if (o.detail !== 'skyline') box(f, 'sandstone', [0, hi, -0.6], [len, hi + 0.4, 0.03], trim);
-    if (fine(o))
-      for (let xx = 0.25; xx < len - 0.6; xx += 2.1)
-        box(f, 'sandstone', [xx, hi + 0.4, -0.5], [xx + 0.85, hi + 0.95, 0.03], plaster);
+  // The decorated wall round the upper platform.
+  edges(o, clipped, (f, len, i) => {
+    const a = clipped[i],
+      b = clipped[(i + 1) % clipped.length];
+    if (Math.abs(a[0] - 29) < 0.001 && Math.abs(b[0] - 29) < 0.001) return;
+    panel(f, len, 17, 30, [], 'sandstone', color(plaster, 0.85));
+    if (near(o)) masonry(f, len, 17.2, 29.7, [], i);
+    battlements(f, o, len, 30);
   });
+  for (const terrace of lowerBastions(outline, clipped)) lowerBastion(o, terrace);
   if (near(o))
     for (const [x, z] of [
       [-52.2, -43.5],
@@ -1278,13 +1430,23 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildHohenzollernReviewedMaster = (o) =>
-  buildHohenzollernRuntime(translated(o), 'closeup');
-export const buildHohenzollernReviewedCloseup = (o) =>
-  buildHohenzollernRuntime(translated(o), 'closeup');
-export const buildHohenzollernReviewedStreet = (o) =>
-  buildHohenzollernRuntime(translated(o), 'street');
-export const buildHohenzollernReviewedDistrict = (o) =>
-  buildHohenzollernRuntime(translated(o), 'district');
-export const buildHohenzollernReviewedSkyline = (o) =>
-  buildHohenzollernRuntime(translated(o, true), 'skyline');
+export const buildHohenzollernReviewedMaster = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedCloseup = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedStreet = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'street'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedDistrict = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'district'),
+  { grade: -22, maxTriangles: 4000 },
+);
+export const buildHohenzollernReviewedSkyline = outward(
+  (o) => buildHohenzollernRuntime(translated(o, true), 'skyline'),
+  { grade: -22, maxTriangles: 1000 },
+);

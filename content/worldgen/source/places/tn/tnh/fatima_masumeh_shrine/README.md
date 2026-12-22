@@ -16,4 +16,4 @@ The original 256-meter provider field remains unchanged. The relief includes pro
 
 This is the historic shrine exterior with the two central courts. Adjacent Azam Mosque, modern outer halls and interiors are outside scope.
 
-Build: `node content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/models/generate-shrine.mjs`. Add `--check` to verify exact regeneration. 14218 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnh/fatima_masumeh_shrine/models/generate-shrine.mjs`. Add `--check` to verify exact regeneration. 18264 triangles; 7 materials; no embedded photographs.

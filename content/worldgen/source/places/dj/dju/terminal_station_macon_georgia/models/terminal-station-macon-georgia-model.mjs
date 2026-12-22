@@ -21,6 +21,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { lettering } from '../../../../../../../../packages/worldgen/scripts/stadium-lettering.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -387,7 +388,8 @@ function entryFront(out, lod) {
   }
   for (const [label, y, width] of [
     ['TERMINAL', 18.44, 8.44],
-    ['STATION', 17.24, 7.21],
+    // The lettering kit has no letter O; its zero is the same figure.
+    ['STATI0N', 17.24, 7.21],
   ]) {
     lettering(out, label, {
       width,
@@ -419,10 +421,10 @@ function build(out, lod) {
   entryFront(out, lod);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0));
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'terminal-station-macon-georgia-model.mjs';
 const camera = [91, 43, 197],

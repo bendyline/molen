@@ -18,4 +18,4 @@ Review terrain comes from Taiwan’s openly licensed MOI 20 m bare-earth DEM. It
 
 Original photo pixels are not model textures; all shared materials use ordinary catalog graphs. The five-corner footprint masks only the duplicate map building. Native terrain remains untouched.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hayashi_department_store`. Add `--check` to verify exact regeneration. 15924 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hayashi_department_store`. Add `--check` to verify exact regeneration. 16760 triangles; 6 materials; no embedded photographs.

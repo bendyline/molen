@@ -1,4 +1,5 @@
 /** Detailed medium-fi component derivative; the original sculptural master is preserved. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   beamPath,
   sphere as detailedSphere,
@@ -960,10 +961,10 @@ function build(out) {
   workshop(out);
 }
 
-export const grosCloseup = build;
+export const grosCloseup = outward(build, { maxTriangles: 64000 });
 export const grosComponents = { pavilion, belfry, workshop, clock, ribbedRoof };
 
-export const grosSkyline = (() => {
+export const grosSkyline = outward((() => {
   const stone = [0.76, 0.73, 0.63],
     light = [0.86, 0.83, 0.71],
     lead = [0.27, 0.31, 0.32],
@@ -1209,10 +1210,10 @@ export const grosSkyline = (() => {
   }
 
   return grosSkyline;
-})();
+})(), { maxTriangles: 1000 });
 
 /** District architecture is authored as a complete ensemble rather than pruned ornaments. */
-export function grosDistrict(out) {
+export const grosDistrict = outward(function grosDistrict(out) {
   grosSkyline(out, true);
   // Numerals, gilded dial frames, weekday aperture and lunar hemisphere remain legible nearby.
   const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
@@ -1321,4 +1322,4 @@ export function grosDistrict(out) {
     [0.23, 0.28, 0.26],
   );
   for (const x of [-0.62, 0.62]) smallBust(fountain, x, 4.1, 0.24, 0.9, stone);
-}
+}, { maxTriangles: 4000 });

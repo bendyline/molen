@@ -12,6 +12,7 @@ import {
 import { outwardRing } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import plan from '../shelter-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   granite: surface('wall', 'stone_granite', 0.96),
@@ -1192,8 +1193,8 @@ function build(out, level) {
   lantern(out, level);
   cloister(out, level);
 }
-export const buildSkyline = (out) => distant(out, 0);
-export const buildDistrict = (out) => distant(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => distant(out, 0), { ground: ['paving'], grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => distant(out, 1), { ground: ['paving'], grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['paving'], grade: -3, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['paving'], grade: -3 });
 export const buildMaster = buildCloseup;

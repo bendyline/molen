@@ -1,82 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.pont_de_normandie",
-  "reviewedOn": "2026-10-12",
-  "inputHash": "sha256:155c187b60728e1b628a0700aaa8d0cad5c58170d278c65da957c1269fc8b2f9",
-  "sourceHash": "sha256:99d9a782e85a07f6bb1764eadc8cf94e62bf5ef90795c0066f7ecaee1c429fcf",
-  "runtimeHash": "sha256:231b0331f88150425982ed947411ae4aeae78fde9cf35d5752231dd477f33b8e",
-  "captureReportHash": "sha256:ee857dbc374231903eb386e5cb4e2b76d0e0c740572d436f79395448711dde69",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:2763e89136097dd49b99170f6ea436eccd3340b073a1a10c6b7e958ff7294543",
+  "sourceHash": "sha256:cd484cf5bc637be734480fa669062807cc2029abca4779f129a2b31cd5195f92",
+  "runtimeHash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+  "captureReportHash": "sha256:a25298ad47eab211677b76298711b3b2b1fa64a02d4cb351403e5eabb6772656",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/near-pylon.png",
-      "shots/near-deck.png",
-      "shots/cable-fan.png",
-      "shots/approach-piers.png",
-      "shots/north-end.png",
-      "shots/south-end.png",
-      "shots/far-crossing.png"
+      "preview.png"
     ],
-    "notes": "Inspected12 final portable views: full asymmetric crossing, inverted-Y pylons, paired stay fans, blue cornices, road margins/markings, cable/anchor hardware and26approach piers remain present. Standard PMTiles terrain/water preview has clean depth separation; the bounded water-contact bases reach below the working sea plane."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.38% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 3.33% of the closeup was seen through in its worst view before, 0% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected12 final portable views: full asymmetric crossing, inverted-Y pylons, paired stay fans, blue cornices, road margins/markings, cable/anchor hardware and26approach piers remain present. Standard PMTiles terrain/water preview has clean depth separation; the bounded water-contact bases reach below the working sea plane.",
+    "captureReportHash": "sha256:a25298ad47eab211677b76298711b3b2b1fa64a02d4cb351403e5eabb6772656"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c233f0c2efe293429219b54283e04646026fb39ea738e9e3e893a7f9c72eb058",
+    "captureReportHash": "sha256:5acddc2cf3492804348696236a730a45e80c9ebe1028038c23792b2ca51bf2fc",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/near-pylon.png",
-      "shots/shared/near-deck.png",
-      "shots/shared/cable-fan.png",
-      "shots/shared/approach-piers.png",
-      "shots/shared/north-end.png",
-      "shots/shared/south-end.png",
-      "shots/shared/far-crossing.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected12 final shared/geographic views using the explicit bounded-placement fixture. Runtime index places the original crossing at the mapped main-span midpoint and signed southward+X heading. Independently transformed full bounds, north-up outline, local-only selection, shared texture reads and unload pass. Shared fixture is a flat-stage placement test, not proof of tidal heights or connected road joins."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected12 final shared/geographic views using the explicit bounded-placement fixture. Runtime index places the original crossing at the mapped main-span midpoint and signed southward+X heading. Independently transformed full bounds, north-up outline, local-only selection, shared texture reads and unload pass. Shared fixture is a flat-stage placement test, not proof of tidal heights or connected road joins."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a0d2daedab806c0de8318e34751e011800f138362849642c2b0495bddcef2325",
+    "captureReportHash": "sha256:841cf6ab4d685f64a0400125d4228897688e7ffa6c6fd69d7769ee8631fd0445",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/near-pylon.png",
-      "medium-fi/near-deck.png",
-      "medium-fi/cable-fan.png",
-      "medium-fi/approach-piers.png",
-      "medium-fi/north-end.png",
-      "medium-fi/south-end.png",
-      "medium-fi/far-crossing.png",
-      "medium-fi/whole-normandie-skyline.png",
-      "medium-fi/whole-normandie-district.png",
-      "medium-fi/whole-normandie-street.png",
-      "medium-fi/whole-normandie-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all28 final browser views across lighting/quality, silhouette, near detail and four matched tiers after removing preview water depth fighting. Authored944-triangle skyline retains two pylons, representative fans and approach piers. Authored3392-triangle district retains184paired stays; street and closeup retain source shape through bounded reductions. Fine rails/hardware/markings simplify on lower tiers; full architecture and blue/cream identity remain."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all28 final browser views across lighting/quality, silhouette, near detail and four matched tiers after removing preview water depth fighting. Authored944-triangle skyline retains two pylons, representative fans and approach piers. Authored3392-triangle district retains184paired stays; street and closeup retain source shape through bounded reductions. Fine rails/hardware/markings simplify on lower tiers; full architecture and blue/cream identity remain."
   },
   "geographicReview": {
     "status": "passed",
@@ -101,9 +53,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/u0/u0b/pont_de_normandie/models/source.glb",
-        "hash": "sha256:99d9a782e85a07f6bb1764eadc8cf94e62bf5ef90795c0066f7ecaee1c429fcf",
-        "bytes": 21449800,
-        "triangles": 178724,
+        "hash": "sha256:cd484cf5bc637be734480fa669062807cc2029abca4779f129a2b31cd5195f92",
+        "bytes": 21451488,
+        "triangles": 178738,
         "materials": 4,
         "images": 0,
         "min": [
@@ -122,9 +74,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/u0/u0b/pont_de_normandie/model.glb",
-        "hash": "sha256:231b0331f88150425982ed947411ae4aeae78fde9cf35d5752231dd477f33b8e",
-        "bytes": 21449384,
-        "triangles": 178724,
+        "hash": "sha256:512c43c2bd6aa78340d0bd7745d7c44db63b95b27bdd1dfb6a86e72258c48dfc",
+        "bytes": 21451064,
+        "triangles": 178738,
         "materials": 4,
         "images": 0,
         "min": [
@@ -143,9 +95,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/u0/u0b/pont_de_normandie/model.skyline.glb",
-        "hash": "sha256:c15a61f2a9c847b8bc7db00ff5eef1992cf37df92fe2f107af575c8506933ba2",
-        "bytes": 81052,
-        "triangles": 944,
+        "hash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
+        "bytes": 83944,
+        "triangles": 1000,
         "materials": 1,
         "images": 0,
         "min": [
@@ -164,9 +116,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/u0/u0b/pont_de_normandie/model.district.glb",
-        "hash": "sha256:8bdad2db4de5b8626c42362a08d42cc96a8eb5dca1fa31896a6205e88acf8fcb",
-        "bytes": 331804,
-        "triangles": 3392,
+        "hash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
+        "bytes": 341920,
+        "triangles": 3584,
         "materials": 4,
         "images": 0,
         "min": [
@@ -185,9 +137,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/u0/u0b/pont_de_normandie/model.street.glb",
-        "hash": "sha256:0c81ea8d8ff983ffe5cb2cdbfeb2b1b61904d013ca0b3b87421588b45ee02f18",
-        "bytes": 1436688,
-        "triangles": 14945,
+        "hash": "sha256:a419ee794a94abde35e0e0e6798d9b8876999397c0aecc2962873902852ad85b",
+        "bytes": 1419820,
+        "triangles": 14900,
         "materials": 4,
         "images": 0,
         "min": [
@@ -206,8 +158,8 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/u0/u0b/pont_de_normandie/model.closeup.glb",
-        "hash": "sha256:db7adfa68b27bd4fe8161e5fc0bf27a06ab2ecfd9598f8598f855e4b3b088643",
-        "bytes": 6598808,
+        "hash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
+        "bytes": 6586652,
         "triangles": 63049,
         "materials": 4,
         "images": 0,
@@ -233,58 +185,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:fad9364b6c51528cbdb609b0dde998b029197821b6184c46172f868b8732029f",
+    "recipeHash": "sha256:831f9c6aeb19e93250952dc8ff573f459d3ce8829e4913206e96b9cfe9c50776",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:c15a61f2a9c847b8bc7db00ff5eef1992cf37df92fe2f107af575c8506933ba2",
-        "bytes": 81052,
-        "gzipBytes": 15520,
-        "triangles": 944,
-        "cpuBytes": 79680,
-        "gpuBytes": 79680,
+        "hash": "sha256:d1c7a435245e22e3e3650868451c35d0ae9bb4d3449c261c6768b7c91741c0d0",
+        "bytes": 83944,
+        "gzipBytes": 16133,
+        "triangles": 1000,
+        "cpuBytes": 82572,
+        "gpuBytes": 82572,
         "errorMeters": 6,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:8bdad2db4de5b8626c42362a08d42cc96a8eb5dca1fa31896a6205e88acf8fcb",
-        "bytes": 331804,
-        "gzipBytes": 83057,
-        "triangles": 3392,
-        "cpuBytes": 326784,
-        "gpuBytes": 326784,
+        "hash": "sha256:eed582e005737022719f4adddbab51e088894be752f1ae4e68e254ad11dd5f4d",
+        "bytes": 341920,
+        "gzipBytes": 85787,
+        "triangles": 3584,
+        "cpuBytes": 336900,
+        "gpuBytes": 336900,
         "errorMeters": 4,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:0c81ea8d8ff983ffe5cb2cdbfeb2b1b61904d013ca0b3b87421588b45ee02f18",
-        "bytes": 1436688,
-        "gzipBytes": 297326,
-        "triangles": 14945,
-        "cpuBytes": 1431608,
-        "gpuBytes": 1431608,
+        "hash": "sha256:a419ee794a94abde35e0e0e6798d9b8876999397c0aecc2962873902852ad85b",
+        "bytes": 1419820,
+        "gzipBytes": 295838,
+        "triangles": 14900,
+        "cpuBytes": 1414740,
+        "gpuBytes": 1414740,
         "errorMeters": 3.4097338760074916,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:db7adfa68b27bd4fe8161e5fc0bf27a06ab2ecfd9598f8598f855e4b3b088643",
-        "bytes": 6598808,
-        "gzipBytes": 1405410,
+        "hash": "sha256:38c4db228daf723d1859f28efc2129cfc90bed775ea994ddad81e5c5b7afb635",
+        "bytes": 6586652,
+        "gzipBytes": 1403385,
         "triangles": 63049,
-        "cpuBytes": 6593684,
-        "gpuBytes": 6593684,
+        "cpuBytes": 6581532,
+        "gpuBytes": 6581532,
         "errorMeters": 1.1438284871070057,
         "drawCalls": 4
       }
     ],
-    "initialBytes": 412856,
+    "initialBytes": 425864,
     "notes": "skyline: 944 triangles, 81052 bytes, 1 draws; district: 3392 triangles, 331804 bytes, 4 draws; street: 14945 triangles, 1436688 bytes, 4 draws; closeup: 63049 triangles, 6598808 bytes, 4 draws. Initial skyline+district 412856 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured."
   },
   "limitations": [

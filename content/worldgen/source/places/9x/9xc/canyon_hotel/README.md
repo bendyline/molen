@@ -22,4 +22,4 @@ Historic point/bearing approximate±100m/25degrees; native terrain is current co
 
 Whole intrinsic named hotel modeled; no detached stables/roads/natural hills/trees/people/interior furnishings or modern replacement included.
 
-Build: `node content/worldgen/source/places/9x/9xc/canyon_hotel/models/generate-canyon-hotel.mjs`. Add `--check` to verify exact regeneration. 24915 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9x/9xc/canyon_hotel/models/generate-canyon-hotel.mjs`. Add `--check` to verify exact regeneration. 25121 triangles; 5 materials; no embedded photographs.

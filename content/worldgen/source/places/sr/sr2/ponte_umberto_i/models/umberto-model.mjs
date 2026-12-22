@@ -4,6 +4,8 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const umbertoControls = {
   half: 52.554,
@@ -593,7 +595,7 @@ export function buildUmbertoSiteLevel(target, level = 'master') {
     paving(C.half + 0.85, C.half + 2, 6.3, 12.25, 'paving', colors.walk);
   }
 }
-export const buildUmbertoSkyline = (out) => buildUmbertoSiteLevel(out, 'skyline');
-export const buildUmbertoDistrict = (out) => buildUmbertoSiteLevel(out, 'district');
-export const buildUmbertoStreet = (out) => buildUmbertoSiteLevel(out, 'street');
-export const buildUmbertoCloseup = (out) => buildUmbertoSiteLevel(out, 'closeup');
+export const buildUmbertoSkyline = layered(outward((out) => buildUmbertoSiteLevel(out, 'skyline'), { ground: ['paving', 'road'], open: ['glass'], maxTriangles: 1000 }));
+export const buildUmbertoDistrict = layered(outward((out) => buildUmbertoSiteLevel(out, 'district'), { ground: ['paving', 'road'], open: ['glass'] }));
+export const buildUmbertoStreet = layered(outward((out) => buildUmbertoSiteLevel(out, 'street'), { ground: ['paving', 'road'], open: ['glass'] }));
+export const buildUmbertoCloseup = layered(outward((out) => buildUmbertoSiteLevel(out, 'closeup'), { ground: ['paving', 'road'], open: ['glass'] }));

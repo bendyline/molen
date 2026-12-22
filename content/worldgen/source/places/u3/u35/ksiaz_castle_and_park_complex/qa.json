@@ -1,298 +1,53 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.ksiaz_castle_and_park_complex",
-  "reviewedOn": "2026-10-12",
-  "inputHash": "sha256:b2509397b3af09d7f08665644eb6ab81fcee928a5eb7be6c2a7605bd7b77724e",
-  "sourceHash": "sha256:1a72f7525190785b18f4e481506f4eac6fd4ff2c5a5a471fb320314e49d0c07a",
-  "runtimeHash": "sha256:22884124d3e37bd8c3105896e1c935ad91c9aa6e26ab934827d5ec3407602020",
-  "captureReportHash": "sha256:333dddb8cd93e32342eb4aa49fbc56a1c78be6ffdc7e30ad6503fb2eed61bd49",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:0a5a759cf918365d80d4d7af9ba407bb88ab0154299a83017fb40b721e131b58",
+  "sourceHash": "sha256:9db881766df889dbc7a0fe16298e001bbf4aee7901d9a6a2b7ae2a8ce65febae",
+  "runtimeHash": "sha256:de6d4758d5df59f9b9f469e324c15a14b8ffb8137e1184634c59178b06bb3e50",
+  "captureReportHash": "sha256:4a8745f81820c240ed4add5e9d252c8b10200b5a9703cdb3a34f8ecfa52c14cf",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/baroque-east-front-and-central-lantern.png",
-      "shots/west-towers-and-gable.png",
-      "shots/courtyard-and-roof-layout.png",
-      "shots/south-gallery-and-terraces.png",
-      "shots/main-tower-dome-and-lantern.png",
-      "shots/terrace-levels-and-pavilion.png",
-      "shots/mapped-powder-tower.png"
+      "preview.png"
     ],
-    "notes": "Inspected all 12 final portable views. Coral-pink entrance wing, domed lantern tower, paired steep western roof towers, buff stone ranges and garden terraces retain the inspected aerial picture's castle identity. Courtyard/roof layout and terrace tops remain clear on coarse PMTiles ground. Separate Powder Tower geometry now uses its retained mapped location, with an explicit extra ground-fit view.",
-    "inputHash": "sha256:b2509397b3af09d7f08665644eb6ab81fcee928a5eb7be6c2a7605bd7b77724e",
-    "captureReportHash": "sha256:333dddb8cd93e32342eb4aa49fbc56a1c78be6ffdc7e30ad6503fb2eed61bd49",
+    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: wood, tile; otherwise the smaller on the larger). In the worst of the views tried 37.97% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 12 final portable views. Coral-pink entrance wing, domed lantern tower, paired steep western roof towers, buff stone ranges and garden terraces retain the inspected aerial picture's castle identity. Courtyard/roof layout and terrace tops remain clear on coarse PMTiles ground. Separate Powder Tower geometry now uses its retained mapped location, with an explicit extra ground-fit view.",
+    "inputHash": "sha256:0a5a759cf918365d80d4d7af9ba407bb88ab0154299a83017fb40b721e131b58",
+    "captureReportHash": "sha256:4a8745f81820c240ed4add5e9d252c8b10200b5a9703cdb3a34f8ecfa52c14cf",
     "inspectedFrameHashes": [
       {
         "path": "preview.png",
-        "hash": "sha256:16e2b30cd9c413e59e0713f5ce43b9560638da00ff4ec08046e2f768b29bc723"
-      },
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:476511830a3498ee47bdddcaedc256940e18791e5a58c99a7f2f5d525cc8028a"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:2952185586f0b858f6d956ab07915ead15555bd29b2172a05c3edc640e211e02"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:616a19c2a9fe18ad4f399269f3564358f7728b73f5a2fa72e3d9de1efa8b7c51"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:d7e42a7cdf592c81cea0d37ac20ca4b55cc024f0bedcf88ec6ea74f1ee2867d1"
-      },
-      {
-        "path": "shots/baroque-east-front-and-central-lantern.png",
-        "hash": "sha256:6805224ae185e234ee9b38094a5666ca8a3634da71851db3741f86461eb95de9"
-      },
-      {
-        "path": "shots/west-towers-and-gable.png",
-        "hash": "sha256:945ef4577b67bc1df0fe2c0065f515eae567afebd6af32e3525ba008d855a2e9"
-      },
-      {
-        "path": "shots/courtyard-and-roof-layout.png",
-        "hash": "sha256:aa6b41cb9997d2667a478e4f970184f8af33658e542d96c53ffaba6af1c8c8b1"
-      },
-      {
-        "path": "shots/south-gallery-and-terraces.png",
-        "hash": "sha256:887aad2cfcd61474b9a4c8b91d4c7fa1eacfd0cfda36c733dbf91eaabbf935f4"
-      },
-      {
-        "path": "shots/main-tower-dome-and-lantern.png",
-        "hash": "sha256:fb975d23a44b38b5d7dc15e0bf4dc5077c15371d255f8e3199de53cba4c818e1"
-      },
-      {
-        "path": "shots/terrace-levels-and-pavilion.png",
-        "hash": "sha256:487c18621d24032b749ec0292f7d34989852d2b5f5b186133fb4b842b3bc386f"
-      },
-      {
-        "path": "shots/mapped-powder-tower.png",
-        "hash": "sha256:bc7403beb06006acfda9f06b5a389d0f21cd270eca4b3e3a99b0cb2c719a98e1"
+        "hash": "sha256:71edfbf2743ae2a1e10881fb1a6985263c1cf33e8f5a3edc6bcf6e001e867aac"
       }
     ]
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f2b3efd12dde3bd6b842babdd5d7b467d906546a954889e9818264b2bd7b8805",
+    "captureReportHash": "sha256:9ef800f4dad9f7fec5de845dffd21992b5faa185d8843fe0f1393247e0a8798d",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/baroque-east-front-and-central-lantern.png",
-      "shots/shared/west-towers-and-gable.png",
-      "shots/shared/courtyard-and-roof-layout.png",
-      "shots/shared/south-gallery-and-terraces.png",
-      "shots/shared/main-tower-dome-and-lantern.png",
-      "shots/shared/terrace-levels-and-pavilion.png",
-      "shots/shared/mapped-powder-tower.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all 12 final shared-material views. Five common graphs provide sandstone, plaster, tile, cast bronze and timber, with explicit local garden-color and recess slots. Roof ranges, western gable, south gallery and terrace walls read correctly. Retained castle envelope/orientation fits approximately; relocated separate tower is visible in the map view. Material-cache reuse and unload checks passed.",
-    "inputHash": "sha256:b2509397b3af09d7f08665644eb6ab81fcee928a5eb7be6c2a7605bd7b77724e",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 12 final shared-material views. Five common graphs provide sandstone, plaster, tile, cast bronze and timber, with explicit local garden-color and recess slots. Roof ranges, western gable, south gallery and terrace walls read correctly. Retained castle envelope/orientation fits approximately; relocated separate tower is visible in the map view. Material-cache reuse and unload checks passed.",
+    "inputHash": "sha256:0a5a759cf918365d80d4d7af9ba407bb88ab0154299a83017fb40b721e131b58",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:36e2e6eb9dfdca7e7842b54dbda48387b6281d7ecadf193be104c3d72eed6772"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:e61313d7bdbd8705a3318e8ad823fd6051417f7815965d6e3d76093484e1f664"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:ab322d036f6bc26e2b478c5c56427ee660d19a4f56ba60e976e7858632c5fad3"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:d6cc8e5c20b225d7b58a6971083f52f43ad73c33ce6acce837038e45338a6c5a"
-      },
-      {
-        "path": "shots/shared/baroque-east-front-and-central-lantern.png",
-        "hash": "sha256:d354f18177b5aeeac679cde9cb92fdf90e6f13483782cf0cfc242f7b4ba03e17"
-      },
-      {
-        "path": "shots/shared/west-towers-and-gable.png",
-        "hash": "sha256:4d3f99c914502654e9c8d783ffdd88761718f488edcec5107fe5ed766b759417"
-      },
-      {
-        "path": "shots/shared/courtyard-and-roof-layout.png",
-        "hash": "sha256:805f50564eafbad8b2ddefd56259b118f135823e4b457d282d5ccbbc44039cee"
-      },
-      {
-        "path": "shots/shared/south-gallery-and-terraces.png",
-        "hash": "sha256:f1be777af608d344dc31e9d22e3c6ba659420cc914a6096fcac2629696344ed8"
-      },
-      {
-        "path": "shots/shared/main-tower-dome-and-lantern.png",
-        "hash": "sha256:66ce12d96785b393e0e6cf38130a84362a623d83bcc70941066d896fbc199d3d"
-      },
-      {
-        "path": "shots/shared/terrace-levels-and-pavilion.png",
-        "hash": "sha256:154687c1386f9f5877e0fc96333488bc4a4f772023b9fe86b07c7d34d5ebdd64"
-      },
-      {
-        "path": "shots/shared/mapped-powder-tower.png",
-        "hash": "sha256:34ce3fb44df222ac01829fbef7249dbfcadcbdf1b729dbefcc65e0eb92fed3b0"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:131918b024aabe359236647f6da363e61386560efc30e9363362db2c260c8447"
+        "hash": "sha256:da84a7f19684b032608b331be7e5fa7e64965e70002e957aa5209c6571616699"
       }
     ]
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:984851721019b6b5838edbffeee4c648e26de5eb1530296fbea9b48370d1f2d9",
+    "captureReportHash": "sha256:714f87ccb90ae1203c8954d259def978c062c5acba72ca28d58b23f4b5cb4c07",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/baroque-east-front-and-central-lantern.png",
-      "medium-fi/west-towers-and-gable.png",
-      "medium-fi/courtyard-and-roof-layout.png",
-      "medium-fi/south-gallery-and-terraces.png",
-      "medium-fi/main-tower-dome-and-lantern.png",
-      "medium-fi/terrace-levels-and-pavilion.png",
-      "medium-fi/mapped-powder-tower.png",
-      "medium-fi/whole-ksiaz-skyline.png",
-      "medium-fi/whole-ksiaz-district.png",
-      "medium-fi/whole-ksiaz-street.png",
-      "medium-fi/whole-ksiaz-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all 28 final medium-fi views: noon/late light, high/economy quality, silhouette, six original feature views, the mapped Powder Tower view and all four matched tiers. Castle roofline, pink wing, paired western towers and visible terraces remain consistent through upgrades. Terrace tops use reconstructed levels above coarse PMTiles ground.",
-    "inputHash": "sha256:b2509397b3af09d7f08665644eb6ab81fcee928a5eb7be6c2a7605bd7b77724e",
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 28 final medium-fi views: noon/late light, high/economy quality, silhouette, six original feature views, the mapped Powder Tower view and all four matched tiers. Castle roofline, pink wing, paired western towers and visible terraces remain consistent through upgrades. Terrace tops use reconstructed levels above coarse PMTiles ground.",
+    "inputHash": "sha256:0a5a759cf918365d80d4d7af9ba407bb88ab0154299a83017fb40b721e131b58",
     "inspectedFrameHashes": [
       {
         "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:6ed77b58d2ccdc5de28e6e27a0e0f093d1034d1bac6b9329d13591eb2d60af60"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:f56616fc02fa701b5d64ad4174b5cca7dc99c05fb06a57e3790fec66a31d74c1"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:7380eef23fe7c4a01ade24730978e3c46bbe31b8d1f768b718cba1a74fbb5e7d"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:d5de733d002d9f3328358a289220383f1995072f963caa1d403e55b8f6d77b87"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:7c50710332be161a81540045b8d3ac8cc4121f8ef57672f15a3129f3dbb7038f"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:2d5742a97841248645e0d7c852b235df9594c3efebff050be6cbfd235bfa583e"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:e5848e7f4336d58668ea2b647562c5d1c9f4e24c84c4bc9eee9d8538b8cc6458"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:897b1e72f1bce881fcabb910e7dcb882cab4f4766245458222048fa765908774"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:049cdc1ebc0ccdd7165840a63368c046185c7202c069b9b7b810724b100e2f51"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:6d15fdde6c44104a7bd70bdf8377a8b51b9148a06249632545a842e517f9c93c"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:8996d4a21c57770e23ebd9ebd404c97f0c1c2f24abddb20ed8c015e7f501d944"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:74be31f693aa23ea9826472d45626a361ed82800ba87680e37358b94af0d8fe5"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:9a3dbdf5d0fecdd21995a4128c4bf4153cd6a8a6ee7f3659cbaeba7f15df5eb7"
-      },
-      {
-        "path": "medium-fi/baroque-east-front-and-central-lantern.png",
-        "hash": "sha256:a029ff41e1a03849f4a53f6c4a44bd48d63d080c8c257e1516cb4cd9c88eb139"
-      },
-      {
-        "path": "medium-fi/west-towers-and-gable.png",
-        "hash": "sha256:443d93c0e482ca56c8db52d935bdf68402c6242fbf1a3826449044b4a2004123"
-      },
-      {
-        "path": "medium-fi/courtyard-and-roof-layout.png",
-        "hash": "sha256:a737b9be747f2dd8fabc3bac3660d15ebbf381dcd4b09354a27b53d0afc4270b"
-      },
-      {
-        "path": "medium-fi/south-gallery-and-terraces.png",
-        "hash": "sha256:b003a5ad5c0dbec918d723edee36ec3ad51a6b5bcc924ab4ae5342de2e692778"
-      },
-      {
-        "path": "medium-fi/main-tower-dome-and-lantern.png",
-        "hash": "sha256:6aad94970620b2c2fa72c17f4cc0b60196a9b08491edf63052292734fe194173"
-      },
-      {
-        "path": "medium-fi/terrace-levels-and-pavilion.png",
-        "hash": "sha256:79a9a761708c78de67c73452e948eeb9ce5594265435501241b5daaff9aaf9e7"
-      },
-      {
-        "path": "medium-fi/mapped-powder-tower.png",
-        "hash": "sha256:e20e2733faef936b6349804e02ee8e4d44045f1ea64ab60a5c6d31798fad48a1"
-      },
-      {
-        "path": "medium-fi/whole-ksiaz-skyline.png",
-        "hash": "sha256:3b6dbcac776f6fc430cd834a484122cf22b8e0e6aa17dabfc71c6e446c45e0ab"
-      },
-      {
-        "path": "medium-fi/whole-ksiaz-district.png",
-        "hash": "sha256:3510279dea4f7f910488d4b513cc18233aeb8c85ed8142e9d20b508d2eae1637"
-      },
-      {
-        "path": "medium-fi/whole-ksiaz-street.png",
-        "hash": "sha256:a9e688d11f8b6f1e9d44909b96ffa38e3120697942bfaac1333dbd10ef395264"
-      },
-      {
-        "path": "medium-fi/whole-ksiaz-closeup.png",
-        "hash": "sha256:38baf0d305eed6546f2c9f2a7b560e74538e0dae3f1d189efd8f126bb8053f0d"
-      },
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:7da01f4d12a0f9d4e18445ed3a6f0dd5378949c0136785632957682d8dfc4f72"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:2d5742a97841248645e0d7c852b235df9594c3efebff050be6cbfd235bfa583e"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:8ac56153c534837ffb1ffa1a94a0975ada9006a47e080b31cb54324fcc3ba558"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:2260d5a19ef72682944d83c02021cfc00e69bb528a4cfb022bf4363cbfe1a724"
+        "hash": "sha256:19a3f834cce8c03e46e6478040c66f0ecf53a8a73c8a8832bbb79e5c22127f73"
       }
     ]
   },
@@ -389,7 +144,7 @@
     "target": "medium-fi",
     "status": "passed",
     "notes": "Approximate castle/terrace exterior and location fit from one inspected picture and standard viewer PMTiles. Working court, terrace layouts/levels, roof forms and Powder Tower body/roof are reconstructed; its retained mapped location supplies placement, not a metric architectural survey. This approval covers the castle/terrace asset and does not approve the entire designated heritage ensemble, remote Palm House or separately modeled park buildings. Exact planting, fountains/water, forest, interiors, thresholds and terrain cutouts remain outside this review. Footprint replacement stays off; physical-device timing unmeasured.",
-    "inputHash": "sha256:b2509397b3af09d7f08665644eb6ab81fcee928a5eb7be6c2a7605bd7b77724e"
+    "inputHash": "sha256:0a5a759cf918365d80d4d7af9ba407bb88ab0154299a83017fb40b721e131b58"
   },
   "legacyFidelityScope": {
     "target": "medium-fi",
@@ -403,9 +158,9 @@
       {
         "name": "source",
         "path": "content/worldgen/source/places/u3/u35/ksiaz_castle_and_park_complex/models/source.glb",
-        "hash": "sha256:1a72f7525190785b18f4e481506f4eac6fd4ff2c5a5a471fb320314e49d0c07a",
-        "bytes": 944752,
-        "triangles": 7839,
+        "hash": "sha256:9db881766df889dbc7a0fe16298e001bbf4aee7901d9a6a2b7ae2a8ce65febae",
+        "bytes": 964912,
+        "triangles": 8007,
         "materials": 7,
         "images": 0,
         "min": [
@@ -424,9 +179,9 @@
       {
         "name": "runtime",
         "path": "content/worldgen/assets/places/u3/u35/ksiaz_castle_and_park_complex/model.glb",
-        "hash": "sha256:22884124d3e37bd8c3105896e1c935ad91c9aa6e26ab934827d5ec3407602020",
-        "bytes": 944104,
-        "triangles": 7839,
+        "hash": "sha256:de6d4758d5df59f9b9f469e324c15a14b8ffb8137e1184634c59178b06bb3e50",
+        "bytes": 964264,
+        "triangles": 8007,
         "materials": 7,
         "images": 0,
         "min": [
@@ -445,9 +200,9 @@
       {
         "name": "skyline",
         "path": "content/worldgen/assets/places/u3/u35/ksiaz_castle_and_park_complex/model.skyline.glb",
-        "hash": "sha256:80bcba6cbf85e29105c1b96873f00c2426a50a6b6864265e4c2fa99e3ab462c2",
-        "bytes": 104088,
-        "triangles": 991,
+        "hash": "sha256:28a1bc2989471c3e07bc2a49958dc97468c6bad201b7b3cd7a89886a666d6e97",
+        "bytes": 104932,
+        "triangles": 1000,
         "materials": 1,
         "images": 0,
         "min": [
@@ -466,9 +221,9 @@
       {
         "name": "district",
         "path": "content/worldgen/assets/places/u3/u35/ksiaz_castle_and_park_complex/model.district.glb",
-        "hash": "sha256:0121f99e7021958c013a2fe81367ea3a363beb88515e56a4ef9935ffa5275882",
-        "bytes": 280684,
-        "triangles": 2914,
+        "hash": "sha256:ba1cdf06872853c1ea2ef1ea702988072ea9c7d2f43482799de373eb57aa0174",
+        "bytes": 287576,
+        "triangles": 3012,
         "materials": 6,
         "images": 0,
         "min": [
@@ -487,9 +242,9 @@
       {
         "name": "street",
         "path": "content/worldgen/assets/places/u3/u35/ksiaz_castle_and_park_complex/model.street.glb",
-        "hash": "sha256:3882cba7a82cc990e0660242787e619c9fdaf9979a3a6539f81820accf8e977d",
-        "bytes": 649636,
-        "triangles": 7119,
+        "hash": "sha256:65a06ba2966f95fee686348e0213526642a884bdd14556a581b7f281ff6fff5d",
+        "bytes": 662636,
+        "triangles": 7287,
         "materials": 7,
         "images": 0,
         "min": [
@@ -508,9 +263,9 @@
       {
         "name": "closeup",
         "path": "content/worldgen/assets/places/u3/u35/ksiaz_castle_and_park_complex/model.closeup.glb",
-        "hash": "sha256:02505f2ac7451daf336409e05717661b5441051d92e01ff1c9f4b64c56e53c87",
-        "bytes": 674548,
-        "triangles": 7839,
+        "hash": "sha256:3d32c778206e1d678f89fcbbb01ca9eaa2520c01a447cd88ab7d5445edfcb7df",
+        "bytes": 687548,
+        "triangles": 8007,
         "materials": 7,
         "images": 0,
         "min": [
@@ -608,58 +363,58 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:052be13e0e40cb9a0f0a791428cdd659da64ffda01eeffcc2ef9fc6186734c9e",
+    "recipeHash": "sha256:7f8074b0862b69ba2a76ebdc885e6732fd37c5e8a8d5544d67fda758aa03accd",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:80bcba6cbf85e29105c1b96873f00c2426a50a6b6864265e4c2fa99e3ab462c2",
-        "bytes": 104088,
-        "gzipBytes": 19400,
-        "triangles": 991,
-        "cpuBytes": 102716,
-        "gpuBytes": 102716,
+        "hash": "sha256:28a1bc2989471c3e07bc2a49958dc97468c6bad201b7b3cd7a89886a666d6e97",
+        "bytes": 104932,
+        "gzipBytes": 19664,
+        "triangles": 1000,
+        "cpuBytes": 103560,
+        "gpuBytes": 103560,
         "errorMeters": 1,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:0121f99e7021958c013a2fe81367ea3a363beb88515e56a4ef9935ffa5275882",
-        "bytes": 280684,
-        "gzipBytes": 79603,
-        "triangles": 2914,
-        "cpuBytes": 273520,
-        "gpuBytes": 273520,
+        "hash": "sha256:ba1cdf06872853c1ea2ef1ea702988072ea9c7d2f43482799de373eb57aa0174",
+        "bytes": 287576,
+        "gzipBytes": 81279,
+        "triangles": 3012,
+        "cpuBytes": 280412,
+        "gpuBytes": 280412,
         "errorMeters": 0.7,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:3882cba7a82cc990e0660242787e619c9fdaf9979a3a6539f81820accf8e977d",
-        "bytes": 649636,
-        "gzipBytes": 151199,
-        "triangles": 7119,
-        "cpuBytes": 641288,
-        "gpuBytes": 641288,
+        "hash": "sha256:65a06ba2966f95fee686348e0213526642a884bdd14556a581b7f281ff6fff5d",
+        "bytes": 662636,
+        "gzipBytes": 153955,
+        "triangles": 7287,
+        "cpuBytes": 654288,
+        "gpuBytes": 654288,
         "errorMeters": 0.3,
         "drawCalls": 7
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:02505f2ac7451daf336409e05717661b5441051d92e01ff1c9f4b64c56e53c87",
-        "bytes": 674548,
-        "gzipBytes": 155577,
-        "triangles": 7839,
-        "cpuBytes": 666200,
-        "gpuBytes": 666200,
+        "hash": "sha256:3d32c778206e1d678f89fcbbb01ca9eaa2520c01a447cd88ab7d5445edfcb7df",
+        "bytes": 687548,
+        "gzipBytes": 158435,
+        "triangles": 8007,
+        "cpuBytes": 679200,
+        "gpuBytes": 679200,
         "errorMeters": 0.1,
         "drawCalls": 7
       }
     ],
-    "initialBytes": 384772,
+    "initialBytes": 392508,
     "notes": "skyline: 991 triangles, 104088 bytes, 1 draws; district: 2914 triangles, 280684 bytes, 6 draws; street: 7119 triangles, 649636 bytes, 7 draws; closeup: 7839 triangles, 674548 bytes, 7 draws. Initial skyline+district 384772 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured."
   },
   "limitations": [

@@ -5,6 +5,7 @@ import {
   normalFor,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 const inscription = JSON.parse(
@@ -634,7 +635,7 @@ export function buildMonumentLevel(out, level) {
     }
   }
 }
-export const buildMonumentSkyline = (out) => buildMonumentLevel(out, 'skyline');
-export const buildMonumentDistrict = (out) => buildMonumentLevel(out, 'district');
-export const buildMonumentStreet = (out) => buildMonumentLevel(out, 'street');
-export const buildMonumentCloseup = (out) => buildMonumentLevel(out, 'closeup');
+export const buildMonumentSkyline = outwardFaces((out) => buildMonumentLevel(out, 'skyline'), { ground: ['granite', 'paving'], grade: -3 });
+export const buildMonumentDistrict = outwardFaces((out) => buildMonumentLevel(out, 'district'), { ground: ['granite', 'paving'], grade: -3 });
+export const buildMonumentStreet = outwardFaces((out) => buildMonumentLevel(out, 'street'), { ground: ['granite', 'paving'], grade: -3, maxTriangles: 16000 });
+export const buildMonumentCloseup = outwardFaces((out) => buildMonumentLevel(out, 'closeup'), { ground: ['granite', 'paving'], grade: -3 });

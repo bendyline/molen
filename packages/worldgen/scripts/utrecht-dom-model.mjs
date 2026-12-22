@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u1/u17/st_martins_cathedral_utrecht/',
@@ -934,10 +935,13 @@ function build(out, d) {
       beam(face, [p[0] - 0.4, floor + 34.4, p[1]], [p[0] + 0.4, floor + 34.4, p[1]], 0.15, 'metal');
   }
 }
-export const buildUtrechtDomSkyline = (o) => build(o, 0),
-  buildUtrechtDomDistrict = (o) => build(o, 1),
-  buildUtrechtDomStreet = (o) => build(o, 2),
-  buildUtrechtDomCloseup = (o) => build(o, 3);
+export const buildUtrechtDomSkyline = outward((o) => build(o, 0), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+  buildUtrechtDomDistrict = outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+  buildUtrechtDomStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildUtrechtDomCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -953,7 +957,7 @@ export const utrechtDomStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

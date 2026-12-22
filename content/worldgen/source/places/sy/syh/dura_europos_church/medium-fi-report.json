@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.dura_europos_church",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dura_europos_church",
-    "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1"
+    "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421"
   },
-  "sourceHash": "sha256:5b7fd306d7e0f1a0db5c8dbc6f9d5fc5af17d15ab9176b94693c9f6b0019e2f7",
-  "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:1038dfdfeed1cb7c000e309a50d9f92c28ff677b6d950eb4d21c96499c0d6a54",
+  "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
-      "bytes": 29212,
-      "gzipBytes": 8009,
-      "triangles": 323,
-      "cpuBytes": 23000,
-      "gpuBytes": 23000,
+      "hash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
+      "bytes": 32296,
+      "gzipBytes": 8616,
+      "triangles": 367,
+      "cpuBytes": 26072,
+      "gpuBytes": 26072,
       "errorMeters": 2.2,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
-      "bytes": 77544,
-      "gzipBytes": 19134,
-      "triangles": 976,
-      "cpuBytes": 71308,
-      "gpuBytes": 71308,
+      "hash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
+      "bytes": 81904,
+      "gzipBytes": 20148,
+      "triangles": 1037,
+      "cpuBytes": 75668,
+      "gpuBytes": 75668,
       "errorMeters": 0.9,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6b85bfc75d571fcf9aaa7d41a889baa8d739addde57ecaffd90ab98dec69a15c",
-      "bytes": 115340,
-      "gzipBytes": 28697,
-      "triangles": 1452,
-      "cpuBytes": 109084,
-      "gpuBytes": 109084,
+      "hash": "sha256:b321bfa10a70a144adba8ecfd3a52b5172f1ee41f030242c08bed509672c66f8",
+      "bytes": 122072,
+      "gzipBytes": 30208,
+      "triangles": 1542,
+      "cpuBytes": 115816,
+      "gpuBytes": 115816,
       "errorMeters": 0.36,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
-      "bytes": 138312,
-      "gzipBytes": 34664,
-      "triangles": 1752,
-      "cpuBytes": 132052,
-      "gpuBytes": 132052,
+      "hash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
+      "bytes": 144888,
+      "gzipBytes": 36127,
+      "triangles": 1840,
+      "cpuBytes": 138628,
+      "gpuBytes": 138628,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7178ed90cd46126db03a73744da121f83281e61eb2a367258db064397917543b",
+      "hash": "sha256:c547ea25ca782738763a423b4da9d4349b559a20ce02231f9920c5d13e8b1680",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6d65622ce411a23726fe7ad230c21672ad1d45148dfbbeb1e6528769d68edd26",
+      "hash": "sha256:0c1a58793f7e855566e9e6c0f5c6bfd4507cf6136895ea59907bd0e4aa893454",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6c053da1242e99cc1180d10d808cb9ae63817830ab8b9562682780c65b36a108",
+      "hash": "sha256:a5a5ddcebc7ad1538e57c62078b0a8d84a08806564f05b0b2a029d4ed894b2a6",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:710599ced36e89562561126ce4aa213717627f800b47783d00cc6f7a93856ec1",
+      "hash": "sha256:1c909237ab691120f9235acbb0fae5dbc114875a5cc904e19f87605e5ba6382e",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6684d2498e41e3891f950e44ea62c49ac4478da96142fe68a3f96391836f45cb",
+      "hash": "sha256:29d73f5b902300e6adf01d6ea1970c1ae1dae885a916da959718b5157082a8a3",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:338d97e57aa851fdf8ef51573415543ac89468b4503d6bb747cd39d60cdc608b",
+      "hash": "sha256:c4c43a5e3719886577046c5a174934bf1cb36dae1b387492fa6fc1f2584692f3",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f639f3c42c483a616eea10838b8960902b07527bcb751a3ca6458c03efc59212",
+      "hash": "sha256:ee5c348eba2b6f6aa97a0438afa54e447afb39eb2785bad6e32e20feea2b6667",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:752503fef2b6834dd7e8e4155ee68959e937e0f643fe551ae6080088585c726b",
+      "hash": "sha256:952f2822e2217ee7a5ff83442806718c27bea89f6cc419e724922a7df14938e0",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:630185bb42f911c5f8e6096eeddece419d25a5a519e84ca66b45c05b6ea743eb",
+      "hash": "sha256:4ad381372d7bec0b836fa00ca5e7451fde950b68c7d65adbf1e65238cd6a9d87",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8d550e1a94c4312fa5322049dbba0cdee375dd6247eecfb518d04e297002fba5",
+      "hash": "sha256:229bad60d91f1e11a62c162b9feb28fbb9cc36a62dda1d64813f53da6e56d4de",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b1c8650fa8115f781861f8d75191e52acae1f71a60173090a3b2e9960ddc6bad",
+      "hash": "sha256:1b39e7b2df81671df78340e74a873702ecd09b0724a47951d660a5bf989f8783",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cf185b4e14c5d23ec18d1ddf5eccab24679e0e00272d35b0522410ce91879605",
+      "hash": "sha256:f7834fd251daa7c622723ce1d519416b4694fa8b6ffc9d3ef2e37f2e01b2a4a3",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1e37285f31cc392268d270b3ecab99ffaa04dea6f60fb2537542a94b10aa600b",
+      "hash": "sha256:878f6df1db8659fc0802658b1ea0eb9ff9c7c5668da07563222d325d50a62ce1",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 13125,
+        "triangles": 13169,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/surveyed-exterior-and-vestibule.png",
-      "hash": "sha256:10857019fab16fc037aa28d5ca0dfab801bec336a128f923ae38992d51ea987e",
+      "hash": "sha256:39b8594dc953c5f262f95082168cf226da86126b7b3a705e8c37e46d9cc112f3",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-paved-courtyard-and-roof.png",
-      "hash": "sha256:7e08a0922642af0bb42441a45943012fcc6b4a1a445de45d583c33d3b004f105",
+      "hash": "sha256:9b4eefc59d00a55c425cac6170ec11fdfea73db0b0bace777bde778a7860e087",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-baptistery-and-font.png",
-      "hash": "sha256:875c43e6ed63a89d2fabdddf24d69ba01d7d919814edc2a19090013eb5583158",
+      "hash": "sha256:60b00b53de11bdc80416a9251adb3f2e5e86826756268b45017f1f434a660f44",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dura-europos-church-skyline.png",
-      "hash": "sha256:c03233e5decca856264343eea34af7032f9a1cfbdabd2ae4d95db9ef16f5af03",
+      "hash": "sha256:27f36827fc4dd94feed5cce251111515f310d44e8890ac0e94e25d4beeac617c",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dura-europos-church-district.png",
-      "hash": "sha256:1841e7b22558949f49fd4586f2053d1bb92b0f8705e4f7889c07fda80620b719",
+      "hash": "sha256:8445e476b5c9ed80a2ace2e9b792356d93a33e83f3a4d3a5802385de0a930e65",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dura-europos-church-street.png",
-      "hash": "sha256:06db5a387aaa1dc8b1e1a9b904f73cd855a7a6739856383831807a55c30f6d58",
+      "hash": "sha256:805691af2a55a5281247103907884b1c46ecbf035e737a442c5fa7d8026a1b4a",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:6b85bfc75d571fcf9aaa7d41a889baa8d739addde57ecaffd90ab98dec69a15c",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:b321bfa10a70a144adba8ecfd3a52b5172f1ee41f030242c08bed509672c66f8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20494,
+        "triangles": 20584,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/dura-europos-church-closeup.png",
-      "hash": "sha256:984608d58f61693d309f62da3c9f4fa001076d329c81e5f259f0755f83c408af",
+      "hash": "sha256:0358954bdbaa294cfcbefc8d9f905aaba098723eab0fabaea564480afe4217c8",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:228d7a5c3bd5f7c9aa5470d9e7fc5802cf80df3209526333318856a033c0b750",
+      "hash": "sha256:e47854584e5c6c0bac5d2c710470a100acbcac6a6a9e0aa9839a2c099b311628",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:1db088c037fd9c173afc2eb92c4828a1093fdf297e2b7b88a520015b8ab323be",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:637dead1c49bb8209376ba4807637fc0494d6af920db601ba482b2693e7bb683",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19365,
+        "triangles": 19409,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:338d97e57aa851fdf8ef51573415543ac89468b4503d6bb747cd39d60cdc608b",
+      "hash": "sha256:c4c43a5e3719886577046c5a174934bf1cb36dae1b387492fa6fc1f2584692f3",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:e0ed263151d910a0642375e3445f8da4bc844fa9bde813ede0f92c2d6966f78e",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:e91c1bff77b38189132fa445850df98213b684ecd0912d41d9355e5d89fb69e9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20018,
+        "triangles": 20079,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:beb71ae32c8a974d00e78bfa9de62ca80f37f94b5ea91703f5ff926f6c3c8ed3",
+      "hash": "sha256:73d67c84bac6f06bd0f5b033054ae3f820cd0dd54a30fd9d49724f7acfbfb1c1",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:6b85bfc75d571fcf9aaa7d41a889baa8d739addde57ecaffd90ab98dec69a15c",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:b321bfa10a70a144adba8ecfd3a52b5172f1ee41f030242c08bed509672c66f8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20494,
+        "triangles": 20584,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1f19ae24537e6b164733c1337f56f800733ec60c69d0c4b05b9ef5e68b25a3f0",
+      "hash": "sha256:da9dfeb21204a28cc8b30adfd0647f85bd8343bbb1d4350a26e1ba60ec84693f",
       "state": {
         "assetId": "molen.worldgen.structure.dura_europos_church",
-        "runtimeHash": "sha256:fc61568f033950b8dff912fe5a3efe99ddf542a9cfd97135ec700c7541d22ec1",
-        "lodHash": "sha256:47701f470e40ba01fe36eb92ea42574fe07c6fd7b0e2ecb0ba34348838fd38db",
+        "runtimeHash": "sha256:7afc411e572f9d53d5b114c1fefa2df13b1be08eb5cf80a81ff66ffe57ac3421",
+        "lodHash": "sha256:05472bc683d9e093b5444b360588ae563081331170afbebf89e1bbd4c4066435",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20794,
+        "triangles": 20882,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sy/syh/dura_europos_church/terrain-review.terrain.json",
@@ -1347,7 +1354,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.47,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

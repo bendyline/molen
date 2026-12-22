@@ -28,6 +28,13 @@
  *   nearer tile has asked, and otherwise walks the body at its own level: what it needs is mostly
  *   on screen beside it, where the finest tiles of a lake across the view are ground nothing would
  *   draw. A lake the data holds flat reads the same either way.
+ * - Where a body mostly borders a larger one, water against water, the two are one surface mapped
+ *   in pieces, and it takes the larger one's level (`JOINED_SHORE`). Reservoirs are mapped so: the
+ *   pool, and the strip it floods in the wet season as water of its own. Lake Manantali's strip,
+ *   between the pool and its islands and shores, read 208.6 to 211.7 m beside a pool at 206.7, and
+ *   stood in the lake as sheets of water on walls of earth. (Lake Mead's and Lake Powell's too.)
+ *   The larger one may be staged by the host (`authored`): the strip then stands at that level.
+ *   Two reservoirs that meet at a dam share little of their shores, and keep their own levels.
  * - At or below the sea's level it is the sea's, unless its shores lie below the sea as well (a
  *   basin like the Dead Sea's, the Caspian's or the Salton Sea's), which keeps its own.
  *
@@ -141,6 +148,8 @@ export interface TerrainWaterStage {
    * spills, is no higher than this.
    */
   bank?: number;
+  /** The surface's own height, where it continues water a host stages (`authored`). */
+  surface?: number;
 }
 
 /** Heights read inside a body of water and on the dry ground just outside it. */
@@ -179,6 +188,15 @@ export interface TerrainWaterStagesOptions {
   seaLevel?: number;
   /** Water the host stages itself (an authored level): left as the tile has it. */
   exclude?: (feature: TerrainWaterFeature) => boolean;
+  /**
+   * The height a host draws an excluded polygon's surface at, in the tile its `origin` and
+   * `tileSize` place: what water mapped beside it as a piece of the same body is drawn at too.
+   */
+  authored?: (
+    feature: TerrainWaterFeature,
+    polygon: TerrainSemanticPolygon,
+    tile: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize' | 'pyramid'>,
+  ) => number | undefined;
   /** Scale of the tiles, fields and levels kept for neighbors (default 1). */
   cacheScale?: number;
 }
@@ -344,11 +362,15 @@ function isSea(feature: TerrainWaterFeature): boolean {
 interface WorldPolygon {
   rings: Float64Array[];
   bounds: [number, number, number, number];
+  /** The height a host draws its surface at (`authored`). */
+  surface?: number;
 }
 
 interface WorldFeature {
   id: string | number | undefined;
   polygons: WorldPolygon[];
+  /** Standing water this stages, whose level a smaller body beside it may take. */
+  still: boolean;
 }
 
 /** How many levels up a body is looked for before it counts as too large to stage whole. */
@@ -362,6 +384,14 @@ const MAX_BODY_TILES = 9;
 const COARSE_GAP = 2;
 /** Bodies remembered for one feature id (a map can give a chain of lakes one id). */
 const WHOLE_BODIES = 8;
+/**
+ * A body this much of whose shore is the water of a larger one is a piece of that water (a
+ * reservoir's seasonal strip: 0.6 of Lake Manantali's), and stands at its level. A dam between two
+ * reservoirs that touch is a small part of either's shore.
+ */
+const JOINED_SHORE = 0.25;
+/** The ground under water that continues an authored surface lies this far (metres) below it. */
+const AUTHORED_DEPTH = 0.65;
 /** Lattice points across a body's larger side. */
 const LATTICE = 48;
 /** A pond within one tile narrower than this many finest-level elevation cells is left be. */
@@ -652,10 +682,100 @@ function boundsTouch(a: readonly number[], b: readonly number[], margin: number)
   );
 }
 
+/** A body's pieces in one feature tile, and the other standing water there. */
+interface ShoreTile {
+  /** The tile's square: an edge along or past it is a clip, not a shore. */
+  bounds: readonly [number, number, number, number];
+  pieces: WorldPolygon[];
+  beside: { id: string | number; polygon: WorldPolygon }[];
+}
+
+/**
+ * The larger standing water a body is a piece of: the one most of its shared shore borders, where
+ * that is at least `JOINED_SHORE` of its shore and the other's shore, as far as the body's tiles
+ * hold it, is the longer (so of two bodies only one ever takes the other's level, and a chain of
+ * them ends). A shore is shared where the map draws both polygons along the same edge, as
+ * `coLevelWaterEdges` reads it.
+ */
+function joinedWater(tiles: readonly ShoreTile[]): Body['joined'] {
+  let shore = 0;
+  // By feature, and by authored height: one relation may hold the water on both sides of a dam.
+  const beside = new Map<
+    string,
+    {
+      id: string | number;
+      shared: number;
+      shore: number;
+      most: number;
+      polygon: WorldPolygon;
+    }
+  >();
+  for (const { bounds, pieces, beside: others } of tiles) {
+    const clip = (a: number, b: number, low: number, high: number): boolean =>
+      (a <= low && b <= low) || (a >= high && b >= high);
+    const walk = (polygon: WorldPolygon, each: (key: string, length: number) => void): void => {
+      for (const ring of polygon.rings) {
+        const n = ring.length / 2;
+        for (let i = 0, j = n - 1; i < n; j = i++) {
+          const ax = ring[j * 2] as number,
+            az = ring[j * 2 + 1] as number,
+            bx = ring[i * 2] as number,
+            bz = ring[i * 2 + 1] as number;
+          if (clip(ax, bx, bounds[0], bounds[2]) || clip(az, bz, bounds[1], bounds[3])) continue;
+          const forward = ax < bx || (ax === bx && az < bz);
+          each(
+            forward ? `${ax},${az},${bx},${bz}` : `${bx},${bz},${ax},${az}`,
+            Math.hypot(bx - ax, bz - az),
+          );
+        }
+      }
+    };
+    const edges = new Set<string>();
+    for (const piece of pieces)
+      walk(piece, (key, length) => {
+        edges.add(key);
+        shore += length;
+      });
+    for (const { id, polygon } of others) {
+      let shared = 0;
+      let length = 0;
+      walk(polygon, (key, side) => {
+        length += side;
+        if (edges.has(key)) shared += side;
+      });
+      const key = `${id}/${polygon.surface ?? ''}`;
+      const known = beside.get(key);
+      if (known === undefined)
+        beside.set(key, { id, shared, shore: length, most: shared, polygon });
+      else {
+        known.shared += shared;
+        known.shore += length;
+        if (shared > known.most) {
+          known.most = shared;
+          known.polygon = polygon;
+        }
+      }
+    }
+  }
+  let found: Body['joined'];
+  let most = shore * JOINED_SHORE;
+  for (const other of beside.values()) {
+    if (other.shared === 0 || other.shared < most || other.shore <= shore) continue;
+    const seed = interiorPoint(other.polygon);
+    if (seed === undefined) continue;
+    most = other.shared;
+    const { surface } = other.polygon;
+    found = { id: other.id, seed, ...(surface === undefined ? {} : { surface }) };
+  }
+  return found;
+}
+
 interface Body {
   polygons: WorldPolygon[];
   /** Every other water polygon of the body's tiles, this body's feature's other pieces too. */
   others: WorldPolygon[];
+  /** The larger body of standing water this one is a piece of (`joinedWater`). */
+  joined?: { id: string | number; seed: [number, number]; surface?: number };
   bounds: [number, number, number, number];
 }
 
@@ -773,7 +893,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       .then((tile) =>
         tile?.water.map((feature) => ({
           id: feature.id,
-          polygons: (feature.polygons ?? []).map((polygon) => toWorld(polygon, origin, size)),
+          still: isTerrainStandingWater(feature),
+          polygons: (feature.polygons ?? []).map((polygon) => {
+            const placed = toWorld(polygon, origin, size);
+            if (options.exclude?.(feature) !== true) return placed;
+            const surface = options.authored?.(feature, polygon, {
+              origin,
+              tileSize: size,
+              pyramid,
+            });
+            return { ...placed, surface: surface ?? Number.NaN };
+          }),
         })),
       )
       .catch(() => undefined);
@@ -876,7 +1006,28 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         bounds[2] = Math.max(bounds[2], b[2]);
         bounds[3] = Math.max(bounds[3], b[3]);
       }
-      return { polygons, others, bounds };
+      const shores: ShoreTile[] = [];
+      for (const [next, water] of tiles) {
+        const [x, z] = next.split('/').map(Number) as [number, number];
+        const pieces = body.filter((m) => m.x === x && m.z === z).map((m) => m.polygon);
+        if (pieces.length === 0) continue;
+        const west = pyramid.origin[0] + x * size,
+          north = pyramid.origin[1] + z * size;
+        shores.push({
+          bounds: [west, north, west + size, north + size],
+          pieces,
+          beside: water.flatMap((feature) =>
+            feature.still && feature.id !== undefined && feature.id !== id
+              ? feature.polygons
+                  // Staged by the host at a height it does not say.
+                  .filter(({ surface }) => !Number.isNaN(surface))
+                  .map((polygon) => ({ id: feature.id as string | number, polygon }))
+              : [],
+          ),
+        });
+      }
+      const joined = joinedWater(shores);
+      return { polygons, others, bounds, ...(joined ? { joined } : {}) };
     })();
     void walk.catch(() => walks.delete(key));
     return remember(walks, key, walk, kept(256));
@@ -1015,9 +1166,18 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     // A tile far coarser than the feature tiles' finest reads its own piece: walking the body
     // there would read tiles a distant view never shows.
     if (id === undefined || address.level < sourceMaxLevel - COARSE_GAP) return own();
+    return (await bodyStage(id, seed, address.level)) ?? own();
+  };
+
+  /** The level of the body of feature `id` holding `seed`, for a tile at `asked`. */
+  const bodyStage = async (
+    id: string | number,
+    seed: readonly [number, number],
+    asked: number,
+  ): Promise<TerrainWaterStage | undefined> => {
     // A coarser tile draws the level already worked out at the finest for the body, if a tile
     // nearer the camera has asked: the two meet at a seam.
-    const coarse = address.level < sourceMaxLevel;
+    const coarse = asked < sourceMaxLevel;
     if (coarse) {
       const near = wholeBodies.get(id)?.find(({ body }) => body.polygons.some(holds(seed)));
       if (near !== undefined) return near.stage;
@@ -1028,7 +1188,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     // hundred of them, 8 to 50 km away, for Lake Washington, Lake Sammamish and the Sound's bays.
     let found: Body | undefined;
     let largeAt: number | undefined;
-    const start = Math.min(address.level, sourceMaxLevel);
+    const start = Math.min(asked, sourceMaxLevel);
     let level = start;
     for (; level >= Math.max(sourceMinLevel, start - MAX_CLIMB); level--) {
       const body = await bodyFrom(id, level, seed);
@@ -1040,13 +1200,26 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       found = body;
       break;
     }
-    if (found === undefined)
-      return (largeAt === undefined ? undefined : await windowed(id, seed, largeAt)) ?? own();
+    if (found === undefined) return largeAt === undefined ? undefined : windowed(id, seed, largeAt);
     const whole = found;
     const key = `${id}@${level}:${whole.bounds.map((v) => Math.round(v)).join(',')}`;
     const known = levels.get(key);
     if (known) return remember(levels, key, known, kept(512));
-    const pending = measure(whole.polygons, whole.others, whole.bounds, level);
+    const pending = (async (): Promise<TerrainWaterStage | undefined> => {
+      const read = measure(whole.polygons, whole.others, whole.bounds, level);
+      if (whole.joined === undefined) return read;
+      // A piece of a larger body: that body's level, over the bank its own shores read.
+      const { id: larger, seed: inside, surface } = whole.joined;
+      const [own, joined]: (TerrainWaterStage | undefined)[] = await Promise.all([
+        read,
+        surface === undefined
+          ? bodyStage(larger, inside, asked)
+          : { level: surface - AUTHORED_DEPTH, sea: false, surface },
+      ]);
+      if (joined === undefined || joined.bank !== undefined || own?.bank === undefined)
+        return joined ?? own;
+      return { ...joined, bank: Math.max(joined.level, own.bank) };
+    })();
     if (!coarse) {
       const bodies = wholeBodies.get(id) ?? [];
       bodies.push({ body: whole, stage: pending });

@@ -1,6 +1,7 @@
 import plan from './exterior-fit.json' with {type:'json'};
 import {normalFor} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {quad} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
  brick:{graph:'brick_flemish',slot:'wall',roughness:.89},
@@ -192,7 +193,7 @@ function museum(out,detail){
  front(out,detail);
  roofDetails(out,detail);
 }
-export const buildSkyline=out=>museum(out,0);
-export const buildDistrict=out=>museum(out,1);
-export const buildStreet=out=>museum(out,2);
-export const buildCloseup=out=>museum(out,3);
+export const buildSkyline=outward(out=>museum(out,0));
+export const buildDistrict=outward(out=>museum(out,1));
+export const buildStreet=outward(out=>museum(out,2));
+export const buildCloseup=outward(out=>museum(out,3));

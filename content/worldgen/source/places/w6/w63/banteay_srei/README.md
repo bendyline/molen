@@ -15,7 +15,7 @@ Two registered recipes build the specific surviving temple with shared256² mate
 
 ## Model and axes
 
-15,110 triangles; 45,330 vertices; 3 material groups; 1,815,712 bytes. Native bounds: -31.550, -9.155, -45.550 to 196.530, 11.432, 46.550. Source hash: `sha256:15bafb0e6bad53ef1f0e64fa194c5b76cbcb84b0299fb869da483026c8992b17`.
+16,937 triangles; 50,811 vertices; 3 material groups; 2,034,952 bytes. Native bounds: -31.550, -9.155, -45.550 to 196.530, 11.432, 46.550. Source hash: `sha256:c15bec5a42349971e8919c2fe704cd82ef6a2f42d2b10df633940238f403f651`.
 
 {"x":"east toward the main entrance","y":"up","z":"south along tower row"}
 

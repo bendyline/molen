@@ -14,4 +14,4 @@ Westwork heights follow the recorded measurements and photo silhouette. The apse
 
 Crypt, treasury interiors and relief carvings are outside the exterior scope.
 
-Build: `node content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/models/generate-saint-servatius.mjs`. Add `--check` to verify exact regeneration. 23600 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1h/basilica_of_saint_servatius/models/generate-saint-servatius.mjs`. Add `--check` to verify exact regeneration. 30617 triangles; 5 materials; no embedded photographs.

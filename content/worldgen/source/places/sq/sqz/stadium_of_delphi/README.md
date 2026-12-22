@@ -14,4 +14,4 @@ The source elevation field is preserved. It slopes across the excavated track by
 
 Individual stone positions, portions of the upper wall, and the heights and condition of eroded remains and entrance bases are approximate. The eastern arch has not been reconstructed.
 
-Build: `node content/worldgen/source/places/sq/sqz/stadium_of_delphi/models/generate-stadium-of-delphi.mjs`. Add `--check` to verify exact regeneration. 3498 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sq/sqz/stadium_of_delphi/models/generate-stadium-of-delphi.mjs`. Add `--check` to verify exact regeneration. 5618 triangles; 3 materials; no embedded photographs.

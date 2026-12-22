@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-    "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9"
+    "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205"
   },
-  "sourceHash": "sha256:3085f0a4c405e7ac144e81f82dc98b7ef8ee1719167a9db0b4e506760cbdd21e",
-  "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:cd3c427b7883b0367a06e36635b4e9778bd33e5e627b644cae27f4fdfec48e9f",
+  "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
-      "bytes": 41488,
-      "gzipBytes": 8173,
-      "triangles": 463,
-      "cpuBytes": 35396,
-      "gpuBytes": 35396,
+      "hash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
+      "bytes": 49620,
+      "gzipBytes": 9612,
+      "triangles": 569,
+      "cpuBytes": 43520,
+      "gpuBytes": 43520,
       "errorMeters": 0.46,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
-      "bytes": 229864,
-      "gzipBytes": 40045,
-      "triangles": 2903,
-      "cpuBytes": 222548,
-      "gpuBytes": 222548,
+      "hash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
+      "bytes": 279924,
+      "gzipBytes": 48807,
+      "triangles": 3553,
+      "cpuBytes": 272600,
+      "gpuBytes": 272600,
       "errorMeters": 0.21,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:737cfd1ec57546659f836f83e481aa81e2250e3f16ede4389c4d93162f0d7218",
-      "bytes": 570444,
-      "gzipBytes": 102921,
-      "triangles": 7269,
-      "cpuBytes": 563096,
-      "gpuBytes": 563096,
+      "hash": "sha256:2d42fd07395ba181ce1519ae2dff4529171b20ef3a76f70e17caee00ae890cde",
+      "bytes": 667152,
+      "gzipBytes": 121970,
+      "triangles": 8517,
+      "cpuBytes": 659792,
+      "gpuBytes": 659792,
       "errorMeters": 0.066,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
-      "bytes": 656664,
-      "gzipBytes": 120392,
-      "triangles": 8389,
-      "cpuBytes": 649304,
-      "gpuBytes": 649304,
+      "hash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
+      "bytes": 783632,
+      "gzipBytes": 143991,
+      "triangles": 10025,
+      "cpuBytes": 776264,
+      "gpuBytes": 776264,
       "errorMeters": 0.02,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6e8238bf942342c8b010fe6a59a22b5dfeb9fdfd4b695fe5e0bc84c78cd83989",
+      "hash": "sha256:2874a9032652957ae51e2148808e6f7996a098b87b400bdf2c5446326b4da85b",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9be8dbfc4b42535d27909052f181b01cd6564ecd9b386f097bed4b95663c35c9",
+      "hash": "sha256:6ec7c6e00339db16376cf155ec4457e8332c7e2c9fd176bd26174dabb5289541",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1980ccad98ff97b33e4d9ad230dd2c7f3cfef8734bff2c9d9c871a6a63f2ae19",
+      "hash": "sha256:1af7cff16827575a1ffd047ed06d2c69b43257f7cf8326667df1050e16f28e42",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0ac0d1cb0ccb8cdecc86b3b799a1fcc94c9e2ba50c79408d933c6439ed0d4081",
+      "hash": "sha256:1d29d3d8ebf9f6fe195e4c2087fcd19b255ca9b1a71ec4ec72cfe6da0c3961bc",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6b40b16e022a3f4851285aa90aaeebd74ad826be6db400b5575878c9983c0bed",
+      "hash": "sha256:3c2096c3d8b45159bdd0c4cd9f36f9327eb301fe2949049d91661acf0b91c5ff",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:827551a2081c9769bf5bd6515cf2b20125a9a2067e9d0f26a0f6cd8e4b88ecfb",
+      "hash": "sha256:1e8a2ca56bea420896693b1662bcd70b3450e562b8dad3bb89d13f666191c6b4",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:474da000f17eb0ac872cd6a081481bf25d87e4bca193982f6bac1dec2f67e041",
+      "hash": "sha256:532d5c3e700e1bb44145d4cb58618b7472da80526e2b8562aff4828cf56544c4",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4ed4456d2283167ebb7b48445f0452a1fcf2fa22a6c98eaf1a79b00bdf0079d0",
+      "hash": "sha256:97b8125ab5ede668d855b45a0a6564e93dfdd60da4b4d626d81ef67d030b5e71",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:15718af5a5a41670978a0cce18399e9395a835b39f6afbe5c3ad9d876f0fd84b",
+      "hash": "sha256:945f88fcf47a49d12c5acea78f5934dfe1c45db9c743d779ff60632955be824c",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:952abcb7dab68b3e07579a7289ecb85dcf8009ef07719c459bd74d1b43cbe39b",
+      "hash": "sha256:b5ff41164cadf2b5288a6cc60c921fd80dfca8963a387d9ca4bb8874c4bb44d5",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e531ac025806ee33139f8b6eae8c1f12cdc82935f38eb08a8897dcc7e88adfe6",
+      "hash": "sha256:5f4624ba9470b2c91d740ddae2c87bc315b2ea6c13bf1027996f6613501214c7",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:935470bd9288ab513ed13e2ce8e09ce661a959c345408f5cea0b1dc78786618b",
+      "hash": "sha256:9e86cc224bf969639342492f964a1ab49f89f0b457800711ba32885e00038010",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:84f471051fab6e8f032c2d039ee4b66d58120fe1dc9db43a64b8d405d9ab6848",
+      "hash": "sha256:c5f8876384b3cc14ce6d0e6b16bfe0354ab674b9691631a6bd63ab6169eb9043",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 13265,
+        "triangles": 13371,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cinco-de-noviembre-street.png",
-      "hash": "sha256:33af22c59bfd52756f4aa942ed20044f4dc0bc345794635f075fa67e04177b9d",
+      "hash": "sha256:a8ca5e8ccf0c380fd709386f5a5abafafef36f564157220ad236506916132142",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/weatherboards-and-stacked-porch.png",
-      "hash": "sha256:b7d16ebd0da7f1408833d5860c05969dadd6237587ed8650bed873c8d51cb0d1",
+      "hash": "sha256:d2e9951b7db9a5b3c0f10b62ac7d1d96359e5afd20046f15571e8ac4f34810e5",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-carriage-terrace.png",
-      "hash": "sha256:e68600d3111160d8df8a90cf9a1fbf96b00db61500cbecb0381afb6c33593cde",
+      "hash": "sha256:bd804b0199e057af45aee6092605de2df1e830a82310416dbf15d58bacb50a83",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hofilena-ancestral-house-skyline.png",
-      "hash": "sha256:ee778db2abb663468e61a6700ff529a3d305618d14149ba954fc397cb737f032",
+      "hash": "sha256:206cf5052da0a6b1f47d9c9662d1f3a4f4127667c7b4ae173950c3eb2947f954",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hofilena-ancestral-house-district.png",
-      "hash": "sha256:b2810c31a44ae063d7bfc22c39bfd83cfa3843901221e1f110c721b58774ab9c",
+      "hash": "sha256:699779d8f3e5128155ea3a1a4f6b5622d2e51f983547f209c109a6f543892410",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hofilena-ancestral-house-street.png",
-      "hash": "sha256:4c6698d23fd073bf74d8a1b1e40fdde90612b72e7835902250028e809f578bf4",
+      "hash": "sha256:46682b55116d9859b7e776b60bb7c5ca93f06b39d1e5ace44975df084699c4f9",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:737cfd1ec57546659f836f83e481aa81e2250e3f16ede4389c4d93162f0d7218",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:2d42fd07395ba181ce1519ae2dff4529171b20ef3a76f70e17caee00ae890cde",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26311,
+        "triangles": 27559,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hofilena-ancestral-house-closeup.png",
-      "hash": "sha256:33af22c59bfd52756f4aa942ed20044f4dc0bc345794635f075fa67e04177b9d",
+      "hash": "sha256:a8ca5e8ccf0c380fd709386f5a5abafafef36f564157220ad236506916132142",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:016c928820733574bf123f4777c70318052cd684e8fe3c73747c0912f4c36faa",
+      "hash": "sha256:c6afea598720efc2eb0263bc8cb1641d3f9f0211b5e01a0109a9f6e4b5b6938a",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:85d824f78077cee8fb5294201bc7c9eee6faea6b613b9413b37daf8bebe0e00d",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:06c59d7d89de041e0b5ef77fe36c096bf7dc05c31033d3c86524a0cf8bcf7b92",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 19505,
+        "triangles": 19611,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:827551a2081c9769bf5bd6515cf2b20125a9a2067e9d0f26a0f6cd8e4b88ecfb",
+      "hash": "sha256:1e8a2ca56bea420896693b1662bcd70b3450e562b8dad3bb89d13f666191c6b4",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:db6f1acca89fe5b57a77ea2a6ba3dee1e6c2a37b392f4b9ff8f75d76aae687a7",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:bebacea603ebfa7adeff206599d218d159cc363a85756054ae58167fcb1b5ae8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 21945,
+        "triangles": 22595,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9dd01f40bdcbd2ed0fdf04e34634a74b95315c26f0db6a513c58d7b6dd01cc96",
+      "hash": "sha256:b9abb9954feb3b591da89002c9790c5ac1853e0c04050d714f59a227205b9c73",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:737cfd1ec57546659f836f83e481aa81e2250e3f16ede4389c4d93162f0d7218",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:2d42fd07395ba181ce1519ae2dff4529171b20ef3a76f70e17caee00ae890cde",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 26311,
+        "triangles": 27559,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:190c41beb13de340765beeb6a5eb08e77d0cb44f4ea1fd282bae64ec9dd1e9a6",
+      "hash": "sha256:82000070419725e55218b531393fd4cd9334f0be9f66d5a4d5ad0c2b13810177",
       "state": {
         "assetId": "molen.worldgen.structure.hofilena_ancestral_house",
-        "runtimeHash": "sha256:e7ab52d36f03464f515af48fedcb472cf964844c152b2350a40d92dd00aa36d9",
-        "lodHash": "sha256:784507bdac057071d00efde5be21ba63881b2532d033bc8af4e3b1b38294e8c2",
+        "runtimeHash": "sha256:e3cd2c769086a71f2373675bf1dfcbfc9de14d10484c98f8cc871681c33a4205",
+        "lodHash": "sha256:ffda3a5f247820d42fbed553167a1c49b4c4b3ca68841d9f331b348d13bb8bfc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 27431,
+        "triangles": 29067,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w9/w9z/hofilena_ancestral_house/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

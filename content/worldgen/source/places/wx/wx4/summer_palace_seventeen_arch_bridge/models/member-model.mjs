@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { buildSummerPalaceMember } from '../../summer_palace/models/summer-palace-model.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url), 'utf8'));
 export { surfaces } from '../../summer_palace/models/summer-palace-model.mjs';
-export const buildMaster = (out) => buildSummerPalaceMember(out, layout, 'master');
-export const buildSkyline = (out) => buildSummerPalaceMember(out, layout, 'skyline');
-export const buildDistrict = (out) => buildSummerPalaceMember(out, layout, 'district');
-export const buildStreet = (out) => buildSummerPalaceMember(out, layout, 'street');
-export const buildCloseup = (out) => buildSummerPalaceMember(out, layout, 'closeup');
+export const buildMaster = outward((out) => buildSummerPalaceMember(out, layout, 'master'));
+export const buildSkyline = outward((out) => buildSummerPalaceMember(out, layout, 'skyline'));
+export const buildDistrict = outward((out) => buildSummerPalaceMember(out, layout, 'district'));
+export const buildStreet = outward((out) => buildSummerPalaceMember(out, layout, 'street'));
+export const buildCloseup = outward((out) => buildSummerPalaceMember(out, layout, 'closeup'));

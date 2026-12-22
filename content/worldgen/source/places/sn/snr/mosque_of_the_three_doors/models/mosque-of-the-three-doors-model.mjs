@@ -12,6 +12,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -676,10 +677,10 @@ function build(out, lod) {
   facade(out, lod);
   tower(out, lod);
 }
-export const mosqueSkyline = (out) => build(out, 0);
-export const mosqueDistrict = (out) => build(out, 1);
-export const mosqueStreet = (out) => build(out, 2);
-export const mosqueCloseup = (out) => build(out, 3);
+export const mosqueSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const mosqueDistrict = outward((out) => build(out, 1));
+export const mosqueStreet = outward((out) => build(out, 2));
+export const mosqueCloseup = outward((out) => build(out, 3));
 const recipe = 'mosque-of-the-three-doors-model.mjs';
 const camera = [18, 13, 30],
   lookAt = [-0.9, 5.2, 2.4];

@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildTimotesubaniChurch } from './timotesubani-church-model.mjs';
 
 const source = new URL(
@@ -82,10 +83,13 @@ function build(out, detail) {
   };
   buildTimotesubaniChurch(emit, detail, r, sampleTimotesubaniTerrain);
 }
-export const buildTimotesubaniSkyline = (o) => build(o, 0),
-  buildTimotesubaniDistrict = (o) => build(o, 1),
-  buildTimotesubaniStreet = (o) => build(o, 2),
-  buildTimotesubaniCloseup = (o) => build(o, 3);
+export const buildTimotesubaniSkyline = outward((o) => build(o, 0), {
+    grade: -5,
+    maxTriangles: 1000,
+  }),
+  buildTimotesubaniDistrict = outward((o) => build(o, 1), { grade: -5 }),
+  buildTimotesubaniStreet = outward((o) => build(o, 2), { grade: -5 }),
+  buildTimotesubaniCloseup = outward((o) => build(o, 3), { grade: -5 });
 export const timotesubaniStudy = {
   id: 'timotesubani',
   key: 'timotesubani',
@@ -95,7 +99,7 @@ export const timotesubaniStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -5 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

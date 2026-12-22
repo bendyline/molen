@@ -20,4 +20,4 @@ Carved dragon/cloud/vine balustrade relief, ball/shaped caps, voussoir/course/ri
 
 Fixed southwest approach[-30,0]/modelY0was chosen before sampling. Main springing is near-4.5m and footings reach-5.25m; riverbed/bank/water and precise original foundations are not reconstructed. Host terrain contact remains unverified, source relief is retained without fitted ground/river slabs, and unrelated park/secondary bridge/boats/visitors are excluded.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=anji_bridge`. Add `--check` to verify exact regeneration. 40004 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=anji_bridge`. Add `--check` to verify exact regeneration. 46553 triangles; 4 materials; no embedded photographs.

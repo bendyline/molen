@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.university_of_virginia_hotel_c",
-  "inputHash": "sha256:da148522ff2e288c2ed06ef23486069e98e7457db95fcd47aec005e42bd8cbdd",
-  "sourceHash": "sha256:13dab9cf957fe115939d15275744f770b17e29744922b724bf32b82a828cec8d",
-  "runtimeHash": "sha256:c3f666adcdc85f7a4ae7acbb592875db2c2425aa5ed4240e6fa306aa2ac46435",
+  "inputHash": "sha256:e1a1e27d2dab6c66dea7b235b2ee2097906cc7d06e81ece738780b6b934f3967",
+  "sourceHash": "sha256:ea6a63c03c03f112c03e09a4c155a2f8d0f03c3e0baf3ff20afd147e676e3c80",
+  "runtimeHash": "sha256:08cb762730bd36ff2a85e52f8e8fd18e970367fbf6fd9fd9f10257d2784be234",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:956ac3256d2dc12c69d83530a9f76db50f93aedf0ad6539b3d952437f7653dcc",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:451d60435294a8a833ad19961262aad3bbda39f07cbba0a100ee8196d82b9890",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:885ca42ebc10b39ad62654b2d1de60760b3170cc3983c7233cae420354b0a42d",
+      "hash": "sha256:dee33a54c47a26329f497c52fbf6f25044aa8e559bb3fac28d06a833d4312498",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -61,7 +61,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -88,16 +88,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -113,6 +114,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -122,21 +131,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:cf02cb21b5d9e4a019fd436a3b4d977c96205d401451d7a1badc1a20537eb847",
+      "hash": "sha256:218936d1718256cde8a5a0477c45c9f1bf2d7a167b9c9f4d6f35ba3a69743c74",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -152,7 +166,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -179,16 +193,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -204,6 +219,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -213,21 +236,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:e382d22bafd7e498350c7245c8da8b764736eda864fcbe0da8cb47b31366b09b",
+      "hash": "sha256:e9aff65c46d59161efce2c5b893acafea3e5e965aca4d1ac13db2bfb4e9bd18b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -243,7 +271,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -270,16 +298,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -295,6 +324,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -304,21 +341,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:4f72ce5bbe3d49e923469f533f3051f51ed16707d29fa072b1735400cf336c2a",
+      "hash": "sha256:2862d7a9413953697d17c5c026bc4021ed05f8d883b283c06b612bdf783431df",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -334,7 +376,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -361,16 +403,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -386,6 +429,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -395,21 +446,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/jefferson-hall-west-roof-and-room-rows.png",
-      "hash": "sha256:5364e7ee59edcd7ba97998093bf72eb06812de63c18c1a73c4f0a7de03708cd9",
+      "hash": "sha256:826ff6599fb3704fa21276d5227d0d74d4fe6f681ed4fc5fe9d061eebb9b4fca",
       "camera": {
         "name": "jefferson-hall-west-roof-and-room-rows",
         "position": [
@@ -435,7 +491,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -462,16 +518,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -487,6 +544,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -496,21 +561,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/hotel-c-fanlight-and-three-arches.png",
-      "hash": "sha256:fbbaf6eba9b87eb86593e633250c0643fa39fb441224b43646ce649feb06b1fb",
+      "hash": "sha256:418ac003b68774c00b0a39a6c0f7edb4bd42c19d09603eeb9a022fe12ca8cf8b",
       "camera": {
         "name": "hotel-c-fanlight-and-three-arches",
         "position": [
@@ -536,7 +606,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -563,16 +633,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -588,6 +659,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -597,21 +676,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/jefferson-hall-rear-and-rooms.png",
-      "hash": "sha256:5bf3de8904397a557689dcae6f8f057ce461febc1746c0b7ee0e6abdfa7126e5",
+      "hash": "sha256:743381f2ec05e4db9e5e2e448f2e0bd5ac280ad13cc198926fde2854448b0f9b",
       "camera": {
         "name": "jefferson-hall-rear-and-rooms",
         "position": [
@@ -637,7 +721,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -664,16 +748,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -689,6 +774,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -698,21 +791,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/west-range-pediment-oblique.png",
-      "hash": "sha256:d249db4b1c76e3a4f3d0f9b8d195737716a4a4e0f47e7bb0a80c67939e46572d",
+      "hash": "sha256:541bf68fdde8ac25da3ef5981f0a219526a20cc7c5fa91ab69bb03b7d094c0c4",
       "camera": {
         "name": "west-range-pediment-oblique",
         "position": [
@@ -738,7 +836,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -765,16 +863,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -790,6 +889,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -799,21 +906,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 8,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:234b74d110e36fdb1de69c7683675601c404f96edef717c532b2e281c4ab4c86",
+      "hash": "sha256:e2bfd58ec94ee063023f9102fb17423b4f6b9418f3c939d5cf1d2ccd085ae211",
       "camera": {
         "name": "placement",
         "placement": true
@@ -829,7 +941,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 9475,
+        "triangles": 10999,
         "bounds": {
           "min": [
             -12.985931153409183,
@@ -856,16 +968,17 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick": "6978df6f-81f9-4663-812a-5fbdcc773c1b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0894c402-03a0-431f-a451-2d19c31bd806",
-          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "ad1bbf14-82bf-4a22-8f2d-12752ba43713",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "177bcb46-efcf-4c6a-8d94-18b72182df44",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "79f126f5-5597-466f-b489-23dd924a8302",
-          "worldgen:matgraph:molen.worldgen.material.window_sliding": "a9543d49-14ef-463a-899b-10267e67c654",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "75109cef-defe-4535-987e-7f8111a036db"
+          "worldgen:matgraph:molen.worldgen.material.brick": "9fcc8996-8e99-41e6-989c-1880d12c54d2",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1911186a-08f2-431b-8cb7-e6355929bf21",
+          "worldgen:matgraph:molen.worldgen.material.shingle_asphalt": "1de076a7-31ef-41b7-aac5-b580a4dbfa31",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "90721152-101d-47c2-8261-432b6f9a7b91",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "44cd73ab-c570-45fc-b99f-8baed5a81052",
+          "worldgen:matgraph:molen.worldgen.material.window_sliding": "25256d22-a0f1-4ae3-9f1e-d50ece42b4fa",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "119d7b27-6da3-4086-ac87-abe6e5351397"
         },
         "loads": [
-          "molen.worldgen.structure.university_of_virginia_hotel_c"
+          "molen.worldgen.structure.university_of_virginia_hotel_c",
+          "molen.worldgen.structure.uva_west_lawn_rooms_v_vii"
         ],
         "selectionBounds": [
           -78.50577728721859,
@@ -881,6 +994,14 @@
               38.03525201789266
             ],
             "height": 0
+          },
+          {
+            "placementId": "uva-west-lawn-rooms-v-vii",
+            "coordinate": [
+              -78.50430139477224,
+              38.03477562811146
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -890,16 +1011,21 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.window_sliding": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.membrane": 1
         },
         "draws": 9,
-        "renderedTriangles": 9477
+        "renderedTriangles": 11001
       }
     }
   ],

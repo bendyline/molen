@@ -410,6 +410,27 @@ describe('earth terrain cache budget', () => {
     }
   });
 
+  it('sizes the hidden cache by the tier where the device budget is large', () => {
+    const hidden = [0, 1, 2, 3, 4, 5].map((level) => {
+      const budget = earthTerrainBudget(
+        earthTerrainCacheBudget(earthPerformanceTier(level).terrain, 2048 * MIB),
+        2048 * MIB,
+      );
+      // The total is the device's: a dense view may still show far more than its tier's cap.
+      expect(budget.maxResidentBytes).toBe(2048 * MIB);
+      // Half of it for ground the camera is coming to, half for ground it has left.
+      expect(budget.maxAheadBytes).toBe((budget.maxHiddenBytes ?? 0) / 2);
+      return (budget.maxHiddenBytes ?? 0) / MIB;
+    });
+    expect(hidden).toEqual([384, 384, 384, 504, 700, 952]);
+  });
+
+  it('leaves the low-memory profile its count of forecast tiles', () => {
+    const budget = earthTerrainBudget(earthPerformanceTier(0).terrain, 128 * MIB, true);
+    expect(budget.maxAheadBytes).toBeUndefined();
+    expect(budget.maxSpeculativeTiles).toBe(16);
+  });
+
   it('fits a five-tile replacement alongside two finishing tiles with the low-memory cap', () => {
     expect(earthTerrainFades(true)).toEqual({
       maxFadingLayers: 18,
@@ -462,6 +483,11 @@ describe('earth terrain cache budget', () => {
   it('keeps a quarter of the device budget of generated buildings, or the tier amount', () => {
     expect(earthWorldgenCacheBytes(48 * MIB, 768 * MIB)).toBe(192 * MIB);
     expect(earthWorldgenCacheBytes(128 * MIB, 192 * MIB)).toBe(128 * MIB);
+    // A workstation's budget does not buy an ever larger one, but a host's own amount stands.
+    expect(earthWorldgenCacheBytes(64 * MIB, 2048 * MIB)).toBe(320 * MIB);
+    expect(earthWorldgenCacheBytes(400 * MIB, 2048 * MIB)).toBe(400 * MIB);
+    // Nothing to keep where a tile's arrays go once they are on the GPU.
+    expect(earthWorldgenCacheBytes(400 * MIB, 2048 * MIB, false, true)).toBe(0);
   });
 });
 
@@ -604,6 +630,18 @@ describe('earth low-memory admission', () => {
         maxSelectedTiles: tier.maxSelectedTiles,
       });
     }
+  });
+  it('keeps the page copy of geometry only near the camera, but for phones and by request', () => {
+    const desktop = earthRenderProfile({ lowMemory: false });
+    expect(desktop.releaseUploads).toBe(true);
+    const { near, far } = desktop.pageCopies ?? { near: 0, far: 0 };
+    // Past what collision reads around a fast aircraft, with room between so tiles do not flicker.
+    expect(near).toBeGreaterThanOrEqual(200);
+    expect(far).toBeGreaterThan(near);
+    expect(earthRenderProfile({ lowMemory: true }).pageCopies).toBeUndefined();
+    const kept = earthRenderProfile({ lowMemory: false, releaseUploadedGeometry: false });
+    expect(kept.releaseUploads).toBe(false);
+    expect(kept.pageCopies).toBeUndefined();
   });
   it('admits a share of the frame, between 2 and 6 ms, and never an arrival budget', () => {
     expect(earthLowMemoryAdmission('webgl', 1000 / 60).maxMilliseconds).toBe(2);

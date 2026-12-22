@@ -18,4 +18,4 @@ The open terrain cannot resolve every small terrace. The model uses estimated lo
 
 The 2007 public-domain photograph is a distant landscape reference. Present close architectural details are interpreted from factual records and observed footprints.
 
-Build: `node content/worldgen/source/places/te/tek/shivneri_fort/models/generate-shivneri-fort.mjs`. Add `--check` to verify exact regeneration. 4918 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tek/shivneri_fort/models/generate-shivneri-fort.mjs`. Add `--check` to verify exact regeneration. 7104 triangles; 6 materials; no embedded photographs.

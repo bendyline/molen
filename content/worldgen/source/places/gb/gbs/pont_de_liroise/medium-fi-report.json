@@ -1,14 +1,43 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.pont_de_liroise",
-  "inputHash": "sha256:ec8877c30d1048ce3b55a61d8697cb274f0da6558300508bdde45f76dd2457f2",
-  "sourceHash": "sha256:225a140fd6bf6e2889a8cae7b1723b1c9efdb3c745f495e58e900ae2cedb36ea",
-  "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pont_de_liroise",
-    "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c"
+    "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957"
   },
+  "sourceHash": "sha256:7c77ce0afad59526ee3cf28f87ce01999f52fe0b8c11d6fe7294bec332852ade",
+  "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
@@ -25,839 +54,1048 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-      "bytes": 152716,
-      "gzipBytes": 50303,
-      "triangles": 1960,
-      "cpuBytes": 147624,
-      "gpuBytes": 147624,
+      "hash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+      "bytes": 152872,
+      "gzipBytes": 50358,
+      "triangles": 1962,
+      "cpuBytes": 147780,
+      "gpuBytes": 147780,
       "errorMeters": 1.72,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-      "bytes": 397312,
-      "gzipBytes": 107366,
-      "triangles": 5144,
-      "cpuBytes": 392196,
-      "gpuBytes": 392196,
+      "hash": "sha256:0269153df9e03ac5a90112c3ffd5fd50e73648687f05572ff0468c799ba10f18",
+      "bytes": 397468,
+      "gzipBytes": 107458,
+      "triangles": 5146,
+      "cpuBytes": 392352,
+      "gpuBytes": 392352,
       "errorMeters": 0.61,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:18b1591ec663ec876b06f470e7e0990194e9119dee2189af89b04c034667d81b",
-      "bytes": 1133920,
-      "gzipBytes": 278888,
-      "triangles": 15248,
-      "cpuBytes": 1128792,
-      "gpuBytes": 1128792,
+      "hash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+      "bytes": 1134696,
+      "gzipBytes": 283539,
+      "triangles": 15258,
+      "cpuBytes": 1129572,
+      "gpuBytes": 1129572,
       "errorMeters": 0.2,
       "drawCalls": 4
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:5450c62b88a1a745eb8edfde232a25156af682f743277afc4d093df020ee1336"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:42dbf4b6197b1a3c6cefcd02bbdb355b4e1d1d0787d9dd4fb9b0bb5dd8e51627"
+    }
   },
-  "fixtureHash": "sha256:ce054d54dd28e2344f4ab0349900c3ec768a564ee9bda40f14b947b98978830a",
+  "focus": {
+    "center": [
+      0,
+      36,
+      0
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6ce538d849facafe42170f8dda9b136f98e8a4c294560b6799a9741e82f430b4",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -92,
-          126,
-          -563
-        ],
-        "lookAt": [
-          0,
-          38,
-          32
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
-        "level": "skyline",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 409793,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3ddf8a75e2c3c7cd485f35ad28899455dad04536926c9f44155673c1481b106d",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          -193,
-          246,
-          -698
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 409793,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:aa488d8f6f70bd18b4c4996df8efceccdbd89b446d964def16af58932d717c51",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          -193,
-          246,
-          -698
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 409793,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:733f9c442e22e0429d44b732c1617c71bc3b01407f987c444356e3be7c4bc505",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          -193,
-          246,
-          -698
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 409793,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 3
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:801fa6f311d9165349fb824cf03ee13d3de5085e33aa3e46641d392448b34890",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          -193,
-          246,
-          -698
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 3
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 409793,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 3
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:96da70eea0f0a5629ad5d6888d0d2737bcdfb47460bd8fe4f67d152ae4d2daef",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -92,
-          126,
-          -563
-        ],
-        "lookAt": [
-          0,
-          38,
-          32
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-        "level": "district",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 411037,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b15f13f998ba039a47bd50d33a06cab00c3fc2862e46b832298ab4238b6b3b50",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          -92,
-          146,
-          -523
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 411037,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:01fb8a1e53acc2aebbe0c87e4f9781a94abfbdf95a4dd3cd324dfea3e521d81b",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          -92,
-          146,
-          -523
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 411037,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:30cf851d61092e945e1ed4b633378caa96b87f494b8afc9d9d1319aa5dbe8597",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          -92,
-          146,
-          -523
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 411037,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ae656ff5b8fbe94420f5cbf6cebadd34839794b20f31bd1d4e30944cc362b483",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          -92,
-          146,
-          -523
-        ],
-        "lookAt": [
-          0,
-          42,
-          20
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:cfb2aebf2d9653ab27da4ba7fbd71069c0e68257b243b1130fc2c5e8340396b6",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 411037,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:70cbaaf403c4a4d282db9d1c31baadb044e8022243d83263e69bd7d864202811",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -92,
-          126,
-          -563
-        ],
-        "lookAt": [
-          0,
-          38,
-          32
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-        "level": "street",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 414221,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:059a2a05096022d4021f66520551ea84bb408278bdc05d3c7ee68392bdd26f9d",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          65,
-          51,
-          -246
-        ],
-        "lookAt": [
-          35,
-          53,
-          -2
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:f3624a2a089529baac04d7d032091360380315ea3ca3f4116a52df442e4decb5",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-        "level": "street",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 414195,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          62,
+          83
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8e29d66c4cb312b2abcc69ee189296ffd8670f359bd2a697a0ee0ec9a753ff20",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          65,
-          51,
-          -246
-        ],
-        "lookAt": [
-          35,
-          53,
-          -2
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:a952dca1ee0427001e095b17b5364fe25e3e173f4b3f3da7af604307a5f29440",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-        "level": "street",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 414195,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          48,
+          62,
+          83
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d94c50eaa327e8051169303de2806a79b47444e79ccc39dde0c1710be8e529c0",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          65,
-          51,
-          -246
-        ],
-        "lookAt": [
-          35,
-          53,
-          -2
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:6dd1525cc19d2d98724ca7df7a2077523e0c07d6b0de23a8ef0fb45916333e21",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-        "level": "street",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 414195,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          48,
+          62,
+          83
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ca1ea99713a19b7661fe69e4ca591a938b5d313474ebb1020a5312dff0a52102",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          65,
-          51,
-          -246
-        ],
-        "lookAt": [
-          35,
-          53,
-          -2
-        ],
-        "fov": 53,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.61,
-          0.51,
-          -0.58
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:a0e055701d568b04e1e8f6e932fef9ac1ef7b5c10c42ab55fef37f3caaec3c98",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:b1c6852cecd375c7513d3028ab057cf88e9613b6d32303617d591d9c9852ffaf",
-        "level": "street",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 23,
-        "triangles": 414195,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:597e726570241ce2805fd37fb165787a6459fb3dac4bf473290ad2a5dd97e408",
-      "camera": {
-        "name": "main-transition-closeup",
         "position": [
-          -92,
-          126,
-          -563
+          48,
+          62,
+          83
         ],
         "lookAt": [
           0,
-          38,
-          32
+          47,
+          0
         ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
-        ]
-      },
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:41e9f13274ad7185fcd5a1ad6b7c053f3777edd76de1782a5e2aa985293fedf7",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:18b1591ec663ec876b06f470e7e0990194e9119dee2189af89b04c034667d81b",
-        "level": "closeup",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 424325,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:45215f232b29ae6f8e91fcd49f99014a9b5a24c8277b231ab8f8e5dd539d1bc5",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:2e99fa0708cbe8694377c5b0d2ea46aee75539cfa55cf1b823f77425b1508519",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:b23d13cc2e44a2f3f30a6c8b730c036da43eead11520cad551de2e2bab2afaa0",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:e640d28eb7624d64b7268e557350d84ce8795e6d69943a92d207eb9705bb7796",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          136,
+          336
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:242ba33dc153a3848003010604fc64823faba1fdec8a3cf83eed558db7507a54",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          136,
+          336
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:1d474e8ee4f9cd4c1bf42b4e0eb7e752afab1edae15b89a8b4abd70dc9b2b074",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          136,
+          336
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:38a28db3d3f991fa091d3545b2b55dfb3014ec86c50e6b4bae065ddfaac4c714",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          136,
+          336
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:76130dfba24ade468acdff61e3921a2f9ebfbddae28eb34da213dc65e852507c",
-      "camera": {
-        "name": "main-silhouette",
+      "hash": "sha256:1f1fb53f33866ca1efb7700dd7180ac79e2febf190e4bb1227015978883c2580",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 131790,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          194,
+          136,
+          336
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/main-span-and-stay-fans.png",
+      "hash": "sha256:1b7332c6c610cec31a304fda004e965bc19ff26408f0d19e0440768bd24c39bf",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          88,
+          53,
+          -263
+        ],
+        "lookAt": [
+          0.3,
+          49,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/median-stays.png",
+      "hash": "sha256:3106b948901960539c6ad7d16933bcddc22ef4f681d5f461c63200ef33a1f445",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -249,
+          33.9,
+          6
+        ],
+        "lookAt": [
+          -181,
+          53,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/northwest-landing.png",
+      "hash": "sha256:ba3473c514f8a25fb81fa0b55ea52dfd40ae1a4464e82d3bdcd890d271047c61",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -452,
+          35,
+          8
+        ],
+        "lookAt": [
+          -357,
+          35,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/southeast-landing.png",
+      "hash": "sha256:7e27030413ee380a1d8a7e2a46365c8d77ac3917779946446e02f294bde5b4bd",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          466,
+          32,
+          -13
+        ],
+        "lookAt": [
+          381,
+          32,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/downstream-bridge-separation.png",
+      "hash": "sha256:eb7512f252680dd5c7a69f5298f25f0a02a6df5446171f09f0ef8ade879ee71f",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -85,
+          210,
+          544
+        ],
+        "lookAt": [
+          0,
+          28,
+          46
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/tide-and-pier.png",
+      "hash": "sha256:9945290d1afbc6d205cc9106685c6b69c9fd90b4a95a1a565ffdca9cb9fd23b4",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -153,
+          7,
+          -82
+        ],
+        "lookAt": [
+          -200,
+          18,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pont_de_liroise-skyline.png",
+      "hash": "sha256:6b62f39f29438199146aa45b6c9e6f4efd17f3c3bbb74a460216b45dd0139bfb",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
         "position": [
           -92,
           126,
@@ -868,37 +1106,386 @@
           38,
           32
         ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.56,
-          1,
-          -0.59
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
         ],
-        "silhouette": true
-      },
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pont_de_liroise-district.png",
+      "hash": "sha256:d5658f392703ea0a4479d520c79ef27fbeede362532bfa65cca216d5c207b0b8",
       "state": {
         "assetId": "molen.worldgen.structure.pont_de_liroise",
-        "runtimeHash": "sha256:00dea636b768f10ff2529abd38f21888b1639a53ab0642d5f2ffe7cf0994194c",
-        "lodHash": "sha256:18b1591ec663ec876b06f470e7e0990194e9119dee2189af89b04c034667d81b",
-        "level": "closeup",
-        "placementId": "pont.de.liroise",
-        "visibleDraws": 4
-      },
-      "view": {
-        "draws": 24,
-        "triangles": 424325,
-        "visibleMemberDraws": {
-          "pont.de.liroise": 4
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          -92,
+          126,
+          -563
+        ],
+        "lookAt": [
+          0,
+          38,
+          32
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pont_de_liroise-street.png",
+      "hash": "sha256:5a0b55a85ce0eba28d2b14899f3692125f43f6e3a810c9ff3ecaf11ab1d0d792",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:0269153df9e03ac5a90112c3ffd5fd50e73648687f05572ff0468c799ba10f18",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 142460,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -92,
+          126,
+          -563
+        ],
+        "lookAt": [
+          0,
+          38,
+          32
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/pont_de_liroise-closeup.png",
+      "hash": "sha256:a76086e21e027f2f8ad7bdaafe0caa1e518fcc7ab332ec9a7d8ee97cf4a9e273",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          -92,
+          126,
+          -563
+        ],
+        "lookAt": [
+          0,
+          38,
+          32
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:617f2bc18094b5c15e64fb43e8ca970e3b99879016ee939c4b3af5970bb02290",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:25f164751599d050ac675da57b2fdc639f2ba2fe1bc3096e0a6280bc407eecf5",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 138030,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:45215f232b29ae6f8e91fcd49f99014a9b5a24c8277b231ab8f8e5dd539d1bc5",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:ba2c62b3eecc72aa6f9e65c3941e6bacb3adbca2ddf61e9876a0c83387dd8017",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 139276,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:3a58d64b3af66ee913f8582294c1b3d05ce6a73fd20c5af77836a1e45fb95e6f",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:0269153df9e03ac5a90112c3ffd5fd50e73648687f05572ff0468c799ba10f18",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 142460,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:32279e484ef8032fb091a3afa088febaea801ae64c6d4c8ec40d8a894ecde8f5",
+      "state": {
+        "assetId": "molen.worldgen.structure.pont_de_liroise",
+        "runtimeHash": "sha256:1752d74caace9df2962d7d8ea58051fe690460f895f95ecca29e641cc2745957",
+        "lodHash": "sha256:75ed3885507979a1b3f409c2e3b83836c50028372561ff2b36c66baa95b0a1bb",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 152572,
+        "groundY": -5,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbs/pont_de_liroise/terrain-review.height.png"
+        },
+        "position": [
+          97,
+          98,
+          168
+        ],
+        "lookAt": [
+          0,
+          47,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          36,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "All four tiers retain the two single pylons, the concrete deck, and central cable silhouettes. Street and close-up show the complete cable rhythm, box girder, and roadway markings."
+  "errors": []
 }

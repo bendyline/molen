@@ -6,6 +6,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { graph: 'brick_flemish', slot: 'wall', roughness: 0.87 },
@@ -535,6 +536,6 @@ function mosque(out, tier) {
   for (const p of towerCenters) minaret(out, p, tier);
   compound(out, tier);
 }
-export const buildMaster = (out) => mosque(out, 2);
-export const buildDistrict = (out) => mosque(out, 1);
-export const buildSkyline = (out) => mosque(out, 0);
+export const buildMaster = outward((out) => mosque(out, 2), { grade: -2 });
+export const buildDistrict = outward((out) => mosque(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildSkyline = outward((out) => mosque(out, 0), { grade: -2, maxTriangles: 1000 });

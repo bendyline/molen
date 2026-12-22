@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.riga_cathedral",
-  "reviewedOn": "2026-10-14",
-  "inputHash": "sha256:cdf75cc9c21941c4bb5618faa724f77a317bc385012d070b1bba2fc88b265e8f",
-  "sourceHash": "sha256:6d1deff8e275df3c631217c70be1cdc4680bd0590e9ba793bdc24c198e18a391",
-  "runtimeHash": "sha256:7314a382aeaf4e99aa9667d04753ad1f733ed4f3761a82e11a570969b7540201",
-  "captureReportHash": "sha256:b982a0f3f88cd07e91e1a411d8bb889c0a9597299d8c47134d8a0beb05d14485",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:3ca8149df41b0bd754bed1d6fd99016ceff4ca165a8dc279a793fc208fba1735",
+  "sourceHash": "sha256:c7c6e743e89b023586196453bf6f6d15e78014ef39387dba5128ec4d575cc4fd",
+  "runtimeHash": "sha256:6a2fdf1e2a46eab21c8957c17a232d6fe685dd983b35f8bf97fa7ddcddb6552a",
+  "captureReportHash": "sha256:70fc7ac741d619e1d200841c46a5fd8728667e135278ff5bfeb00f6e9e56f68e",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/western-brick-arcades-and-portal.png",
-      "shots/copper-clock-and-open-lantern.png",
-      "shots/bulb-mast-and-simple-vane.png",
-      "shots/north-nave-aisle-and-transept.png",
-      "shots/eastern-choir-apses-and-roofs.png",
-      "shots/south-aisle-and-mapped-roof-dormers.png"
+      "preview.png"
     ],
-    "notes": "All 11 final portable/source-terrain frames inspected. Western brick arcades, brown copper clock roof/open lantern/bulb, long nave and stepped aisle/transept roofs, lower eastern ranges/apses,14 mapped roof features, west round window/closed entry and steps remain complete. Corrected buried clocks with supported raised plates, overlapping lower roof surfaces, floating dormer toes, windows across the west shaft and Float32 clipping slivers. Exact profiles and low eastern tags remain approximate/unverified."
+    "notes": "2026-12-20: layered() now tells planes that follow each other a few millimeters apart from one plane, so some surfaces are lifted less than in the rebuild earlier today; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (from lower to higher: foundation, trim, slate; otherwise the smaller on the larger). In the worst of the views tried 2.62% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All 11 final portable/source-terrain frames inspected. Western brick arcades, brown copper clock roof/open lantern/bulb, long nave and stepped aisle/transept roofs, lower eastern ranges/apses,14 mapped roof features, west round window/closed entry and steps remain complete. Corrected buried clocks with supported raised plates, overlapping lower roof surfaces, floating dormer toes, windows across the west shaft and Float32 clipping slivers. Exact profiles and low eastern tags remain approximate/unverified.",
+    "captureReportHash": "sha256:70fc7ac741d619e1d200841c46a5fd8728667e135278ff5bfeb00f6e9e56f68e"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:eac5cce293c48e8456c72bf092039096016c5c54b44f3a0602093bd43f5e3018",
+    "captureReportHash": "sha256:0fb127356e1b955e9d0b5c84d7c03d42cfbc25aecad84939d7640d3091af5296",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/western-brick-arcades-and-portal.png",
-      "shots/shared/copper-clock-and-open-lantern.png",
-      "shots/shared/bulb-mast-and-simple-vane.png",
-      "shots/shared/north-nave-aisle-and-transept.png",
-      "shots/shared/eastern-choir-apses-and-roofs.png",
-      "shots/shared/south-aisle-and-mapped-roof-dormers.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "All 11 final shared/geographic frames inspected. Seven existing 256-square brick/limestone/slate/copper/raw-stone/bronze/wood graphs use linear tints and metric UVs; each reads once. Unload leaves zero live model geometries. Glass is flat vertex color. Flat geographic fixture is complemented by native terrain views for coarse foundation/plaza review."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All 11 final shared/geographic frames inspected. Seven existing 256-square brick/limestone/slate/copper/raw-stone/bronze/wood graphs use linear tints and metric UVs; each reads once. Unload leaves zero live model geometries. Glass is flat vertex color. Flat geographic fixture is complemented by native terrain views for coarse foundation/plaza review."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ebac0a7fd556ce144d149bba3b738423f890981a7f3060937f42ac5771ac93e8",
+    "captureReportHash": "sha256:c48b35c081952dd70f9acabd8d9f944cb5759d00a9297788bd2efb8755013058",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/western-brick-arcades-and-portal.png",
-      "medium-fi/copper-clock-and-open-lantern.png",
-      "medium-fi/bulb-mast-and-simple-vane.png",
-      "medium-fi/north-nave-aisle-and-transept.png",
-      "medium-fi/eastern-choir-apses-and-roofs.png",
-      "medium-fi/south-aisle-and-mapped-roof-dormers.png",
-      "medium-fi/whole-riga-skyline.png",
-      "medium-fi/whole-riga-district.png",
-      "medium-fi/whole-riga-street.png",
-      "medium-fi/whole-riga-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "All 27 final Earth-lighting frames inspected: Economy/High,noon/late,three distances,silhouette,six details,four matched levels and four transitions. Skyline preserves stepped roof/copper bulb silhouette with closed stages; district restores one selected shaft cut/four alternating lantern cuts and textures; street restores20 large cuts,14 mapped roof features and clock/rose trim; closeup refines bulb/arch facets,friezes and surrounds. Detail/profile changes remain visible. English-terrace neighbors are synthetic context."
+    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-20: The 5 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All 27 final Earth-lighting frames inspected: Economy/High,noon/late,three distances,silhouette,six details,four matched levels and four transitions. Skyline preserves stepped roof/copper bulb silhouette with closed stages; district restores one selected shaft cut/four alternating lantern cuts and textures; street restores20 large cuts,14 mapped roof features and clock/rose trim; closeup refines bulb/arch facets,friezes and surrounds. Detail/profile changes remain visible. English-terrace neighbors are synthetic context."
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/ud/ud1/riga_cathedral/models/source.glb\",\"hash\":\"sha256:6d1deff8e275df3c631217c70be1cdc4680bd0590e9ba793bdc24c198e18a391\",\"bytes\":1943516,\"triangles\":16157,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/ud/ud1/riga_cathedral/models/source.glb\",\"hash\":\"sha256:c7c6e743e89b023586196453bf6f6d15e78014ef39387dba5128ec4d575cc4fd\",\"bytes\":1943516,\"triangles\":16157,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.glb\",\"hash\":\"sha256:7314a382aeaf4e99aa9667d04753ad1f733ed4f3761a82e11a570969b7540201\",\"bytes\":1942816,\"triangles\":16157,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.glb\",\"hash\":\"sha256:6a2fdf1e2a46eab21c8957c17a232d6fe685dd983b35f8bf97fa7ddcddb6552a\",\"bytes\":1942816,\"triangles\":16157,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.skyline.glb\",\"hash\":\"sha256:010b75de71f65845720cf060f258af74de3f0ea32dc9008228e2054ab281242f\",\"bytes\":91864,\"triangles\":986,\"materials\":1,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.377477645874023],\"max\":[43.36838912963867,91.5999984741211,22.421899795532227],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.skyline.glb\",\"hash\":\"sha256:296537887913deead83f0c2f21269c44de5e950e3a9a65cb02cff558270cbcd0\",\"bytes\":92016,\"triangles\":988,\"materials\":1,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.377477645874023],\"max\":[43.36838912963867,91.5999984741211,22.421899795532227],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.district.glb\",\"hash\":\"sha256:061295dd3344ff86b818d0c36ed2693d13d5d575393ca5fd1250960f04e09484\",\"bytes\":357872,\"triangles\":3948,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.531848907470703],\"max\":[43.724544525146484,91.5999984741211,22.479360580444336],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.district.glb\",\"hash\":\"sha256:b8f3b4b770bd33198e18c29afe17955f87f11703f5a03606e14999717cf294f9\",\"bytes\":357868,\"triangles\":3948,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.531848907470703],\"max\":[43.724544525146484,91.5999984741211,22.479360580444336],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.street.glb\",\"hash\":\"sha256:fd47674fa96c6a7a270ce0dab0374156d494e344cc0001ba9b6b7ae632ff99c8\",\"bytes\":937252,\"triangles\":10068,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.street.glb\",\"hash\":\"sha256:010f077b0d10d1a70c87757379ccc174036c0b07fb8aabe86bf21993c80e5ef4\",\"bytes\":937252,\"triangles\":10068,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.closeup.glb\",\"hash\":\"sha256:0c92ffd037911c45904f3fa432b982f212d57b11aab9817a3809b23580f1cae1\",\"bytes\":1562868,\"triangles\":16053,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/ud/ud1/riga_cathedral/model.closeup.glb\",\"hash\":\"sha256:59ad250d51d86b85c058ea8fc723a07ad3e813437ff305cfc115c945719db5f0\",\"bytes\":1562864,\"triangles\":16053,\"materials\":8,\"images\":0,\"min\":[-47,-0.5842939615249634,-22.55698013305664],\"max\":[43.871360778808594,91.5999984741211,22.59197235107422],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "30-unioned-current-controls-and-retained-outline",

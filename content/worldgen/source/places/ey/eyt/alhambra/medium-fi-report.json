@@ -1,22 +1,50 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.alhambra",
-  "inputHash": "sha256:29b2cb7db6b4bbd13142949f73f1dfdceebe13c219d1d5b40e6a4a3238464239",
-  "sourceHash": "sha256:2e74925b0debb56c85b6618bac70197d1ff221b578b459fcb24799cdbc068be9",
-  "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-  "fixtureHash": "sha256:d7e01706a3addf583b2a7a18efa2fc330fc4f32a5e2a5640eccb50707297a47e",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.alhambra",
-    "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f"
+    "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487"
   },
+  "sourceHash": "sha256:d9ed5e9386ef3b97915320fbd27cfb6d57a2e00f6ec2d73ed80f073e273f589d",
+  "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
+      "hash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
       "bytes": 84604,
-      "gzipBytes": 22933,
+      "gzipBytes": 23300,
       "triangles": 1000,
       "cpuBytes": 77280,
       "gpuBytes": 77280,
@@ -26,834 +54,975 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-      "bytes": 310428,
-      "gzipBytes": 73316,
-      "triangles": 3898,
-      "cpuBytes": 301888,
-      "gpuBytes": 301888,
+      "hash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+      "bytes": 313440,
+      "gzipBytes": 74034,
+      "triangles": 3944,
+      "cpuBytes": 304900,
+      "gpuBytes": 304900,
       "errorMeters": 0.7,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c582732c4faafc5ac7e5f76d867b714e8568a5f9aa3f7d1be2589d8cd1a86417",
-      "bytes": 1211860,
-      "gzipBytes": 286797,
-      "triangles": 15825,
-      "cpuBytes": 1203252,
-      "gpuBytes": 1203252,
+      "hash": "sha256:1dd0ee58482d914cb3779d381de52fcd50a6b4b6b4efb679a8e1c4613c883cbb",
+      "bytes": 1216220,
+      "gzipBytes": 288409,
+      "triangles": 15903,
+      "cpuBytes": 1207608,
+      "gpuBytes": 1207608,
       "errorMeters": 0.28,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
-      "bytes": 4062360,
-      "gzipBytes": 1087821,
-      "triangles": 55983,
-      "cpuBytes": 4053696,
-      "gpuBytes": 4053696,
+      "hash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+      "bytes": 4072264,
+      "gzipBytes": 1091497,
+      "triangles": 56170,
+      "cpuBytes": 4063600,
+      "gpuBytes": 4063600,
       "errorMeters": 0.09,
       "drawCalls": 7
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
-  },
+  "terrainFixture": {},
+  "fixtureEntities": [],
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c296e4c278f4885403446d606483518312a643c462c66629f8bdf64ba3aa9734",
-      "camera": {
-        "name": "hilltop-from-albaicin",
-        "position": [
-          -73,
-          125,
-          -350
-        ],
-        "lookAt": [
-          -128,
-          5,
-          -59
-        ],
-        "fov": 46,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 570500,
-        "visibleMemberDraws": {
-          "alhambra": 6,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9fbe7e00ad0af7b8181150e58e2f963fb702720b9065fbad5e08f01ad5620b0b",
-      "camera": {
-        "name": "hilltop-from-albaicin",
-        "position": [
-          -73,
-          125,
-          -350
-        ],
-        "lookAt": [
-          -128,
-          5,
-          -59
-        ],
-        "fov": 46,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 570500,
-        "visibleMemberDraws": {
-          "alhambra": 6,
-          "generalife": 0
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c296e4c278f4885403446d606483518312a643c462c66629f8bdf64ba3aa9734",
-      "camera": {
-        "name": "hilltop-from-albaicin",
-        "position": [
-          -73,
-          125,
-          -350
-        ],
-        "lookAt": [
-          -128,
-          5,
-          -59
-        ],
-        "fov": 46,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 570500,
-        "visibleMemberDraws": {
-          "alhambra": 6,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e1eb4cd9c587419e00a4f9b029c4c8f20212f32e339fe4e635987d01cf670eb2",
-      "camera": {
-        "name": "hilltop-from-albaicin",
-        "position": [
-          -73,
-          125,
-          -350
-        ],
-        "lookAt": [
-          -128,
-          5,
-          -59
-        ],
-        "fov": 46,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 570500,
-        "visibleMemberDraws": {
-          "alhambra": 6,
-          "generalife": 0
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3b24fcf08c75c5a5a40372ac4423da7e1f5b1778a0fc2595b116227bfd81be80",
-      "camera": {
-        "name": "hilltop-from-albaicin",
-        "position": [
-          -73,
-          125,
-          -350
-        ],
-        "lookAt": [
-          -128,
-          5,
-          -59
-        ],
-        "fov": 46,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 26,
-        "triangles": 570500,
-        "visibleMemberDraws": {
-          "alhambra": 6,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ab84de1813e180afe7a46984879a4fe89722f04284a723f0ad74db1967c666b0",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 6
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f6fa10a31ed59a3635330b619cc069869d7611e0184aa5a0ac29a61cc79cc6e4",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bf0104a471923ba4005c3f40032de8a3279625c24a9b2fbc13c78173d5451cc2",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": true
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": true
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0e835cb5a10a40e113ab4fac92f99316f10761c1e7a0dd6aab6359306015796a",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f6fa10a31ed59a3635330b619cc069869d7611e0184aa5a0ac29a61cc79cc6e4",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:41633723bc829c41a0e1491afd69617437bba1a6b74eb59d065af72f7833fb2a",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e6f752bc25439ff5b8d790b3fefc812a87fa1755cf0e737514389cb4918ec50f",
-      "camera": {
-        "name": "nasrid-and-charles-v",
-        "position": [
-          -78,
-          64,
-          -177
-        ],
-        "lookAt": [
-          -130,
-          5,
-          -78
-        ],
-        "fov": 49,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 27,
-        "triangles": 573398,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 0
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:059fe4356f74632b52178c3d3435db16c1a97141bdd110f9b2cf86c511c74a05",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e1381b2a8303ca2087e8811fbaffb245cb6db76372191f78e414fb03fa34ba9c",
-      "camera": {
-        "name": "court-of-the-lions",
-        "position": [
-          -103,
-          3.26,
-          -79
-        ],
-        "lookAt": [
-          -87,
-          3.5,
-          -85
-        ],
-        "fov": 69,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 600379,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:c582732c4faafc5ac7e5f76d867b714e8568a5f9aa3f7d1be2589d8cd1a86417",
-        "level": "street",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0194a03a5d3c894d846548820d67a6609f7d919602dfbc6db85756867498fa60",
-      "camera": {
-        "name": "court-of-the-lions",
-        "position": [
-          -103,
-          3.26,
-          -79
-        ],
-        "lookAt": [
-          -87,
-          3.5,
-          -85
-        ],
-        "fov": 69,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 661729,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0fe166d09eefd306dca62aab36400aadec4b0afab3cd986d08fb92ddb242b254",
-      "camera": {
-        "name": "court-of-the-lions",
-        "position": [
-          -103,
-          3.26,
-          -79
-        ],
-        "lookAt": [
-          -87,
-          3.5,
-          -85
-        ],
-        "fov": 69,
-        "time": "noon",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 661729,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:89a43f6a2e5f662f1312f47a6a9dfbc4891fcf370e321d66063220b54f06497f",
       "state": {
         "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 7
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0194a03a5d3c894d846548820d67a6609f7d919602dfbc6db85756867498fa60",
-      "camera": {
-        "name": "court-of-the-lions",
-        "position": [
-          -103,
-          3.26,
-          -79
-        ],
-        "lookAt": [
-          -87,
-          3.5,
-          -85
-        ],
-        "fov": 69,
-        "time": "noon",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.78,
-          1,
-          -0.55
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 661729,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+      "hash": "sha256:6881c474fcb14e07b61fdbf09d39f14c4d3b0425901c308beb281523b22741ad",
       "state": {
         "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d29d33556184d1c02e332befb86bb6aeecc8679879c221201d4e013c235b56eb",
-      "camera": {
-        "name": "court-of-the-lions",
-        "position": [
-          -103,
-          3.26,
-          -79
-        ],
-        "lookAt": [
-          -87,
-          3.5,
-          -85
-        ],
-        "fov": 69,
-        "time": "late",
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 661729,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
+      "hash": "sha256:c97d8e4a6601164830d13752345367d7bb11025dd9629c0c3fd46efa0767ce8c",
       "state": {
         "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "alhambra",
-        "visibleDraws": 7
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bb0a1fca5c3b83d5e728f669ad41f14fc199f3e089d83f239618fb5870992580",
-      "camera": {
-        "name": "court-of-the-lions",
+      "hash": "sha256:96d6463844ef1da82babf0fc3198815bfdf8780a88910b794f909c2414573321",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:168153a942d8f3bc5b4e8a07cf25f2d50887244f12c2f8a55e16b118956fdc5e",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 10258,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:fcd4045c298d5dce88dc5195be4e3dc70015d0c9f27ad4312a4bcce887a7a042",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 10258,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:54a3a5ced644877da3d88ff179a27051861b42f7b8471e3d45d2cb00524b6d68",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 12,
+        "triangles": 10258,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:501a1b01c3c818913138516de07e3f94fd45244ee9db3fb50c232089bb5b6797",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 10258,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:ffb13c6b32008be7d79af178ebfb258eb2d05d2f07beffd075a4a3ddbf02544c",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 7314,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:3ff4cec3054676592f2e9d5ca5b4f8e4e8d1aa241abfab30db09cf715ded6ba8",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 7314,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:8d552050e7a3e875a0ae1010190abc4acdfb3afb0b793c00e22dc84114f5c1fc",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 7314,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:73e95fe910d928d6773b0ab16ca43a51ed01f71fdded4776c42bdea159cf33c0",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 7314,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:dd3068fe9d9412d008345c5dc030ded538d1f8ec32eac8b23f05345aabf1d20e",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 1074,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/hilltop-from-albaicin.png",
+      "hash": "sha256:85c8817b9d402a22982034e41ef9b54864e2cd6ef7953396dbe4d93f4c21111d",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -73,
+          125,
+          -350
+        ],
+        "lookAt": [
+          -128,
+          5,
+          -59
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/nasrid-and-charles-v.png",
+      "hash": "sha256:cfea7e56f42fcae32a5a47fb018bb204fd4038f5a4aa941d6c2457409fdb26a4",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -78,
+          64,
+          -177
+        ],
+        "lookAt": [
+          -130,
+          5,
+          -78
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/court-of-the-lions.png",
+      "hash": "sha256:2625273bf12a61d97c3771df698541f42ae6bad35b1c7ae0a49ae565fdb7545f",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           -103,
           3.26,
@@ -864,38 +1033,589 @@
           3.5,
           -85
         ],
-        "fov": 69,
-        "time": "late",
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.8,
-          0.57,
-          -0.53
-        ],
-        "silhouette": false
-      },
-      "view": {
-        "draws": 34,
-        "triangles": 661729,
-        "visibleMemberDraws": {
-          "alhambra": 7,
-          "generalife": 7
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/court-of-the-myrtles.png",
+      "hash": "sha256:fbd3885a5f8d2b3a00660302ad6764fcf23083878edbab7b7b58fb4eaba6cb3b",
       "state": {
         "assetId": "molen.worldgen.structure.alhambra",
-        "runtimeHash": "sha256:9cc1e5b2a4e1c2fd42e7221f26bb3d15f57efedba09b1e1970afe4c31eb7a60f",
-        "lodHash": "sha256:ac9d86b80dae1676ad9495df66f55375c49f1d5d335caef8e9ced22d9f6a559f",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
         "level": "closeup",
         "distance": "street",
-        "time": "late",
+        "time": "noon",
         "mode": "high",
-        "placementId": "alhambra",
-        "visibleDraws": 7
+        "drawCalls": 8,
+        "triangles": 56244,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -132,
+          2.78,
+          -88
+        ],
+        "lookAt": [
+          -131,
+          10,
+          -139
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/charles-v-circular-court.png",
+      "hash": "sha256:b50e83f9617a61a6a9347ea30b778eafc1c73f991c755df6087030606dec4900",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -159,
+          6.7,
+          -42
+        ],
+        "lookAt": [
+          -142,
+          10,
+          -48
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/alcazaba-walls.png",
+      "hash": "sha256:35a9a2dab9d50185abf50602ef4dc1e45d35d84fb2f4302216d1fc987af53ff5",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -386,
+          32,
+          -149
+        ],
+        "lookAt": [
+          -319,
+          2,
+          -81
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/justice-gate.png",
+      "hash": "sha256:8f4c98d4f0d2446bb7dba5fdb292f30a6d3c53026a9eecc265b40996cc77b20c",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -210,
+          6.3,
+          47
+        ],
+        "lookAt": [
+          -189,
+          5,
+          23
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/partal-and-towers.png",
+      "hash": "sha256:5647cb6fe5b2f05fd0052b0ccb189cabf1f47f0b46b61b259fd8c5c9f3ab6fbf",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          40,
+          24,
+          -157
+        ],
+        "lookAt": [
+          -3,
+          2,
+          -109
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:ecf1ef4219661e4b2400a181f328b5b470260d9edf0d72405314b5244c8ab2b1",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:0f62bdceda64c29351b0c6b04191ac7c505f72053430f6cac39e0867b0a8978d",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 7314,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:fcd4045c298d5dce88dc5195be4e3dc70015d0c9f27ad4312a4bcce887a7a042",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:03d45a8d4822ae563d6b4431c74d92a08385f6bbb5f7ac4f35a6487de3250146",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 10258,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:5896e994f0e89835eca6d9e6f20abcfc70a53ab001a0b37b044356ff8f966674",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:1dd0ee58482d914cb3779d381de52fcd50a6b4b6b4efb679a8e1c4613c883cbb",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 22217,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:ac0a1e226e4eeb5e1ec7e6e33aab88935fe219a8b2202f11fd9b7336fd64b7ec",
+      "state": {
+        "assetId": "molen.worldgen.structure.alhambra",
+        "runtimeHash": "sha256:dcb0105459b6ca4fa6c5cf256482a352aa09013a39d8b3acd832ce69b055c487",
+        "lodHash": "sha256:f6688f2c1ddc440ad78b87893ae91738954d1c1d907bfa3ae422dc2e10e9562b",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 62484,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 28,
+          "outlines": 3,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 27,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

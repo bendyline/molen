@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.venetian_resort_las_vegas",
-  "inputHash": "sha256:8499061ef05e60deba349317c660cafa013314761d39a463d9ca5122856ff0ef",
-  "sourceHash": "sha256:3d09bedb8fe2e7560d0ef4e4138de296832da88918c56fd5ca4179428d188ef0",
-  "runtimeHash": "sha256:16d30a19109a9deaa1ddd69a34e3e2e7a5845411db2e025cbd15838e5d6fae6b",
+  "inputHash": "sha256:74b353951f3cb580de98815af7d48a99b6ad308875d530c201169e66ec4c9711",
+  "sourceHash": "sha256:cf5861d98cdbc32195c98db8f79fa52fdcb2202d0bd6579e54953868362eb7be",
+  "runtimeHash": "sha256:d67e540a90e5e462e077b3a14be3bccefaa0b5bfeb4a29772b7e36d14abd06d8",
   "reviewGroundY": 639.8538050000001,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ef18104a9f27e924a85f3bb2e5e013098e1e51f23804e77d27bf2cb41769fa66",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:f5618cc830fa1c578aa753fbb259eb0593b2b7a87b2071ee2fab97a58f7cff26",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c1790247ef95b3f2b2dc36ce7df07e34d461b96417de37ef5b45a5fed5e8359f",
+      "hash": "sha256:b715697163828f55e9a70d1b78ef2c7c477304bea2f6479a0c28c24431f15ca5",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -61,10 +61,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -76,7 +76,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -88,13 +88,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -113,21 +113,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:56a8c278a90da05acffab3f56008e933e95fc9bd7f607e4986098dfdaac25231",
+      "hash": "sha256:2b6a219071da260a59da9af12d0ae3eec140195b71047b23f75dbb92b69ce41a",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -143,10 +152,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -158,7 +167,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -170,13 +179,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -195,21 +204,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:618d15510e6718422de7e3c970cd263e338bcb5bf59c700de8f047d4a2d6608a",
+      "hash": "sha256:bcecf7c883ffd400e3f6a862aa7deef88abf755be7bea8708d9857ede900c03d",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -225,10 +243,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -240,7 +258,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -252,13 +270,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -277,21 +295,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:547c5d3f19bd11d471453067a6af8c900689ac390a43209343f2316a862cb20d",
+      "hash": "sha256:66a6d8d1f9e7149b609bedb5dd5011e53a3e24e6119946e9482d74204d19444a",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -307,10 +334,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -322,7 +349,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -334,13 +361,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -359,21 +386,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     },
     {
       "path": "shots/shared/strip-frontage-and-two-hotel-towers.png",
-      "hash": "sha256:8ba29db8dc3eb7bbbd0932257d775fe1fbd99411a264b7445ebd7b1292679fe7",
+      "hash": "sha256:891024f7242b375ec3527c9526d297d515cf766bc43617ad0cc7b44ec1727270",
       "camera": {
         "name": "strip-frontage-and-two-hotel-towers",
         "position": [
@@ -399,10 +435,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -414,7 +450,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -426,13 +462,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -451,21 +487,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 8,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     },
     {
       "path": "shots/shared/campanile-and-rialto-replica.png",
-      "hash": "sha256:d6eeb7b3840dc31ce83bee45d4259fcfcd2710b19680bcef13bf7ebf09da832b",
+      "hash": "sha256:bef7750fc6588a544238396d93e7759d3f575abf7859780cd821afd44eb7451e",
       "camera": {
         "name": "campanile-and-rialto-replica",
         "position": [
@@ -491,10 +536,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -506,7 +551,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -518,13 +563,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -543,21 +588,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 7405
+        "renderedTriangles": 7487
       }
     },
     {
       "path": "shots/shared/arched-bridge-and-venetian-frontage.png",
-      "hash": "sha256:f3b6cd9f942c3ca12844f0d2ef20fbe761046ef732b758b32aa9d751f5909564",
+      "hash": "sha256:86012fb750c7f72a7ae6e361ccce2f34bca441c1db1410d4d742b02fb73737fc",
       "camera": {
         "name": "arched-bridge-and-venetian-frontage",
         "position": [
@@ -583,10 +637,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -598,7 +652,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -610,13 +664,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -635,21 +689,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 7,
-        "renderedTriangles": 7405
+        "renderedTriangles": 7487
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:8c64a3e5a074afdb53c6d9dc69c392114b64e51e528bb3ddaa0086d01e1d05fb",
+      "hash": "sha256:a625c3e48e704549495a2eae1be8a30ded9f81cd917ba2dc4c3e6ea065feaf61",
       "camera": {
         "name": "placement",
         "placement": true
@@ -665,10 +728,10 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 7407,
+        "triangles": 7489,
         "bounds": {
           "min": [
-            -137.71386644430459,
+            -137.73661729879677,
             634.4016723632812,
             -247.31088270340115
           ],
@@ -680,7 +743,7 @@
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -137.7138671875,
+            -137.7366180419922,
             634.401690605774,
             -247.31088256835938
           ],
@@ -692,13 +755,13 @@
         },
         "reviewGroundY": 639.8538050000001,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "76e8af7a-685c-407c-97cf-44bf7112e88e",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b4d59a7e-fb54-4786-a67c-e4205d068d1c",
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "06d0ccff-217c-42c1-9d73-e5bd1531b30b",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1e7a3b1e-9810-4ed5-ad9c-af05fe3b4ddc",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78f3835c-de74-471d-a1a2-e103fdbe6c6f",
-          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "cad225b7-caf4-4f50-9b2f-ae1355d4233e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "abdac827-56d4-4fea-b7e8-621e92900680"
+          "worldgen:matgraph:molen.worldgen.material.brick_flemish": "562f4f54-84ab-43d0-b704-fc2f4002067d",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ee40b57d-80df-42f8-8534-0cf368e8503c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "203ef6ed-a9f6-438f-87a8-6eb2bb61be26",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "6e23aaff-3be5-4417-99a0-df4f6b567f1a",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "60fbc9fb-0cc3-4d47-825f-90fbfaf30635",
+          "worldgen:matgraph:molen.worldgen.material.stone_travertine": "1111eeb8-e368-447a-8e42-c228ddeede2b",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "e1f74d17-511c-4c8e-b7aa-a965b23323ee"
         },
         "loads": [
           "molen.worldgen.structure.venetian_resort_las_vegas"
@@ -717,16 +780,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_perforated_square": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.earth_rammed": 1,
           "molen.worldgen.material.brick_flemish": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.metal_copper": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_travertine": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 9,
-        "renderedTriangles": 7409
+        "renderedTriangles": 7491
       }
     }
   ],

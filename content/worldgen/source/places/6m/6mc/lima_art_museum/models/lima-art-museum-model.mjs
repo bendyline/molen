@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json'),
@@ -641,10 +642,10 @@ function build(out, lod) {
   courtyard(out, lod);
 }
 
-export const limaArtMuseumSkyline = (out) => build(out, 0);
-export const limaArtMuseumDistrict = (out) => build(out, 1);
-export const limaArtMuseumStreet = (out) => build(out, 2);
-export const limaArtMuseumCloseup = (out) => build(out, 3);
+export const limaArtMuseumSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const limaArtMuseumDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const limaArtMuseumStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const limaArtMuseumCloseup = outward((out) => build(out, 3), { grade: -3, maxTriangles: 64000 });
 const recipe = 'lima-art-museum-model.mjs';
 const camera = [84, 49, 109],
   lookAt = [0, 7, 3];

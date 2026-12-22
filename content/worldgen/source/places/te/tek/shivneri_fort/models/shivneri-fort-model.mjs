@@ -13,6 +13,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_basalt_raw'),
@@ -526,7 +527,7 @@ const fort = pavilion(
       { name: 'northern-end-and-summit', position: [520, 270, -690], lookAt: [256, 112, -286] },
     ],
   },
-  draw,
+  outward(draw, { grade: -12, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = fort;
 export const model = {

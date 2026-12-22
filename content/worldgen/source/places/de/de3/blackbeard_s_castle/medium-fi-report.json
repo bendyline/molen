@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.blackbeard_s_castle",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-    "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6"
+    "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7"
   },
-  "sourceHash": "sha256:e9f06769fbf6757336ba74f1bc3f26a9abb10ae3dea05d4b4c8f9a3c24c2cc5a",
-  "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:0bad0fb2581f5948119c9fea293e259902b09768b87488fb7b7af041341ff30b",
+  "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
-      "bytes": 46172,
-      "gzipBytes": 15090,
-      "triangles": 584,
-      "cpuBytes": 40008,
-      "gpuBytes": 40008,
+      "hash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
+      "bytes": 54636,
+      "gzipBytes": 16766,
+      "triangles": 698,
+      "cpuBytes": 48468,
+      "gpuBytes": 48468,
       "errorMeters": 0.26,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
-      "bytes": 151096,
-      "gzipBytes": 51780,
-      "triangles": 2094,
-      "cpuBytes": 144900,
-      "gpuBytes": 144900,
+      "hash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
+      "bytes": 164408,
+      "gzipBytes": 55002,
+      "triangles": 2278,
+      "cpuBytes": 158208,
+      "gpuBytes": 158208,
       "errorMeters": 0.1,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0a53297a0cb5888f511897c6a13eee565dad687f1eff22acacc6d57cfd45fd1c",
-      "bytes": 179732,
-      "gzipBytes": 60550,
-      "triangles": 2520,
-      "cpuBytes": 173520,
-      "gpuBytes": 173520,
+      "hash": "sha256:a4eec8cecb87b24f5e025165dd31d203eb40d9ccf12ae5161832a9a6522d6aa0",
+      "bytes": 193844,
+      "gzipBytes": 64262,
+      "triangles": 2718,
+      "cpuBytes": 187632,
+      "gpuBytes": 187632,
       "errorMeters": 0.044,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
-      "bytes": 203352,
-      "gzipBytes": 67788,
-      "triangles": 2880,
-      "cpuBytes": 197136,
-      "gpuBytes": 197136,
+      "hash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
+      "bytes": 219148,
+      "gzipBytes": 71732,
+      "triangles": 3106,
+      "cpuBytes": 212928,
+      "gpuBytes": 212928,
       "errorMeters": 0.019,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7fb96d1e36ba7d444c328be4342904a4993f5a62aadc9f8a2ef689975f6bc920",
+      "hash": "sha256:b97bbebdf899fa307692f3b0894b0ef7fcda5993c0f09f4bd6fa6401c1d4f206",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:25114e0a347d253804de52a5d50dc06cae83a6e1c07d1a51d5bdb3d6dadce4ed",
+      "hash": "sha256:b7483b80232ea31e03fb0226224276a848b5a8c92320049dccb3e5bf2ed7d414",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7b18b297bab973336e0c9b6b6eda296bfb9010193a6732eef2ab7bc275105b42",
+      "hash": "sha256:d49d38f8c3b58bbe394ef2305b27b92a10a37db624159b89b53726b3aa9768c9",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7dfb57f904c0b767db7a29c5d2ae000419a3b4a4da3e4c1ba4e1b9f3e425e09b",
+      "hash": "sha256:b2e1d9bf3b96eccb76c7aefef2a9c012cf286c8c337214d415d1d56b200016d2",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:66b59acefcce86470d766ab78b7f934dbfa5193e806d2034569d3c09c1dd4163",
+      "hash": "sha256:e6ff69b0e25b4b6a157f7511138e015fb4a0e64feeea49b030879fbb2151f16b",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:66911c815335934021b7b2c4be346198ad414f460021d151136fc139535bd690",
+      "hash": "sha256:4a756ebc99460a73bccc4fa3ee09734a554d9cb927d854fe3a13dc7f3b4d652c",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:df9ca9b10b746e91cfa3f33f3a1cd805bafc93ef368573ec72632cceb63d05ea",
+      "hash": "sha256:8f522d4a5acd600ecab356f2c65f93844c614b115e7347963bfc73dbe143790e",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9224fb363dfe7fe788fe6b54127e205c4c76ff3b461cdadfb1f776919eee4b20",
+      "hash": "sha256:5be8b3dffc1c453cfcef1dbbdd4ccb9b13a241110c7de3cd16c0e3086e3334b3",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:98a4210c5c25b4785a9e976e3275fd043126742c95ae71cdef42e719ef92d290",
+      "hash": "sha256:d858122f0c4b4ab7f4f2956d7a4efbd8d5f27f19fe4aa223925896874d7d5516",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:2d7030aaa7bff781e35e53a0267b16183b3cb0d959674062adc257e9dfd293f3",
+      "hash": "sha256:cc3721202a566de1b48a1e09a86fc4a04cdb37abec2ac552bc2864ca2d4e1d2e",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:adff248dfcd25cea6ee4bd54176d93a6d636d677140be0fb510c88a3cb078ac5",
+      "hash": "sha256:55d90dc4774240dc5788ab598f8e6abdc5226ddc14d64f11abbf4d4c04cc7365",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d7d0f3028070f766ec1a87d399724b4532eecf33e6f4ff9c48060247b62e5e4b",
+      "hash": "sha256:d48c3badd83df6ccf875a1ea0b366ae7a6cd3c64588496dd142e69d26a73a088",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9329838e31d76d1f5737dd162aaaa9d228ab4de0f8244092210f84e858ec443f",
+      "hash": "sha256:e058a683a3c6c09401977415ed50a53041ecd6d98b59c981824f73daa33a4f52",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33354,
+        "triangles": 33468,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-entry-and-tapered-masonry.png",
-      "hash": "sha256:82415933c093921f8723633d6f15e396c2804324cb4c23975fc9d809e1c57487",
+      "hash": "sha256:f05eddb5840b49d837ea12ecd2a58c1d4176b36039ff5a47e81b1e71b810d1bd",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gun-ports-and-wood-observatory.png",
-      "hash": "sha256:9c2d402cef5d016eaf4af7d801eb8c52dca163c762bbc2c5406007ebebcb21b7",
+      "hash": "sha256:4bd2ccea3503f1569fa4642f84f48716339e133eabf389e6a08b4ee9a59d882b",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-arch-and-stone-steps.png",
-      "hash": "sha256:3cbdec8901c26eae183ef9fc3d6f5676d0c761789a5203f14c670517dcad929e",
+      "hash": "sha256:32b2bf05b2f3eaf5f040d77031c9499e03021e3393ec5b2437a0b55259e12006",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 41758,
+        "triangles": 41968,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-skytsborg-watchtower-skyline.png",
-      "hash": "sha256:39dafd2b96568fdd96619372f49efd79d65c1eaf2fb9585253ac3c1aa2510503",
+      "hash": "sha256:6a0d630699176c0189a6bf33dd4c4a9d2d111f249057d029eed595a7d7542bc5",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-skytsborg-watchtower-district.png",
-      "hash": "sha256:b22ee7a1d496137a7eab2e466720a66d1edc004b8556cd10fe11db6e3cb16b00",
+      "hash": "sha256:46e57db047a50f711834d68aca5d9a8c48279a6670472ee37b6f5a55d1e6e9d9",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-skytsborg-watchtower-street.png",
-      "hash": "sha256:54e0429e8805c9daec06f3b1f1ff830d9bc9185cbd4bfc37245cdfd80bb971b1",
+      "hash": "sha256:c2284605ab68a63e07b56e838cefe1866c80d52c334c9fbde13d377dd3e766b3",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:0a53297a0cb5888f511897c6a13eee565dad687f1eff22acacc6d57cfd45fd1c",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:a4eec8cecb87b24f5e025165dd31d203eb40d9ccf12ae5161832a9a6522d6aa0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41530,
+        "triangles": 41728,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-skytsborg-watchtower-closeup.png",
-      "hash": "sha256:0b734e0de10ab2f8804c37bac3c910e98022349854574b86e911c579c689c427",
+      "hash": "sha256:130194b42410391bdbe4f09a871d8ec8257cb4edb05d6e1764fb2b3d68fff9c6",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9be2b86a5951018d5a0be79a9d13997ed7f2ecac96d47d616fa45fc8d205993d",
+      "hash": "sha256:3ce48acf8c04177897854c558b2375c29766a8e2aadeb24156e921505a716db3",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:1bcc902ed8d80ffb083b3139b0a86fdf32dc85e6b593216fa025c2d07df06f24",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:fef1e3d32c09516008f1938a0b48a7b0b32c868589d3d8cb88fef156df5af77b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39594,
+        "triangles": 39708,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:66911c815335934021b7b2c4be346198ad414f460021d151136fc139535bd690",
+      "hash": "sha256:4a756ebc99460a73bccc4fa3ee09734a554d9cb927d854fe3a13dc7f3b4d652c",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:c71b6985e50adcd37b08de77abe3784cb170c9598b1d96b1f89da808409c93b9",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b49514f814250743e71bab102c49c660b6b7f60c3131d9d9111ce8927e0c6011",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41104,
+        "triangles": 41288,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c1cf1b47f8076580dabd6bb0a469732af9c1eb494f39ddc766345ec8e62cdc6d",
+      "hash": "sha256:1da91c3667f9af514122f1d5b56e6a33e97d8e35ba0b9340ebf9311caa9deea7",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:0a53297a0cb5888f511897c6a13eee565dad687f1eff22acacc6d57cfd45fd1c",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:a4eec8cecb87b24f5e025165dd31d203eb40d9ccf12ae5161832a9a6522d6aa0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41530,
+        "triangles": 41728,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fe615be97d85cb4761dfbb7a37cf35f522f8682c2185672b7fdf60d5a65bf297",
+      "hash": "sha256:2fb1c1ffcdde7a3e7b6a6862c9cf2be806c0c95ead3f23b828baa362c51d9d8e",
       "state": {
         "assetId": "molen.worldgen.structure.blackbeard_s_castle",
-        "runtimeHash": "sha256:8442246285b6038cc65361cc2fceba613ff2ee6b169dcb3e6ee690750c4da4b6",
-        "lodHash": "sha256:62f5e8426ea743e2a4bd19b0a5c1564986b73679df8ed7069b9c438fe3895c8e",
+        "runtimeHash": "sha256:7e53c6284a29ada886d47cd5dc84faf755695690659f40da52fc9a8eb4ec43b7",
+        "lodHash": "sha256:b035695d01c327eb649e4460d610528badc99bbe9046bc03e0c634ee71788924",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41890,
+        "triangles": 42116,
         "groundY": -41,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/de/de3/blackbeard_s_castle/terrain-review.terrain.json",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.73,
+        "reviewCenter": [
+          0,
+          5.75,
+          -0.4308
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -12,4 +12,4 @@ The original views establish the bayside lanai and side trim. Fine bracket shape
 
 The unchanged original relief is cropped to the palace grounds. The wider coastal DEM contains extreme values offshore.
 
-Build: `node content/worldgen/source/places/8e/8e3/hulihe_e_palace/models/generate-hulihe-e-palace.mjs`. Add `--check` to verify exact regeneration. 7024 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/8e/8e3/hulihe_e_palace/models/generate-hulihe-e-palace.mjs`. Add `--check` to verify exact regeneration. 8325 triangles; 6 materials; no embedded photographs.

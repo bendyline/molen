@@ -15,10 +15,11 @@ import {
   transform,
   triangle,
 } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
-function extrude(out, slot, ring, bottom, top, color) {
+export function extrude(out, slot, ring, bottom, top, color) {
   const p = ring.slice();
   if (Math.hypot(p[0][0] - p.at(-1)[0], p[0][1] - p.at(-1)[1]) < 0.001) p.pop();
   const area = p.reduce(
@@ -640,7 +641,7 @@ function buildEinstein(out) {
   box(out, 'plaster', [-3.05, 0, -7.0], [3.05, 1.69, 6.7], ochre);
 }
 
-function resampleRing(ring, step = 1.4) {
+export function resampleRing(ring, step = 1.4) {
   const p = ring.slice();
   if (Math.hypot(p[0][0] - p.at(-1)[0], p[0][1] - p.at(-1)[1]) < 0.01) p.pop();
   if (
@@ -716,7 +717,7 @@ function glazedBlade(out, ring, height, floors, seed = 0) {
     beam(out, 'metal', [a[0], height, a[1]], [b[0], height, b[1]], 0.13, 0.13, silver);
   }
 }
-function capsule(cx, cz, width, length) {
+export function capsule(cx, cz, width, length) {
   const r = width / 2,
     straight = length / 2 - r,
     p = [];
@@ -871,7 +872,7 @@ export const moreHeritageTowers = [
     planId: 'einstein_tower',
     title: 'Einstein Tower',
     wikidata: 'Q321789',
-    build: buildEinstein,
+    build: outward(buildEinstein),
     authoringFile: 'next-heritage-tower-more-models.mjs',
     brief:
       'Mendelsohn’s current ochre observatory after the 2023 restoration: sculpted window breasts, wraparound white-framed windows, asymmetric rounded workroom and entrance, flared terrace parapets, stairs, basement hoods and zinc dome with shutter rails.',

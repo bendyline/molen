@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './abbey-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_granite', roughness: 0.94 },
@@ -502,9 +503,33 @@ function transepts(out, p) {
     }
   }
 }
+/** The two transept roofs carried on to each other over the crossing, between tower and choir. */
+function crossing(out, p) {
+  const [southZ, northZ] = [center + 5.05, center - 5.05];
+  const south = { west: [-9.55, 19.92, southZ], ridge: [-3.74, 27.32, southZ], east: [2.07, 19.92, southZ] };
+  // The north transept is narrower: its slope runs on a little, into the choir's west wall.
+  const north = { west: [-10.59, 19.92, northZ], ridge: [-5.585, 27.32, northZ], east: [0, 19.06, northZ] };
+  ribbedRoof(out, north.west, south.west, south.ridge, north.ridge, p.roof, 'roof', slate, 17);
+  ribbedRoof(out, south.east, north.east, north.ridge, south.ridge, p.roof, 'roof', slate, 18);
+  // The end of the nave under the tower, down to these roofs.
+  B(out, 'wall', -7.12, -6.46, 19.9, 24.42, northZ, southZ, gray);
+}
+/** The point of the choir's wall nearest to an outer point of the ambulatory. */
+function onChoirWall([x, z]) {
+  let best;
+  for (const [i, a] of choirRing.entries()) {
+    const b = choirRing[(i + 1) % choirRing.length],
+      d = [b[0] - a[0], b[1] - a[1]],
+      t = Math.max(0, Math.min(1, ((x - a[0]) * d[0] + (z - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2))),
+      q = [a[0] + d[0] * t, a[1] + d[1] * t],
+      far = Math.hypot(x - q[0], z - q[1]);
+    if (!best || far < best.far) best = { q, far };
+  }
+  return best.q;
+}
 function choir(out, p) {
   const apron = smoothRing.slice(6, 18);
-  const ring = [[0.15, -15.4], [-0.72, -7.9], [-0.72, 7.9], ...apron];
+  const ring = [[-0.72, -15.4], [-0.72, -7.9], [-0.72, 7.9], ...apron];
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
@@ -526,11 +551,10 @@ function choir(out, p) {
     plate(out, 'trim', f, 0, l, 10.61, 10.94, 0.11, pale);
     const far = [a[0], 10.96, a[1]],
       next = [b[0], 10.96, b[1]];
-    const inward = ([x, z]) => [
-      x > 12 ? 12 + (x - 12) * 0.61 : x,
-      14.13,
-      center + (z - center) * 0.6,
-    ];
+    const inward = (q) => {
+      const [x, z] = onChoirWall(q);
+      return [x, 14.13, z];
+    };
     ribbedRoof(
       out,
       far,
@@ -792,11 +816,12 @@ function build(out, p) {
   foundations(out, p);
   nave(out, p);
   transepts(out, p);
+  crossing(out, p);
   choir(out, p);
   tower(out, p);
 }
-export const buildSkyline = (out) => build(out, variants[0]);
-export const buildDistrict = (out) => build(out, variants[1]);
-export const buildStreet = (out) => build(out, variants[2]);
-export const buildCloseup = (out) => build(out, variants[3]);
+export const buildSkyline = outward((out) => build(out, variants[0]), { grade: -15, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, variants[1]), { grade: -15, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, variants[2]), { grade: -15 });
+export const buildCloseup = outward((out) => build(out, variants[3]), { grade: -15 });
 export const buildMaster = buildCloseup;

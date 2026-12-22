@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.motegi_control_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.motegi_control_tower",
-    "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d"
+    "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551"
   },
-  "sourceHash": "sha256:3874b932395a8cf0170fc352d701764577e6068577ae4667f36ca67bfeb3aef8",
-  "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:c69310de32a9ca126d681ec5ca069c16038f95a1ca69131fa8e0dcea55fa23a9",
+  "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
-      "bytes": 32712,
-      "gzipBytes": 6269,
-      "triangles": 326,
-      "cpuBytes": 25428,
-      "gpuBytes": 25428,
+      "hash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
+      "bytes": 37236,
+      "gzipBytes": 7052,
+      "triangles": 384,
+      "cpuBytes": 29952,
+      "gpuBytes": 29952,
       "errorMeters": 0.65,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
-      "bytes": 105352,
-      "gzipBytes": 17324,
-      "triangles": 1268,
-      "cpuBytes": 98040,
-      "gpuBytes": 98040,
+      "hash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
+      "bytes": 118792,
+      "gzipBytes": 19320,
+      "triangles": 1440,
+      "cpuBytes": 111456,
+      "gpuBytes": 111456,
       "errorMeters": 0.27,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1908856b0c74ca62072856849ade1498b72d140e1fb23c7845adb57986071171",
-      "bytes": 186192,
-      "gzipBytes": 30669,
-      "triangles": 2304,
-      "cpuBytes": 178848,
-      "gpuBytes": 178848,
+      "hash": "sha256:3433cf025bfd7eed85985fc7b6951b0da5b5beaaeab18d610d326ddd574285d8",
+      "bytes": 221920,
+      "gzipBytes": 36200,
+      "triangles": 2762,
+      "cpuBytes": 214572,
+      "gpuBytes": 214572,
       "errorMeters": 0.106,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
-      "bytes": 200232,
-      "gzipBytes": 33367,
-      "triangles": 2484,
-      "cpuBytes": 192888,
-      "gpuBytes": 192888,
+      "hash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
+      "bytes": 243292,
+      "gzipBytes": 39972,
+      "triangles": 3036,
+      "cpuBytes": 235944,
+      "gpuBytes": 235944,
       "errorMeters": 0.043,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ec6f1c4a18c43594c7a19e0e193a6fb2edfeae13f5f8c94b4c8fb3b9251e49c0",
+      "hash": "sha256:ea61d955608255c440d6ebac8f50a8f48964be428c6c36991a7fa4c01501f98b",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d60ef6179675d89e357557df3c872b19a274a67784e14d06f70be49ffc0db11b",
+      "hash": "sha256:40126fc2ea2795d95a4a2d891ddc3aacb0c6aaaa8e6ed602e9eb7fffd92af8cd",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fd1b9cb210a23daee3e6c9533276397c9c14f0d5b388175fd6f387db854e5f09",
+      "hash": "sha256:417a6183bcce99dc4a430cfafbc11c36f8a987c957b924f662bbcb6505f36fc1",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:26116d1918fef57fd72ded3cfef842b7d9a1533b2d876a0cbfec5d6182677ad3",
+      "hash": "sha256:dfc46f0ef912efc1957262b77604d7ed2a66ad6ee5631c0210a8035aff050d8e",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e47fc19768e652dc4e199d07e2cc2474a52c7aa9007edebc944cfc483b92c9ca",
+      "hash": "sha256:74a43cbdbb2c6d081a9bbcbf127aa194bd887b4b4d8988d3651132a384344ea9",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c23480de1fd9663df432c94382bc8c202dc38cf63296215c6719db38ff1a03bd",
+      "hash": "sha256:19f5dee110661ee142316aca4150e214e50a0533d0686e329c2e0350ac9dd342",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7f4dd5be8921bb692af0856d5d3970140f930b99c52c48ebb45e9d509c9e3f4b",
+      "hash": "sha256:0ecbf9645edd682b09e89ce45f79a5ea4fa7be9afeeda5ffde8542a162c48241",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cbbed8f2a626743a97d74fd344678a4e325d8021dac9b41bd2b178790ab427de",
+      "hash": "sha256:4c4e164a30bd78b6256ec815e7a60c356133b3e30f4c072e4a1af4c206bfc391",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:baa377bdd28072d44283d80de52e481b58a3dd764bb9fc704430b1497029163f",
+      "hash": "sha256:d6d2e50520eea2a5ae0b484194889542e833cffd3d937178a0ff52a09f47b545",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:189273afea13a390a40318fdb7698c2de98e606f109410530d155288fcc71dcc",
+      "hash": "sha256:ed518285a132dbe6d04f5788868b863c6b6e9d56891d7dca34f8805abe39c3a9",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:081fd69e05b64ada1c54bacc30b52caedb16ba5ee77560cbe6a585baf5f6cf76",
+      "hash": "sha256:29b8c68a3248e6be2dc3f9c7ab73169e965ab9193e9758ba910f03b5fb180b91",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:031478886cf522c38bcaa44ae290fa3bfaba2456d3ad137b28b4530150a6c743",
+      "hash": "sha256:e20c5b56b4ab36b5f361a73887adad3b4abf86aa5ca6c98394fbd06146f9afbc",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:380aee63a716473eab5f0e02826c28872a898a00cc2c144ff534107b26e74e30",
+      "hash": "sha256:e815d7aab22f40b19f1aa6d0b3225a179cd896e6ae68ecd46d645e025c98f9bf",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33096,
+        "triangles": 33154,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paddock-stair-and-roof-shelter.png",
-      "hash": "sha256:02486df6566e2341d60e08d09513c3cf5b21e4e878c9ba0ce24ff0fa9d6186ba",
+      "hash": "sha256:fd2bd43265c18bca4a32d89b05dff9170fb2f6c6f96b930dcbcf08bc61f8e6f9",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paddock-exterior-switchback-stairs.png",
-      "hash": "sha256:de1648d61e6c4f4c834798cb0841a0067fcb55a4702d5094c24ec9bbaa22f0fd",
+      "hash": "sha256:f4ff2c881925e3e6e028deafa5a6009de54620692eaa12d10f4536e804791adf",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/track-elevation-and-roof-deck.png",
-      "hash": "sha256:ae7488082b3dbee81b52aea8eafb401dbc259e325c5fdc4a5f18c17d6dbfc698",
+      "hash": "sha256:5c24153df0bcd53e191dcc8c8d789027f2052bc6ee516c4c51737a89c5f50f81",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motegi-control-tower-skyline.png",
-      "hash": "sha256:0bfa838b7b2281f4e70070444573b0b9dc7897138a789895e33f4316fb7f84a1",
+      "hash": "sha256:cd9904bbadba9590b642705c7fbc5a2ba3e90ad48896482ea84859961ba54416",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motegi-control-tower-district.png",
-      "hash": "sha256:18853e42973707d2b2fb02ca62dc9ca5eed432756c85ac98151c23f71565fe32",
+      "hash": "sha256:342db9f7ff40ef93b1518354c62f95dce0dc7a90b01a8feb874e46f4d3281349",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motegi-control-tower-street.png",
-      "hash": "sha256:89b6430aface755e59a5d0b539e3bb3aa243bd4810f842c3cb819213103432ff",
+      "hash": "sha256:eb580a70b40eb0f083e51f2650b1e1ec9cdcbe3c2d64b48ecfd53cbbe88654f0",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1908856b0c74ca62072856849ade1498b72d140e1fb23c7845adb57986071171",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:3433cf025bfd7eed85985fc7b6951b0da5b5beaaeab18d610d326ddd574285d8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 41772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/motegi-control-tower-closeup.png",
-      "hash": "sha256:a844896574c31deeaae93fb0bb24451bd9f50911d4b03710f4f35db499036fa8",
+      "hash": "sha256:8ac6217017da4721bb497bda8fdb171a22bf684cd13bd018861be723b0d478ac",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f5f8d302a56686776eb833e521cde05d88bfbabf2bb61e06e782dcddac8f4e35",
+      "hash": "sha256:eddedd07ab0996499da7272dba7dbb3fed24c6efd575e7496d45deb5e7f24d47",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:2f9d55f35c63eda2578a0c329787e0e6b2b9bc0210b0ca31649060a4a4c0afee",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:1deda65fc45f9ecee419703f5e5a31ab2b25a34c3ec43779eacef656567f93d5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39336,
+        "triangles": 39394,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c23480de1fd9663df432c94382bc8c202dc38cf63296215c6719db38ff1a03bd",
+      "hash": "sha256:19f5dee110661ee142316aca4150e214e50a0533d0686e329c2e0350ac9dd342",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:991616dd7c275a390767b7657f6e0e47244b44c0b965127c36e2539e974836bd",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:4ca3a8e26556b6631b57b91776039952437aa0cbbd65d03d54b52585011dcebe",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40278,
+        "triangles": 40450,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0dbd13fa1b8abe559076d6e0fbc2623fd5ba03dbb2ae3a66c04849f10f96ce3d",
+      "hash": "sha256:5f6d155e6dbc8688a71e7bd0bd096b79d9cbd287964c3deaff14b5f83b250865",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1908856b0c74ca62072856849ade1498b72d140e1fb23c7845adb57986071171",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:3433cf025bfd7eed85985fc7b6951b0da5b5beaaeab18d610d326ddd574285d8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 41772,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f3d6c1b6d500ce1b04ff72ccb16bab0d69a1116553108099ac76ddf9135f6324",
+      "hash": "sha256:80509341bde51b67eb9de9a546d210188e8f00f337880a3e61357219e516caba",
       "state": {
         "assetId": "molen.worldgen.structure.motegi_control_tower",
-        "runtimeHash": "sha256:796236a2fd45bd3eadc478874f1f5d310d22482334397c5e5d82dc2607e9a22d",
-        "lodHash": "sha256:1ea5e4d8527fd797e8564244e5215c1bca6cc22bb2cd1d798f0ff4d4a2ae303e",
+        "runtimeHash": "sha256:1970dab5cc9d2e7315fb11a787138dc847cd08b9a1da3fcee1e20b8193be8551",
+        "lodHash": "sha256:21848ed333e7a7ce0712401f8519bccea50cd80e2dd62c1e15a161be2f293d3f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41494,
+        "triangles": 42046,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn7/motegi_control_tower/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

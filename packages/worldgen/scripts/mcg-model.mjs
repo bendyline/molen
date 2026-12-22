@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMcgStadium } from './mcg-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/r1/r1r/melbourne_cricket_ground/',
@@ -69,10 +70,10 @@ function build(out, detail) {
   };
   buildMcgStadium(emit, detail, r);
 }
-export const buildMcgSkyline = (o) => build(o, 0),
-  buildMcgDistrict = (o) => build(o, 1),
-  buildMcgStreet = (o) => build(o, 2),
-  buildMcgCloseup = (o) => build(o, 3);
+export const buildMcgSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildMcgDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildMcgStreet = outward((o) => build(o, 2)),
+  buildMcgCloseup = outward((o) => build(o, 3));
 export const mcgStudy = {
   id: 'melbourne_cricket_ground',
   key: 'melbourne_cricket_ground',

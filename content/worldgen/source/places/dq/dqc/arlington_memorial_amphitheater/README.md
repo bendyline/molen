@@ -18,4 +18,4 @@ Only three exact already-cleared QuallaDuaneLempkeCC0aerial originals2013/2022; 
 
 SeparateTombofUnknownSoldier/Q3531107atlocal[-1.028,65.352], itsforecourt/graveplatform and all cemeteryroads/plazas/grounds/trees/graves/statues/flagpoles/flags/people excluded. Ownhallfrontsteps endaboutZ60.4, before Tomb. Original160mterrain/rawtile/grid/PNG frozenunchanged at fixedsouthendfront[-19,61.5]; exactfloor/threshold/hostcontactunverified; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_memorial_amphitheater`. Add `--check` to verify exact regeneration. 52503 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_memorial_amphitheater`. Add `--check` to verify exact regeneration. 52833 triangles; 6 materials; no embedded photographs.

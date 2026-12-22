@@ -1,5 +1,6 @@
 /** Yi Sun-sin: twin aerodynamic boxes, inclined concrete H towers and unequal anchorages. */
 import { beam, chamferedRectangle, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const concrete = [0.76, 0.754, 0.706],
@@ -471,7 +472,7 @@ export const yiSunSinStudy = {
   title: 'Yi Sun-sin Bridge',
   wikidataId: 'Q498235',
   mapFrameDocument: 'map-frame.json',
-  build: buildYiSunSin,
+  build: outward(buildYiSunSin),
   brief:
     'The 1,545 m Korean suspension crossing with inclined chamfered concrete H towers, twin streamlined box decks, open wind slot, cable bands and paired hangers, unequal rock/gravity anchorages and permanent maintenance hardware.',
   refs: [

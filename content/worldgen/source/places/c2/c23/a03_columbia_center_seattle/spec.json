@@ -103,6 +103,56 @@
     "The podium deck height, its window bays, the Fourth Avenue canopy and the Fifth Avenue entrance are estimated; the podium deck is drawn as plain paving and the underground concourse is omitted.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/a03_columbia_center_seattle/models/columbia-center-model.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.12,
+            "metallic": 0.45
+          },
+          "spandrel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.55,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.45,
+            "metallic": 0.6
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.6
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },

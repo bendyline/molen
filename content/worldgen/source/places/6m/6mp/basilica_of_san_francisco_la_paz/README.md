@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/6m/6mp/basilica_of_san_francisco_la_paz/models/generate-basilica-of-san-francisco-la-paz.mjs`. Add `--check` to verify exact regeneration. 7812 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6m/6mp/basilica_of_san_francisco_la_paz/models/generate-basilica-of-san-francisco-la-paz.mjs`. Add `--check` to verify exact regeneration. 7822 triangles; 6 materials; no embedded photographs.

@@ -5,7 +5,7 @@ U-shaped football and soccer stadium on its SoDo site: a ring of grey-blue seat 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c23/a09_lumen_field_seattle/models/generate-lumen-field.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 19318 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 19344 triangles,
 10 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a09_lumen_field_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 

@@ -12,6 +12,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -347,6 +348,24 @@ function towerFront(out, level) {
   }
 }
 
+/** The rear stair annex's roof: one hipped slope up to the mansards beside it. */
+function annexRoof(out) {
+  const [l, r, back] = [-11.2, -3.92, -10.01];
+  const [eave, top, meet] = [14.0, 15.7, -5.05];
+  const corner = [r, eave, back];
+  const inner = [r, eave, -5.9];
+  const peak = [r + back - meet, top, meet];
+  quad4(out, 'tile', corner, [l, eave, back], [-11.9, top, meet], peak, darkerTile);
+  tri(out, 'tile', inner, corner, peak, darkerTile);
+  for (const [a, b] of [
+    [corner, [l, eave, back]],
+    [inner, corner],
+  ]) {
+    const low = [a, b].map(([x, y, z]) => [x, y - 0.27, z]);
+    quad4(out, 'cutStone', low[0], low[1], b, a, cap);
+  }
+}
+
 function build(out, level) {
   const outline = frame.geometry.outline;
   extrude(out, 'masonry', outline, -1.12, 3.62, stone, { top: false });
@@ -376,6 +395,7 @@ function build(out, level) {
     [13.77, 17.35, 20.42],
     tile,
   );
+  annexRoof(out);
   lathe(
     out,
     'tile',
@@ -419,10 +439,10 @@ function build(out, level) {
   }
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 const recipe = 'sugar-museum-berlin-model.mjs';
 const camera = [-47, 26, 76];
 const lookAt = [-5, 11.0, 0.5];

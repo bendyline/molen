@@ -12,6 +12,7 @@ import {
   sphere,
 } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -521,9 +522,17 @@ export function hayashiDepartmentStore(out, frame = nativeFrame, d = 3) {
   }
   rooftop(out, d);
 }
-export const hayashiDepartmentStoreSkyline = (o) => hayashiDepartmentStore(o, nativeFrame, 0);
-export const hayashiDepartmentStoreDistrict = (o) => hayashiDepartmentStore(o, nativeFrame, 1);
-export const hayashiDepartmentStoreStreet = (o) => hayashiDepartmentStore(o, nativeFrame, 2);
+export const hayashiDepartmentStoreSkyline = outward(
+  (o) => hayashiDepartmentStore(o, nativeFrame, 0),
+  { maxTriangles: 1000 },
+);
+export const hayashiDepartmentStoreDistrict = outward(
+  (o) => hayashiDepartmentStore(o, nativeFrame, 1),
+  { maxTriangles: 4000 },
+);
+export const hayashiDepartmentStoreStreet = outward((o) =>
+  hayashiDepartmentStore(o, nativeFrame, 2),
+);
 const surfaces = {
   brick: { slot: 'wall', graph: 'brick_longformat', roughness: 0.93, metallic: 0 },
   concrete: { slot: 'trim', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
@@ -538,7 +547,7 @@ export const hayashiDepartmentStoreModel = {
   recipe: 'structure-hayashi-department-store.mjs',
   cell: 'ws/wsj',
   title: 'Hayashi Department Store',
-  build: hayashiDepartmentStore,
+  build: outward(hayashiDepartmentStore),
   surfaces,
   brief:
     'Native northeast chamfer with rounded porthole shoulders, five primary store floors, two broad horizontal-window street facades and concrete/iron balconies. Sixth-floor corner observation bay with five circular balcony holes and stepped parapet, fifth-floor open terrace, elevator headhouse and stone torii/shrine remains. Buff grooved tile, gray concrete/stone, dark frames and opaque backed glazing; own structure only, excluding neighboring stores, street scenery, temporary signs and interiors.',

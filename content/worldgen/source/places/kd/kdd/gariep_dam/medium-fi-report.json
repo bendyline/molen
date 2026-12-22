@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:554c3c3c0df9d8e31acd86e50db2bd005b67bb18ef03607f2bafb63961bf62bb",
   "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
-      "bytes": 87860,
-      "gzipBytes": 25732,
-      "triangles": 994,
-      "cpuBytes": 86460,
-      "gpuBytes": 86460,
+      "hash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
+      "bytes": 91280,
+      "gzipBytes": 26838,
+      "triangles": 1000,
+      "cpuBytes": 89880,
+      "gpuBytes": 89880,
       "errorMeters": 6,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
-      "bytes": 196152,
-      "gzipBytes": 47884,
-      "triangles": 2148,
-      "cpuBytes": 188928,
-      "gpuBytes": 188928,
+      "hash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
+      "bytes": 207672,
+      "gzipBytes": 50418,
+      "triangles": 2271,
+      "cpuBytes": 200432,
+      "gpuBytes": 200432,
       "errorMeters": 3,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fb44ae8a7e21a3bf5f59136a027b9b53ca2408d4929dbedb25958fda4fae393c",
-      "bytes": 285384,
-      "gzipBytes": 72532,
-      "triangles": 3094,
-      "cpuBytes": 278124,
-      "gpuBytes": 278124,
+      "hash": "sha256:ddf3e4bf19e55a19460dbbd0aa37647de1287b96d36948f61205741975fefc5d",
+      "bytes": 297268,
+      "gzipBytes": 75073,
+      "triangles": 3225,
+      "cpuBytes": 290000,
+      "gpuBytes": 290000,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
-      "bytes": 654716,
-      "gzipBytes": 146689,
-      "triangles": 7248,
-      "cpuBytes": 647424,
-      "gpuBytes": 647424,
+      "hash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
+      "bytes": 667132,
+      "gzipBytes": 149511,
+      "triangles": 7390,
+      "cpuBytes": 659836,
+      "gpuBytes": 659836,
       "errorMeters": 0.35,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:db8f07c6f570ba1adbb21ea2035b3499475aaa7aab2644c5453df961bf60d418",
+      "hash": "sha256:84c62cc7e4809831ef054b7a1b0fcc451674ba2447409f89fb33c52d3dd710e8",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -164,10 +171,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e645ee19f022a704898287721fd24bfb97091c2079e880fce59fe1527ef3a922",
+      "hash": "sha256:5fdb1c20535c5988bea9258aa3eac1d6ee4187148ab8fafad32d434995eda67f",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -239,10 +246,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:72bbefb02057910d6310c241dac17fcf6c40691d1f43b4d6395882fa265ce1d6",
+      "hash": "sha256:1d175110e350801a58f5926332436dbe70f632d22ff3a4adc62872bc5fb3aec1",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -314,10 +321,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:215e6b3ff366afe8ccdfaf718e635dde1d39eb3966c74b463714f7b6af7ad88b",
+      "hash": "sha256:ea80896c0a8175ad690f4c04b6d94688119f13acff300d231fa1b201a46bc49b",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -389,10 +396,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d12936c812845f3b4306debdc6e9b9c3863414ccf6e09e0b3bfe6ac98347a011",
+      "hash": "sha256:e52ebd4f9599246bd16e8779012ddf765343eb06c1050da9fe542605d9ae4f39",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64299,
+        "triangles": 65751,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -464,10 +471,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:065a3fb738ca1d0db1ec4a01b500433788abfcf6f3db056053068c166b3829c5",
+      "hash": "sha256:42635589b646913d2f0b125960f5652721e42c717ae8d01e19185f62ff74b870",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64299,
+        "triangles": 65751,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -539,10 +546,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:86fe2d6229cfe2a3809b991da9039ad8357631db22728bc62d84e8a26bca5828",
+      "hash": "sha256:07cb6d30336217a8a50f87cfb83cb4807325ea1bbc60a3c2246ef3dcfadd15fd",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 64299,
+        "triangles": 65751,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -614,10 +621,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c7d4e8720a962e32d1b85918e722ddcd35f110464c552482a2c8b8073d5e757d",
+      "hash": "sha256:ed675ab34974fa8f5421baaeb973ca5ee32ad1d4eed0601ee51a6897a8c6880a",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64299,
+        "triangles": 65751,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -689,10 +696,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:820024e5c94075838262262b7277a61e18c4b21846583e60528124a21855d674",
+      "hash": "sha256:25effb6069fb14ecc3a47e43374f76eccf52eeafe909608c4da545780667cb04",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -764,10 +771,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:08042a671ebe959b2d1c7687ffe0bb745c605e5a42b594889b5f86fd720b0cdc",
+      "hash": "sha256:b7b69163105ff9980191d9a9ddce5ee5861f538b6bf904462f19e4670c4c4a9b",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -839,10 +846,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9fea74db8436eb2b221f426183668b2e4db2d32bb44380ba9396722e1ca83295",
+      "hash": "sha256:7f86b60e73a729c9b3616d9593bfcd7888b90e3d624077bab8ef0e7ddec39eda",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -914,10 +921,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:40f4a8e88a01a396defde3dd8f557de2ce82f8b8f79a21c1936d0831117160fc",
+      "hash": "sha256:32b33518c4c0bcf12a02b24c10f106445e3758e2b7b840ddbdb97b60fd3db49b",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -989,10 +996,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f82b6c78e609d25c52c480af02b24b172f0f78017d3e4969bd97613804aebeb2",
+      "hash": "sha256:cf618cb08f224dc715e94e7fc60ef542e6b1fcdf022bdf056e08407c0ccb544f",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1064,10 +1071,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/fifteen-open-spillway-bays.png",
-      "hash": "sha256:b31181192830d256205ce811560bb0fe7b25c4256858be4dddb67f8107d3eb35",
+      "hash": "sha256:5e1e6f11fce9f098d9b7d56c385fcd47512f46854330041ffdf2f0821535bd99",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69397,
+        "triangles": 70868,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1139,10 +1146,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/mapped-crest-deck.png",
-      "hash": "sha256:3fd216814022f4b05ccb4c0eb8b5268fbd2ea84a7c639eff92607f79be7e3b5c",
+      "hash": "sha256:058377201894b1497bd33ba87e660925fb1e9544071a41b291bd3780a3473b3b",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 69397,
+        "triangles": 70868,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1214,10 +1221,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/powerhouse-and-covered-runs.png",
-      "hash": "sha256:e8d5302b802ba7d7762ebd736faadcfd1e3e0f14286daf8c0145c2f9697891a1",
+      "hash": "sha256:237d0379228f4afa89d1d211fb0e916701d82124f06f4eb44dd1600e25b35cc9",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1289,10 +1296,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/paired-low-outlets.png",
-      "hash": "sha256:753a365fee16c81db9e6708c8055b4b2ab2224036f2f5125dd323316c5188215",
+      "hash": "sha256:78ab0dba5be0edddada0d3a94f30d48a04dfde0a1039d8bf2be30e45d83274db",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1364,10 +1371,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/reservoir-and-solid-wings.png",
-      "hash": "sha256:c367fcb48f2c6baadd7036da66ddb791e422f0bb5329d8d53e80639c1b26a8d8",
+      "hash": "sha256:6899f2fda2aed87d3823ce27953f224e8dd2bac3a113ea5e7c00569c3ae34355",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1439,10 +1446,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/whole-gariep-skyline.png",
-      "hash": "sha256:62c858b553dc807c0da8db9a972100bcaeec6abf29046ac60db16916e0160253",
+      "hash": "sha256:82db73fd8bb56809bc6e89d4bdae0a7af7b623cf9a5fa7f837508bfa71484d09",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 68841,
+        "triangles": 70176,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1514,10 +1521,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/whole-gariep-district.png",
-      "hash": "sha256:25cc073f2b3d1ec246c38f8672282548bd72b0907280a8192071132636f86a1b",
+      "hash": "sha256:07cbdf65026bf7f092b827f8e752ff7bd99c1e05b79b9dda7245283bc390579c",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 69995,
+        "triangles": 71447,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1589,10 +1596,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/whole-gariep-street.png",
-      "hash": "sha256:e4a423d3a68e88577b84ad3790405860acc04c5111951f9b6738002cb7f44d78",
+      "hash": "sha256:6cbb653b834fecf882eb527cdd939d5d3d014e27aa430e4181dfa7fe057e2532",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:fb44ae8a7e21a3bf5f59136a027b9b53ca2408d4929dbedb25958fda4fae393c",
+        "lodHash": "sha256:ddf3e4bf19e55a19460dbbd0aa37647de1287b96d36948f61205741975fefc5d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 70941,
+        "triangles": 72401,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1664,10 +1671,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/whole-gariep-closeup.png",
-      "hash": "sha256:34f05c83a2b3037653302b8bf1fa5a39ff3412c9a42fdf3e96c98c2ba6c9fde2",
+      "hash": "sha256:5e3fcea701007683af00d636ff29737c31af7d183ed566e61c30ca4b89128086",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 75095,
+        "triangles": 76566,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1739,10 +1746,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:033082f3332cea01d06a3fc0d18139f93271c0c447a3f4b10ef937e848df5030",
+      "hash": "sha256:6cadb0d54e2aa2c6f29902010e4c8a3c886cfab14f9baa78e0b3a9e67ab303cf",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:1cec521588c1030f3a7d603d3c8c5c5ce569931e01ed56a335f0c2c484de4b6c",
+        "lodHash": "sha256:6f95bc35890aa4b57fe39fd778a41e437a71912d30f3f2d3c5007c10fe0a07c9",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 63145,
+        "triangles": 64480,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1814,10 +1821,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:065a3fb738ca1d0db1ec4a01b500433788abfcf6f3db056053068c166b3829c5",
+      "hash": "sha256:42635589b646913d2f0b125960f5652721e42c717ae8d01e19185f62ff74b870",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:261b1877cabf505565ce8443858fbe6ba7f3d0d645fc17663d43f711468cf7aa",
+        "lodHash": "sha256:42d4707f1bc714f51f253d407f79af29c1ae61df28bed553e2436d3ddc4441bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 64299,
+        "triangles": 65751,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1889,10 +1896,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6ec2793f5e9e63bde82a6d9678f27539b955cd034969075a4d4b881b29c0f0de",
+      "hash": "sha256:ea0f1de50cdd4948b2ef6c4804e5a15b5bfeb0696bb4e0c105c9dcf0dd1cceb8",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:fb44ae8a7e21a3bf5f59136a027b9b53ca2408d4929dbedb25958fda4fae393c",
+        "lodHash": "sha256:ddf3e4bf19e55a19460dbbd0aa37647de1287b96d36948f61205741975fefc5d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65245,
+        "triangles": 66705,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -1964,10 +1971,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,
@@ -1983,17 +1990,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b12690a0841e6ae0dc14e4b2a2ca208b9f779df425c35ce128dae0fe1cbffead",
+      "hash": "sha256:5b341577a46a3d090b9e27d2e27188ff0f49a3a08e1dfff049d7bf5b70fdb848",
       "state": {
         "assetId": "molen.worldgen.structure.gariep_dam",
         "runtimeHash": "sha256:5959341f5e25d65bafae2721159812f4b77598ef9d882ae6a7827875181b26ca",
-        "lodHash": "sha256:ee7d4178f1e58f94f1f07f9629dac35bb9cdf618ad06fef7fd6737bd8fbd28ce",
+        "lodHash": "sha256:005767239baaeaa1923bf7fab8dfed7b6c6385fb836ad87e0ead2e300645fbb1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 69399,
+        "triangles": 70870,
         "groundY": -1946.965851,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/kd/kdd/gariep_dam/terrain-review.terrain.json",
@@ -2039,10 +2046,10 @@
           "holes": 15,
           "triangles": 885,
           "shorelineCutouts": true,
-          "bankTriangles": 2018
+          "bankTriangles": 4160
         },
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 93,
           "outlines": 5,

@@ -22,7 +22,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-58,313 triangles; 119,487 vertices; 8 material groups; 5,005,812 bytes. Native bounds: -75.894, -7.000, -20.800 to 64.700, 65.000, 26.050. Source hash: `sha256:d70ed386c9739982a3e43b68f16cb31edb67039a96c13edea006dd705cac7080`.
+72,988 triangles; 149,926 vertices; 8 material groups; 6,277,732 bytes. Native bounds: -75.894, -7.030, -20.800 to 64.700, 65.000, 26.050. Source hash: `sha256:77ceff8574ae396116b38e412a13c2b858828c44aceae6a0872c7819b6e3f6c1`.
 
 {"up":"+Y","longitudinal":"+X from western Palas toward eastern gatehouse","front":"+Z toward the southern Marienbrücke view","origin":"Signed OSM precinct frame;Y0 is the photographic Palas structural datum, with embedded foundations toY-7 and lower-court terrain contact atY1."}
 

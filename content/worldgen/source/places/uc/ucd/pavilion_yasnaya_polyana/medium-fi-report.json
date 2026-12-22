@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-    "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec"
+    "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543"
   },
-  "sourceHash": "sha256:4677adfc9f2f55f3a8ced46e831ee2cd997ebb539c2d0d5ab5ad5afc32092a6a",
-  "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:e285460e0fd3c745579ce0c17a629fd1995274e10de53d4c371dfa752504f2bb",
+  "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
-      "bytes": 17412,
-      "gzipBytes": 4600,
-      "triangles": 180,
-      "cpuBytes": 15984,
-      "gpuBytes": 15984,
+      "hash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
+      "bytes": 17832,
+      "gzipBytes": 4688,
+      "triangles": 184,
+      "cpuBytes": 16404,
+      "gpuBytes": 16404,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
-      "bytes": 30928,
-      "gzipBytes": 8428,
-      "triangles": 306,
-      "cpuBytes": 23580,
-      "gpuBytes": 23580,
+      "hash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
+      "bytes": 33592,
+      "gzipBytes": 9294,
+      "triangles": 342,
+      "cpuBytes": 26244,
+      "gpuBytes": 26244,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:987372465ea7d32e61d5edcba22888e2e1236ff165672d42dc798d8204438c58",
-      "bytes": 110756,
-      "gzipBytes": 29556,
-      "triangles": 1218,
-      "cpuBytes": 103356,
-      "gpuBytes": 103356,
+      "hash": "sha256:07bd63b1a0dc222ecdf724c0b3c42ba35b59945ec1f52c31ac896ce4fd20a452",
+      "bytes": 120596,
+      "gzipBytes": 31938,
+      "triangles": 1346,
+      "cpuBytes": 113196,
+      "gpuBytes": 113196,
       "errorMeters": 0.1,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
-      "bytes": 133028,
-      "gzipBytes": 36908,
-      "triangles": 1474,
-      "cpuBytes": 125628,
-      "gpuBytes": 125628,
+      "hash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
+      "bytes": 143028,
+      "gzipBytes": 39311,
+      "triangles": 1604,
+      "cpuBytes": 135624,
+      "gpuBytes": 135624,
       "errorMeters": 0.03,
       "drawCalls": 6
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d1b1f510fbe5d697cc4a4b1c59867cac2f5dc9ea211dc982551a4dbea96e9442",
+      "hash": "sha256:7f5dbfb13d338914a82451282ae3b6b65c1a8b58277a429fc43a460b04010be5",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -122,14 +130,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -139,17 +155,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:691c986626812932a3c041cdb5fadb172aa79b478fd8aa52c3087e8934ca523b",
+      "hash": "sha256:7271366a3551121bcec9c51ae7948e2d11b06a532cd739706002d2d55233568e",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -174,14 +190,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -191,17 +215,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:bdb5a304b909f736891e68ce178314c21fabd2c0d26de6210be5bf003d0365bb",
+      "hash": "sha256:8deb7a7765fa0428ef6ea751b310a9484cacd03052c1aa95246642be6529696b",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -226,14 +250,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -243,17 +275,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:efe2416ff6864c1031ddd8aee03ee39c740d6ad8567033ca2b9940d07ad7f7f1",
+      "hash": "sha256:5f9363056d9bcd509f1c5d4d28e28e40c2a64942d19357eaed81bfc2ba4a5238",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -278,14 +310,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -295,17 +335,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:bb09fd5f8a268bcd291a67ea3f051d507d08a9e9d1406a9ae46911117ce4b711",
+      "hash": "sha256:8b01846f074e3d32ff02a951ac0d814fd0ab5e8086e640d7292f472fd666cf23",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 6014,
+        "triangles": 6064,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -330,14 +370,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -347,17 +395,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d78858ca13f6cddd8fb3d3fee686477c2fb199bf886f159a374bf28c4894b292",
+      "hash": "sha256:c23decdc151091f03c1d078c07ecc0d9f4194da72ca6fd6bc751831131e4101c",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6014,
+        "triangles": 6064,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -382,14 +430,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -399,17 +455,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:af54cee37fdbde2e18ff12cf7338410e84409be57757d37eb8f19b6ed5c0141a",
+      "hash": "sha256:cdeebd01d85021df359be071aeb489c13d6f0ed12e04392caf58e355dc7950e4",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 6014,
+        "triangles": 6064,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -434,14 +490,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -451,17 +515,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f3ee9401cdbce28ab314c59cb7ee9385542eb0f64c35d8a533cb56b0bb143e5c",
+      "hash": "sha256:7ba8d7e9d51bc9b2b4c3d286bf78312d0a7aaeb5a17f4264aa09835bc7b755a7",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6014,
+        "triangles": 6064,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -486,14 +550,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -503,17 +575,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2a8079e632989149360fe30ad3840351da396e6e933873d0d6bd7b1374b592c4",
+      "hash": "sha256:9a9ae16bf6bbfab01e98ef2d5177dd792db21fd02a7739cee329fcab6fe0921c",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 5888,
+        "triangles": 5906,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -538,14 +610,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -555,17 +635,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4cbd66ca007e1ba63072c5f558192271fe6af03bf479b97506329b55e6160d8f",
+      "hash": "sha256:e7874f6962e501018c859865724b1c9ecf75152d7db18469164f37e446130267",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5888,
+        "triangles": 5906,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -590,14 +670,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -607,17 +695,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:31d08ae73627b8fdff20a03f985e6acd56ca8c4f88731414b2a58e9c9510abb8",
+      "hash": "sha256:5160b6197ff754d4156ea0a5a5a37c0c511739db3e56c2aab7360f51156ee42e",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 5888,
+        "triangles": 5906,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -642,14 +730,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -659,17 +755,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3720638d02d04d28597743a4e186b328a137e1fbeb9a4049994b890060d24d0a",
+      "hash": "sha256:15b63941289552048ae112bce89af30de4af3b94f42178e1c028528b3dab073f",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5888,
+        "triangles": 5906,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -694,14 +790,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -711,17 +815,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ad86583099146885145515a9fb6d147ac2ecf4ef108bd643719da3c4c451fb0a",
+      "hash": "sha256:dc302c4ed8ed037cad2f4ca9cdb530daf1683a95e8364476b85ef390e42e1099",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 192,
+        "triangles": 210,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -746,14 +850,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -763,17 +875,17 @@
     },
     {
       "path": "medium-fi/whole-pavilion-three-part-window-and-gabled-roof.png",
-      "hash": "sha256:7aca81cf30d3fb2849a286f6e7cc7f2bfb9a47cf6dda34a0187fd0ce0feabc02",
+      "hash": "sha256:af744be99295986563eb41c6a1bbb84e7f40688afa3f9fc50e5a69d4155998e7",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -798,14 +910,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -815,17 +935,17 @@
     },
     {
       "path": "medium-fi/three-part-window-recess-gable-vent-and-toothed-verge.png",
-      "hash": "sha256:cd4d5372870bc554619d60f9b4aacd6a16f2914ca217d4edf81e8e2d362d7bc1",
+      "hash": "sha256:150538e483d379efa70c22d4ad475aa1cf416e7a8fff90c21c898837dfa00966",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -850,14 +970,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -867,17 +995,17 @@
     },
     {
       "path": "medium-fi/opposite-single-window-gable-and-low-plinth.png",
-      "hash": "sha256:b5485c04c55cbb28bd63d0127652e9eb9c78de5a465bb36948d83932f46d29e9",
+      "hash": "sha256:e13e1db93eaa6451ea728a1a4951c194a45619be3cd19f8b3d9d0f09eef689f6",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -902,14 +1030,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -919,17 +1055,17 @@
     },
     {
       "path": "medium-fi/reconstructed-side-door-supported-apron-and-blank-side.png",
-      "hash": "sha256:2e0e5dedd062328eae488089a0a56e48377075565fe3becb4755226348b66a49",
+      "hash": "sha256:686075fd60cff36e87357913ad8f117b009a7ccda211c9c8253940e18327a215",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -954,14 +1090,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -971,17 +1115,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:03e784cdc688ee089cc9c1a0282f9cf2cf8c0dbb4f8e6cab7878a8629b7a8fdc",
+      "hash": "sha256:786ef66a89048a445519bf3e93217ae205d2b489850d046f22c1f36201015aaa",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:fd000d7fff5fae6a3b5eec355484ffb755fc592d8ecf27e2dfd32a728a5d559d",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:fd32f6e8f63035d63788c180d659702985bdcf4e0b4f9ed0d5c6cc65c9c0545c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 5888,
+        "triangles": 5906,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -1006,14 +1150,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1023,17 +1175,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d78858ca13f6cddd8fb3d3fee686477c2fb199bf886f159a374bf28c4894b292",
+      "hash": "sha256:c23decdc151091f03c1d078c07ecc0d9f4194da72ca6fd6bc751831131e4101c",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:60e19b8022d0f3e1e777293741708d7dd92be10017202dd50d67c56a567f48f7",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:af66ecff2e3fd47f53ed308ede948de4ed33e12d21e561c63fc491d84056c36c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6014,
+        "triangles": 6064,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -1058,14 +1210,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1075,17 +1235,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2e58de9fb4e7addf2bc6f56d9273996d3968d6c47056c444b03f86042556407d",
+      "hash": "sha256:9b2dd131969c6c4b743ca1319056df6c16300133e902e40a0c27a4b9f280a468",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:987372465ea7d32e61d5edcba22888e2e1236ff165672d42dc798d8204438c58",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:07bd63b1a0dc222ecdf724c0b3c42ba35b59945ec1f52c31ac896ce4fd20a452",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 6926,
+        "triangles": 7068,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -1110,14 +1270,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,
@@ -1127,17 +1295,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c0f991f5fa7a9dc8403ecadfdc1d634c8e68d3ccfde0e29632dc8d49f590d190",
+      "hash": "sha256:6a487cc1de8f6a3df3f2d70a9aa77a51d1747c06a9b90a7f410bc165290b4440",
       "state": {
         "assetId": "molen.worldgen.structure.pavilion_yasnaya_polyana",
-        "runtimeHash": "sha256:b27a6c3b3fc26aa865eee3a6f05006be32efb7b22476f3bb4e5d29488dbd17ec",
-        "lodHash": "sha256:5bd9df196c07fd5be51b65c8365ac3153fbf98db9e39f69f9415cb84970d3497",
+        "runtimeHash": "sha256:84cf44cf6c57d783c7570dc8fc34562b64addeceafbdd0bbf58f48645847b543",
+        "lodHash": "sha256:1efabbab3f00cb1dc97bfaa3ac1be8e25bb61fadb4e3df3789cf24f4cf746d78",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7182,
+        "triangles": 7326,
         "groundY": 0.7,
         "terrainFixture": null,
         "position": [
@@ -1162,14 +1330,22 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
-          "points": 4,
-          "outlines": 1,
+          "points": 12,
+          "outlines": 3,
           "surfaces": 1,
           "coverage": {
-            "probes": 7,
+            "probes": 17,
             "covered": 0
           },
           "active": true,

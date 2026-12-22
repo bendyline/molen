@@ -1,6 +1,7 @@
 /** Zifeng Tower: complete triangular shaft, interlocking seams, two crown forms and lower annex. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   lerp,
@@ -498,37 +499,46 @@ function build(out, level) {
     );
   }
 }
-export function buildZifengReviewedMaster(out) {
+export const buildZifengReviewedMaster = outward(function buildZifengReviewedMaster(out) {
   build(out, 'source');
-}
-export function buildZifengCloseup(out) {
+});
+export const buildZifengCloseup = outward(function buildZifengCloseup(out) {
   build(out, 'closeup');
-}
-export function buildZifengStreet(out) {
-  build(out, 'street');
-}
-export function buildZifengDistrict(out) {
-  build(out, 'district');
-}
-export function buildZifengSkyline(out) {
-  const wrapped = {};
-  for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
-    wrapped[method] = (component, _ref, p, n, uv, color) => {
-      const graph = {
-          foundation: 'concrete_plain',
-          stone: 'stone_granite',
+});
+export const buildZifengStreet = outward(
+  function buildZifengStreet(out) {
+    build(out, 'street');
+  },
+  { maxTriangles: 16000 },
+);
+export const buildZifengDistrict = outward(
+  function buildZifengDistrict(out) {
+    build(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);
+export const buildZifengSkyline = outward(
+  function buildZifengSkyline(out) {
+    const wrapped = {};
+    for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
+      wrapped[method] = (component, _ref, p, n, uv, color) => {
+        const graph = {
+            foundation: 'concrete_plain',
+            stone: 'stone_granite',
 
-          metal: 'metal_painted',
-        }[component],
-        mean = scope.sourceFacts.surfaceMeans[graph];
-      out[method](
-        'glass',
-        'palette:#ffffff',
-        p,
-        n,
-        uv,
-        mean ? color.map((v, i) => v * mean[i]) : color,
-      );
-    };
-  build(wrapped, 'skyline');
-}
+            metal: 'metal_painted',
+          }[component],
+          mean = scope.sourceFacts.surfaceMeans[graph];
+        out[method](
+          'glass',
+          'palette:#ffffff',
+          p,
+          n,
+          uv,
+          mean ? color.map((v, i) => v * mean[i]) : color,
+        );
+      };
+    build(wrapped, 'skyline');
+  },
+  { maxTriangles: 1000 },
+);

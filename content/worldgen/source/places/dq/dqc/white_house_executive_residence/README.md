@@ -21,4 +21,4 @@ Independent256m129square16641-sample field/two original Terrariumtiles frozen be
 
 Four authored LODs preserve mainbody/bothopenporticos/TrumanBalcony/8chimneys/roof/flagstaff. Distant windows/baluster/rail/mullion/volute and dentil sections reduced.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=white_house_executive_residence`. Add `--check` to verify exact regeneration. 54632 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=white_house_executive_residence`. Add `--check` to verify exact regeneration. 54038 triangles; 5 materials; no embedded photographs.

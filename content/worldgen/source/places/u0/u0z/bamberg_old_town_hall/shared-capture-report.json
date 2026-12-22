@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.bamberg_old_town_hall",
-  "inputHash": "sha256:fa7fcc30683c368175da65fb031693464175d3d7c569829802cb0adc37eb284e",
-  "sourceHash": "sha256:704bd216e2f67418d115bb9df8ee0e5ec40366368a4a34021914628472ed3ae8",
-  "runtimeHash": "sha256:197e4e3517715d8525b6da63bfaa197c32af4587df769a489a0797447b706c67",
+  "inputHash": "sha256:a62279ae3b172bb9054796048bf3c8ceb14a63c356d8e1bf9a1b7ca3ebfa933a",
+  "sourceHash": "sha256:7fb3a8c062957e3ec9f14fae5166f9b20bbe72dd0e78876b696fb63b29d45c84",
+  "runtimeHash": "sha256:584a5dad978233ce9d803f5a6a56b380fbf5545238da4d0d6b9e0769bb190d8b",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:000c8670d1faefdc886abf97a4614adeaa1e6bf65de84e397c26e91bd6613e56",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:9a4e7af5de35e250dc954553278607e06b1f693b20fa93a8c0f1d2a0505c0ab1",
@@ -45,7 +45,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:6e091be7c3c502afd32b35833f0f01812b0b3bf0d0e5e3ad3a629d3a44ad0cee",
+      "hash": "sha256:37f89a270c4e6a77f143172865e396c49da98edc1fbc132a155f98decd981652",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -61,7 +61,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -88,13 +88,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -113,21 +113,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:fbb6317d3d049b1f24d750973a7589e9a13fe10399b5990a3cc1d7d40fd5c73e",
+      "hash": "sha256:e68d9bdf1da6926ef51b0f4e7caaf4d5775bf73684a471e0d6554a3d6f1faac0",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -143,7 +152,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -170,13 +179,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -195,21 +204,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:6003e6f2127a7813715aabf9eb6bf722baa0530f5c5782e0390d4e92f5cf9590",
+      "hash": "sha256:1f81df520ec4b718ed76c8ad4424d2d4b56f0585d09c73c05fde232bfd7b752f",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -225,7 +243,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -252,13 +270,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -277,21 +295,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:13413389d01cd20d425feba06c457cff4722b18a09ede38cc278b51b804dfb99",
+      "hash": "sha256:219680608504b3faa9820a126df6280dd87b67508f50f9147c913218e9b44709",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -307,7 +334,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -334,13 +361,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -359,21 +386,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/old-town-hall-river.png",
-      "hash": "sha256:a7a2ab020b89f1231c680529a81b83a0f1bb10f60760298767401cf5622ad81c",
+      "hash": "sha256:46a641a37d7be6ef87ff6617d9c4aba00f0f8883c4054d86d86d667a6b737a0b",
       "camera": {
         "name": "old-town-hall-river",
         "position": [
@@ -399,7 +435,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -426,13 +462,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -451,21 +487,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/painted-hall.png",
-      "hash": "sha256:ae6218faa91b59e33544ea0b4283827d40d7892389a048df22a6fd573d291ef2",
+      "hash": "sha256:4abc713c51e786218ea381b1c7ca048302e3acf9dd7aa4de23c06d6ea9e6cc17",
       "camera": {
         "name": "painted-hall",
         "position": [
@@ -491,7 +536,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -518,13 +563,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -543,21 +588,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/upper-bridge-gate.png",
-      "hash": "sha256:0db85d5aa8a597814a4c0e5e02a47656d55b786d1b4e398343fa4c570ecb1e25",
+      "hash": "sha256:e44f683ada5eb5c6d470a609e08ce63988d14b9efc6ce591fdef68cae1a88d84",
       "camera": {
         "name": "upper-bridge-gate",
         "position": [
@@ -583,7 +637,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -610,13 +664,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -635,21 +689,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/timber-wing.png",
-      "hash": "sha256:9ff8009f98ff6ede25f040a8d49426fb38eb9a86cf703de00139ed3bcd4f298d",
+      "hash": "sha256:c75c723db0e7bad5ba29af894ed0a8e5ee47fa17fa8fd5e0801d3dea48e1f1fd",
       "camera": {
         "name": "timber-wing",
         "position": [
@@ -675,7 +738,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -702,13 +765,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -727,21 +790,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/north-river-roof.png",
-      "hash": "sha256:2ce4de2cd5defa9a1d194b93f241f6f32d319c3d4fcac4ff84baf49ac1773567",
+      "hash": "sha256:77e92ce08aaa15dc42a061d3aedd298f97fa1ced0d66863ae8b8289196dc602d",
       "camera": {
         "name": "north-river-roof",
         "position": [
@@ -767,7 +839,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -794,13 +866,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -819,21 +891,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 9,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:e63cafe6b5013f7c5b869501224a7bd3b43d3b090d52d07fb9e66bd872738f38",
+      "hash": "sha256:1705ee5467d85884299185ae0903a3cfbc9572d0dd9bd75f4c98793c78f829d3",
       "camera": {
         "name": "placement",
         "placement": true
@@ -849,7 +930,7 @@
         ],
         "heading": 0,
         "meshes": 8,
-        "triangles": 40379,
+        "triangles": 40795,
         "bounds": {
           "min": [
             -23.327612017164938,
@@ -876,13 +957,13 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1f376fbf-949e-4847-a7b4-f0f7b42a3a76",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "1efd998c-abb2-416c-8505-ce6f064a62cd",
-          "worldgen:matgraph:molen.worldgen.material.tile_flat": "c601ed20-2fc9-43af-9d8e-51ac5334cec4",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "3b394d2c-6063-409a-bc79-760bd973cfc1",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fe78f324-43bc-4f4e-b13f-5ba8ff909633",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "db8ee122-fb83-4520-8c6f-6f4fa251d52c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bb28e226-e265-44f4-94f0-15a7bd052585"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "b839c8ea-23fc-4d2e-963e-0c21040a4e20",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "31202f11-fbea-44e1-80bc-baf3153f3893",
+          "worldgen:matgraph:molen.worldgen.material.tile_flat": "367d3d57-92fa-4ca4-9d2d-a1e8fbeda3aa",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "93210cf0-7398-4706-a782-944c0b7aa77f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "ca6e93a8-327b-4f2e-8228-a7ec6976fef6",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "996fc984-3171-44cc-aa28-1992692fc650",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "a472917d-bdc4-4c12-9e33-542b01ee8e79"
         },
         "loads": [
           "molen.worldgen.structure.bamberg_old_town_hall"
@@ -901,16 +982,25 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.tile_flat": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.tile_flat": 1,
-          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 10,
-        "renderedTriangles": 40381
+        "renderedTriangles": 40797
       }
     }
   ],

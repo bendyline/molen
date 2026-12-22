@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   walls: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.96 },
@@ -206,7 +207,7 @@ function triangularGable(out, at, w, lo, hi, color = stone) {
   face(out, 'moldings', [at(-w / 2, lo, 0), at(w / 2, lo, 0), at(0, hi, 0)], color);
 }
 
-function gabledRoof(out, at, length, width, eaveY, ridgeY) {
+function gabledRoof(out, at, length, width, eaveY, ridgeY, gables = [-1, 1]) {
   const a = length / 2,
     b = width / 2;
   for (const sign of [-1, 1]) {
@@ -217,6 +218,7 @@ function gabledRoof(out, at, length, width, eaveY, ridgeY) {
       roof,
       [0, 1, 0],
     );
+    if (!gables.includes(sign)) continue;
     face(
       out,
       'moldings',
@@ -573,14 +575,16 @@ function transept(out, hand, detail) {
   const wall = frame(crossX, midZ + hand * len, hand === 1 ? 0 : Math.PI);
   const at = frame(crossX, midZ + (hand * len) / 2, hand === 1 ? -Math.PI / 2 : Math.PI / 2);
   const y0 = detail >= 3 ? yFloor : lowFoundation;
-  gabledRoof(out, at, len, 15.25, 45.86, 61.1);
+  // The front's own tall gable closes the outer end of the roof.
+  const inner = (at(1, 0, 0)[2] - at(0, 0, 0)[2]) * hand > 0 ? -1 : 1;
+  gabledRoof(out, at, len, 15.25, 45.86, 61.1, [inner]);
   if (detail === 0) {
     block(out, 'walls', at, 0, y0, 0, len, 46 - y0, 15.2, stone);
     block(out, 'walls', at, 0, y0, 0, len, 27.4 - y0, 37, stone);
     triangularGable(out, wall, 37.8, 45.6, 69.95);
     return;
   }
-  const start = 8.25,
+  const start = 7.42,
     n = detail < 3 ? 2 : 4;
   const sideDetail = detail === 2 ? 1 : detail;
   for (const side of [-1, 1]) {
@@ -853,8 +857,8 @@ function build(out, detail) {
   crossingTurret(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
-export const buildMaster = (out) => build(out, 4);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -4 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -4, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -4, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -4 });
+export const buildMaster = outward((out) => build(out, 4), { grade: -4 });

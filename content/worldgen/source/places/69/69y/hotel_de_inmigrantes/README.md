@@ -28,4 +28,4 @@ The original coarse coastal field can contain built-surface or water artifacts. 
 
 Four authoredLODs retain all four floors/full native footprint/complete hipped roof/parapet/clockcrown, with reduced windows/trim/tessellation at distance. No separate finalization/review of prior accepted models.
 
-Build: `node content/worldgen/source/places/69/69y/hotel_de_inmigrantes/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 9979 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/69/69y/hotel_de_inmigrantes/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 10059 triangles; 7 materials; no embedded photographs.

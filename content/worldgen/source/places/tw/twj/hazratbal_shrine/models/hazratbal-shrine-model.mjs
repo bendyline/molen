@@ -18,6 +18,7 @@ import {
   stairs,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   marble: surface('wall', 'stone_marble', 0.87),
@@ -470,7 +471,7 @@ const shrine = pavilion(
       { name: 'dal-lake-side-and-terrace', position: [49, 24, 70], lookAt: [2, 9, 10] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = shrine;
 export const model = { ...shrine.model, category: 'religious' };

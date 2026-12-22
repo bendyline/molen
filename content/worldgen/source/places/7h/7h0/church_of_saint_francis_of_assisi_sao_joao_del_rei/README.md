@@ -14,4 +14,4 @@ The church envelope is mapped. Its curving sides and the later steps and forecou
 
 The original terrain establishes local relief, with approximate floor and forecourt contact. The cemetery remains outside the model scope.
 
-Build: `node content/worldgen/source/places/7h/7h0/church_of_saint_francis_of_assisi_sao_joao_del_rei/models/generate-sao-joao-del-rei-sao-francisco.mjs`. Add `--check` to verify exact regeneration. 17002 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/7h/7h0/church_of_saint_francis_of_assisi_sao_joao_del_rei/models/generate-sao-joao-del-rei-sao-francisco.mjs`. Add `--check` to verify exact regeneration. 20122 triangles; 6 materials; no embedded photographs.

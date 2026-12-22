@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-    "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298"
+    "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585"
   },
-  "sourceHash": "sha256:74a86d5d69e5387f2545d5d600f9952f69cf460f6858b8c280ba7675f8b509d2",
-  "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:1decc6bbef2cbd9d5543a4f14a629ee9af2209efb3447d46a1fc0b11c65ef010",
+  "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
-      "bytes": 82472,
-      "gzipBytes": 21820,
-      "triangles": 972,
-      "cpuBytes": 73872,
-      "gpuBytes": 73872,
+      "hash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
+      "bytes": 84584,
+      "gzipBytes": 22777,
+      "triangles": 1000,
+      "cpuBytes": 75984,
+      "gpuBytes": 75984,
       "errorMeters": 0.62,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
-      "bytes": 313308,
-      "gzipBytes": 105388,
-      "triangles": 3960,
-      "cpuBytes": 304632,
-      "gpuBytes": 304632,
+      "hash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
+      "bytes": 318220,
+      "gzipBytes": 116445,
+      "triangles": 4000,
+      "cpuBytes": 309552,
+      "gpuBytes": 309552,
       "errorMeters": 0.22,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8fa673ed8deb4cd15c0bd6afb85a697231f0d4184edd7fb38f3846f1aa63c8da",
-      "bytes": 833764,
-      "gzipBytes": 289300,
-      "triangles": 10648,
-      "cpuBytes": 825072,
-      "gpuBytes": 825072,
+      "hash": "sha256:b233bc7293f6d5c6d1de45ca98695f2071d83c02a8c66fb3196236667ec5d25d",
+      "bytes": 1021012,
+      "gzipBytes": 371363,
+      "triangles": 13060,
+      "cpuBytes": 1012308,
+      "gpuBytes": 1012308,
       "errorMeters": 0.075,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
-      "bytes": 1294824,
-      "gzipBytes": 483838,
-      "triangles": 16580,
-      "cpuBytes": 1286112,
-      "gpuBytes": 1286112,
+      "hash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
+      "bytes": 1700952,
+      "gzipBytes": 671302,
+      "triangles": 21798,
+      "cpuBytes": 1692216,
+      "gpuBytes": 1692216,
       "errorMeters": 0.025,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:606ef12ed43e4899ebb52e309c020c477afec1f9df18bc5adbfa87670a10ed15",
+      "hash": "sha256:1e1942947a3e0e06bcdb630c1d2513abf9937ca946f907b21e16828d2e9692bd",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -162,7 +169,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -170,17 +177,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2b626850ead7c9580fff7cb34fc94130179ee5e97171ace5ffbe356d4b4cad10",
+      "hash": "sha256:cdf5aa6c7f156659bb4bc086f52c19adc584db7185d059d3e01940ce22b92279",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -224,7 +231,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -232,17 +239,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:86aa1fc2c38345e84cff4091184ba56c95a110c1c09384509a1716ea42c984d1",
+      "hash": "sha256:31ae39a7d2a329894f4a1a845cc6a0ba7089ab77efdae8a67ab6130c8b9d89f0",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -286,7 +293,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -294,17 +301,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5904ff152786d4d8d56edf54da9506cf4edf6f43bfa7362f7bb485e9d2fee2d1",
+      "hash": "sha256:da07fdc266ca46f506964f64eaae2a77505a9a97b8325c930b66122a3eac4011",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -348,7 +355,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -356,17 +363,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:179dd124c3ae38b9cc06411f85b575d9af2dd73288c56d1a5aa565a75ef41a55",
+      "hash": "sha256:65b70073dce26610e7c8118d79d078397ec9caa81b53d2ee4fcd549b458c4b8f",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 44125,
+        "triangles": 45641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -410,7 +417,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -418,17 +425,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:dc4a67204ace0af8f3991ae585621840d2e61555894ef0bcb47198caacd2aab9",
+      "hash": "sha256:9bce288517071679df4cace6fc3ef49e09b978a2a4bf5999b57f5fa12787b639",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44125,
+        "triangles": 45641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -472,7 +479,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -480,17 +487,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c264c1060897e8203cb958649f96fc1516adb9fa4e6bcae92746523c7b22d546",
+      "hash": "sha256:504dbbc9678beadb9c3b447a94f919c68e49b506e09fb67f179dcd7640c07546",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 44125,
+        "triangles": 45641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -534,7 +541,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -542,17 +549,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9bf8892ac410894aebfa61c9fa6fcf014d00f00c893b020908d569e847558337",
+      "hash": "sha256:3c5cab19e46ace04e4320f12e1e3fc3a668657e36e6dddc154c2a63241859287",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44125,
+        "triangles": 45641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -596,7 +603,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -604,17 +611,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:8685a3912f422bc00ea53f76a0be57e962f86c52d2ba56c90ff448788f4c5e2c",
+      "hash": "sha256:5507e69e4541e01649302fdaef6e2f4651ad41ad64f156fa36d5966c13f502ef",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 41137,
+        "triangles": 42641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -658,7 +665,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -666,17 +673,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c2b89b0168add27243c8cf167cbd4012a9bfc145829125e54f264841714a3a23",
+      "hash": "sha256:3a19d6ed72c263368808eba84209e5c1065a095f37be50d4430515f0ca61aa5f",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41137,
+        "triangles": 42641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -720,7 +727,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -728,17 +735,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b48c14592d919bb16ed39ff27a9960555215b172da1e7975ce78c7f4f29ddb23",
+      "hash": "sha256:9405aaa81d7c5cddee5d20a0c78cfc63b80d51050d63630014654c4ab47a4b15",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 41137,
+        "triangles": 42641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -782,7 +789,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -790,17 +797,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a65a70ae6743f49d3581200a406910d924cc9e5235905f0bfbf000d0d1d95703",
+      "hash": "sha256:de9f86cff069c88412e37b2af51194982c1770af6b24938fdb8f95331ada46ec",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41137,
+        "triangles": 42641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -844,7 +851,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -852,17 +859,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:11bb5eb763297078b8c62d42db5fe21101e9046c9136c410d81c58bb44ec698d",
+      "hash": "sha256:2ec537f4a22ea5759cbe5f6b9f5216f4377ff1689b4856d751f7120c6e34e843",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 34897,
+        "triangles": 36401,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -906,7 +913,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -914,17 +921,17 @@
     },
     {
       "path": "medium-fi/restored-downstream-face.png",
-      "hash": "sha256:8d9abf71ecf5e6088d3a39effe6a9a0af1aa83ae1d35b9742a7c42cbf3452c6c",
+      "hash": "sha256:581d6cea8658540488f294a9d37ba6ceb6c8aeae9173a4034b35ff5b98329a27",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -968,7 +975,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -976,17 +983,17 @@
     },
     {
       "path": "medium-fi/arched-canal-openings.png",
-      "hash": "sha256:f2aab4471d1378ad754ec8744f0e830102339f21a4e53a89a043e50534322602",
+      "hash": "sha256:d250a7d34e722336653b404318cc9d3b1dd6f323d075f03f24161c5286840f5f",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1030,7 +1037,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1038,17 +1045,17 @@
     },
     {
       "path": "medium-fi/west-portal-and-through-walkway.png",
-      "hash": "sha256:e0d1322ba55a6cf56dec8a4895bb3d9794d6cc6385c615f915b5e33d4a6dfde3",
+      "hash": "sha256:ebc931763cdc0b99f70b02c471c1c65874e6668469f715ec7dad38e849f3e890",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1092,7 +1099,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1100,17 +1107,17 @@
     },
     {
       "path": "medium-fi/north-shrine-and-terracotta-roofs.png",
-      "hash": "sha256:c269836a3a082d29b92ce9c3349ef5f3f4f4b4e8424b19c9e669d61d4360bce1",
+      "hash": "sha256:db4f38db9f6a29aa6f0042beff49b4cc48d326323c6b5bd0b26bc9521a83d951",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1154,7 +1161,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1162,17 +1169,17 @@
     },
     {
       "path": "medium-fi/approaches-and-roof-plan.png",
-      "hash": "sha256:9abc0eb7c8defb0b549f38e8ea3b78fcea25560238dd26f2f53cfb26bedfd920",
+      "hash": "sha256:de8b108b40ee6dc5e7b7773e8ad4dfec9611c8872ab2da8b7a1d934503f6a7a5",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1216,7 +1223,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1224,17 +1231,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9d81f7a1f089048dede123c249f23c309cd110b0cf91bd79fe1dae69be1b4674",
+      "hash": "sha256:0eecd4f5c2249d4ce45136c6b7191fee4d4581afb3e97b9bbb830e44678ae8cc",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:404a2b6684147edc51e79e3ca424f4f584be5409d23a079eb99937553c2e2082",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:f05b65ecac485094423d6066a9581e9d17173751d6be6641339b6cac5b040703",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41137,
+        "triangles": 42641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1278,7 +1285,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1286,17 +1293,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:dc4a67204ace0af8f3991ae585621840d2e61555894ef0bcb47198caacd2aab9",
+      "hash": "sha256:9bce288517071679df4cace6fc3ef49e09b978a2a4bf5999b57f5fa12787b639",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:f05031397b1dd15a00c1b95b6bd1de99f35ca03f0e20f00df89c2c2694f37fec",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:4da75b6ff407d0121bb2b53508055488ae1620a1704f4b0e0495a4b10c7fdef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44125,
+        "triangles": 45641,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1340,7 +1347,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1348,17 +1355,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7e76a2eebc332957916b4d91b29001fd1b0c7ed9a77e5b2ba5c1245a72c3889e",
+      "hash": "sha256:22d65be725e3badb5ee524f5625deb46f79f4cc164f4fd250cc550feadbc5ec7",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:8fa673ed8deb4cd15c0bd6afb85a697231f0d4184edd7fb38f3846f1aa63c8da",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:b233bc7293f6d5c6d1de45ca98695f2071d83c02a8c66fb3196236667ec5d25d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 50813,
+        "triangles": 54701,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1402,7 +1409,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1410,17 +1417,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e6f93e0de7e81850065fcfec9977bf287b296ac118a395fb3050dd5f215e5518",
+      "hash": "sha256:226b314137d11b5d18f6e78d256b5968fe2ad289e9cc82e6be353e642cfa2486",
       "state": {
         "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
-        "runtimeHash": "sha256:03f8840423c36097f3c97b5770bbe6380f377d1fa4fe21d0d3fece9428d9f298",
-        "lodHash": "sha256:cd81de30413fd172eb2714af999bed5a12ca166c298bac5f6dd6eeeac8cb6d6b",
+        "runtimeHash": "sha256:2f2de6e90a344454e365a08c9664951015c628b395b04d00edfc1a8575485585",
+        "lodHash": "sha256:90e1d8f505f2610e56508bf41b25cbed8dc6264c98f02eeaf2856d589fb2e89d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 56745,
+        "triangles": 63439,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w6/w6v/hoi_an_japanese_covered_bridge/terrain-review.terrain.json",
@@ -1464,7 +1471,7 @@
           "holes": 0,
           "triangles": 38,
           "shorelineCutouts": true,
-          "bankTriangles": 1310
+          "bankTriangles": 2862
         },
         "cameraYaw": 0,
         "reflections": "none"

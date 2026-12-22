@@ -9,6 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.92 },
@@ -491,8 +492,8 @@ function row(out, lod) {
 function build(mesh, lod) {
   row(wrap(mesh), lod);
 }
-export const buildSkyline = (m) => build(m, 0);
-export const buildDistrict = (m) => build(m, 1);
-export const buildStreet = (m) => build(m, 2);
-export const buildCloseup = (m) => build(m, 3);
+export const buildSkyline = outward((m) => build(m, 0));
+export const buildDistrict = outward((m) => build(m, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((m) => build(m, 2));
+export const buildCloseup = outward((m) => build(m, 3));
 export const buildMaster = buildCloseup;

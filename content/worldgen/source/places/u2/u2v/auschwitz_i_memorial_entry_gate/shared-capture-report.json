@@ -1,149 +1,772 @@
 {
   "format": "molen/structure-shared-capture@1",
-  "captureKind": "targeted-native-stock-map-and-terrain",
   "assetId": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
-  "inputHash": "sha256:79d28949ba4410d374b9fb5aef2f623ac412949d8994e7125fac3bf19dcf4fc3",
-  "sourceHash": "sha256:ea765230f108d8354f118143bca30454b05d7b202ea1a0632c0ab37bb0e3d930",
-  "runtimeHash": "sha256:8b6719c77b96554d100522a47cf631a68c8105437043d4ed8534546f9bae9d53",
-  "fixtureHash": "sha256:3589da14225cf53ef48eb2a535e0f3e861302bf5efe0b768e72593b25db88113",
+  "inputHash": "sha256:7375ef20de14b83f912ea7c706de60f13bd6788cb3a387dbff5ceed9b790696b",
+  "sourceHash": "sha256:ea8e4ac129f121b584dc476ac4c0a2daca8091d7fd8bcaddeca75d718fb19d27",
+  "runtimeHash": "sha256:d3090311f4e9a25c4eb2b2c7296a34130a36c637fd48a08d041e918de705d3f8",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:f328649b782b51a04ded0915c37c353a0e26f86ca4739b8e51fa594fb563d8ae",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
   "placementHash": "sha256:d875744ecb715f45cc2b44fd3a2f96e8d51caf31b0eecdf25b612388a2def129",
-  "compiledPlacementHash": "sha256:4cdf2351e8aab467b3afb8a53fd5f37f90db7256b6083145397aedb657fde32d",
   "materialGraphs": {
-    "matgraph:molen.worldgen.material.concrete_plain": {
-      "path": "materials/concrete_plain.matgraph.json",
-      "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.concrete_plain": {
+      "path": "materials/concrete_plain.matgraph.json",
+      "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     }
-  },
-  "runtimeLods": [
-    {
-      "name": "skyline",
-      "file": "model.skyline.glb",
-      "hash": "sha256:7641ec5b9f7a6f38215ea7dcfd0d7b72951c10b92106087a2c55ed8f5ce06d98",
-      "bytes": 51568,
-      "gzipBytes": 10995,
-      "triangles": 628,
-      "cpuBytes": 48840,
-      "gpuBytes": 48840,
-      "errorMeters": 0.32,
-      "drawCalls": 2
-    },
-    {
-      "name": "district",
-      "file": "model.district.glb",
-      "hash": "sha256:1a047af1c14901517a4ffc9cd7fc385e942a56b4e9769e4b91ee82dd2a97ac22",
-      "bytes": 202540,
-      "gzipBytes": 44821,
-      "triangles": 2592,
-      "cpuBytes": 199800,
-      "gpuBytes": 199800,
-      "errorMeters": 0.16,
-      "drawCalls": 2
-    },
-    {
-      "name": "street",
-      "file": "model.street.glb",
-      "hash": "sha256:0eb036edbf575cfd85364782fa7470fcf66d481d83b83767b9c910e46a8c233a",
-      "bytes": 354188,
-      "gzipBytes": 76995,
-      "triangles": 4532,
-      "cpuBytes": 351444,
-      "gpuBytes": 351444,
-      "errorMeters": 0.07,
-      "drawCalls": 2
-    },
-    {
-      "name": "closeup",
-      "file": "model.closeup.glb",
-      "hash": "sha256:cb33d30fed183e2eb945ba068a69a6f96aab1257c6c91a492119fd7e12ade5b1",
-      "bytes": 507696,
-      "gzipBytes": 120613,
-      "triangles": 6500,
-      "cpuBytes": 504948,
-      "gpuBytes": 504948,
-      "errorMeters": 0.025,
-      "drawCalls": 2
-    }
-  ],
-  "rig": {
-    "toneMapping": "neutral",
-    "exposure": 1
   },
   "frames": [
     {
-      "view": "stock",
-      "path": "shots/review/stock.png",
-      "hash": "sha256:c68c2d26155f8eb14752391db2b7d5a9d1ffb279ab60d1f3054a39ec971e8a74"
+      "path": "shots/shared/angle-0.png",
+      "hash": "sha256:2652e5429ae7556f6f5f547c4f7cf1ec987a63eaed8f6347e215669f43d341d0",
+      "camera": {
+        "name": "angle-0",
+        "angle": 0.6
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "context",
-      "path": "shots/review/context.png",
-      "hash": "sha256:a0c9155944fe9bea9b9c16b854818a1c28aa592131d296cdcd2481d88e37d8ce"
+      "path": "shots/shared/angle-1.png",
+      "hash": "sha256:bc3978c908b34d2a335267e2af77f70299ece235ebe0622dce0d38275dd462a7",
+      "camera": {
+        "name": "angle-1",
+        "angle": 2.1707963267948966
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "map",
-      "path": "shots/review/map.png",
-      "hash": "sha256:06e3f8f532737c914b988a8321e9afb4308573b6386b61173d8950fee8702b13"
+      "path": "shots/shared/angle-2.png",
+      "hash": "sha256:676ac7471050d099951c6f7ce6da55c27afe729249917adde2940ef0f7fa0992",
+      "camera": {
+        "name": "angle-2",
+        "angle": 3.741592653589793
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "front",
-      "path": "shots/review/front.png",
-      "hash": "sha256:ebf2db5319f0bf5b03cff3c12744041cee9067e50eb621b8c2716f6274e414de"
+      "path": "shots/shared/angle-3.png",
+      "hash": "sha256:df55336ce32b3004d7f8ec2490c74d00926e036c7eea15b4aecebeb56f617a99",
+      "camera": {
+        "name": "angle-3",
+        "angle": 5.312388980384689
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "oblique",
-      "path": "shots/review/oblique.png",
-      "hash": "sha256:74414c3b3d11772999501d25d0ec981f9ad41ec094a3916f0988b25c00296870"
+      "path": "shots/shared/approach-and-open-gate.png",
+      "hash": "sha256:c127953962316f561728624be3406f1e447f156d78c2ab5d235eb795efde3419",
+      "camera": {
+        "name": "approach-and-open-gate",
+        "position": [
+          0,
+          2.5,
+          9.5
+        ],
+        "lookAt": [
+          0,
+          2.75,
+          0
+        ],
+        "fov": 45
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "reverse",
-      "path": "shots/review/reverse.png",
-      "hash": "sha256:9f998ea4c6fdf686323976112516852c25dd1089054df08d9906b7011306d977"
+      "path": "shots/shared/open-mesh-leaves-and-posts.png",
+      "hash": "sha256:af74acf73c9089a43f60cc41689d525a27e0f74ce18bc8fab25199fa88db6b03",
+      "camera": {
+        "name": "open-mesh-leaves-and-posts",
+        "position": [
+          7,
+          4.9,
+          9
+        ],
+        "lookAt": [
+          0,
+          2.7,
+          -0.6
+        ],
+        "fov": 45
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "passage",
-      "path": "shots/review/passage.png",
-      "hash": "sha256:a97e3877237a70f23a9c72d12efd4f7bbad6da42f49cae0b3a664ee8646c0c55"
+      "path": "shots/shared/camp-side-returns.png",
+      "hash": "sha256:8cfc8ad179a100a52fbbe94ce6ec119628e30d28a63b644fbcafa4ee890cd8ea",
+      "camera": {
+        "name": "camp-side-returns",
+        "position": [
+          -6,
+          4.4,
+          -8
+        ],
+        "lookAt": [
+          0,
+          2.7,
+          -0.4
+        ],
+        "fov": 47
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 3,
+        "renderedTriangles": 6510
+      }
     },
     {
-      "view": "skyline",
-      "path": "shots/review/skyline.png",
-      "hash": "sha256:7903bef1373ca04c63d3a7b13a7f098336a9894b54b99a6ef7e8fe1d3e96679d"
-    },
-    {
-      "view": "district",
-      "path": "shots/review/district.png",
-      "hash": "sha256:9faa84a893fa5a12c01a9c0dd4d686cf6f1d2732416b76507fc64467e80613d4"
-    },
-    {
-      "view": "street",
-      "path": "shots/review/street.png",
-      "hash": "sha256:7c33561b688cbbba85a71f23b562d42f04d676b72f321c41339d5a2a188f8ead"
-    },
-    {
-      "view": "closeup",
-      "path": "shots/review/closeup.png",
-      "hash": "sha256:2dc2e1a75e340eab75f4cebd6fd460d88cf14eb427dae07073db318e078a5cb4"
-    },
-    {
-      "view": "afternoon",
-      "path": "shots/review/afternoon.png",
-      "hash": "sha256:4c3ca5b9b0226d7e7c3fed97efea8e03431848e90ed5dd09cae3084d7efbe10e"
-    },
-    {
-      "view": "economy",
-      "path": "shots/review/economy.png",
-      "hash": "sha256:a03a36beef0e56e565dd69fe2a91d001bc9386b8db6be352648e594f932a55d2"
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:7c76459b2c00accd01b622f0fefb93806b95452344f28c5aff189564e9293b65",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "mode": "geographic-flat-terrain",
+        "placementId": "auschwitz-i-memorial-entry-gate",
+        "position": [
+          -63.22357636131346,
+          0,
+          -63.45258212136105
+        ],
+        "heading": 0,
+        "meshes": 2,
+        "triangles": 6508,
+        "bounds": {
+          "min": [
+            -1.6808212343603373,
+            236.58612060546875,
+            -2.537127256859094
+          ],
+          "max": [
+            3.5805541928857565,
+            242.96717834472656,
+            3.6434490676037967
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -1.6808230564793178,
+            236.58611327409744,
+            -2.5371262330449653
+          ],
+          "max": [
+            3.5805566440746928,
+            242.96717834472656,
+            3.6434517936289033
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "db794bfd-74d1-46dc-a8ca-b2b0ab8cd5b8",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b4d09db3-41f6-43ef-b4b5-30a0bf9b06ce"
+        },
+        "loads": [
+          "molen.worldgen.structure.auschwitz_i_memorial_entry_gate"
+        ],
+        "selectionBounds": [
+          19.202482563563905,
+          50.02687210287712,
+          19.204272424811275,
+          50.028021946558525
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "auschwitz-i-memorial-entry-gate"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_bronze_cast": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 6510
+      }
     }
   ],
   "eviction": {
     "disposed": true,
     "liveModelGeometries": 0,
-    "groundRetained": true
+    "groundRestored": true
+  },
+  "groundLifecycle": {
+    "applicable": false,
+    "unchanged": true
   },
   "errors": [],
-  "scope": "Thirteen targeted native views, including all four LODs, afternoon and shadow-free comparisons."
+  "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."
 }

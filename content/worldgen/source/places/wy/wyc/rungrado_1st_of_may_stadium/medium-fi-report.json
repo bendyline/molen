@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-    "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193"
+    "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c"
   },
-  "sourceHash": "sha256:3dca091cbcd2aaa68de639f486129c722b1181b277ea83148696f41867ae3add",
-  "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:97d7dd3597bce3c37aef36db982a4949472f176f927e99f32e595afcc03a4b45",
+  "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
-      "bytes": 66200,
-      "gzipBytes": 18813,
-      "triangles": 854,
-      "cpuBytes": 60276,
-      "gpuBytes": 60276,
+      "hash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
+      "bytes": 77228,
+      "gzipBytes": 22399,
+      "triangles": 1000,
+      "cpuBytes": 71304,
+      "gpuBytes": 71304,
       "errorMeters": 4.7,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
-      "bytes": 251992,
-      "gzipBytes": 76392,
-      "triangles": 3542,
-      "cpuBytes": 246036,
-      "gpuBytes": 246036,
+      "hash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
+      "bytes": 287724,
+      "gzipBytes": 90346,
+      "triangles": 4000,
+      "cpuBytes": 281764,
+      "gpuBytes": 281764,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cc40f6a6a74be4e8fb9b543558ccf90d7e20b710897967a9e4933800d6336737",
-      "bytes": 1081028,
-      "gzipBytes": 336814,
-      "triangles": 15362,
-      "cpuBytes": 1075044,
-      "gpuBytes": 1075044,
+      "hash": "sha256:4bc4a25cf6ad6e15ac841b9b9621021757e2d8e947b936710bf5a59ed4d507fd",
+      "bytes": 1131264,
+      "gzipBytes": 357188,
+      "triangles": 16000,
+      "cpuBytes": 1125276,
+      "gpuBytes": 1125276,
       "errorMeters": 0.82,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
-      "bytes": 2084816,
-      "gzipBytes": 716166,
-      "triangles": 29232,
-      "cpuBytes": 2078784,
-      "gpuBytes": 2078784,
+      "hash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
+      "bytes": 3135200,
+      "gzipBytes": 1107540,
+      "triangles": 43986,
+      "cpuBytes": 3129156,
+      "gpuBytes": 3129156,
       "errorMeters": 0.27,
       "drawCalls": 5
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:95e0732f9ebfa116bb6c7787fd3841817a48fc569048fd6a6bbcd22ef9461de7",
+      "hash": "sha256:44d8baab2eac2792f1ef9a194c7f2bae03c22c42a8c14f5edce489cf60063eaa",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -148,22 +155,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6da3c131cca853400ec049fb8cea72f3a0ba8be6472ecc3bc4274fbdb4cf2854",
+      "hash": "sha256:8f9b1eb2e5caa9d3df4801b5b11140cdf9055e940615fc1fc0ab702e06a356c1",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -197,22 +204,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5bc03d2036948a1e24fcb1b7f779f6301a6a434d9ad3f4f168f4049d38221f40",
+      "hash": "sha256:573e1c51abf23e2181a42fb0d939dbf580efb92cc66ba6fc51a3ae524f53403e",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -246,22 +253,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e490769afaebf8457cce539e138221a29d15abaf797461e52ee3cfd68185e7af",
+      "hash": "sha256:994eed3f704e304b984be4e08c5a4a3610c3b9716eecb7b051e3b40df61a0a56",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -295,22 +302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:eaf010ccf397a120937f1cc5146259abacf5c177bafc0cced973f0a40f0d66b9",
+      "hash": "sha256:f8ef1d13959a094158db589b2d692c6825bae4d39149c1e5bc44b14b7eb25d50",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -344,22 +351,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bba3430badc0f1a70b263177d8851820ce1470ca36a53beacbf232436993a981",
+      "hash": "sha256:c9df39e2ade50d613e03ec688e433a2b59167abaf70e1c0685c99e0f2d8c2f91",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -393,22 +400,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17d5cfc26b443cbaa1ce7c6e16820bdfc5261d67a3166894f671ee8df7d1d396",
+      "hash": "sha256:d5c1ac4ad9d7eb5ec6ea6306f8973f3a156723b4c522d0a801caa0e9bff59fda",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5e401b021875153fc87bebfbe70461aa8535ead59d45e1181212a235b2de46aa",
+      "hash": "sha256:6b39f3bf93ac542ad31e5f4e341a0d2614fc04603ac5fb7ec43940c4e2df6311",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -491,22 +498,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d9faef61461a51d6e1b9fc39dd662e1d012bc63984af065318cfd155966d1d02",
+      "hash": "sha256:c6cf44fd5cc2d75f05eab9a47db84548b3d1f57ffd5ebaac413601edf5ec1d6a",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -540,22 +547,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:391ef2f153aab9ffde6c7f3c166d7eaebb54bee3652ba794ee0a8ef8ea376027",
+      "hash": "sha256:8e1f6aa416fa0ec63bdafed225182ba01db03dafdea4ee93d7759807a66984b3",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -589,22 +596,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:567f77bf16371973f7cb43c019df2afca3f02e6c40ac23dfccfe117337a5d134",
+      "hash": "sha256:5be88b248b83e5f32a9668de938b7ca2572ed4a5d9b0678694bb35c6bf3dea80",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -638,22 +645,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ad69de6bd2575433e0da345070e19cc7071b3e831b8196b939a9b57c5a92ed36",
+      "hash": "sha256:a1212adae7da2ccd5f4bdd71bf733d6d0bd9af3b2261974c169a153728a40aa5",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -687,22 +694,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c6ed36051d141c7a1e20e8c9e3d2a1cb541d4a58416d4c5b79b632bf337385fc",
+      "hash": "sha256:6047342347188294bc039ded677dd38d5576e7298e4dbb82fd6c4950975337ff",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 131928,
+        "triangles": 132074,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -736,22 +743,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/canopy-and-island.png",
-      "hash": "sha256:55ed75b95748c2229d2fdd2f1b7ea70d6d0b3a1ba5fea2919223562083e42042",
+      "hash": "sha256:2ef69dd78ce829b33de8746c0e484a70720f4938cad314d09ac935323ac82efb",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -785,22 +792,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-scalloped-canopy.png",
-      "hash": "sha256:5a626a0a37e0144dc74a42158d04aec13f4079448c4734250ceaa7aec4999a8f",
+      "hash": "sha256:0ab085a7ce6fae0592705d0a8987810aba1b10debd2ab30f12039522fae2c403",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -834,22 +841,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-bowl-and-pitch.png",
-      "hash": "sha256:86d45bebbde775e73345e8463654e32f8096c5b98e07c40ed195dc0796a302e9",
+      "hash": "sha256:26c1d2a435a315f6518468ea8f94363370dccacbaeb7907aa3506b777ab23e17",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -883,22 +890,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rungrado-1st-of-may-stadium-skyline.png",
-      "hash": "sha256:8c780a3c1b6d373574d055bda9fe1ad799bee631995386bab0c0f2fefd63479c",
+      "hash": "sha256:4b5d58ee482567930399f3c876cce8cb8b90a20335a7f62526e987700690606e",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -932,22 +939,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rungrado-1st-of-may-stadium-district.png",
-      "hash": "sha256:66a7df2997babbf54eeeeae783cc2f0aa359ee617c2f19addce6129a70126ca9",
+      "hash": "sha256:8f4c0f0f7f81e5a952752192796470c7c1178d5a40acb6e6689947f85d98bd2f",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -981,22 +988,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rungrado-1st-of-may-stadium-street.png",
-      "hash": "sha256:cafa9777167478ebb03fd3ce027fe8f15c0836e5a8e4b5a26a173a452ca5c1e3",
+      "hash": "sha256:796abe38e48a3c8c1f28af314edd72edd5523c72c6c93e17daa6b16cba8cc223",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:cc40f6a6a74be4e8fb9b543558ccf90d7e20b710897967a9e4933800d6336737",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:4bc4a25cf6ad6e15ac841b9b9621021757e2d8e947b936710bf5a59ed4d507fd",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 152676,
+        "triangles": 153314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1030,22 +1037,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rungrado-1st-of-may-stadium-closeup.png",
-      "hash": "sha256:ecdea5d7b018b618e050d09df859188a69d30edaa3a3cf1b735194eef2e1452f",
+      "hash": "sha256:6cbe46eac290639aff4579dd35f2dfe3e5c704fc77172d9a12be9589e602ec87",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1079,22 +1086,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5d3b407397ccf007f5a037d66e4ccc32517b5528e96dd0080af7e522980d45c4",
+      "hash": "sha256:e52dad46f28146ac7321e6094fe7668c14bc55583d28f619a8b7d2a9b6a83565",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f7dcc290e768ee60a2e77d792d0a74f258d46bd45bccb15ba882dde0a3874005",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:25f54ce022fb68666d3dc05f609782040f6673f1ee2ae651f664e18db54e1976",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 138168,
+        "triangles": 138314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1128,22 +1135,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bba3430badc0f1a70b263177d8851820ce1470ca36a53beacbf232436993a981",
+      "hash": "sha256:c9df39e2ade50d613e03ec688e433a2b59167abaf70e1c0685c99e0f2d8c2f91",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:f2fd2750c51780c32c0b4d04994608dd99a8186322c29e6bb2efe1d0688062c3",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:33f8c7e9044932a438a940dda3dd7e04d241d014c291b2fdf6285a59b9dd8cba",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 140856,
+        "triangles": 141314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1177,22 +1184,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:814bd6006400d8c9f719ed5b9afb02a035f33b5b821c3e0ba0397670871ae109",
+      "hash": "sha256:7114c46187f9486e12bea3fd60f1429ad253b01f71cc551f0f80a6200499b11f",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:cc40f6a6a74be4e8fb9b543558ccf90d7e20b710897967a9e4933800d6336737",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:4bc4a25cf6ad6e15ac841b9b9621021757e2d8e947b936710bf5a59ed4d507fd",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 152676,
+        "triangles": 153314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:52aea3f13b666739e5a7fd9fceb5d2cedf1e7661b18cce0f7a4abf08562e6e2d",
+      "hash": "sha256:3cf0ca6be502d1af907e736985d65969bc44326579ab2bcc717c6bb9160d29a6",
       "state": {
         "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-        "runtimeHash": "sha256:6682e1983a5e6e1901c80373e28d39831414c651cfa7116b21345c44d3b75193",
-        "lodHash": "sha256:82a95b592c8e75a289c85bc21115d1fdaaebb8a8eab5b4ef92ac1358ac95226d",
+        "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+        "lodHash": "sha256:0667007aa12aa5be4a72fced10863f842f080074eb79a63342320b09d8f1cdf0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 166546,
+        "triangles": 181300,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wy/wyc/rungrado_1st_of_may_stadium/terrain-review.terrain.json",
@@ -1275,7 +1282,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.84,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -14,4 +14,4 @@ The cleared 1918 photograph is monochrome. Exterior colors are period-material e
 
 Historical placement covers the documented pre-1927 exterior. The current Fortitude Valley theatre and the surrounding square are outside this model.
 
-Build: `node content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/models/generate-tivoli-theatre-brisbane.mjs`. Add `--check` to verify exact regeneration. 8254 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r7/r7h/tivoli_theatre_brisbane/models/generate-tivoli-theatre-brisbane.mjs`. Add `--check` to verify exact regeneration. 8336 triangles; 6 materials; no embedded photographs.

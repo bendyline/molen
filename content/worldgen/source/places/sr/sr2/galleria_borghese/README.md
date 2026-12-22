@@ -15,7 +15,7 @@ Galleria Borghese complete mapped connected villa exterior: pale plaster and lim
 
 ## Model and axes
 
-6,078 triangles; 17,570 vertices; 6 material groups; 709,304 bytes. Native bounds: -18.256, -0.502, -46.087 to 45.054, 30.300, 14.937. Source hash: `sha256:4c41f5b5a992493c9fbe827456d0c62a976a10d3b2ac5d906d9ff2d3fb78341f`.
+6,276 triangles; 18,020 vertices; 6 material groups; 727,880 bytes. Native bounds: -18.256, -0.502, -46.087 to 45.054, 30.300, 14.937. Source hash: `sha256:4e0a8940719f308cd3408327d11129fa5d597602509d49aea35d7a0b5fd200e7`.
 
 {"x":"east","y":"up","z":"south"}
 

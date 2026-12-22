@@ -1,27 +1,41 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.uspenski_cathedral",
-  "sourceHash": "sha256:80f9b66982151fcf81cbbbd12441f5374e45dc9bb292fdb3bc4fda98668ed535",
-  "runtimeHash": "sha256:27709aa3be4d6739736ab8a7e9508a93ade92c53d9585dae09dcc92cf73673ea",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.uspenski_cathedral",
+    "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b"
+  },
+  "sourceHash": "sha256:7abc09663f45dfa5667427c6fd305ba87576bbfe227183ddb5a3a8de62beab45",
+  "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
@@ -40,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0133d43607c533bab9682782d3155708ad920cc66a85774147b1daf757ca02b3",
-      "bytes": 374340,
-      "gzipBytes": 118624,
-      "triangles": 3541,
-      "cpuBytes": 367064,
-      "gpuBytes": 367064,
+      "hash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
+      "bytes": 374496,
+      "gzipBytes": 118635,
+      "triangles": 3543,
+      "cpuBytes": 367220,
+      "gpuBytes": 367220,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:def1dbbb46a5d7cde555c18cadc6aae4ee91b56a75c29c65d1245c5987e5d116",
-      "bytes": 1478976,
-      "gzipBytes": 477954,
-      "triangles": 15207,
-      "cpuBytes": 1471628,
-      "gpuBytes": 1471628,
+      "hash": "sha256:9cf5c04d37d4dd2a61548b41db9ee6d6161d6b54494036213768c9b96ce3f3ca",
+      "bytes": 1479132,
+      "gzipBytes": 479608,
+      "triangles": 15209,
+      "cpuBytes": 1471784,
+      "gpuBytes": 1471784,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5d2ce6e29eab2055b9f3ce3e044e8c5448880103cfadae561758cbff4fcca04e",
-      "bytes": 2825460,
-      "gzipBytes": 925098,
-      "triangles": 27987,
-      "cpuBytes": 2818100,
-      "gpuBytes": 2818100,
+      "hash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
+      "bytes": 2828052,
+      "gzipBytes": 926616,
+      "triangles": 28011,
+      "cpuBytes": 2820692,
+      "gpuBytes": 2820692,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c70eed9c54d3a81ae331706dc739bcedbced8bdc2f2a9c6fec8063edca59c261",
+      "hash": "sha256:e4f950e3c3d8cc4895e44d94f7c1916fa9e43ab72403419ad811be9f61092486",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -106,12 +123,12 @@
         "position": [
           60.5722,
           54.6974,
-          107.8336
+          107.8485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a498598e995ccd2372b837cf740e34733cbedf0f94293a262859b94ed2c80d41",
+      "hash": "sha256:747311aafdf97215ec02278ec439cf4e50930ebb353e2b6597d4cc6009a9f703",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -146,12 +174,12 @@
         "position": [
           60.5722,
           54.6974,
-          107.8336
+          107.8485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:d2eec3058b1b3870d17d88f2b0a2444124fc442b4c2d8c623feb1b141f03cbbd",
+      "hash": "sha256:74d6c42966b1fdfc51a3fe5f7fbfdf6d2f4ee893e5e59271549adbd10e16d6b4",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -186,12 +225,12 @@
         "position": [
           60.5722,
           54.6974,
-          107.8336
+          107.8485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c469301a5f789a3a2e7c8667487c9ab11678204ec4bd5d11838d3b4d685f0c41",
+      "hash": "sha256:568e5f78c2c02f6931b6b0492e665822dd268919c5e7993717ed413fb746755a",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -226,12 +276,12 @@
         "position": [
           60.5722,
           54.6974,
-          107.8336
+          107.8485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:07ae01446772f0ab21eb064924446eb8dfc4fb6e4c663bf51b373b5f89532034",
+      "hash": "sha256:006bc5d12a1cdfc224052d73c9cbd26425e01cb568893f7437b128009965ed84",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -266,12 +327,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ad456265496bf9e9269d49606690b09977b5883f171ec5e61ffd22c35cd675f9",
+      "hash": "sha256:d97224201c766332596b0ce2af53fb88ef153379113d77f6889d354083749034",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -306,12 +378,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2a0800c277223b81dea704d8588a7efcb677132de5866ad466050b57da538932",
+      "hash": "sha256:b59bce3f1041f7190ce8a08704b2517ca3e52746aefc371e6e65174807e76f4c",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -346,12 +429,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:654dc13b5138ffed06cfacc25462f89b107222111d894c66d4fb59c31239e080",
+      "hash": "sha256:ed5f76211fac0619d3f61997281dd50045dc4ddc35cdb9e2c753fb95cdf185e8",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -386,12 +480,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -404,14 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ea61ddcbff5aaa6514f0193833b118385cca5c14eb37d48cb8e9500cd5e1b481",
+      "hash": "sha256:c76d3fc7a91e0275d60435eb12664ae044d30559a8b84474277db75a43f76feb",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -426,12 +531,12 @@
         "position": [
           250.37220000000002,
           150.8974,
-          436.7336
+          436.74850000000004
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -444,14 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7ca6154fe3fbd0b86589ab6d281ede7ddb228570930d274741b5157bbeff5e94",
+      "hash": "sha256:8c2c8137b6f153d3cbeb08d067de4aa2e04d896fd906a7879c654fece9dba37d",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -466,12 +582,12 @@
         "position": [
           250.37220000000002,
           150.8974,
-          436.7336
+          436.74850000000004
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -484,14 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:768dc2925e3f7e7d07feb7e10cd4293f92dfd9b49abb04dc30dcf537b67f3b30",
+      "hash": "sha256:dcc0590b235538c3b142babee459d58e64584705cc36242c40425c4bab43d732",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -506,12 +633,12 @@
         "position": [
           250.37220000000002,
           150.8974,
-          436.7336
+          436.74850000000004
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -524,14 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4734c14e06781de6bc93bc22a2f498653e5c0345cf2d0b91c0c1031ec1162383",
+      "hash": "sha256:1bfd4a61d67df55b875ca489b1b57f10ef81d6ecbd7f528af1bf4d52def93d72",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -546,12 +684,12 @@
         "position": [
           250.37220000000002,
           150.8974,
-          436.7336
+          436.74850000000004
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -564,14 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:95f0906c6c092d5d51f7e36b82d9d31fe6d9013614a0abdad7ac941d4b9f0940",
+      "hash": "sha256:3afa797eb6a209f871498377e85290289fa632cc01c5153dc48efd60fa98ddea",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -586,12 +735,12 @@
         "position": [
           250.37220000000002,
           150.8974,
-          436.7336
+          436.74850000000004
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-open-porch-and-main-wood-door.png",
-      "hash": "sha256:2aafa0c360aa62719e37808d9613ba11c9a5ff1538df88e2929190a001a7c5d4",
+      "hash": "sha256:eb73fcfe2c01760c998501ab079d25985b6f4833bccf8d12b8c93bb7e80fcab5",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-round-drum-copper-helmet-gold-tip.png",
-      "hash": "sha256:ede5523e7f17e42bdad146d5382507a573bba27e5c2af62352a9b91846c1afc9",
+      "hash": "sha256:7f63e4850d0bc674d996d1708805959324ee98ac3c2458b93f1c37e652df12d5",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-gable-and-brick-window-tiers.png",
-      "hash": "sha256:040c583b6d5a261f585f60961bf97fc0e4f9472be9cd7f8122e9b0c62f47972a",
+      "hash": "sha256:38ad5b7c4318fa90ae089f3b454a632470a588438f52a62d229d1d3c24b59705",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-east-apses-and-small-roof-tips.png",
-      "hash": "sha256:d2a9d09741103c2e803a8dc8b6a0952f78842e037a087a081f6439ebd850ca75",
+      "hash": "sha256:d1e88d7d36a9a7d1bfc5ba0922d34d14328134c10ea944f9a23590a2948c6345",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-low-bell-tower-and-link.png",
-      "hash": "sha256:894c0cada9ad5e3e88105119a1278808102329590fe549cbdbbb30451a831e07",
+      "hash": "sha256:7362c07f280e932e7fd5a99eab2e144be1bbc3095c73891bd1d5046ed0ad9d3c",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-and-signed-plan.png",
-      "hash": "sha256:76cff92bb85681eee5510bb04baab97ec5496638d767fc31bad414b64a7bb35c",
+      "hash": "sha256:02a553526572f42ea1eda986a22c21a99583ba69aea7c85f0a9b55d178cab9b6",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -844,14 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-uspenski-skyline.png",
-      "hash": "sha256:b8b7a417c2518e25d1131536cd79f139f2515d5124466dd6381f86fda5991b34",
+      "hash": "sha256:a893a9af8f2993539d2da2ac04088fcc12092b3f03c1f174c22a5ea6cde212f5",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-uspenski-district.png",
-      "hash": "sha256:b04fa5f5bc2057f066693d09e86a61a38d357b09ab31907aa6f4546c13764a29",
+      "hash": "sha256:c46f1c668562893ce8768da8e7c1960fc18d3772fa88880693eb63f057f2867a",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-uspenski-street.png",
-      "hash": "sha256:e1605a396352fa5caaeb239f1d9ffec8a254bb9cc4192117d43e479c0e7a6c8c",
+      "hash": "sha256:457cf638aead2bae0bdc34d65a8ee152a213a77fcf475289fe9a3215c5017a92",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:9cf5c04d37d4dd2a61548b41db9ee6d6161d6b54494036213768c9b96ce3f3ca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40277,
+        "triangles": 40279,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-uspenski-closeup.png",
-      "hash": "sha256:d21599c80397a105bca606259184d56c19dfd953a6ba103e80a4c53555f2a189",
+      "hash": "sha256:5a2ee119a7190d51a7b0b39ddbc2b8043501361bfe1b53e6529abfb57798d563",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -1004,14 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8c4d9b0c739c364e5088d6643a3cd95bb04ad7b8a464665abc31c3cdad184b1b",
+      "hash": "sha256:086c5748c9234934d7541341de5140c6815f8b12aaa2bb001f6b7d3e07d5352a",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:7a99906e36f625f7cb4e42688609f4c052129a4d978505316f95b413ce065207",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1026,12 +1296,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ad456265496bf9e9269d49606690b09977b5883f171ec5e61ffd22c35cd675f9",
+      "hash": "sha256:d97224201c766332596b0ce2af53fb88ef153379113d77f6889d354083749034",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4ec95ee0827eddc3ce730f65298465874ef90f6238a1c57c07fdec19b8cc47c7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28611,
+        "triangles": 28613,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -1066,12 +1347,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ff5f82acf9cd01d6e6c74df38457c0b9fb2fd57dc8253a35d1cc50918b899430",
+      "hash": "sha256:c09ce17f9e799bfa113738f1788e2ffbac3847bcc4a607ca07dee40150baedd2",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:9cf5c04d37d4dd2a61548b41db9ee6d6161d6b54494036213768c9b96ce3f3ca",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40277,
+        "triangles": 40279,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -1106,12 +1398,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9cfd6ea70be415c45a11dc1218fa2c91da562c90a927a3beca3ce44c87380a1b",
+      "hash": "sha256:840badf33e40dcb03c6d4725b380a68e5b1d99cdf14f4253a0a5cdaec8c66f83",
       "state": {
+        "assetId": "molen.worldgen.structure.uspenski_cathedral",
+        "runtimeHash": "sha256:928e92cb244b4c94a6ceb00c6b722c0863b1bc13714eab0f6e82d7540480dc8b",
+        "lodHash": "sha256:4c10ae47e896aca6523eca4670524c9679a7c352ee393adb3b29930bcd4de262",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 53057,
+        "triangles": 53081,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ud/ud9/uspenski_cathedral/terrain-review.terrain.json",
@@ -1146,12 +1449,12 @@
         "position": [
           124.27220000000001,
           101.49740000000001,
-          218.33360000000002
+          218.3485
         ],
         "lookAt": [
           -1.8278,
           35.1974,
-          -0.0664
+          -0.0515
         ],
         "graphReads": {
           "molen.worldgen.material.wood_vertical": 1,
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          -1.8278,
+          20.8974,
+          -0.0515
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

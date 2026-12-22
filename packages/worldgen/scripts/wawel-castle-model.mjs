@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = new URL(
   '../../../content/worldgen/source/places/u2/u2y/wawel_castle/',
@@ -14,6 +15,21 @@ const frame = read('map-frame.json'),
   refs = read('reference-metadata.json'),
   means = read('surface-means.json'),
   k = frame.controls;
+/** The roofs, with the south-west wing's carried on to its end wall, 6 m past the mapped roof part. */
+const roofs = k.roofs.map((r) => {
+  if (r.key !== 'south-west') return r;
+  const end = [
+    [-43.94, 52.62],
+    [-37.73, 62.77],
+    [-36.68, 64.49],
+  ].map((p) =>
+    frame.geometry.outline.reduce((best, q) =>
+      Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(best[0] - p[0], best[1] - p[1]) ? q : best,
+    ),
+  );
+  const rest = r.outline.filter((p) => p[0] > -31);
+  return { ...r, outline: [...end, ...rest], ridge: [[-37.1, 56.2], r.ridge[1]] };
+});
 export const wawelPalette = {
   wall: '#eae1cc',
   trim: '#e9ddc7',
@@ -368,7 +384,7 @@ function main(o, d) {
   boundary(o, inner, k.courtyardAttachmentY, interiorHeight, holes, true);
   facade(o, outer, k.courtyardAttachmentY, exteriorHeight, d, 'plaster', undefined, towerEdge);
   facade(o, inner, k.courtyardAttachmentY, interiorHeight, d, 'plaster', -Math.sign(area(inner)));
-  for (const r of k.roofs) roof(o, r);
+  for (const r of roofs) roof(o, r);
   if (d) cap(o, frame.geometry.holes[0], k.courtyardFloorY, 'paving', 'aggregate');
 }
 function profile(o, c, rings, n, color = 'copper', slot = 'patina') {
@@ -602,7 +618,7 @@ function galleries(o, d) {
 }
 function ornaments(o, d) {
   if (d < 2) return;
-  for (const r of k.roofs.filter((r) =>
+  for (const r of roofs.filter((r) =>
     ['north', 'east', 'west-court', 'south-west'].includes(r.key),
   )) {
     const [a, b] = r.ridge,
@@ -693,7 +709,7 @@ export const wawelStudy = {
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
   previewImage: 'shots/shared/angle-0.png',
-  build: (o) => buildWawelRuntime(o),
+  build: outward((o) => buildWawelRuntime(o), { grade: -8 }),
   surfaceOverrides: wawelSurfaces,
   brief:
     'Current Wawel royal palace with open irregular Renaissance courtyard, two arcaded gallery tiers and tall upper columns, steep red roofs, two copper Baroque corner helms, eastern Danish/Jordanka projections, adjacent brick Senator tower and physically open Berrecci gate.',

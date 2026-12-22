@@ -2,6 +2,7 @@ import { normalFor } from '../../../../../../../../packages/worldgen/scripts/aut
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import controls from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
   base:{slot:'foundation',graph:'concrete_plain',roughness:.93},
@@ -202,7 +203,7 @@ function build(out,tier){
   approach(out,tier);
   rails(out,tier);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0));
+export const buildDistrict=outward(out=>build(out,1), { maxTriangles: 4000 });
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));

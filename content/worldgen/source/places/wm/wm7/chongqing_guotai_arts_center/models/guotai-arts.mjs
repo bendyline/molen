@@ -7,6 +7,8 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   scarlet: { slot: 'trim', graph: 'metal_painted', roughness: 0.75, metallic: 0.18 },
@@ -283,7 +285,7 @@ function museum(out, options) {
       out,
       'paving',
       [8.3, 6.73, z0],
-      [30.3, 7.86 + (y - 7.86) * b, z1 + 0.03],
+      [30.3, 7.86 + (y - 7.86) * b, z1],
       i % 2 ? step : paving,
     );
   }
@@ -331,7 +333,7 @@ function build(out, options) {
   if (!options.coarse) lowerCourt(out, options);
 }
 
-export const buildSkyline = (out) => build(out, detail.skyline);
-export const buildDistrict = (out) => build(out, detail.district);
-export const buildStreet = (out) => build(out, detail.street);
-export const buildCloseup = (out) => build(out, detail.closeup);
+export const buildSkyline = layered(outward((out) => build(out, detail.skyline), { grade: -17, maxTriangles: 1000 }));
+export const buildDistrict = layered(outward((out) => build(out, detail.district), { grade: -17 }));
+export const buildStreet = layered(outward((out) => build(out, detail.street), { grade: -17 }));
+export const buildCloseup = layered(outward((out) => build(out, detail.closeup), { grade: -17 }));

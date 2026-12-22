@@ -3,6 +3,7 @@ import {beam} from '../../../../../../../../packages/worldgen/scripts/authored-s
 import {face,edge,cap} from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import {rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces={wall:{slot:'wall',graph:'plaster_lime',roughness:.96},stone:{slot:'trim',graph:'stone_limestone_raw',roughness:.94},roof:{slot:'roof',graph:'tile_ceramic',roughness:.86},metal:{slot:'roof',graph:'metal_painted',roughness:.65,metallic:.25},wood:{slot:'trim',graph:'wood_plain',roughness:.78},green:{slot:'wall',graph:'wood_plain',roughness:.81},door:{slot:'door',graph:'wood_plain',roughness:.82},glass:{slot:'window',localRef:'local:resmo-dark-glass',roughness:.32}};
 const C={wall:rgb('e1e1d8'),stone:rgb('99968a'),roof:rgb('b96540'),metal:rgb('687d83'),wood:rgb('d4d8ce'),green:rgb('436f59'),door:rgb('663c2c'),glass:rgb('293b39')};
 function opening(o,n){const r=o.w/2,cy=o.y+o.h-r;if(o.rect)return[[o.u-r,o.y],[o.u+r,o.y],[o.u+r,o.y+o.h],[o.u-r,o.y+o.h]];if(o.point)return[[o.u-r,o.y],[o.u+r,o.y],...Array.from({length:n+1},(_,i)=>{const t=i/n;return[o.u+r*(1-2*t),cy+r*(1-Math.pow(Math.abs(1-2*t),1.5))*1.45];})];return[[o.u-r,o.y],[o.u+r,o.y],...Array.from({length:n+1},(_,i)=>[o.u+r*Math.cos(i*Math.PI/n),cy+r*Math.sin(i*Math.PI/n)])];}
@@ -38,8 +39,8 @@ function build(out,d){
  const sacristy=[[6.82,-10.10],[14.72,-10.10],[14.72,-4.25],[6.82,-4.25]];for(let i=0;i<4;i++){const E=edge(sacristy[i],sacristy[(i+1)%4]);wall(out,sacristy[i],sacristy[(i+1)%4],3.25,i===0?[{u:E.length*.5,y:1.0,w:1.25,h:1.65,rect:true}]:i===1?[{u:E.length*.65,y:.14,w:1.0,h:2.15,door:true,rect:true}]:[],d,{peak:i===1||i===3?5.4:undefined});}gable(out,6.65,14.89,-10.28,-4.1,3.30,5.4,d);
  if(d>0){for(const x of[-9.1,6.6,11.6])beam(out,'metal',[x,.2,4.63],[x,9.1,4.63],.05,.05,C.metal);box(out,'stone',[12.4,4.4,-8.0],[13.0,6.7,-7.4],C.stone);box(out,'metal',[12.32,6.6,-8.08],[13.08,6.78,-7.32],C.metal);}
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0));
+export const buildDistrict=outward(out=>build(out,1));
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));
 export const buildMaster=buildCloseup;

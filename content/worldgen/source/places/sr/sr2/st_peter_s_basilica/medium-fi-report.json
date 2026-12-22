@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.st_peter_s_basilica",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-    "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa"
+    "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb"
   },
-  "sourceHash": "sha256:e6186762156295498c137159e2c85f9339eafc29be7f891ae4de6e5f9cedbcc0",
-  "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4527045471551223b86ed26a339844bffe5bf53a6a0a6d561daf4ad27e6fe881",
+  "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
-      "bytes": 74604,
-      "gzipBytes": 18427,
-      "triangles": 898,
-      "cpuBytes": 66232,
-      "gpuBytes": 66232,
+      "hash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
+      "bytes": 82436,
+      "gzipBytes": 19748,
+      "triangles": 999,
+      "cpuBytes": 74040,
+      "gpuBytes": 74040,
       "errorMeters": 2.2,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
-      "bytes": 282064,
-      "gzipBytes": 69743,
-      "triangles": 3715,
-      "cpuBytes": 272352,
-      "gpuBytes": 272352,
+      "hash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
+      "bytes": 307284,
+      "gzipBytes": 78388,
+      "triangles": 4000,
+      "cpuBytes": 297568,
+      "gpuBytes": 297568,
       "errorMeters": 0.9,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9e6c767748d1db0928dd7215a8e1bd92031e65b508fe950ab0132903e3d35fb2",
-      "bytes": 1157584,
-      "gzipBytes": 283014,
-      "triangles": 15850,
-      "cpuBytes": 1147816,
-      "gpuBytes": 1147816,
+      "hash": "sha256:b8683a63b9b26ef92c2e6248ef3aefe060313ca0030329c03106583c38a177e4",
+      "bytes": 1170148,
+      "gzipBytes": 288328,
+      "triangles": 16000,
+      "cpuBytes": 1160380,
+      "gpuBytes": 1160380,
       "errorMeters": 0.36,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
-      "bytes": 2152412,
-      "gzipBytes": 592360,
-      "triangles": 28838,
-      "cpuBytes": 2142628,
-      "gpuBytes": 2142628,
+      "hash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
+      "bytes": 2262164,
+      "gzipBytes": 623844,
+      "triangles": 30330,
+      "cpuBytes": 2252380,
+      "gpuBytes": 2252380,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:98fd821443123c2a97c4534f4b9f42ad63730b020c8ac66b44e82409b9829c48",
+      "hash": "sha256:87e4c541b806f1ada5d426f2c5d0f4d4e1bd838c69c5199f2be06025bf2a6a33",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 123168,
+        "triangles": 124564,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e752dd21159368a8fd3e7e4e439698f8022390a9785a8a2f400bf7490a34c7d0",
+      "hash": "sha256:19655306639f79a1195059a25243ec99186bfaa5f6cdc20d352c75c2b8af2ff8",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 123168,
+        "triangles": 124564,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cbd06c03ca18195318555ac8731657afab4fb06cfe6742f60b58ed3d55c46408",
+      "hash": "sha256:bc7ab18db2fce0821e8da401a60cbd0fc6eacfa349a34526b7d51193ea600b0b",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 123168,
+        "triangles": 124564,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:bcbfd81afd758fa39ecfc48ed5e7426f25e46451d0aca499e5338847ee775313",
+      "hash": "sha256:c2c32fec16915b0a6594156cede16298b1842b448ec83bb73bbb3708c2056441",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 123168,
+        "triangles": 124564,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0bd1b8d5a3819e88a75553c9e446492fae2ec5d98ba5d9c4b8b94e8a736708d9",
+      "hash": "sha256:86da5fcbb692ccd7c1e844df66d140efc26f0dff216898ebdeaf0bc8b431121a",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0ba9a0615b7e65b39458b618016694ed00dd080e8e74408108ecc279fc24f081",
+      "hash": "sha256:ded17d51732aeb60ed23ac6da71943ab62a955da67f39f8f49d4c9853bb51f1e",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6dd3b74668fa73d9f0bd75550e3669088441cc7ad344d4cbe73b3e22c806890d",
+      "hash": "sha256:16d77d2407d9fdd257be2020e2cdd7a49897953cdc280f4263d428c7390343e4",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:89a3f562091f49825bf325baed13030ed7a3039a2213a927632a9d9b1fe31989",
+      "hash": "sha256:d392623a77ad23cb516d28b7d88d5001b06bc1b1f42d73eaf55f7ef5a71484a6",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a7eb881db10233c35ecd3ce3fb5d5c070ef8aa2adc8bdaa9684f99872a746489",
+      "hash": "sha256:9e2eeb03a639ff20c2b019b34732ad3436d95dd80d9ace8ef777db4ec115dcd6",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:754af5b6446f99dba48c6fdc5404ee2e1db5020f17e28fad2510a56faacf0bc8",
+      "hash": "sha256:d3457c593887b6e563b5d65cd7ec3579c96cf499289baede9666c24fff799fd7",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:361a2d8408d56efa880daacaa9e80b0f5d2243fae313542ff9970d035c43f113",
+      "hash": "sha256:8012526c0bcb4ed90a0bf32997fea7fcceb2b1dc61df360dff1cc0fcb6538855",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ec2c5ec34781c51c73c30fdf1a572a4e1545e37aa994d848fce958334dc660f4",
+      "hash": "sha256:dfde0c570757f989e434991a283786c86922502e04211d8f9b20a943d517cf2d",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ac6b4e39aaf2467aa69d9bf180e655486a80a986eee93aa14d0203b39d830ef3",
+      "hash": "sha256:fae8fb51290fa23f0c5ffcf62914645a12916dacfe16bc7240487863061d0066",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 89100,
+        "triangles": 89201,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/maderno-facade-and-clocks.png",
-      "hash": "sha256:01ee004ae8b453c9bb3ce2a7371c1571dbb432399e21f2ea94185fadbe1232f2",
+      "hash": "sha256:4e1d9d404c1b8e62da5883fe57878951430fe9dc7516209a5de997eb5f441eda",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ribbed-dome-drum-and-lantern.png",
-      "hash": "sha256:8665ee6d7c78d961698390e3e74379d4850439c75c5418d69b567fe31c9b28b4",
+      "hash": "sha256:577db3584ecf1ffb344f3632a5626499a2a1555b2c79e97509d3aa9372fd7859",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/western-apse-and-renaissance-roofline.png",
-      "hash": "sha256:7fe98a6d6469e8d3ff608a99c0c5cbb5b46c44fae91d2eedf70f9b64442d832a",
+      "hash": "sha256:0012927077401ca06c940e1530150bf4850a19c8bfcde9f559be2282cef7589f",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/connected-sacristy-and-southern-transept.png",
-      "hash": "sha256:9c80fd376948067d6de90372657f19c40241d56f7c625d3c67876f18e7a5c0d3",
+      "hash": "sha256:91b38110c08bb58c79cd512a010f5a0af56a8ef98eccd612a04559cb9412a156",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-peter-s-basilica-skyline.png",
-      "hash": "sha256:615a81ce19e893bb1d80886b54bfc914c06a58ae53f4e24ce1f6d5ef2b0d3d41",
+      "hash": "sha256:01f70cec537809dba5b5545b4516bcf6de843750953e4f70cff33843b2833910",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-peter-s-basilica-district.png",
-      "hash": "sha256:0ac578599259db2ccedfe9546121bea487511f57c604c06835568dd490a7b8cb",
+      "hash": "sha256:4f6e4f63014d4f5a2ea5a2c8a2febd25e1cef4c0f20f7a8d9591c93305d77330",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-peter-s-basilica-street.png",
-      "hash": "sha256:d7ad8ad1bc256644145cefc398eaf1e53c99d4d535b06e613db7ec9d8188880e",
+      "hash": "sha256:a5851eef4f047bd772fbf77db6c4b2db53115fa932a4ab2882b16f4403948308",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:9e6c767748d1db0928dd7215a8e1bd92031e65b508fe950ab0132903e3d35fb2",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:b8683a63b9b26ef92c2e6248ef3aefe060313ca0030329c03106583c38a177e4",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 110292,
+        "triangles": 110442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/st-peter-s-basilica-closeup.png",
-      "hash": "sha256:fdd0b93db1c2f35845c7a5b52fd32a94ffd20fc70954e2d294c64402e412e6c5",
+      "hash": "sha256:5fd7d40f67ebac914b51f9ab23953068872139158f0b4f9ced5d8343a8b80964",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:73c5fddf32c975bbe873d76ef0850714a0ce78028fb855f6f54313d04fda2f41",
+      "hash": "sha256:13a2339db93dfbd927e8b2a81457a38784de36a0037704f28b95ddbbd650066e",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:6da53c4af94341522e294b20486ab6a066ec0cd53880e6120d37e48cdea7fe49",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:13f3e8e5973e2c75dde8d24de82d3e0e573c6bff080fe38dd04096f8753abd78",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 95340,
+        "triangles": 95441,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0ba9a0615b7e65b39458b618016694ed00dd080e8e74408108ecc279fc24f081",
+      "hash": "sha256:ded17d51732aeb60ed23ac6da71943ab62a955da67f39f8f49d4c9853bb51f1e",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:b9173e5e21c8cf69ff91b7db94c77040d7ed1276a3e21ac0eff07454c650caae",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:2e93029ca0a5b88a767c5d81a009a59ef3cee3e2f36c30951b12502d312713a9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 98157,
+        "triangles": 98442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4e242234993921d81a8bef852d5c862ba0ad19fb938a0e926244da0609a44912",
+      "hash": "sha256:ae87df0f96bd644f6727c2a3b0cbf8936c1665a5a784067694401005351c300a",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:9e6c767748d1db0928dd7215a8e1bd92031e65b508fe950ab0132903e3d35fb2",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:b8683a63b9b26ef92c2e6248ef3aefe060313ca0030329c03106583c38a177e4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 110292,
+        "triangles": 110442,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f5425ed341089f97afc832097690ed6825fa1a43deac6dc0fe58c02743617dc8",
+      "hash": "sha256:0a0d897a5d9bb522b357d9cf6107936eaae17691d6764ede609e7cf7c4b3c3ee",
       "state": {
         "assetId": "molen.worldgen.structure.st_peter_s_basilica",
-        "runtimeHash": "sha256:90da88d73918517472edfde56a2a3bed86c317251628aff9833f73799e3c0efa",
-        "lodHash": "sha256:144421df4f2e3e194364a1cecf83fce828301e9e92fc55d316e34bab71f63258",
+        "runtimeHash": "sha256:84a44bae5212bd4a3990195387b57fd7ecb10f652f2510f3dba918c6b62e13eb",
+        "lodHash": "sha256:477d724259a736130ea6b5f4f67749d5386160a2f92533cc12891061b0b7d488",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 123280,
+        "triangles": 124772,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sr/sr2/st_peter_s_basilica/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -2.62,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/9q/9q9/caldecott_tunnel/',
@@ -543,9 +544,9 @@ function build(o, _f, d = 3) {
   for (const b of plan.buildings) vent(o, b, d);
   for (const b of plan.bridges) bridge(o, b, d);
 }
-export const caldecottSkyline = (o, f) => build(o, f, 0);
-export const caldecottDistrict = (o, f) => build(o, f, 1);
-export const caldecottStreet = (o, f) => build(o, f, 2);
+export const caldecottSkyline = outward((o, f) => build(o, f, 0));
+export const caldecottDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const caldecottStreet = outward((o, f) => build(o, f, 2));
 const eastY = datums.geometryEastFloorMeters;
 export const caldecottTunnelModel = {
   id: 'caldecott_tunnel',
@@ -555,7 +556,7 @@ export const caldecottTunnelModel = {
   title: 'Caldecott Tunnel',
   category: 'tunnel',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'All four current Caldecott bores at both native endpoints: eight genuinely open short-lined mouths, older ArtDeco portal/vent architecture and plain third-bore west vent, restrained fourth-bore permanent concrete wings, whole native west vent footprints and two intrinsic curved service access bridges. Complete native1kmseparation/east-west rise retained, no mountain/site mesh/deep interior.',

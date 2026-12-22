@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:96334d80a3c27f9d7d3e797e97d3b24b30e6767ab4587e8ddf3646c45836691d",
   "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:09fd97b94935d2d8c2b306a03358e0e6de66e56b76f680fae8156ed09c37052d",
+      "hash": "sha256:0e7b64f24b967d639bd125291520f3def066d0385125433122bd9334dbb9aaa5",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -114,7 +121,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -165,7 +172,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3da4f7626829de96c6b75009bfc7036753c7a9636a371308caa2aee86a317c98",
+      "hash": "sha256:578e42a14d32898f19043ef2d68c3977fb72e1fbfb85ac66b656b078f3c1df15",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -175,7 +182,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9bfb8a3c4db6b6f90279affb8df276c712e7add8f32da8f1b4206256d0127d5a",
+      "hash": "sha256:0688dcbdcba6b38ff73cac2a45b4d20a69f154dc4292a4b9097980dddf9977dc",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -236,7 +243,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -287,7 +294,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:13c68b787ef3e49bd4ca5a47a1f5a754d11a0fcb73c83f51a09a32568332d42f",
+      "hash": "sha256:ae6b26eec7f20086f30f3cd543f821e60cdd370217c473e27d5494792bf6f53f",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -297,7 +304,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -348,7 +355,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e819fd70a8e1eff9b11be1f52217fc99080bc8448eb74ecf883e5b48e4dc4f67",
+      "hash": "sha256:1dae16575230ccf4046e5275890e5dd815b9e75c6df7ed984905908353b6b6b5",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -358,7 +365,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 38115,
+        "triangles": 37870,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -409,7 +416,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7d54c751db22eddcc3fd0264ebd0c29d296e83319a349c9e32168daf174109a8",
+      "hash": "sha256:78f32f669af29372d48c1bcbed06ad7ad805cf7108bca202fb8cab530470335d",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -419,7 +426,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38115,
+        "triangles": 37870,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -470,7 +477,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:25533fe80b6ee1fe3af7ab485c9d41cc1fdae19d068a5d43de36fbdd1827b696",
+      "hash": "sha256:0b8d137d0c26df1bc46814bfc7e23640b608fcd7085e0a100aed01f2cb83f209",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -480,7 +487,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 38115,
+        "triangles": 37870,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -531,7 +538,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c44f7fc54b1e062dc7e6efcc4f267f59471919f1d06eb4241c2ab804358b1233",
+      "hash": "sha256:a8009ae4d868f42e40987d4105ae4fabd06d6bb383f080e0e4b15c625d08a64b",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -541,7 +548,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38115,
+        "triangles": 37870,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -592,7 +599,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b5ae65a642158c8c3a1cfb0ac3f52f53baf59b7c7a6edc3500ecbb97fe5ba6a2",
+      "hash": "sha256:9da486f6d037a5ee62618af7a613107483fc0f8da63f7a8fe9af5dc5cfca336a",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -602,7 +609,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37400,
+        "triangles": 37155,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -653,7 +660,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fb630a97fa8dc514282178d79ae2c95e744edc8546f8598804bdc33305b59552",
+      "hash": "sha256:a163955361825fdd61ef57f41409b706585c2464a907f97b40965c958151bf1b",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -663,7 +670,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37400,
+        "triangles": 37155,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -714,7 +721,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f2c573178d22e573853f7186c7a1750ad7a84d0f9da91508ea7f735e1e0d1fc0",
+      "hash": "sha256:b19a606e73c6dfa398d9c4a4d751bc45102cc1944812a6d65af47eb19c4ada7e",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -724,7 +731,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 37400,
+        "triangles": 37155,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -775,7 +782,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:155cbe06ffad45af501771c3a858003452b1675446ae12de1257aa544f53f9f4",
+      "hash": "sha256:d2b90b79e08801e797acfdfd8c00a6805e5a1e07ebf92d8a5058a5ad45f30092",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -785,7 +792,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37400,
+        "triangles": 37155,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -836,7 +843,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:df77ee5f01d622944cda7ab18c39b12c045570c281f441521a84a2b0071aac47",
+      "hash": "sha256:db44b2a1f64b2dae347704f44718c2f8c00a7002b3066cb30088c3e5cc800053",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -846,7 +853,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 31160,
+        "triangles": 30915,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -897,7 +904,7 @@
     },
     {
       "path": "medium-fi/tepui-wall-and-main-drop.png",
-      "hash": "sha256:7d0777a4cd201a591a0a2f12bcf0fde63edeb8a92811a236ab002bcce90c0409",
+      "hash": "sha256:524c6b8cb8c1fa9a0218727d25dbe10810dad8b6969c254cff80e97c1d2f39ef",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -907,7 +914,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -958,7 +965,7 @@
     },
     {
       "path": "medium-fi/upper-brink-from-the-ravine.png",
-      "hash": "sha256:b25930eab2b7138bb9e7d346607e11fe143b74c5d2c4d986eca933d19118e297",
+      "hash": "sha256:f1a9912005bc69d9c19a0b9fd4fc9770227531596d91b27dd201efbae6206c4c",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -968,7 +975,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1019,7 +1026,7 @@
     },
     {
       "path": "medium-fi/falling-water-and-sandstone.png",
-      "hash": "sha256:bdd4c45925578873d5c9c192a4ce466b87a639a16d6dd5150ee2bbce45ef043e",
+      "hash": "sha256:df463cf994fd7d4d688e4ad3a9a1702b80a5b98b3d62f2d4e66f6091e8d927cc",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1029,7 +1036,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1080,7 +1087,7 @@
     },
     {
       "path": "medium-fi/lower-cascade-and-outlet.png",
-      "hash": "sha256:0ea9f48f8b2097e0ccb6e24e7888bb57ecbbee4f35cf3e9ccea7ca678d55d4c2",
+      "hash": "sha256:1daa387da7de08c9daa9e13d3757eae59122f1a83ff59e544a63ce46972186c4",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1090,7 +1097,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 43931,
+        "triangles": 43686,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1141,7 +1148,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:37f610b134c60e90452e7ff76191fee05c13e8e2bf1edfa6a53f426ce762dd51",
+      "hash": "sha256:350cdf7babe0e5a5b34d2e8d4f41ad7b3b12c3cd57e7a22e973a4b58cede1e0d",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1151,7 +1158,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 37400,
+        "triangles": 37155,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1202,7 +1209,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7d54c751db22eddcc3fd0264ebd0c29d296e83319a349c9e32168daf174109a8",
+      "hash": "sha256:78f32f669af29372d48c1bcbed06ad7ad805cf7108bca202fb8cab530470335d",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1212,7 +1219,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 38115,
+        "triangles": 37870,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1263,7 +1270,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:eb07d37be010ba5e7628406cc114f95537a04b6530014653a6ad5c13c061de02",
+      "hash": "sha256:87cef3049b753af400ac8af433f89d55bf97b63ea1a89b47bf868ae34c5743eb",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1273,7 +1280,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41713,
+        "triangles": 41468,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",
@@ -1324,7 +1331,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5df77c9ab9de16e8cc94010f95a2e33dafb16d9b1ff7fa9697689f80b8a4cb68",
+      "hash": "sha256:69a177544efdeec84da8a1f975b414d42ee49c63758e666093d650f254739393",
       "state": {
         "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
         "runtimeHash": "sha256:4fe0e0206fcf35398b958240353bcfd968b2aec833ddfc25a6a4fa792c8b7307",
@@ -1334,7 +1341,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47231,
+        "triangles": 46986,
         "groundY": -180,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d95/angel_falls_kerepakupai_vena/terrain-review.terrain.json",

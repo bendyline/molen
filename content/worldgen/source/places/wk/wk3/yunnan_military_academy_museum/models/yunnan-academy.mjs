@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
   footing: { slot: 'foundation', graph: 'stone_granite', roughness: 0.93 },
@@ -102,6 +103,6 @@ function wing(out, side, detail) {
 function build(out, detail) {
   for (let i = 0; i < 4; i++) wing(out, i, detail);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = layered((out) => build(out, 'master'));
+export const buildDistrict = layered((out) => build(out, 'district'));
+export const buildSkyline = layered((out) => build(out, 'skyline'));

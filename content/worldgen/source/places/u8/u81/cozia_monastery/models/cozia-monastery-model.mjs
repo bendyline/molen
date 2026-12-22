@@ -11,12 +11,20 @@ import {
   triangle,
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
 const frame = read('map-frame.json');
 const [churchTrace, rangeTrace, towerTrace] = frame.features.map((feature) => feature.points);
+// The plan's third roof belongs to the river range but stands 3.9 m towards the river from its walls;
+// it and the small dome on its ridge are set over the mapped walls, so the court wall meets an eave.
+const riverRangeShift = -3.9;
+const rangeRoofs = plan.rangeRoofs.map((roof, i) =>
+  i === 2 ? { ...roof, x: roof.x + riverRangeShift, depth: 12.4 } : roof,
+);
 const surfaces = {
   masonry: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.95, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
@@ -320,7 +328,14 @@ function rangeWalls(out, lod) {
       }
     }
   }
-  for (const span of lod === 0 ? plan.rangeRoofs.slice(0, 4) : plan.rangeRoofs)
+  // A flat roof just under the eaves closes the corners the hipped roofs leave between them.
+  const deck = earcut(outline.flat());
+  for (let i = 0; i < deck.length; i += 3) {
+    const [a, b, c] = [deck[i], deck[i + 1], deck[i + 2]].map((k) => [outline[k][0], 7.1, outline[k][1]]);
+    const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0;
+    triangle(out, 'roof', up ? [a, b, c] : [a, c, b], tones.roofLight);
+  }
+  for (const span of lod === 0 ? rangeRoofs.slice(0, 4) : rangeRoofs)
     hipRoof(out, span, lod);
 }
 
@@ -436,13 +451,13 @@ function build(out, lod) {
   );
   turret(out, ...towerCenter, -0.76, 12.65, 3.03, lod, true);
   turret(out, 45.4, 26.63, 4.98, 10.76, 2.28, lod, false);
-  if (lod > 0) turret(out, 35.7, 1.2, 7.36, 12.15, 1.88, lod, true);
+  if (lod > 0) turret(out, 35.7 + riverRangeShift, 1.2, 7.36, 12.15, 1.88, lod, true);
 }
 
-export const coziaSkyline = (out) => build(out, 0);
-export const coziaDistrict = (out) => build(out, 1);
-export const coziaStreet = (out) => build(out, 2);
-export const coziaCloseup = (out) => build(out, 3);
+export const coziaSkyline = outward((out) => build(out, 0), { grade: -13, maxTriangles: 1000 });
+export const coziaDistrict = outward((out) => build(out, 1), { grade: -13, maxTriangles: 4000 });
+export const coziaStreet = outward((out) => build(out, 2), { grade: -13 });
+export const coziaCloseup = outward((out) => build(out, 3), { grade: -13 });
 
 const recipe = 'cozia-monastery-model.mjs';
 const camera = [94, 41, 58];

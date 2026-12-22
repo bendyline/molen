@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.malbork_castle",
-  "sourceHash": "sha256:18af4066b3ef5de40890dfc92f1af0843e661f48a564d37bb4be46c4d836a62a",
-  "runtimeHash": "sha256:6e450d7e7f98da4920d4d4331736395ab4e276d74046624aa3a866fd99ae38c5",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.malbork_castle",
+    "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4"
+  },
+  "sourceHash": "sha256:675b81ca00a901d8d99569fb7771a01c534dc2c6a4ca11c36ba3fd3594a45ad4",
+  "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:96fd9da582d21fa0a4d4a1cef05d58d5152e486e63c454e1f12ab4806bbb0464",
-      "bytes": 82000,
-      "gzipBytes": 16937,
-      "triangles": 998,
-      "cpuBytes": 80580,
-      "gpuBytes": 80580,
+      "hash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
+      "bytes": 82012,
+      "gzipBytes": 17670,
+      "triangles": 1000,
+      "cpuBytes": 80592,
+      "gpuBytes": 80592,
       "errorMeters": 8,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f31a83ebc944cd0321e83f644fc058abc9f565c6877a7057e083376a7f3d43c4",
-      "bytes": 239920,
-      "gzipBytes": 78230,
-      "triangles": 3197,
-      "cpuBytes": 231440,
-      "gpuBytes": 231440,
+      "hash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
+      "bytes": 305080,
+      "gzipBytes": 99833,
+      "triangles": 4000,
+      "cpuBytes": 296596,
+      "gpuBytes": 296596,
       "errorMeters": 3,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2741f15425da828c3b12eda3c3a393a3600f699efbd42b20b77579f097126780",
-      "bytes": 1245512,
-      "gzipBytes": 331171,
-      "triangles": 15915,
-      "cpuBytes": 1236980,
-      "gpuBytes": 1236980,
+      "hash": "sha256:9a27a3edf5ccd48c9b2378cad788ac16931c4004d5ff9792234c55af81cac9ee",
+      "bytes": 1253872,
+      "gzipBytes": 333937,
+      "triangles": 16000,
+      "cpuBytes": 1245340,
+      "gpuBytes": 1245340,
       "errorMeters": 1,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c68b754e8b229d44984336bd0d84a7dff806310d806d23530329689a20bfa475",
-      "bytes": 4587792,
-      "gzipBytes": 1456210,
-      "triangles": 57078,
-      "cpuBytes": 4579204,
-      "gpuBytes": 4579204,
+      "hash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
+      "bytes": 5160472,
+      "gzipBytes": 1591077,
+      "triangles": 61487,
+      "cpuBytes": 5151884,
+      "gpuBytes": 5151884,
       "errorMeters": 0.3,
       "drawCalls": 7
     }
@@ -77,7 +91,7 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:d05decf1beb17e67cb782130830e4abce34243d34bcdfaa80439f67d5962f15e"
+      "hash": "sha256:5f9656e9386b1b71d5f71d53920d764c13635820726d0eec2a46f10ecd76e6a2"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e8cbae0c238b7c7161863f9948dca923dd98e63ea1e070ce13e6c9500547c608",
+      "hash": "sha256:efcc1df633f75415dd6629fe7e24a788c7da2055a96da5dc89fccb92fda2170a",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -126,19 +143,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:110c718a89d055a33d1b2e48e299782e7841c835314a5b16f5f1b289f13276e1",
+      "hash": "sha256:6dc1117acb6cdb234c4c3fb59d4a842e6cd81dbfc63cc73cccaaf3bca24df038",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -167,19 +196,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b9031ca6818e4717459997af5a408f609cec499c391c1de97497747fc59beb40",
+      "hash": "sha256:31c177b58534e2d5b87024d47a8d0e9afeeb7714c0d460d5b07683c5de416ae3",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -208,19 +249,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6d73d668a97f9c2703d2194a6b78325e8fc025b311d08e8bb1bee6d29a5862cb",
+      "hash": "sha256:cae8fc41ebcac32558e0abd79e3d60162490586f2a51e364e92f170f45aa1768",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -249,19 +302,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8de2bd01a66c7824dc20373ac9285aa274499c816f25bbd52c76162232334548",
+      "hash": "sha256:b9f803454b6072bf9538ee4e691ec429fe4e08350bf15881a152fbbc346dd1c4",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -290,19 +355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:68fc1c2726ab858e6ce960f102ee2803408fe627ce82b2ec19ff0ceed58def5f",
+      "hash": "sha256:235eb4c090819cce0cc08521866fd6c7a70ff7deb022e508cea21f09f273ebb2",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -331,19 +408,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6038cfb11f529228ab1e3230bca42a97be171da8c48c417a7251205a06f9fc8d",
+      "hash": "sha256:b29fe5958d6ce0bdcfa29f9c7fc3db5257f62cccb6864b937a376aa8cbf46b03",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -372,19 +461,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a7f1a8840154180745c5c8b5b719e497e6c4af44b5910608783a13a6c5885bf3",
+      "hash": "sha256:b4ea017c00a61367a8fc4a8b86ed053d7f67629a56dba395db90d0453e1ee34a",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -413,19 +514,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:26f2205c276236603702b7ab6b01a5ef02ce2f9804ea7f7df8767af78a7ebece",
+      "hash": "sha256:ded8ca2319fa5b3d2efcc51c0b972f801ba5694148e8042e0096e5a8c00352ef",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -454,19 +567,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:560e4838873da67665ae66e6f352d6dd3a6e028bcfa978ca98c2d6e62c132b6d",
+      "hash": "sha256:32aceb35624cb3bd625a2fd0d8f6a382d211b43fdea8f123358542d425e40658",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -495,19 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d20010474b34e55f9c154e1212e4df5bc2ba870f10cd18348e428714e7e5f1e9",
+      "hash": "sha256:4d5073469cda4565ff5b51da0696978ae3089137ea1b5699372630e7c48a260c",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -536,19 +673,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8b951a17926338664b711f5012866ebc4883ff35e9926aa5be8fe8fff4ba9e79",
+      "hash": "sha256:4b3023ce1debf98206b747cf50d6d60ea0249a2dd14610f2d86e351f696c1686",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -577,19 +726,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:53ef98f3b4a73e72014bbdca164d772d9e3622487081fc0a3bc3bc92da056cac",
+      "hash": "sha256:7f31831c2738dc3d76eabae97352299aebec776011b2dfdd086eff00a2d4f3e0",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 132072,
+        "triangles": 132074,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -618,19 +779,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/high-castle-cloister.png",
-      "hash": "sha256:78bb5f2c7337983673bb95374e6b9cd188217228a81fcd21319fa33bdf21ad0d",
+      "hash": "sha256:6978ab43e19290dc75235d860b06799076ce24b45db33d3f8393a3ed17fab3a5",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -659,19 +832,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/high-castle-and-dansker.png",
-      "hash": "sha256:f0f1e03fbbc946798eaf25675792523da57911d3a03d76bd2df22b43e2e153bb",
+      "hash": "sha256:d6fb3edf204e695e52058efe25ca6ab66e81ea6e48c19bfa99edbd0fd7f2317e",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -700,19 +885,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/middle-castle-courtyard.png",
-      "hash": "sha256:3f923dd87d4950e82766ce0b2c64d696ac3cbf53dfa2d41b21041e47310dff70",
+      "hash": "sha256:a48a4c15f2c63754e29908339c5feb2e04ffb357139ae011c5cb0d7060f6099a",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -741,19 +938,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/grand-masters-palace.png",
-      "hash": "sha256:94e8b61fa168c36960bfc4f3d1895207d3318db6d70f8231050192a2e77906d8",
+      "hash": "sha256:9c06f1f9f4700c1e4de7807f5f1ef967049cf18b1ccc8dfbefd1bdf925694744",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -782,19 +991,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-and-keep.png",
-      "hash": "sha256:69bbb03bb89f5019005c7fa07570f7967612d0cd61cbad3346c4280e2c4c1c4b",
+      "hash": "sha256:5a3f3da6e63952fc9a859a71bb5621f8d49c6309d576b7e7b896b55f7734cece",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -823,19 +1044,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-gate-and-bridge.png",
-      "hash": "sha256:439ce6a322ce44f022ca444034044899b60354abd8b4df47d8f13fb6f32c33bb",
+      "hash": "sha256:ec9e21e3d887c23ac821e9c815a34b996b01d556742944f0254abd56adff0abc",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -864,19 +1097,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-castle-karwan.png",
-      "hash": "sha256:fbebc065ddd4bb1dde31c49c43d6994e237a848c7760501a5583f4b087a5cc67",
+      "hash": "sha256:74b87001f455e7197164c2c172cbf0f031bc824a27c4a329db9d7eadbfec8678",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -905,19 +1150,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-castle-ranges.png",
-      "hash": "sha256:87acaf794f2db33333b217062515a6f1e92b09cd66002648c2375d8dfdf0ac04",
+      "hash": "sha256:9effb6d65a13dc025f241bada7a02165ffd948d9438d4443892c44a92d8c002e",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -946,19 +1203,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/all-three-castles-plan.png",
-      "hash": "sha256:6f28abd2d80761b1719e19df74b8086a307b8588ea913630bd566e30bdec805f",
+      "hash": "sha256:6fb447fe393b8dc1b2ad23a1f4dc3fee4c0599bc9807d962aab548c9dc171c9e",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -987,19 +1256,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/signed-occupied-plan.png",
-      "hash": "sha256:34f138499429f55de088e17ef0a27fee70332439dc85aebf73002fc1bc4db31d",
+      "hash": "sha256:6a74e49a7a12d9061dff075105aa5914b5a2a3345b5da97b6f54b1a2f9415a57",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1028,19 +1309,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malbork-skyline.png",
-      "hash": "sha256:5f47334f05fa604c6b5a8916c41e2d957547acc70864fbb0adfaf13ec06b9c99",
+      "hash": "sha256:0fd41c53c5ed9904eafab1d650d972b1b71288b52f9dc74f07f8c09cdc82ee57",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1069,19 +1362,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malbork-district.png",
-      "hash": "sha256:396b69ea9c2aabb3cef974830828c1440be5142275037d92e87ea7b955a5d4f7",
+      "hash": "sha256:fe118893b835da1521beb3e0c389b18ce532fd7e4d96a1488491d8bfe24e4d15",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1110,19 +1415,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malbork-street.png",
-      "hash": "sha256:3798968b944a4f3ebcded357340bf04f4a281df511e5267a7fee711397d3f921",
+      "hash": "sha256:65c8283166e5c29230b69ee8a765e9ae9e89ed9a7c0408d5ee78be7591b0aea5",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:9a27a3edf5ccd48c9b2378cad788ac16931c4004d5ff9792234c55af81cac9ee",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 153229,
+        "triangles": 153314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1151,19 +1468,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malbork-closeup.png",
-      "hash": "sha256:8f8f45db85922a54e183e1f766c1590e51f2783df2f076b360ba9d5feca9c89f",
+      "hash": "sha256:768eb0edc7b011bb04919ce582d227aa6a3ff43f24c702e3aa8854d97e41ac2c",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1192,19 +1521,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3641446243ba67068bb2d918d175edaad9e64d128581126ff0ef4b389ac8b82f",
+      "hash": "sha256:5de5a5d989b130e1bc728b6fbc84cc091820821ab84c01a190951f75ba52da85",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:fca9329ee3c44097fe7ff9db3bb007c60cdef19407b35cc5d7a4d0aa70cdb394",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 138312,
+        "triangles": 138314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1233,19 +1574,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:68fc1c2726ab858e6ce960f102ee2803408fe627ce82b2ec19ff0ceed58def5f",
+      "hash": "sha256:235eb4c090819cce0cc08521866fd6c7a70ff7deb022e508cea21f09f273ebb2",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:ad625abee74ef2627e5664d712554bfd46762732c03282a6de260fb9e52cbb6f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140511,
+        "triangles": 141314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1274,19 +1627,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9eaa8acebbf6ba691f174cfd68059abdab7ada9de5294083a1b767539b575902",
+      "hash": "sha256:b920e55bee789b8f1c097c1453ab8e2909a5e9b4bf9181400555573425a8f27f",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:9a27a3edf5ccd48c9b2378cad788ac16931c4004d5ff9792234c55af81cac9ee",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 153229,
+        "triangles": 153314,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1315,19 +1680,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7417da4251cf8dd9137e64fbbff500d3ea94f6fd83de866071e0c4441302c6ab",
+      "hash": "sha256:dafefccd6d55f24322a8e70d42a8ab4072a37703da8967a1af07d0ca781a9e04",
       "state": {
+        "assetId": "molen.worldgen.structure.malbork_castle",
+        "runtimeHash": "sha256:79953f299d961070219662352c28bdf7f7a121a85e7ffca1980e6ec5b679cab4",
+        "lodHash": "sha256:6ac6bf4ff51bd3e81d9c0f55daa41c2608fbd6abb58471e98c659f347fef97fe",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 194392,
+        "triangles": 198801,
         "groundY": -16,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u3t/malbork_castle/terrain-review.terrain.json",
@@ -1356,7 +1733,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          154.3193,
+          22.531,
+          50.2417
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

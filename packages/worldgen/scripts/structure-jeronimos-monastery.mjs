@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, cleanRing, rgb } from './landmark-model-helpers.mjs';
+import { outward as outwardFaces } from './outward-faces.mjs';
 
 const directory = new URL(
   '../../../content/worldgen/source/places/ey/eyc/jeronimos_monastery/',
@@ -1774,149 +1775,158 @@ function simplifiedCloster(o, d) {
     }
   }
 }
-export function jeronimosMonasterySkyline(o) {
-  cap(o, 'foundation', base, 1.2, stone);
-  const skirt = base;
-  for (let i = 0; i < skirt.length; i++) {
-    const a = skirt[i],
-      b = skirt[(i + 1) % skirt.length];
-    quad(
-      o,
-      'foundation',
-      [
-        [a[0], -8.25, a[1]],
-        [b[0], -8.25, b[1]],
-        [b[0], 1.2, b[1]],
-        [a[0], 1.2, a[1]],
-      ],
-      stone,
-      outward(skirt, i),
-    );
-  }
-  body(o, cropped(native(main), -240, -125, -145.75, 0), 1.2, 18.2, 0);
-  body(o, cropped(native(main), -145.75, -125, -124.4, 0), 1.2, 21.6, 0);
-  body(o, cropped(native(main), -124.4, -125, -42.5, 0), 1.2, 18.2, 0);
-  for (const [x, z, w, depth, eave, rise, along] of [
-    [-183, -15, 14, 76, 18.2, 5.3, true],
-    [-84, -15, 14, 76, 18.2, 5.3, true],
-
-    [-130, -109, 13, 145, 18.2, 4.9, true],
-    [-205, -66, 14, 78, 18.2, 4.9, false],
-  ])
-    simpleGable(o, x, z, w, depth, eave, rise, along);
-  for (const [x0, z0, x1, z1, eave, rise] of [
-    [-145.75, -38.6, -124.4, -4.7, 21.6, 4.4],
-    [-145.75, -119.5, -124.4, -99.1, 21.6, 4.4],
-  ])
-    hip(
-      o,
-      [
+export const jeronimosMonasterySkyline = outwardFaces(
+  function jeronimosMonasterySkyline(o) {
+    cap(o, 'foundation', base, 1.2, stone);
+    const skirt = base;
+    for (let i = 0; i < skirt.length; i++) {
+      const a = skirt[i],
+        b = skirt[(i + 1) % skirt.length];
+      quad(
+        o,
+        'foundation',
         [
-          [x0, z0],
-          [x1, z0],
-          [x1, z1],
-          [x0, z1],
-          [x0, z0],
+          [a[0], -8.25, a[1]],
+          [b[0], -8.25, b[1]],
+          [b[0], 1.2, b[1]],
+          [a[0], 1.2, a[1]],
         ],
-      ],
-      x0,
-      z0,
-      x1,
-      z1,
-      eave,
-      rise,
-    );
-  for (const [x0, x1] of [
-    [-200.3, -185.9],
-    [-157.8, -145.75],
-    [-124.4, -111],
-    [-83.5, -68.8],
-    [-58.1, -51.5],
-  ])
-    simpleGable(o, (x0 + x1) / 2, -27, x1 - x0, 16, 18.2, 4, false);
-  for (const [x, z] of dormitoryTurrets)
+        stone,
+        outward(skirt, i),
+      );
+    }
+    body(o, cropped(native(main), -240, -125, -145.75, 0), 1.2, 18.2, 0);
+    body(o, cropped(native(main), -145.75, -125, -124.4, 0), 1.2, 21.6, 0);
+    body(o, cropped(native(main), -124.4, -125, -42.5, 0), 1.2, 18.2, 0);
+    for (const [x, z, w, depth, eave, rise, along] of [
+      [-183, -15, 14, 76, 18.2, 5.3, true],
+      [-84, -15, 14, 76, 18.2, 5.3, true],
+
+      [-130, -109, 13, 145, 18.2, 4.9, true],
+      [-205, -66, 14, 78, 18.2, 4.9, false],
+    ])
+      simpleGable(o, x, z, w, depth, eave, rise, along);
+    for (const [x0, z0, x1, z1, eave, rise] of [
+      [-145.75, -38.6, -124.4, -4.7, 21.6, 4.4],
+      [-145.75, -119.5, -124.4, -99.1, 21.6, 4.4],
+    ])
+      hip(
+        o,
+        [
+          [
+            [x0, z0],
+            [x1, z0],
+            [x1, z1],
+            [x0, z1],
+            [x0, z0],
+          ],
+        ],
+        x0,
+        z0,
+        x1,
+        z1,
+        eave,
+        rise,
+      );
+    for (const [x0, x1] of [
+      [-200.3, -185.9],
+      [-157.8, -145.75],
+      [-124.4, -111],
+      [-83.5, -68.8],
+      [-58.1, -51.5],
+    ])
+      simpleGable(o, (x0 + x1) / 2, -27, x1 - x0, 16, 18.2, 4, false);
+    for (const [x, z] of dormitoryTurrets)
+      lathe(
+        o,
+        'stone',
+        x,
+        z,
+        [
+          [1.2, 2.8],
+          [26.8, 3.465],
+          [36.6, 0.025],
+        ],
+        4,
+        stone,
+      );
+    simplifiedCloster(o, 0);
+    for (const suffix of ['52776569451127', '52776569451126', '52776569451128']) {
+      const p = part(suffix),
+        r = simplify(ring(p.outline), 1.3);
+      prism(o, 'stone', r, 1.2, suffix.endsWith('128') ? 16.1 : 11.4, stone);
+    }
+    for (const [x, z, w, h, depth] of [
+      [0, -13.4, 39.87, 22.9, 26.82],
+      [-25.3, -13, 10.5, 22.9, 29.3],
+      [32.3, -13.3, 24.8, 23.9, 35.4],
+      [32, 9.3, 14.3, 15.6, 10.3],
+      [54.5, -13.5, 20, 19.3, 17],
+    ])
+      B(o, 'stone', x, 1.2, z, w, h, depth, stone);
+    simpleGable(o, 0, -13.4, 26.8, 39.8, 24.1, 2, true);
+    for (const [x0, z0, x1, z1, eave, rise] of [
+      [19.93, -31, 44.9, 4.41, 25.1, 4.3],
+      [24.8, 4.14, 39.2, 14.48, 16.8, 3.4],
+    ])
+      hip(
+        o,
+        [
+          [
+            [x0, z0],
+            [x1, z0],
+            [x1, z1],
+            [x0, z1],
+            [x0, z0],
+          ],
+        ],
+        x0,
+        z0,
+        x1,
+        z1,
+        eave,
+        rise,
+      );
+    simpleGable(o, 54.5, -13.5, 17, 20, 20.5, 3.6, true);
+    B(o, 'stone', -25.3, 24.1, -4, 10.2, 12, 10.2, stone);
     lathe(
       o,
       'stone',
-      x,
-      z,
+      -25.3,
+      -4,
       [
-        [1.2, 2.8],
-        [26.8, 3.465],
-        [36.6, 0.025],
+        [36.1, 5.35],
+        [39.4, 4.6],
+        [42.6, 2.1],
+        [43.8, 0.25],
+        [46, 0.06],
       ],
-      4,
+      8,
       stone,
     );
-  simplifiedCloster(o, 0);
-  for (const suffix of ['52776569451127', '52776569451126', '52776569451128']) {
-    const p = part(suffix),
-      r = simplify(ring(p.outline), 1.3);
-    prism(o, 'stone', r, 1.2, suffix.endsWith('128') ? 16.1 : 11.4, stone);
-  }
-  for (const [x, z, w, h, depth] of [
-    [0, -13.4, 39.87, 22.9, 26.82],
-    [-25.3, -13, 10.5, 22.9, 29.3],
-    [32.3, -13.3, 24.8, 23.9, 35.4],
-    [32, 9.3, 14.3, 15.6, 10.3],
-    [54.5, -13.5, 20, 19.3, 17],
-  ])
-    B(o, 'stone', x, 1.2, z, w, h, depth, stone);
-  simpleGable(o, 0, -13.4, 26.8, 39.8, 24.1, 2, true);
-  for (const [x0, z0, x1, z1, eave, rise] of [
-    [19.93, -31, 44.9, 4.41, 25.1, 4.3],
-    [24.8, 4.14, 39.2, 14.48, 16.8, 3.4],
-  ])
-    hip(
-      o,
-      [
-        [
-          [x0, z0],
-          [x1, z0],
-          [x1, z1],
-          [x0, z1],
-          [x0, z0],
-        ],
-      ],
-      x0,
-      z0,
-      x1,
-      z1,
-      eave,
-      rise,
-    );
-  simpleGable(o, 54.5, -13.5, 17, 20, 20.5, 3.6, true);
-  B(o, 'stone', -25.3, 24.1, -4, 10.2, 12, 10.2, stone);
-  lathe(
-    o,
-    'stone',
-    -25.3,
-    -4,
-    [
-      [36.1, 5.35],
-      [39.4, 4.6],
-      [42.6, 2.1],
-      [43.8, 0.25],
-      [46, 0.06],
-    ],
-    8,
-    stone,
-  );
-}
-export function jeronimosMonasteryDistrict(o) {
-  foundation(o, 0);
-  westWing(o, 1);
-  simplifiedCloster(o, 1);
-  northernRooms(o, 0);
-  nave(o, 0);
-}
-export function jeronimosMonasteryStreet(o) {
-  foundation(o, 1);
-  westWing(o, 1, 2);
-  cloister(o, 1, 2);
-  northernRooms(o, 0);
-  nave(o, 2);
-}
+  },
+  { grade: -6, maxTriangles: 1000 },
+);
+export const jeronimosMonasteryDistrict = outwardFaces(
+  function jeronimosMonasteryDistrict(o) {
+    foundation(o, 0);
+    westWing(o, 1);
+    simplifiedCloster(o, 1);
+    northernRooms(o, 0);
+    nave(o, 0);
+  },
+  { grade: -6, maxTriangles: 4000 },
+);
+export const jeronimosMonasteryStreet = outwardFaces(
+  function jeronimosMonasteryStreet(o) {
+    foundation(o, 1);
+    westWing(o, 1, 2);
+    cloister(o, 1, 2);
+    northernRooms(o, 0);
+    nave(o, 2);
+  },
+  { grade: -6, maxTriangles: 16000 },
+);
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
   foundation: { slot: 'foundation', graph: 'stone_limestone_raw', roughness: 0.97, metallic: 0 },
@@ -1958,7 +1968,7 @@ export const jeronimosMonasteryModel = {
     basis:
       'Exact native connected ensemble outline. Physical model-owned foundation and both court floors cover the clipped area. Original provider field stays unchanged; no footprint is replaced or terrain flattening applied.',
   },
-  build: jeronimosMonastery,
+  build: outwardFaces(jeronimosMonastery, { grade: -6 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

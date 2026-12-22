@@ -1,6 +1,7 @@
 /** Concrete shaft, lozenge lattice and flared lotus observation deck. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   shaft: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.89 },
@@ -148,6 +149,6 @@ function tower(out, sides, cells, rows) {
     }
   }
 }
-export const buildSkyline = (out) => tower(out, 18, 0, 0);
-export const buildDistrict = (out) => tower(out, 24, 20, 37);
-export const buildMaster = (out) => tower(out, 32, 30, 60);
+export const buildSkyline = outward((out) => tower(out, 18, 0, 0));
+export const buildDistrict = outward((out) => tower(out, 24, 20, 37), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => tower(out, 32, 30, 60), { maxTriangles: 16000, dropUnseen: true });

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/eb/ebz/elmina_castle/';
 const read = (n) => JSON.parse(readFileSync(new URL(root + n, import.meta.url)));
@@ -600,7 +601,7 @@ export const elminaStudy = {
   wikidataId: 'Q55264655',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildElminaRuntime(o),
+  build: outward((o) => buildElminaRuntime(o), { grade: -6 }),
   brief:
     'Original approximate exterior with battered white bastioned curtain walls,terraced batteries,open main and smaller courts,stepped governor blocks with a real upper loggia,brick-pilastered former church,and arched gateway approached over timber bridge.',
   appearance: {

@@ -14,4 +14,4 @@ Individual arcade bays and the west portal approximate the documented arrangemen
 
 The preserved terrain shows local grades at regional source resolution. Small threshold elevations are estimated.
 
-Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_monastery_arcade_gallery/models/generate-tytuvenai-monastery-arcade-gallery.mjs`. Add `--check` to verify exact regeneration. 5413 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_monastery_arcade_gallery/models/generate-tytuvenai-monastery-arcade-gallery.mjs`. Add `--check` to verify exact regeneration. 6059 triangles; 5 materials; no embedded photographs.

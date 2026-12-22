@@ -17,7 +17,7 @@ Specific Ernst-Happel-Stadion: exact mapped oval roof envelope/opening, closed s
 
 ## Model and axes
 
-29,762 triangles; 89,286 vertices; 5 material groups; 3,574,864 bytes. Native bounds: -126.045, -0.928, -131.670 to 126.414, 26.628, 134.393. Source hash: `sha256:345ed06562de395d7f515d835fe45ead5f8f7609fc4cccdb755380d362064d54`.
+29,793 triangles; 89,379 vertices; 5 material groups; 3,578,584 bytes. Native bounds: -126.045, -0.928, -131.670 to 126.414, 26.628, 134.393. Source hash: `sha256:418d83b1ca4c0c791d580116c051f4b9479b7d874046fc858b52ac507252832e`.
 
 {"x":"east","y":"up","z":"south"}
 

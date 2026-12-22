@@ -14,6 +14,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.97 },
@@ -412,8 +413,8 @@ function build(out, detail) {
   minaret(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['water'], grade: -32, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['water'], grade: -32, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['water'], grade: -32, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['water'], grade: -32 });
 export const buildMaster = buildCloseup;

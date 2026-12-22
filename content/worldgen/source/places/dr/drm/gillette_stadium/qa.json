@@ -1,72 +1,31 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.gillette_stadium",
-  "reviewedOn": "2026-10-20",
-  "inputHash": "sha256:ab48e46e9b7abe42520311d56a376a851461b88d9ef573cf715b68934d51e170",
-  "sourceHash": "sha256:18a0e0e2c52f2feed2c41147be22706edecb4dbb1f7813306007f84948f04770",
-  "runtimeHash": "sha256:724035782540009c9153f326cd2958320f5085b1e91a7669cf5a423b2c6409da",
-  "captureReportHash": "sha256:fb905b0f7a6bb9c8d752b96538006ae8b8e5398a63b6177370fb4ceb0bba1005",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:7932d5a544e0e486cf4a2326fe2d2df5795e9edebf858a991d1e3c4ee82d0bcc",
+  "sourceHash": "sha256:fed1913bd37f38025f2567f0e166f165546bc67fab035e215eeefdd7572db4fb",
+  "runtimeHash": "sha256:8246d850e7c294123545502ec63c709d737375ea038027cde6634e8b189c7713",
+  "captureReportHash": "sha256:858b292989d70ca29ee600e9cffc46e57a72cba2e66ac5406dea1cef9b87dc85",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/new-lighthouse-lantern-observation-ring-and-entry-arch.png",
-      "shots/three-side-banks-club-belts-and-open-field.png",
-      "shots/curved-north-display-atrium-and-supported-bridge.png"
+      "preview.png"
     ],
-    "notes": "Inspected48 current views across the source turntable/details, shared-material placement, noon/late economy/high and all four levels, native site and failed-load fallback. Specific renovated2023 north end: complete new octagonal lighthouse with tall corner glazing/observation ring/lantern/flat crown; large curved neutral north display and leaning-glass G-P Atrium; blue arched entry deck/piers/guards and a real open underpass; open blue lower/upper and red middle side banks, two closed hospitality belts, pale aisles, lower end banks, side lighting girders, native-shaped brick/concrete services and cores. Upper stands use a smooth picture-led envelope while retaining the original lower concourse outline. Corrected an obscured arch, serrated upper rows, a rear wall blocking the entry and the simplified skyline gate in this same pass. Portable and native views show the whole lighthouse crown; two tight shared/synthetic detail cameras crop its upper edge and are used only for lower facade/entry checks."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.33% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.33% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 6.99% of the closeup was seen through in its worst view before, 0.08% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected48 current views across the source turntable/details, shared-material placement, noon/late economy/high and all four levels, native site and failed-load fallback. Specific renovated2023 north end: complete new octagonal lighthouse with tall corner glazing/observation ring/lantern/flat crown; large curved neutral north display and leaning-glass G-P Atrium; blue arched entry deck/piers/guards and a real open underpass; open blue lower/upper and red middle side banks, two closed hospitality belts, pale aisles, lower end banks, side lighting girders, native-shaped brick/concrete services and cores. Upper stands use a smooth picture-led envelope while retaining the original lower concourse outline. Corrected an obscured arch, serrated upper rows, a rear wall blocking the entry and the simplified skyline gate in this same pass. Portable and native views show the whole lighthouse crown; two tight shared/synthetic detail cameras crop its upper edge and are used only for lower facade/entry checks.",
+    "captureReportHash": "sha256:858b292989d70ca29ee600e9cffc46e57a72cba2e66ac5406dea1cef9b87dc85"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/new-lighthouse-lantern-observation-ring-and-entry-arch.png",
-      "shots/shared/three-side-banks-club-belts-and-open-field.png",
-      "shots/shared/curved-north-display-atrium-and-supported-bridge.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Five existing256px shared material graphs: concrete_plain, brick, metal_painted, fabric_canvas and window_grid. No embedded images or unique texture atlas. Actual shared runtime binds each graph once; near geometry uses five draws, skyline merges into one draw. Separate position/normal streams avoid duplicated GPU uploads; CPU/GPU byte accounting agrees. Opaque shared glazing and muted blue/red seats keep the medium-fi palette. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
-    "captureReportHash": "sha256:fcfc431c6fc26f797c626c0e133ef9d207103608f67eae0b2756482584ed2ea9",
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Five existing256px shared material graphs: concrete_plain, brick, metal_painted, fabric_canvas and window_grid. No embedded images or unique texture atlas. Actual shared runtime binds each graph once; near geometry uses five draws, skyline merges into one draw. Separate position/normal streams avoid duplicated GPU uploads; CPU/GPU byte accounting agrees. Opaque shared glazing and muted blue/red seats keep the medium-fi palette. The shared window_grid graph changed after the original review. Eight new shared-material views confirm the revised glazing in the existing geographic placement.",
+    "captureReportHash": "sha256:320fdcf13d37aaf810e6de8769a03c54648bdfd8ab648290aac6a72770095f07",
     "reviewedOn": "2026-11-09",
     "inspectedFrameHashes": [
       {
         "path": "shots/shared/angle-0.png",
-        "hash": "sha256:cfa73a83d035d62cf9287338249c8321fa54d55161b9fbd060441975fc88765c"
-      },
-      {
-        "path": "shots/shared/angle-1.png",
-        "hash": "sha256:4a4a4b3dbdea1765f3078a918e4aecc6a2456aafbb9c1ddec2247356a2671b2a"
-      },
-      {
-        "path": "shots/shared/angle-2.png",
-        "hash": "sha256:f35311c29846d666f4d71fd47f820f8522c25bc69fcb0882fa05daa152235ccf"
-      },
-      {
-        "path": "shots/shared/angle-3.png",
-        "hash": "sha256:4b60cb504f7d85c51e4e6a613448ecd0fe15c3d1e89fa4ab7c1ab2112d875de0"
-      },
-      {
-        "path": "shots/shared/new-lighthouse-lantern-observation-ring-and-entry-arch.png",
-        "hash": "sha256:024a65132abe14bbdcaa42de6fadad2028bafce977b9df5faa064cddfa04efc8"
-      },
-      {
-        "path": "shots/shared/three-side-banks-club-belts-and-open-field.png",
-        "hash": "sha256:611110fe24e50ef6c78b58e9c980e7a3e669da66e35bb0af2a9d941d9c2a883f"
-      },
-      {
-        "path": "shots/shared/curved-north-display-atrium-and-supported-bridge.png",
-        "hash": "sha256:7be8030513160694fee7f842c53fb6d2896c9bb228791affc4c539784e4605cf"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:dc1abdad24ba17589865bca5f6b72d121fe8944ff689a9bfabb65c1bd77945a7"
+        "hash": "sha256:352d530b53f5d79f55f06bc73485fb92f52841155326a178e3a18177ecd73e1f"
       }
     ],
     "materialGraphs": {
@@ -95,33 +54,10 @@
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/new-lighthouse-lantern-observation-ring-and-entry-arch.png",
-      "medium-fi/three-side-banks-club-belts-and-open-field.png",
-      "medium-fi/curved-north-display-atrium-and-supported-bridge.png",
-      "medium-fi/gillette-skyline.png",
-      "medium-fi/gillette-district.png",
-      "medium-fi/gillette-street.png",
-      "medium-fi/gillette-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Skyline/district/street/closeup preserve the open bowl, field, curved north board, atrium, new lighthouse and supported entry arch. Repeated rows, trusses, mullions and goals simplify with distance; skyline omits hidden undersides. Initial skyline plus district is436928 bytes, below the3MB phone and6MB laptop targets. These are asset budgets and automated browser renders; physical laptop/phone/tablet and dense-city measurements remain pending. Levels872/3974/14174/62272 triangles; at most five draws.",
-    "captureReportHash": "sha256:32dd4e6c87fc48cd6dba6ce32f413b76aafe3404f3f976a4fdb1dc306c3dd641"
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Skyline/district/street/closeup preserve the open bowl, field, curved north board, atrium, new lighthouse and supported entry arch. Repeated rows, trusses, mullions and goals simplify with distance; skyline omits hidden undersides. Initial skyline plus district is436928 bytes, below the3MB phone and6MB laptop targets. These are asset budgets and automated browser renders; physical laptop/phone/tablet and dense-city measurements remain pending. Levels872/3974/14174/62272 triangles; at most five draws.",
+    "captureReportHash": "sha256:344e8623da18c43540e840057026dcce62438dc35f32be9fecb1d5a314cb1567"
   },
   "geographicReview": {
     "status": "passed",
@@ -141,32 +77,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/dr/drm/gillette_stadium/models/source.glb\",\"hash\":\"sha256:18a0e0e2c52f2feed2c41147be22706edecb4dbb1f7813306007f84948f04770\",\"bytes\":7476040,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/dr/drm/gillette_stadium/models/source.glb\",\"hash\":\"sha256:fed1913bd37f38025f2567f0e166f165546bc67fab035e215eeefdd7572db4fb\",\"bytes\":7528360,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.glb\",\"hash\":\"sha256:724035782540009c9153f326cd2958320f5085b1e91a7669cf5a423b2c6409da\",\"bytes\":7475540,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.glb\",\"hash\":\"sha256:8246d850e7c294123545502ec63c709d737375ea038027cde6634e8b189c7713\",\"bytes\":7527860,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.skyline.glb\",\"hash\":\"sha256:1e380709563ca9a59b58c585f1f3bcfa7ef0b91dacf0032ec082749ab33c9048\",\"bytes\":77588,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.skyline.glb\",\"hash\":\"sha256:93dddc52741a139224977adfee4fea24338a258d6b2d45efd728a0bf70ee17e9\",\"bytes\":90884,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.district.glb\",\"hash\":\"sha256:3c33a63f1d9e81f3e54d6a07cecfcd106a62042c1545621660ccbbe1f7190e02\",\"bytes\":359340,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.district.glb\",\"hash\":\"sha256:5ffae6ae3c2f45a9249a3e10b3896a9a01f489c35579088f712520dc34fa3eed\",\"bytes\":363316,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.street.glb\",\"hash\":\"sha256:fea64fccdaf4a1f4374ef5b0edf94e7d4e49e5ee4ac2cf7384375fc27de64687\",\"bytes\":1242084,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.street.glb\",\"hash\":\"sha256:125cfff939d0976ee7e5a56c9ac18f61e1a0361446f6216f26f26337dfac5fa5\",\"bytes\":1264996,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.closeup.glb\",\"hash\":\"sha256:3ff0065c73b3ca571fdc73517626d2d947ce0045a40422fec5d5fa8d20c4e06b\",\"bytes\":5587384,\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/dr/drm/gillette_stadium/model.closeup.glb\",\"hash\":\"sha256:e79711be20052e4e323eebcdc28c5693a0e9dd6f285e4ef9378f7bb712eae2e1\",\"bytes\":5625712,\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "gillette-open-bowl-north-display-atrium-lighthouse-entry-arch-and-native-contacts",

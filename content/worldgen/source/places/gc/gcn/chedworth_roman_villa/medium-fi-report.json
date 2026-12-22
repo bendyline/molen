@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.chedworth_roman_villa",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-    "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c"
+    "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199"
   },
-  "sourceHash": "sha256:88a16c0c4b0a1b39c934fd9bf8cd79ff22f5e6e04f83ce67e6d950526e85c4b3",
-  "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:a30cc069d4eccdd52793d6a09f900720cf1755fa7ee905c7c1eedea2d2b1e3c6",
+  "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
-      "bytes": 58424,
-      "gzipBytes": 19373,
-      "triangles": 666,
-      "cpuBytes": 49900,
-      "gpuBytes": 49900,
+      "hash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
+      "bytes": 85712,
+      "gzipBytes": 26078,
+      "triangles": 1000,
+      "cpuBytes": 77176,
+      "gpuBytes": 77176,
       "errorMeters": 1.45,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
-      "bytes": 175692,
-      "gzipBytes": 55655,
-      "triangles": 2162,
-      "cpuBytes": 165940,
-      "gpuBytes": 165940,
+      "hash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
+      "bytes": 289044,
+      "gzipBytes": 77872,
+      "triangles": 3616,
+      "cpuBytes": 279280,
+      "gpuBytes": 279280,
       "errorMeters": 0.68,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f7004074658d9070cb38ed722ddd0ec62dd3283dd90a6ef52f5bc0aae62dcdb0",
-      "bytes": 236324,
-      "gzipBytes": 79121,
-      "triangles": 2952,
-      "cpuBytes": 226552,
-      "gpuBytes": 226552,
+      "hash": "sha256:d22ba359f813a5cc8ccb0bc2d7f9841f434a221ab347216aa5050e6a9ced5883",
+      "bytes": 390736,
+      "gzipBytes": 113076,
+      "triangles": 4933,
+      "cpuBytes": 380960,
+      "gpuBytes": 380960,
       "errorMeters": 0.25,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
-      "bytes": 346776,
-      "gzipBytes": 116852,
-      "triangles": 4368,
-      "cpuBytes": 337000,
-      "gpuBytes": 337000,
+      "hash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
+      "bytes": 608164,
+      "gzipBytes": 188939,
+      "triangles": 7720,
+      "cpuBytes": 598384,
+      "gpuBytes": 598384,
       "errorMeters": 0.09,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3e2130960a8e10af0ef91c1662a40375b1a3566acc945387717cae646c03395c",
+      "hash": "sha256:8e4f5978d916ebf761902618f80a837b4d81bccdfebdc68ac7aa21807f5dd152",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -146,22 +153,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ed5f96a4a67054b1e91e42bd95d48529eb06d2c7755680a82543156a49c397a7",
+      "hash": "sha256:7bab97d3ac4283d531f8803d438c15288e926f4a90038be278dad580d13b8c12",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -200,22 +207,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a842806d3a699047007371187acd060d25b4efecee5fed53895f847d08fd417d",
+      "hash": "sha256:aba551bbde280301a61d616f75e234dd4e8a2d81b664a1568e4d7fc1d8829a84",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -254,22 +261,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c48d8021acfd2558f2d8dea9482368f54f4302e538a343add650a87171b3ad3b",
+      "hash": "sha256:7a98bc675afafabf6ec43f7c705b1c10f63bb18815be16261edf2e695f28efca",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -308,22 +315,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0f23b887e2ad4b3665b0dfe4cc977191fe269dbbcce4533b994c8196d2b7dcb4",
+      "hash": "sha256:1daa91d8072eb41bcf040217e150089fea33778a9c9cb886f0fbd7ab7ad89c80",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -362,22 +369,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7645b86912e1cdd7093a656d22f80c4cfd1d06411d2251b75470f4c7dc77bef6",
+      "hash": "sha256:4824f6127616ec408dfc46fc8210d0ef1cd4e5ba49f78bec21dd3ec5bdbbcb85",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -416,22 +423,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:842399e459b3a7efc49e65d7ab06c2ecee910b3fe20f57b16bb07aaadf16bf74",
+      "hash": "sha256:12f34ad74b1d68ab42ee5816d15692ec45dfd1b7e76df4b98e5bcfc656fd4e82",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:05cde36550ffe93750127ddc932b26fbbef5a040d9cd2b4639df9c7f5dbc5b5f",
+      "hash": "sha256:637d5a6c046942bd57b405804d0f911b5b60634a0ea4aa6e9c927a70cd1fe1eb",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -524,22 +531,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6836441b04884a9f980590dbb9d5725e1dc5c6bce68d38b5eec215b8041fc9de",
+      "hash": "sha256:1a4da3733e1c6612e645e1afcdf14c7b6295edae9af53974673dae445a1c64e5",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -578,22 +585,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1ce893453d924fe87eb48fa1bb08e1c68c1a9e2fc1ceb09a858d6b18addc4066",
+      "hash": "sha256:144d4f4d1184c16cd50c9dbf142e830260bc79684e68b4c560db501fb3120864",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -632,22 +639,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f60c8aa50aa532dbdb2f588a78c73e7bb94349d75d8a828ba91ef466f19a651c",
+      "hash": "sha256:5ecf2467248e23e23c80447056f096895b38cc34fc67985c48b4ac186d1b34d7",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -686,22 +693,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8a110d5a66defe1794566f13a8d8c0ee1be8abc5918006419c019f5dccb4eed0",
+      "hash": "sha256:12d2ecc4595e74f7fa035a8979f0d8e01762276f8f56ca2460f104fb02d3dcfb",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -740,22 +747,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c81aded9053d6f83ea0325fe4c1bbc20a4f00d86faada6ab5fae685c840b8429",
+      "hash": "sha256:41f6ed02b1455e787d74c27aa408117da90f655a3550f60bda455bccb6c29966",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33436,
+        "triangles": 33770,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -794,22 +801,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-range-rooms.png",
-      "hash": "sha256:c0cde520067f9b1578a8a827a19f1f7b78dd3a28cccc27e06607a50b80008449",
+      "hash": "sha256:26b504358214f421c8d23f1bc3a6d3b5c802b1b403de3f955631e0ecdad37298",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43230,
+        "triangles": 46528,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -848,22 +855,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-and-courtyard.png",
-      "hash": "sha256:32c64626fafee65523d2c05dbffb8b78705786211b33bf92b71818665e5e40c5",
+      "hash": "sha256:39961366c6e22d3cae33cb1bfc26032c98bbc503439128b3ca8db9e60167bbff",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43288,
+        "triangles": 46588,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -902,22 +909,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/spring-shrine.png",
-      "hash": "sha256:a2b412f1c38ddac62be1f40e739649edb9ea979b92eba1bce3cd71a91ff9f93a",
+      "hash": "sha256:1c981c809d325f7fca93ac457f8a519e90ee0173481db8e8e054eb38f2833e15",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 43240,
+        "triangles": 46582,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -956,22 +963,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-range-larch-shelter.png",
-      "hash": "sha256:c4be739411ba436e433b4474e5c8ffb933167561b0cb28e83fb7392d18fa9fc5",
+      "hash": "sha256:96aca8c9b3ac01645437ca34f3dedd2703ee614ff72467450dd0381e46087344",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43320,
+        "triangles": 46670,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chedworth-skyline.png",
-      "hash": "sha256:293aa1b69e7023e174fc698558b785073d2a6dcd91071c2595bc76c58bb30a57",
+      "hash": "sha256:e3a1ae0005e9e801aff29be7e662a307b523774fc174f0eabbf4619bbf66959a",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1064,22 +1071,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chedworth-district.png",
-      "hash": "sha256:23911a76628a9ec6a0087d77a023d14cd8936d2373614e559e5ee298d162063d",
+      "hash": "sha256:bf0afd710b58495bdd9ecac76639132cebb1f6dcc7260c9dd00ce5831a5bf136",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1118,22 +1125,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chedworth-street.png",
-      "hash": "sha256:aee4bbf95e8a6692e48c7344a2bcd4447bf9f73dc2279fa2ce550815c0dc8597",
+      "hash": "sha256:5cca322bc3d8f3bf46b08e84fc92716d4855dbb5a7e2b3fabc2b1244fed2a2bb",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f7004074658d9070cb38ed722ddd0ec62dd3283dd90a6ef52f5bc0aae62dcdb0",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:d22ba359f813a5cc8ccb0bc2d7f9841f434a221ab347216aa5050e6a9ced5883",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41962,
+        "triangles": 43943,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1172,22 +1179,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/chedworth-closeup.png",
-      "hash": "sha256:ca8f6ffdd9d2c0ee238bb3e87c4125050c3c17b7bd7dad992b9ed0e5db040110",
+      "hash": "sha256:d45cd8fb426f1aee1af1e0d12d7e8f4aa90484d70b6e73a684c1d073b1f7d374",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1226,22 +1233,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9283fd7d1c4ff0859fe1cb7b255c9555b0e2f2622b7dfc847c5d20e2f272d6ae",
+      "hash": "sha256:91f7755c58177d0ba5cde39c785a152e18a4fe4a654a716acf82adec931391a7",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f6d4e762b5810e7963accd367eb45a5149c74c9ba81264e542a3a65c59831b90",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:3ab157de7df6f283ee05869884dc28cfb09cf3a4f1302147ef966550df67765f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39676,
+        "triangles": 40010,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1280,22 +1287,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7645b86912e1cdd7093a656d22f80c4cfd1d06411d2251b75470f4c7dc77bef6",
+      "hash": "sha256:4824f6127616ec408dfc46fc8210d0ef1cd4e5ba49f78bec21dd3ec5bdbbcb85",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:87401c11637a281ec81bedce324e974fa478a1b160747afe0aadaa401f874aeb",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:bb106194beb66b88c36c7a503b158545ba6491f60d1bc16afb2b9012ea901ef7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41172,
+        "triangles": 42626,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1334,22 +1341,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a16d6aca3ecab1fd99b7b8e2917b935bca60d9346a3dd0f197f073ec7c51de5a",
+      "hash": "sha256:505f32d1f7d8971a20959df73be15ee1ebff61f0c9546faaddc88e0110de8e1c",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:f7004074658d9070cb38ed722ddd0ec62dd3283dd90a6ef52f5bc0aae62dcdb0",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:d22ba359f813a5cc8ccb0bc2d7f9841f434a221ab347216aa5050e6a9ced5883",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 41962,
+        "triangles": 43943,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1388,22 +1395,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7c801304848edb751b1134789faee7b524ee1db81f87ca48a328ce7cc9837714",
+      "hash": "sha256:e5f9af33bd0a625070684d5e2901061871e7d7afc3a7a15df8f51988f33a831f",
       "state": {
         "assetId": "molen.worldgen.structure.chedworth_roman_villa",
-        "runtimeHash": "sha256:b72f1518c976fec4aa07713581743ca9d583a38253ec996bb929ccddaf998a6c",
-        "lodHash": "sha256:a173de20a852298ac7aeec1310af3a4722b9e27f750937ab74d974848c3982af",
+        "runtimeHash": "sha256:54226151d6c56885617cfdda3745198b483ce727cc02c9f25903cc588cd1b199",
+        "lodHash": "sha256:186dd4fd69ef5e358526172f42ad6024ad9d7d8ad44346ad1d901b08b94af2b0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 43378,
+        "triangles": 46730,
         "groundY": -23,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcn/chedworth_roman_villa/terrain-review.terrain.json",
@@ -1442,7 +1449,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -16,4 +16,4 @@ Thirteen independent2017 creatorPD-self/own exact exterior originals accepted af
 
 Original1600m513x513263169sample field/six raw tiles frozen before floors/sections/geometry. Fixed23.1041m provider-relative datum unchanged; primary official Tam The76m altitude is not a surveyed tie to Terrarium. Other floor/section/hidden elevation/currentfinish/census/crest/ridge estimates are not surveys. Field never fitted/flattened/reacquired; no whole-property slab. All geographic placement stays preview/replacementfalse pending foundations/grade. Review flat ground and procedural context are synthetic fixtures.
 
-Build: `node content/worldgen/source/places/w7/w7e/bai_dinh_temple/models/generate-bai-dinh-temple.mjs`. Add `--check` to verify exact regeneration. 58466 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w7/w7e/bai_dinh_temple/models/generate-bai-dinh-temple.mjs`. Add `--check` to verify exact regeneration. 62134 triangles; 6 materials; no embedded photographs.

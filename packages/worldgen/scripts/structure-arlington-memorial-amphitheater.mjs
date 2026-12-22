@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -735,9 +736,9 @@ function build(o, _f, d = 3) {
   hallRoof(o, d);
   hallFront(o, d);
 }
-export const arlingtonSkyline = (o, f) => build(o, f, 0);
-export const arlingtonDistrict = (o, f) => build(o, f, 1);
-export const arlingtonStreet = (o, f) => build(o, f, 2);
+export const arlingtonSkyline = outward((o, f) => build(o, f, 0));
+export const arlingtonDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const arlingtonStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const arlingtonModel = {
   id: 'arlington_memorial_amphitheater',
   key: 'arlington_memorial_amphitheater',
@@ -746,7 +747,7 @@ export const arlingtonModel = {
   title: 'Arlington Memorial Amphitheater',
   category: 'civic-cultural',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Whole Arlington Memorial Amphitheater and attached ReceptionHall: original47vertexouter/70vertexopenarena controls, elliptical covered outerround-arch/engagedDoric arcade and separateinnerDoric colonnade/openbalustrades, three axisporticos/steps, intrinsic openairbowl with straightcentralbenchblocks/curvedperimeterrows/aisles, raisedsemiovaltwolevelstage/deeprecessedprosceniumarch, T-shaped hall/eastpedimentedprostyle/sidepavilions/balustradedterraces/darkmetalroofs/twoglazedpyramids. No separateTomb/cemeteryforecourt/site mesh.',

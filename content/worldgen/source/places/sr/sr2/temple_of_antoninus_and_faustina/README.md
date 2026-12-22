@@ -15,7 +15,7 @@ Two registered recipes rebuild the present temple porch and San Lorenzo in Miran
 
 ## Model and axes
 
-12,412 triangles; 37,236 vertices; 6 material groups; 1,493,348 bytes. Native bounds: -8.839, -2.245, -37.766 to 29.298, 33.741, 8.052. Source hash: `sha256:6fd94a02c8f07e200f22baf8b7bf288e2f9b5a5bedd71a5c873751745ca9bd2a`.
+12,610 triangles; 37,830 vertices; 6 material groups; 1,517,108 bytes. Native bounds: -8.839, -2.245, -37.766 to 29.298, 33.741, 8.052. Source hash: `sha256:2fe0e128ae4c0e7864045a515aad8e536ad78154d450ac67617cd57d1f493c7f`.
 
 {"x":"east","y":"up","z":"south"}
 

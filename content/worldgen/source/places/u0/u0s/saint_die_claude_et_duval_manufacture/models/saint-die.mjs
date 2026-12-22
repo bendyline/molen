@@ -9,6 +9,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   structure: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.94 },
@@ -313,8 +315,8 @@ function build(out, detail) {
   rear(o, detail);
   terrace(o, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = layered(outward((out) => build(out, 0)));
+export const buildDistrict = layered(outward((out) => build(out, 1)));
+export const buildStreet = layered(outward((out) => build(out, 2)));
+export const buildCloseup = layered(outward((out) => build(out, 3)));
 export const buildMaster = buildCloseup;

@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -621,10 +622,10 @@ export function buildKwai(o, _frame = null, lod = 3) {
   cap(o, 'roof', r, D.top + 0.04);
   if (lod >= 2) perimeter(o, r, D.top, lod);
 }
-export const kwaiSkyline = (o) => buildKwai(o, null, 0),
-  kwaiDistrict = (o) => buildKwai(o, null, 1),
-  kwaiStreet = (o) => buildKwai(o, null, 2),
-  kwaiCloseup = (o) => buildKwai(o, null, 3);
+export const kwaiSkyline = outward((o) => buildKwai(o, null, 0)),
+  kwaiDistrict = outward((o) => buildKwai(o, null, 1)),
+  kwaiStreet = outward((o) => buildKwai(o, null, 2)),
+  kwaiCloseup = outward((o) => buildKwai(o, null, 3));
 const cam = (q) => worldPoint(q);
 export const kwaiModel = {
   id: 'kwai_tsing_theatre',
@@ -638,7 +639,7 @@ export const kwaiModel = {
   brief:
     'Whole native48control theatre exterior: buff tiled auditorium/service blocks and taller rectilinear flytower, curved glazed entrance foyer/closed doors/whitefascia/parapet, real suspended curved canopy/splayed masts/tension rods, adjoining curved restaurant/roofdrum and columned deeply recessed sidewing. Whole mapped outline and native bearing retained; heights/internal part boundaries/hidden faces original bounded reconstruction. No plaza/roads/neighbors/sculpture/ads/interiors.',
   surfaces,
-  build: buildKwai,
+  build: outward(buildKwai),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

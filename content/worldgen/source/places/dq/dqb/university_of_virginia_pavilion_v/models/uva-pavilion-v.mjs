@@ -8,6 +8,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.91 },
@@ -391,6 +392,9 @@ function frontHouse(out, lod) {
     cornice(out, F, eave - 0.752, lod);
   for (const F of [wallFace([back, n], [back, -4.95]), wallFace([back, 5.87], [back, s])])
     face(out, F, 0, F.length, -0.88, 7.238, C.brickShade);
+  // Between them the rear wall shows above the flat roof of the link.
+  const overLink = wallFace([back, -4.95], [back, 5.87]);
+  face(out, overLink, 0, overLink.length, 5.3, 7.238, C.brickShade);
   box(out, 'plaster', front, edge, head, eave - 0.06, n, s, C.panels, true);
   hippedRoof(out, back - 0.208, edge + 0.294, n - 0.292, s + 0.27, eave, 10.51);
   for (const [i, x] of [3.91, 10.22].entries()) {
@@ -543,7 +547,9 @@ function rearWing(out, lod) {
     );
     cornice(out, F, e - 0.759, lod);
   }
-  for (const F of [wallFace([k, b], [k, a])]) face(out, F, 0, F.length, 5.24, top, C.brickShade);
+  const linkSide = wallFace([k, b], [k, a]);
+  face(out, linkSide, 0, linkSide.length, 5.24, top, C.brickShade);
+  cornice(out, linkSide, e - 0.759, lod);
   hippedRoof(out, r - 0.177, k + 0.173, a - 0.21, b + 0.21, e, 8.32);
   const link = wallFace([k, b], [back, b]);
   const opposite = wallFace([back, a], [k, a]);
@@ -574,8 +580,8 @@ function build(out, lod) {
   frontHouse(target, lod);
   rearWing(target, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['paving'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['paving'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['paving'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['paving'] });
 export const buildMaster = buildCloseup;

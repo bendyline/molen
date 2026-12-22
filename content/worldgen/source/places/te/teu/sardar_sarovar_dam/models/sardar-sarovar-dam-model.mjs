@@ -8,6 +8,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -431,10 +432,10 @@ export function buildSardarSarovarDam(target, _frame, lod = 3) {
     }
   });
 }
-export const sardarSarovarDamSkyline = (o) => buildSardarSarovarDam(o, null, 0),
-  sardarSarovarDamDistrict = (o) => buildSardarSarovarDam(o, null, 1),
-  sardarSarovarDamStreet = (o) => buildSardarSarovarDam(o, null, 2),
-  sardarSarovarDamCloseup = (o) => buildSardarSarovarDam(o, null, 3);
+export const sardarSarovarDamSkyline = outward((o) => buildSardarSarovarDam(o, null, 0), { grade: -81 }),
+  sardarSarovarDamDistrict = outward((o) => buildSardarSarovarDam(o, null, 1), { grade: -81 }),
+  sardarSarovarDamStreet = outward((o) => buildSardarSarovarDam(o, null, 2), { grade: -81 }),
+  sardarSarovarDamCloseup = outward((o) => buildSardarSarovarDam(o, null, 3), { grade: -81 });
 const cam = (u, y, v) => toWorld([U[0] * u + V[0] * v, y, U[1] * u + V[1] * v]);
 export const sardarSarovarDamModel = {
   id: 'sardar_sarovar_dam',
@@ -446,7 +447,7 @@ export const sardarSarovarDamModel = {
   recipe: 'sardar-sarovar-dam-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildSardarSarovarDam,
+  build: outward(buildSardarSarovarDam, { grade: -81 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

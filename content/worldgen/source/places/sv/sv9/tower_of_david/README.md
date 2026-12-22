@@ -20,4 +20,4 @@ NeighboringJaffaGate/OldCitywalls/Kishle/detachedmuseumannexes/streets/outermoat
 
 Independent400m129x129field/16641originalvalues/rawtilebytes frozen beforegeometry andunchanged. UrbancompositeDEMmayinterpolatestructures/trees/coarsersourceheights; actualcourtyardfloor/moat/thresholdclassification notsurveyed. Portable/shared/contextflatstage separate; ordinarynativepreview/replaceFootprint=false; livehostgrade/contactnotcertified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tower_of_david`. Add `--check` to verify exact regeneration. 20610 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tower_of_david`. Add `--check` to verify exact regeneration. 20738 triangles; 5 materials; no embedded photographs.

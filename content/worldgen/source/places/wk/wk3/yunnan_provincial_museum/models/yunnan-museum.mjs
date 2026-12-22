@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   skin: { slot: 'wall', graph: 'metal_perforated_square', roughness: 0.78 },
@@ -303,6 +304,6 @@ function make(out, detail) {
   abox(out, 'glass', [-21.6, terrace, -50.36], [-14.2, 5.12, -50.23], glass[1]);
   for (const entry of approaches) steps(out, detail, entry);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'), { ground: ['floor'] });
+export const buildDistrict = outward((out) => make(out, 'district'), { ground: ['floor'] });
+export const buildSkyline = outward((out) => make(out, 'skyline'), { ground: ['floor'] });

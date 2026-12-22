@@ -1,36 +1,50 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
-  "sourceHash": "sha256:cfedb7f6fbe98f7689bb21b68380521d98915814c32b9f17667afa41ef9cde88",
-  "runtimeHash": "sha256:f380a479e7d9a1be7e69480a152ed928a8746ac2dffedc8d63af3a2232c99512",
-  "fixtureHash": "sha256:c5526df0fa1f2feaced322480952319f9de71bfe2598304e5792f00661e05fee",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+    "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8"
+  },
+  "sourceHash": "sha256:5f7c1bcc5d5756d0f3c7b75de6095a624f513010e70688090dd34df5e1092f99",
+  "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4268,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5ce54740deb601ea1d09e07f0ed8bbb45f66f6f3d7e2309769f622b44758c685",
+      "hash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
       "bytes": 94972,
-      "gzipBytes": 16859,
+      "gzipBytes": 16876,
       "triangles": 1000,
       "cpuBytes": 93552,
       "gpuBytes": 93552,
@@ -40,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:47f867a48995243bf046ce0990ccb546c22c2b3bb18e240b5cd7561e05841c54",
-      "bytes": 296008,
-      "gzipBytes": 79762,
-      "triangles": 3913,
-      "cpuBytes": 288768,
-      "gpuBytes": 288768,
+      "hash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
+      "bytes": 297520,
+      "gzipBytes": 80078,
+      "triangles": 3937,
+      "cpuBytes": 290280,
+      "gpuBytes": 290280,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2e110dcc301f64141d0090dba178a367160ba887519001169399f6d771e35af5",
-      "bytes": 669576,
-      "gzipBytes": 174936,
-      "triangles": 8182,
-      "cpuBytes": 662320,
-      "gpuBytes": 662320,
+      "hash": "sha256:cc67f3b9bc22760c5cd2bf002a84ee5a914e914e896a1afb29464ee13729d589",
+      "bytes": 672480,
+      "gzipBytes": 175543,
+      "triangles": 8222,
+      "cpuBytes": 665224,
+      "gpuBytes": 665224,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:06638644cb756cb2e38ff69d4f8073f7cd0ffb8b67a2bc08b9f085726643e822",
-      "bytes": 727288,
-      "gzipBytes": 194977,
-      "triangles": 8764,
-      "cpuBytes": 720028,
-      "gpuBytes": 720028,
+      "hash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
+      "bytes": 730192,
+      "gzipBytes": 195603,
+      "triangles": 8804,
+      "cpuBytes": 722932,
+      "gpuBytes": 722932,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -90,14 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:06836f5cd0b72332c85a3131a25b88b8129ee646af1ca20791ee4ba6ad84c86e",
+      "hash": "sha256:a292d28acce8e8cff4322da5b90b2bf66a4c41b0fc048cb57a5965a6b4bcc7e4",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -124,20 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:242e707087bfc7f730fda062e18d1ed89ef218addaae74067af4b95f50bdc60d",
+      "hash": "sha256:502347a06c64a390279e94264c9658d35b61ab3f3e9097e0359ff994f191e800",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -164,20 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c603fee371f48a75802683f244bac74521e0c8b20080d0d77ec4c738bf51b3cd",
+      "hash": "sha256:8efdf8dd5a9fe9d72f0a8e49e3da69ac66b00404afbc5ff87a6c52c105d08242",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -204,20 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:914c4f07ca2ae0d5c4aeeae4e7a7a80d5672b0caf762eb1d370ab2e47a72b624",
+      "hash": "sha256:478b187e8a695b5f6bae2f1e9eeb707dfa02d42ed92c8fb43493402f15e66fb1",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -244,20 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b57ac4c8e1d86dd0d3f45b4a8dfb270dec5409447f635ff110cc30ccde13bfa3",
+      "hash": "sha256:3de4abe92f3456499df091d73d86385969b636581bec1c6941e7c004f7f37ba5",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -284,20 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bc11ef0cda3be6e4d292a7f174e8c4905e03ecd27ac2b48993948af1fbdc1ce3",
+      "hash": "sha256:a4748ad08929d9a9c1d5a612d72afde4028521d9d0884bf9fff9e0d0cc1d5708",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -324,20 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1dc587677d6977998822bfc5a4f72e22ba26e8ca1c7dbb4354b689c97be750f1",
+      "hash": "sha256:b59cf215a092ed13fcb456c9ab0b1ab816f2f4180e31cd94c505ca6c694e9440",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -364,20 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7e0aacfa1b85e8d58c3383524a446d7544a3ec3da042c80e7637846cfe2a066b",
+      "hash": "sha256:54b9b8c39eda9be5360bb9ce9b93864f4168b4376f70fc29b2d8a8b45c006ab2",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -404,14 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:908a60f624ad4c95e1568015a75cdcbec2f365aba33f122476d413fc414ecd04",
+      "hash": "sha256:9be2058ab11332478615306d442980babc009e935b5d4c0a9c649851e0077905",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -444,14 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:07c94197c8f5a35fa59de728fadda435712c78e1ff335deaf7be42c771674843",
+      "hash": "sha256:8528a20d3d20fe903922963b2496819e0a3a25a73831905b935ffef9e243ece1",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -484,14 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dca1cfffcde5bf635094714d1d04c1f7f014adc7fe015d462d05c6d66444bc6b",
+      "hash": "sha256:b80c73b8854e944955d1a06aebdbf2b8c198b2f3795f3b9d1ea39b4ee43dae79",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -524,14 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9487d4ff720fb14912bcca19efc692b0eb41ae6bb0df5ef6451f79a53f56ab22",
+      "hash": "sha256:93f758e75081a10b2878e88367372f62ef6bf0a63b41303142a7832e77bdcc85",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -564,14 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:59ac7e5373787034653c72e63b40aebf48ab838372111a8087a981139a2d3c03",
+      "hash": "sha256:e2d4a67cbe1665457223d7acb4b7a965a5920b763a1625c2c2778d531a6587f6",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -604,20 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-gabled-window-and-open-portal.png",
-      "hash": "sha256:49244f72462c1fd3ebdcdc4f5242a0ade517d547a6f8b6f5ac45e027e882c3b2",
+      "hash": "sha256:f9672a7e4224ffec5b75cbc6bffca1d47b7c207ad39f01ed10ec4012d53b6d8c",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -644,20 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-junction-belfries-and-needle-spires.png",
-      "hash": "sha256:d6addcf488cb182e3d5c216c51099618151cb5ce2d852cf74fdf9b021cf33aaf",
+      "hash": "sha256:69619693ee2b0ef22d21feb49fbaf39ac8de76b1b5abe5b4383117ca90885481",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 33831,
+        "triangles": 33871,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -684,20 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-polygonal-choir-and-ridge-fleche.png",
-      "hash": "sha256:dc1bc454dfcf9e78b790f99d34a9ce2e50397379ca7a85048766d9cd51a2a5b5",
+      "hash": "sha256:67e76a6f7e60342d94c42b87d5f66185be35699572458d85effa3868b9c89536",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -724,20 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-stone-windows-and-low-chapels.png",
-      "hash": "sha256:603defc072b9a7d1b1dce1d66e10593a6bf5957155c6c789da7dd363ab18781a",
+      "hash": "sha256:9722fad81ce4b04f5702848ee7afd76b45ed74435e701067280356e16847d175",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -764,20 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-tower-and-vestry.png",
-      "hash": "sha256:790d67d83f1a9589aa768314409e2c5fb8de3966f0658275ebdc83d60df933c8",
+      "hash": "sha256:6ce813bee7b8cfb7bc36436e78772e6579581dc15d5b01bdb06c4d896ee0992f",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -804,20 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/metal-roof-dormers-and-height-tiers.png",
-      "hash": "sha256:f0107a766892d834844aa9b8348d1079fb6cd049250bd71c2a8ce34e609276ae",
+      "hash": "sha256:489c47932713720a9c1b58e8e01783a16f63eb22322642e21cfcd02393661e3b",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -844,14 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brno-petrov-skyline.png",
-      "hash": "sha256:007189afe6905f79f25d62bb4fff64f5a1c87374dd8c36157ae3626fa5ed5f58",
+      "hash": "sha256:37b3f79c439760889662148b7d6293f5edbbcb06fadec6cf4d21c7237113fbe9",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -884,20 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brno-petrov-district.png",
-      "hash": "sha256:efb29d0f3d46d21dd0ef03c0612f92d0132b037a768150b3cc2f19d1a18ff979",
+      "hash": "sha256:42bffe0ff6ae19189537ea6d0c3e39e7f5eac92a41888ac7796a45de078edc3a",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -924,20 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brno-petrov-street.png",
-      "hash": "sha256:973d236a845851c85459d8a0ce47dae1d16a49f0d7f77790f9a42bb662759e3a",
+      "hash": "sha256:3ca9c7de3bfd24e10817acddd0bfc4fb14fc7949ba1844d23417d143d76268f4",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:cc67f3b9bc22760c5cd2bf002a84ee5a914e914e896a1afb29464ee13729d589",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33252,
+        "triangles": 33292,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -964,20 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-brno-petrov-closeup.png",
-      "hash": "sha256:60bb14e21143dfdd9f2f93e74ae98893365b9d96b5e173ce1000103f2c0b9e65",
+      "hash": "sha256:a541a4b116e486dfb67ec52db688e46ac2cb965971ffd9c01205feb8ab81f013",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -1004,14 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:14ab343c95d016710a2a1c800c0bd0c1e6d1d17f7e0ccc0629101cc3eae41224",
+      "hash": "sha256:926b63e01022d1e7ea6d17cf252b0ae0fe2bd292a8c79135be674e5c2c637e53",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:5eb315e52d19ec0e25be13ea59fbdc3e7855317f57d5f3e3624f9e4f80790bef",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1044,20 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bc11ef0cda3be6e4d292a7f174e8c4905e03ecd27ac2b48993948af1fbdc1ce3",
+      "hash": "sha256:a4748ad08929d9a9c1d5a612d72afde4028521d9d0884bf9fff9e0d0cc1d5708",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:02fd3fe9e75f2a25082d56a2d7dcc3cd565f4c026f6104a5a06fb2eb1a04dbd6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28983,
+        "triangles": 29007,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -1084,20 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d5f5e74cdec20bae1d80c043f82d2412203eeac1e605795464d2a35f058ca5b4",
+      "hash": "sha256:e19f8524903de2c7e4a7815bcabe0dc2bd6cd2ab8d6ff10540b30ce3c68d04d9",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:cc67f3b9bc22760c5cd2bf002a84ee5a914e914e896a1afb29464ee13729d589",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33252,
+        "triangles": 33292,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -1124,20 +1416,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6605c4eb990457b65f2ac05c5fdd65056f41e6576b9099741e3f1c6a83cb7212",
+      "hash": "sha256:8d1771377710dee2862dbae65d442087ea3c352d2f24d7f275a9cecf831adc2b",
       "state": {
+        "assetId": "molen.worldgen.structure.cathedral_of_st_peter_and_paul",
+        "runtimeHash": "sha256:042b26fe25e4f54827c37fe1e1f5fc6040636f0ac2f6176545878886011c44c8",
+        "lodHash": "sha256:94100018e1ad829d76b635c63dc6d2baab17f2b25bdde6aa07ada1e492d3ac70",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 33834,
+        "triangles": 33874,
         "groundY": -34,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u2/u2e/cathedral_of_st_peter_and_paul/terrain-review.terrain.json",
@@ -1164,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.swedish_cottage",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0.7205,
+          40.4484,
+          -0.0896
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

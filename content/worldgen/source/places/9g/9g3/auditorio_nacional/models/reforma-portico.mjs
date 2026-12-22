@@ -5,6 +5,8 @@ import {
   prism,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.85 },
@@ -383,6 +385,15 @@ function build(out, scale) {
   foyer(out, scale);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = layered(
+  outward((out) => build(out, 0)),
+  { grade: -1.2 },
+);
+export const buildDistrict = layered(
+  outward((out) => build(out, 1)),
+  { grade: -1.2 },
+);
+export const buildMaster = layered(
+  outward((out) => build(out, 2)),
+  { grade: -1.2 },
+);

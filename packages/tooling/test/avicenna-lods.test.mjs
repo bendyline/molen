@@ -86,9 +86,9 @@ it('reconstructs registered budgeted variants with exact detailed masters and se
     master = digest(await readFile(resolve(path, '../model.glb'))),
     before = JSON.parse(await readFile(path));
   expect(digest(await readFile(`${source}/models/source.glb`))).toBe(
-    'bcebdae63418b9f4496ccdf7f3db2572029acb83795a5b493a5205dd73b0d37d',
+    '9e079bab606b05b3db444f0a4fa0066943df5ec5f833a861e40a091e64106017',
   );
-  expect(master).toBe('1a4392767dbcc3051a4531f1982c7e2dddf1e2de92337e9afae03fc7ab5c928b');
+  expect(master).toBe('f70506a6995ac81374802d240bb5cf02fb0b6f2b420f2730f5e72663d7b10482');
   await buildModelLandmarkLods(path, { force: true });
   const a = JSON.parse(await readFile(path));
   expect(a.runtimeLods.levels).toEqual(before.runtimeLods.levels);

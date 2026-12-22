@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -276,10 +277,10 @@ function build(out, lod) {
   tower(out, S.mainCenter, S.mainBase, S.mainCrown, 3.14, lod, false);
   tower(out, S.redCenter, S.redBase, S.redCrown, 2.16, lod, true);
 }
-export const templeSkyline = (out) => build(out, 0);
-export const templeDistrict = (out) => build(out, 1);
-export const templeStreet = (out) => build(out, 2);
-export const templeCloseup = (out) => build(out, 3);
+export const templeSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const templeDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const templeStreet = outward((out) => build(out, 2), { grade: -2 });
+export const templeCloseup = outward((out) => build(out, 3), { grade: -2 });
 const camera = at(-41, 30, -35),
   lookAt = at(-2, 5, -2),
   recipe = 'umananda-temple-model.mjs';

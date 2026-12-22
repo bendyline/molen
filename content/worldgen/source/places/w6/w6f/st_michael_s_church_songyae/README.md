@@ -14,4 +14,4 @@ The detached bell tower is placed approximately from the original view. Individu
 
 The modern grounds, school and interior are outside scope.
 
-Build: `node content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/models/generate-st-michael-s-church-songyae.mjs`. Add `--check` to verify exact regeneration. 9962 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w6/w6f/st_michael_s_church_songyae/models/generate-st-michael-s-church-songyae.mjs`. Add `--check` to verify exact regeneration. 10624 triangles; 6 materials; no embedded photographs.

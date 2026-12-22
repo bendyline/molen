@@ -11,6 +11,7 @@ import {
   triangle,
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { box as fullBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 function components(level) {
   const skyline = level === 'skyline',
@@ -866,10 +867,10 @@ function components(level) {
   }
   return { build, distant };
 }
-export const lambertiDistrict = (out) => components('district').build(out);
-export const lambertiStreet = (out) => components('street').build(out);
-export const lambertiCloseup = (out) => components('closeup').build(out);
-export function lambertiSkyline(out) {
+export const lambertiDistrict = outward((out) => components('district').build(out), { maxTriangles: 4000 });
+export const lambertiStreet = outward((out) => components('street').build(out), { maxTriangles: 16000 });
+export const lambertiCloseup = outward((out) => components('closeup').build(out));
+export const lambertiSkyline = outward(function lambertiSkyline(out) {
   const target = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
       method,
@@ -878,4 +879,4 @@ export function lambertiSkyline(out) {
     ]),
   );
   components('skyline').distant(target);
-}
+}, { maxTriangles: 1000 });

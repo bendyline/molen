@@ -2,7 +2,12 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['glass'];
 
 const map = JSON.parse(
   readFileSync(
@@ -1571,12 +1576,42 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildBratislavaReviewedMaster = (o) =>
-  buildBratislavaRuntime(translated(o), 'closeup');
-export const buildBratislavaReviewedCloseup = (o) =>
-  buildBratislavaRuntime(translated(o), 'closeup');
-export const buildBratislavaReviewedStreet = (o) => buildBratislavaRuntime(translated(o), 'street');
-export const buildBratislavaReviewedDistrict = (o) =>
-  buildBratislavaRuntime(translated(o), 'district');
-export const buildBratislavaReviewedSkyline = (o) =>
-  buildBratislavaRuntime(translated(o, true), 'skyline');
+export const buildBratislavaReviewedMaster = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'closeup'), {
+    ground: ['aggregate'],
+    grade: -33,
+  }),
+  { over: LAYERS },
+);
+export const buildBratislavaReviewedCloseup = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'closeup'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 64000,
+  }),
+  { over: LAYERS },
+);
+export const buildBratislavaReviewedStreet = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'street'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 16000,
+  }),
+  { over: LAYERS },
+);
+export const buildBratislavaReviewedDistrict = layered(
+  outward((o) => buildBratislavaRuntime(translated(o), 'district'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 4000,
+  }),
+  { over: LAYERS },
+);
+export const buildBratislavaReviewedSkyline = layered(
+  outward((o) => buildBratislavaRuntime(translated(o, true), 'skyline'), {
+    ground: ['aggregate'],
+    grade: -33,
+    maxTriangles: 1000,
+  }),
+  { over: LAYERS },
+);

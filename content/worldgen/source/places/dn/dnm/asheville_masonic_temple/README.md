@@ -18,4 +18,4 @@ Only three exact already-cleared published WarrenLeMayCC0Qualla exteriors from20
 
 No adjacent buildings, street/sidewalk/site slab/landscape/trees/signals/people/cars/lampposts/flags. Original independent160mterrain/rawtiles/grid/heightPNG frozen before geometry at fixed front approach; no flattening/fitting. Exact basement/stair/sill/host contact and current cosmetic condition unverified; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=asheville_masonic_temple`. Add `--check` to verify exact regeneration. 13557 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=asheville_masonic_temple`. Add `--check` to verify exact regeneration. 14523 triangles; 6 materials; no embedded photographs.

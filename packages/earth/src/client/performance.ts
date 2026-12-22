@@ -446,6 +446,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
       maxConcurrentLayerLoads: Math.max(24, spec[12]),
       maxResidentTiles: spec[13],
       maxResidentBytes: spec[14] * MIB,
+      maxHiddenBytes: Math.max(WARM_FLOOR, spec[14] * MIB * WARM_TIER_SCALE),
     },
     ambient: {
       cars: ambient[0],
@@ -628,6 +629,22 @@ export const EARTH_INDEPENDENT_LAYERS: readonly ['hydrology', 'classification'] 
  * meant to show more, mostly kept more hidden (2 GiB ran a tab out of memory within minutes).
  */
 const WARM_SHARE = 0.5;
+/**
+ * What a tier lets that cache keep whatever the budget, in proportion to the tier's own geometry
+ * cap, and the least a tier allows: on a workstation's 2 GiB budget half was 1 GiB at every level,
+ * more than twice what Balanced shows over a city, and it was always full. Balanced keeps 504 MiB,
+ * High 700 and Ultra 952; budgets up to 768 MiB keep the half they had.
+ */
+const WARM_TIER_SCALE = 1.75;
+const WARM_FLOOR = 384 * MIB;
+/**
+ * Share of that cache for ground ahead of a moving camera (the stream's `maxAheadBytes`). Left to
+ * the stream's 20 s look-ahead, a fast computer held a second view's worth of finished tiles:
+ * 595 MiB over Seattle at Balanced, the largest part of the page's memory. A flight there at
+ * 110 m/s with 240 MiB had the detail in view complete as often (99.5% of tiles within 2 km, and
+ * all of them past it). The rest is for ground left behind, for a turn.
+ */
+const AHEAD_SHARE = 0.5;
 
 /**
  * Fade limits shared by Earth hosts. A parent and four children often swap
@@ -670,7 +687,9 @@ const REFINEMENT_RESERVE = 0.1;
  * within the device's memory budget, whatever the level: a dense city's view alone can pass a
  * tier's own byte cap, and with no room for hidden tiles everything leaves the cache the moment it
  * leaves the view (a circle at 250 m/s then rebuilt 70% of its tiles, and the capacity that took
- * was not spent on the ground ahead). It keeps up to `WARM_SHARE` of the budget.
+ * was not spent on the ground ahead). It keeps up to `WARM_SHARE` of the budget, or
+ * the tier's own allowance where that is less (`WARM_TIER_SCALE`), and `AHEAD_SHARE` of that is
+ * for ground the camera is coming to.
  */
 export function earthTerrainBudget(
   base: TerrainPyramidBudget,
@@ -679,6 +698,11 @@ export function earthTerrainBudget(
 ): TerrainPyramidBudget {
   // The low-memory profile keeps less ground the camera cannot see: a narrower, coarser margin
   // past the view, no surround, and a smaller warm cache.
+  const maxHiddenBytes = Math.round(
+    lowMemory
+      ? memoryBudget * LOW_MEMORY_WARM_SHARE
+      : Math.min(memoryBudget * WARM_SHARE, base.maxHiddenBytes ?? Infinity),
+  );
   return {
     ...base,
     hysteresis: SELECTION_HYSTERESIS,
@@ -689,7 +713,9 @@ export function earthTerrainBudget(
       ? { surroundDetail: SURROUND_DETAIL, surroundDistance: SURROUND_DISTANCE }
       : {}),
     maxResidentBytes: Math.max(base.maxResidentBytes ?? 0, memoryBudget),
-    maxHiddenBytes: Math.round(memoryBudget * (lowMemory ? LOW_MEMORY_WARM_SHARE : WARM_SHARE)),
+    maxHiddenBytes,
+    // The low-memory profile bounds its forecasts by count below, within the total cap.
+    ...(lowMemory ? {} : { maxAheadBytes: Math.round(maxHiddenBytes * AHEAD_SHARE) }),
     ...(lowMemory
       ? {
           reserveForLoads: true,
@@ -710,16 +736,28 @@ export function earthTerrainBudget(
 }
 
 /**
+ * Most generated buildings kept, whatever the memory budget, unless the tier asks for more. Tiles
+ * still loaded share their buffers with this cache, so it costs only what it holds of tiles that
+ * are not: at a quarter of a workstation's 2 GiB that came to 227 MiB over Seattle.
+ */
+const WORLDGEN_CACHE_LIMIT = 320 * MIB;
+
+/**
  * Generated buildings kept in CPU memory: what a tile's return needs after leaving the cache. In
  * the low-memory profile it is the tier's own allowance, no more (a returning tile is generated
- * again rather than kept).
+ * again rather than kept). None where `releaseUploads` frees geometry once it is on the GPU: a
+ * tile draws from the very arrays kept here, so by the time it returned they would be empty.
  */
 export function earthWorldgenCacheBytes(
   tierBytes: number,
   memoryBudget: number,
   lowMemory = false,
+  releaseUploads = false,
 ): number {
-  return lowMemory ? Math.min(tierBytes, memoryBudget / 8) : Math.max(tierBytes, memoryBudget / 4);
+  if (releaseUploads) return 0;
+  return lowMemory
+    ? Math.min(tierBytes, memoryBudget / 8)
+    : Math.max(tierBytes, Math.min(memoryBudget / 4, WORLDGEN_CACHE_LIMIT));
 }
 
 /**
@@ -751,6 +789,14 @@ function defaultQualityCeiling(lowMemory: boolean): number {
   return browserDeviceMemory().touch === true ? 3 : 4;
 }
 
+/**
+ * How near the camera is, in meters, to tiles that keep the page's copy of their geometry, and how
+ * far from it they give it up. Collision reads it, within some 100 m of what flies or walks; the
+ * rest is for the time a tile's copy takes to read back (a second or so for a jet at 250 m/s).
+ * The low-memory profile leaves positions in place: reading buffers back is not proven on phones.
+ */
+const EARTH_PAGE_COPIES = { near: 250, far: 400 };
+
 /** Resolve startup and streaming policy before opening any terrain or allocating the first shadow map.
  * Explicit quality choices are independent of Auto's starting level and ceiling. */
 export function earthRenderProfile(
@@ -767,12 +813,15 @@ export function earthRenderProfile(
   qualityCeiling: number;
   memoryBudget: number;
   releaseUploads: boolean;
+  /** Where tiles keep the page's copy of their geometry (terrain's `pageCopies`). */
+  pageCopies?: { near: number; far: number };
   semanticCache: { decodedTileCache?: number };
   heightCache: { maxDecodedArchiveTiles?: number };
   admission: EarthAdmissionLimits;
 } {
   const lowMemory = options.lowMemory ?? earthLowMemoryDevice();
   const backend = options.backend ?? 'webgl';
+  const releaseUploads = options.releaseUploadedGeometry ?? true;
   const qualityCeiling = Math.max(
     0,
     Math.min(5, Math.floor(options.maxQualityLevel ?? defaultQualityCeiling(lowMemory))),
@@ -783,7 +832,8 @@ export function earthRenderProfile(
     initialLevel: Math.min(qualityCeiling, earthInitialQualityLevel(), lowMemory ? 1 : 3),
     memoryBudget:
       options.memoryBudget ?? (lowMemory ? EARTH_LOW_MEMORY_BUDGET : earthMemoryBudget()),
-    releaseUploads: options.releaseUploadedGeometry ?? lowMemory,
+    releaseUploads,
+    ...(releaseUploads && !lowMemory ? { pageCopies: EARTH_PAGE_COPIES } : {}),
     semanticCache: lowMemory ? { decodedTileCache: LOW_MEMORY_TILE_CACHE } : {},
     heightCache: lowMemory ? { maxDecodedArchiveTiles: LOW_MEMORY_HEIGHT_TILES } : {},
     admission: lowMemory

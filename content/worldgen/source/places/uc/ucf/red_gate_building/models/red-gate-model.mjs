@@ -11,6 +11,7 @@ import {
   mappedSolid,
 } from '../../../../../../../../packages/worldgen/scripts/signature-tower-expansion-models.mjs';
 import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 const parts = new Map(
@@ -567,7 +568,7 @@ function build(out, level) {
   buildWings(out, level);
   tower(out, level);
 }
-export function buildSkyline(out) {
+export const buildSkyline = layered(function buildSkyline(out) {
   for (const { plan, relativeGrade, height } of wings) {
     mappedSolid(out, 'pale', plan, Math.min(...relativeGrade) - 1.85, height, stone);
   }
@@ -603,8 +604,8 @@ export function buildSkyline(out) {
   loft(out, 'metal', roof, bronze);
   tube(out, 'metal', [0, 134.6, 0], [0, 138, 0], 0.23, bronze, 6);
   centralPortico(out, 0);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+});
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));
 export const buildMaster = buildCloseup;

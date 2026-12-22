@@ -18,4 +18,4 @@ Operator describes the main limestone/timber/red-tile house, annexe and out-hous
 
 Independent160m65x65field/4225samples/one rawTerrariumtile unchanged after acquisition.2.5mgrid and4.33moutputpixels may oversample coarser native DEM and include urban/vegetation returns. Preview replaceFootprint=false; actual compatible host ground/threshold contact unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=quaid_e_azam_house`. Add `--check` to verify exact regeneration. 31789 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=quaid_e_azam_house`. Add `--check` to verify exact regeneration. 32376 triangles; 6 materials; no embedded photographs.

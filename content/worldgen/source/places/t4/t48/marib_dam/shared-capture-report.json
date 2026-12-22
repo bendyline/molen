@@ -1,19 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.marib_dam",
-  "inputHash": "sha256:a1e784b21c23765338f8dd65216f923fe3153b8bb55a85da4317a571960d97a9",
-  "sourceHash": "sha256:a3947b36cc5da526a22c5e2dc8647490a4a277d44184c3678a6c366fa6b984a6",
-  "runtimeHash": "sha256:49307c3d725c858893583f7287f08bba1221fdb47c06ee4e660db7d46a56efb1",
+  "inputHash": "sha256:4036e8330841f894bdae09f9913c925524e3e9a131524d22ec0c3bc46a1eee36",
+  "sourceHash": "sha256:78654102cfbec500126d2a7020bdb61188d283d4a2ff4e1a8da69752a3a0dcf3",
+  "runtimeHash": "sha256:a3a3866c65682f6614605e8e3a8ed6a2a89b7af0586b9732ec3807958aaca71f",
   "reviewGroundY": -40,
-  "fixtureHash": "sha256:226c60fd4dad28afd758f6f72895bf130045d5602ea5706903ef49d3ae1ed754",
-  "viewingDate": "1843-07-31",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:c6dd0f0eadcd9f5559c33cecf281eaaf3b17fd294ad856d4832261ea8ab494b1",
   "footprintLabel": "Whole ancient dam architectural topology and independent north/south controls; explicitly estimated masonry extents, not a surveyed modern footprint.",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:03b63494dce08b858ca30080fdbed9372b51f974535824e863ba0bac231d52e1",
+  "placementHash": null,
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_sandstone": {
       "path": "materials/stone_sandstone.matgraph.json",
@@ -27,15 +26,15 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:b6686ef9f053847b330e1b185cee0bd93eeca277555b3497f58c10c018bda8f4",
+      "hash": "sha256:6cbf718661f83eaa6f6254c6bf00238f68f165cf64a6634dcfbe09d89ed4ccd4",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -43,20 +42,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -70,53 +57,51 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8cfe10e0166d3c621869c613b1cc34b87a5bdf688c640faaf2ba1e057dec5dbb",
+      "hash": "sha256:4799ae0d24c798f7d481a87e625543bf63a00c325ecb783552a59aa36eab0383",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -124,20 +109,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -151,53 +124,51 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:76689947ec173329aeedc6036c63c57369829adc5bb32f2c64783a72d73903d6",
+      "hash": "sha256:96ed19412d6831b3e0174fdff847d063ecf3cfa462cccce339fc2352475febcc",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -205,20 +176,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -232,53 +191,51 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:02bbbcd22fabea68f4c6afe41c5d14eae014ddd974a3a0f3e20c881e8e824e2b",
+      "hash": "sha256:81dcdbfb51ded050a4b8259ddfa973ceb86fdbcde62381f28f6f9f2c5ec94842",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -286,20 +243,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -313,45 +258,43 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/whole-ancient-dam-and-open-central-breach.png",
-      "hash": "sha256:5d99329e436349f684842870d306004925be740c4a432c93a3a8423666d7af74",
+      "hash": "sha256:81947383ab835ee6bb771bc0de6ab873ba72ec0e7b92533b435ddd74f41d4a61",
       "camera": {
         "name": "whole-ancient-dam-and-open-central-breach",
         "position": [
@@ -367,8 +310,8 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -376,20 +319,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -403,45 +334,43 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/northern-three-massifs-open-sluices-and-long-mole.png",
-      "hash": "sha256:7c01b7339c1a27b069ac7305212f0a542d38290a7c17f800f9b2e3562f612c06",
+      "hash": "sha256:d42232269bbb163bd4d0409826ef23e6537381de199dbbe9eed82fa22f9e96ea",
       "camera": {
         "name": "northern-three-massifs-open-sluices-and-long-mole",
         "position": [
@@ -457,8 +386,8 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -466,20 +395,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -493,45 +410,43 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/southern-two-massifs-open-channel-and-retaining-mole.png",
-      "hash": "sha256:402d65aca8dfe7ee581292c8aec9f99b62958efcc5341ef44465d7b21c88223a",
+      "hash": "sha256:89985366521e949decfca5e1bdfe59681e3e44b2a7991e09343e8bab677ad5c4",
       "camera": {
         "name": "southern-two-massifs-open-channel-and-retaining-mole",
         "position": [
@@ -547,8 +462,8 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -556,20 +471,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -583,45 +486,43 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     },
     {
       "path": "shots/shared/northern-distribution-basin-and-curved-revetment.png",
-      "hash": "sha256:f1a20bb64518f71eaee0c0959bcdc08456206fe207ae7cd3a8db2135a5f10d67",
+      "hash": "sha256:56834b5a15cc059ae7fee571200d65181bb7e7edd5f6c618caa71bc1157a81d0",
       "camera": {
         "name": "northern-distribution-basin-and-curved-revetment",
         "position": [
@@ -637,8 +538,8 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
@@ -646,20 +547,8 @@
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 19347,
+        "triangles": 21821,
         "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
           "min": [
             -176.5603485107422,
             -8.67490005493164,
@@ -673,121 +562,38 @@
         },
         "reviewGroundY": -40,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6c48f2be-c6a6-4544-8010-32ce612b6807",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "fad5ff05-191b-49c6-90dd-24b5a431e051"
         },
         "loads": [
           "molen.worldgen.structure.marib_dam"
         ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.tile_mosaic": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
           "molen.worldgen.material.stone_sandstone": 1,
           "molen.worldgen.material.earth_rammed": 1
         },
         "draws": 3,
-        "renderedTriangles": 19349
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:2b890aa2e0aaab61bc5dfa1bc899d5eb430f6b3df02b35d75e16c59b8f73e2bc",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.marib_dam",
-        "mode": "geographic-flat-terrain",
-        "placementId": "marib-dam",
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 0,
-        "meshes": 2,
-        "triangles": 19347,
-        "bounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -176.5603485107422,
-            -8.67490005493164,
-            -684.415771484375
-          ],
-          "max": [
-            184.32369995117188,
-            7.939300060272217,
-            442.1898193359375
-          ]
-        },
-        "reviewGroundY": -40,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "f3ef120c-d349-457e-b611-e37b4cd7821b",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "6f61ef44-c498-4f81-905c-7884fe67a68c"
-        },
-        "loads": [
-          "molen.worldgen.structure.marib_dam"
-        ],
-        "selectionBounds": [
-          45.26281215050411,
-          15.394811739417056,
-          45.27571584949587,
-          15.407252074567781
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "marib-dam",
-            "coordinate": [
-              45.26977499766256,
-              15.404496984150185
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "marib-dam"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": true,
-        "groundCutoutProbes": 27,
-        "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.earth_rammed": 1
-        },
-        "draws": 4,
-        "renderedTriangles": 19349
+        "renderedTriangles": 21823
       }
     }
   ],
@@ -797,10 +603,7 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": false,
-    "visibleCapped": true,
+    "applicable": false,
     "unchanged": true
   },
   "errors": [],

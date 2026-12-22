@@ -14,4 +14,4 @@ The historic refractor is posed behind an open shutter and shown as a static vis
 
 The approach follows the mapped southern footprint, with simpler stair and pavement geometry over the original hill elevation.
 
-Build: `node content/worldgen/source/places/sw/swb/newall_telescope/models/generate-newall-telescope.mjs`. Add `--check` to verify exact regeneration. 7702 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sw/swb/newall_telescope/models/generate-newall-telescope.mjs`. Add `--check` to verify exact regeneration. 11589 triangles; 6 materials; no embedded photographs.

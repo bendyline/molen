@@ -25,7 +25,7 @@ Mapped footings and court reproduce separately attributed OpenStreetMap data und
 
 ## Model and axes
 
-7,590 triangles; 22,770 vertices; 6 material groups; 914,540 bytes. Native bounds: -73.500, -6.145, -56.326 to 60.400, 41.000, 56.326. Source hash: `sha256:ddc907beb6d25929c6d0b664f65919ce33ef6a5e9ae28ba3633385e634281cce`.
+9,417 triangles; 28,251 vertices; 6 material groups; 1,133,788 bytes. Native bounds: -73.500, -6.145, -56.326 to 60.400, 41.000, 56.326. Source hash: `sha256:9bc869842a57a10cde0384f6c7c57ed13590f7f5a816240a96403eb42e7e4975`.
 
 {"up":"+Y","lateral":"+X approximately east along cached map axis; signed registration pending","longitudinal":"+Z approximately south; entrance faces native -X","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

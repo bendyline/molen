@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { layered } from './layered-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -1140,10 +1141,10 @@ function build(target, d) {
   sideLoggia(out, face, d);
   annex(face, d);
 }
-export const buildKocatepeSkyline = (o) => build(o, 0),
-  buildKocatepeDistrict = (o) => build(o, 1),
-  buildKocatepeStreet = (o) => build(o, 2),
-  buildKocatepeCloseup = (o) => build(o, 3);
+export const buildKocatepeSkyline = layered((o) => build(o, 0)),
+  buildKocatepeDistrict = layered((o) => build(o, 1)),
+  buildKocatepeStreet = layered((o) => build(o, 2)),
+  buildKocatepeCloseup = layered((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const kocatepeStudy = {
   id: 'kocatepe_mosque',
@@ -1154,7 +1155,7 @@ export const kocatepeStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

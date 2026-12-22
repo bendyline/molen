@@ -17,7 +17,7 @@ Five existing shared256-square ashlar,granite,ceramic roof tile,plain wood and g
 
 ## Model and axes
 
-11,673 triangles; 35,019 vertices; 6 material groups; 1,404,456 bytes. Native bounds: -35.500, -5.200, -19.000 to 34.150, 37.500, 45.578. Source hash: `sha256:dcb5d3487564bc675b524402f6d318b8ff8ca876544e16b5c752363993fe4e54`.
+11,679 triangles; 35,037 vertices; 6 material groups; 1,405,176 bytes. Native bounds: -35.500, -5.200, -19.000 to 34.150, 37.500, 45.578. Source hash: `sha256:2dfee9ff2ac51a8c82cb1bc3fc9d4fee94b880ea4ad66dc8b7a528648686e4f3`.
 
 {"x":"east toward choir","y":"up","z":"south toward cloister courtyard"}
 

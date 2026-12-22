@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.canyon_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.canyon_hotel",
-    "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c"
+    "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c"
   },
-  "sourceHash": "sha256:6330cb16e00680abb1b271a8e34ff726cef61bb13b3baf4ef24a1b24f636cd0a",
-  "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:f7b86dd5272f011063bf668932cad580a7993a8c2f7278f60e102369f8518106",
+  "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
-      "bytes": 96784,
-      "gzipBytes": 17181,
-      "triangles": 984,
-      "cpuBytes": 90648,
-      "gpuBytes": 90648,
+      "hash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
+      "bytes": 98972,
+      "gzipBytes": 18275,
+      "triangles": 1000,
+      "cpuBytes": 92836,
+      "gpuBytes": 92836,
       "errorMeters": 3.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
-      "bytes": 266920,
-      "gzipBytes": 42012,
-      "triangles": 2963,
-      "cpuBytes": 260744,
-      "gpuBytes": 260744,
+      "hash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
+      "bytes": 284096,
+      "gzipBytes": 44752,
+      "triangles": 3137,
+      "cpuBytes": 277916,
+      "gpuBytes": 277916,
       "errorMeters": 2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2cf1fd953a877c22c2b614e7f201e7645e445aafc33148cf9cdde5bb47ab541e",
-      "bytes": 985888,
-      "gzipBytes": 154729,
-      "triangles": 12771,
-      "cpuBytes": 979688,
-      "gpuBytes": 979688,
+      "hash": "sha256:ea02b028c2a2b83808fba78cc972c09bbb0bfac49030ac1ac794d02f5e1209b6",
+      "bytes": 1006712,
+      "gzipBytes": 160227,
+      "triangles": 12977,
+      "cpuBytes": 1000508,
+      "gpuBytes": 1000508,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
-      "bytes": 2078864,
-      "gzipBytes": 307607,
-      "triangles": 24915,
-      "cpuBytes": 2072648,
-      "gpuBytes": 2072648,
+      "hash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
+      "bytes": 2099688,
+      "gzipBytes": 311981,
+      "triangles": 25121,
+      "cpuBytes": 2093468,
+      "gpuBytes": 2093468,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4dc3c918ae495e5b88b91167b298550abda88cc53d69809a009093cb3162bbc3",
+      "hash": "sha256:16dfd2e43212a4f175fd451c4631c557f7cb14604f9edfd7984f60a42367fabe",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -133,8 +140,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -150,17 +165,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:341036d960a4aad4da3522f18cd210513c3ea8998e12b1c25e77deaf698fa1fc",
+      "hash": "sha256:35dc42e0166bf1f98871fc303d9e7231584e5283c611cf9a13b530b3ccc37c2f",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -186,8 +201,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -203,17 +226,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cc63ab7149cc648097d7b8520557c89b8c9935035e12ae4b09627d8ef8b12de5",
+      "hash": "sha256:c74aafe0f905a4951f06e56f2aef66f92bbf1415f8c29690500afa0d17774651",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -239,8 +262,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -256,17 +287,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:69f030c1189a1b9cc3f2e4403b3a20d77a3ab954ffa650cce1f707223a30f876",
+      "hash": "sha256:48a41247a5a8da77afbbe032a9f761b75afe70ee76e0e15b51b8129f763ec0e3",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -292,8 +323,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -309,17 +348,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d84a99d67b9a01d445ed36e405e358459b2e18023dfc9abb30c28df75140ea8f",
+      "hash": "sha256:3a96747baa5086ce6531f600f1ec3733e39a362f979d48f7a8615937a8b3ba5f",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -345,8 +384,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -362,17 +409,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f6058b340c1428870cd7447b52cf5497460655568a3f2a3c21240dd09e9b26ab",
+      "hash": "sha256:a261a20762fcf00281773aa923e94c35cc55c6526bdee491c76fc0c9d5f334ef",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -398,8 +445,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -415,17 +470,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:bb297221361b9920af0eda1d92095fe0483b99d840035153c5af628b4fb41042",
+      "hash": "sha256:fb9443a2f54d3c3497420e8ec57b302fa86dae2a24bd8c9661f3f6ce5ffb48d1",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -451,8 +506,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -468,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5a5a14eee6a3e6b037cc72a61d57f895288dae81b2c086872615e6190bd40fba",
+      "hash": "sha256:7a27a97c8ac465dac740af90177aafb6ae9dd93e89250db460b3b4772616eab0",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -504,8 +567,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -521,17 +592,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c6f28d8cc1622bc7d0c1784d59cb214abb6db89bb9a4a453a7f97d36002751d5",
+      "hash": "sha256:76553f8c338bd44e4580e64115b30b05a0ad4a9c78c7dd2cc5ba93a2ecb7b701",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -557,8 +628,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -574,17 +653,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1601fbb9ddc7f42f3992f82c09e9122bb864a898bd92f9302c2cbbf374cdeb2f",
+      "hash": "sha256:09e1dac7cc3159d296d1270473e4479cf2c502577ac5220a0b6e4d294034e0aa",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -610,8 +689,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -627,17 +714,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3f04fa1be09d9f4ef36477f247c4447fd16ff71e009b76fcabf7f84c41c0f659",
+      "hash": "sha256:eaadbf922bf75f94a0c6f98d89ad5c5914f8faab3ce48e4512f542cf7bc1b361",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -663,8 +750,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -680,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bfa37c204b1996f04f8e631c381ab89fcb14ece34847f9d9a08e47738727f34f",
+      "hash": "sha256:8e9c2338a0af335c9c69c0c1070fc0c3b4c1a5c6176d309787b277ce5e82f403",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -716,8 +811,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -733,17 +836,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5e6d0c3bdbcafd887f77f39f23f83bc15a4a28c3f5dc6e9acddf29f56d41aadf",
+      "hash": "sha256:d1118598d911a5d05514242f0cc1404cb67bc2b42983aff60b49dd6f28cd9058",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 32935,
+        "triangles": 32952,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -769,8 +872,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -786,17 +897,17 @@
     },
     {
       "path": "medium-fi/whole1911-south-front-and-long-dormered-wings.png",
-      "hash": "sha256:3b9e6121d97daf4a66dc39b226ae11ac1f4f47f362d52b7517a14a073655750d",
+      "hash": "sha256:f9f4ee8ae02c10b7eebadc445dc3c97dfff50fdcaa9a47053e3c1362470ff299",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -822,8 +933,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -839,17 +958,17 @@
     },
     {
       "path": "medium-fi/whole-north-service-range-and-roof-junctions.png",
-      "hash": "sha256:0b88838f362ceb3af214717795c3b8088f0380f6fd35232e422ed9e49a73d9da",
+      "hash": "sha256:ba5a9dd0aa55a6c0f5890da15eceec902ab1ffe44d9b549b6e32f0cd8a71f319",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -875,8 +994,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -892,17 +1019,17 @@
     },
     {
       "path": "medium-fi/south-lounge-glazing-gable-and-east-porch.png",
-      "hash": "sha256:979426ff3efc75fc3642f06ae849fad781273512a66585a40ab740bbca386948",
+      "hash": "sha256:731023aba800205f33c6c30e5e6bdbabf4a00593ff9189c4775c0530452424fe",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -928,8 +1055,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -945,17 +1080,17 @@
     },
     {
       "path": "medium-fi/real-open-porte-cochere-and-sloping-arcade.png",
-      "hash": "sha256:214a8972ff2e675a0c03a6a8c664b15d02f18194888c45873b494b764516d840",
+      "hash": "sha256:a18d41686b724ff0886da01581b967bad0b16ddfc72588bfe3672d03590853ef",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -981,8 +1116,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -998,17 +1141,17 @@
     },
     {
       "path": "medium-fi/whole-hotel-skyline.png",
-      "hash": "sha256:d28eb849d3cd6a63c16ddd4df0f4900f66e592fbe769df6f528a728494d00db4",
+      "hash": "sha256:57c1bd9e46406b163e9b8f945f3e7bad8bb84e4c8e7ae8ba6bd2588de28f7ac7",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1034,8 +1177,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1051,17 +1202,17 @@
     },
     {
       "path": "medium-fi/whole-hotel-district.png",
-      "hash": "sha256:4aef5afd696de8133787dc8dec09f72928b639ac21bb26c71a0027b8488a1dca",
+      "hash": "sha256:2fbd1de3d270ccd7f76c17c3c3dc0dd0f497e5fcd3bbf7a31724f18aeb833e40",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1087,8 +1238,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1104,17 +1263,17 @@
     },
     {
       "path": "medium-fi/whole-hotel-street.png",
-      "hash": "sha256:dc5791fd2cb31be4b5a941f5bb7ccc76b8f8760ea459b06c07e4a4065185d0a0",
+      "hash": "sha256:185d874947f345638438805374ba4582fbe53f57d099c3451dc4fb9d9d2b14ec",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:2cf1fd953a877c22c2b614e7f201e7645e445aafc33148cf9cdde5bb47ab541e",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:ea02b028c2a2b83808fba78cc972c09bbb0bfac49030ac1ac794d02f5e1209b6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50962,
+        "triangles": 51169,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1140,8 +1299,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1157,17 +1324,17 @@
     },
     {
       "path": "medium-fi/whole-hotel-closeup.png",
-      "hash": "sha256:bc545775b1678dc1a51029205ba8a6137cfe16fbbb122a94d9619de3e49175c7",
+      "hash": "sha256:0cddd5b1f198333163e59b15044620c77d15f2cdbebf97339e9ffecde717f7a3",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1193,8 +1360,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1210,17 +1385,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d079674ad2cae99e7ab457990e1a2068214b89f5f941ae0f42c7cc65c9c1c4de",
+      "hash": "sha256:a5a97cd1b8ba92af91320d30ecb46b5799b710e67d37a6b91b15a0d5fddbe848",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:a8c289120a8f4072e96dff7fd00d5b53e9a3b0b079a8567cfd53ef3099e74677",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:6de80454dd83c01e590e3272af6cf1a75bf2bf2fe99603ba9f12331b77bd2f24",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39175,
+        "triangles": 39192,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1246,8 +1421,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1263,17 +1446,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f6058b340c1428870cd7447b52cf5497460655568a3f2a3c21240dd09e9b26ab",
+      "hash": "sha256:a261a20762fcf00281773aa923e94c35cc55c6526bdee491c76fc0c9d5f334ef",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:0ffab1c4014f370070f0aa83745588efbc111700dbbcd37dfede960034838ad2",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:0d17a08d04dc249bdf75b2d78e40cef26fef12663ef62277b565ee873f8a8207",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41154,
+        "triangles": 41329,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1299,8 +1482,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1316,17 +1507,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6b30f4c322af87bed6a4f435b0d04f692b795a1e9f29a224fad04c5d002c7bad",
+      "hash": "sha256:c5ce238f8246ec4770bfa0c634e3e4b87a00740dae451d7eadae62b3a3b49c89",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:2cf1fd953a877c22c2b614e7f201e7645e445aafc33148cf9cdde5bb47ab541e",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:ea02b028c2a2b83808fba78cc972c09bbb0bfac49030ac1ac794d02f5e1209b6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50962,
+        "triangles": 51169,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1352,8 +1543,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,
@@ -1369,17 +1568,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cdb048b2ddf7b9d8e6bc22431341df10c528b8f06eb80edc7a866889d5130196",
+      "hash": "sha256:fbd4efd570dc47b5222b4430a455a19f1f2df0e1ecbc0c7b50f78c7944605bd9",
       "state": {
         "assetId": "molen.worldgen.structure.canyon_hotel",
-        "runtimeHash": "sha256:30613d0cc3c8cb2bc4c6deb64f3aac33d9838e319a8c7ee6ef54540d9f8b341c",
-        "lodHash": "sha256:cff6a74a2cc6257c0a76952c8b7f62a67935bc11c104ab7a1bacb55ad95eb68f",
+        "runtimeHash": "sha256:0bb21c61c116f68819c240e141a0eb8cf7f3929663f118d02b695130316d0a9c",
+        "lodHash": "sha256:4db02d4bfefaec18204158320b998aaa5c57f9365ed64c0e0a838fdf2e4d00a0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 63106,
+        "triangles": 63313,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9x/9xc/canyon_hotel/terrain-review.terrain.json",
@@ -1405,8 +1604,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.12,
+        "reviewCenter": [
+          0,
+          11.176,
+          -24.62
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 28,
           "outlines": 6,

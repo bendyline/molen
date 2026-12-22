@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { layered } from './layered-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -355,10 +356,10 @@ function build(o, _f, d = 3) {
   shaft(o, d);
   crown(o, d);
 }
-export const coltejerSkyline = (o, f) => build(o, f, 0),
-  coltejerDistrict = (o, f) => build(o, f, 1),
-  coltejerStreet = (o, f) => build(o, f, 2),
-  coltejerCloseup = (o, f) => build(o, f, 3);
+export const coltejerSkyline = layered((o, f) => build(o, f, 0)),
+  coltejerDistrict = layered((o, f) => build(o, f, 1)),
+  coltejerStreet = layered((o, f) => build(o, f, 2)),
+  coltejerCloseup = layered((o, f) => build(o, f, 3));
 export const coltejerModel = {
   id: 'coltejer_building',
   key: 'coltejer_building',
@@ -367,7 +368,7 @@ export const coltejerModel = {
   title: 'Coltejer Building, Medellín',
   category: 'civic',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: layered(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-280, 125, 120],

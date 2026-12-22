@@ -6,6 +6,7 @@ import nativeFrame from '../../../content/worldgen/source/places/f2/f25/notre_da
 };
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -743,10 +744,18 @@ export function notreDameBasilicaMontreal(o, frame = nativeFrame, d = 3) {
   front(o, d);
   for (const [x, z] of frame.geometry.towerCentersLocal) tower(o, x, z, d);
 }
-export const notreDameBasilicaMontrealSkyline = (o) => notreDameBasilicaMontreal(o, nativeFrame, 0);
-export const notreDameBasilicaMontrealDistrict = (o) =>
-  notreDameBasilicaMontreal(o, nativeFrame, 1);
-export const notreDameBasilicaMontrealStreet = (o) => notreDameBasilicaMontreal(o, nativeFrame, 2);
+export const notreDameBasilicaMontrealSkyline = outward(
+  (o) => notreDameBasilicaMontreal(o, nativeFrame, 0),
+  { maxTriangles: 1000 },
+);
+export const notreDameBasilicaMontrealDistrict = outward(
+  (o) => notreDameBasilicaMontreal(o, nativeFrame, 1),
+  { maxTriangles: 4000 },
+);
+export const notreDameBasilicaMontrealStreet = outward(
+  (o) => notreDameBasilicaMontreal(o, nativeFrame, 2),
+  { maxTriangles: 16000 },
+);
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.91, metallic: 0 },
@@ -761,7 +770,7 @@ export const notreDameBasilicaMontrealModel = {
   recipe: 'structure-notre-dame-basilica-montreal.mjs',
   cell: 'f2/f25',
   title: 'Notre-Dame Basilica, Montreal',
-  build: notreDameBasilicaMontreal,
+  build: outward(notreDameBasilicaMontreal),
   surfaces,
   brief:
     'Principal Montreal limestone Gothic Revival basilica: twin square65m towers with paired lancets,louvres,rose windows,octagonal corner colonnettes,crenels and eight slender pinnacle tips; deeply recessed triple entrance portico,three statuary niches with robed saints,blind pointed arcade and central cross; low-pitched copper main roof,four wide transomed nave bays per side,raised rear end bay,roofline pinnacles,lower masonry,basement entrance canopy and raised east-tower door/stair. Native western low projection remains estimated. Rear Sacred Heart chapel,adjacent seminary,interiors,scaffolding,banners and street scenery excluded.',

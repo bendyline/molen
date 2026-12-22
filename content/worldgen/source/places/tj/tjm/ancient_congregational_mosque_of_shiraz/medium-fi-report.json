@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-    "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f"
+    "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547"
   },
-  "sourceHash": "sha256:d6f6afa7755d5c5f379338570099606caacc3311a15ccaf049499cc335eddfc9",
-  "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:90b835eba67334b3a2b11bafc29fa6e928d4b0d7e6c550a1d604ad1d564c698d",
+  "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
-      "bytes": 69072,
-      "gzipBytes": 19304,
-      "triangles": 847,
-      "cpuBytes": 60560,
-      "gpuBytes": 60560,
+      "hash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
+      "bytes": 79748,
+      "gzipBytes": 22052,
+      "triangles": 1000,
+      "cpuBytes": 71232,
+      "gpuBytes": 71232,
       "errorMeters": 3.18,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
-      "bytes": 243264,
-      "gzipBytes": 67156,
-      "triangles": 3515,
-      "cpuBytes": 234680,
-      "gpuBytes": 234680,
+      "hash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
+      "bytes": 276276,
+      "gzipBytes": 73602,
+      "triangles": 3999,
+      "cpuBytes": 267680,
+      "gpuBytes": 267680,
       "errorMeters": 1.09,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b8855865d7c1d411241dfd5af67095e2affa38fe8366a9096a2ad983403118a0",
-      "bytes": 553304,
-      "gzipBytes": 149856,
-      "triangles": 7659,
-      "cpuBytes": 543512,
-      "gpuBytes": 543512,
+      "hash": "sha256:ee74b3caa11786c709f9d5f05cdb56de620586b8f45a43783edff24873d5024c",
+      "bytes": 712324,
+      "gzipBytes": 189531,
+      "triangles": 10005,
+      "cpuBytes": 702528,
+      "gpuBytes": 702528,
       "errorMeters": 0.37,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
-      "bytes": 695708,
-      "gzipBytes": 192478,
-      "triangles": 9739,
-      "cpuBytes": 685916,
-      "gpuBytes": 685916,
+      "hash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
+      "bytes": 896764,
+      "gzipBytes": 246416,
+      "triangles": 12725,
+      "cpuBytes": 886968,
+      "gpuBytes": 886968,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:54a4883d126c1f481fad5957ec3fa662104c6236bf8911e61548d1bad01db334",
+      "hash": "sha256:0591d5449df0ff1f8527eb1c6946a54b939c733d75a01c783e55ba7deb5a417f",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -153,22 +160,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:cbc5ade534461ab0c7820deebd41108916d6c05a8145976b14befd3a0713e213",
+      "hash": "sha256:a79797f2313b2dd0863cb466ed53e1267d4337736143f508d59444ad64245e3d",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -207,22 +214,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:106515fe1d8ccb275d8d9240719c65e99c570354e4a538fce1f29455bba25492",
+      "hash": "sha256:d368dd7a4fcbc244d2551d8b7ce377ad5b6dd9802cdb79181b69cb754d2af6e7",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -261,22 +268,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4eccc4bcb87a68984cf03dddebb3f786b17da658809808cd39d8bf84432af7df",
+      "hash": "sha256:66587e61c73c7e00be68f8f68e0066dc4c92b35e6c8d6cf78bb4b3fb09c0b898",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -315,22 +322,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ce9b984de528efc7b272aa18bc90806774e2a209fa432f9840c9ca3fe8a7b85c",
+      "hash": "sha256:d1efe9c6242b2da929629ce35e5431ca3c20ab2cde9ecd479c7cac7d4804db4c",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -369,22 +376,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fa86e8c31a3407d17b68ddcf9e9a40b57e1ef49628b37845629b2b61f0ae357f",
+      "hash": "sha256:e4a568f9c2c3ca16c63e066405cd2e0f422672c8897ced19476d4d62c204a328",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -423,22 +430,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6e1466d85ce46c49dfebe89a6ccced9f56c5e22b0c20f0b10799c0162bd5a703",
+      "hash": "sha256:1e7adaa6385c3830edf9ece96f0e16899681cd2a9426d34629d9378a07d74749",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -477,22 +484,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a2864e8e0801608633a1b33b6788c4cb3364827df358b2d0da3ebefd4f0cd303",
+      "hash": "sha256:74fe39ecbd04dc2fb2d2f681e0b2f82c6a78c7eb669953f6e309c7e6117c831c",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -531,22 +538,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2a55326551688b6f1e63140c7f6cd0d5da69a720796c1c34eb4832dda15d7ed5",
+      "hash": "sha256:c5acd51cca7b7e6026e6ffe77d97ea4b35ded454a3d5a0d6c8f56706090d9301",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -585,22 +592,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b0fe436ae3460892b76883ed7f9b10da83d5dd4ada6dfef33d1aa366e39ab1cb",
+      "hash": "sha256:69b073ff848f42b12922786e30b56b2511b6ce7f6a5ec143c0652df40cc366b7",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -639,22 +646,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c26ed59e854da0db822442aebccc86cc22b260489977fe6c2b1f10a5c6ad9f70",
+      "hash": "sha256:a4b58918d9bf48049e8a3b85f0ff8ff58584d890b74ae227714815f57baf9fd0",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -693,22 +700,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:10869af39b6d7aebb12ec3c52bb44475993df1939311225c55245b988206423d",
+      "hash": "sha256:7347165dae1134327a08441a1d17e4e0b332cbadb55207124a6d0c1f9b997d1c",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -747,22 +754,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a60705f0c595cf0179c91271859b6e4ab795b4f513b4b823fede2e50d11f6fd9",
+      "hash": "sha256:a9dc486de2800c186b8e55cbc86657cf8b41a03e7c89fae39d7f70b7217259d2",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 131921,
+        "triangles": 132074,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -801,22 +808,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/khuda-khane-and-open-loggias.png",
-      "hash": "sha256:a5609e65721d1061b54316fe0bd03c718ab6a69eed90065620f2d0b4c0b8a7d1",
+      "hash": "sha256:3f8a31281d9913afed938da2bf8d09c10c649026dffb9dc8668da9b80c9b12b1",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -855,22 +862,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-iwan-and-turrets.png",
-      "hash": "sha256:71a72711fd72b438ccc4b6c14c24c6b65b8cb0f3c28b1a03b1287cfcf7da52bd",
+      "hash": "sha256:fa0d3487a0c7ed1a1d1d0cf06f660236ee1445b2169fc07343a2e099aebf6046",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -909,22 +916,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-court-and-mapped-mosque-perimeter.png",
-      "hash": "sha256:25727aaa4494385b07cd23524694d926c0b86c13518a6d694943570d32355213",
+      "hash": "sha256:ddf7647183e5cb99a1f457fb5244f18b3848e80de19ef18e016968ff50de6071",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -963,22 +970,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ancient-congregational-mosque-of-shiraz-skyline.png",
-      "hash": "sha256:319fc61304e699a50df422603e3ce08f8547ffabcb3ba70f86195c82b4e98a52",
+      "hash": "sha256:990d141b0bce5a3710d3495bec80d3b872a17ce4267077f88933da73ed76b122",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1017,22 +1024,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ancient-congregational-mosque-of-shiraz-district.png",
-      "hash": "sha256:c55cdd8e16e866f80f66ea401320d9dc65aa5c0cde29a6880601ca5ab477044b",
+      "hash": "sha256:bb110ca35b1640a40df36d7b36f8308e70ea2eab5b87bf0be54c5e279f0d5d29",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1071,22 +1078,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ancient-congregational-mosque-of-shiraz-street.png",
-      "hash": "sha256:4ee75ca665c591da8aa17a353deeb212db9644d2173526c5955a45bbe1a8d58b",
+      "hash": "sha256:e9c0785f108ff617a0e70dea056895e0f5ff17d5aeead0a10e14f082a667be01",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:b8855865d7c1d411241dfd5af67095e2affa38fe8366a9096a2ad983403118a0",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:ee74b3caa11786c709f9d5f05cdb56de620586b8f45a43783edff24873d5024c",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 144973,
+        "triangles": 147319,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1125,22 +1132,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ancient-congregational-mosque-of-shiraz-closeup.png",
-      "hash": "sha256:a87b6d9db429ad801cef907d70b53a498574bb42b8e5424cb3f9933819d69c4b",
+      "hash": "sha256:01f8fac6b81ee49395830ebafcd1de60ba2793a909aedd53a8313d8d205eb370",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1179,22 +1186,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:736d57e25ac959080b7f8fdc269c09e0bfa7ce13ca5e0a56611c3436348e746b",
+      "hash": "sha256:6722baee7c2e29ebf08fbeda8307a5145d09d4c0980a0f60d33a2d8fad5beb3e",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c91ec97bf39992a50efb1b1dd118ac608959656013ac9ef09b48f8871f0558ee",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:61e843591fcd52b040acd27fa1a7a0ba8d6e8ccc61f9e24e3fd47e21c6da6652",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 138161,
+        "triangles": 138314,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1233,22 +1240,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fa86e8c31a3407d17b68ddcf9e9a40b57e1ef49628b37845629b2b61f0ae357f",
+      "hash": "sha256:e4a568f9c2c3ca16c63e066405cd2e0f422672c8897ced19476d4d62c204a328",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:c402505fb304692fe477f6ef40eb231566ec6992fc31ba5cbbe0a7ab072dbe61",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:8ae6116528532a79fddabaaef3e4b269feddccb98a3565e6ae9061ed681648d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 140829,
+        "triangles": 141313,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1287,22 +1294,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6e3355e0e1a5f1cd296fc7a59b01b746ebdcb7f243e6518442fc02f5e96d25bc",
+      "hash": "sha256:11f2ad93a169f9bb19358476263c185c42ff66fd826d108017b82c1e929f5257",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:b8855865d7c1d411241dfd5af67095e2affa38fe8366a9096a2ad983403118a0",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:ee74b3caa11786c709f9d5f05cdb56de620586b8f45a43783edff24873d5024c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 144973,
+        "triangles": 147319,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1341,22 +1348,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:946c3c848aa060286b6ee7f08d8605ea008cccbbb0c28e2d377a23996209644e",
+      "hash": "sha256:1363dbdd138a916e2064eb400e85dcd71fc1a0b05416be299300c0b4bafeac7a",
       "state": {
         "assetId": "molen.worldgen.structure.ancient_congregational_mosque_of_shiraz",
-        "runtimeHash": "sha256:571db61580da88d7002fc2a227ae14a918db65da85c882a221add2f084d80e2f",
-        "lodHash": "sha256:7394bf68fe9cba2493bcb051a65d780357bcdb4ad904956fc70ec3ccac7f6d78",
+        "runtimeHash": "sha256:c396cf499bc2070f74abc834148dbbb5c2ad66729474ab523ef96d6def92a547",
+        "lodHash": "sha256:1aef8a7b5ede8774a7530eb16c8554745596137b68f79eb299de526ed3f2ac3b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 147053,
+        "triangles": 150039,
         "groundY": -32,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tj/tjm/ancient_congregational_mosque_of_shiraz/terrain-review.terrain.json",
@@ -1395,7 +1402,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.68,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

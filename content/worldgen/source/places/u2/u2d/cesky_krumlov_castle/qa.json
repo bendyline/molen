@@ -1,79 +1,39 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cesky_krumlov_castle",
-  "reviewedOn": "2026-10-13",
-  "inputHash": "sha256:2610f948382470f72b993b5d2d8bd21018917fa625baed4582b6a94a1fd6a400",
-  "sourceHash": "sha256:56a682e0532d3609db53b4c88cc63e5444d16d1cffdf094232913c0eb6f90f0e",
-  "runtimeHash": "sha256:75b074547db223bba21fb0b850df90a7e1079087beba5fe761fb585e948c6d9b",
-  "captureReportHash": "sha256:90d090dd3e41199c126bdf9bfc43b85bd85504a591dce0c621c06f47c9839794",
+  "reviewedOn": "2026-12-19",
+  "inputHash": "sha256:f1ec07c07ad5ba5b7747b1bd501af1d4990482237fac2914a0b85b71aa69e2bf",
+  "sourceHash": "sha256:7c04b10e4999cd04d603957fc5dffd204db3e5593e01e11e69b41145a047b5fc",
+  "runtimeHash": "sha256:5bc3a097c84cdb58fbafa9e4b4195bc9c80142d8ea29b24643801821dc6f2372",
+  "captureReportHash": "sha256:967bef168a74e1c1cdfdacb432d6a4c7aef44e9cef5a7310a4e9d2e16a9cc70e",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/decorated-tower-and-open-gallery.png",
-      "shots/upper-palace-and-two-courtyards.png",
-      "shots/cloak-bridge-arches-and-corridors.png",
-      "shots/theater-and-western-gallery.png",
-      "shots/lower-castle-and-first-court.png",
-      "shots/whole-castle-and-courtyard-plan.png"
+      "shots/turntable/angle_3.png"
     ],
-    "notes": "All 11 current portable/source-terrain views inspected, including the 1024x640 summary. Decorated tower with an open arcade, flared copper roofs and lantern; upper palace/two courtyard holes; lower Hradek; selected service ranges; theater, western gallery and stacked Cloak Bridge remain distinct. Bridge window facing/supports and redundant foundations were corrected. Sequential terrace simplification fixes the lost skyline paving."
+    "notes": "2026-12-19: By hand: The palace walls and the gables of the ranges now go up to the roofs, where the slopes met the walls above the eaves and one looked under them. From afar the smallest ranges keep open gable ends and, at the farthest level, the two courts too: the triangles for those levels are used up. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All 11 current portable/source-terrain views inspected, including the 1024x640 summary. Decorated tower with an open arcade, flared copper roofs and lantern; upper palace/two courtyard holes; lower Hradek; selected service ranges; theater, western gallery and stacked Cloak Bridge remain distinct. Bridge window facing/supports and redundant foundations were corrected. Sequential terrace simplification fixes the lost skyline paving.",
+    "captureReportHash": "sha256:967bef168a74e1c1cdfdacb432d6a4c7aef44e9cef5a7310a4e9d2e16a9cc70e"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:77315f914b027f0021d28fbc67226722f10c634773d3de4716ab071096af06fe",
+    "captureReportHash": "sha256:c84194e42956fc051bff3aac3530123b9c90d6a6de799e8bdad1ef1d111768f7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/decorated-tower-and-open-gallery.png",
-      "shots/shared/upper-palace-and-two-courtyards.png",
-      "shots/shared/cloak-bridge-arches-and-corridors.png",
-      "shots/shared/theater-and-western-gallery.png",
-      "shots/shared/lower-castle-and-first-court.png",
-      "shots/shared/whole-castle-and-courtyard-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All 11 current shared/geographic views inspected. Five existing 256-square graphs supply lime plaster, weathered limestone, ceramic tile, slate and painted metal with linear tints and metric UVs. Glass uses vertex color. Each graph loads once; unloading leaves zero live model geometries. The flat geographic fixture is complemented by source-terrain views."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All 11 current shared/geographic views inspected. Five existing 256-square graphs supply lime plaster, weathered limestone, ceramic tile, slate and painted metal with linear tints and metric UVs. Glass uses vertex color. Each graph loads once; unloading leaves zero live model geometries. The flat geographic fixture is complemented by source-terrain views."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e79764224909bd8888cc0de854a19cb222f8c6e13661a82095fcb7d3e9f8f8c2",
+    "captureReportHash": "sha256:4fd22146940b4df206f2cee6f28efb00aa193c50aba7874261bfd81acb6c0e2f",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/decorated-tower-and-open-gallery.png",
-      "medium-fi/upper-palace-and-two-courtyards.png",
-      "medium-fi/cloak-bridge-arches-and-corridors.png",
-      "medium-fi/theater-and-western-gallery.png",
-      "medium-fi/lower-castle-and-first-court.png",
-      "medium-fi/whole-castle-and-courtyard-plan.png",
-      "medium-fi/whole-krumlov-skyline.png",
-      "medium-fi/whole-krumlov-district.png",
-      "medium-fi/whole-krumlov-street.png",
-      "medium-fi/whole-krumlov-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/block-late-high.png"
     ],
-    "notes": "All 27 current Earth-lighting frames inspected: Economy/High, noon/late, three distances, untextured skyline, six details, four matching LOD views and four transitions. Tower, courtyard palace and stacked bridge remain recognizable. The first courtyard paving persists after the simplifier correction. Skyline uses simpler oriented service envelopes and omits minor footprints below250m2; district restores the selected compounds and an open arcade, street/closeup add frames, full reveals, bands and chimneys. Synthetic Bohemian neighbors and pale terrain are review context."
+    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All 27 current Earth-lighting frames inspected: Economy/High, noon/late, three distances, untextured skyline, six details, four matching LOD views and four transitions. Tower, courtyard palace and stacked bridge remain recognizable. The first courtyard paving persists after the simplifier correction. Skyline uses simpler oriented service envelopes and omits minor footprints below250m2; district restores the selected compounds and an open arcade, street/closeup add frames, full reveals, bands and chimneys. Synthetic Bohemian neighbors and pale terrain are review context."
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +53,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2d/cesky_krumlov_castle/models/source.glb\",\"hash\":\"sha256:56a682e0532d3609db53b4c88cc63e5444d16d1cffdf094232913c0eb6f90f0e\",\"bytes\":1658816,\"triangles\":13792,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/u2/u2d/cesky_krumlov_castle/models/source.glb\",\"hash\":\"sha256:7c04b10e4999cd04d603957fc5dffd204db3e5593e01e11e69b41145a047b5fc\",\"bytes\":2154176,\"triangles\":17920,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.glb\",\"hash\":\"sha256:75b074547db223bba21fb0b850df90a7e1079087beba5fe761fb585e948c6d9b\",\"bytes\":1658248,\"triangles\":13792,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.glb\",\"hash\":\"sha256:5bc3a097c84cdb58fbafa9e4b4195bc9c80142d8ea29b24643801821dc6f2372\",\"bytes\":2153608,\"triangles\":17920,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.skyline.glb\",\"hash\":\"sha256:82feb9b8eab965218392a7c07f8ce544d358da357ae69e8c55848464c8148cf1\",\"bytes\":101352,\"triangles\":966,\"materials\":1,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-84.55302429199219],\"max\":[204.2075958251953,54.5,84.1708984375],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.skyline.glb\",\"hash\":\"sha256:1af2fb57de8c5d820ef2a16e50dc835bf88df576a47b9477d7929ee1cb63b0f8\",\"bytes\":104728,\"triangles\":1000,\"materials\":1,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-84.55302429199219],\"max\":[204.2075958251953,54.5,84.1708984375],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.district.glb\",\"hash\":\"sha256:bf77b0485e090db5888f9038a40786220cc174e1c2eb136206d18beeae558f9a\",\"bytes\":381720,\"triangles\":3973,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.district.glb\",\"hash\":\"sha256:a417123653b564f73a212c3405e4c6abb42c84997db00e17b2ff744eff6539f3\",\"bytes\":379256,\"triangles\":4000,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.street.glb\",\"hash\":\"sha256:3da0b5740e0a16b0f947d0b0bfe6a7016276c2dd404c5bafef6018303a8afa8e\",\"bytes\":1257696,\"triangles\":12864,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.street.glb\",\"hash\":\"sha256:c5e581a89975ccfee3005970fad5bfa2a633fe731f588f834d9e9113d0f2d46b\",\"bytes\":1549188,\"triangles\":15999,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.closeup.glb\",\"hash\":\"sha256:87a0704181f344b1ae484b72808e94649c181a061afb1382cac084a128ccc949\",\"bytes\":1351188,\"triangles\":13792,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/u2/u2d/cesky_krumlov_castle/model.closeup.glb\",\"hash\":\"sha256:df6fc2a4d4c08eb793469a10b1cc68091ef17b6d4345b048897097cb47c5a409\",\"bytes\":1733224,\"triangles\":17920,\"materials\":6,\"images\":0,\"min\":[-247.34657287597656,-12.837445259094238,-83.9520034790039],\"max\":[205.91331481933594,54.5,84.06521606445312],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "57-component-transforms-and-courtyard-holes",

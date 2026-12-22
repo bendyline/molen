@@ -1,14 +1,14 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.salt_cathedral_of_zipaquira",
-  "inputHash": "sha256:a9abe2327e8f59096f4dc0078e2440ba00bbffcc9d276118c141daf5e982746a",
-  "sourceHash": "sha256:ef075779bab1839761923254589ef644af8f4a53db2e39a267381726e51ce03e",
-  "runtimeHash": "sha256:77c42e8f6655a0ddb571ee72c07c6ecf241dd374c6b8a24fe405da5ad84b3486",
+  "inputHash": "sha256:3ac9845173f1e3f217ced4d59ebd74e4b20ab3c682d228347b3e2dea24bb8766",
+  "sourceHash": "sha256:a32d45bab5d5c91f0cbf23e9f418f951337e4593807f3f6d53b8efe6abe15a59",
+  "runtimeHash": "sha256:fe3a2eb5ed523357c76ec329b4744b8ecedff78c6ae2ffa472d10edf04671192",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:f064941f43a3e52c7784d0323f75c01dc41b9511139312803b7dbbe0c8035e25",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:9735c2b3aea79c91627cec6ebd5d9397563da0771a2986bb1a4157cca7331738",
@@ -41,7 +41,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:eecef5a1729d644beb7eb3ad0504664e36d4f931297746359030e7a84b463fdc",
+      "hash": "sha256:ca87a20d9382f77d646f124f8965c377f7a90d8be3624ec30b4b58f2f863b14b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -57,7 +57,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -84,12 +84,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -108,20 +108,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:785747a8403cb182b5f36b2442e9144c18b4a3ade5c7c440e020f4e9072c15ff",
+      "hash": "sha256:4f43d214ac5ed5a66e2d194853cea535ed8701404a13aa8d6a30df1f10641e48",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -137,7 +146,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -164,12 +173,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -188,20 +197,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:da366731bf4f439354f6ee70c2145684b5b633e6517990e5ce1cc58684ecec09",
+      "hash": "sha256:b7547f7c77521a62c99c7da571a3c765043fa801f44ce34005fc80253a27e74e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -217,7 +235,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -244,12 +262,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -268,20 +286,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:211cdc29545e15d77fcfc1946f7fda0b1b586cb1516d736235be09bbf71fcbc2",
+      "hash": "sha256:955a098c4006b7ff288b0a8a1f0bf076a5899edd9316b0a154bd723a4dce09e3",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -297,7 +324,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -324,12 +351,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -348,20 +375,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/carved-miners-relief-and-entrance.png",
-      "hash": "sha256:bb5fb819fb4e65c39c0a25e2dd352c666e86600ba7209e5afafe8520efe4ae7e",
+      "hash": "sha256:f4d80b477d66c95fa9e3a78a2dd850ebf38ba00733d96142a65e46e9b831fdaf",
       "camera": {
         "name": "carved-miners-relief-and-entrance",
         "position": [
@@ -387,7 +423,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -414,12 +450,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -438,20 +474,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/central-nave-and-altar.png",
-      "hash": "sha256:2cb89c124bdea54c50d99f66f82440975dfd86b853ce3575a4490de9de8da6f2",
+      "hash": "sha256:bbb32fed16e1b214fb530275fb81c8c59c3b225a9f86d1d99785c470af3a36f4",
       "camera": {
         "name": "central-nave-and-altar",
         "position": [
@@ -477,7 +522,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -504,12 +549,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -528,20 +573,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/rock-piers-and-side-naves.png",
-      "hash": "sha256:313a9c4d200e67b5fd122e677ff6b0c00ed5b75075909bef0a15c5a87836d9eb",
+      "hash": "sha256:4135d11ee378a9a610dfb15020201de2c5d45c46b66096bb99bee2cdb453d14a",
       "camera": {
         "name": "rock-piers-and-side-naves",
         "position": [
@@ -567,7 +621,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -594,12 +648,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -618,20 +672,29 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:8bb7b77555df41f7812d6d8686dc0ef14ad076ab40e4795c5a7129e310766237",
+      "hash": "sha256:ccc6f0e104867661349ca6c333a8de18c67226006390e5ea565e402a5955ee45",
       "camera": {
         "name": "placement",
         "placement": true
@@ -647,7 +710,7 @@
         ],
         "heading": 0,
         "meshes": 7,
-        "triangles": 5493,
+        "triangles": 5529,
         "bounds": {
           "min": [
             -118.30668640136719,
@@ -674,12 +737,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "cd79e151-1e0d-4693-8f4c-e21a9dfa67f7",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d1c4c41-e017-4842-804f-d64a23c43118",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "0f6637ec-ccd1-4293-aa9e-4b2f925c6496",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "082404bf-2b2b-4640-9d93-577d616f20a2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "97beb323-6eee-4dc2-9502-0cdb9f1ef42e",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "534e545b-3f67-4cf6-8674-53654b7fd4ce"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "e191bd92-131e-4af5-8366-52d3b713dbf7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f82344f9-0d12-4af6-ad1d-240297f36100",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "83eb27cf-109f-421d-abe7-4c04f4892c6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "fdc33c92-3b92-48db-8652-162432350733",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "86500846-e009-4ff3-9791-df0936e17727",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "bace617f-0305-469d-86e3-bf8ba5ad7168"
         },
         "loads": [
           "molen.worldgen.structure.salt_cathedral_of_zipaquira"
@@ -698,15 +761,24 @@
         "groundCoversCutoutProbe": false,
         "groundCutoutProbes": 1,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.fabric_canvas": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.wood_painted_lap": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 9,
-        "renderedTriangles": 5520
+        "renderedTriangles": 5554
       }
     }
   ],

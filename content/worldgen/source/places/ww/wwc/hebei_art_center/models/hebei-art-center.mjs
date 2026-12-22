@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.79 },
@@ -143,6 +144,6 @@ function make(out, detail) {
   for (let i = 0; i < 6; i++)
     abox(out, 'base', [-54.8, 0, 50.6 + i * 0.58], [54.8, 1.1 - i * 0.162, 51.24 + i * 0.58], base);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

@@ -10,6 +10,11 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+
+/** What lies on what where two surfaces share a plane, from lower to higher. */
+const LAYERS = ['brick'];
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -671,10 +676,10 @@ function build(out, _frame, lod = 3) {
     }
   }
 }
-export const shrineSkyline = (out) => build(out, undefined, 0);
-export const shrineDistrict = (out) => build(out, undefined, 1);
-export const shrineStreet = (out) => build(out, undefined, 2);
-export const shrineCloseup = (out) => build(out, undefined, 3);
+export const shrineSkyline = layered(outward((out) => build(out, undefined, 0), { grade: -4, open: ['pennant'], maxTriangles: 1000 }), { over: LAYERS });
+export const shrineDistrict = layered(outward((out) => build(out, undefined, 1), { grade: -4, open: ['pennant'] }), { over: LAYERS });
+export const shrineStreet = layered(outward((out) => build(out, undefined, 2), { grade: -4, open: ['pennant'] }), { over: LAYERS });
+export const shrineCloseup = layered(outward((out) => build(out, undefined, 3), { grade: -4, open: ['pennant'] }), { over: LAYERS });
 
 const recipe = 'shrine-model.mjs';
 const camera = [157, 82, 95],
@@ -687,7 +692,7 @@ export const shrineModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: layered(outward(build, { grade: -4, open: ['pennant'] }), { over: LAYERS }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

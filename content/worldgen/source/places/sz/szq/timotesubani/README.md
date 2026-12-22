@@ -17,7 +17,7 @@ Standing Timotesubani Dormition church and separate mapped brick gateway: cream/
 
 ## Model and axes
 
-6,110 triangles; 18,330 vertices; 6 material groups; 737,056 bytes. Native bounds: -13.189, -7.116, -10.200 to 12.460, 23.998, 44.602. Source hash: `sha256:056902ba32a945000ed2035787bade4be197a963f0a22379fdae0df880082fba`.
+6,705 triangles; 20,115 vertices; 6 material groups; 808,456 bytes. Native bounds: -13.189, -7.116, -10.200 to 12.460, 23.998, 44.602. Source hash: `sha256:24bedf1a2d7dd50e2eeb68ba358caacf7f3781073307050d2ee743ec02050b74`.
 
 {"x":"east","y":"up","z":"south"}
 

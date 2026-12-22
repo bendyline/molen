@@ -17,6 +17,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -362,11 +363,12 @@ const topY = moundBase + 5.72;
 function memorial(out, level) {
   const n = [10, 20, 32, 48][level];
   const outline = d.memorialFoot;
+  // The mapped outline runs clockwise; a loft of it would face into the mound.
   const ring = (yy, ratio) =>
     Array.from({ length: n }, (_, i) => {
       const p = outline[Math.floor((i * outline.length) / n)];
       return at(mul(p, ratio), yy);
-    });
+    }).reverse();
   loft(
     out,
     'brick',
@@ -377,20 +379,21 @@ function memorial(out, level) {
     out,
     'ground',
     [
-      ring(moundBase + 0.36, 0.978),
-      ring(moundBase + 1.68, 0.861),
-      ring(moundBase + 3.03, 0.735),
-      ring(topY - 0.4, 0.44),
+      // A hand under the line the stairs climb, so the steps lie on the grass and not in it.
+      ring(moundBase + 0.24, 0.978),
+      ring(moundBase + 1.24, 0.861),
+      ring(moundBase + 2.4, 0.735),
+      ring(topY - 0.58, 0.44),
       ring(topY, 0.392),
     ],
     c.grass,
   );
   cap(out, 'brick', d.memorialTop, topY + 0.025, c.pavers);
   if (level >= 1) {
-    loft(out, 'brick', [ring(moundBase + 2.27, 0.793), ring(moundBase + 2.48, 0.773)], c.pavers, {
+    loft(out, 'brick', [ring(moundBase + 1.95, 0.793), ring(moundBase + 2.13, 0.773)], c.pavers, {
       cap: false,
     });
-    loft(out, 'brick', [ring(topY - 0.28, 0.455), ring(topY - 0.095, 0.441)], c.pavers, {
+    loft(out, 'brick', [ring(topY - 0.46, 0.455), ring(topY - 0.275, 0.441)], c.pavers, {
       cap: false,
     });
   }
@@ -596,10 +599,10 @@ function build(out, level) {
   exhibition(out, level);
   studentMemorial(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['water'], maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { ground: ['water'], maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { ground: ['water'] });
+export const closeup = outward((out) => build(out, 3), { ground: ['water'] });
 const recipe = 'quang-tri-citadel-model.mjs';
 const camera = [635, 545, 675],
   lookAt = [0, 4, 0];

@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
 import { buildLuxorTemple, luxorCandidateId } from './luxor-temple-model.mjs';
 
 const source = new URL(
@@ -73,10 +74,10 @@ function build(out, d) {
   const f = writer(out, d, false);
   for (const p of d === 0 ? r.farGroundPanels : r.groundPanels) f('flat', p.points, p.normal);
 }
-export const buildLuxorSkyline = (o) => build(o, 0),
-  buildLuxorDistrict = (o) => build(o, 1),
-  buildLuxorStreet = (o) => build(o, 2),
-  buildLuxorCloseup = (o) => build(o, 3);
+export const buildLuxorSkyline = layered((o) => build(o, 0)),
+  buildLuxorDistrict = layered((o) => build(o, 1)),
+  buildLuxorStreet = layered((o) => build(o, 2)),
+  buildLuxorCloseup = layered((o) => build(o, 3));
 export const luxorStudy = {
   id: 'luxor_temple',
   key: 'luxor_temple',
@@ -86,7 +87,7 @@ export const luxorStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: layered((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   sourceFacts: { horizontalBasis: r.identityBasis, architecturalHeights: r.heightBasis },

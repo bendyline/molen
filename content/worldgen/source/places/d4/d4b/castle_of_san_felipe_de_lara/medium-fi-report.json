@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-    "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529"
+    "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3"
   },
-  "sourceHash": "sha256:4dc273f1ecac731ad507df1f9cded03bc31879c6f0b646f20c7108583c994d08",
-  "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:db4d9fbe812e25b139217d73993f499e535958f3447761c71fe063f4850a9fa5",
+  "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
-      "bytes": 78532,
-      "gzipBytes": 20705,
-      "triangles": 928,
-      "cpuBytes": 71196,
-      "gpuBytes": 71196,
+      "hash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
+      "bytes": 84180,
+      "gzipBytes": 22955,
+      "triangles": 999,
+      "cpuBytes": 76844,
+      "gpuBytes": 76844,
       "errorMeters": 1.31,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
-      "bytes": 214776,
-      "gzipBytes": 56448,
-      "triangles": 2840,
-      "cpuBytes": 207408,
-      "gpuBytes": 207408,
+      "hash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
+      "bytes": 267484,
+      "gzipBytes": 67990,
+      "triangles": 3536,
+      "cpuBytes": 260112,
+      "gpuBytes": 260112,
       "errorMeters": 0.63,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:aad1dcdbb18ee16b8fd0051c461df364e695a791381d6c44036563c742f0a620",
-      "bytes": 362312,
-      "gzipBytes": 100247,
-      "triangles": 5178,
-      "cpuBytes": 354924,
-      "gpuBytes": 354924,
+      "hash": "sha256:5765a5400ad820f1e879518b93472b60316543bae1d8e7fff93f41d1265c8048",
+      "bytes": 417876,
+      "gzipBytes": 114504,
+      "triangles": 5912,
+      "cpuBytes": 410484,
+      "gpuBytes": 410484,
       "errorMeters": 0.21,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
-      "bytes": 445912,
-      "gzipBytes": 114199,
-      "triangles": 6258,
-      "cpuBytes": 438516,
-      "gpuBytes": 438516,
+      "hash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
+      "bytes": 501308,
+      "gzipBytes": 130517,
+      "triangles": 6988,
+      "cpuBytes": 493908,
+      "gpuBytes": 493908,
       "errorMeters": 0.079,
       "drawCalls": 6
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d9f7dde8a61e5717b6aac25d2d1ac619d3004610a66cd0216542068437d0f45f",
+      "hash": "sha256:a5461345b101734b7458f798d662277575bcbece5e3672fceb5cc9ee2e45e9d4",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -163,25 +170,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c4262378bbe303f675b68f7acb5cf106771af3df718b3a90e0711ed6f9bb7f6b",
+      "hash": "sha256:ab99c7b68ef98f0b8ba0478b98554089581a57a7689466f0f1e504ab0e53d253",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -226,25 +233,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:eaad45b23e494ce6f3fea4bacd9523a75070940cea50ae06be28c51c0944890d",
+      "hash": "sha256:5611eb951bb43442511f19f8a5dd0a740286ff70e98edb66abbf27f26d4e8ab9",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -289,25 +296,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9b95b199940fb74c4bad7db49e51381481b5d2f397169d63e82af76a29362c6c",
+      "hash": "sha256:496ac285da9a6ef44b703ddd895216bbc8a2f1b3dd1fc15c73bcccc656ac1be0",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -352,25 +359,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:caef563e50e435488c4cef7bcb36e8c821ed27e161d632d41e78d9d6082540d2",
+      "hash": "sha256:b51eab6b627d663f1894bf6b2187bbefb45352d13e8320235f78ae32f531ee5a",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -415,25 +422,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:40f755dbe211ce68c38c57d5d46111586d2e764582f5ca1ff312d1c083add3a7",
+      "hash": "sha256:6abbff71133b41598a1f459446bdec388c41aded48e29862ffd5bdbf1b9bcada",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -478,25 +485,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:46312a43b9a457a0f2f96bda86ad457843778cf050668e942677efe82bc3bfec",
+      "hash": "sha256:2c7cd9ebe84e1f0405e8d53a21e9ee2c3260d2f05c787e126bf246ffc15ef9c8",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -541,25 +548,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4876e1eea9ce5529329bc527d8f5d620eba215d68023794e91de42c8bd9a534e",
+      "hash": "sha256:a5d5d3a79fb990dd152c6ad84634adb2c82b2c557c75993437fc25f324ce4d99",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -604,25 +611,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:30bfdac7b6b51e864d2dbe890bf8d7249428b9d844c4b5f0d8d22573237b8766",
+      "hash": "sha256:001b5c6e5bccd8c63d66216b3a185b81da68fd9bad6a01b638387bc7689bbd73",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -667,25 +674,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e2ff487c8a9f787af3eaecc4259c9898fb085aa9839da85628e8c8bc8731216f",
+      "hash": "sha256:4a334166041b478c5abbafcce83cfbf7a621cea134ace14acd1e61c2f464962a",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -730,25 +737,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a937b40ae6e3b40388072d8468f7bdf04d0d4e4c8ad802ad3db8c7361eac92e4",
+      "hash": "sha256:85505e0bda1f7171ade2019a4f4cea2cab624ef866cafe21438725b35216d1ea",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -793,25 +800,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0cccbb0bafaaa509ef437b959e10705d0295e1523973243c0bc0b4e85f24d298",
+      "hash": "sha256:2137cb4e18a31e9feabe99d4daddc92300ad3b6958a7e0be08b25e83fe081a29",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -856,25 +863,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1198d544f78febb87753d732759515419688f8120411a7ff7d6d93f964b34283",
+      "hash": "sha256:f1fb28109e52420beacc3813eff7bd6c86ec3ed2a61e475cc2daf950886b0144",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 14282,
+        "triangles": 15564,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -919,25 +926,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lake-front-and-tile-roofs.png",
-      "hash": "sha256:2a9230a30231a25b47dfaf5950907f7adfb36b54247cf27d7264e55245ae9fae",
+      "hash": "sha256:a4f669f2c3be8a222daf192aa8364c7a730b56d241bab634ee480a451358d686",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -982,25 +989,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/round-river-battery.png",
-      "hash": "sha256:9027ce30166a714a4dd37bd137ff2095c08da07b401e24a02f3fc3db596b4fcb",
+      "hash": "sha256:fd399530671d2039c8eb54efb59e27b031f27806f50a4ff7eec32bcb220f6675",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1045,25 +1052,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/entry-bridge-and-gate.png",
-      "hash": "sha256:e6a0c60deea0c496ec245133dc2fff126bb7c3d1e8481174f33898d6bbfd7616",
+      "hash": "sha256:49d6889b7479753fe1d64a3e679e65d547c8a3cff02060e7602e329cebbc71da",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1108,25 +1115,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/terraces-and-landward-walls.png",
-      "hash": "sha256:9d9fb6f96ef74c3cab51fec41733cd852646f2a43a3bdfdf0d9feff53c024be2",
+      "hash": "sha256:3b3ed957e0aaabbc91daaa79988af6dfe88df158a4985c58b8397428d44d468d",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1171,25 +1178,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/san-felipe-skyline.png",
-      "hash": "sha256:dced6830b926c937accddf712b8b7a99f9848367d755a15e090ae1a262982e77",
+      "hash": "sha256:410437c0b146226e647ebdb303441a0ef8da74f283678a61687a6c1fc5069a33",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1234,25 +1241,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/san-felipe-district.png",
-      "hash": "sha256:643c9eedbf2f3c9c7ed932479c1239b1ad8c2a815f24f6498ed34f0588e3650b",
+      "hash": "sha256:c5a1db5f323657819589591fea65df61aabcbc75b2bab33bfe1a2293e7fa175c",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1297,25 +1304,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/san-felipe-street.png",
-      "hash": "sha256:168197bbd3309b5b77f9429a280b9111e16ec725edbaa946496da8c6aa098717",
+      "hash": "sha256:77212a381ddfaf66569c6329bb421f6e73fd1d4ec0cdf04365bedf361b60fa43",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:aad1dcdbb18ee16b8fd0051c461df364e695a791381d6c44036563c742f0a620",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:5765a5400ad820f1e879518b93472b60316543bae1d8e7fff93f41d1265c8048",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 24772,
+        "triangles": 26717,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1360,25 +1367,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/san-felipe-closeup.png",
-      "hash": "sha256:9bae972525f665ae7e84b44a84035ab6fcbcce4982c0546b4def55d24b8ef898",
+      "hash": "sha256:756f8ba1391580f21b2bcc72117fe5b4e59c1cdb7e5cecb993c2617a32249fcb",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1423,25 +1430,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4075b0da8639f0968ed069b9c2668dfa422f026a89c9e2ccc6f74a908ae2cf0d",
+      "hash": "sha256:d9fc49a00d3fe1e677917f77e383d693d0e0ef6179f0eb92a1df900251af0f05",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:8a5f6c1ecf99f49b1b979ebbd1ceeba3c42966a646059045a1b057b05f4a6069",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:b3fe1457f4273f1e2bacbf5586ce14a5fabb1cb70cbb89ec6d6b36e0bc67fc93",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 20522,
+        "triangles": 21804,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1486,25 +1493,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:40f755dbe211ce68c38c57d5d46111586d2e764582f5ca1ff312d1c083add3a7",
+      "hash": "sha256:6abbff71133b41598a1f459446bdec388c41aded48e29862ffd5bdbf1b9bcada",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:e43656af96a6adbb4e9aea30148e3163610608701f78f9efcefdba7b4853b6f8",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:d3335a6667d91a1b75a913fc8fbbf79d73767e413e01794ee32feb3ef0477068",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 22434,
+        "triangles": 24341,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1549,25 +1556,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:47c19944f1440a6da4ed6287ddc994953ecef04c354432cc8f4b78acfcc93d51",
+      "hash": "sha256:d0b1bc5758a32f2713d50b4fc6c083b6107ebe05226ee65d19e1f60b7dda1caa",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:aad1dcdbb18ee16b8fd0051c461df364e695a791381d6c44036563c742f0a620",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:5765a5400ad820f1e879518b93472b60316543bae1d8e7fff93f41d1265c8048",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 24772,
+        "triangles": 26717,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1612,25 +1619,25 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:164bbd8f1a8360dc641b0ec46a131c1dc6ab7cb3cfea71f05b5ac8ba6256157b",
+      "hash": "sha256:7d97a049fb254a0ad0da0d3ca681f795f7bd98a15f747a218cae893ae5e077e8",
       "state": {
         "assetId": "molen.worldgen.structure.castle_of_san_felipe_de_lara",
-        "runtimeHash": "sha256:93e4e7defd9bfd2cc1c4538ae85c64b7e3569a42390cc5af0049800fe58e2529",
-        "lodHash": "sha256:002515a362774f0f039c7067741c464b04e6beaf7d43e6c2e81b70c1af997bed",
+        "runtimeHash": "sha256:47ce0716f904a1d26f7ae814ce8c2baf3f281f35a4e0708566252be4d0aa3bd3",
+        "lodHash": "sha256:05dd9ac96574528ba664f7f230cf390f82b62748f6eb2412275803c401d6e148",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 25852,
+        "triangles": 27793,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d4/d4b/castle_of_san_felipe_de_lara/terrain-shoreline-review.terrain.json",
@@ -1675,10 +1682,10 @@
           "holes": 1,
           "triangles": 90,
           "shorelineCutouts": true,
-          "bankTriangles": 1094
+          "bankTriangles": 2432
         },
         "cameraYaw": 0.33,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

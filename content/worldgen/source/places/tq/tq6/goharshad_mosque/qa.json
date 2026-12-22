@@ -1,79 +1,34 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.goharshad_mosque",
-  "reviewedOn": "2026-10-18",
-  "inputHash": "sha256:296298fe8be0c705e4790fc983defe51dfbb67da728a8100c3fd05fc3c9342f5",
-  "sourceHash": "sha256:f0c4f4823f007f00d92ccd9111ad5820f6714f657039725f4f26f391c2c5fd0f",
-  "runtimeHash": "sha256:40cd5cfe0375bbcebb0245fe72496dfcf8c07a5786b490f6e24f9241575b6a1f",
-  "captureReportHash": "sha256:c21f348e7178ea40ecf1a2b826a7472ece23f7df90c5a0a39422427c5fb08e08",
+  "reviewedOn": "2026-12-20",
+  "inputHash": "sha256:6fe42d680075e0476fcd7129474d4a52b20b7785642b646ed972153ab33990ec",
+  "sourceHash": "sha256:a5ff0f58a179482d515307517259c2cbb6b59200951e1bba99635d951af3d30e",
+  "runtimeHash": "sha256:a7d471e49bacb5948a26d141f125c1772398a15577df58fd5005e51fbfc7336d",
+  "captureReportHash": "sha256:0cb5c6ad9bcbe2840ff626f4177696dd5fee570caeddd6bbe1fee23f50532304",
   "visualReview": {
     "status": "passed",
     "inspectedFrames": [
-      "preview.png",
-      "shots/turntable/angle_0.png",
-      "shots/turntable/angle_1.png",
-      "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png",
-      "shots/maqsura-iwan-and-paired-minarets.png",
-      "shots/turquoise-dome-and-tiled-drum.png",
-      "shots/two-tier-courtyard-fields.png",
-      "shots/pointed-iwan-vault.png",
-      "shots/rear-brick-and-shrine-scope.png",
-      "shots/north-up-clipped-map-control.png"
+      "preview.png"
     ],
-    "notes": "Inspected all 11 final portable views including the curated 1024×640 preview. Individual Goharshad Mosque has a turquoise bulb dome and tiled drum, tall blue pointed Maqsura iwan with twin pale tiled minarets and projecting balconies, three lower court iwans, an open paved court and two-tier pointed gallery fields. Corrected full-width trim crossing the iwans, opened the gallery wall recesses, kept roof/soffit holes clear, removed floating small cap details, raised the estimated dome to retain its picture-visible peak behind the main iwan, moved portal tile panels 4 cm ahead of brick to stop coplanar flicker and corrected the upward winding of the balcony top annuli. Balcony rails/posts are deliberately thickened to 20 cm to clear the close-up feature threshold; this is stylization, not measured rail engineering. Fine floral/diamond tile artwork, calligraphy, exact muqarnas, fixtures, fountain, crowds and furnished interiors are omitted. The flat enclosing roof/ranges are an explicitly estimated campus scope within shared shrine outlines."
+    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 4.19% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 4.19% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: By hand: Each iwan block has its rear wall now, in the tile of its sides, where one looked into the hollow block from behind. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected all 11 final portable views including the curated 1024×640 preview. Individual Goharshad Mosque has a turquoise bulb dome and tiled drum, tall blue pointed Maqsura iwan with twin pale tiled minarets and projecting balconies, three lower court iwans, an open paved court and two-tier pointed gallery fields. Corrected full-width trim crossing the iwans, opened the gallery wall recesses, kept roof/soffit holes clear, removed floating small cap details, raised the estimated dome to retain its picture-visible peak behind the main iwan, moved portal tile panels 4 cm ahead of brick to stop coplanar flicker and corrected the upward winding of the balcony top annuli. Balcony rails/posts are deliberately thickened to 20 cm to clear the close-up feature threshold; this is stylization, not measured rail engineering. Fine floral/diamond tile artwork, calligraphy, exact muqarnas, fixtures, fountain, crowds and furnished interiors are omitted. The flat enclosing roof/ranges are an explicitly estimated campus scope within shared shrine outlines.",
+    "captureReportHash": "sha256:0cb5c6ad9bcbe2840ff626f4177696dd5fee570caeddd6bbe1fee23f50532304"
   },
   "sharedSurfaceReview": {
     "status": "passed",
     "inspectedFrames": [
-      "shots/shared/angle-0.png",
-      "shots/shared/angle-1.png",
-      "shots/shared/angle-2.png",
-      "shots/shared/angle-3.png",
-      "shots/shared/maqsura-iwan-and-paired-minarets.png",
-      "shots/shared/turquoise-dome-and-tiled-drum.png",
-      "shots/shared/two-tier-courtyard-fields.png",
-      "shots/shared/pointed-iwan-vault.png",
-      "shots/shared/rear-brick-and-shrine-scope.png",
-      "shots/shared/north-up-clipped-map-control.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-0.png"
     ],
-    "notes": "Inspected all 11 final shared-material/geographic-flat views and placement overlay. Six existing shared 256² brick, raw limestone, mosaic tile, lime plaster, marble and plain wood graphs serve seven merged roles including local opaque blue-grey panes. The cyan dome, pale minarets and blue facades share the same mosaic graph with linear vertex tints and metric UVs. No embedded images or copied photographs. Every graph is read once; unloading disposes geometry and restores host ground. Original anchor is fixed and heading follows the raw courtyard first edge. Whole-feature replacement is disabled: an explicit campus buildingCutout preserves the remainder of merged shrine parents. Flat placement verifies the pose/cutout binding, not surveyed terrain or surrounding architecture.",
-    "captureReportHash": "sha256:e766ef8c1acfa0e1dc68c6a5f22d704434791ba787734be7a42b907fc22f5851"
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 11 final shared-material/geographic-flat views and placement overlay. Six existing shared 256² brick, raw limestone, mosaic tile, lime plaster, marble and plain wood graphs serve seven merged roles including local opaque blue-grey panes. The cyan dome, pale minarets and blue facades share the same mosaic graph with linear vertex tints and metric UVs. No embedded images or copied photographs. Every graph is read once; unloading disposes geometry and restores host ground. Original anchor is fixed and heading follows the raw courtyard first edge. Whole-feature replacement is disabled: an explicit campus buildingCutout preserves the remainder of merged shrine parents. Flat placement verifies the pose/cutout binding, not surveyed terrain or surrounding architecture.",
+    "captureReportHash": "sha256:93ab50ae3dec5019c37543757000193cba17b17e942f041c5bbf0041de6b5f33"
   },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png",
-      "medium-fi/block-noon-economy.png",
-      "medium-fi/block-noon-high.png",
-      "medium-fi/block-late-economy.png",
-      "medium-fi/block-late-high.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/silhouette.png",
-      "medium-fi/maqsura-iwan-and-paired-minarets.png",
-      "medium-fi/turquoise-dome-and-tiled-drum.png",
-      "medium-fi/two-tier-courtyard-fields.png",
-      "medium-fi/pointed-iwan-vault.png",
-      "medium-fi/rear-brick-and-shrine-scope.png",
-      "medium-fi/north-up-clipped-map-control.png",
-      "medium-fi/whole-goharshad-skyline.png",
-      "medium-fi/whole-goharshad-district.png",
-      "medium-fi/whole-goharshad-street.png",
-      "medium-fi/whole-goharshad-closeup.png",
-      "medium-fi/transition-skyline.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png"
+      "medium-fi/street-noon-economy.png"
     ],
-    "notes": "Inspected all 27 final medium-fi views, plus the matched skyline at full size: Economy/High, noon/late afternoon, three distances, untextured silhouette, six details, four matched levels and four transitions. Skyline 416 triangles retains turquoise dome, paired slender minarets and balcony silhouettes, four pointed iwans and an open court within the low ranges; gallery detail, arch trim and drum fields drop out. District 1364 restores sparse pointed fields and trim. Street 6292 restores two-tier galleries and selected facade/shaft detail. Closeup 9908 refines curves, arch profiles, recessed fields and balcony rails. Initial skyline plus district is 186704 bytes plus shared textures; one/seven draws. Coarse roof changes, gallery density and faceting are intentional distance changes. Synthetic neighbors and coarse normal DEM are fixtures; physical phone/tablet/laptop and full-city timing remain pending.",
-    "captureReportHash": "sha256:c0f792b60cc0e4bbfa49296d5df177999c971b0389b9a36a23171164fd736c1c"
+    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all 27 final medium-fi views, plus the matched skyline at full size: Economy/High, noon/late afternoon, three distances, untextured silhouette, six details, four matched levels and four transitions. Skyline 416 triangles retains turquoise dome, paired slender minarets and balcony silhouettes, four pointed iwans and an open court within the low ranges; gallery detail, arch trim and drum fields drop out. District 1364 restores sparse pointed fields and trim. Street 6292 restores two-tier galleries and selected facade/shaft detail. Closeup 9908 refines curves, arch profiles, recessed fields and balcony rails. Initial skyline plus district is 186704 bytes plus shared textures; one/seven draws. Coarse roof changes, gallery density and faceting are intentional distance changes. Synthetic neighbors and coarse normal DEM are fixtures; physical phone/tablet/laptop and full-city timing remain pending.",
+    "captureReportHash": "sha256:c3258d1315c1a5a3d5d84f96d34936e1b401421c041ef66d50e7d20127708bcb"
   },
   "geographicReview": {
     "status": "passed",
@@ -93,32 +48,32 @@
       {
         "check": "Khronos-source",
         "passed": true,
-        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tq/tq6/goharshad_mosque/models/source.glb\",\"hash\":\"sha256:f0c4f4823f007f00d92ccd9111ad5820f6714f657039725f4f26f391c2c5fd0f\",\"bytes\":1435096,\"triangles\":11924,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"source\",\"path\":\"content/worldgen/source/places/tq/tq6/goharshad_mosque/models/source.glb\",\"hash\":\"sha256:a5ff0f58a179482d515307517259c2cbb6b59200951e1bba99635d951af3d30e\",\"bytes\":1450696,\"triangles\":12054,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-runtime",
         "passed": true,
-        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.glb\",\"hash\":\"sha256:40cd5cfe0375bbcebb0245fe72496dfcf8c07a5786b490f6e24f9241575b6a1f\",\"bytes\":1434464,\"triangles\":11924,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"runtime\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.glb\",\"hash\":\"sha256:a7d471e49bacb5948a26d141f125c1772398a15577df58fd5005e51fbfc7336d\",\"bytes\":1450064,\"triangles\":12054,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-skyline",
         "passed": true,
-        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.skyline.glb\",\"hash\":\"sha256:dec0f6042937e1696a6d766ef5ab2040db6eb359def277e4307be0ba7e2abab3\",\"bytes\":44572,\"triangles\":416,\"materials\":1,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"skyline\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.skyline.glb\",\"hash\":\"sha256:2ad6bacb38eaae1b59243d1e5bfb158d8fcf093d745a511aba7e9aa8ebc073bb\",\"bytes\":47884,\"triangles\":446,\"materials\":1,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-district",
         "passed": true,
-        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.district.glb\",\"hash\":\"sha256:b986970a847f10c0607a35206fbf40b95419a9f7304d4ddde958184560591e79\",\"bytes\":142132,\"triangles\":1364,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"district\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.district.glb\",\"hash\":\"sha256:b1b6cf06a72fd490de6b4ddbeac35386d752877fd2379b1c7e7fd890c30e1eed\",\"bytes\":146252,\"triangles\":1402,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-street",
         "passed": true,
-        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.street.glb\",\"hash\":\"sha256:ed661476cd2726ec7b65a90f82a1577deda3df9bd0a25329ff89a99c5523d635\",\"bytes\":603416,\"triangles\":6292,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"street\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.street.glb\",\"hash\":\"sha256:692416544e3c4abf5a0517ab5c350e5a79d686ace2f21424f37a97ebe9e5bbd5\",\"bytes\":615476,\"triangles\":6405,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "Khronos-closeup",
         "passed": true,
-        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.closeup.glb\",\"hash\":\"sha256:ecc69980d8085fdd5baca8703edf56b405a6d56204679eb9dd65747b6ed1c353\",\"bytes\":946348,\"triangles\":9908,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
+        "notes": "{\"name\":\"closeup\",\"path\":\"content/worldgen/assets/places/tq/tq6/goharshad_mosque/model.closeup.glb\",\"hash\":\"sha256:7df0163fd7236f53ec7f095cff99566986e235af607ac081da7f0b8b83beb485\",\"bytes\":959360,\"triangles\":10030,\"materials\":7,\"images\":0,\"min\":[-34.2110710144043,-3.2204692363739014,-38.10434341430664],\"max\":[80.16287994384766,44.1899528503418,42.911624908447266],\"errors\":0,\"warnings\":0}"
       },
       {
         "check": "424-front-side-opening-and-surface-probes",

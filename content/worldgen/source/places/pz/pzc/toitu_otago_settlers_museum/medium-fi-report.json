@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-    "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b"
+    "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740"
   },
-  "sourceHash": "sha256:f433da517a6a93bab471991e4e58e58a40f5ce83a5f62e76fd921d6090dad5fc",
-  "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:41f2a807e72a5a1f2c5faf1fdf5f7bb9a81f8ac51d002aef32e2e7fc14d053b6",
+  "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
-      "bytes": 72872,
-      "gzipBytes": 19937,
-      "triangles": 848,
-      "cpuBytes": 66688,
-      "gpuBytes": 66688,
+      "hash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
+      "bytes": 84836,
+      "gzipBytes": 23783,
+      "triangles": 1000,
+      "cpuBytes": 78652,
+      "gpuBytes": 78652,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
-      "bytes": 196740,
-      "gzipBytes": 41523,
-      "triangles": 2424,
-      "cpuBytes": 189328,
-      "gpuBytes": 189328,
+      "hash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
+      "bytes": 263772,
+      "gzipBytes": 56715,
+      "triangles": 3292,
+      "cpuBytes": 256352,
+      "gpuBytes": 256352,
       "errorMeters": 0.7,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a86a6e71e44e265d7f4ca0cf5cf1de8e6d7522a8131975cc4b20e9b98fbb0635",
-      "bytes": 418684,
-      "gzipBytes": 84742,
-      "triangles": 5274,
-      "cpuBytes": 411268,
-      "gpuBytes": 411268,
+      "hash": "sha256:7050dc8bc885dbac8433926a479f2fe393cc7c338523918b4dab1b51001e73f6",
+      "bytes": 494200,
+      "gzipBytes": 102443,
+      "triangles": 6266,
+      "cpuBytes": 486776,
+      "gpuBytes": 486776,
       "errorMeters": 0.27,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
-      "bytes": 546052,
-      "gzipBytes": 98855,
-      "triangles": 6918,
-      "cpuBytes": 538636,
-      "gpuBytes": 538636,
+      "hash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
+      "bytes": 621572,
+      "gzipBytes": 117951,
+      "triangles": 7910,
+      "cpuBytes": 614144,
+      "gpuBytes": 614144,
       "errorMeters": 0.08,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0b7d4edc0d873596aae37598b62d9305e596e4792ab63ec396cd03cb39fccb61",
+      "hash": "sha256:7b66c50ec4eb8a59aaa934dc9f7ea5ba84d61aa39515f3d3084d560d0f82847c",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7fdd6f59f54b05d9fff99a7e3e84186d117006d4c5501f33ee08ea4412558d3a",
+      "hash": "sha256:aec46ed0e8965bc04eda1e0762c252ddbb3af5245277e7a4b0e65c3a8f76357a",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c6dbda775205a9da0196c287f3f8e5774875c09abea6594b9f4eb7ff6083c515",
+      "hash": "sha256:8aa58c701b6889f3291fd441975d5454631ab481faac322e21461599f7241a5b",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2c32d8b7373b8c6d7fe67d808e8bb5bbabb60ea950d3094a5d7e82ccc41b2d55",
+      "hash": "sha256:58cb8a3110fdef3a66ac011a8287f058ceda919ee0910fc1a3f881cb072dd153",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b6d7d76c2c9cbc5018406086863a5b8ed48926725ebfac1308e59f1c9cabfba1",
+      "hash": "sha256:edbe4481a99caad97d22a93a3839573609ae6487f7248f1b63d1dbae54eddf43",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:798472c44ede5eeeab4f803aabaf0ffcf224242e22305096e2a626ec9bc177dd",
+      "hash": "sha256:13b8bc88b7e81faf09224d5ab0f667021580ee2cbda3863e5cc022e18771cc3a",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a35fdceabcbf0954b1a939f4d3a6434f88571df399d380233589e18bd5a2829e",
+      "hash": "sha256:5538458b85449f338729e3a1e587e2625771cf376e70f26b484062280a07fd48",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a00b0724ff7b28114fcf5a20ca2c41e13eb34c5cad517c4d78e7552932c88e46",
+      "hash": "sha256:02e8213028528a1740485bdbc5c7b386ab1188e5a36afd016b5be4d4b8f12571",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ba023749e98a8f10f9f2b144f1e93c3480952b8f629bc27eb362fc11a9d3f388",
+      "hash": "sha256:176ba830f2f1533f462c9f78c0ba2334723b4073cbc35ced54c329fbe2a3ae17",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8edd2a28824a78da0aaa1d5760d8565d1eacc6e211acb3ba2ecc22da56a78b33",
+      "hash": "sha256:87b144f566c8562f9c99995d2f9c3d2858f51e3752b52672667eea1a7f2078e8",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:986f662cbaeeebf8e32cee69e40372d42b5f8abe4dbee53b026d1a2d22c248af",
+      "hash": "sha256:fe400be9d080226ca24a725a8ea8616dec0f7a53741ca348ce5381f96d277493",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e1f43ace5baeb2226d57fb52f6d81b1af50d2b7160b8669a43baaaba5cf81c4d",
+      "hash": "sha256:e85054f306349dae02daee4889ef93dc51c7f94fa327d77ab0a63c2e3a13bdb2",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d8e1dfbf3328a2b1af2c9ff29b2059537fa8242d281ad719681ef90e1d5c5f3a",
+      "hash": "sha256:b2183310ae78e489aaecd6826655134a1774dc543deb91b1fcfc1446b826f3d6",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33618,
+        "triangles": 33770,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-from-queens-gardens.png",
-      "hash": "sha256:8bad55925f2f3117f030470e7a34da68348b8cba1de1a3f9fcf0ea7952b7b01a",
+      "hash": "sha256:cc631d850430cc007fc07a51dab94e720bce39684b018aaa2891a9e180f7a912",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/josephine-foyer-glass-and-arrowhead.png",
-      "hash": "sha256:4356a7aa9c744f592251c8a5c5ba30ae422d69bbf15cff3f14349cfc5fb5202c",
+      "hash": "sha256:dd71242e8aa9763393bc6d4b7cda4e88f9a012eebf21ec96c19ef4278fa441a0",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/burnside-brick-parapets-and-portals.png",
-      "hash": "sha256:711a2d5718c77b9f3a460c4e66d42fbfdca3a53b4e9891014e25b2278dcd712a",
+      "hash": "sha256:3c91794e0ff426a161726f51c7a85c893ee3b8e103d6bf80e389e2c5e77c856d",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/art-deco-parapet-and-red-sawtooth.png",
-      "hash": "sha256:a00202056355fe5104e707966c0016ca00254c3819c3250321190707af95808f",
+      "hash": "sha256:a165e0d3cc6d7b42b84653460158ef4257e397419eb4ab69ab1a8b99ad7ab621",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/railway-side-and-linked-galleries.png",
-      "hash": "sha256:03eeba458f0a00b6cc03cf640ab708b7ae646307419be7f12579fb73c2e92350",
+      "hash": "sha256:bfebe6f0b210602c343cd5e3053274aa2e0431c325ac197cc5617ed769d4187c",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-skyline.png",
-      "hash": "sha256:ecbb44eb573ca33a0e0560a134e1b9722decbf49582f05a53c1b22a4588fc88e",
+      "hash": "sha256:ff3fb0b988aeb638fbced828997b08a36ee25f991fea61adf79a73758293d5b4",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-district.png",
-      "hash": "sha256:47db4ea520a6ef8b502817be880ee9370d16cc13961100b4dce28909c5f0070b",
+      "hash": "sha256:cb8c8a94a5823f4636294351e7617829c454e92334e16947a9d18e7680feecd3",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-street.png",
-      "hash": "sha256:e01061052e3fed42fba375f28919b01dbfb8d846772cc6a2d8f6c4cb3bf04e22",
+      "hash": "sha256:45e597115ea1f720034163d7046ccfeea68f2c6859da70704926f83edbac7a5b",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:a86a6e71e44e265d7f4ca0cf5cf1de8e6d7522a8131975cc4b20e9b98fbb0635",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:7050dc8bc885dbac8433926a479f2fe393cc7c338523918b4dab1b51001e73f6",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44284,
+        "triangles": 45276,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/museum-closeup.png",
-      "hash": "sha256:8bad55925f2f3117f030470e7a34da68348b8cba1de1a3f9fcf0ea7952b7b01a",
+      "hash": "sha256:cc631d850430cc007fc07a51dab94e720bce39684b018aaa2891a9e180f7a912",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1d1535195ead588c2659699adc3da7819617a9d5ccc5f087469f695c9607f539",
+      "hash": "sha256:cf5b3e8e54f44f066bffc1af0eb1d35647ea2989efc48ba04970c207a3b6d34f",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:bc19092a68a0954c62ac97ab3b81e8a5d2ee3b70157735f9506123dc0269e185",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:97fed94edb54e71d116549828572bc20a586ebcdd8bce4ce50aa5f7f43bb3af5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39858,
+        "triangles": 40010,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:798472c44ede5eeeab4f803aabaf0ffcf224242e22305096e2a626ec9bc177dd",
+      "hash": "sha256:13b8bc88b7e81faf09224d5ab0f667021580ee2cbda3863e5cc022e18771cc3a",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:7b99e6806434f1c57852792501c25e3280a42f73d2bebc8491f8b4781ccd8a61",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:449a342042d46a7c135ddee5dbda335b6c43517b08d0666edc2a816407904a80",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41434,
+        "triangles": 42302,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1d04417473728a804220d2283381e150475efcb2ba2708b80e5953104c4cdbee",
+      "hash": "sha256:24f5e61342970ea9eb4be972a31fda09d69ec92920774af4d40a5a4d06a31d82",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:a86a6e71e44e265d7f4ca0cf5cf1de8e6d7522a8131975cc4b20e9b98fbb0635",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:7050dc8bc885dbac8433926a479f2fe393cc7c338523918b4dab1b51001e73f6",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44284,
+        "triangles": 45276,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1399,22 +1406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b760ca8ec8a2a358a07917c44fa00b9066f555d7f0a16ba4c1c4fd0c22221899",
+      "hash": "sha256:e8963237b60ccc9f0c3204a0acc724c990568e59a744609ebd8d219fb37e3404",
       "state": {
         "assetId": "molen.worldgen.structure.toitu_otago_settlers_museum",
-        "runtimeHash": "sha256:87bc447361536a53def57802df3c4d8b2348bb8a3c06383ef41caf4505026c3b",
-        "lodHash": "sha256:ef92fe8379bf2dee19a2ba5e45470c0238b47f87f3c3cef844c94b118c43d80a",
+        "runtimeHash": "sha256:caafbfe54c969781dc787c9bae4145b114914998382fbc934da67ebf1d139740",
+        "lodHash": "sha256:15993927d2baeefdb5c99afb35166b60581682d942b7465bfc1db9fe8c1e9777",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45928,
+        "triangles": 46920,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/pz/pzc/toitu_otago_settlers_museum/terrain-review.terrain.json",
@@ -1451,7 +1458,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.43,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

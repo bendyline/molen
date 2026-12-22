@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hulihe_e_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hulihe_e_palace",
-    "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b"
+    "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6"
   },
-  "sourceHash": "sha256:2dc88029fa4ed150d3c8cbe9237df5d706b847cd6ce663e6e71060e70bd3561c",
-  "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:cb51f65d9418d0dd837bbb8c86c2f278163db77608a01129a7578da4161c25ab",
+  "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
-      "bytes": 69480,
-      "gzipBytes": 13038,
-      "triangles": 798,
-      "cpuBytes": 62244,
-      "gpuBytes": 62244,
+      "hash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
+      "bytes": 85024,
+      "gzipBytes": 16014,
+      "triangles": 1000,
+      "cpuBytes": 77784,
+      "gpuBytes": 77784,
       "errorMeters": 0.89,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
-      "bytes": 126440,
-      "gzipBytes": 23122,
-      "triangles": 1528,
-      "cpuBytes": 119184,
-      "gpuBytes": 119184,
+      "hash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
+      "bytes": 177000,
+      "gzipBytes": 31976,
+      "triangles": 2188,
+      "cpuBytes": 169728,
+      "gpuBytes": 169728,
       "errorMeters": 0.36,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7e1ce51d254c8dce4dc480caeb0f6210dea546dacf0fb50c88a756fe9cba49b6",
-      "bytes": 348008,
-      "gzipBytes": 62324,
-      "triangles": 4394,
-      "cpuBytes": 340716,
-      "gpuBytes": 340716,
+      "hash": "sha256:9a0157480b044229055e1bdc4c6f6e22b698d91e5a6885cdc357d601c1cc411b",
+      "bytes": 414568,
+      "gzipBytes": 73222,
+      "triangles": 5250,
+      "cpuBytes": 407268,
+      "gpuBytes": 407268,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
-      "bytes": 553164,
-      "gzipBytes": 102080,
-      "triangles": 7024,
-      "cpuBytes": 545856,
-      "gpuBytes": 545856,
+      "hash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
+      "bytes": 654400,
+      "gzipBytes": 121988,
+      "triangles": 8325,
+      "cpuBytes": 647084,
+      "gpuBytes": 647084,
       "errorMeters": 0.05,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6450663ffd62651c477585c444c6c75a7fe593e634ed48b013a6e54785a7b2e4",
+      "hash": "sha256:ad5eea95e5293a8334fe1f2a760fd3c0b6498fb861c33476ff2dd26076c79539",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:416e3a21362bb92cb37c004aa4ff421f1b35853e1d8ac375527171a41bad64b3",
+      "hash": "sha256:303dbd1daed45af1c190b0e1af09855e328dfbc6aeea9b4601455cfc03b8eef8",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:991e8f5f13ef908dd4f9b620c5509376f039e042f0f8bf2a614b07dd7957cc5b",
+      "hash": "sha256:b9df75381d4a143f922230b524049bf6fc9b185c6b881d40095bfd8c890ffe3c",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c8f9dbf30839717ea0408716092a76e923daa07fe5e7bcaf445be0d784c90764",
+      "hash": "sha256:95796ff261c231771f96fb9bc2dd0a88757c688e10063159786d3df26ebe22ad",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ae3f94c0664d3b9215eebc193d1e2263cd0c299f3ab43af8237ed0d332d4dd4e",
+      "hash": "sha256:837fae412ebed292570eb736c39e1539494b814819a3320fa712ff95930e4013",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cba5df0ca3a2d5829f66369d41d0db0014aa160eb182d392636a3c0d5c71b73a",
+      "hash": "sha256:6df139eb9fb5c31626dd1251c8ef814664cd0050fea290eed06d00111c5da931",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b6d47687131621803400c6584dbe9dfa8424be8ee7b7b3d00bb1ad8ae941d0b4",
+      "hash": "sha256:ae6933ff21c46f62f01659ae2bc2ef15447b0253cfcb382ac664aae660e51043",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5ea4b8808f9f519ab259962db6e28ac5296ccd0cd7234d118cb409b78d460762",
+      "hash": "sha256:d196cc07efd07f35a810c0204b5c48ca28a02e695066420d20888147c4ce3456",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:787f187218272505e17a696c17fba013ebf2de3cc69f691b42f56701e911a041",
+      "hash": "sha256:ee24ec28a501d03a71627b450a900040d46d4c3ca9198c19ba9ec81928b916c7",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ea1ba32d3efa3a1c1a860ee713c45b7c6ba6a877c373507ab50fdd4040e53f56",
+      "hash": "sha256:44dffe7a123cae0f908071be246877ac3cbaec884d22bcfcd4facd8e2a0001ef",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ac2aae7eb4850e3c9e12795b7d960816306907bf4ed1f09894eeeffbe3b1454d",
+      "hash": "sha256:da7b06705daba01e38f82e43132a5502fd864f52b873a38809d9b7b40837cd0f",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:87031a35f93b64edaab8b469ba8096fdecc953e4a1bd57b35d5fe7fa29c74197",
+      "hash": "sha256:e3f8453a96500ddd17cefa19fbb1a2461a7dbe9e870db1a5047a05d4004f48a6",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:921577fa3c258819c7456c0dbce00d10bfb796fd5b0cc31a32c4f74e080b8837",
+      "hash": "sha256:8bc7ed4dbd645d541bc96832440569d7dc80bee778b6484bc19abc96b0528e58",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33568,
+        "triangles": 33770,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/waterfront-lanai-and-stairs.png",
-      "hash": "sha256:3d3b61291667d3459f0d2108891966df03f6140738eaf68f8add716aef7b32ab",
+      "hash": "sha256:20ec2cd82c195dd44ef17af9e2808e09b1bf336be5d478d166bf6f7a3499cfde",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ali-i-drive-front-porch.png",
-      "hash": "sha256:58067bf22e18f81e62bcd72b65834785372ef466bdfda828332c323a98e11d3a",
+      "hash": "sha256:e215b2a297c89aab831c9c5abf8a22807b60167ecd76f675b45bb70fefbbd25c",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gable-shutters-and-service-range.png",
-      "hash": "sha256:13daf4e164a76386001870a5ac1882a45467d2ab393b539f7b71504ce73cfd5a",
+      "hash": "sha256:40ca0ca46c36d1ac9f15913e206fcc9e7afd02c7ea4413dd1dce6f1496923125",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hulihee-palace-skyline.png",
-      "hash": "sha256:b064469b8da7a1171e2321624654f8ee6ad2d9668171e58f6693f5aa7a8f7a86",
+      "hash": "sha256:9a79945f0469833bb962f666bb5c4cb81d8dd6006710ac6225f5883cec4ed4ec",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hulihee-palace-district.png",
-      "hash": "sha256:74661facd1de63fd093f381f7adb04fe96e609db1fd195ee4c98ce5dc5e6065e",
+      "hash": "sha256:e58e7a41c225aef8c2f07bde42cf873d383b6cc8d31d113749e56cc66c55e1cb",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hulihee-palace-street.png",
-      "hash": "sha256:dfab065cd133263975be4d9a2d66c0b2edee78dd19997496d23401df8a750ef2",
+      "hash": "sha256:1f8f06ba7f64ee2468d384cf34577b896526e1af716cf210e41074a38eef19e3",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:7e1ce51d254c8dce4dc480caeb0f6210dea546dacf0fb50c88a756fe9cba49b6",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:9a0157480b044229055e1bdc4c6f6e22b698d91e5a6885cdc357d601c1cc411b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43404,
+        "triangles": 44260,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hulihee-palace-closeup.png",
-      "hash": "sha256:98b21a190719e4e2e5e4f1d1e91cca806d7e4d87297a6bf70792fd76bcbab193",
+      "hash": "sha256:16997f628677395630034dda56441f2ac80d2ec3e8362f24cee9ad19e1bbb165",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ae168643808c0e1a9f4f5ee424fe8bec03ac42bf8b2c3d26207e0845448adc65",
+      "hash": "sha256:9e5b3674b7053563994ed881ab8b6209ef618858fc9a826ae2cd56bb889340f7",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:363ae9fcddac9215b109e21b1a1e8a7d9b536a3edb71eb08ef89dbaa8c4d96a9",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:1ef19affffee2b567246b84009a309813ae82b4e776c72fca16c3d59ef249ea6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39808,
+        "triangles": 40010,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cba5df0ca3a2d5829f66369d41d0db0014aa160eb182d392636a3c0d5c71b73a",
+      "hash": "sha256:6df139eb9fb5c31626dd1251c8ef814664cd0050fea290eed06d00111c5da931",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:b416071e9feaeeee9a31881a9ecd6c3fed5eb683947ffeeb8a48c67790227c96",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:74906b63172537c8e8828fd03237f986ad2b18e5900a0c438a2275bc366ee6f3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40538,
+        "triangles": 41198,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ffea6fe16da51d086ea5c90fc08ab9a7e726797e08cbe918581f40e00d68ea35",
+      "hash": "sha256:76e0e489e9e6ddf7454b17e04acc2da98218d80b01097820ca7c36a9a4d72457",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:7e1ce51d254c8dce4dc480caeb0f6210dea546dacf0fb50c88a756fe9cba49b6",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:9a0157480b044229055e1bdc4c6f6e22b698d91e5a6885cdc357d601c1cc411b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43404,
+        "triangles": 44260,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e55d3e75edfbfa7d011998986fcb9256c71751f9480c33fc5aff0d07daa0f1e9",
+      "hash": "sha256:90816c2161354b5818705cee95bd4db27200565b27341a0483d3a46fcf14bdf2",
       "state": {
         "assetId": "molen.worldgen.structure.hulihe_e_palace",
-        "runtimeHash": "sha256:707fb386bfb28713e1b5b916e4c6ff3b346c7a3a15490f912a16f23cac997e0b",
-        "lodHash": "sha256:15fc44c0f998b4247f7e68732e1f96adaf3c0269ab698fd33a5dff98777c9403",
+        "runtimeHash": "sha256:f437e3d692b35e97b0df789fce0a2381426d8c0e70eb3f211dd710e646f96bc6",
+        "lodHash": "sha256:380d21f5b688bc94dc6ac50686b1d75f1ece9cd2af788c28cb6e02a6d5e041e6",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46034,
+        "triangles": 47335,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/8e/8e3/hulihe_e_palace/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -957,8 +958,23 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildSalahReviewedMaster = (o) => buildSalahRuntime(translated(o), 'closeup');
-export const buildSalahReviewedCloseup = (o) => buildSalahRuntime(translated(o), 'closeup');
-export const buildSalahReviewedStreet = (o) => buildSalahRuntime(translated(o), 'street');
-export const buildSalahReviewedDistrict = (o) => buildSalahRuntime(translated(o), 'district');
-export const buildSalahReviewedSkyline = (o) => buildSalahRuntime(translated(o, true), 'skyline');
+export const buildSalahReviewedMaster = outward(
+  (o) => buildSalahRuntime(translated(o), 'closeup'),
+  { ground: ['weathered'], grade: -64 },
+);
+export const buildSalahReviewedCloseup = outward(
+  (o) => buildSalahRuntime(translated(o), 'closeup'),
+  { ground: ['weathered'], grade: -64 },
+);
+export const buildSalahReviewedStreet = outward((o) => buildSalahRuntime(translated(o), 'street'), {
+  ground: ['weathered'],
+  grade: -64,
+});
+export const buildSalahReviewedDistrict = outward(
+  (o) => buildSalahRuntime(translated(o), 'district'),
+  { ground: ['weathered'], grade: -64, maxTriangles: 4000 },
+);
+export const buildSalahReviewedSkyline = outward(
+  (o) => buildSalahRuntime(translated(o, true), 'skyline'),
+  { ground: ['weathered'], grade: -64, maxTriangles: 1000 },
+);

@@ -20,4 +20,4 @@ Original517-panel source census guides a six-row division with an explicit estim
 
 Original current unclassified256mfield is fixed. Terrace sits below street according to original pregeometry stair/ramp sections; footprint-owned terrain triangle openings preserve every source height. Exact host ground/threshold/contact and current repairs unverified; geographic preview/replacement false. North-bank landscaped park is context, not another fabricated building.
 
-Build: `node content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/models/generate-canterbury-earthquake-memorial.mjs`. Add `--check` to verify exact regeneration. 3880 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/rb/rb6/canterbury_earthquake_national_memorial/models/generate-canterbury-earthquake-memorial.mjs`. Add `--check` to verify exact regeneration. 3881 triangles; 5 materials; no embedded photographs.

@@ -13,6 +13,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const { mainRange, crossing, gallery, nativeRing, foundationBottom } = plan;
@@ -433,10 +434,10 @@ export function buildCathedral(out, _frame, lod = 3) {
     );
   }
 }
-export const cathedralSkyline = (out, frame) => buildCathedral(out, frame, 0);
-export const cathedralDistrict = (out, frame) => buildCathedral(out, frame, 1);
-export const cathedralStreet = (out, frame) => buildCathedral(out, frame, 2);
-export const cathedralCloseup = (out, frame) => buildCathedral(out, frame, 3);
+export const cathedralSkyline = outward((out, frame) => buildCathedral(out, frame, 0), { grade: -2, maxTriangles: 1000 });
+export const cathedralDistrict = outward((out, frame) => buildCathedral(out, frame, 1), { grade: -2 });
+export const cathedralStreet = outward((out, frame) => buildCathedral(out, frame, 2), { grade: -2 });
+export const cathedralCloseup = outward((out, frame) => buildCathedral(out, frame, 3), { grade: -2 });
 
 const camera = [53, 33, 47],
   lookAt = [-1, 8, 0];
@@ -448,7 +449,7 @@ export const cathedralModel = {
   wikidataId: plan.wikidataId,
   recipe: 'cathedral-model.mjs',
   surfaces,
-  build: buildCathedral,
+  build: outward(buildCathedral, { grade: -2 }),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

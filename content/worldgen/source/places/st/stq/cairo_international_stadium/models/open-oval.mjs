@@ -2,6 +2,7 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { prism } from '../../../../../../../../packages/worldgen/scripts/attraction-structure-kit.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   slab: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.87 },
@@ -329,6 +330,6 @@ function bowl(out, segments, terraces, lanes, details) {
     box(out, 'cover', [85.5, 21.7, -16.0], [90.2, 31.4, 14.4], shade);
   }
 }
-export const buildSkyline = (out) => bowl(out, 28, 3, false, false);
-export const buildDistrict = (out) => bowl(out, 52, 7, true, false);
-export const buildMaster = (out) => bowl(out, 96, 14, true, true);
+export const buildSkyline = outward((out) => bowl(out, 28, 3, false, false));
+export const buildDistrict = outward((out) => bowl(out, 52, 7, true, false));
+export const buildMaster = outward((out) => bowl(out, 96, 14, true, true));

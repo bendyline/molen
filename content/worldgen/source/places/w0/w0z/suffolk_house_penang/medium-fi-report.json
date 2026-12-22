@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.suffolk_house_penang",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.suffolk_house_penang",
-    "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d"
+    "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893"
   },
-  "sourceHash": "sha256:b6f46ae6422c53c1d8d500775b3b9ed0074028be7376e04e0f25cf43b4832e2f",
-  "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:f2875900ee2c4c720197452fdc6d4d5f6c3af277099adf895f28f9a05fdc20b9",
+  "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
-      "bytes": 48284,
-      "gzipBytes": 11684,
-      "triangles": 620,
-      "cpuBytes": 44400,
-      "gpuBytes": 44400,
+      "hash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
+      "bytes": 48908,
+      "gzipBytes": 11808,
+      "triangles": 628,
+      "cpuBytes": 45024,
+      "gpuBytes": 45024,
       "errorMeters": 0.72,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
-      "bytes": 268048,
-      "gzipBytes": 59665,
-      "triangles": 3660,
-      "cpuBytes": 261864,
-      "gpuBytes": 261864,
+      "hash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
+      "bytes": 270076,
+      "gzipBytes": 60724,
+      "triangles": 3686,
+      "cpuBytes": 263892,
+      "gpuBytes": 263892,
       "errorMeters": 0.24,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d0e18f9192faf149c3ef8dce2aa7fafd5f88a3b2eb291f0038a31fa4736c753f",
-      "bytes": 841740,
-      "gzipBytes": 191319,
-      "triangles": 11528,
-      "cpuBytes": 835536,
-      "gpuBytes": 835536,
+      "hash": "sha256:9c65210254c18b6a3f6393f105429dda20c8676125bd5a03578ea63537b48b76",
+      "bytes": 842520,
+      "gzipBytes": 192284,
+      "triangles": 11538,
+      "cpuBytes": 836316,
+      "gpuBytes": 836316,
       "errorMeters": 0.075,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
-      "bytes": 1564792,
-      "gzipBytes": 330503,
-      "triangles": 21152,
-      "cpuBytes": 1558560,
-      "gpuBytes": 1558560,
+      "hash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
+      "bytes": 1577740,
+      "gzipBytes": 351126,
+      "triangles": 21318,
+      "cpuBytes": 1571508,
+      "gpuBytes": 1571508,
       "errorMeters": 0.022,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:516d64dadb8be4533674ae98f22689bd640f8e4771c894c61f3d216e30d0b3fa",
+      "hash": "sha256:eea0e135aa17594c6548e0e7b69880ead5224c684c36a6427107777ff16a971c",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -143,22 +150,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b32909d87fccd5c18891e0ddfb6553fb9d40e5694cde70a01cddc49a1eab3342",
+      "hash": "sha256:4b75fc737e4fb792acc0a256e1df826570777d40aeda9d07bae443c4431e8d4d",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -194,22 +201,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ee272166df8b2a00fce58e85de543b7a7eac567087f81069b71bef9368ffe909",
+      "hash": "sha256:9d744be5694af9ee27b2dfde858f5b94c57e677ad2921845980de1a90430f85d",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -245,22 +252,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7c7994c24df2c59226b6d9f702939f0f4ab2d92776931c2641043039d725da7f",
+      "hash": "sha256:97fadf8dda68b90abbb0c1f91cba26616f47d54fdd6a7d034c7c47e61a8d3a70",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -296,22 +303,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c3dbf9d13d43a6a575d86dcae7441550dd19fe04da62226a074053ebed62ab72",
+      "hash": "sha256:577e647201e5fd977f8d22e0e71693c8c739e6b3d3aca7a7c7678ac14aef77fa",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -347,22 +354,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:65c19e3c3ed413d90788ff9fc184bc8ff60112e1970f9ef9e18cd46d3a9b4202",
+      "hash": "sha256:a3554c680c0ea9fe08917b198154d73494e93996fc977c48bcfe740c2b2fe896",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -398,22 +405,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:af28d42cd46a64b44e58e018c3f618d280b5295628fe5f1d891d94d6ab315fcc",
+      "hash": "sha256:99998d2180420ce86d70657895d384bddbf57327294f3edad67bf74b954f4f43",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ffbfbca650062af5aade45b794c97293a0e96c60166fbac6b5fdb18a74a5bbb3",
+      "hash": "sha256:9edf3eb3107c0ed6cfde622b3ebf13e7c4d3aadbc717d0e51a7a9814e4ea394f",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -500,22 +507,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:55c18755703bb024df5a55984b82ed66d92258c1edd504b4d5299d6aa27a5eeb",
+      "hash": "sha256:0a1f02ae0cbf0e598758eee467c99d1205c96e3bbb0c8f1f558a7bb8b8e3e855",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -551,22 +558,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8cb8bcae98612352c9068a4513252aa884efaebf0049f3593892ecede9108e88",
+      "hash": "sha256:3b4f9f88c4de7b3c47835fa97787bdca4dae3609d7ef51b2f79b7cfa750b706c",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -602,22 +609,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bf36720d647736383f392cf3180261afac2fe99e5ab6d95f94c9117aaaf379e0",
+      "hash": "sha256:4f3565ced4994843d09a366b59c8235574fa5a3ecfecde8ee1924a59f0bce631",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -653,22 +660,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e22546365e0f75d384e73961313fb5185f90f6f94031282b92c328dc23de66f3",
+      "hash": "sha256:cccd0c0a93d26ec0b85471410bc9ed6f4ec2e59047e3728f937c8734af46f5eb",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -704,22 +711,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2738e32fccf19862c8cb6fc99fafa62bcfea7ee88cb3efaf8692c1c65aef9bc4",
+      "hash": "sha256:d99dcd1d3680a0601866f822ea955143e7e27349995ccebe66dd47b06badaf7a",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 13422,
+        "triangles": 13430,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -755,22 +762,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/river-front-arcade.png",
-      "hash": "sha256:8e9113d63b1df0745312348ac8658e78cb56e427d098de805857ea68755ecab3",
+      "hash": "sha256:942a097aca0e4c75f573999757fcdb1bbfb3b67421c048ce94e3c107ca350959",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -806,22 +813,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-gallery-approach.png",
-      "hash": "sha256:3fadecb2273715730716fb9962a838ae417f9b86d29f7ef480e082e8224b110c",
+      "hash": "sha256:47533c7da784e4f89c151da5a6f02d7ec0a66538201aad0d20aa63b1940fccd0",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -857,22 +864,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paired-columns-and-roof-terrace.png",
-      "hash": "sha256:2bb384a98e7c4535842d0654eda955b5be0f9ac43562b17a81bd01aa400b8195",
+      "hash": "sha256:c23f6a4552f6a13dcca30d2b2ea0d5a9bbef9de6b08d12c1d3d6506b22599a29",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -908,22 +915,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/suffolk-house-penang-skyline.png",
-      "hash": "sha256:127b34c0873267ccb73e7a6bee687cb24f1f872ed998c80a93cd1ae2ef2567a9",
+      "hash": "sha256:792d7053119150fe0630e44484790dc8dbd2aaf647c51b98e49a53304ac5e259",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -959,22 +966,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/suffolk-house-penang-district.png",
-      "hash": "sha256:c891eabe0efcd22344e58475bb7a36b0aed8a86264a3cf775fbddaf2a2b1bc2c",
+      "hash": "sha256:0d3b2b5970f320c2c9973eac09cb8b0e4980499845c534c49aacaec9e3768540",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1010,22 +1017,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/suffolk-house-penang-street.png",
-      "hash": "sha256:e6da443d8f6565a9d40dce806f3d157c213d17a4c7b527418653abe4d80b8e92",
+      "hash": "sha256:2c71a224cf1d262f909b23c7b9608e69b1cb3af9456069b7d0cf9dd3ef8f9577",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:d0e18f9192faf149c3ef8dce2aa7fafd5f88a3b2eb291f0038a31fa4736c753f",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:9c65210254c18b6a3f6393f105429dda20c8676125bd5a03578ea63537b48b76",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 30570,
+        "triangles": 30580,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1061,22 +1068,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/suffolk-house-penang-closeup.png",
-      "hash": "sha256:8e9113d63b1df0745312348ac8658e78cb56e427d098de805857ea68755ecab3",
+      "hash": "sha256:942a097aca0e4c75f573999757fcdb1bbfb3b67421c048ce94e3c107ca350959",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1112,22 +1119,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:05e01f11d10afd4d3670f5419725586713f912873558016f7b9ff9610dfbd415",
+      "hash": "sha256:61f2013f2ef448b0fd1f13a91f5b4b64ef3656539167b48d70351a1ba048f7a1",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:33987acd413666efc1dc358bf08639e0ded685e87ee160908006183c5875758d",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:0b457cb182d1678472c4690ee5c0163d4730874c1db91197b1d3cfab203073b1",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 19662,
+        "triangles": 19670,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1163,22 +1170,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:65c19e3c3ed413d90788ff9fc184bc8ff60112e1970f9ef9e18cd46d3a9b4202",
+      "hash": "sha256:a3554c680c0ea9fe08917b198154d73494e93996fc977c48bcfe740c2b2fe896",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:c8011a4077958f0c86f5a60932067d2e0b10424e27e22d001c793be1bcde4632",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:90ac5ca90158e88363c9ad3164a4bd0a32de9b7bc570347048828e527ffa46d1",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22702,
+        "triangles": 22728,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1214,22 +1221,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d652490a038eca226ccfbf11b16026c07212b4414f061251631f29f5c6b409cc",
+      "hash": "sha256:9dfe6bd1ab64176e3751ba32a790efb38d0fe0e220a3077b4b75b31c82944ea2",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:d0e18f9192faf149c3ef8dce2aa7fafd5f88a3b2eb291f0038a31fa4736c753f",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:9c65210254c18b6a3f6393f105429dda20c8676125bd5a03578ea63537b48b76",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 30570,
+        "triangles": 30580,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1341172c76e8d1f725f0cbb060c9c83971bcdc583c991eaf493324f49017d51d",
+      "hash": "sha256:4865e167985d2d73e720ebbb7aba5864f86a952d311d757f7a2abc61cff0103e",
       "state": {
         "assetId": "molen.worldgen.structure.suffolk_house_penang",
-        "runtimeHash": "sha256:2b944d296477b3c64f51939c40e2c7479b664c9f9fce4961b8ee2439818a7f0d",
-        "lodHash": "sha256:0fcd2e8f9bc24fcc06162b61d3ed6f231ee9ab7f7ca05640c53d21c662784fc5",
+        "runtimeHash": "sha256:60a79299c1a5bee50b211acdab1c9e73cc3cc08cc642baf80d47055898535893",
+        "lodHash": "sha256:6b83aa7135a0b7203c30ff00e11788fb455ad8f545514c16cebe491a150a9276",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40194,
+        "triangles": 40360,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w0/w0z/suffolk_house_penang/terrain-review.terrain.json",
@@ -1316,7 +1323,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

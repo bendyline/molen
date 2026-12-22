@@ -2,6 +2,7 @@ import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const controls = {
   anchor: [38.74320566654205, 13.34681020953687],
@@ -425,7 +426,7 @@ export function buildDamLevel(out, level) {
   powerIntake(out, d);
   thrustBlock(out, d);
 }
-export const buildDamSkyline = (out) => buildDamLevel(out, 'skyline');
-export const buildDamDistrict = (out) => buildDamLevel(out, 'district');
-export const buildDamStreet = (out) => buildDamLevel(out, 'street');
-export const buildDamCloseup = (out) => buildDamLevel(out, 'closeup');
+export const buildDamSkyline = outward((out) => buildDamLevel(out, 'skyline'));
+export const buildDamDistrict = outward((out) => buildDamLevel(out, 'district'));
+export const buildDamStreet = outward((out) => buildDamLevel(out, 'street'));
+export const buildDamCloseup = outward((out) => buildDamLevel(out, 'closeup'));

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-    "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc"
+    "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a"
   },
-  "sourceHash": "sha256:3c4e57e870a1ac6f4b70e32cbb4dabb2ce04319f4b19acf638ce8de44bc64ab1",
-  "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e00fcc3b78a46f361fc3dd48407edd0fd830544e02ca3b4075d11f478d2569ff",
+  "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
-      "bytes": 68376,
-      "gzipBytes": 15488,
-      "triangles": 856,
-      "cpuBytes": 63384,
-      "gpuBytes": 63384,
+      "hash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
+      "bytes": 77268,
+      "gzipBytes": 17809,
+      "triangles": 1000,
+      "cpuBytes": 72276,
+      "gpuBytes": 72276,
       "errorMeters": 0.68,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
-      "bytes": 129744,
-      "gzipBytes": 24798,
-      "triangles": 1648,
-      "cpuBytes": 124728,
-      "gpuBytes": 124728,
+      "hash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
+      "bytes": 177860,
+      "gzipBytes": 33652,
+      "triangles": 2310,
+      "cpuBytes": 172836,
+      "gpuBytes": 172836,
       "errorMeters": 0.31,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:f4898bc17342b26f83721d15bc30562a6fc4c4e68a204d39b3d8b75d51fab133",
-      "bytes": 204368,
-      "gzipBytes": 38728,
-      "triangles": 2612,
-      "cpuBytes": 199344,
-      "gpuBytes": 199344,
+      "hash": "sha256:6718252e5fbd659564c9ec749bc5ff12587a46919f137123b66af87bbcf3aa68",
+      "bytes": 255164,
+      "gzipBytes": 48635,
+      "triangles": 3308,
+      "cpuBytes": 250140,
+      "gpuBytes": 250140,
       "errorMeters": 0.13,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
-      "bytes": 225776,
-      "gzipBytes": 42421,
-      "triangles": 2892,
-      "cpuBytes": 220752,
-      "gpuBytes": 220752,
+      "hash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
+      "bytes": 277124,
+      "gzipBytes": 52537,
+      "triangles": 3596,
+      "cpuBytes": 272100,
+      "gpuBytes": 272100,
       "errorMeters": 0.044,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2f06329bbb12b75d684d524066d4084dfa4731da8eea693985236e1cee802324",
+      "hash": "sha256:e61e0ee38666736d54219991b38b026b4e31c3e540bef76be1fd80a9078bd491",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -142,22 +149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6d4a006be7c866d73a4aff3b9b01c2ce8c873e43c774d36bfe4612739629a355",
+      "hash": "sha256:1e6705a4520fcba4c54b914285b9bfd62580fdd96e86219954e84ae89019098e",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -192,22 +199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:792526ef81d54cb489e10cde926f0259867ff049a092d0468da7ab4f9163e3a6",
+      "hash": "sha256:b27b3501567316c88058eec5b9d78da4c1035e246e485da33cfa25982bb18145",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -242,22 +249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2094a2eca37b0ebf83d2a1b63ff8faaa4c2d52edbc40505ad96b6e046e7ba984",
+      "hash": "sha256:b622661f358426e57fc2876b9db98ad4f49184caadd6d0421cc9c48b4f367108",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -292,22 +299,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:728ef03955d09ba9abeffc1105d8476fbc903d727048e8496cbfe4be1a77bda7",
+      "hash": "sha256:5d641de4905c01fcd0b05baac92ec84aef146d03db9f30ceef9b99d6ea52d977",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -342,22 +349,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:70a1241e937a3c00c386c46019497a50257201d24007ef9745a9517824d08270",
+      "hash": "sha256:c0f2df94b31ae1ee13326d6dd81364d2652ebe4c3aec446ed694a27a3f0ae05f",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -392,22 +399,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1f092f79fd8891390568f52bdb02a9dc876a5141142bba1929ceb17652c9c9cb",
+      "hash": "sha256:1c8ae5048ae59467fd4dab5e1f5c4fac5600e513722695c7f439ca2bebedca2e",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -442,22 +449,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4d3aa05ad7d567d0add8c33817deba8af2ce0f456c957d2eb6ead5a548e7666e",
+      "hash": "sha256:db7de59cd69b19396d6e4a8cd8211170cf428078917f9fc5e87f0286203ca361",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -492,22 +499,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9259b7aa20c82df26c6bbea2073cf45f1da2f4dbe49937e194210f2f9322fa2d",
+      "hash": "sha256:ac0e1a1704c73055db88c2873eb8397c26297577ebcffb30591c9c43af5241cf",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -542,22 +549,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cad521c764ff07b49844fd78e19333ff6f45adbd15797a9ababe6c719fd191a2",
+      "hash": "sha256:15dee8bd11dccb191351cbd70089073d1821fbe2b356580edc63a29cdb84e263",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -592,22 +599,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:749537acaba34ea59f56e1fc3aa7327914cf06da923c5b4345f3e9d4d2964aba",
+      "hash": "sha256:0a4f95d121481eb728070c90c2322209fdf598800cf5c6acc4ed47e360fa124b",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -642,22 +649,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:21afdb69e977c18e3db57980d751e7aaae569eaa4e0b8e3bfc3e0ab26f9ab9d0",
+      "hash": "sha256:12be1cd00bff08b5c7a215b24af0d1065166dd8ca3280fde33712cd7f743ee30",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -692,22 +699,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:77050d89c69e5bda203a7841e565e58c970160a256f5337728aa07da1e7a0958",
+      "hash": "sha256:affcaad389f270f1a1a7b847cdce15560c1ffd73cffb41a03254ed3c96b43a3a",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33626,
+        "triangles": 33770,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -742,22 +749,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cliff-side-tower-and-stair.png",
-      "hash": "sha256:efee34359d66d2df1c60442c3879d70729164b04e97a3785c8ecc76a6dcf2362",
+      "hash": "sha256:fe5d7d7a07caa0c5276b765bead5fdb74c2079e900f4ec00f97f0a1652932ae5",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -792,22 +799,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-door-landing-and-crenellations.png",
-      "hash": "sha256:dc5b25970ebf1523f245812f5146ff33ad629c767b1cf0e3ab7cc20fe03fe2ff",
+      "hash": "sha256:9ab6de69927d11cfcfde0279f859123bdd4bafca396f51cd6217534a6aec4751",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -842,22 +849,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-curtain-and-tower-roof.png",
-      "hash": "sha256:1efdc1c212cd544ee49f5ee2dedef38eacb8e7d99683034e9863d01d0deca013",
+      "hash": "sha256:7d545f3b6e93a54499b46239b84a91819250f9eda3730c44147f40cd64b77fe6",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -892,22 +899,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baldwins-tower-skyline.png",
-      "hash": "sha256:5e7be1b35d38bcada45642ae983d3ab41e675fed41aba4a89af0d904551a6261",
+      "hash": "sha256:7c6c7201e9e1688d44d75ed7e063ca29a50b01c02f8af5909f282e6bdc8ac279",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -942,22 +949,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baldwins-tower-district.png",
-      "hash": "sha256:abd085aff920b834440bc7abd7c9b14a128951e02cd032e286729670f852eaab",
+      "hash": "sha256:913dbc09ec67803409d53ff371942a56944d12a564f24e971c088cd73fa44def",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -992,22 +999,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baldwins-tower-street.png",
-      "hash": "sha256:0a96d7e08be0177b10f9a289e0ded9140f671238abd0e0fae56a2e55fcb5ac0e",
+      "hash": "sha256:5e2da9242535135f7dffb61da6dba2e100c5edceaee9e48da6736d5273b77340",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:f4898bc17342b26f83721d15bc30562a6fc4c4e68a204d39b3d8b75d51fab133",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:6718252e5fbd659564c9ec749bc5ff12587a46919f137123b66af87bbcf3aa68",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41622,
+        "triangles": 42318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1042,22 +1049,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/baldwins-tower-closeup.png",
-      "hash": "sha256:efee34359d66d2df1c60442c3879d70729164b04e97a3785c8ecc76a6dcf2362",
+      "hash": "sha256:fe5d7d7a07caa0c5276b765bead5fdb74c2079e900f4ec00f97f0a1652932ae5",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1092,22 +1099,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e716101f2e3a560d37b4347db46d6369acb9f1dd703e2624cd47b416c70aeb8b",
+      "hash": "sha256:f2a98ccfc098ace355d2d9d823dbd0478735ae12456c97925d081c4cab3c7a88",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:2517cafb17a2acfb2d797b0fe16890a0e8f5d36af7b4a96eaef77cf41691d88b",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9238b59f808c02c3d3593ed46987ddeeb562d9639d0c466e8967fa1ae82b40d8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39866,
+        "triangles": 40010,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1142,22 +1149,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:70a1241e937a3c00c386c46019497a50257201d24007ef9745a9517824d08270",
+      "hash": "sha256:c0f2df94b31ae1ee13326d6dd81364d2652ebe4c3aec446ed694a27a3f0ae05f",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:ca2325f942206e6f00e2d92c9b4404826de57c3ad003d20c0c228163ace6f4de",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:9f9f53e16e97bfc73204ab56fb5fe761dbc443578da18c90851c055d87ed8646",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40658,
+        "triangles": 41320,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1192,22 +1199,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b935846a8ecb74238783a26ef8ab2d380d652c08216b826211c364335db94e76",
+      "hash": "sha256:d2f5c58887fabbe0bc4f2fb2b5faa15df3ff981852cb6f4c37a8a908a492b140",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:f4898bc17342b26f83721d15bc30562a6fc4c4e68a204d39b3d8b75d51fab133",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:6718252e5fbd659564c9ec749bc5ff12587a46919f137123b66af87bbcf3aa68",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41622,
+        "triangles": 42318,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1242,22 +1249,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9f69a6f2a3ac9ef634ac6100f1a0c9be3071752d9700d0d2c17d89780758c708",
+      "hash": "sha256:ea128179df1f98b1a4774a9e2344134693c2c5adec26b50225e49d2d1ab65a8c",
       "state": {
         "assetId": "molen.worldgen.structure.baldwins_tower_tsarevets",
-        "runtimeHash": "sha256:b4b394b66c775104040202e01dd221f9bd6c584922be4b0e661a0219e4ba53dc",
-        "lodHash": "sha256:d94d24a167f06dabec02e6f0dfd0897ca957cfc57843b9fd1fc2d84ad1e69fbe",
+        "runtimeHash": "sha256:e3b9f4ba0f0bcab83f09746464fd23ff7409dae0fd0482d7b67c32843ecce38a",
+        "lodHash": "sha256:e5bb56fffc37f7befcb24834fb33f0f504c1dd32375eea976e1ddd03dd2c28ec",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41902,
+        "triangles": 42606,
         "groundY": -11,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

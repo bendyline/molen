@@ -16,7 +16,7 @@ Four existing cached256-square brick, granite, copper and plain wood graphs. Lin
 
 ## Model and axes
 
-27,987 triangles; 83,961 vertices; 6 material groups; 3,362,072 bytes. Native bounds: -20.437, -2.605, -22.038 to 16.782, 44.400, 21.905. Source hash: `sha256:80f9b66982151fcf81cbbbd12441f5374e45dc9bb292fdb3bc4fda98668ed535`.
+28,011 triangles; 84,033 vertices; 6 material groups; 3,364,952 bytes. Native bounds: -20.437, -2.605, -22.038 to 16.782, 44.400, 21.935. Source hash: `sha256:7abc09663f45dfa5667427c6fd305ba87576bbfe227183ddb5a3a8de62beab45`.
 
 {"x":"east along cross arm from western entry to round apses","y":"up","z":"south toward lower bell/vestibule tower"}
 

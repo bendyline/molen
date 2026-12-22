@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 const frame = read('map-frame.json');
@@ -376,10 +377,10 @@ function build(out, lod) {
   }
   if (lod > 0) lobby(out, lod);
 }
-export const tochoSkyline = (out) => build(out, 0);
-export const tochoDistrict = (out) => build(out, 1);
-export const tochoStreet = (out) => build(out, 2);
-export const tochoCloseup = (out) => build(out, 3);
+export const tochoSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const tochoDistrict = outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 });
+export const tochoStreet = outward((out) => build(out, 2), { grade: -7 });
+export const tochoCloseup = outward((out) => build(out, 3), { grade: -7 });
 
 const recipe = 'tokyo-metropolitan-government-model.mjs';
 const camera = [191, 152, 344],

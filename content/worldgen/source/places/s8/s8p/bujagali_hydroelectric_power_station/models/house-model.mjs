@@ -7,6 +7,8 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -584,10 +586,10 @@ export function buildHouse(o, _f, lod = 3) {
     'complete-eight-hundred-ninety-nine-metre-native-crest-route-and-intrinsic-safety-rails',
   );
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = layered(outwardFaces((o, f) => buildHouse(o, f, 0), { grade: -12 })),
+  houseDistrict = layered(outwardFaces((o, f) => buildHouse(o, f, 1), { grade: -12 })),
+  houseStreet = layered(outwardFaces((o, f) => buildHouse(o, f, 2), { grade: -12 })),
+  houseCloseup = layered(outwardFaces((o, f) => buildHouse(o, f, 3), { grade: -12 }));
 const root = 'content/worldgen/source/places/s8/s8p/bujagali_hydroelectric_power_station',
   camera = [710, 500, 790],
   look = [0, 0, 0],
@@ -604,7 +606,7 @@ export const houseModel = {
   category: 'dam',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: layered(outwardFaces(buildHouse, { grade: -12 })),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

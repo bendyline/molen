@@ -20,4 +20,4 @@ Independent NRCan DTM retains real southwest rise and river cliff. Small hotel t
 
 No photograph pixels embedded; roof colors preserve the differing copper patina visible in the dated references.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_frontenac`. Add `--check` to verify exact regeneration. 49066 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_frontenac`. Add `--check` to verify exact regeneration. 49126 triangles; 4 materials; no embedded photographs.

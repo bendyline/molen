@@ -14,4 +14,4 @@ The named mapped building, elevated concourse, playing field, east ramp alignmen
 
 The original 1024 m elevation field was acquired and frozen before authoring. The coarse dataset includes a deep anomalous return east of the stadium. Foundation depth, ramp gradients, concourse and pitch elevations are registered estimates. The nearby railway, bridge to the north and unattached training grounds are outside the model.
 
-Build: `node content/worldgen/source/places/qq/qqg/jakarta_international_stadium/models/generate-jakarta-international-stadium.mjs`. Add `--check` to verify exact regeneration. 20468 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/qq/qqg/jakarta_international_stadium/models/generate-jakarta-international-stadium.mjs`. Add `--check` to verify exact regeneration. 24719 triangles; 6 materials; no embedded photographs.

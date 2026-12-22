@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const map = read('map-frame'),
@@ -757,10 +758,10 @@ function build(out, level) {
   westElevation(out, edge(outline[0], outline[1]), level);
   bellTower(out, level);
 }
-export const santaCapillaSkyline = (out) => build(out, 0);
-export const santaCapillaDistrict = (out) => build(out, 1);
-export const santaCapillaStreet = (out) => build(out, 2);
-export const santaCapillaCloseup = (out) => build(out, 3);
+export const santaCapillaSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const santaCapillaDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const santaCapillaStreet = outward((out) => build(out, 2), { grade: -2 });
+export const santaCapillaCloseup = outward((out) => build(out, 3), { grade: -2 });
 const recipe = 'santa-capilla-model.mjs',
   camera = [-38, 23, 42],
   lookAt = [0, 11, -9];

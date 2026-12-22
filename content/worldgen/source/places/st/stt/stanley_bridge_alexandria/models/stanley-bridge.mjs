@@ -10,6 +10,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_panel', roughness: 0.87, metallic: 0 },
@@ -242,7 +243,7 @@ function build(out, options) {
     for (const side of [-1, 1]) tower(out, x, center(x) + side * 18.07, options);
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = outward((out) => build(out, levels.skyline), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, levels.district));
+export const buildStreet = outward((out) => build(out, levels.street));
+export const buildCloseup = outward((out) => build(out, levels.closeup));

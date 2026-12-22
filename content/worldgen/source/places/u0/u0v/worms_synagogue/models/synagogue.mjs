@@ -4,6 +4,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-rec
 import { face, edge, cap } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with {type:'json'};
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
  masonry:{slot:'wall',graph:'stone_sandstone_raw',roughness:.96},
@@ -68,7 +69,10 @@ function hip(out,ring,eave,rise,axis='x',detail=0){
  }else{face(out,'roof',[bottom[0],bottom[1],top[0]],[0,1,-1],col.roof);face(out,'roof',[bottom[1],bottom[2],top[1],top[0]],[1,1,0],col.roof);face(out,'roof',[bottom[2],bottom[3],top[1]],[0,1,1],col.roof);face(out,'roof',[bottom[3],bottom[0],top[0],top[1]],[-1,1,0],col.roof);}
  for(let i=0;i<4;i++){const a=bottom[i],b=bottom[(i+1)%4];beam(out,'trim',[a[0],a[1]-.10,a[2]],[b[0],b[1]-.10,b[2]],.23,.18,col.trim);if(detail>=1)beam(out,'metal',[a[0],a[1]+.03,a[2]],[b[0],b[1]+.03,b[2]],.09,.12,col.metal);}
  if(detail>=1)beam(out,'roof',top[0],top[1],.14,.12,col.roof);
- if(detail>=2){for(let i=0;i<4;i++){const a=bottom[i],b=bottom[(i+1)%4],L=Math.hypot(b[0]-a[0],b[2]-a[2]),N=Math.ceil(L/(detail===2?.8:.40));beam(out,'metal',[a[0],eave+.26,a[2]],[b[0],eave+.26,b[2]],.025,.025,col.metal);for(let j=0;j<=N;j++){const t=j/N,x=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t;beam(out,'metal',[x,eave+.04,z],[x,eave+.26,z],.018,.018,col.metal);}}for(const i of [0,2]){const p=bottom[i];beam(out,'metal',[p[0],eave,p[2]],[p[0],.08,p[2]],.09,.09,col.metal);}}
+ if(detail>=2){for(let i=0;i<4;i++){const a=bottom[i],b=bottom[(i+1)%4],L=Math.hypot(b[0]-a[0],b[2]-a[2]),N=Math.ceil(L/(detail===2?.8:.40));beam(out,'metal',[a[0],eave+.26,a[2]],[b[0],eave+.26,b[2]],.025,.025,col.metal);for(let j=0;j<=N;j++){const t=j/N,x=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t;beam(out,'metal',[x,eave+.04,z],[x,eave+.26,z],.018,.018,col.metal);}}
+  // The two downpipes: back from the eaves to the corner of the wall, and down it into the ground.
+  for(const i of [0,2]){const p=bottom[i],[x,z]=ring[i].map((v,j)=>v+(v<mid[j]?-.07:.07)),knee=[x,eave-.62,z];beam(out,'metal',[p[0],eave-.16,p[2]],knee,.09,.09,col.metal);beam(out,'metal',knee,[x,-1.15,z],.09,.09,col.metal);}
+ }
  return{rr,ridge,mid,x0,x1,z0,z1,eave,rise,short};
 }
 function dormer(out,x,z,y,heading,detail){
@@ -120,8 +124,8 @@ function build(out,detail){
  for(let i=0;i<apse.length-1;i++){const a=apse[i],b=apse[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);wall(out,a,b,3.0,i===0?[opening(L*.55,.65,.82,1.6,'round')]:i===7?[.20,.50,.80].map(t=>opening(L*t,.65,.72,1.75,'round')):[],detail,60+i);}
  const roofCenter=[-11.7,.55],top=[roofCenter[0],4.6,roofCenter[1]];for(let i=0;i<apse.length-1;i++){face(out,'roof',[p3(apse[i],3.08),p3(apse[i+1],3.08),top],[0,1,0],col.roof);beam(out,'trim',p3(apse[i],3.0),p3(apse[i+1],3.0),.15,.15,col.trim);}cap(out,'masonry',apse,-1.2,col.mortar);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0), { maxTriangles: 1000 });
+export const buildDistrict=outward(out=>build(out,1));
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));
 export const buildMaster=buildCloseup;
